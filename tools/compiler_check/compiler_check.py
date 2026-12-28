@@ -177,7 +177,7 @@ def main():
         print('%-46s %s' % ('TOTAL of %d' % n, ' '.join('%4d' % tot[v] for v in vers)))
     elif a.cmd == 'diff':
         src, name = a.src; v = a.c or '2.0/sp1p5'; o = compile_(src, v, fl)
-        if not o: 
+        if not o:
             for l in OUT.glob(v.replace('/','_') + '/' + pathlib.Path(src).stem + '-*.log'): print(l.read_text()[-1500:])
             return
         fs = funcs(o); f = pick(fs, name); _, mod, addr = next(m for m in matches(src) if name in m[0] or m[0] in name)

@@ -15,11 +15,11 @@ typedef struct _FILE {
 
 extern FILE __files[];
 
-#define stdin  (&__files[0])
+#define stdin (&__files[0])
 #define stdout (&__files[1])
 #define stderr (&__files[2])
 
-#define EOF    (-1)
+#define EOF (-1)
 #define BUFSIZ 512
 
 int sprintf(char *s, const char *format, ...);

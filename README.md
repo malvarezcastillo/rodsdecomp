@@ -13,7 +13,7 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The full build links every module and reproduces the ROM. Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
+The full build links every module and reproduces the ROM. (Four checksum bytes in the header also need an ARM7 BIOS dump, see [INSTALL.md](INSTALL.md#matching-the-whole-rom).) Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
 
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)

@@ -3,7 +3,7 @@
 #include "types.h"
 
 #define OVERLAY_SLOT_COUNT 4
-#define OVERLAY_COUNT      64
+#define OVERLAY_COUNT 64
 
 // Loads overlays by logical ID. Every overlay belongs to one of four slots, which are the address ranges that overlays share.
 // Loading an overlay unloads the one that was in its slot.

@@ -1,0 +1,116 @@
+# Provenance
+
+What the USA ROM reveals about how the game was built, and where the names in this project come from. "Verified" means that it was checked against the ROM. Everything else says what it is based on.
+
+- [ROM](#rom)
+- [Developer](#developer)
+- [SDK](#sdk)
+- [Compiler](#compiler)
+- [Libraries](#libraries)
+- [Names](#names)
+- [Symbols and prototypes](#symbols-and-prototypes)
+- [Related projects](#related-projects)
+
+## ROM
+
+| | |
+| --- | --- |
+| Title, game code, maker | `RAGNAROKDS`, `YRBE`, `XJ`, revision 0 |
+| Size | 134,217,728 bytes |
+| SHA-1 | `b522065a9a9123fe86dd2219681f78073ad90bf2` |
+| SHA-256 | `478860e8af8bb8962c6336c3a87b22367243725c5ad93448ffc1a7318053cebe` |
+| MD5 | `a8287405f1f1e7e881a1a4cedc89ae31` |
+
+The SHA-1 matches the No-Intro entry. No-Intro lists one USA version and no demos or prototypes.
+
+The ROM still contains two debug files: `/debug/linkdate.txt`, which says `2009/11/04 12:01`, and `/debug/DebugFont_bmp.bin`, a debug font. According to TCRF, the Japanese and Korean versions say `2008/10/30 00:32`.
+
+## Developer
+
+The credits, as listed on MobyGames, name GungHo Works for product development, TOSE for development cooperation and Gravity for supervision. The programmers are listed after TOSE, so TOSE probably wrote the code. This is an inference: in a 2008 [GAME Watch interview](https://game.watch.impress.co.jp/docs/20081029/rods.htm), all of the development is said to have been done at GungHo Works. TCRF also reports a `linkdate.txt` in other DS games credited to TOSE.
+
+The binary contains no source paths, user names or studio names.
+
+## SDK
+
+Verified from the version word in the ARM9 program (`0x04027539`) and the library tags next to it:
+
+| Component | Version |
+| --- | --- |
+| NitroSDK | 4.2, build 30009 |
+| NitroDWC (Nintendo Wi-Fi Connection) | `DWC3.1.30006.20090131.2222_DWC_3_1_PLUS6` |
+| NitroWiFi | `WiFi2.1.30003.0709200229` |
+| Ubiquitous CPS and SSL | No version |
+| Backup library | `[SDK+NINTENDO:BACKUP]`, no version |
+
+NitroSystem is linked too, but has no version tag.
+
+## Compiler
+
+**The game was compiled with mwccarm 2.0/sp2p2 (build 137).** The evidence is source code that only matches with some versions:
+
+| Code | Builds up to 136 | 137 | 138 and 139 | dsi/* |
+| --- | --- | --- | --- | --- |
+| 32 game functions | 27 | 28 | 28 | 14–15 |
+| Lua (`luaV_execute`) | Differs | Matches | Matches | Differs |
+| dlmalloc (`dlmalloc`) | Matches | Matches | Differs | Differs |
+
+The lower limit rests on two functions: `luaV_execute` and the game's `func_02043bf8`. The upper limit rests on one, `dlmalloc`, and assumes that the allocator was compiled with the same version as the game. The four remaining game functions don't match with any version, so their source is still wrong somewhere.
+
+To repeat the comparison:
+
+```shell
+.venv/bin/python tools/compiler_check/compiler_check.py matrix tools/compiler_check/src/*.c* -a "-i $PWD/libs/c/include"
+```
+
+The flags are in `tools/configure.py`:
+
+- Verified by changing one at a time: `-O4,p`, `-ipa file`, `-inline noauto`, `-char signed`, `-interworking`, `-enum int` and `-str reuse,pool`. Lua uses `-str noreuse,nopool`.
+- RTTI is on, since the vtables point to type info. Exceptions are off, since the `.exceptix` section is empty.
+- Each source file is either ARM or Thumb. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both.
+- `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
+
+The SDK was prebuilt by Nintendo with older versions. Its functions fit 2.0/sp1 to sp1p5, and those of NitroSystem fit sp1p6 to sp2p2. Each limit rests on one function.
+
+## Libraries
+
+| Library | Status |
+| --- | --- |
+| Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
+| dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
+| NitroSDK | 895 of 912 functions identified |
+| NitroSystem | 532 of 539 functions identified |
+| Metrowerks C library and runtime | 154 of 183 functions identified |
+| NitroDWC, with GameSpy | 951 of 2,228 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
+| NitroWiFi, CPS and SSL | 369 of 371 functions identified |
+
+[evidence/library_ranges.tsv](evidence/library_ranges.tsv) lists the address range of each library object. An object called `?` is unknown.
+
+Some parts differ from the versions in other projects: power management (`0x0200f964`–`0x0201085c`) was mostly rewritten, and there is a streaming decompression block at `0x02009f50`–`0x0200a698` that the Pokémon games don't have.
+
+## Names
+
+| Names | Source |
+| --- | --- |
+| Classes, inheritance, vtables, type info | Verified. RTTI in the ROM. See [classes.md](classes.md). |
+| Destructors (`D0`, `D1`) | Verified. First entries of each vtable, checked by the call to `operator delete`. |
+| `Lua_*` | Verified. The name each function is registered with. See [scripts.md](scripts.md). |
+| Lua and dlmalloc | Verified. Compiled from source. |
+| Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
+| Everything else, such as the methods of `cOverlayManager` | Chosen for this project. |
+
+[evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for each library name. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. About 100 names in that file are not used in `symbols.txt`, because they only rest on similarity to code that has changed.
+
+The names from pokeheartgold include some errors. Four were corrected here, and others may remain among names that come only from that project. The file shows the source of each name.
+
+`operator new` takes a heap index and two more parameters that are always 0. Its declaration in `include/System/Memory.hpp` assumes that these are a file name and a line number.
+
+## Symbols and prototypes
+
+A search of TCRF, No-Intro, Hidden Palace, GitHub and the web in December 2026 found no debug symbols, linker map, prototype, demo dump or debug menu for any version of the game. GBAtemp and GameFAQs could not be read directly.
+
+## Related projects
+
+- [Itadaki Street DS disassembly](https://github.com/GamingFanboy365/itadakistreetds-disasm), another game linked to TOSE. A comparison of all functions with 10 or more instructions found common code in the SDK, NitroSystem and the C library, but none in the game engine.
+- [zeldaret/ph](https://github.com/zeldaret/ph), the source of this project's structure and tools.
+- [pret/pokeheartgold](https://github.com/pret/pokeheartgold), [pret/pokeplatinum](https://github.com/pret/pokeplatinum), [pret/pokediamond](https://github.com/pret/pokediamond) and [pret/pmd-sky](https://github.com/pret/pmd-sky), the main sources of library names.
