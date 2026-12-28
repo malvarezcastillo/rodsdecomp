@@ -1,6 +1,7 @@
 #include <nitro/spi/ARM9/pm.h>
 #include <nitro/pxi.h>
 #include <nitro/gx.h>
+#include <nitro/mi.h>
 #include <nitro/spi/common/config.h>
 #include <nitro/ctrdg.h>
 #include <nitro/mb.h>
@@ -9,20 +10,19 @@ typedef struct {
     BOOL lock;
     PMCallback callback;
     void * callbackArg;
-    void * work;
+    u16 * work;
 } PMiWork;
 
-#define PMi_LCD_POWER_WAIT_MSEC 150
-#define PMi_LCD_POWER_WAIT_TICK (OS_MilliSecondsToTicks(PMi_LCD_POWER_WAIT_MSEC) * (64 * 2))
-#define PMi_LCD_SLEEP_WAIT_MSEC 110
-#define PMi_LCD_SLEEP_WAIT_TICK (OS_MilliSecondsToTicks(PMi_LCD_SLEEP_WAIT_MSEC) * (64 * 2))
+#define PMi_LCD_WAIT_CYCLES 0x360000
+#define PMi_RETRY_WAIT_CYCLES (HW_CPU_CLOCK_ARM9 / 100)
+#define PMi_POWER_ON_WAIT_CYCLES 10
 
-#define PMi_STAT_BATTERY_MASK 1
+#define PMi_UNUSED_RESULT 0xffff0000
 
-#define PMi_SetCallback(callback, arg)     \
-    do {                                      \
-        PMi_Work.callback = (callback);    \
-        PMi_Work.callbackArg = (arg);         \
+#define PMi_SetCallback(cb, arg)           \
+    do {                                   \
+        PMi_Work.callback = (cb);          \
+        PMi_Work.callbackArg = (void *)(arg); \
     } while (0)
 
 inline u32 PMi_MakeData1 (u32 bit, u32 seq, u32 command, u32 data) {
@@ -33,72 +33,77 @@ inline u32 PMi_MakeData2 (u32 bit, u32 seq, u32 data) {
     return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((data) & 0xffff);
 }
 
-BOOL PMi_Lock(void);
+extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
-void PMi_WaitBusy(void);
-
-void PMi_DummyCallback(u32 result, void * arg);
+static void func_0200f984(void);
+static void PMi_LCDOnAvoidReset(void);
+static u32 PMi_SetAmp(PMAmpSwitch status);
 
 void PMi_PrependList(PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info);
 void PMi_AppendList(PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info);
 void PMi_DeleteList(PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info);
 void PMi_ExecuteList(PMSleepCallbackInfo * listp);
 
-static PMCallback PMi_Callback;
-static u16 PMi_IsInit = FALSE;
-static PMiWork PMi_Work;
-static PMData16 PMi_RegisterBuffer[PMIC_REG_NUMS];
-static volatile BOOL PMi_SyncFlag;
 static volatile BOOL PMi_SleepEndFlag;
-
-static OSMutex PMi_Mutex;
-
+static u32 PMi_DispOffCount;
 static u32 PMi_LCDCount;
-
 static PMSleepCallbackInfo * PMi_PreSleepCallbackList = NULL;
 static PMSleepCallbackInfo * PMi_PostSleepCallbackList = NULL;
-
-static u32 PMi_SetAmp(PMAmpSwitch status);
 static PMAmpSwitch sAmpSwitch = PM_AMP_OFF;
+static u16 PMi_IsInit = FALSE;
+static PMiWork PMi_Work;
+
+static void (* data_020bb10c)(void) = func_0200f984;
 
 static BOOL PMi_Lock (void) {
-    OSIntrMode enabled = OS_DisableInterrupts();
     if (PMi_Work.lock) {
-        (void)OS_RestoreInterrupts(enabled);
         return FALSE;
     }
     PMi_Work.lock = TRUE;
-    (void)OS_RestoreInterrupts(enabled);
-
     return TRUE;
 }
 
-extern void PXIi_HandlerRecvFifoNotEmpty(void);
+static void func_0200f984 (void) {
+    volatile BOOL * p = &PMi_Work.lock;
+
+    while (*p) {
+        if (OS_GetProcMode() == OS_PROCMODE_IRQ) {
+            PXIi_HandlerRecvFifoNotEmpty();
+        }
+    }
+}
 
 static void PMi_WaitBusy (void) {
     volatile BOOL * p = &PMi_Work.lock;
 
     while (*p) {
-        if (OS_GetCpsrIrq() == OS_INTRMODE_IRQ_DISABLE) {
+        if (OS_GetCpsrIrq() == OS_INTRMODE_IRQ_DISABLE || reg_OS_IME == 0) {
+            PXIi_HandlerRecvFifoNotEmpty();
+        }
+    }
+}
+
+static void func_0200fa14 (void) {
+    volatile BOOL * p = &PMi_Work.lock;
+
+    while (*p) {
+        if (OS_GetCpsrIrq() == OS_INTRMODE_IRQ_DISABLE || reg_OS_IME == 0 || OS_GetProcMode() == OS_PROCMODE_IRQ) {
             PXIi_HandlerRecvFifoNotEmpty();
         }
     }
 }
 
 static void PMi_DummyCallback (u32 result, void * arg) {
-    *(u32 *)arg = result;
+    if (arg) {
+        *(u32 *)arg = result;
+    }
 }
 
 static void PMi_CallCallbackAndUnlock (u32 result) {
-    PMCallback callback;
-    void * arg;
+    PMCallback callback = PMi_Work.callback;
+    void * arg = PMi_Work.callbackArg;
 
-    callback = PMi_Work.callback;
-    arg = PMi_Work.callbackArg;
-
-    if (PMi_Work.lock) {
-        PMi_Work.lock = FALSE;
-    }
+    PMi_Work.lock = FALSE;
 
     if (callback) {
         PMi_Work.callback = NULL;
@@ -107,8 +112,6 @@ static void PMi_CallCallbackAndUnlock (u32 result) {
 }
 
 void PM_Init (void) {
-    int i;
-
     if (PMi_IsInit) {
         return;
     }
@@ -119,167 +122,125 @@ void PM_Init (void) {
 
     PXI_Init();
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_PM, PXI_PROC_ARM7)) {
+        SVC_WaitByLoop(100);
     }
 
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_PM, PMi_CommonCallback);
 
-    for (i = 0; i < PMIC_REG_NUMS; i++) {
-        PMi_RegisterBuffer[i].flag = FALSE;
-    }
-
-    OS_InitMutex(&PMi_Mutex);
-
-    PMi_LCDCount = OS_GetVBlankCount();
+    PMi_LCDCount = PMi_DispOffCount = OS_GetVBlankCount();
 }
 
 void PMi_CommonCallback (PXIFifoTag tag, u32 data, BOOL err) {
 #pragma unused( tag )
 
-    u16 command;
-    u16 pxiResult;
+    u16 command = (u16)((data & SPI_PXI_RESULT_COMMAND_MASK) >> SPI_PXI_RESULT_COMMAND_SHIFT);
+    u16 pxiResult = (u16)((data & SPI_PXI_RESULT_DATA_MASK) >> SPI_PXI_RESULT_DATA_SHIFT);
 
     if (err) {
-        PMi_CallCallbackAndUnlock(PM_RESULT_ERROR);
+        u32 errorResult;
+
+        switch (command) {
+        case SPI_PXI_COMMAND_PM_UTILITY:
+        case SPI_PXI_COMMAND_PM_SLEEP_START:
+            errorResult = PM_RESULT_BUSY;
+            break;
+        default:
+            errorResult = PM_RESULT_ERROR;
+            break;
+        }
+        PMi_CallCallbackAndUnlock(errorResult);
         return;
     }
 
-    command = (u16)((data & SPI_PXI_RESULT_COMMAND_MASK) >> SPI_PXI_RESULT_COMMAND_SHIFT);
-    pxiResult = (u16)((data & SPI_PXI_RESULT_DATA_MASK) >> SPI_PXI_RESULT_DATA_SHIFT);
-
-    if (SPI_PXI_COMMAND_PM_REG0VALUE <= command && command <= SPI_PXI_COMMAND_PM_REG4VALUE) {
-        int num = (int)(command - SPI_PXI_COMMAND_PM_REG0VALUE);
-        u16 value = (u16)(pxiResult & 0xff);
-        u16 * buffer = PMi_RegisterBuffer[num].buffer;
-
-        if (buffer) {
-            *buffer = value;
-        }
-        PMi_RegisterBuffer[num].flag = TRUE;
-        pxiResult = PM_RESULT_SUCCESS;
-    } else if (command == SPI_PXI_COMMAND_PM_SYNC) {
-        PMi_SyncFlag = TRUE;
-    } else if (command == SPI_PXI_COMMAND_PM_SLEEP_END) {
-        PMi_SleepEndFlag = TRUE;
-    } else if (command == SPI_PXI_COMMAND_PM_GET_BLINK) {
+    switch (command) {
+    case SPI_PXI_COMMAND_PM_UTILITY:
         if (PMi_Work.work) {
-            *(u32 *)PMi_Work.work = pxiResult;
+            *PMi_Work.work = pxiResult;
         }
         pxiResult = PM_RESULT_SUCCESS;
+        break;
+    case SPI_PXI_COMMAND_PM_SYNC:
+        pxiResult = PM_RESULT_SUCCESS;
+        break;
+    case SPI_PXI_COMMAND_PM_SLEEP_START:
+        break;
+    case SPI_PXI_COMMAND_PM_SLEEP_END:
+        PMi_SleepEndFlag = TRUE;
+        break;
     }
 
     PMi_CallCallbackAndUnlock(pxiResult);
 }
 
+static void PMi_TryToSendPxiDataTillSuccess (u32 * data, int num) {
+    volatile u32 commandResult;
+    int n;
+
+    while (TRUE) {
+        OSIntrMode enabled = OS_DisableInterrupts();
+
+        if (!PMi_Lock()) {
+            (void)OS_RestoreInterrupts(enabled);
+            continue;
+        }
+
+        commandResult = PMi_UNUSED_RESULT;
+        PMi_SetCallback(PMi_DummyCallback, &commandResult);
+
+        for (n = 0; n < num; n++) {
+            PMi_SendPxiData(data[n]);
+        }
+        (void)OS_RestoreInterrupts(enabled);
+
+        while (commandResult == PMi_UNUSED_RESULT) {
+            OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+        }
+        if (commandResult == PM_RESULT_SUCCESS) {
+            return;
+        }
+        OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+    }
+}
+
 u32 PMi_SendSleepStart (u16 trigger, u16 keyIntrData) {
-    u32 pxi_send_data;
+    u32 data[2];
 
-    if (!PMi_Lock()) {
-        return PM_BUSY;
+    data[0] = PMi_MakeData1(SPI_PXI_START_BIT | SPI_PXI_END_BIT, 0, SPI_PXI_COMMAND_PM_SYNC, 0);
+    PMi_TryToSendPxiDataTillSuccess(data, 1);
+
+    while (PMi_SetLCDPower(PM_LCD_POWER_OFF, PM_LED_BLINK_LOW, FALSE, TRUE) != TRUE) {
     }
 
-    PMi_SyncFlag = 0;
-    pxi_send_data =
-        PMi_MakeData1(SPI_PXI_START_BIT | SPI_PXI_END_BIT, 0, SPI_PXI_COMMAND_PM_SYNC, 0);
-    PMi_SendPxiData(pxi_send_data);
-
-    while (PMi_SyncFlag == 0) {
-    }
-    PMi_SyncFlag = 0;
-    PMi_SleepEndFlag = 0;
-
-    (void)PMi_SetLCDPower(PM_LCD_POWER_OFF, PM_LED_BLINK_LOW, FALSE, TRUE);
-
-    pxi_send_data = PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_SLEEP_START, trigger);
-    PMi_SendPxiData(pxi_send_data);
-
-    pxi_send_data = PMi_MakeData2(SPI_PXI_END_BIT, 1, keyIntrData);
-    PMi_SendPxiData(pxi_send_data);
+    data[0] = PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_SLEEP_START, trigger);
+    data[1] = PMi_MakeData2(SPI_PXI_END_BIT, 1, keyIntrData);
+    PMi_TryToSendPxiDataTillSuccess(data, 2);
 
     return PM_SUCCESS;
 }
 
-u32 PM_SendUtilityCommandAsync (u32 number, PMCallback callback, void * arg) {
-    u32 pxi_send_data;
+u32 PM_SendUtilityCommandAsync (u32 number, u16 parameter, u16 * retValue, PMCallback callback, void * arg) {
+    OSIntrMode enabled = OS_DisableInterrupts();
 
     if (!PMi_Lock()) {
+        (void)OS_RestoreInterrupts(enabled);
         return PM_BUSY;
     }
     PMi_SetCallback(callback, arg);
+    PMi_Work.work = retValue;
 
-    pxi_send_data = PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_UTILITY, number >> 16);
-    PMi_SendPxiData(pxi_send_data);
+    PMi_SendPxiData(PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_UTILITY, number));
+    PMi_SendPxiData(PMi_MakeData2(SPI_PXI_END_BIT, 1, parameter));
 
-    pxi_send_data = PMi_MakeData2(SPI_PXI_END_BIT, 1, number);
-    PMi_SendPxiData(pxi_send_data);
-
+    (void)OS_RestoreInterrupts(enabled);
     return PM_SUCCESS;
 }
 
-u32 PM_SendUtilityCommand (u32 number) {
-    u32 commandResult;
-    u32 sendResult = PM_SendUtilityCommandAsync(number, PMi_DummyCallback, &commandResult);
-    if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
-        return commandResult;
-    }
-    return sendResult;
-}
-
-u32 PMi_ReadRegisterAsync (u16 registerAddr, u16 * buffer, PMCallback callback, void * arg) {
-    u32 pxi_send_data;
-
-    if (!PMi_Lock()) {
-        return PM_BUSY;
-    }
-    PMi_SetCallback(callback, arg);
-
-    PMi_RegisterBuffer[registerAddr].flag = FALSE;
-    PMi_RegisterBuffer[registerAddr].buffer = buffer;
-
-    pxi_send_data =
-        PMi_MakeData1(
-            SPI_PXI_START_BIT | SPI_PXI_END_BIT, 0, SPI_PXI_COMMAND_PM_REG_READ,
-            registerAddr
-        );
-    PMi_SendPxiData(pxi_send_data);
-
-    return PM_SUCCESS;
-}
-
-u32 PMi_ReadRegister (u16 registerAddr, u16 * buffer) {
+u32 PM_SendUtilityCommand (u32 number, u16 parameter, u16 * retValue) {
     u32 commandResult;
     u32 sendResult =
-        PMi_ReadRegisterAsync(registerAddr, buffer, PMi_DummyCallback, &commandResult);
+        PM_SendUtilityCommandAsync(number, parameter, retValue, PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
-        return commandResult;
-    }
-    return sendResult;
-}
-
-u32 PMi_WriteRegisterAsync (u16 registerAddr, u16 data, PMCallback callback, void * arg) {
-    u32 pxi_send_data;
-
-    if (!PMi_Lock()) {
-        return PM_BUSY;
-    }
-    PMi_SetCallback(callback, arg);
-
-    pxi_send_data = PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_REG_WRITE, registerAddr);
-    PMi_SendPxiData(pxi_send_data);
-
-    pxi_send_data = PMi_MakeData2(SPI_PXI_END_BIT, 1, data);
-    PMi_SendPxiData(pxi_send_data);
-
-    return PM_SUCCESS;
-}
-
-u32 PMi_WriteRegister (u16 registerAddr, u16 data) {
-    u32 commandResult;
-    u32 sendResult =
-        PMi_WriteRegisterAsync(registerAddr, data, PMi_DummyCallback, &commandResult);
-    if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
+        data_020bb10c();
         return commandResult;
     }
     return sendResult;
@@ -302,14 +263,14 @@ u32 PMi_SetLEDAsync (PMLEDStatus status, PMCallback callback, void * arg) {
         command = 0;
     }
 
-    return (command) ? PM_SendUtilityCommandAsync(command, callback, arg) : PM_INVALID_COMMAND;
+    return (command) ? PM_SendUtilityCommandAsync(command, 0, NULL, callback, arg) : PM_INVALID_COMMAND;
 }
 
 u32 PMi_SetLED (PMLEDStatus status) {
     u32 commandResult;
     u32 sendResult = PMi_SetLEDAsync(status, PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
+        data_020bb10c();
         return commandResult;
     }
     return sendResult;
@@ -341,109 +302,52 @@ u32 PM_SetBackLightAsync (PMLCDTarget target, PMBackLightSwitch sw, PMCallback c
         }
     }
 
-    return (command) ? PM_SendUtilityCommandAsync(command, callback, arg) : PM_INVALID_COMMAND;
+    return (command) ? PM_SendUtilityCommandAsync(command, 0, NULL, callback, arg) : PM_INVALID_COMMAND;
 }
 
 u32 PM_SetBackLight (PMLCDTarget target, PMBackLightSwitch sw) {
     u32 commandResult;
     u32 sendResult = PM_SetBackLightAsync(target, sw, PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
-        return commandResult;
-    }
-    return sendResult;
-}
-
-u32 PMi_SetSoundPowerAsync (PMSoundPowerSwitch sw, PMCallback callback, void * arg) {
-    u32 command;
-
-    switch (sw) {
-    case PM_SOUND_POWER_ON:
-        command = PM_UTIL_SOUND_POWER_ON;
-        break;
-    case PM_SOUND_POWER_OFF:
-        command = PM_UTIL_SOUND_POWER_OFF;
-        break;
-    default:
-        command = 0;
-    }
-
-    return (command) ? PM_SendUtilityCommandAsync(command, callback, arg) : PM_INVALID_COMMAND;
-}
-
-u32 PMi_SetSoundPower (PMSoundPowerSwitch sw) {
-    u32 commandResult;
-    u32 sendResult = PMi_SetSoundPowerAsync(sw, PMi_DummyCallback, &commandResult);
-    if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
-        return commandResult;
-    }
-    return sendResult;
-}
-
-u32 PMi_SetSoundVolumeAsync (PMSoundVolumeSwitch sw, PMCallback callback, void * arg) {
-    u32 command;
-
-    switch (sw) {
-    case PM_SOUND_VOLUME_ON:
-        command = PM_UTIL_SOUND_VOL_CTRL_ON;
-        break;
-    case PM_SOUND_VOLUME_OFF:
-        command = PM_UTIL_SOUND_VOL_CTRL_OFF;
-        break;
-    default:
-        command = 0;
-    }
-
-    return (command) ? PM_SendUtilityCommandAsync(command, callback, arg) : PM_INVALID_COMMAND;
-}
-
-u32 PMi_SetSoundVolume (PMSoundVolumeSwitch sw) {
-    u32 commandResult;
-    u32 sendResult = PMi_SetSoundVolumeAsync(sw, PMi_DummyCallback, &commandResult);
-    if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
+        data_020bb10c();
         return commandResult;
     }
     return sendResult;
 }
 
 u32 PM_ForceToPowerOffAsync (PMCallback callback, void * arg) {
-    PMLCDPower LCDResult;
-    PMBackLightSwitch top;
-    PMBackLightSwitch bottom;
+    void (* waitBusy)(void) = data_020bb10c;
 
-    OS_SpinWait(PMi_LCD_POWER_WAIT_TICK);
-    LCDResult = PM_GetLCDPower();
-    if (LCDResult != PM_LCD_POWER_ON) {
-        (void)PM_GetBackLight(&top, &bottom);
-        if (top != PM_BACKLIGHT_OFF) {
-            (void)PM_SetBackLight(PM_LCD_TOP, PM_BACKLIGHT_OFF);
-        }
-        if (bottom != PM_BACKLIGHT_OFF) {
-            (void)PM_SetBackLight(PM_LCD_BOTTOM, PM_BACKLIGHT_OFF);
-        }
+    data_020bb10c = func_0200fa14;
+    PMi_LCDOnAvoidReset();
+    data_020bb10c = waitBusy;
 
-        while (!PM_SetLCDPower(PM_LCD_POWER_ON)) {
-            OS_SpinWait(PMi_LCD_POWER_WAIT_TICK);
-        }
-    }
-
-    return PM_SendUtilityCommandAsync(PM_UTIL_FORCE_POWER_OFF, callback, arg);
+    return PM_SendUtilityCommandAsync(PM_UTIL_FORCE_POWER_OFF, 0, NULL, callback, arg);
 }
 
 u32 PM_ForceToPowerOff (void) {
     u32 commandResult;
     u32 sendResult = PM_ForceToPowerOffAsync(PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
+        data_020bb10c = PMi_WaitBusy;
+        data_020bb10c();
+        data_020bb10c = func_0200f984;
         return commandResult;
     }
     return sendResult;
 }
 
-u32 PM_SetAmpAsync (PMAmpSwitch status, PMCallback callback, void * arg) {
-    return PMi_WriteRegisterAsync(REG_PMIC_OP_CTL_ADDR, (u16)status, callback, arg);
+void PMi_ForceToPowerOff (void) {
+    while (PM_ForceToPowerOff() != PM_SUCCESS) {
+        OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+    }
+
+    (void)OS_DisableInterrupts();
+    MI_StopAllDma();
+
+    while (TRUE) {
+        OS_Halt();
+    }
 }
 
 u32 PM_SetAmp (PMAmpSwitch status) {
@@ -453,96 +357,22 @@ u32 PM_SetAmp (PMAmpSwitch status) {
 
 static u32 PMi_SetAmp (PMAmpSwitch status) {
     if (PM_GetLCDPower()) {
-        return PMi_WriteRegister(REG_PMIC_OP_CTL_ADDR, (u16)status);
+        return PM_SendUtilityCommand(PM_UTIL_SET_AMP, (u16)status, NULL);
     } else {
         return PM_RESULT_SUCCESS;
     }
 }
 
-u32 PM_SetAmpGainAsync (PMAmpGain status, PMCallback callback, void * arg) {
-    return PMi_WriteRegisterAsync(REG_PMIC_PGA_GAIN_ADDR, (u16)status, callback, arg);
-}
-
-u32 PM_SetAmpGain (PMAmpGain status) {
-    return PMi_WriteRegister(REG_PMIC_PGA_GAIN_ADDR, (u16)status);
-}
-
-u32 PM_GetBattery (PMBattery * batteryBuf) {
-    u16 reg;
-    u32 result;
-
-    if ((result = PMi_ReadRegister(REG_PMIC_STAT_ADDR, &reg)) == PM_SUCCESS) {
-        if (batteryBuf) {
-            *batteryBuf =
-                (PMBattery)(reg & PMi_STAT_BATTERY_MASK) ? PM_BATTERY_LOW : PM_BATTERY_HIGH;
-        }
-    }
-
-    return result;
-}
-
 u32 PM_GetBackLight (PMBackLightSwitch * top, PMBackLightSwitch * bottom) {
-    u16 reg;
+    u16 status;
     u32 result;
 
-    if ((result = PMi_ReadRegister(REG_PMIC_CTL_ADDR, &reg)) == PM_SUCCESS) {
+    if ((result = PM_SendUtilityCommand(PM_UTIL_GET_STATUS, PM_UTIL_PARAM_BACKLIGHT, &status)) == PM_SUCCESS) {
         if (top) {
-            *top = (reg & PMIC_CTL_BKLT2) ? PM_BACKLIGHT_ON : PM_BACKLIGHT_OFF;
+            *top = (status & PMIC_CTL_BKLT2) ? PM_BACKLIGHT_ON : PM_BACKLIGHT_OFF;
         }
         if (bottom) {
-            *bottom = (reg & PMIC_CTL_BKLT1) ? PM_BACKLIGHT_ON : PM_BACKLIGHT_OFF;
-        }
-    }
-
-    return result;
-}
-
-u32 PMi_GetSoundPower (PMSoundPowerSwitch * swBuf) {
-    u16 reg;
-    u32 result;
-
-    if ((result = PMi_ReadRegister(REG_PMIC_CTL_ADDR, &reg)) == PM_SUCCESS) {
-        if (swBuf) {
-            *swBuf = (reg & PMIC_CTL_SND_PWR) ? PM_SOUND_POWER_ON : PM_SOUND_POWER_OFF;
-        }
-    }
-
-    return result;
-}
-
-u32 PMi_GetSoundVolume (PMSoundVolumeSwitch * swBuf) {
-    u16 reg;
-    u32 result;
-
-    if ((result = PMi_ReadRegister(REG_PMIC_CTL_ADDR, &reg)) == PM_SUCCESS) {
-        if (swBuf) {
-            *swBuf = (reg & PMIC_CTL_SND_VOLCTRL) ? PM_SOUND_VOLUME_ON : PM_SOUND_VOLUME_OFF;
-        }
-    }
-
-    return result;
-}
-
-u32 PM_GetAmp (PMAmpSwitch * swBuf) {
-    u16 reg;
-    u32 result;
-
-    if ((result = PMi_ReadRegister(REG_PMIC_OP_CTL_ADDR, &reg)) == PM_SUCCESS) {
-        if (swBuf) {
-            *swBuf = (PMAmpSwitch)reg;
-        }
-    }
-
-    return result;
-}
-
-u32 PM_GetAmpGain (PMAmpGain * gainBuf) {
-    u16 reg;
-    u32 result;
-
-    if ((result = PMi_ReadRegister(REG_PMIC_PGA_GAIN_ADDR, &reg)) == PM_SUCCESS) {
-        if (gainBuf) {
-            *gainBuf = (PMAmpGain)reg;
+            *bottom = (status & PMIC_CTL_BKLT1) ? PM_BACKLIGHT_ON : PM_BACKLIGHT_OFF;
         }
     }
 
@@ -596,8 +426,12 @@ void PM_GoSleepMode (PMWakeUpTrigger trigger, PMLogic logic, u16 keyPattern) {
     preGXS = reg_GXS_DB_DISPCNT;
     preLCDPower = PM_GetLCDPower();
 
-    (void)PM_GetBackLight(&preTop, &preBottom);
-    (void)PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF);
+    while (PM_GetBackLight(&preTop, &preBottom) != PM_SUCCESS) {
+        OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+    }
+    while (PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF) != PM_SUCCESS) {
+        OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+    }
 
     {
         vu32 vcount = OS_GetVBlankCount();
@@ -617,14 +451,18 @@ void PM_GoSleepMode (PMWakeUpTrigger trigger, PMLogic logic, u16 keyPattern) {
 
     {
         u16 param;
+
+        PMi_SleepEndFlag = FALSE;
+
         param = (u16)(trigger
-                      | preTop << PM_BACKLIGHT_RECOVER_TOP_SHIFT
-                      | preBottom << PM_BACKLIGHT_RECOVER_BOTTOM_SHIFT);
-        while (PMi_SendSleepStart(param, (u16)(logic | keyPattern)) != PM_SUCCESS) {
-        }
+                      | (preTop ? PM_BACKLIGHT_RECOVER_TOP_ON : PM_BACKLIGHT_RECOVER_TOP_OFF)
+                      | (preBottom ? PM_BACKLIGHT_RECOVER_BOTTOM_ON : PM_BACKLIGHT_RECOVER_BOTTOM_OFF));
+        (void)PMi_SendSleepStart(param, (u16)(logic | keyPattern));
     }
 
-    OS_Halt();
+    while (!PMi_SleepEndFlag) {
+        OS_Halt();
+    }
 
     if ((trigger & PM_TRIGGER_CARD) && (OS_GetRequestIrqMask() & OS_IE_CARD_IREQ)) {
         powerOffFlag = TRUE;
@@ -632,16 +470,19 @@ void PM_GoSleepMode (PMWakeUpTrigger trigger, PMLogic logic, u16 keyPattern) {
 
     if (!powerOffFlag) {
         if (preLCDPower == PM_LCD_POWER_ON) {
-            (void)PMi_SetLCDPower(PM_LCD_POWER_ON, PM_LED_ON, TRUE, TRUE);
+            while (PMi_SetLCDPower(PM_LCD_POWER_ON, PM_LED_ON, TRUE, TRUE) != TRUE) {
+            }
         } else {
-            (void)PMi_SetLED(PM_LED_ON);
+            while (PMi_SetLED(PM_LED_ON) != PM_SUCCESS) {
+                OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+            }
         }
 
         reg_GX_DISPCNT = preGX;
         reg_GXS_DB_DISPCNT = preGXS;
     }
 
-    OS_SpinWait(PMi_LCD_SLEEP_WAIT_TICK);
+    OS_SpinWait(PMi_LCD_WAIT_CYCLES);
 
     (void)OS_DisableInterrupts();
     (void)OS_SetIrqMask(prepIntrMask);
@@ -649,13 +490,14 @@ void PM_GoSleepMode (PMWakeUpTrigger trigger, PMLogic logic, u16 keyPattern) {
     (void)OS_RestoreIrq(prepIrq);
 
     if (powerOffFlag) {
-        (void)PM_ForceToPowerOff();
+        PMi_ForceToPowerOff();
     }
 
     PMi_ExecuteList(PMi_PostSleepCallbackList);
 }
 
 #define PMi_WAIT_FRAME 7
+#define PMi_DISP_OFF_WAIT_FRAME 2
 
 BOOL PMi_SetLCDPower (PMLCDPower sw, PMLEDStatus led, BOOL skip, BOOL isSync) {
     switch (sw) {
@@ -667,29 +509,46 @@ BOOL PMi_SetLCDPower (PMLCDPower sw, PMLEDStatus led, BOOL skip, BOOL isSync) {
 
         if (led != PM_LED_NONE) {
             if (isSync) {
-                (void)PMi_SetLED(led);
+                while (PMi_SetLED(led) != PM_SUCCESS) {
+                    OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+                }
             } else {
-                (void)PMi_SetLEDAsync(led, NULL, NULL);
+                while (PMi_SetLEDAsync(led, NULL, NULL) != PM_SUCCESS) {
+                    OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+                }
             }
         }
 
         (void)GXi_PowerLCD(TRUE);
 
-        (void)PMi_SetAmp(sAmpSwitch);
+        while (PMi_SetAmp(sAmpSwitch) != PM_SUCCESS) {
+            OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+        }
         break;
 
     case PM_LCD_POWER_OFF:
 
-        (void)PMi_SetAmp(PM_AMP_OFF);
+        while (PMi_SetAmp(PM_AMP_OFF) != PM_SUCCESS) {
+            OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+        }
+
+        if (OS_GetVBlankCount() - PMi_DispOffCount <= PMi_DISP_OFF_WAIT_FRAME) {
+            OS_WaitVBlankIntr();
+            OS_WaitVBlankIntr();
+        }
         (void)GXi_PowerLCD(FALSE);
 
         PMi_LCDCount = OS_GetVBlankCount();
 
         if (led != PM_LED_NONE) {
             if (isSync) {
-                (void)PMi_SetLED(led);
+                while (PMi_SetLED(led) != PM_SUCCESS) {
+                    OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+                }
             } else {
-                (void)PMi_SetLEDAsync(led, NULL, NULL);
+                while (PMi_SetLEDAsync(led, NULL, NULL) != PM_SUCCESS) {
+                    OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+                }
             }
         }
         break;
@@ -717,58 +576,21 @@ u32 PMi_GetLCDOffCount (void) {
     return PMi_LCDCount;
 }
 
-u32 PMi_SendLEDPatternCommandAsync (PMLEDPattern pattern, PMCallback callback, void * arg) {
-    u32 pxi_send_data;
-
-    if (!PMi_Lock()) {
-        return PM_BUSY;
-    }
-    PMi_SetCallback(callback, arg);
-
-    pxi_send_data =
-        PMi_MakeData1(
-            SPI_PXI_START_BIT | SPI_PXI_END_BIT, 0, SPI_PXI_COMMAND_PM_SELF_BLINK,
-            pattern
-        );
-    PMi_SendPxiData(pxi_send_data);
-
-    return PM_SUCCESS;
-}
-
 u32 PMi_SendLEDPatternCommand (PMLEDPattern pattern) {
-    u32 commandResult;
-    u32 sendResult = PMi_SendLEDPatternCommandAsync(pattern, PMi_DummyCallback, &commandResult);
-    if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
-        return commandResult;
-    }
-    return sendResult;
-}
-
-u32 PM_GetLEDPatternAsync (PMLEDPattern * patternBuf, PMCallback callback, void * arg) {
-    u32 pxi_send_data;
-
-    if (!PMi_Lock()) {
-        return PM_BUSY;
-    }
-    PMi_SetCallback(callback, arg);
-    PMi_Work.work = (void *)patternBuf;
-
-    pxi_send_data =
-        PMi_MakeData1(SPI_PXI_START_BIT | SPI_PXI_END_BIT, 0, SPI_PXI_COMMAND_PM_GET_BLINK, 0);
-    PMi_SendPxiData(pxi_send_data);
-
-    return PM_SUCCESS;
+    return PM_SendUtilityCommand(PM_UTIL_SET_BLINK, (u16)pattern, NULL);
 }
 
 u32 PM_GetLEDPattern (PMLEDPattern * patternBuf) {
-    u32 commandResult;
-    u32 sendResult = PM_GetLEDPatternAsync(patternBuf, PMi_DummyCallback, &commandResult);
-    if (sendResult == PM_SUCCESS) {
-        PMi_WaitBusy();
-        return commandResult;
+    u16 status;
+    u32 result;
+
+    if ((result = PM_SendUtilityCommand(PM_UTIL_GET_STATUS, PM_UTIL_PARAM_BLINK, &status)) == PM_SUCCESS) {
+        if (patternBuf) {
+            *patternBuf = (PMLEDPattern)status;
+        }
     }
-    return sendResult;
+
+    return result;
 }
 
 void PMi_PrependList (PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info) {
@@ -800,12 +622,15 @@ void PMi_AppendList (PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info) 
 }
 
 void PMi_DeleteList (PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info) {
-    PMSleepCallbackInfo * p = *listp;
+    PMSleepCallbackInfo * p;
     PMSleepCallbackInfo * pre;
+    OSIntrMode enabled;
 
     if (!listp) {
         return;
     }
+
+    enabled = OS_DisableInterrupts();
 
     pre = p = *listp;
     while (p) {
@@ -821,6 +646,8 @@ void PMi_DeleteList (PMSleepCallbackInfo * * listp, PMSleepCallbackInfo * info) 
         pre = p;
         p = p->next;
     }
+
+    (void)OS_RestoreInterrupts(enabled);
 }
 
 void PMi_ExecuteList (PMSleepCallbackInfo * listp) {
@@ -853,4 +680,17 @@ void PM_DeletePreSleepCallback (PMSleepCallbackInfo * info) {
 
 void PM_DeletePostSleepCallback (PMSleepCallbackInfo * info) {
     PMi_DeleteList(&PMi_PostSleepCallbackList, info);
+}
+
+static void PMi_LCDOnAvoidReset (void) {
+    OS_SpinWait(PMi_LCD_WAIT_CYCLES);
+
+    if (PM_GetLCDPower() != PM_LCD_POWER_ON) {
+        while (PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF) != PM_SUCCESS) {
+            OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
+        }
+        while (!PM_SetLCDPower(PM_LCD_POWER_ON)) {
+            OS_SpinWait(PMi_POWER_ON_WAIT_CYCLES);
+        }
+    }
 }

@@ -89,6 +89,10 @@ DIR_CC_FLAGS = {
     "libs/NitroWiFi": NITRO_CC_FLAGS,
     "libs/NitroDWC": NITRO_CC_FLAGS,
 }
+# Compiler version for source files under these directories, instead of MWCC_VERSION
+DIR_MWCC_VERSIONS = {
+    "libs/NitroSDK": "2.0/sp1p5",
+}
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
     "-proc arm946e",        # Target processor
@@ -307,7 +311,7 @@ def main():
         n.newline()
 
         # -MMD excludes all includes instead of just system includes for some reason, so use -MD instead.
-        mwcc_cmd = f'{WINE} {SJISWRAP} "{CC}" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
+        mwcc_cmd = f'{WINE} {SJISWRAP} "$cc" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
         mwcc_implicit = [CC, SJISWRAP]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
@@ -586,6 +590,10 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
     for source_file in get_c_cpp_files([src_path, libs_path]):
         src_obj_path = project.game_build / source_file
+        cc = CC
+        for version_dir, version in DIR_MWCC_VERSIONS.items():
+            if source_file.is_relative_to(root_path / version_dir):
+                cc = os.path.join('.', str(mwcc_root / version / "mwccarm.exe"))
         cc_flags = CC_FLAGS + (" -lang=c++" if is_cpp(source_file) else " -lang=c")
         for flags_dir, flags in DIR_CC_FLAGS.items():
             if source_file.is_relative_to(root_path / flags_dir):
@@ -596,6 +604,7 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             rule="mwcc",
             outputs=str(src_obj_path.with_suffix(".o")),
             variables={
+                "cc": cc,
                 "game_version": project.game_version,
                 "cc_flags": cc_flags,
                 "basedir": os.path.dirname(src_obj_path),

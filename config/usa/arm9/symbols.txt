@@ -402,7 +402,7 @@ MI_DmaFill32Async kind:function(arm,size=0xc4) addr:0x02009018
 MI_DmaCopy32Async kind:function(arm,size=0x98) addr:0x020090dc
 MI_WaitDma kind:function(arm,size=0x68) addr:0x02009174
 MI_StopDma kind:function(arm,size=0x7c) addr:0x020091dc
-func_02009258 kind:function(arm,size=0x28) addr:0x02009258
+MI_StopAllDma kind:function(arm,size=0x28) addr:0x02009258
 MIi_CheckAnotherAutoDMA kind:function(arm,size=0x84) addr:0x02009280
 MIi_CheckDma0SourceAddress kind:function(arm,size=0x54) addr:0x02009304
 MI_SendGXCommandAsync kind:function(arm,size=0xf8) addr:0x02009358
@@ -603,34 +603,34 @@ TP_CalcCalibrateParam kind:function(arm,size=0x1ec) addr:0x0200f628
 TP_GetCalibratedPoint kind:function(arm,size=0x124) addr:0x0200f814
 TP_WaitBusy kind:function(arm,size=0x18) addr:0x0200f938
 TP_CheckError kind:function(arm,size=0x14) addr:0x0200f950
-func_0200f964 kind:function(arm,size=0x20) addr:0x0200f964
-func_0200f984 kind:function(arm,size=0x40) addr:0x0200f984
-func_0200f9c4 kind:function(arm,size=0x50) addr:0x0200f9c4
-func_0200fa14 kind:function(arm,size=0x5c) addr:0x0200fa14
-func_0200fa70 kind:function(arm,size=0xc) addr:0x0200fa70
-func_0200fa7c kind:function(arm,size=0x30) addr:0x0200fa7c
-func_0200faac kind:function(arm,size=0x98) addr:0x0200faac
-func_0200fb44 kind:function(arm,size=0x94) addr:0x0200fb44
-func_0200fbd8 kind:function(arm,size=0xc0) addr:0x0200fbd8
+PMi_Lock kind:function(arm,size=0x20) addr:0x0200f964 local
+func_0200f984 kind:function(arm,size=0x40) addr:0x0200f984 local
+PMi_WaitBusy kind:function(arm,size=0x50) addr:0x0200f9c4 local
+func_0200fa14 kind:function(arm,size=0x5c) addr:0x0200fa14 local
+PMi_DummyCallback kind:function(arm,size=0xc) addr:0x0200fa70 local
+PMi_CallCallbackAndUnlock kind:function(arm,size=0x30) addr:0x0200fa7c local
+PM_Init kind:function(arm,size=0x98) addr:0x0200faac
+PMi_CommonCallback kind:function(arm,size=0x94) addr:0x0200fb44
+PMi_TryToSendPxiDataTillSuccess kind:function(arm,size=0xc0) addr:0x0200fbd8 local
 PMi_SendSleepStart kind:function(arm,size=0x8c) addr:0x0200fc98
-func_0200fd24 kind:function(arm,size=0x84) addr:0x0200fd24
-func_0200fda8 kind:function(arm,size=0x44) addr:0x0200fda8
-func_0200fdec kind:function(arm,size=0x64) addr:0x0200fdec
-func_0200fe50 kind:function(arm,size=0x34) addr:0x0200fe50
-func_0200fe84 kind:function(arm,size=0x88) addr:0x0200fe84
-func_0200ff0c kind:function(arm,size=0x34) addr:0x0200ff0c
-func_0200ff40 kind:function(arm,size=0x54) addr:0x0200ff40
-func_0200ff94 kind:function(arm,size=0x4c) addr:0x0200ff94
-func_0200ffe0 kind:function(arm,size=0x3c) addr:0x0200ffe0
-func_0201001c kind:function(arm,size=0x30) addr:0x0201001c
-func_0201004c kind:function(arm,size=0x60) addr:0x0201004c
+PM_SendUtilityCommandAsync kind:function(arm,size=0x84) addr:0x0200fd24
+PM_SendUtilityCommand kind:function(arm,size=0x44) addr:0x0200fda8
+PMi_SetLEDAsync kind:function(arm,size=0x64) addr:0x0200fdec
+PMi_SetLED kind:function(arm,size=0x34) addr:0x0200fe50
+PM_SetBackLightAsync kind:function(arm,size=0x88) addr:0x0200fe84
+PM_SetBackLight kind:function(arm,size=0x34) addr:0x0200ff0c
+PM_ForceToPowerOffAsync kind:function(arm,size=0x54) addr:0x0200ff40
+PM_ForceToPowerOff kind:function(arm,size=0x4c) addr:0x0200ff94
+PMi_ForceToPowerOff kind:function(arm,size=0x3c) addr:0x0200ffe0
+PMi_SetAmp kind:function(arm,size=0x30) addr:0x0201001c local
+PM_GetBackLight kind:function(arm,size=0x60) addr:0x0201004c
 PMi_SendPxiData kind:function(arm,size=0x2c) addr:0x020100ac
-func_020100d8 kind:function(arm,size=0x30c) addr:0x020100d8
-func_020103e4 kind:function(arm,size=0x218) addr:0x020103e4
+PM_GoSleepMode kind:function(arm,size=0x30c) addr:0x020100d8
+PMi_SetLCDPower kind:function(arm,size=0x218) addr:0x020103e4
 PM_SetLCDPower kind:function(arm,size=0x20) addr:0x020105fc
 PM_GetLCDPower kind:function(arm,size=0x1c) addr:0x0201061c
-func_02010638 kind:function(arm,size=0x1c) addr:0x02010638
-func_02010654 kind:function(arm,size=0x3c) addr:0x02010654
+PMi_SendLEDPatternCommand kind:function(arm,size=0x1c) addr:0x02010638
+PM_GetLEDPattern kind:function(arm,size=0x3c) addr:0x02010654
 PMi_PrependList kind:function(arm,size=0x14) addr:0x02010690
 PMi_AppendList kind:function(arm,size=0x4c) addr:0x020106a4
 PMi_DeleteList kind:function(arm,size=0x58) addr:0x020106f0
@@ -639,7 +639,7 @@ PM_PrependPreSleepCallback kind:function(arm,size=0x18) addr:0x02010770
 PM_AppendPostSleepCallback kind:function(arm,size=0x18) addr:0x02010788
 PM_DeletePreSleepCallback kind:function(arm,size=0x18) addr:0x020107a0
 PM_DeletePostSleepCallback kind:function(arm,size=0x18) addr:0x020107b8
-func_020107d0 kind:function(arm,size=0x8c) addr:0x020107d0
+PMi_LCDOnAvoidReset kind:function(arm,size=0x8c) addr:0x020107d0 local
 RTC_Init kind:function(arm,size=0x6c) addr:0x0201085c
 RTC_GetDateAsync kind:function(arm,size=0x70) addr:0x020108c8
 RTC_GetDate kind:function(arm,size=0x38) addr:0x02010938
@@ -1316,10 +1316,10 @@ NNS_G3dGlbGetWV kind:function(arm,size=0x38) addr:0x0202f9e8
 NNS_G3dGlbGetInvWV kind:function(arm,size=0x38) addr:0x0202fa20
 NNS_G3dGlbGetInvVP kind:function(arm,size=0x68) addr:0x0202fa58
 NNS_G3dGlbGetViewPort kind:function(arm,size=0x74) addr:0x0202fac0
-func_0202fb34 kind:function(arm,size=0x64) addr:0x0202fb34
+NNSi_G3dAnmBlendMat kind:function(arm,size=0x64) addr:0x0202fb34
 blendScaleVec_ kind:function(arm,size=0x70) addr:0x0202fb98 local
 NNSi_G3dAnmBlendJnt kind:function(arm,size=0x3ec) addr:0x0202fc08
-func_0202fff4 kind:function(arm,size=0x80) addr:0x0202fff4
+NNSi_G3dAnmBlendVis kind:function(arm,size=0x80) addr:0x0202fff4
 G3dDrawInternal_Loop_ kind:function(arm,size=0x48) addr:0x02030074 local
 G3dDrawInternal_ kind:function(arm,size=0x19c) addr:0x020300bc local
 updateHintVec_ kind:function(arm,size=0x68) addr:0x02030258 local
@@ -6030,7 +6030,8 @@ data_020bb05c kind:data(any) addr:0x020bb05c
 data_020bb074 kind:data(any) addr:0x020bb074
 data_020bb08c kind:data(any) addr:0x020bb08c
 data_020bb0c8 kind:data(any) addr:0x020bb0c8
-data_020bb10c kind:data(any) addr:0x020bb10c
+data_020bb10c kind:data(any) addr:0x020bb10c local
+sDayOfYear kind:data(any) addr:0x020bb110 local
 cardi_rom_header_addr kind:data(any) addr:0x020bb140
 tgid_bak$8413 kind:data(any) addr:0x020bb144 local
 prev_fid$8647 kind:data(any) addr:0x020bb148 local
@@ -6119,7 +6120,7 @@ mtxI_ kind:data(any) addr:0x020c10f8 local
 zOffsetStep_ kind:data(any) addr:0x020c1110 local
 NNS_G3dAnmFmtNum kind:data(any) addr:0x020c1114
 NNS_G3dFuncAnmVisNsBvaDefault kind:data(any) addr:0x020c1118
-data_020c111c kind:data(any) addr:0x020c111c
+NNS_G3dFuncAnmJntNsBcaDefault kind:data(any) addr:0x020c111c
 NNS_G3dFuncAnmMatNsBtaDefault kind:data(any) addr:0x020c1120
 NNS_G3dFuncAnmMatNsBtpDefault kind:data(any) addr:0x020c1124
 NNS_G3dFuncAnmMatNsBmaDefault kind:data(any) addr:0x020c1128
@@ -6127,7 +6128,6 @@ NNS_G3dFuncBlendVisDefault kind:data(any) addr:0x020c112c
 NNS_G3dFuncBlendJntDefault kind:data(any) addr:0x020c1130
 NNS_G3dFuncBlendMatDefault kind:data(any) addr:0x020c1134
 NNS_G3dAnmObjInitFuncArray kind:data(any) addr:0x020c1138
-data_020c113c kind:data(any) addr:0x020c113c
 NNS_G3dSendJointSRT_FuncArray kind:data(any) addr:0x020c1188
 NNS_G3dGetJointScale_FuncArray kind:data(any) addr:0x020c1194
 NNS_G3dSendTexSRT_FuncArray kind:data(any) addr:0x020c11a0
@@ -7473,10 +7473,14 @@ fsi_ovt7 kind:bss addr:0x020cbb8c
 fsi_arc_rom kind:bss addr:0x020cbb94
 initial$8506 kind:bss addr:0x020cbbf0 local
 tpState kind:bss addr:0x020cbbf4 local
-data_020cbc2c kind:bss addr:0x020cbc2c
-PMi_PostSleepCallbackList kind:bss addr:0x020cbc40
-PMi_PreSleepCallbackList kind:bss addr:0x020cbc44
-data_020cbc48 kind:bss addr:0x020cbc48
+PMi_IsInit kind:bss addr:0x020cbc2c local
+PMi_LCDCount kind:bss addr:0x020cbc30 local
+PMi_DispOffCount kind:bss addr:0x020cbc34 local
+PMi_SleepEndFlag kind:bss addr:0x020cbc38 local
+sAmpSwitch kind:bss addr:0x020cbc3c local
+PMi_PostSleepCallbackList kind:bss addr:0x020cbc40 local
+PMi_PreSleepCallbackList kind:bss addr:0x020cbc44 local
+PMi_Work kind:bss addr:0x020cbc48 local
 rtcInitialized kind:bss addr:0x020cbc58 local
 rtcTickInitialized kind:bss addr:0x020cbc5a local
 rtcInitialTotalTicks kind:bss addr:0x020cbc5c local

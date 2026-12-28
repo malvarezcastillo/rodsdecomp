@@ -56,9 +56,7 @@ BOOL NNSi_G3dAnmBlendMat (NNSG3dMatAnmResult * pResult, const NNSG3dAnmObj * pAn
         do{
             if (matID < p->numMapData) {
                 u32 dataIdx = p->mapData[matID];
-                if ((dataIdx & (NNS_G3D_ANMOBJ_MAPDATA_EXIST |
-                                NNS_G3D_ANMOBJ_MAPDATA_DISABLED)) ==
-                    NNS_G3D_ANMOBJ_MAPDATA_EXIST) {
+                if (dataIdx & NNS_G3D_ANMOBJ_MAPDATA_EXIST) {
                     NNSG3dFuncAnmMat func = (NNSG3dFuncAnmMat)p->funcAnm;
 
                     NNS_G3D_NULL_ASSERT(func);
@@ -312,9 +310,7 @@ BOOL NNSi_G3dAnmBlendVis (NNSG3dVisAnmResult * pResult, const NNSG3dAnmObj * pAn
         if (nodeID < p->numMapData) {
             u32 dataIdx = p->mapData[nodeID];
 
-            if ((dataIdx & (NNS_G3D_ANMOBJ_MAPDATA_EXIST |
-                            NNS_G3D_ANMOBJ_MAPDATA_DISABLED)) ==
-                NNS_G3D_ANMOBJ_MAPDATA_EXIST) {
+            if (dataIdx & NNS_G3D_ANMOBJ_MAPDATA_EXIST) {
                 NNSG3dFuncAnmVis func = (NNSG3dFuncAnmVis)p->funcAnm;
                 NNS_G3D_NULL_ASSERT(func);
                 if (func) {

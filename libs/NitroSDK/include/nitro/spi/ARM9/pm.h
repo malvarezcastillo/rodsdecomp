@@ -66,8 +66,9 @@ struct PMiSleepCallbackInfo {
 
 void PM_Init(void);
 
-u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void * arg);
-u32 PM_SendUtilityCommand(u32 number);
+u32 PM_SendUtilityCommandAsync(u32 number, u16 parameter, u16 * retValue, PMCallback callback,
+                               void * arg);
+u32 PM_SendUtilityCommand(u32 number, u16 parameter, u16 * retValue);
 
 u32 PM_SetBackLightAsync(PMLCDTarget target, PMBackLightSwitch sw, PMCallback callback,
                          void * arg);
@@ -157,13 +158,8 @@ void PMi_SendPxiData(u32 data);
 void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
 
 u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData);
-u32 PMi_DisposeSleepEnd(void);
 
-u32 PMi_ReadRegisterAsync(u16 registerAddr, u16 * buffer, PMCallback callback, void * arg);
-u32 PMi_ReadRegister(u16 registerAddr, u16 * buffer);
-
-u32 PMi_WriteRegisterAsync(u16 registerAddr, u16 data, PMCallback callback, void * arg);
-u32 PMi_WriteRegister(u16 registerAddr, u16 data);
+void PMi_ForceToPowerOff(void);
 
 u32 PMi_SetLEDAsync(PMLEDStatus status, PMCallback callback, void * arg);
 u32 PMi_SetLED(PMLEDStatus status);

@@ -97,6 +97,11 @@ libs/NitroSDK/libraries/mi/src/mi_wram.c:
     complete
     .text       start:0x02008eac end:0x02008ebc
 
+libs/NitroSDK/libraries/mi/src/mi_dma.c:
+    complete
+    .text       start:0x02008ebc end:0x02009358
+    .itcm       start:0x01ff8480 end:0x01ff85b8
+
 libs/NitroSDK/libraries/mi/src/mi_dma_gxcommand.c:
     complete
     .text       start:0x02009358 end:0x02009640
@@ -205,6 +210,12 @@ libs/NitroSDK/libraries/spi/src/tp.c:
     .text       start:0x0200eed0 end:0x0200f964
     .bss        start:0x020cbbf0 end:0x020cbc2c
 
+libs/NitroSDK/libraries/spi/src/pm.c:
+    complete
+    .text       start:0x0200f964 end:0x0201085c
+    .data       start:0x020bb10c end:0x020bb110
+    .bss        start:0x020cbc2c end:0x020cbc58
+
 libs/NitroSDK/libraries/rtc/src/external.c:
     complete
     .text       start:0x0201085c end:0x020110b8
@@ -213,6 +224,11 @@ libs/NitroSDK/libraries/rtc/src/external.c:
 libs/NitroSDK/libraries/rtc/src/internal.c:
     complete
     .text       start:0x020110b8 end:0x02011120
+
+libs/NitroSDK/libraries/rtc/src/convert.c:
+    complete
+    .text       start:0x02011120 end:0x020112ec
+    .data       start:0x020bb110 end:0x020bb140
 
 libs/NitroSDK/libraries/card/src/card_common.c:
     complete
@@ -447,6 +463,11 @@ libs/NitroSystem/libraries/g3d/src/glbstate.c:
     complete
     .text       start:0x0202f4e4 end:0x0202fb34
     .bss        start:0x020d46f8 end:0x020d495c
+
+libs/NitroSystem/libraries/g3d/src/anm.c:
+    complete
+    .text       start:0x0202fb34 end:0x02030074
+    .data       start:0x020c1114 end:0x020c1188
 
 libs/NitroSystem/libraries/g3d/src/sbc.c:
     complete
