@@ -70,7 +70,9 @@ The flags are in `tools/configure.py`:
 - Each source file is either ARM or Thumb. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
-The SDK was prebuilt by Nintendo with older versions. Its functions fit 2.0/sp1 to sp1p5, and those of NitroSystem fit sp1p6 to sp2p2. Each limit rests on one function.
+The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p5, while those of NitroSystem fit sp1p6 to sp2p2. Each limit rests on one function. The files that are built from source so far also match with 2.0/sp2p2, so the project uses that version for everything.
+
+The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ.
 
 ## Libraries
 
@@ -78,11 +80,11 @@ The SDK was prebuilt by Nintendo with older versions. Its functions fit 2.0/sp1 
 | --- | --- |
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
-| NitroSDK | 895 of 912 functions identified |
-| NitroSystem | 532 of 539 functions identified |
+| NitroSDK | Mostly built from source. 895 of 912 functions identified. |
+| NitroSystem | Built from source except `anm.c`. 532 of 539 functions identified. |
 | Metrowerks C library and runtime | 154 of 183 functions identified |
 | NitroDWC, with GameSpy | 951 of 2,228 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
-| NitroWiFi, CPS and SSL | 369 of 371 functions identified |
+| NitroWiFi, CPS and SSL | Sockets (`soc`) and wireless connection (`wcm`) mostly built from source. 369 of 371 functions identified. |
 
 [evidence/library_ranges.tsv](evidence/library_ranges.tsv) lists the address range of each library object. An object called `?` is unknown.
 
@@ -99,7 +101,7 @@ Some parts differ from the versions in other projects: power management (`0x0200
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
 | Everything else, such as the methods of `cOverlayManager` | Chosen for this project. |
 
-[evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for each library name. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. About 100 names in that file are not used in `symbols.txt`, because they only rest on similarity to code that has changed.
+[evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for each library name. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. Names with low certainty, which only rest on similarity to code that has changed, are not used in `symbols.txt` until the source confirms them.
 
 The names from pokeheartgold include some errors. Four were corrected here, and others may remain among names that come only from that project. The file shows the source of each name.
 

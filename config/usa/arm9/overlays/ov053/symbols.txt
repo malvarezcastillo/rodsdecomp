@@ -18,7 +18,7 @@ func_ov053_0215ba6c kind:function(thumb,size=0xc0) addr:0x0215ba6c
 func_ov053_0215bb2c kind:function(thumb,size=0x74) addr:0x0215bb2c
 func_ov053_0215bba0 kind:function(thumb,size=0x2e8) addr:0x0215bba0
 func_ov053_0215be88 kind:function(thumb,size=0x1880) addr:0x0215be88
-.L_0215c890 kind:label(thumb) addr:0x0215c890 local
+.L_0215c890 kind:label(thumb) addr:0x0215c890
 .L_0215d6c8 kind:label(thumb) addr:0x0215d6c8
 func_ov053_0215d708 kind:function(thumb,size=0x5b4) addr:0x0215d708
 func_ov053_0215dcbc kind:function(thumb,size=0x2c) addr:0x0215dcbc

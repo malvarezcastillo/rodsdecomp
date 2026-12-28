@@ -13,8 +13,10 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The full build links every module and reproduces the ROM. (Four checksum bytes in the header also need an ARM7 BIOS dump, see [INSTALL.md](INSTALL.md#matching-the-whole-rom).) Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
+The full build links every module and reproduces the ROM. Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
 
+- Most of NitroSDK and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
+- The sockets and wireless connection parts of NitroWiFi (`libs/NitroWiFi`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
 - `cOverlayManager`, the first game class (`src/Main/System`)
@@ -37,3 +39,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/decompiling.md](docs/decompilin
 
 ## Credits
 The project structure and build tools come from [zeldaret/ph](https://github.com/zeldaret/ph) (CC0), which is built on [ds-decomp](https://github.com/AetiasHax/ds-decomp), [ds-rom](https://github.com/AetiasHax/ds-rom), [objdiff](https://github.com/encounter/objdiff) and [wibo](https://github.com/decompals/wibo).
+
+The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) repositories, which pokeplatinum uses.

@@ -28,9 +28,23 @@ Only the main module has a static initializer. The ITCM and DTCM are small, fast
 
 ## Compiler
 
-Everything is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` adds flags for a directory, which libraries need when they were built differently.
+Everything is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` sets the flags of a directory, for libraries that were built differently.
 
 The linker removes unused functions and variables (`-dead`), as the original link did. Code that is present in the ROM must therefore be referenced from somewhere. If a module shrinks unexpectedly, look for a missing or wrong relocation.
+
+## Nitro libraries
+
+The files under `libs/Nitro*` keep the names and the layout of Nintendo's libraries. They were changed where dsd links differently from Nintendo's linker script:
+
+- dsd only places code in `.text`. The startup parameters at `0x02000ba0` (`BuildInfo`) are therefore an asm function in `crt0.c` instead of an array, and the middleware version strings that follow stay in the original code.
+- dsd looks for the symbols `Entry`, `BuildInfo` and `AutoloadCallback`. `nitro/init/crt0.h` maps the SDK's names to them.
+- `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script.
+
+Files that contain no code from the ROM were left out.
+
+## Secure area key
+
+The ROM header holds a checksum of the *encrypted* secure area, so building the ROM needs the key table that the DS keeps in its ARM7 BIOS. `tools/download_tool.py` takes that table from the source code of [ndstool](https://github.com/devkitPro/ndstool) and writes it to `blowfish_key.bin`. No BIOS dump is needed.
 
 ## Tool versions
 

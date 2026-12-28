@@ -2,9 +2,8 @@
 
 Matching decompilation of Ragnarok DS (USA), built with ds-decomp (`dsd`), mwccarm, Ninja and objdiff. Read README.md, docs/build_system.md and docs/decompiling.md before changing code, the build or `config/`.
 
-- Keep the ROM, extracted files, disassembly, delinked objects, compilers and BIOS dumps out of Git. They belong in the ignored paths under `extract/`, `build/` and `tools/mwccarm/`.
+- Keep the ROM, extracted files, disassembly, delinked objects, compilers and the secure area key out of Git. They belong in the ignored paths under `extract/`, `build/` and `tools/mwccarm/`.
 - Verify every change with `ninja`, which checks all modules, all symbols and the whole ROM. Mark a file `complete` only when that passes. A match in objdiff alone, or a comparison that masks relocations, is not enough.
-- Without `arm7_bios.bin`, the ROM check skips four CRC bytes in the header. Say so when you report a match.
 - Never patch original bytes into build outputs, and do not replace `dsd` with a custom splitter.
 - Names need evidence. RTTI, matched library code and script binding names are facts, and docs/provenance.md records how they were obtained. Keep `func_<address>` for anything else until its purpose is clear, and mark guesses as guesses in the docs.
 - `config/usa/` is hand-edited after the initial analysis. Do not run `dsd init` over it.

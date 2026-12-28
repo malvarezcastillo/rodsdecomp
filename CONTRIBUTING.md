@@ -20,6 +20,7 @@
     - `c/`: C standard library headers, limited to what the project needs
     - `dlmalloc/`: Doug Lea's malloc 2.8.3
     - `lua/`: Lua 5.1.3
+    - `NitroDWC/`, `NitroSDK/`, `NitroSystem/`, `NitroWiFi/`: Nintendo's libraries, in their original layout
 - `src/`: Source files for the game
 - `tools/`: Tools for this project
     - `compiler_check/`: Evidence for the compiler version

@@ -1,6 +1,6 @@
 CpuFastSet kind:function(thumb,size=0x4) addr:0x0200008c
 RLUnCompReadByCallbackWrite16bit kind:function(thumb,size=0x4) addr:0x02000104
-WaitByLoop kind:function(thumb,size=0x4) addr:0x0200016e
+SVC_WaitByLoop kind:function(thumb,size=0x4) addr:0x0200016e
 Div kind:function(thumb,size=0x4) addr:0x020001e0
 HuffUnCompReadByCallback kind:function(thumb,size=0x4) addr:0x02000236
 Mod kind:function(thumb,size=0x6) addr:0x02000292
@@ -14,18 +14,23 @@ IntrWait kind:function(thumb,size=0x4) addr:0x0200055c
 GetCRC16 kind:function(thumb,size=0x4) addr:0x020005c4
 SoftReset kind:function(thumb,size=0x4) addr:0x02000638
 LZ77UnCompReadByCallbackWrite16bit kind:function(thumb,size=0x4) addr:0x020006b8
-CpuSet kind:function(thumb,size=0x4) addr:0x02000740
+SVC_CpuSet kind:function(thumb,size=0x4) addr:0x02000740
 BitUnPack kind:function(thumb,size=0x4) addr:0x020007a4
-Entry kind:function(arm,size=0x154) addr:0x02000800
+Entry kind:function(arm,size=0x154) addr:0x02000800 weak
 INITi_CpuClear32 kind:function(arm,size=0x1c) addr:0x02000954 local
 MIi_UncompressBackward kind:function(arm,size=0xac) addr:0x02000970
 do_autoload kind:function(arm,size=0x90) addr:0x02000a1c local
-AutoloadCallback kind:function(arm,size=0x4) addr:0x02000aac
+AutoloadCallback kind:function(arm,size=0x4) addr:0x02000aac weak
 init_cp15 kind:function(arm,size=0xe8) addr:0x02000ab0 local
-NitroStartUp kind:function(arm,size=0x4) addr:0x02000b98
+NitroStartUp kind:function(arm,size=0x4) addr:0x02000b98 weak
 OSi_ReferSymbol kind:function(arm,size=0x4) addr:0x02000b9c
 BuildInfo kind:data(any) addr:0x02000ba0
-main kind:function(thumb,size=0x218) addr:0x02000c6c
+cardi_backup_assert kind:data(any) addr:0x02000bc4
+dwc_id_string kind:data(any) addr:0x02000bdc
+cps_id_string kind:data(any) addr:0x02000c14
+socl_id_string kind:data(any) addr:0x02000c2c
+ssl_id_string kind:data(any) addr:0x02000c54
+NitroMain kind:function(thumb,size=0x218) addr:0x02000c6c
 MTX_Inverse22 kind:function(arm,size=0xdc) addr:0x02000e84
 MTX_Identity33_ kind:function(arm,size=0x24) addr:0x02000f60
 MTX_Copy33To43_ kind:function(arm,size=0x2c) addr:0x02000f84
@@ -85,7 +90,7 @@ GXS_SetGraphicsMode kind:function(arm,size=0x1c) addr:0x02003258
 GXx_SetMasterBrightness_ kind:function(arm,size=0x28) addr:0x02003274
 GXx_GetMasterBrightness_ kind:function(arm,size=0x44) addr:0x0200329c
 GX_InitGXState kind:function(arm,size=0x60) addr:0x020032e0
-GX_VRAMCNT_SetLCDC_ kind:function(arm,size=0xb8) addr:0x02003340
+GX_VRAMCNT_SetLCDC_ kind:function(arm,size=0xb8) addr:0x02003340 local
 GX_SetBankForBG kind:function(arm,size=0x290) addr:0x020033f8
 GX_SetBankForOBJ kind:function(arm,size=0x150) addr:0x02003688
 GX_SetBankForBGExtPltt kind:function(arm,size=0x100) addr:0x020037d8
@@ -99,7 +104,7 @@ GX_SetBankForSubBG kind:function(arm,size=0xa8) addr:0x02003e44
 GX_SetBankForSubOBJ kind:function(arm,size=0x70) addr:0x02003eec
 GX_SetBankForSubBGExtPltt kind:function(arm,size=0x80) addr:0x02003f5c
 GX_SetBankForSubOBJExtPltt kind:function(arm,size=0x80) addr:0x02003fdc
-resetBankForX_ kind:function(arm,size=0x34) addr:0x0200405c
+resetBankForX_ kind:function(arm,size=0x34) addr:0x0200405c local
 GX_ResetBankForBG kind:function(arm,size=0x14) addr:0x02004090
 GX_ResetBankForOBJ kind:function(arm,size=0x14) addr:0x020040a4
 GX_ResetBankForBGExtPltt kind:function(arm,size=0x24) addr:0x020040b8
@@ -111,7 +116,7 @@ GX_ResetBankForSubBG kind:function(arm,size=0x14) addr:0x0200413c
 GX_ResetBankForSubOBJ kind:function(arm,size=0x14) addr:0x02004150
 GX_ResetBankForSubBGExtPltt kind:function(arm,size=0x28) addr:0x02004164
 GX_ResetBankForSubOBJExtPltt kind:function(arm,size=0x28) addr:0x0200418c
-disableBankForX_ kind:function(arm,size=0xe0) addr:0x020041b4
+disableBankForX_ kind:function(arm,size=0xe0) addr:0x020041b4 local
 GX_DisableBankForBG kind:function(arm,size=0x14) addr:0x02004294
 GX_DisableBankForOBJ kind:function(arm,size=0x14) addr:0x020042a8
 GX_DisableBankForBGExtPltt kind:function(arm,size=0x24) addr:0x020042bc
@@ -170,7 +175,7 @@ G3X_GetMtxStackLevelPJ kind:function(arm,size=0x30) addr:0x02004ea4
 G3X_SetDisp1DotDepth kind:function(arm,size=0x1c) addr:0x02004ed4
 G3X_GetBoxTestResult kind:function(arm,size=0x2c) addr:0x02004ef0
 G3X_SetHOffset kind:function(arm,size=0x10) addr:0x02004f1c
-GXi_NopClearFifo128_ kind:function(arm,size=0x94) addr:0x02004f2c
+GXi_NopClearFifo128_ kind:function(arm,size=0x94) addr:0x02004f2c local
 G3i_OrthoW_ kind:function(arm,size=0x64) addr:0x02004fc0
 GX_LoadBGPltt kind:function(arm,size=0x54) addr:0x02005024
 GXS_LoadBGPltt kind:function(arm,size=0x58) addr:0x02005078
@@ -293,9 +298,9 @@ OS_YieldThread kind:function(arm,size=0xb8) addr:0x02007230
 OS_SetThreadPriority kind:function(arm,size=0xa8) addr:0x020072e8
 OS_GetThreadPriority kind:function(arm,size=0x8) addr:0x02007390
 OS_Sleep kind:function(arm,size=0xa8) addr:0x02007398
-OSi_SleepAlarmCallback kind:function(arm,size=0x20) addr:0x02007440 local
+OSi_SleepAlarmCallback kind:function(arm,size=0x20) addr:0x02007440
 OS_SetSwitchThreadCallback kind:function(arm,size=0x28) addr:0x02007460
-OSi_IdleThreadProc kind:function(arm,size=0x10) addr:0x02007488 local
+OSi_IdleThreadProc kind:function(arm,size=0x10) addr:0x02007488
 OS_DisableScheduler kind:function(arm,size=0x34) addr:0x02007498
 OS_EnableScheduler kind:function(arm,size=0x34) addr:0x020074cc
 OS_SetThreadDestructor kind:function(arm,size=0x8) addr:0x02007500
@@ -355,7 +360,7 @@ OSi_DisplayExContext kind:function(arm,size=0x7c) addr:0x020083b4
 OSi_SetTimerReserved kind:function(arm,size=0x1c) addr:0x02008430
 OS_InitTick kind:function(arm,size=0x78) addr:0x0200844c
 OS_IsTickAvailable kind:function(arm,size=0x10) addr:0x020084c4
-OSi_CountUpTick kind:function(arm,size=0x68) addr:0x020084d4 local
+OSi_CountUpTick kind:function(arm,size=0x68) addr:0x020084d4
 OS_GetTick kind:function(arm,size=0xa0) addr:0x0200853c
 OS_GetTickLo kind:function(arm,size=0x10) addr:0x020085dc
 OSi_SetTimer kind:function(arm,size=0x8c) addr:0x020085ec local
@@ -378,7 +383,7 @@ OS_GetProcMode kind:function(arm,size=0xc) addr:0x02008ab8
 OS_SpinWait kind:function(arm,size=0xc) addr:0x02008ac4
 OS_WaitVBlankIntr kind:function(arm,size=0x1c) addr:0x02008ad0
 OS_InitReset kind:function(arm,size=0x54) addr:0x02008aec
-OSi_CommonCallback kind:function(arm,size=0x34) addr:0x02008b40 local
+OSi_CommonCallback kind:function(arm,size=0x34) addr:0x02008b40
 OSi_SendToPxi kind:function(arm,size=0x2c) addr:0x02008b74 local
 func_02008ba0 kind:function(arm,size=0xbc) addr:0x02008ba0
 OS_GetMacAddress kind:function(arm,size=0x1c) addr:0x02008c5c
@@ -506,21 +511,21 @@ PXIi_HandlerRecvFifoNotEmpty kind:function(arm,size=0x118) addr:0x0200ba50
 FSi_ReleaseCommand kind:function(arm,size=0x5c) addr:0x0200bb68
 FSi_TranslateCommand kind:function(arm,size=0x190) addr:0x0200bbc4
 FSi_StrNICmp kind:function(arm,size=0x50) addr:0x0200bd54
-FSi_ReadTable kind:function(arm,size=0xc0) addr:0x0200bda4
-FSi_SeekDirDirect kind:function(arm,size=0x34) addr:0x0200be64
-FSi_ReadFileCommand kind:function(arm,size=0x2c) addr:0x0200be98
-FSi_WriteFileCommand kind:function(arm,size=0x2c) addr:0x0200bec4
-FSi_SeekDirCommand kind:function(arm,size=0x98) addr:0x0200bef0
-FSi_ReadDirCommand kind:function(arm,size=0x12c) addr:0x0200bf88
-FSi_FindPathCommand kind:function(arm,size=0x1e4) addr:0x0200c0b4
-FSi_GetPathCommand kind:function(arm,size=0x3ac) addr:0x0200c298
-FSi_OpenFileFastCommand kind:function(arm,size=0x80) addr:0x0200c644
-FSi_OpenFileDirectCommand kind:function(arm,size=0x28) addr:0x0200c6c4
-FSi_CloseFileCommand kind:function(arm,size=0x8) addr:0x0200c6ec
-FSi_GetPackedName kind:function(arm,size=0x58) addr:0x0200c6f4
-FSi_ReadMemCallback kind:function(arm,size=0x1c) addr:0x0200c74c
-FSi_WriteMemCallback kind:function(arm,size=0x20) addr:0x0200c768
-FSi_ReadMemoryCore kind:function(arm,size=0x18) addr:0x0200c788
+FSi_ReadTable kind:function(arm,size=0xc0) addr:0x0200bda4 local
+FSi_SeekDirDirect kind:function(arm,size=0x34) addr:0x0200be64 local
+FSi_ReadFileCommand kind:function(arm,size=0x2c) addr:0x0200be98 local
+FSi_WriteFileCommand kind:function(arm,size=0x2c) addr:0x0200bec4 local
+FSi_SeekDirCommand kind:function(arm,size=0x98) addr:0x0200bef0 local
+FSi_ReadDirCommand kind:function(arm,size=0x12c) addr:0x0200bf88 local
+FSi_FindPathCommand kind:function(arm,size=0x1e4) addr:0x0200c0b4 local
+FSi_GetPathCommand kind:function(arm,size=0x3ac) addr:0x0200c298 local
+FSi_OpenFileFastCommand kind:function(arm,size=0x80) addr:0x0200c644 local
+FSi_OpenFileDirectCommand kind:function(arm,size=0x28) addr:0x0200c6c4 local
+FSi_CloseFileCommand kind:function(arm,size=0x8) addr:0x0200c6ec local
+FSi_GetPackedName kind:function(arm,size=0x58) addr:0x0200c6f4 local
+FSi_ReadMemCallback kind:function(arm,size=0x1c) addr:0x0200c74c local
+FSi_WriteMemCallback kind:function(arm,size=0x20) addr:0x0200c768 local
+FSi_ReadMemoryCore kind:function(arm,size=0x18) addr:0x0200c788 local
 FSi_NextCommand kind:function(arm,size=0x214) addr:0x0200c7a0
 FSi_ExecuteAsyncCommand kind:function(arm,size=0x94) addr:0x0200c9b4
 FSi_ExecuteSyncCommand kind:function(arm,size=0x44) addr:0x0200ca48
@@ -540,7 +545,7 @@ FS_NotifyArchiveAsyncEnd kind:function(arm,size=0x84) addr:0x0200d1e0
 FS_Init kind:function(arm,size=0x28) addr:0x0200d264
 FS_InitFile kind:function(arm,size=0x28) addr:0x0200d28c
 FSi_FindPath kind:function(arm,size=0x144) addr:0x0200d2b4 local
-FSi_ReadFileCore kind:function(arm,size=0x7c) addr:0x0200d3f8
+FSi_ReadFileCore kind:function(arm,size=0x7c) addr:0x0200d3f8 local
 FS_ConvertPathToFileID kind:function(arm,size=0x40) addr:0x0200d474
 FS_OpenFileDirect kind:function(arm,size=0x48) addr:0x0200d4b4
 FS_OpenFileFast kind:function(arm,size=0x70) addr:0x0200d4fc
@@ -552,21 +557,21 @@ FS_ReadFileAsync kind:function(arm,size=0x10) addr:0x0200d6f8
 FS_ReadFile kind:function(arm,size=0x10) addr:0x0200d708
 FS_SeekFile kind:function(arm,size=0x6c) addr:0x0200d718
 FS_ChangeDir kind:function(arm,size=0x58) addr:0x0200d784
-FSi_OnRomReadDone kind:function(arm,size=0x24) addr:0x0200d7dc
-FSi_ReadRomCallback kind:function(arm,size=0x48) addr:0x0200d800
-FSi_WriteDummyCallback kind:function(arm,size=0x8) addr:0x0200d848
-FSi_RomArchiveProc kind:function(arm,size=0x6c) addr:0x0200d850
-FSi_ReadDummyCallback kind:function(arm,size=0x8) addr:0x0200d8bc
-FSi_EmptyArchiveProc kind:function(arm,size=0x8) addr:0x0200d8c4
+FSi_OnRomReadDone kind:function(arm,size=0x24) addr:0x0200d7dc local
+FSi_ReadRomCallback kind:function(arm,size=0x48) addr:0x0200d800 local
+FSi_WriteDummyCallback kind:function(arm,size=0x8) addr:0x0200d848 local
+FSi_RomArchiveProc kind:function(arm,size=0x6c) addr:0x0200d850 local
+FSi_ReadDummyCallback kind:function(arm,size=0x8) addr:0x0200d8bc local
+FSi_EmptyArchiveProc kind:function(arm,size=0x8) addr:0x0200d8c4 local
 FSi_InitRom kind:function(arm,size=0x148) addr:0x0200d8cc
 FS_TryLoadTable kind:function(arm,size=0x20) addr:0x0200da14
-FSi_GetOverlayBinarySize kind:function(arm,size=0x1c) addr:0x0200da34
+FSi_GetOverlayBinarySize kind:function(arm,size=0x1c) addr:0x0200da34 local
 FS_ClearOverlayImage kind:function(arm,size=0x3c) addr:0x0200da50
 FS_GetOverlayFileID kind:function(arm,size=0x28) addr:0x0200da8c
 FSi_LoadOverlayInfoCore kind:function(arm,size=0xf8) addr:0x0200dab4
 FS_LoadOverlayInfo kind:function(arm,size=0xfc) addr:0x0200dbac
 FS_LoadOverlayImage kind:function(arm,size=0x90) addr:0x0200dca8
-FSi_CompareDigest kind:function(arm,size=0x94) addr:0x0200dd38
+FSi_CompareDigest kind:function(arm,size=0x94) addr:0x0200dd38 local
 FS_StartOverlay kind:function(arm,size=0xf4) addr:0x0200ddcc
 FS_EndOverlay kind:function(arm,size=0xf0) addr:0x0200dec0
 FS_UnloadOverlayImage kind:function(arm,size=0x10) addr:0x0200dfb0
@@ -692,7 +697,7 @@ CARDi_OnFifoRecv kind:function(arm,size=0x34) addr:0x02012520
 CARDi_TaskThread kind:function(arm,size=0x50) addr:0x02012554
 CARDi_Request kind:function(arm,size=0x154) addr:0x020125a4
 CARD_InitPulledOutCallback kind:function(arm,size=0x2c) addr:0x020126f8
-CARDi_PulledOutCallback kind:function(arm,size=0x54) addr:0x02012724 local
+CARDi_PulledOutCallback kind:function(arm,size=0x54) addr:0x02012724
 Card_SetPulledOutCallback kind:function(arm,size=0x10) addr:0x02012778
 CARD_IsPulledOut kind:function(arm,size=0x10) addr:0x02012788
 CARD_TerminateForPulledOut kind:function(arm,size=0x8c) addr:0x02012798
@@ -1023,6 +1028,7 @@ _fmul kind:function(arm,size=0x1e0) addr:0x020255cc
 _fsub kind:function(arm,size=0x278) addr:0x020257b8
 _ll_mod kind:function(arm,size=0x1c0) addr:0x02025a30
 .L_02025a40 kind:label(arm) addr:0x02025a40
+_ll_sdiv kind:data(any) addr:0x02025a40
 _ll_udiv kind:function(arm,size=0x48) addr:0x02025bf0
 .L_02025bfc kind:label(arm) addr:0x02025bfc
 _ll_mul kind:function(arm,size=0x20) addr:0x02025c38
@@ -1101,15 +1107,15 @@ FindContainHeap kind:function(arm,size=0x68) addr:0x020287e4 local
 FindListContainHeap kind:function(arm,size=0x28) addr:0x0202884c local
 NNSi_FndInitHeapHead kind:function(arm,size=0x7c) addr:0x02028874
 NNSi_FndFinalizeHeap kind:function(arm,size=0x18) addr:0x020288f0
-GetRegionOfMBlock kind:function(arm,size=0x2c) addr:0x02028908
-RemoveMBlock kind:function(arm,size=0x28) addr:0x02028934
-InsertMBlock kind:function(arm,size=0x30) addr:0x0202895c
-InitMBlock kind:function(arm,size=0x2c) addr:0x0202898c
-InitExpHeap kind:function(arm,size=0x74) addr:0x020289b8
+GetRegionOfMBlock kind:function(arm,size=0x2c) addr:0x02028908 local
+RemoveMBlock kind:function(arm,size=0x28) addr:0x02028934 local
+InsertMBlock kind:function(arm,size=0x30) addr:0x0202895c local
+InitMBlock kind:function(arm,size=0x2c) addr:0x0202898c local
+InitExpHeap kind:function(arm,size=0x74) addr:0x020289b8 local
 AllocUsedBlockFromFreeBlock kind:function(arm,size=0x180) addr:0x02028a2c local
 AllocFromHead kind:function(arm,size=0xb4) addr:0x02028bac local
 AllocFromTail kind:function(arm,size=0xb0) addr:0x02028c60 local
-RecycleRegion kind:function(arm,size=0xf0) addr:0x02028d10
+RecycleRegion kind:function(arm,size=0xf0) addr:0x02028d10 local
 NNS_FndCreateExpHeapEx kind:function(arm,size=0x38) addr:0x02028e00
 NNS_FndDestroyExpHeap kind:function(arm,size=0xc) addr:0x02028e38
 NNS_FndAllocFromExpHeapEx kind:function(arm,size=0x30) addr:0x02028e44
@@ -1135,8 +1141,8 @@ UnPackExtendedData_ kind:function(arm,size=0x10) addr:0x0202930c local
 NNS_G2dGetUnpackedCellBank kind:function(arm,size=0x3c) addr:0x0202931c
 NNS_G2dGetCellDataByIdx kind:function(arm,size=0x28) addr:0x02029358
 NNS_G2dUnpackNCE kind:function(arm,size=0x9c) addr:0x02029380
-func_0202941c kind:function(arm,size=0x3c) addr:0x0202941c
-func_02029458 kind:function(arm,size=0x10) addr:0x02029458
+NNS_G2dGetUnpackedCharacterData kind:function(arm,size=0x3c) addr:0x0202941c
+NNS_G2dUnpackNCG kind:function(arm,size=0x10) addr:0x02029458
 NNS_G2dGetUnpackedPaletteData kind:function(arm,size=0x3c) addr:0x02029468
 NNS_G2dGetUnpackedPaletteCompressInfo kind:function(arm,size=0x3c) addr:0x020294a4
 NNSi_G2dUnpackNCLCmpInfo kind:function(arm,size=0x10) addr:0x020294e0
@@ -1180,7 +1186,7 @@ NNS_G2dSetCellAnimationSequenceNoReset kind:function(arm,size=0x3c) addr:0x02029
 NNS_G2dTickCellAnimation kind:function(arm,size=0x20) addr:0x02029eec
 NNS_G2dSetCellAnimationCurrentFrame kind:function(arm,size=0x20) addr:0x02029f0c
 NNS_G2dRestartCellAnimation kind:function(arm,size=0x20) addr:0x02029f2c
-func_02029f4c kind:function(arm,size=0x8) addr:0x02029f4c
+NNS_G2dSetCellAnimationSpeed kind:function(arm,size=0x8) addr:0x02029f4c
 NNSi_G2dIdentity kind:function(arm,size=0xa0) addr:0x02029f54 local
 NNSi_G2dMCMStoreCurrentMtxToMtxCache kind:function(arm,size=0x144) addr:0x02029ff4 local
 RndCoreCBFuncBeforeCell_ kind:function(arm,size=0x114) addr:0x0202a138 local
@@ -1415,10 +1421,10 @@ texmtxCalc_flagTS_ kind:function(arm,size=0xa4) addr:0x02036d90 local
 texmtxCalc_flagTR_ kind:function(arm,size=0x40) addr:0x02036e34 local
 texmtxCalc_flagTRS_ kind:function(arm,size=0x24) addr:0x02036e74 local
 NNSi_G3dSendTexSRTXsi kind:function(arm,size=0x188) addr:0x02036e98
-func_02037020 kind:function(arm,size=0x8) addr:0x02037020
-func_02037028 kind:function(arm,size=0x8) addr:0x02037028
-func_02037030 kind:function(arm,size=0x8) addr:0x02037030
-func_02037038 kind:function(arm,size=0x8) addr:0x02037038
+AllocTexVram_ kind:function(arm,size=0x8) addr:0x02037020 local
+FreeTexVram_ kind:function(arm,size=0x8) addr:0x02037028 local
+AllocPlttVram_ kind:function(arm,size=0x8) addr:0x02037030 local
+FreePlttVram_ kind:function(arm,size=0x8) addr:0x02037038 local
 GetNextIndex_ kind:function(arm,size=0x20) addr:0x02037040 local
 IsVramTransferTaskQueueFull_ kind:function(arm,size=0x18) addr:0x02037060 local
 IsVramTransferTaskQueueEmpty_ kind:function(arm,size=0x14) addr:0x02037078 local
@@ -2936,7 +2942,7 @@ func_02060a48 kind:function(thumb,size=0x28) addr:0x02060a48
 func_02060a70 kind:function(thumb,size=0x178) addr:0x02060a70
 func_02060be8 kind:function(thumb,size=0x2c) addr:0x02060be8
 func_02060c14 kind:function(thumb,size=0x9f0) addr:0x02060c14
-.L_02061598 kind:label(thumb) addr:0x02061598 local
+.L_02061598 kind:label(thumb) addr:0x02061598
 func_02061604 kind:function(thumb,size=0x2c) addr:0x02061604
 func_02061630 kind:function(thumb,size=0x54) addr:0x02061630
 func_02061684 kind:function(thumb,size=0x30) addr:0x02061684
@@ -3474,7 +3480,7 @@ func_020770ac kind:function(thumb,size=0x158) addr:0x020770ac
 func_02077204 kind:function(thumb,size=0x34) addr:0x02077204
 func_02077238 kind:function(thumb,size=0x10b0) addr:0x02077238
 .L_020772b4 kind:label(thumb) addr:0x020772b4
-.L_02077b8a kind:label(thumb) addr:0x02077b8a local
+.L_02077b8a kind:label(thumb) addr:0x02077b8a
 func_020782e8 kind:function(thumb,size=0x90) addr:0x020782e8
 func_02078378 kind:function(thumb,size=0x298) addr:0x02078378
 func_02078610 kind:function(thumb,size=0x25c) addr:0x02078610
@@ -5220,7 +5226,7 @@ func_020a9110 kind:function(thumb,size=0x7c) addr:0x020a9110
 func_020a918c kind:function(thumb,size=0x4e0) addr:0x020a918c
 func_020a966c kind:function(thumb,size=0x5c) addr:0x020a966c
 func_020a96c8 kind:function(thumb,size=0x10e4) addr:0x020a96c8
-.L_020aa786 kind:label(thumb) addr:0x020aa786 local
+.L_020aa786 kind:label(thumb) addr:0x020aa786
 func_020aa7ac kind:function(thumb,size=0x80) addr:0x020aa7ac
 func_020aa82c kind:function(thumb,size=0x38) addr:0x020aa82c
 func_020aa864 kind:function(thumb,size=0x18) addr:0x020aa864
@@ -5273,54 +5279,57 @@ func_020ae228 kind:function(thumb,size=0x14) addr:0x020ae228
 __sinit_020ae23c kind:function(thumb,size=0x20) addr:0x020ae23c
 __sinit_020ae25c kind:function(thumb,size=0x20) addr:0x020ae25c
 FX_SinCosTable_ kind:data(any) addr:0x020ae27c
-data_020ae2bc kind:data(any) addr:0x020ae2bc
-data_020ae77c kind:data(any) addr:0x020ae77c
-data_020aef7c kind:data(any) addr:0x020aef7c
-data_020b0309 kind:data(any) addr:0x020b0309
-data_020b227c kind:data(any) addr:0x020b227c
-sTexPlttStartAddrTable kind:data(any) addr:0x020b2380
-sTexStartAddrTable kind:data(any) addr:0x020b2390
-data_020b2392 kind:data(any) addr:0x020b2392
-data_020b2394 kind:data(any) addr:0x020b2394
+FX_AtanIdxTable_ kind:data(any) addr:0x020b227c
+sTexPlttStartAddrTable kind:data(any) addr:0x020b2380 local
+sTexStartAddrTable kind:data(any) addr:0x020b2390 local
+SNDi_DecibelSquareTable kind:data(any) addr:0x020b23f0
 SNDi_DecibelTable kind:data(any) addr:0x020b24f0
-data_020b2bf0 kind:data(any) addr:0x020b2bf0
+PitchTable kind:data(any) addr:0x020b25f0 local
+VolumeTable kind:data(any) addr:0x020b2bf0 local
 fsi_default_command kind:data(any) addr:0x020b2ec4
-data_020b2ee8 kind:data(any) addr:0x020b2ee8
+fsi_def_digest_key kind:data(any) addr:0x020b2ee8 local
 data_020b2f28 kind:data(any) addr:0x020b2f28
 MBi_defaultLoadSegList kind:data(any) addr:0x020b2f7c
-data_020b2f88 kind:data(any) addr:0x020b2f88
+mbi_seg_header_default kind:data(any) addr:0x020b2f88 local
 __lower_mapC kind:data(any) addr:0x020b2fa0
 __upper_mapC kind:data(any) addr:0x020b3020
 __ctype_mapC kind:data(any) addr:0x020b30a0
-model kind:data(any) addr:0x020b31a0 local
-model kind:data(any) addr:0x020b31a5 local
+model_020b31a0 kind:data(any) addr:0x020b31a0
+model_020b31a5 kind:data(any) addr:0x020b31a5
 dp_h kind:data(any) addr:0x020b31b0
 bp kind:data(any) addr:0x020b31c0
 dp_l kind:data(any) addr:0x020b31d0
 NNSi_objSizeHTbl kind:data(any) addr:0x020b31e0
 NNSi_objSizeWTbl kind:data(any) addr:0x020b31f8
-cvtTbl kind:data(any) addr:0x020b3210
-pltFmtTbl kind:data(any) addr:0x020b3224
-texSize_ kind:data(any) addr:0x020b322c
-gxTexSizeSTbl kind:data(any) addr:0x020b324c
-gxTexSizeTTbl kind:data(any) addr:0x020b327c
-mtxIdentity_ kind:data(any) addr:0x020b32b4
-VTABLE_BG kind:data(any) addr:0x020b32e4
-VTABLE_OBJ1D kind:data(any) addr:0x020b32f0
-objs kind:data(any) addr:0x020b32fc
-shape kind:data(any) addr:0x020b331c
-matColorMask_ kind:data(any) addr:0x020b335c
-pivotUtil_ kind:data(any) addr:0x020b337c
-data_020b337d kind:data(any) addr:0x020b337d
-data_020b337e kind:data(any) addr:0x020b337e
-data_020b337f kind:data(any) addr:0x020b337f
+cvtTbl$8473 kind:data(any) addr:0x020b3210 local
+size$9085 kind:data(any) addr:0x020b321c local
+size$9046 kind:data(any) addr:0x020b3220 local
+pltFmtTbl$8978 kind:data(any) addr:0x020b3224 local
+texSize_$8885 kind:data(any) addr:0x020b322c local
+gxTexSizeSTbl kind:data(any) addr:0x020b324c local
+gxTexSizeTTbl kind:data(any) addr:0x020b327c local
+posZ$9256 kind:data(any) addr:0x020b32ac local
+posZ$9438 kind:data(any) addr:0x020b32ae local
+posZ$9428 kind:data(any) addr:0x020b32b0 local
+posZ$9251 kind:data(any) addr:0x020b32b2 local
+mtxIdentity_ kind:data(any) addr:0x020b32b4 local
+fullbits$9455 kind:data(any) addr:0x020b32cc local
+fullbits$8827 kind:data(any) addr:0x020b32d0 local
+fullbits$9394 kind:data(any) addr:0x020b32d4 local
+VTABLE_OBJ2DRECT kind:data(any) addr:0x020b32d8 local
+VTABLE_BG kind:data(any) addr:0x020b32e4 local
+VTABLE_OBJ1D kind:data(any) addr:0x020b32f0 local
+objs$8796 kind:data(any) addr:0x020b32fc local
+shape$8852 kind:data(any) addr:0x020b331c local
+matColorMask_$9819 kind:data(any) addr:0x020b335c local
+pivotUtil_$9924 kind:data(any) addr:0x020b337c local
 data_020b33a0 kind:data(any) addr:0x020b33a0
 data_020b33a1 kind:data(any) addr:0x020b33a1
 data_020b33a2 kind:data(any) addr:0x020b33a2
 data_020b33a3 kind:data(any) addr:0x020b33a3
-transFunc kind:data(any) addr:0x020b33c4
-cAdpcmIndexTable kind:data(any) addr:0x020b3454
-cAdpcmStepSizeTable kind:data(any) addr:0x020b3464
+transFunc$8481 kind:data(any) addr:0x020b33c4 local
+cAdpcmIndexTable kind:data(any) addr:0x020b3454 local
+cAdpcmStepSizeTable kind:data(any) addr:0x020b3464 local
 data_020b3518 kind:data(any) addr:0x020b3518
 data_020b3542 kind:data(any) addr:0x020b3542
 data_020b3574 kind:data(any) addr:0x020b3574
@@ -6001,13 +6010,14 @@ data_020badc6 kind:data(any) addr:0x020badc6
 data_020badd4 kind:data(any) addr:0x020badd4
 .p__sinit_020ae23c kind:data(word) addr:0x020bade8
 .p__sinit_020ae25c kind:data(word) addr:0x020badec
-sIsDispOn kind:data(any) addr:0x020bae00
+sIsDispOn kind:data(any) addr:0x020bae00 local
 GXi_DmaId kind:data(any) addr:0x020bae04
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x020bae08
 data_020bae18 kind:data(any) addr:0x020bae18
-data_020bae1c kind:data(any) addr:0x020bae1c
-data_020bae20 kind:data(any) addr:0x020bae20
-data_020bae24 kind:data(any) addr:0x020bae24
+@8975 kind:data(any) addr:0x020bae1c local
+@8425 kind:data(any) addr:0x020bae20 local
+fsi_digest_key_ptr kind:data(any) addr:0x020bae24 local
+fsi_digest_key_len kind:data(any) addr:0x020bae28 local
 data_020bae2c kind:data(any) addr:0x020bae2c
 data_020bae30 kind:data(any) addr:0x020bae30
 data_020baef0 kind:data(any) addr:0x020baef0
@@ -6022,12 +6032,17 @@ data_020bb08c kind:data(any) addr:0x020bb08c
 data_020bb0c8 kind:data(any) addr:0x020bb0c8
 data_020bb10c kind:data(any) addr:0x020bb10c
 cardi_rom_header_addr kind:data(any) addr:0x020bb140
-tgid_bak kind:data(any) addr:0x020bb144
-prev_fid kind:data(any) addr:0x020bb148
-mbi_seg_header kind:data(any) addr:0x020bb14c
-data_020bb150 kind:data(any) addr:0x020bb150
-mbi_life_frame kind:data(any) addr:0x020bb154
-data_020bb164 kind:data(any) addr:0x020bb164
+tgid_bak$8413 kind:data(any) addr:0x020bb144 local
+prev_fid$8647 kind:data(any) addr:0x020bb148 local
+mbi_seg_header kind:data(any) addr:0x020bb14c local
+@8957 kind:data(any) addr:0x020bb150 local
+mbi_life_frame kind:data(any) addr:0x020bb154 local
+mbi_life_cam kind:data(any) addr:0x020bb156 local
+mbi_life_mp kind:data(any) addr:0x020bb158 local
+mbi_life_table_no kind:data(any) addr:0x020bb15a local
+game$8657 kind:data(any) addr:0x020bb15c local
+mbi_power_save_mode kind:data(any) addr:0x020bb160 local
+@8658 kind:data(any) addr:0x020bb164 local
 data_020bb178 kind:data(any) addr:0x020bb178
 data_020c0205 kind:data(any) addr:0x020c0205
 data_020c0206 kind:data(any) addr:0x020c0206
@@ -6098,9 +6113,10 @@ _ZTSN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020c1074
 _ZTSN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020c1098
 _ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020c10c0
 data_020c10e8 kind:data(any) addr:0x020c10e8
-firstSRTransformedMtxIdx_ kind:data(any) addr:0x020c10f0
-mtxI_ kind:data(any) addr:0x020c10f8
-zOffsetStep_ kind:data(any) addr:0x020c1110
+firstSRTransformedMtxIdx_ kind:data(any) addr:0x020c10f0 local
+currenVramTransferHandle_ kind:data(any) addr:0x020c10f4 local
+mtxI_ kind:data(any) addr:0x020c10f8 local
+zOffsetStep_ kind:data(any) addr:0x020c1110 local
 NNS_G3dAnmFmtNum kind:data(any) addr:0x020c1114
 NNS_G3dFuncAnmVisNsBvaDefault kind:data(any) addr:0x020c1118
 data_020c111c kind:data(any) addr:0x020c111c
@@ -6115,29 +6131,20 @@ data_020c113c kind:data(any) addr:0x020c113c
 NNS_G3dSendJointSRT_FuncArray kind:data(any) addr:0x020c1188
 NNS_G3dGetJointScale_FuncArray kind:data(any) addr:0x020c1194
 NNS_G3dSendTexSRT_FuncArray kind:data(any) addr:0x020c11a0
-cmd kind:data(any) addr:0x020c11b0
-data_020c11b4 kind:data(any) addr:0x020c11b4
-data_020c11bc kind:data(any) addr:0x020c11bc
+cmd$10232 kind:data(any) addr:0x020c11b0 local
+cmd$10191 kind:data(any) addr:0x020c11b8 local
 NNS_G3dFuncSbcMatTable kind:data(any) addr:0x020c11c0
 NNS_G3dFuncSbcShpTable kind:data(any) addr:0x020c11d0
-mtx kind:data(any) addr:0x020c11e0
-bbcmd1 kind:data(any) addr:0x020c1220 local
-data_020c1224 kind:data(any) addr:0x020c1224
-data_020c122c kind:data(any) addr:0x020c122c
-data_020c1250 kind:data(any) addr:0x020c1250
-data_020c125c kind:data(any) addr:0x020c125c
-bbcmd1 kind:data(any) addr:0x020c1268 local
-data_020c126c kind:data(any) addr:0x020c126c
-data_020c1274 kind:data(any) addr:0x020c1274
-data_020c1298 kind:data(any) addr:0x020c1298
-data_020c12a4 kind:data(any) addr:0x020c12a4
+mtx$10237 kind:data(any) addr:0x020c11e0 local
+bbcmd1$9998 kind:data(any) addr:0x020c1220 local
+bbcmd1$10059 kind:data(any) addr:0x020c1268 local
 NNS_G3dFuncSbcTable kind:data(any) addr:0x020c12b0
-data_020c1330 kind:data(any) addr:0x020c1330
-data_020c1350 kind:data(any) addr:0x020c1350
-data_020c1370 kind:data(any) addr:0x020c1370
-data_020c1390 kind:data(any) addr:0x020c1390
+calcTexMtx_ kind:data(any) addr:0x020c1330 local
+calcTexMtx_ kind:data(any) addr:0x020c1350 local
+calcTexMtx_ kind:data(any) addr:0x020c1370 local
+NNS_GfdDefaultFuncAllocTexVram kind:data(any) addr:0x020c1390
 NNS_GfdDefaultFuncFreeTexVram kind:data(any) addr:0x020c1394
-data_020c1398 kind:data(any) addr:0x020c1398
+NNS_GfdDefaultFuncAllocPlttVram kind:data(any) addr:0x020c1398
 NNS_GfdDefaultFuncFreePlttVram kind:data(any) addr:0x020c139c
 data_020c13a0 kind:data(any) addr:0x020c13a0
 data_020c13ac kind:data(any) addr:0x020c13ac
@@ -7390,24 +7397,26 @@ _ZTI8cG2DFileI17NNSG2dPaletteDataLm1313033298EE kind:data(any) addr:0x020c99a8
 _ZTV8cG2DFileI17NNSG2dPaletteDataLm1313033298EE kind:data(any) addr:0x020c99b4
 _ZTS8cG2DFileI17NNSG2dPaletteDataLm1313033298EE kind:data(any) addr:0x020c99d0
 _ZTV7cAction kind:data(any) addr:0x020c99fc
-data_020c9af4 kind:data(any) addr:0x020c9af4
-sDispMode kind:bss addr:0x020c9b00
+SDK_OVERLAY_DIGEST kind:data(any) addr:0x020c9af4
+SDK_OVERLAY_DIGEST_END kind:data(any) addr:0x020c9af4
+sDispMode kind:bss addr:0x020c9b00 local
 GXi_VRamLockId kind:bss addr:0x020c9b02
 gGXState kind:bss addr:0x020c9b04
-data_020c9b06 kind:bss addr:0x020c9b06
-data_020c9b08 kind:bss addr:0x020c9b08
-data_020c9b0a kind:bss addr:0x020c9b0a
-data_020c9b0c kind:bss addr:0x020c9b0c
-data_020c9b0e kind:bss addr:0x020c9b0e
-data_020c9b10 kind:bss addr:0x020c9b10
-data_020c9b12 kind:bss addr:0x020c9b12
-data_020c9b14 kind:bss addr:0x020c9b14
-data_020c9b16 kind:bss addr:0x020c9b16
-data_020c9b18 kind:bss addr:0x020c9b18
-data_020c9b1a kind:bss addr:0x020c9b1a
-data_020c9b1c kind:bss addr:0x020c9b1c
-sSubBGExtPltt kind:bss addr:0x020c9b20
-sClrImg kind:bss addr:0x020c9b3c
+sSubBGExtPltt kind:bss addr:0x020c9b20 local
+sOBJExtPlttLCDCBlk kind:bss addr:0x020c9b24 local
+sOBJExtPltt kind:bss addr:0x020c9b28 local
+sBGExtPlttLCDCOffset kind:bss addr:0x020c9b2c local
+sBGExtPlttLCDCBlk kind:bss addr:0x020c9b30 local
+sBGExtPltt kind:bss addr:0x020c9b34 local
+sSubOBJExtPltt kind:bss addr:0x020c9b38 local
+sClrImg kind:bss addr:0x020c9b3c local
+sTexLCDCBlk1 kind:bss addr:0x020c9b40 local
+sTexPlttLCDCBlk kind:bss addr:0x020c9b44 local
+sTexPltt kind:bss addr:0x020c9b48 local
+sClrImgLCDCBlk kind:bss addr:0x020c9b4c local
+sTex kind:bss addr:0x020c9b50 local
+sTexLCDCBlk2 kind:bss addr:0x020c9b54 local
+sSzTexBlk1 kind:bss addr:0x020c9b58 local
 OSi_IrqCallbackInfo kind:bss addr:0x020c9b5c
 data_020c9b60 kind:bss addr:0x020c9b60
 data_020c9b64 kind:bss addr:0x020c9b64
@@ -7435,39 +7444,47 @@ OSi_UseVAlarm kind:bss addr:0x020c9f34
 OSi_IsResetOccurred kind:bss addr:0x020c9f48
 OSi_vramExclusive kind:bss addr:0x020c9f4c
 OSi_vramLockId kind:bss addr:0x020c9f50
-MIi_GXDmaParams kind:bss addr:0x020c9f64
-data_020c9f84 kind:bss addr:0x020c9f84
-sSndMutex kind:bss addr:0x020c9f88
-data_020c9fa0 kind:bss addr:0x020c9fa0
-sWaitingCommandListQueue kind:bss addr:0x020c9fc4
-sSharedWork kind:bss addr:0x020ca000
-data_020ca120 kind:bss addr:0x020ca120
-data_020ca138 kind:bss addr:0x020ca138
-sCommandArray kind:bss addr:0x020ca280
-data_020cafa0 kind:bss addr:0x020cafa0
-data_020cba68 kind:bss addr:0x020cba68
-sCallbackTable kind:bss addr:0x020cba80
+MIi_GXDmaParams kind:bss addr:0x020c9f64 local
+initialized$8241 kind:bss addr:0x020c9f84 local
+sSndMutex kind:bss addr:0x020c9f88 local
+sFreeList kind:bss addr:0x020c9fa0 local
+sFinishedTag kind:bss addr:0x020c9fa4 local
+sReserveList kind:bss addr:0x020c9fa8 local
+sReserveListEnd kind:bss addr:0x020c9fac local
+sFreeListEnd kind:bss addr:0x020c9fb0 local
+sWaitingCommandListQueueRead kind:bss addr:0x020c9fb4 local
+sWaitingCommandListQueueWrite kind:bss addr:0x020c9fb8 local
+sWaitingCommandListCount kind:bss addr:0x020c9fbc local
+sCurrentTag kind:bss addr:0x020c9fc0 local
+sWaitingCommandListQueue kind:bss addr:0x020c9fc4 local
+sSharedWork kind:bss addr:0x020ca000 local
+sCommandArray kind:bss addr:0x020ca280 local
+sCallbackTable kind:bss addr:0x020cba80 local
 SNDi_SharedWork kind:bss addr:0x020cbae0
-FifoCtrlInit kind:bss addr:0x020cbae4
-FifoRecvCallbackTable kind:bss addr:0x020cbae8
-arc_list kind:bss addr:0x020cbb68
+FifoCtrlInit kind:bss addr:0x020cbae4 local
+FifoRecvCallbackTable kind:bss addr:0x020cbae8 local
+arc_list kind:bss addr:0x020cbb68 local
 current_dir_pos kind:bss addr:0x020cbb6c
-is_init kind:bss addr:0x020cbb78
+is_init kind:bss addr:0x020cbb78 local
 fsi_card_lock_id kind:bss addr:0x020cbb7c
+fsi_default_dma_no kind:bss addr:0x020cbb80 local
 fsi_ovt9 kind:bss addr:0x020cbb84
 fsi_ovt7 kind:bss addr:0x020cbb8c
 fsi_arc_rom kind:bss addr:0x020cbb94
-initial kind:bss addr:0x020cbbf0
-data_020cbc0c kind:bss addr:0x020cbc0c
+initial$8506 kind:bss addr:0x020cbbf0 local
+tpState kind:bss addr:0x020cbbf4 local
 data_020cbc2c kind:bss addr:0x020cbc2c
 PMi_PostSleepCallbackList kind:bss addr:0x020cbc40
 PMi_PreSleepCallbackList kind:bss addr:0x020cbc44
 data_020cbc48 kind:bss addr:0x020cbc48
-rtcInitialized kind:bss addr:0x020cbc58
-rtcWork kind:bss addr:0x020cbc64
-CARDi_EnableFlag kind:bss addr:0x020cbca0
-cardi_arg kind:bss addr:0x020cbcc0
+rtcInitialized kind:bss addr:0x020cbc58 local
+rtcTickInitialized kind:bss addr:0x020cbc5a local
+rtcInitialTotalTicks kind:bss addr:0x020cbc5c local
+rtcWork kind:bss addr:0x020cbc64 local
+CARDi_EnableFlag kind:bss addr:0x020cbca0 local
+cardi_arg kind:bss addr:0x020cbcc0 local
 cardi_common kind:bss addr:0x020cbd20
+cardi_thread_stack kind:bss addr:0x020cbf40 local
 cardi_rom_base kind:bss addr:0x020cc340
 rom_stat kind:bss addr:0x020cc360
 CARDi_IsPulledOutFlag kind:bss addr:0x020cc580
@@ -7478,33 +7495,42 @@ data_020cc5f0 kind:bss addr:0x020cc5f0
 data_020cc604 kind:bss addr:0x020cc604
 data_020cc614 kind:bss addr:0x020cc614
 data_020cc640 kind:bss addr:0x020cc640
-tmpUserGameInfoBuf kind:bss addr:0x020cd040
-any_recv_bitmap kind:bss addr:0x020cd0c0
-update kind:bss addr:0x020cd0c4
-sUnlockFunc kind:bss addr:0x020cd0e0
-bsendBuff kind:bss addr:0x020cd120
-data_020cd128 kind:bss addr:0x020cd128
-data_020cd12e kind:bss addr:0x020cd12e
-data_020cd130 kind:bss addr:0x020cd130
-data_020cd188 kind:bss addr:0x020cd188
-data_020cff01 kind:bss addr:0x020cff01
-data_020d0306 kind:bss addr:0x020d0306
-data_020d0307 kind:bss addr:0x020d0307
-data_020d030a kind:bss addr:0x020d030a
-data_020d040a kind:bss addr:0x020d040a
-WM_DMA_NO kind:bss addr:0x020d2b80
+tmpUserGameInfoBuf kind:bss addr:0x020cd040 local
+any_recv_bitmap kind:bss addr:0x020cd0c0 local
+update$8475 kind:bss addr:0x020cd0c4 local
+sUnlockFunc kind:bss addr:0x020cd0e0 local
+sLockFunc kind:bss addr:0x020cd0e4 local
+brecvBuffp kind:bss addr:0x020cd0e8 local
+mbrsp kind:bss addr:0x020cd0ec local
+sSendVolatCallbackTimming kind:bss addr:0x020cd0f0 local
+sSendVolatCallback kind:bss addr:0x020cd0f4 local
+mbss kind:bss addr:0x020cd0f8 local
+bsendBuff kind:bss addr:0x020cd120 local
+bssDescbuf kind:bss addr:0x020cd1a0 local
+mbrs kind:bss addr:0x020cd260 local
+WM_DMA_NO kind:bss addr:0x020d2b80 local
+wmBuf kind:bss addr:0x020d2b84 local
+p_mbi_param kind:bss addr:0x020d2b88 local
 mbc kind:bss addr:0x020d2b8c
-scanParam kind:bss addr:0x020d2ba0
-mbi_task_work kind:bss addr:0x020d2bc0
-req_data_piece_idx kind:bss addr:0x020d2bc4
-CTRDGi_EnableFlag kind:bss addr:0x020d2bd8
+scanParam kind:bss addr:0x020d2ba0 local
+mbi_task_work kind:bss addr:0x020d2bc0 local
+req_data_piece_idx kind:bss addr:0x020d2bc4 local
+req_buf kind:bss addr:0x020d2bc8 local
+req_data_piece kind:bss addr:0x020d2bcc local
+CTRDGi_EnableFlag kind:bss addr:0x020d2bd8 local
 CTRDGi_Work kind:bss addr:0x020d2bdc
-isInitialized kind:bss addr:0x020d2be0
-headerBuf kind:bss addr:0x020d2c00
-data_020d2c04 kind:bss addr:0x020d2c04
-CTRDGTaskList kind:bss addr:0x020d2cc0
-ctrdgi_task_work kind:bss addr:0x020d2da8
-ctrdgi_task_list kind:bss addr:0x020d2dac
+isInitialized$8263 kind:bss addr:0x020d2be0 local
+CTRDGi_Lock kind:bss addr:0x020d2be4 local
+isInitialized$8251 kind:bss addr:0x020d2be8 local
+ctrdg_already_pullout kind:bss addr:0x020d2bec local
+skipCheck kind:bss addr:0x020d2bf0 local
+isCartridgePullOut kind:bss addr:0x020d2bf4 local
+CTRDG_UserCallback kind:bss addr:0x020d2bf8
+headerBuf kind:bss addr:0x020d2c00 local
+CTRDGTaskList$8259 kind:bss addr:0x020d2cc0 local
+ctrdgi_task_work kind:bss addr:0x020d2da8 local
+ctrdgi_task_list kind:bss addr:0x020d2dac local
+ctrdg_task_stack kind:bss addr:0x020d2dd0
 __console_exit kind:bss addr:0x020d31d0
 __atexit_funcs kind:bss addr:0x020d31e0
 __cs_id kind:bss addr:0x020d32e0
@@ -7517,81 +7543,71 @@ data_020d3600 kind:bss addr:0x020d3600
 errno kind:bss addr:0x020d3700
 signal_funcs kind:bss addr:0x020d3704
 __global_destructor_chain kind:bss addr:0x020d3720
-sRootListInitialized kind:bss addr:0x020d3724
-sRootList kind:bss addr:0x020d3728
-currentMtxCachePos_ kind:bss addr:0x020d3734
-fxZStack_ kind:bss addr:0x020d3744
-mtxStateStack_ kind:bss addr:0x020d37c4
-data_020d37c8 kind:bss addr:0x020d37c8
-mtxStack_ kind:bss addr:0x020d38c4
-data_020d38d4 kind:bss addr:0x020d38d4
-data_020d38d8 kind:bss addr:0x020d38d8
-mtxStackFor2DHW_ kind:bss addr:0x020d3bc4
-mtxCacheBuffer_ kind:bss addr:0x020d3ec4
-data_020d4234 kind:bss addr:0x020d4234
-mcRenderState_ kind:bss addr:0x020d42c4
-data_020d42c8 kind:bss addr:0x020d42c8
+sRootListInitialized kind:bss addr:0x020d3724 local
+sRootList kind:bss addr:0x020d3728 local
+currentMtxCachePos_ kind:bss addr:0x020d3734 local
+groupID_ kind:bss addr:0x020d3736 local
+bDonotUseSRTransform kind:bss addr:0x020d3738 local
+pCurrentInstance_ kind:bss addr:0x020d373c local
+stackPos_ kind:bss addr:0x020d3740 local
+fxZStack_ kind:bss addr:0x020d3744 local
+mtxStateStack_ kind:bss addr:0x020d37c4 local
+mtxStack_ kind:bss addr:0x020d38c4 local
+mtxStackFor2DHW_ kind:bss addr:0x020d3bc4 local
+mtxCacheBuffer_ kind:bss addr:0x020d3ec4 local
+mcRenderState_ kind:bss addr:0x020d42c4 local
 s_pTaskRegisterFunc kind:bss addr:0x020d46cc
-s_pUVFlipCorrectFunc kind:bss addr:0x020d46d8
-pTheInstance_ kind:bss addr:0x020d46f4
+s_numCellState kind:bss addr:0x020d46d0 local
+s_pCellStateArray kind:bss addr:0x020d46d4 local
+s_pUVFlipCorrectFunc kind:bss addr:0x020d46d8 local
+zOffset_ kind:bss addr:0x020d46dc local
+bAutoZOffsetAdd_ kind:bss addr:0x020d46e0 local
+softwareSpreiteParamCache_ kind:bss addr:0x020d46e4 local
+pTheInstance_ kind:bss addr:0x020d46f4 local
 NNS_G3dGlb kind:bss addr:0x020d46f8
-data_020d46fc kind:bss addr:0x020d46fc
-data_020d4700 kind:bss addr:0x020d4700
-data_020d4744 kind:bss addr:0x020d4744
-data_020d4774 kind:bss addr:0x020d4774
-data_020d4778 kind:bss addr:0x020d4778
-data_020d47a0 kind:bss addr:0x020d47a0
-data_020d47b4 kind:bss addr:0x020d47b4
-data_020d47d8 kind:bss addr:0x020d47d8
-data_020d47f8 kind:bss addr:0x020d47f8
-data_020d4828 kind:bss addr:0x020d4828
-data_020d4858 kind:bss addr:0x020d4858
-data_020d48b8 kind:bss addr:0x020d48b8
-data_020d48f8 kind:bss addr:0x020d48f8
-data_020d4938 kind:bss addr:0x020d4938
-data_020d4950 kind:bss addr:0x020d4950
 NNS_G3dRS kind:bss addr:0x020d495c
 NNS_G3dRSOnGlb kind:bss addr:0x020d4960
-data_020d5760 kind:bss addr:0x020d5760
-data_020d5764 kind:bss addr:0x020d5764
-data_020d5768 kind:bss addr:0x020d5768
-data_020d576c kind:bss addr:0x020d576c
-data_020d5770 kind:bss addr:0x020d5770
-data_020d5774 kind:bss addr:0x020d5774
-data_020d5d60 kind:bss addr:0x020d5d60
-data_020d5da0 kind:bss addr:0x020d5da0
-NNS_G3dGeBuffer kind:bss addr:0x020d7660
-NNS_G3dFlagGXDmaAsync kind:bss addr:0x020d7664
-s_VramTransferManager kind:bss addr:0x020d766c
-sCurDriverInfo kind:bss addr:0x020d7680
-sPreSleepCallback kind:bss addr:0x020d7690
-sPostSleepCallback kind:bss addr:0x020d769c
-sCaptureLock kind:bss addr:0x020d9a80
-data_020d9a8c kind:bss addr:0x020d9a8c
-sPrioList kind:bss addr:0x020d9a98
-sSeqPlayer kind:bss addr:0x020d9aa4
-sPlayer kind:bss addr:0x020d9ee4
-data_020d9efc kind:bss addr:0x020d9efc
-data_020d9f00 kind:bss addr:0x020d9f00
-data_020d9f04 kind:bss addr:0x020d9f04
-bInitialized kind:bss addr:0x020da364
-sStrmList kind:bss addr:0x020da368
-buffer kind:bss addr:0x020da374 local
-sStrmChannel kind:bss addr:0x020da3b4
-sIsThreadCreated kind:bss addr:0x020da434
-sMesgQ kind:bss addr:0x020da43c
-sCapParam kind:bss addr:0x020da47c
-sCurrent kind:bss addr:0x020daa30
-waveArcHeader kind:bss addr:0x020daa34
-initialized kind:bss addr:0x020daa70
-sFreeCommandList kind:bss addr:0x020daa7c
-sDecodeBufferMutex kind:bss addr:0x020daa88
-sLoadCommandBuffer kind:bss addr:0x020daaa0
-sStrmThread kind:bss addr:0x020dac20
-data_020db0e8 kind:bss addr:0x020db0e8
-data_020db100 kind:bss addr:0x020db100
-sStrmPlayer kind:bss addr:0x020db10c
-sDecodeBufferArea kind:bss addr:0x020db6e0
+NNS_G3dGeBuffer kind:bss addr:0x020d7660 local
+NNS_G3dFlagGXDmaAsync kind:bss addr:0x020d7664 local
+NNS_G3dFlagUseFastDma kind:bss addr:0x020d7668 local
+s_VramTransferManager kind:bss addr:0x020d766c local
+sCurDriverInfo kind:bss addr:0x020d7680 local
+sDriverInfoFirstFlag kind:bss addr:0x020d7684 local
+sDriverInfoCommandTag kind:bss addr:0x020d7688 local
+initialized$8680 kind:bss addr:0x020d768c local
+sPreSleepCallback kind:bss addr:0x020d7690 local
+sPostSleepCallback kind:bss addr:0x020d769c local
+sDriverInfo kind:bss addr:0x020d76c0 local
+sCaptureLock kind:bss addr:0x020d9a80 local
+sAlarmLock kind:bss addr:0x020d9a84 local
+sChannelLock kind:bss addr:0x020d9a88 local
+sFreeList kind:bss addr:0x020d9a8c local
+sPrioList kind:bss addr:0x020d9a98 local
+sSeqPlayer kind:bss addr:0x020d9aa4 local
+sPlayer kind:bss addr:0x020d9ee4 local
+bInitialized$8308 kind:bss addr:0x020da364 local
+sStrmList kind:bss addr:0x020da368 local
+buffer$8424 kind:bss addr:0x020da374 local
+sStrmChannel kind:bss addr:0x020da3b4 local
+sIsThreadCreated kind:bss addr:0x020da434 local
+sCurEffectInfo kind:bss addr:0x020da438 local
+sMesgQ kind:bss addr:0x020da43c local
+sMesgBuf kind:bss addr:0x020da45c local
+sCapParam kind:bss addr:0x020da47c local
+sEffectInfoBuffer kind:bss addr:0x020da4d0 local
+sThread kind:bss addr:0x020da570 local
+sThreadStack kind:bss addr:0x020da630 local
+sCurrent kind:bss addr:0x020daa30 local
+waveArcHeader$8761 kind:bss addr:0x020daa34 local
+initialized$8643 kind:bss addr:0x020daa70 local
+sPrepareThread kind:bss addr:0x020daa74 local
+sDecodeBuffer kind:bss addr:0x020daa78 local
+sFreeCommandList kind:bss addr:0x020daa7c local
+sDecodeBufferMutex kind:bss addr:0x020daa88 local
+sLoadCommandBuffer kind:bss addr:0x020daaa0 local
+sStrmThread kind:bss addr:0x020dac20 local
+sStrmPlayer kind:bss addr:0x020db10c local
+sDecodeBufferArea kind:bss addr:0x020db6e0 local
 data_020db8e0 kind:bss addr:0x020db8e0
 data_020db8f0 kind:bss addr:0x020db8f0
 data_020db8f4 kind:bss addr:0x020db8f4

@@ -4,6 +4,7 @@ from pathlib import Path
 from get_platform import get_platform
 import zipfile
 import io
+import re
 import requests
 import stat
 
@@ -36,12 +37,16 @@ def objdiff_url(tag: str) -> str:
 def sjiswrap_url(tag: str) -> str:
     return f'https://github.com/encounter/sjiswrap/releases/download/{tag}/sjiswrap-windows-x86.exe'
 
+def blowfish_key_url(tag: str) -> str:
+    return f'https://raw.githubusercontent.com/devkitPro/ndstool/{tag}/source/encryption.cpp'
+
 TOOLS = {
     "dsd": dsd_url,
     "mwccarm": mwccarm_url,
     "wibo": wibo_url,
     "objdiff": objdiff_url,
     "sjiswrap": sjiswrap_url,
+    "blowfish_key": blowfish_key_url,
 }
 
 # SHA-256 of the files this project was set up with, by file name and tag. Update together with the versions in
@@ -54,7 +59,21 @@ SHA256 = {
     ("objdiff-cli-linux-x86_64", "v3.8.3"): "e823ae932a56c68dcd86b68d12f2268c953e0c027402162c8a6dfa6a00d65008",
     ("objdiff-cli-windows-x86_64.exe", "v3.8.3"): "dd12dfb5e9e94a7f6c949a37e1815963cf2cffe4c87b4999b7ebc8c15b398a1f",
     ("sjiswrap-windows-x86.exe", "v1.2.2"): "01d50fa1148cfc3c3b16658c6c9b1c0d9f5324cde79ed6c09ef8353af9d63adf",
+    ("encryption.cpp", "76e8b681bb225d945a48852821e03114e6c7ce1c"): "3d145ad9016d37b566660e8b511091602eb290a3eb3a68b90852dfbee24d364d",
 }
+
+
+def extract_blowfish_key(source: str) -> bytes:
+    """
+    The secure area of a DS ROM is encrypted with a key table from the ARM7 BIOS, which ndstool has in its source code. dsd reads
+    the table from a BIOS dump, at offset 0x30.
+    """
+    table = re.search(r'encr_data\[\]\s*=\s*\{(.*?)\}', source, re.DOTALL)
+    key = bytes(int(value, 16) for value in re.findall(r'0x[0-9A-Fa-f]{2}', table[1])) if table else b''
+    if len(key) != 0x1048:
+        print(f'Expected a key table of 0x1048 bytes, got {len(key):#x}')
+        exit(1)
+    return bytes(0x30) + key
 
 
 download_url = TOOLS[args.tool](args.tag)
@@ -74,6 +93,8 @@ elif actual != expected:
 if download_url.endswith('.zip'):
     zip_file = zipfile.ZipFile(io.BytesIO(response.content))
     zip_file.extractall(args.path)
+elif args.tool == 'blowfish_key':
+    args.path.write_bytes(extract_blowfish_key(response.text))
 else:
     out_path: Path = args.path
     with out_path.open('wb') as f:

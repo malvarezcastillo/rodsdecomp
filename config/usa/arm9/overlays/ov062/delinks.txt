@@ -3,3 +3,96 @@
     .ctor       start:0x021c9dbc end:0x021c9dbc kind:rodata align:4
     .data       start:0x021c9dc0 end:0x021cf5a0 kind:data align:32
     .bss        start:0x021cf5a0 end:0x021d4fa0 kind:bss align:32
+
+
+libs/NitroDWC/libraries/base/src/dwc_memfunc.c:
+    complete
+    .text       start:0x02169b08 end:0x02169ca8
+    .bss        start:0x021cf680 end:0x021cf688
+
+libs/NitroWiFi/libraries/soc/src/socl_startup.c:
+    complete
+    .text       start:0x021bbe6c end:0x021bc0e0
+    .data       start:0x021cf2fc end:0x021cf300
+    .bss        start:0x021d4bc0 end:0x021d4c00
+
+libs/NitroWiFi/libraries/soc/src/socl_create.c:
+    complete
+    .text       start:0x021bc414 end:0x021bc76c
+
+libs/NitroWiFi/libraries/soc/src/socl_bind.c:
+    complete
+    .text       start:0x021bc76c end:0x021bc9a0
+    .data       start:0x021cf300 end:0x021cf304
+
+libs/NitroWiFi/libraries/soc/src/socl_read.c:
+    complete
+    .text       start:0x021bc9a0 end:0x021bd200
+    .bss        start:0x021d4c24 end:0x021d4c2c
+
+libs/NitroWiFi/libraries/soc/src/socl_write.c:
+    complete
+    .text       start:0x021bd200 end:0x021bd8a0
+
+libs/NitroWiFi/libraries/soc/src/socl_shutdown.c:
+    complete
+    .text       start:0x021bd8a0 end:0x021bd97c
+
+libs/NitroWiFi/libraries/soc/src/socl_close.c:
+    complete
+    .text       start:0x021bd97c end:0x021bdcf4
+
+libs/NitroWiFi/libraries/soc/src/socl_cleanup.c:
+    complete
+    .text       start:0x021bdcf4 end:0x021bdebc
+
+libs/NitroWiFi/libraries/soc/src/socl_resolve.c:
+    complete
+    .text       start:0x021bdebc end:0x021be054
+
+libs/NitroWiFi/libraries/soc/src/socl_poll.c:
+    complete
+    .text       start:0x021be054 end:0x021be16c
+
+libs/NitroWiFi/libraries/soc/src/socl_misc.c:
+    complete
+    .text       start:0x021be16c end:0x021be178
+
+libs/NitroWiFi/libraries/soc/src/socl_list.c:
+    complete
+    .text       start:0x021be178 end:0x021be288
+    .bss        start:0x021d4c2c end:0x021d4c34
+
+libs/NitroWiFi/libraries/soc/src/soc.c:
+    complete
+    .text       start:0x021be288 end:0x021beaa8
+    .data       start:0x021cf34c end:0x021cf358
+    .bss        start:0x021d4c34 end:0x021d4dc0
+
+libs/NitroWiFi/libraries/stubs/md5/src/dummy_md5.c:
+    complete
+    .text       start:0x021c3a08 end:0x021c3a2c
+
+libs/NitroWiFi/libraries/wcm/src/system.c:
+    complete
+    .text       start:0x021c3a2c end:0x021c5b98
+    .rodata     start:0x021c9d94 end:0x021c9dbc
+    .bss        start:0x021d4f4c end:0x021d4f50
+
+libs/NitroWiFi/libraries/wcm/src/aplist.c:
+    complete
+    .text       start:0x021c5b98 end:0x021c6018
+
+libs/NitroWiFi/libraries/wcm/src/cpsif.c:
+    complete
+    .text       start:0x021c6018 end:0x021c6424
+    .bss        start:0x021d4f50 end:0x021d4f7c
+
+libs/NitroWiFi/libraries/wcm/src/util_wcm.c:
+    complete
+    .text       start:0x021c6424 end:0x021c65a8
+    .bss        start:0x021d4f7c end:0x021d4fa0
+
+libs/NitroWiFi/libraries/soc/src/socl_const.c:
+    complete
+    .data       start:0x021cf304 end:0x021cf34c

@@ -30,6 +30,7 @@ DSD_VERSION = 'v0.12.1'
 WIBO_VERSION = '1.1.0' # sjiswrap v1.2.2 crashes under wibo 1.2.0 and 1.3.0
 SJISWRAP_VERSION = 'v1.2.2'
 OBJDIFF_VERSION = 'v3.8.3'
+NDSTOOL_COMMIT = '76e8b681bb225d945a48852821e03114e6c7ce1c' # Source of the key that encrypts the secure area
 MWCC_VERSION = "2.0/sp2p2"
 DECOMP_ME_COMPILER = "mwcc_30_137"
 CC_FLAGS = " ".join([
@@ -52,9 +53,41 @@ CC_FLAGS = " ".join([
     "-nolink",              # Do not link
     "-msgstyle gcc",        # Use GCC-like messages (some IDEs will make file names clickable)
 ])
-# Extra flags for source files under these directories, appended to CC_FLAGS
+# Nitro libraries, as Nintendo built them
+NITRO_CC_FLAGS = " ".join([
+    "-O4,p",
+    "-enum int",
+    "-char signed",
+    "-proc arm946e",
+    "-gccext,on",
+    "-inline on,noauto",    # Also inline functions defined inside a class or marked with 'inline'
+    "-ipa file",
+    "-lang=c99",
+    "-Cpp_exceptions off",
+    "-interworking",
+    "-w off",
+    "-sym on",
+    "-gccinc",
+    "-nolink",
+    "-msgstyle gcc",
+    "-DSDK_TS",             # Retail hardware
+    "-DSDK_4M",             # 4 MB of main memory
+    "-DSDK_ARM9",
+    "-DSDK_CW",             # Built with CodeWarrior
+    "-DSDK_CW_FORCE_EXPORT_SUPPORT",
+    "-DSDK_CODE_ARM",
+    "-DSDK_FINALROM",       # No debug output or assertions
+    "-DNNS_FINALROM",
+    "-D_NITRO",
+    "-include nitro.h",
+])
+# Flags for source files under these directories, instead of CC_FLAGS
 DIR_CC_FLAGS = {
-    "libs/lua": "-str noreuse,nopool",
+    "libs/lua": f"{CC_FLAGS} -str noreuse,nopool -lang=c",
+    "libs/NitroSDK": NITRO_CC_FLAGS,
+    "libs/NitroSystem": NITRO_CC_FLAGS,
+    "libs/NitroWiFi": NITRO_CC_FLAGS,
+    "libs/NitroDWC": NITRO_CC_FLAGS,
 }
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
@@ -88,7 +121,6 @@ DSD_BASE_FLAGS = " ".join([
 current_path     = Path(__name__)
 root_path        = current_path.parent
 build_ninja_path = root_path / "build.ninja"
-arm7_bios_path   = root_path / "arm7_bios.bin"
 config_path      = root_path / "config"
 build_path       = root_path / "build"
 src_path         = root_path / "src"
@@ -121,6 +153,7 @@ OBJDIFF = os.path.join('.', str(root_path / f"objdiff-cli{EXE}"))
 SJISWRAP = os.path.join('.', "sjiswrap.exe")
 CC = os.path.join('.', str(mwcc_path / "mwccarm.exe"))
 LD = os.path.join('.', str(mwcc_path / "mwldarm.exe"))
+BLOWFISH_KEY = "blowfish_key.bin"
 PYTHON = sys.executable
 
 
@@ -255,15 +288,9 @@ def main():
         )
         n.newline()
 
-        if arm7_bios_path.is_file():
-            n.variable("arm7_bios_flag", f"--arm7-bios {arm7_bios_path.relative_to(root_path)}")
-        else:
-            n.variable("arm7_bios_flag", "")
-        n.newline()
-
         n.rule(
             name="extract",
-            command=f"{DSD} {DSD_BASE_FLAGS} rom extract --rom $in --output-path $output_path $arm7_bios_flag"
+            command=f"{DSD} {DSD_BASE_FLAGS} rom extract --rom $in --output-path $output_path --arm7-bios {BLOWFISH_KEY}"
         )
         n.newline()
 
@@ -280,7 +307,7 @@ def main():
         n.newline()
 
         # -MMD excludes all includes instead of just system includes for some reason, so use -MD instead.
-        mwcc_cmd = f'{WINE} {SJISWRAP} "{CC}" {CC_FLAGS} {CC_INCLUDES} $cc_flags -d $game_version -MD -c $in -o $basedir'
+        mwcc_cmd = f'{WINE} {SJISWRAP} "{CC}" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
         mwcc_implicit = [CC, SJISWRAP]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
@@ -315,7 +342,7 @@ def main():
 
         n.rule(
             name="rom_build",
-            command=f"{DSD} {DSD_BASE_FLAGS} rom build --config $in --rom $out $arm7_bios_flag"
+            command=f"{DSD} {DSD_BASE_FLAGS} rom build --config $in --rom $out --arm7-bios {BLOWFISH_KEY}"
         )
         n.newline()
 
@@ -357,7 +384,7 @@ def main():
 
         n.rule(
             name="sha1",
-            command=f"{PYTHON} tools/sha1.py $in -c $sha1_file $base_rom_flag"
+            command=f"{PYTHON} tools/sha1.py $in -c $sha1_file"
         )
         n.newline()
 
@@ -454,6 +481,20 @@ def add_download_tool_builds(n: ninja_syntax.Writer, project: Project):
         }
     )
 
+    n.newline()
+
+    downloads.append(BLOWFISH_KEY)
+    n.build(
+        rule="download_tool",
+        outputs=BLOWFISH_KEY,
+        variables={
+            "tool": "blowfish_key",
+            "tag": NDSTOOL_COMMIT,
+            "path": BLOWFISH_KEY,
+        }
+    )
+    n.newline()
+
     n.build(
         inputs=downloads,
         rule="phony",
@@ -466,7 +507,7 @@ def add_extract_build(n: ninja_syntax.Writer, project: Project):
     if not args.no_extract:
         n.build(
             inputs=str(project.baserom()),
-            implicit=DSD,
+            implicit=[DSD, BLOWFISH_KEY],
             rule="extract",
             outputs=str(project.baserom_config()),
             variables={
@@ -518,7 +559,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     rom_file = project.build_rom()
     n.build(
         inputs=rom_config_file,
-        implicit=DSD,
+        implicit=[DSD, BLOWFISH_KEY],
         rule="rom_build",
         outputs=rom_file,
     )
@@ -536,8 +577,6 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
         rule="sha1",
         variables={
             "sha1_file": str(Path(rom_file).with_suffix(".sha1")),
-            # Without an ARM7 BIOS, two CRCs in the ROM header cannot be reproduced. Compare the rest with the base ROM.
-            "base_rom_flag": "" if arm7_bios_path.is_file() else f"-b {project.baserom()}",
         },
         outputs="sha1",
     )
@@ -547,14 +586,10 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
     for source_file in get_c_cpp_files([src_path, libs_path]):
         src_obj_path = project.game_build / source_file
-        cc_flags: list[str] = []
-        if is_cpp(source_file):
-            cc_flags.append("-lang=c++")
-        elif is_c(source_file):
-            cc_flags.append("-lang=c")
+        cc_flags = CC_FLAGS + (" -lang=c++" if is_cpp(source_file) else " -lang=c")
         for flags_dir, flags in DIR_CC_FLAGS.items():
             if source_file.is_relative_to(root_path / flags_dir):
-                cc_flags.append(flags)
+                cc_flags = flags
         n.build(
             inputs=str(source_file),
             implicit=mwcc_implicit,
@@ -562,7 +597,7 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             outputs=str(src_obj_path.with_suffix(".o")),
             variables={
                 "game_version": project.game_version,
-                "cc_flags": " ".join(cc_flags),
+                "cc_flags": cc_flags,
                 "basedir": os.path.dirname(src_obj_path),
                 "basefile": str(src_obj_path.with_suffix("")),
             },

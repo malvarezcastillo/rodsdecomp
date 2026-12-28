@@ -3,7 +3,7 @@ build/
 .venv/
 rods_*/
 *.nds
-*bios.bin
+/blowfish_key.bin
 /m2ctx
 *.sav
 *.xMAP

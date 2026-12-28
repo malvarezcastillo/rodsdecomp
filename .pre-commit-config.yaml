@@ -1,5 +1,5 @@
 # Upstream sources keep their formatting
-exclude: ^libs/(dlmalloc|lua)/
+exclude: ^libs/(dlmalloc|lua|Nitro\w+)/
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
