@@ -28,7 +28,7 @@ Only the main module has a static initializer. The ITCM and DTCM are small, fast
 
 ## Compiler
 
-Everything is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` sets the flags of a directory, for libraries that were built differently.
+The game is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` and `DIR_MWCC_VERSIONS` set the flags and the compiler version of a directory, for libraries that were built differently.
 
 The linker removes unused functions and variables (`-dead`), as the original link did. Code that is present in the ROM must therefore be referenced from somewhere. If a module shrinks unexpectedly, look for a missing or wrong relocation.
 

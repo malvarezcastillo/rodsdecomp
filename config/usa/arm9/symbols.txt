@@ -1361,17 +1361,17 @@ NNSi_G3dGetTexPatAnmFV kind:function(arm,size=0x74) addr:0x02033394
 NNSi_G3dGetTexPatAnmDataByIdx kind:function(arm,size=0x34) addr:0x02033408
 NNSi_G3dAnmObjInitNsBca kind:function(arm,size=0x7c) addr:0x0203343c
 NNSi_G3dAnmCalcNsBca kind:function(arm,size=0x3c) addr:0x020334b8
-getMdlTrans_ kind:function(arm,size=0x98) addr:0x020334f4
-getMdlScale_ kind:function(arm,size=0x90) addr:0x0203358c
-getMdlRot_ kind:function(arm,size=0x180) addr:0x0203361c
-getJntSRTAnmResult_ kind:function(arm,size=0x3b4) addr:0x0203379c
-getTransData_ kind:function(arm,size=0x160) addr:0x02033b50
-getTransDataEx_ kind:function(arm,size=0x15c) addr:0x02033cb0
-getScaleData_ kind:function(arm,size=0x1f4) addr:0x02033e0c
-getScaleDataEx_ kind:function(arm,size=0x194) addr:0x02034000
-getRotData_ kind:function(arm,size=0x418) addr:0x02034194
-getRotDataEx_ kind:function(arm,size=0x344) addr:0x020345ac
-getRotDataByIdx_ kind:function(arm,size=0x16c) addr:0x020348f0
+getMdlTrans_ kind:function(arm,size=0x98) addr:0x020334f4 local
+getMdlScale_ kind:function(arm,size=0x90) addr:0x0203358c local
+getMdlRot_ kind:function(arm,size=0x180) addr:0x0203361c local
+getJntSRTAnmResult_ kind:function(arm,size=0x3b4) addr:0x0203379c local
+getTransData_ kind:function(arm,size=0x160) addr:0x02033b50 local
+getTransDataEx_ kind:function(arm,size=0x15c) addr:0x02033cb0 local
+getScaleData_ kind:function(arm,size=0x1f4) addr:0x02033e0c local
+getScaleDataEx_ kind:function(arm,size=0x194) addr:0x02034000 local
+getRotData_ kind:function(arm,size=0x418) addr:0x02034194 local
+getRotDataEx_ kind:function(arm,size=0x344) addr:0x020345ac local
+getRotDataByIdx_ kind:function(arm,size=0x16c) addr:0x020348f0 local
 GetMatColAnmValue_ kind:function(arm,size=0x168) addr:0x02034a5c local
 GetMatColAnmuAlphaValue_ kind:function(arm,size=0xec) addr:0x02034bc4 local
 NNSi_G3dAnmObjInitNsBma kind:function(arm,size=0xd4) addr:0x02034cb0
@@ -5323,10 +5323,7 @@ objs$8796 kind:data(any) addr:0x020b32fc local
 shape$8852 kind:data(any) addr:0x020b331c local
 matColorMask_$9819 kind:data(any) addr:0x020b335c local
 pivotUtil_$9924 kind:data(any) addr:0x020b337c local
-data_020b33a0 kind:data(any) addr:0x020b33a0
-data_020b33a1 kind:data(any) addr:0x020b33a1
-data_020b33a2 kind:data(any) addr:0x020b33a2
-data_020b33a3 kind:data(any) addr:0x020b33a3
+pivotUtil_ kind:data(any) addr:0x020b33a0 local
 transFunc$8481 kind:data(any) addr:0x020b33c4 local
 cAdpcmIndexTable kind:data(any) addr:0x020b3454 local
 cAdpcmStepSizeTable kind:data(any) addr:0x020b3464 local

@@ -511,6 +511,11 @@ libs/NitroSystem/libraries/g3d/src/binres/res_struct_accessor_anm.c:
     complete
     .text       start:0x020332e0 end:0x0203343c
 
+libs/NitroSystem/libraries/g3d/src/anm/nsbca.c:
+    complete
+    .text       start:0x0203343c end:0x02034a5c
+    .rodata     start:0x020b33a0 end:0x020b33c4
+
 libs/NitroSystem/libraries/g3d/src/anm/nsbma.c:
     complete
     .text       start:0x02034a5c end:0x02034e74

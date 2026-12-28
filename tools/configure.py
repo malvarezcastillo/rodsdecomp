@@ -92,6 +92,7 @@ DIR_CC_FLAGS = {
 # Compiler version for source files under these directories, instead of MWCC_VERSION
 DIR_MWCC_VERSIONS = {
     "libs/NitroSDK": "2.0/sp1p5",
+    "libs/NitroSystem": "2.0/sp1p6",
 }
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([

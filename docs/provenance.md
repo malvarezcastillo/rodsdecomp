@@ -70,7 +70,7 @@ The flags are in `tools/configure.py`:
 - Each source file is either ARM or Thumb. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
-The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p5, while those of NitroSystem fit sp1p6 to sp2p2. Each limit rests on one function. The files that are built from source so far also match with 2.0/sp2p2, so the project uses that version for everything.
+The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p5, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions: `RTC_ConvertDateTimeToSecond` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p5 and NitroSystem with sp1p6. The other Nitro libraries match with 2.0/sp2p2.
 
 The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ.
 
@@ -81,14 +81,14 @@ The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntr
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
 | NitroSDK | Mostly built from source. 895 of 912 functions identified. |
-| NitroSystem | Built from source except `anm.c`. 532 of 539 functions identified. |
+| NitroSystem | Built from source. 532 of 539 functions identified. |
 | Metrowerks C library and runtime | 154 of 183 functions identified |
 | NitroDWC, with GameSpy | 951 of 2,228 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
 | NitroWiFi, CPS and SSL | Sockets (`soc`) and wireless connection (`wcm`) mostly built from source. 369 of 371 functions identified. |
 
 [evidence/library_ranges.tsv](evidence/library_ranges.tsv) lists the address range of each library object. An object called `?` is unknown.
 
-Some parts differ from the versions in other projects: power management (`0x0200f964`–`0x0201085c`) was mostly rewritten, and there is a streaming decompression block at `0x02009f50`–`0x0200a698` that the Pokémon games don't have.
+Some parts differ from the versions in other projects: power management (`pm.c`) was mostly rewritten, and there is a streaming decompression block (`mi_uncomp_stream.c`) that the Pokémon games don't have.
 
 ## Names
 
