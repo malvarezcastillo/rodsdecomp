@@ -40,6 +40,81 @@ libs/gamespy/src/common/gsUdpEngine.c:
     .text       start:0x0219c4a8 end:0x0219d520
     .bss        start:0x021d2820 end:0x021d285c
 
+libs/gamespy/src/gp/gp.c:
+    complete
+    .text       start:0x0219d520 end:0x0219e254
+    .data       start:0x021ccadc end:0x021ccc08
+
+libs/gamespy/src/gp/gpi.c:
+    complete
+    .text       start:0x0219e254 end:0x0219eaec
+    .data       start:0x021ccc08 end:0x021cccac
+
+libs/gamespy/src/gp/gpiBuddy.c:
+    complete
+    .text       start:0x0219eaec end:0x021a0ae4
+    .data       start:0x021cccac end:0x021cce84
+
+libs/gamespy/src/gp/gpiBuffer.c:
+    complete
+    .text       start:0x021a0ae4 end:0x021a13b4
+    .data       start:0x021cce84 end:0x021ccf00
+
+libs/gamespy/src/gp/gpiCallback.c:
+    complete
+    .text       start:0x021a13b4 end:0x021a1860
+    .data       start:0x021ccf00 end:0x021ccf10
+
+libs/gamespy/src/gp/gpiConnect.c:
+    complete
+    .text       start:0x021a1860 end:0x021a2f30
+    .data       start:0x021ccf10 end:0x021cd32c
+
+libs/gamespy/src/gp/gpiInfo.c:
+    complete
+    .text       start:0x021a2f30 end:0x021a4ce4
+    .data       start:0x021cd32c end:0x021cd614
+
+libs/gamespy/src/gp/gpiKeys.c:
+    complete
+    .text       start:0x021a4ce4 end:0x021a527c
+    .data       start:0x021cd614 end:0x021cd65c
+
+libs/gamespy/src/gp/gpiOperation.c:
+    complete
+    .text       start:0x021a527c end:0x021a58c8
+    .data       start:0x021cd65c end:0x021cd66c
+
+libs/gamespy/src/gp/gpiPeer.c:
+    complete
+    .text       start:0x021a58c8 end:0x021a6ca4
+    .data       start:0x021cd66c end:0x021cd794
+
+libs/gamespy/src/gp/gpiProfile.c:
+    complete
+    .text       start:0x021a6ca4 end:0x021a7438
+    .data       start:0x021cd794 end:0x021cd7f0
+
+libs/gamespy/src/gp/gpiSearch.c:
+    complete
+    .text       start:0x021a7438 end:0x021a9bf8
+    .data       start:0x021cd7f0 end:0x021cdbc4
+
+libs/gamespy/src/gp/gpiTransfer.c:
+    complete
+    .text       start:0x021a9bf8 end:0x021a9d20
+    .data       start:0x021cdbc4 end:0x021cdbf4
+
+libs/gamespy/src/gp/gpiUnique.c:
+    complete
+    .text       start:0x021a9d20 end:0x021a9f28
+    .data       start:0x021cdbf4 end:0x021cdc44
+
+libs/gamespy/src/gp/gpiUtility.c:
+    complete
+    .text       start:0x021a9f28 end:0x021aa360
+    .data       start:0x021cdc44 end:0x021cdcb0
+
 libs/gamespy/src/gstats/gbucket.c:
     complete
     .text       start:0x021aa360 end:0x021aa894

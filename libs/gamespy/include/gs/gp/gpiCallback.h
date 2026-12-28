@@ -1,43 +1,109 @@
+/*
+gpiCallback.h
+GameSpy Presence SDK
+Dan "Mr. Pants" Schoenblum
+
+Copyright 1999-2007 GameSpy Industries, Inc
+
+devsupport@gamespy.com
+
+***********************************************************************
+Please see the GameSpy Presence SDK documentation for more information
+**********************************************************************/
+
 #ifndef _GPICALLBACK_H_
 #define _GPICALLBACK_H_
 
-#include "gpi.h"
+//INCLUDES
+//////////
+#include <gs/gp/gpi.h>
 
-#define GPI_ERROR 0
-#define GPI_RECV_BUDDY_REQUEST 1
-#define GPI_RECV_BUDDY_STATUS 2
-#define GPI_RECV_BUDDY_MESSAGE 3
-#define GPI_RECV_GAME_INVITE 4
-#define GPI_TRANSFER_CALLBACK 5
-#define GPI_NUM_CALLBACKS 6
-#define GPI_ADD_NORMAL 0
-#define GPI_ADD_ERROR 1
-#define GPI_ADD_MESSAGE 2
-#define GPI_ADD_NICKS 3
-#define GPI_ADD_PMATCH 4
-#define GPI_ADD_STATUS 5
-#define GPI_ADD_BUDDDYREQUEST 6
-#define GPI_ADD_TRANSFER_CALLBACK 7
-#define GPI_ADD_REVERSE_BUDDIES 8
-#define GPI_ADD_SUGGESTED_UNIQUE 9
+//DEFINES
+/////////
+// Unsolicited Callbacks.
+/////////////////////////
+enum GPICallbackId
+{
+	GPI_ERROR                      = GP_ERROR,
+	GPI_RECV_BUDDY_REQUEST         = GP_RECV_BUDDY_REQUEST,
+	GPI_RECV_BUDDY_STATUS          = GP_RECV_BUDDY_STATUS,
+	GPI_RECV_BUDDY_MESSAGE         = GP_RECV_BUDDY_MESSAGE,
+	GPI_RECV_BUDDY_UTM             = GP_RECV_BUDDY_UTM,
+	GPI_RECV_GAME_INVITE           = GP_RECV_GAME_INVITE,
+	GPI_TRANSFER_CALLBACK          = GP_TRANSFER_CALLBACK,
+	GPI_RECV_BUDDY_AUTH            = GP_RECV_BUDDY_AUTH,
+	GPI_RECV_BUDDY_REVOKE          = GP_RECV_BUDDY_REVOKE,
+	GPI_NUM_CALLBACKS
+};
 
-typedef struct GPIOperation_s * GPIOperation_st;
+// Add type - not 0 only for a few.
+///////////////////////////////////
+enum GPIAddCallbackType
+{
+	GPI_ADD_NORMAL,
+	GPI_ADD_ERROR,
+	GPI_ADD_MESSAGE,
+	GPI_ADD_NICKS,
+	GPI_ADD_PMATCH,
+	GPI_ADD_STATUS,
+	GPI_ADD_BUDDDYREQUEST,
+	GPI_ADD_TRANSFER_CALLBACK,
+	GPI_ADD_REVERSE_BUDDIES,
+	GPI_ADD_SUGGESTED_UNIQUE,
+	GPI_ADD_BUDDYAUTH,
+	GPI_ADD_BUDDYUTM,
+	GPI_ADD_BUDDYREVOKE,
+	GPI_ADD_REVERSE_BUDDIES_LIST,
+	GPI_ADD_BUDDYKEYS,
+	GPI_NUM_ADD_CALLBACK_TYPES
+};
 
-typedef struct {
-    GPCallback callback;
-    void * param;
+
+//TYPES
+///////
+// A Callback.
+//////////////
+typedef struct
+{
+  GPCallback callback;
+  void * param;
 } GPICallback;
 
-typedef struct GPICallbackData {
-    GPICallback callback;
-    void * arg;
-    int type;
-    int operationID;
-    struct GPICallbackData * pnext;
+// Data for a pending callback.
+///////////////////////////////
+typedef struct GPICallbackData
+{
+	GPICallback callback;
+	void * arg;
+	int type;
+	int operationID;
+	struct GPICallbackData * pnext;
 } GPICallbackData;
 
-void gpiCallErrorCallback(GPConnection * connection, GPResult result, GPEnum fatal);
-GPResult gpiAddCallback(GPConnection * connection, GPICallback callback, void * arg, const struct GPIOperation_s * operation, int type);
-GPResult gpiProcessCallbacks(GPConnection * connection, int blockingOperationID);
+//FUNCTIONS
+///////////
+void
+gpiCallErrorCallback(
+  GPConnection * connection,
+  GPResult result,
+  GPEnum fatal
+);
+
+typedef struct GPIOperation_s *GPIOperation_st;
+
+GPResult
+gpiAddCallback(
+  GPConnection * connection,
+  GPICallback callback,
+  void * arg,
+  const struct GPIOperation_s * operation,
+  int type
+);
+
+GPResult
+gpiProcessCallbacks(
+  GPConnection * connection,
+  int blockingOperationID
+);
 
 #endif
