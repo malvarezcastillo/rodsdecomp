@@ -1,0 +1,65 @@
+# Decompiling
+
+- [Add a source file](#add-a-source-file)
+- [Match its functions](#match-its-functions)
+- [Mark it as complete](#mark-it-as-complete)
+- [ARM and Thumb](#arm-and-thumb)
+- [Classes](#classes)
+- [Static initializers](#static-initializers)
+- [Useful commands](#useful-commands)
+
+## Add a source file
+
+1. Choose a range of functions that belong together. The type info helps: a class's constructor, destructors and methods are usually next to each other, and in the same order as in the source file.
+2. Create the file under `src/`, and add it to the module's `delinks.txt` with the address range of each section it owns:
+```
+src/Main/System/cOverlayManager.cpp:
+    .text       start:0x020a2b80 end:0x020a2cd4
+    .data       start:0x020c8e14 end:0x020c8f50
+    .bss        start:0x0214bb68 end:0x0214bb6c
+```
+3. Run `ninja`. This creates the delinked object for that range and updates `objdiff.json`.
+
+## Match its functions
+
+1. Install [objdiff](https://github.com/encounter/objdiff/releases/latest) and set its project directory to the root of this repository.
+2. Select the source file to compare your code with the original, function by function. objdiff rebuilds it when you save.
+3. For a first draft, use the output of a decompiler such as Ghidra, or read the disassembly that `ninja dis` writes to `build/usa/asm/`.
+
+If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me/) with the right compiler and flags (`mwcc_30_137`).
+
+## Mark it as complete
+
+When every function and all of the data match, add `complete` below the file's name in `delinks.txt` and run `ninja`. The build now links your code instead of the original, and checks the whole ROM.
+
+If only symbol names differ, `ninja apply` copies the names from your code to `symbols.txt`. It can't choose between a static variable and its section when both have the same address. In that case, rename the symbol by hand and add `local` at the end of its line.
+
+## ARM and Thumb
+
+Each source file was compiled entirely as ARM or entirely as Thumb. ARM is the default. For a Thumb file, make this its first line:
+
+```cpp
+#pragma thumb on
+```
+
+`symbols.txt` shows the mode of each function. [overlays.md](overlays.md) shows it for each overlay.
+
+## Classes
+
+See [classes.md](classes.md) for the class hierarchy. `tools/vtable_sym.py` is not needed here, because all vtables are already named.
+
+`-ipa file` lets the compiler see the whole file before it generates code, so the contents and order of a file affect the result. If a function won't match alone, add the rest of its file, including the static variables.
+
+## Static initializers
+
+The compiler generates the functions in `.init` to construct global objects and register their destructors. To get one, define a global variable whose class has a constructor. The game has just one, `0x020ae23c` in the main module.
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `ninja` | Build and check everything |
+| `ninja dis` | Write the disassembly to `build/usa/asm/` |
+| `ninja apply` | Copy symbol names from the build to `config/` |
+| `ninja report` | Generate the progress report |
+| `python tools/mangle.py <file>` | Show the mangled names in a source file |

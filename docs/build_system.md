@@ -1,0 +1,37 @@
+# Build system
+
+`tools/configure.py` generates `build.ninja`, and `ninja` runs the steps below. The structure comes from [zeldaret/ph](https://github.com/zeldaret/ph).
+
+1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. The ARM7 program is not decompiled in this project.
+2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects.
+3. **Compile.** `mwccarm` compiles every file in `src/` and `libs/`.
+4. **Link.** `dsd` writes a linker script, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
+5. **Build the ROM.** `ds-rom` packs the linked modules and the extracted files into `rods_usa.nds`.
+6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build.
+
+## Modules
+
+The original DS has 4 MB of RAM for code, variables and loaded files. The main module takes 1.36 MB of it, including its uninitialized variables. The overlays add up to 1.34 MB, so the game only loads the ones it needs. See [overlays.md](overlays.md).
+
+A module has these sections:
+
+| Section | Contents |
+| --- | --- |
+| `.text` | Functions |
+| `.init` | Static initializers, which construct global C++ objects |
+| `.rodata` | Constants |
+| `.ctor` | List of static initializers |
+| `.data` | Initialized variables, strings, vtables and type info |
+| `.bss` | Uninitialized variables |
+
+Only the main module has a static initializer. The ITCM and DTCM are small, fast memories: the ITCM holds code, and the DTCM holds variables.
+
+## Compiler
+
+Everything is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` adds flags for a directory, which libraries need when they were built differently.
+
+The linker removes unused functions and variables (`-dead`), as the original link did. Code that is present in the ROM must therefore be referenced from somewhere. If a module shrinks unexpectedly, look for a missing or wrong relocation.
+
+## Tool versions
+
+`tools/configure.py` sets the versions, and `tools/download_tool.py` holds the SHA-256 of each download. Update both together. wibo stays at 1.1.0 because sjiswrap 1.2.2, which converts source files to Shift JIS for the compiler, crashes under wibo 1.2.0 and 1.3.0.

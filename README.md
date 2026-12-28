@@ -1,0 +1,39 @@
+Ragnarok DS
+=============
+
+A work-in-progress matching decompilation of ***Ragnarok DS*** (Nintendo DS, USA release). It recreates C and C++ source code that compiles to the same bytes as the original game. The repository contains no game assets or assembly code: you need your own copy of the game to build the ROM.
+
+It builds this ROM:
+
+| Version | Game code | SHA-1 |
+| ------- | --------- | ----- |
+| USA     | `YRBE`    | `b522065a9a9123fe86dd2219681f78073ad90bf2` |
+
+The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
+
+## Status
+
+The full build links every module and reproduces the ROM. Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
+
+- Lua 5.1.3, the script engine (`libs/lua`)
+- Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
+- `cOverlayManager`, the first game class (`src/Main/System`)
+
+Run `ninja report` to get the current progress figures.
+
+## How to install
+See [INSTALL.md](INSTALL.md).
+
+## How to contribute
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/decompiling.md](docs/decompiling.md).
+
+## Documentation
+- [Provenance](docs/provenance.md): what the binary reveals about its SDK, compiler, libraries and developer, and where names come from
+- [Build system](docs/build_system.md)
+- [Overlays](docs/overlays.md)
+- [Class hierarchy](docs/classes.md)
+- [Scripts](docs/scripts.md)
+- [Memory addresses](docs/memory.md)
+
+## Credits
+The project structure and build tools come from [zeldaret/ph](https://github.com/zeldaret/ph) (CC0), which is built on [ds-decomp](https://github.com/AetiasHax/ds-decomp), [ds-rom](https://github.com/AetiasHax/ds-rom), [objdiff](https://github.com/encounter/objdiff) and [wibo](https://github.com/decompals/wibo).

@@ -1,0 +1,9 @@
+schema: aiw-intent-driven
+
+context: |
+  Matching decompilation of Ragnarok DS (USA) in C and C++, built with ds-decomp, mwccarm and Ninja. Specs are written in English. Matching a function or naming a symbol needs no change: the build checks it. Use a change for new game versions, build system behaviour and other decisions that the build cannot check.
+
+rules:
+  specs:
+    - Each scenario ends with a "CHECKED BY" line - AUTO (the test or command), MANUAL (who looks at what) or CODE (what a reviewer reads)
+    - Requirements carry SHALL or MUST - strict validation fails without them
