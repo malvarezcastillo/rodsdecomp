@@ -1,6 +1,6 @@
 func_ov046_021510c0 kind:function(arm,size=0xfc) addr:0x021510c0
-func_ov046_021511bc kind:function(arm,size=0xc8) addr:0x021511bc
-func_ov046_02151284 kind:function(arm,size=0xd0) addr:0x02151284
+_ZN9TextInput14cMainTextInputD1Ev kind:function(arm,size=0xc8) addr:0x021511bc
+_ZN9TextInput14cMainTextInputD0Ev kind:function(arm,size=0xd0) addr:0x02151284
 func_ov046_02151354 kind:function(arm,size=0x158) addr:0x02151354
 func_ov046_021514ac kind:function(arm,size=0xf0) addr:0x021514ac
 func_ov046_0215159c kind:function(arm,size=0xc0) addr:0x0215159c
@@ -50,9 +50,9 @@ data_ov046_0215557c kind:data(any) addr:0x0215557c
 data_ov046_0215557d kind:data(any) addr:0x0215557d
 data_ov046_0215557e kind:data(any) addr:0x0215557e
 data_ov046_0215557f kind:data(any) addr:0x0215557f
-data_ov046_021555a0 kind:data(any) addr:0x021555a0
-data_ov046_021555ac kind:data(any) addr:0x021555ac
-data_ov046_021555d4 kind:data(any) addr:0x021555d4
+_ZTIN9TextInput14cMainTextInputE kind:data(any) addr:0x021555a0
+_ZTSN9TextInput14cMainTextInputE kind:data(any) addr:0x021555ac
+_ZTVN9TextInput14cMainTextInputE kind:data(any) addr:0x021555cc
 data_ov046_02155644 kind:data(any) addr:0x02155644
 data_ov046_02155646 kind:data(any) addr:0x02155646
 data_ov046_0215566b kind:data(any) addr:0x0215566b

@@ -1,6 +1,6 @@
 func_ov026_021510c0 kind:function(arm,size=0x15c) addr:0x021510c0
-func_ov026_0215121c kind:function(arm,size=0xe8) addr:0x0215121c
-func_ov026_02151304 kind:function(arm,size=0xf0) addr:0x02151304
+_ZN10cMainQuestD1Ev kind:function(arm,size=0xe8) addr:0x0215121c
+_ZN10cMainQuestD0Ev kind:function(arm,size=0xf0) addr:0x02151304
 func_ov026_021513f4 kind:function(arm,size=0x100) addr:0x021513f4
 func_ov026_021514f4 kind:function(arm,size=0xcc) addr:0x021514f4
 func_ov026_021515c0 kind:function(arm,size=0x528) addr:0x021515c0
@@ -34,9 +34,9 @@ data_ov026_021544ad kind:data(any) addr:0x021544ad
 data_ov026_021544ae kind:data(any) addr:0x021544ae
 data_ov026_021544af kind:data(any) addr:0x021544af
 data_ov026_021544e4 kind:data(any) addr:0x021544e4
-data_ov026_02154560 kind:data(any) addr:0x02154560
-data_ov026_0215456c kind:data(any) addr:0x0215456c
-data_ov026_02154584 kind:data(any) addr:0x02154584
+_ZTI10cMainQuest kind:data(any) addr:0x02154560
+_ZTS10cMainQuest kind:data(any) addr:0x0215456c
+_ZTV10cMainQuest kind:data(any) addr:0x0215457c
 data_ov026_021545f4 kind:data(any) addr:0x021545f4
 data_ov026_02154604 kind:data(any) addr:0x02154604
 data_ov026_02154616 kind:data(any) addr:0x02154616

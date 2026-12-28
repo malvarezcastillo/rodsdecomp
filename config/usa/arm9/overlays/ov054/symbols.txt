@@ -1,8 +1,8 @@
 func_ov054_0215a840 kind:function(arm,size=0x2ec) addr:0x0215a840
 func_ov054_0215ab2c kind:function(arm,size=0x2c) addr:0x0215ab2c
 func_ov054_0215ab58 kind:function(arm,size=0x30) addr:0x0215ab58
-func_ov054_0215ab88 kind:function(arm,size=0x1e8) addr:0x0215ab88
-func_ov054_0215ad70 kind:function(arm,size=0x1f0) addr:0x0215ad70
+_ZN13cFieldMenuMapD1Ev kind:function(arm,size=0x1e8) addr:0x0215ab88
+_ZN13cFieldMenuMapD0Ev kind:function(arm,size=0x1f0) addr:0x0215ad70
 func_ov054_0215af60 kind:function(arm,size=0x104) addr:0x0215af60
 func_ov054_0215b064 kind:function(arm,size=0x14) addr:0x0215b064
 func_ov054_0215b078 kind:function(arm,size=0x5e4) addr:0x0215b078
@@ -235,9 +235,9 @@ data_ov054_02160e60 kind:data(any) addr:0x02160e60
 data_ov054_02160f08 kind:data(any) addr:0x02160f08
 data_ov054_02160f5c kind:data(any) addr:0x02160f5c
 data_ov054_02160fb0 kind:data(any) addr:0x02160fb0
-data_ov054_02161008 kind:data(any) addr:0x02161008
-data_ov054_02161014 kind:data(any) addr:0x02161014
-data_ov054_0216102c kind:data(any) addr:0x0216102c
+_ZTI13cFieldMenuMap kind:data(any) addr:0x02161008
+_ZTS13cFieldMenuMap kind:data(any) addr:0x02161014
+_ZTV13cFieldMenuMap kind:data(any) addr:0x02161024
 data_ov054_0216109c kind:data(any) addr:0x0216109c
 data_ov054_021610bf kind:data(any) addr:0x021610bf
 data_ov054_021610e2 kind:data(any) addr:0x021610e2

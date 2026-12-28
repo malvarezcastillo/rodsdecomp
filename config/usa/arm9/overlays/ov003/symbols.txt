@@ -29,8 +29,8 @@ func_ov003_0214db64 kind:function(thumb,size=0xe0) addr:0x0214db64
 func_ov003_0214dc44 kind:function(thumb,size=0x11c) addr:0x0214dc44
 func_ov003_0214dd60 kind:function(thumb,size=0x24) addr:0x0214dd60
 func_ov003_0214dd84 kind:function(thumb,size=0x14) addr:0x0214dd84
-func_ov003_0214dd98 kind:function(thumb,size=0x44) addr:0x0214dd98
-func_ov003_0214dddc kind:function(thumb,size=0x4c) addr:0x0214dddc
+_ZN14cNameEntryTaskD1Ev kind:function(thumb,size=0x44) addr:0x0214dd98
+_ZN14cNameEntryTaskD0Ev kind:function(thumb,size=0x4c) addr:0x0214dddc
 func_ov003_0214de28 kind:function(thumb,size=0x1ec) addr:0x0214de28
 func_ov003_0214e014 kind:function(thumb,size=0x18) addr:0x0214e014
 func_ov003_0214e02c kind:function(thumb,size=0x2b4) addr:0x0214e02c
@@ -173,9 +173,9 @@ data_ov003_02150868 kind:data(any) addr:0x02150868
 data_ov003_02150877 kind:data(any) addr:0x02150877
 data_ov003_02150887 kind:data(any) addr:0x02150887
 data_ov003_0215089a kind:data(any) addr:0x0215089a
-data_ov003_021509ec kind:data(any) addr:0x021509ec
-data_ov003_021509f8 kind:data(any) addr:0x021509f8
-data_ov003_02150a14 kind:data(any) addr:0x02150a14
+_ZTI14cNameEntryTask kind:data(any) addr:0x021509ec
+_ZTS14cNameEntryTask kind:data(any) addr:0x021509f8
+_ZTV14cNameEntryTask kind:data(any) addr:0x02150a0c
 data_ov003_02150a70 kind:data(any) addr:0x02150a70
 data_ov003_02150a80 kind:data(any) addr:0x02150a80
 data_ov003_02150a90 kind:data(any) addr:0x02150a90

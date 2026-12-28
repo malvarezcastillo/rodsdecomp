@@ -3,8 +3,8 @@ func_ov058_0215ab38 kind:function(thumb,size=0x24) addr:0x0215ab38
 func_ov058_0215ab5c kind:function(thumb,size=0x24) addr:0x0215ab5c
 func_ov058_0215ab80 kind:function(thumb,size=0xe) addr:0x0215ab80
 func_ov058_0215ab90 kind:function(thumb,size=0xe) addr:0x0215ab90
-func_ov058_0215aba0 kind:function(thumb,size=0x210) addr:0x0215aba0
-func_ov058_0215adb0 kind:function(thumb,size=0x214) addr:0x0215adb0
+_ZN13cFieldDetailsD1Ev kind:function(thumb,size=0x210) addr:0x0215aba0
+_ZN13cFieldDetailsD0Ev kind:function(thumb,size=0x214) addr:0x0215adb0
 func_ov058_0215afc4 kind:function(thumb,size=0xd4) addr:0x0215afc4
 func_ov058_0215b098 kind:function(thumb,size=0xa4) addr:0x0215b098
 func_ov058_0215b13c kind:function(thumb,size=0x6f4) addr:0x0215b13c
@@ -147,7 +147,7 @@ data_ov058_0215f95c kind:data(any) addr:0x0215f95c
 data_ov058_0215f960 kind:data(any) addr:0x0215f960
 data_ov058_0215f964 kind:data(any) addr:0x0215f964
 data_ov058_0215f96c kind:data(any) addr:0x0215f96c
-data_ov058_0215fa1c kind:data(any) addr:0x0215fa1c
+_ZTV13cFieldDetails kind:data(any) addr:0x0215fa14
 data_ov058_0215fa8c kind:data(any) addr:0x0215fa8c
 data_ov058_0215fa98 kind:data(any) addr:0x0215fa98
 data_ov058_0215fab0 kind:data(any) addr:0x0215fab0

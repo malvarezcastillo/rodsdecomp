@@ -1,8 +1,8 @@
 func_ov024_021510c0 kind:function(arm,size=0x1f4) addr:0x021510c0
 func_ov024_021512b4 kind:function(arm,size=0x2c) addr:0x021512b4
 func_ov024_021512e0 kind:function(arm,size=0x30) addr:0x021512e0
-func_ov024_02151310 kind:function(arm,size=0x17c) addr:0x02151310
-func_ov024_0215148c kind:function(arm,size=0x184) addr:0x0215148c
+_ZN14cMainInterruptD1Ev kind:function(arm,size=0x17c) addr:0x02151310
+_ZN14cMainInterruptD0Ev kind:function(arm,size=0x184) addr:0x0215148c
 func_ov024_02151610 kind:function(arm,size=0xf0) addr:0x02151610
 func_ov024_02151700 kind:function(arm,size=0xd0) addr:0x02151700
 func_ov024_021517d0 kind:function(arm,size=0x544) addr:0x021517d0
@@ -28,9 +28,9 @@ data_ov024_02153089 kind:data(any) addr:0x02153089
 data_ov024_0215308a kind:data(any) addr:0x0215308a
 data_ov024_0215308b kind:data(any) addr:0x0215308b
 data_ov024_02153090 kind:data(any) addr:0x02153090
-data_ov024_021530a0 kind:data(any) addr:0x021530a0
-data_ov024_021530ac kind:data(any) addr:0x021530ac
-data_ov024_021530c8 kind:data(any) addr:0x021530c8
+_ZTI14cMainInterrupt kind:data(any) addr:0x021530a0
+_ZTS14cMainInterrupt kind:data(any) addr:0x021530ac
+_ZTV14cMainInterrupt kind:data(any) addr:0x021530c0
 data_ov024_02153138 kind:data(any) addr:0x02153138
 data_ov024_02153148 kind:data(any) addr:0x02153148
 data_ov024_0215315e kind:data(any) addr:0x0215315e

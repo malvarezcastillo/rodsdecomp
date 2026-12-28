@@ -1,6 +1,6 @@
 func_ov020_021510c0 kind:function(arm,size=0x180) addr:0x021510c0
-func_ov020_02151240 kind:function(arm,size=0x104) addr:0x02151240
-func_ov020_02151344 kind:function(arm,size=0x10c) addr:0x02151344
+_ZN10cMainSkillD1Ev kind:function(arm,size=0x104) addr:0x02151240
+_ZN10cMainSkillD0Ev kind:function(arm,size=0x10c) addr:0x02151344
 func_ov020_02151450 kind:function(arm,size=0x100) addr:0x02151450
 func_ov020_02151550 kind:function(arm,size=0xcc) addr:0x02151550
 func_ov020_0215161c kind:function(arm,size=0x4e4) addr:0x0215161c
@@ -46,9 +46,9 @@ data_ov020_02154d64 kind:data(any) addr:0x02154d64
 data_ov020_02154d65 kind:data(any) addr:0x02154d65
 data_ov020_02154d66 kind:data(any) addr:0x02154d66
 data_ov020_02154d67 kind:data(any) addr:0x02154d67
-data_ov020_02154da0 kind:data(any) addr:0x02154da0
-data_ov020_02154dac kind:data(any) addr:0x02154dac
-data_ov020_02154dc4 kind:data(any) addr:0x02154dc4
+_ZTI10cMainSkill kind:data(any) addr:0x02154da0
+_ZTS10cMainSkill kind:data(any) addr:0x02154dac
+_ZTV10cMainSkill kind:data(any) addr:0x02154dbc
 data_ov020_02154e34 kind:data(any) addr:0x02154e34
 data_ov020_02154e44 kind:data(any) addr:0x02154e44
 data_ov020_02154e56 kind:data(any) addr:0x02154e56

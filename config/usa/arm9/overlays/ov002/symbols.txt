@@ -1,6 +1,6 @@
 func_ov002_0214bb80 kind:function(arm,size=0x204) addr:0x0214bb80
-func_ov002_0214bd84 kind:function(arm,size=0x110) addr:0x0214bd84
-func_ov002_0214be94 kind:function(arm,size=0x118) addr:0x0214be94
+_ZN9cWorldMapD1Ev kind:function(arm,size=0x110) addr:0x0214bd84
+_ZN9cWorldMapD0Ev kind:function(arm,size=0x118) addr:0x0214be94
 func_ov002_0214bfac kind:function(arm,size=0x78) addr:0x0214bfac
 func_ov002_0214c024 kind:function(arm,size=0x188) addr:0x0214c024
 func_ov002_0214c1ac kind:function(arm,size=0x278) addr:0x0214c1ac
@@ -55,12 +55,12 @@ data_ov002_0214f658 kind:data(any) addr:0x0214f658
 data_ov002_0214f65c kind:data(any) addr:0x0214f65c
 data_ov002_0214f660 kind:data(any) addr:0x0214f660
 data_ov002_0214f664 kind:data(any) addr:0x0214f664
-data_ov002_0214f6c0 kind:data(any) addr:0x0214f6c0
-data_ov002_0214f6cc kind:data(any) addr:0x0214f6cc
+_ZTS9cWorldMap kind:data(any) addr:0x0214f6c0
+_ZTI9cWorldMap kind:data(any) addr:0x0214f6cc
 data_ov002_0214f6d8 kind:data(any) addr:0x0214f6d8
 data_ov002_0214f700 kind:data(any) addr:0x0214f700
 data_ov002_0214f728 kind:data(any) addr:0x0214f728
-data_ov002_0214f7ac kind:data(any) addr:0x0214f7ac
+_ZTV9cWorldMap kind:data(any) addr:0x0214f7a4
 data_ov002_0214f808 kind:data(any) addr:0x0214f808
 data_ov002_0214f826 kind:data(any) addr:0x0214f826
 data_ov002_0214f844 kind:data(any) addr:0x0214f844

@@ -8,8 +8,8 @@ func_ov029_02151fc8 kind:function(arm,size=0x240) addr:0x02151fc8
 func_ov029_02152208 kind:function(arm,size=0x2d8) addr:0x02152208
 func_ov029_021524e0 kind:function(arm,size=0x2c) addr:0x021524e0
 func_ov029_0215250c kind:function(arm,size=0x30) addr:0x0215250c
-func_ov029_0215253c kind:function(arm,size=0x13c) addr:0x0215253c
-func_ov029_02152678 kind:function(arm,size=0x144) addr:0x02152678
+_ZN10WeaponShop11cWeaponShopD1Ev kind:function(arm,size=0x13c) addr:0x0215253c
+_ZN10WeaponShop11cWeaponShopD0Ev kind:function(arm,size=0x144) addr:0x02152678
 func_ov029_021527bc kind:function(arm,size=0x64) addr:0x021527bc
 func_ov029_02152820 kind:function(arm,size=0x10c) addr:0x02152820
 func_ov029_0215292c kind:function(arm,size=0xc8) addr:0x0215292c
@@ -53,9 +53,9 @@ data_ov029_02156510 kind:data(any) addr:0x02156510
 data_ov029_02156511 kind:data(any) addr:0x02156511
 data_ov029_02156512 kind:data(any) addr:0x02156512
 data_ov029_02156513 kind:data(any) addr:0x02156513
-data_ov029_02156560 kind:data(any) addr:0x02156560
-data_ov029_0215656c kind:data(any) addr:0x0215656c
-data_ov029_02156590 kind:data(any) addr:0x02156590
+_ZTIN10WeaponShop11cWeaponShopE kind:data(any) addr:0x02156560
+_ZTSN10WeaponShop11cWeaponShopE kind:data(any) addr:0x0215656c
+_ZTVN10WeaponShop11cWeaponShopE kind:data(any) addr:0x02156588
 data_ov029_02156600 kind:data(any) addr:0x02156600
 data_ov029_02156622 kind:data(any) addr:0x02156622
 data_ov029_02156644 kind:data(any) addr:0x02156644

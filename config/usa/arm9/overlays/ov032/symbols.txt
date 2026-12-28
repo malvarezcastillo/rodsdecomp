@@ -1,6 +1,6 @@
 func_ov032_021510c0 kind:function(arm,size=0x104) addr:0x021510c0
-func_ov032_021511c4 kind:function(arm,size=0xd4) addr:0x021511c4
-func_ov032_02151298 kind:function(arm,size=0xdc) addr:0x02151298
+_ZN9MultiMenu11cMultiStartD1Ev kind:function(arm,size=0xd4) addr:0x021511c4
+_ZN9MultiMenu11cMultiStartD0Ev kind:function(arm,size=0xdc) addr:0x02151298
 func_ov032_02151374 kind:function(arm,size=0x1e0) addr:0x02151374
 func_ov032_02151554 kind:function(arm,size=0xec) addr:0x02151554
 func_ov032_02151640 kind:function(arm,size=0xc4) addr:0x02151640
@@ -30,9 +30,9 @@ data_ov032_02155cac kind:data(any) addr:0x02155cac
 data_ov032_02155cad kind:data(any) addr:0x02155cad
 data_ov032_02155cae kind:data(any) addr:0x02155cae
 data_ov032_02155caf kind:data(any) addr:0x02155caf
-data_ov032_02155ce0 kind:data(any) addr:0x02155ce0
-data_ov032_02155cec kind:data(any) addr:0x02155cec
-data_ov032_02155d10 kind:data(any) addr:0x02155d10
+_ZTIN9MultiMenu11cMultiStartE kind:data(any) addr:0x02155ce0
+_ZTSN9MultiMenu11cMultiStartE kind:data(any) addr:0x02155cec
+_ZTVN9MultiMenu11cMultiStartE kind:data(any) addr:0x02155d08
 data_ov032_02155d80 kind:data(any) addr:0x02155d80
 data_ov032_02155da2 kind:data(any) addr:0x02155da2
 data_ov032_02155dc4 kind:data(any) addr:0x02155dc4

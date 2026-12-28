@@ -7,8 +7,8 @@ func_ov008_021513d8 kind:function(thumb,size=0x14) addr:0x021513d8
 func_ov008_021513ec kind:function(thumb,size=0x14) addr:0x021513ec
 func_ov008_02151400 kind:function(thumb,size=0x1c) addr:0x02151400
 func_ov008_0215141c kind:function(thumb,size=0x1c) addr:0x0215141c
-func_ov008_02151438 kind:function(thumb,size=0x1a4) addr:0x02151438
-func_ov008_021515dc kind:function(thumb,size=0x1ac) addr:0x021515dc
+_ZN11cMainEffectD1Ev kind:function(thumb,size=0x1a4) addr:0x02151438
+_ZN11cMainEffectD0Ev kind:function(thumb,size=0x1ac) addr:0x021515dc
 func_ov008_02151788 kind:function(thumb,size=0xc4) addr:0x02151788
 func_ov008_0215184c kind:function(thumb,size=0x94) addr:0x0215184c
 func_ov008_021518e0 kind:function(thumb,size=0x508) addr:0x021518e0
@@ -172,9 +172,9 @@ data_ov008_02157f08 kind:data(any) addr:0x02157f08
 data_ov008_02157f2a kind:data(any) addr:0x02157f2a
 data_ov008_02157f4c kind:data(any) addr:0x02157f4c
 data_ov008_02157ff4 kind:data(any) addr:0x02157ff4
-data_ov008_021580f4 kind:data(any) addr:0x021580f4
-data_ov008_02158100 kind:data(any) addr:0x02158100
-data_ov008_02158118 kind:data(any) addr:0x02158118
+_ZTI11cMainEffect kind:data(any) addr:0x021580f4
+_ZTS11cMainEffect kind:data(any) addr:0x02158100
+_ZTV11cMainEffect kind:data(any) addr:0x02158110
 data_ov008_02158188 kind:data(any) addr:0x02158188
 data_ov008_0215819b kind:data(any) addr:0x0215819b
 data_ov008_021581af kind:data(any) addr:0x021581af

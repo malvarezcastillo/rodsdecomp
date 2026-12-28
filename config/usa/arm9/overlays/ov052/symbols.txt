@@ -1,6 +1,6 @@
 func_ov052_021510c0 kind:function(arm,size=0x168) addr:0x021510c0
-func_ov052_02151228 kind:function(arm,size=0xf0) addr:0x02151228
-func_ov052_02151318 kind:function(arm,size=0xf8) addr:0x02151318
+_ZN13cMainPasswordD1Ev kind:function(arm,size=0xf0) addr:0x02151228
+_ZN13cMainPasswordD0Ev kind:function(arm,size=0xf8) addr:0x02151318
 func_ov052_02151410 kind:function(arm,size=0x11c) addr:0x02151410
 func_ov052_0215152c kind:function(arm,size=0x1a4) addr:0x0215152c
 func_ov052_021516d0 kind:function(arm,size=0x604) addr:0x021516d0
@@ -20,10 +20,10 @@ data_ov052_02152eb0 kind:data(any) addr:0x02152eb0
 data_ov052_02152eb1 kind:data(any) addr:0x02152eb1
 data_ov052_02152eb2 kind:data(any) addr:0x02152eb2
 data_ov052_02152eb3 kind:data(any) addr:0x02152eb3
-data_ov052_02152ee0 kind:data(any) addr:0x02152ee0
+_ZTI13cMainPassword kind:data(any) addr:0x02152ee0
 data_ov052_02152eec kind:data(any) addr:0x02152eec
-data_ov052_02152ef8 kind:data(any) addr:0x02152ef8
-data_ov052_02152f10 kind:data(any) addr:0x02152f10
+_ZTS13cMainPassword kind:data(any) addr:0x02152ef8
+_ZTV13cMainPassword kind:data(any) addr:0x02152f08
 data_ov052_02152f80 kind:data(any) addr:0x02152f80
 data_ov052_02152f99 kind:data(any) addr:0x02152f99
 data_ov052_02152fa0 kind:data(any) addr:0x02152fa0

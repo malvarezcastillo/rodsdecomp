@@ -1,6 +1,6 @@
 func_ov009_021510c0 kind:function(arm,size=0x140) addr:0x021510c0
-func_ov009_02151200 kind:function(arm,size=0xcc) addr:0x02151200
-func_ov009_021512cc kind:function(arm,size=0xd4) addr:0x021512cc
+_ZN21cMainGuildKafraSelectD1Ev kind:function(arm,size=0xcc) addr:0x02151200
+_ZN21cMainGuildKafraSelectD0Ev kind:function(arm,size=0xd4) addr:0x021512cc
 func_ov009_021513a0 kind:function(arm,size=0x50) addr:0x021513a0
 func_ov009_021513f0 kind:function(arm,size=0x154) addr:0x021513f0
 func_ov009_02151544 kind:function(arm,size=0xf0) addr:0x02151544
@@ -24,9 +24,9 @@ func_ov009_02152c60 kind:function(arm,size=0xb8) addr:0x02152c60
 func_ov009_02152d18 kind:function(arm,size=0x4c) addr:0x02152d18
 data_ov009_02152d80 kind:data(any) addr:0x02152d80
 data_ov009_02152d89 kind:data(any) addr:0x02152d89
-data_ov009_02152db0 kind:data(any) addr:0x02152db0
-data_ov009_02152dbc kind:data(any) addr:0x02152dbc
-data_ov009_02152ddc kind:data(any) addr:0x02152ddc
+_ZTI21cMainGuildKafraSelect kind:data(any) addr:0x02152db0
+_ZTS21cMainGuildKafraSelect kind:data(any) addr:0x02152dbc
+_ZTV21cMainGuildKafraSelect kind:data(any) addr:0x02152dd4
 data_ov009_02152e1f kind:data(any) addr:0x02152e1f ambiguous
 data_ov009_02152e4c kind:data(any) addr:0x02152e4c
 data_ov009_02152e5c kind:data(any) addr:0x02152e5c

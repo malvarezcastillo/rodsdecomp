@@ -1,6 +1,6 @@
 func_ov051_021510c0 kind:function(arm,size=0x134) addr:0x021510c0
-func_ov051_021511f4 kind:function(arm,size=0xe0) addr:0x021511f4
-func_ov051_021512d4 kind:function(arm,size=0xe8) addr:0x021512d4
+_ZN14cMainButterflyD1Ev kind:function(arm,size=0xe0) addr:0x021511f4
+_ZN14cMainButterflyD0Ev kind:function(arm,size=0xe8) addr:0x021512d4
 func_ov051_021513bc kind:function(arm,size=0x118) addr:0x021513bc
 func_ov051_021514d4 kind:function(arm,size=0xec) addr:0x021514d4
 func_ov051_021515c0 kind:function(arm,size=0x4a8) addr:0x021515c0
@@ -22,9 +22,9 @@ data_ov051_02152df6 kind:data(any) addr:0x02152df6
 data_ov051_02152df7 kind:data(any) addr:0x02152df7
 data_ov051_02152e20 kind:data(any) addr:0x02152e20
 data_ov051_02152e25 kind:data(any) addr:0x02152e25
-data_ov051_02152e80 kind:data(any) addr:0x02152e80
-data_ov051_02152e8c kind:data(any) addr:0x02152e8c
-data_ov051_02152ea8 kind:data(any) addr:0x02152ea8
+_ZTI14cMainButterfly kind:data(any) addr:0x02152e80
+_ZTS14cMainButterfly kind:data(any) addr:0x02152e8c
+_ZTV14cMainButterfly kind:data(any) addr:0x02152ea0
 data_ov051_02152f18 kind:data(any) addr:0x02152f18
 data_ov051_02152f34 kind:data(any) addr:0x02152f34
 data_ov051_02152f50 kind:data(any) addr:0x02152f50

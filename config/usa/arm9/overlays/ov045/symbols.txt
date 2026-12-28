@@ -1,7 +1,7 @@
 func_ov045_021510c0 kind:function(arm,size=0x178) addr:0x021510c0
 func_ov045_02151238 kind:function(arm,size=0x110) addr:0x02151238
-func_ov045_02151348 kind:function(arm,size=0xe0) addr:0x02151348
-func_ov045_02151428 kind:function(arm,size=0xe8) addr:0x02151428
+_ZN9MultiMenu14cMultiGameOverD1Ev kind:function(arm,size=0xe0) addr:0x02151348
+_ZN9MultiMenu14cMultiGameOverD0Ev kind:function(arm,size=0xe8) addr:0x02151428
 func_ov045_02151510 kind:function(arm,size=0x130) addr:0x02151510
 func_ov045_02151640 kind:function(arm,size=0x10c) addr:0x02151640
 func_ov045_0215174c kind:function(arm,size=0xc4) addr:0x0215174c
@@ -30,8 +30,8 @@ func_ov045_021531e8 kind:function(arm,size=0xa0) addr:0x021531e8
 func_ov045_02153288 kind:function(arm,size=0xc4) addr:0x02153288
 func_ov045_0215334c kind:function(arm,size=0x178) addr:0x0215334c
 func_ov045_021534c4 kind:function(arm,size=0x100) addr:0x021534c4
-func_ov045_021535c4 kind:function(arm,size=0xe0) addr:0x021535c4
-func_ov045_021536a4 kind:function(arm,size=0xe8) addr:0x021536a4
+_ZN9MultiMenu20cMultiGameOverSingleD1Ev kind:function(arm,size=0xe0) addr:0x021535c4
+_ZN9MultiMenu20cMultiGameOverSingleD0Ev kind:function(arm,size=0xe8) addr:0x021536a4
 func_ov045_0215378c kind:function(arm,size=0xb8) addr:0x0215378c
 func_ov045_02153844 kind:function(arm,size=0x10c) addr:0x02153844
 func_ov045_02153950 kind:function(arm,size=0xc4) addr:0x02153950
@@ -61,9 +61,9 @@ data_ov045_02154eb8 kind:data(any) addr:0x02154eb8
 data_ov045_02154eb9 kind:data(any) addr:0x02154eb9
 data_ov045_02154eba kind:data(any) addr:0x02154eba
 data_ov045_02154ebb kind:data(any) addr:0x02154ebb
-data_ov045_02154ee0 kind:data(any) addr:0x02154ee0
-data_ov045_02154eec kind:data(any) addr:0x02154eec
-data_ov045_02154f14 kind:data(any) addr:0x02154f14
+_ZTIN9MultiMenu14cMultiGameOverE kind:data(any) addr:0x02154ee0
+_ZTSN9MultiMenu14cMultiGameOverE kind:data(any) addr:0x02154eec
+_ZTVN9MultiMenu14cMultiGameOverE kind:data(any) addr:0x02154f0c
 data_ov045_02154f84 kind:data(any) addr:0x02154f84
 data_ov045_02154fa6 kind:data(any) addr:0x02154fa6
 data_ov045_02154fc8 kind:data(any) addr:0x02154fc8
@@ -76,9 +76,9 @@ data_ov045_021550a6 kind:data(any) addr:0x021550a6
 data_ov045_021550cd kind:data(any) addr:0x021550cd
 data_ov045_021550d7 kind:data(any) addr:0x021550d7
 data_ov045_021550e9 kind:data(any) addr:0x021550e9
-data_ov045_02155110 kind:data(any) addr:0x02155110
-data_ov045_0215511c kind:data(any) addr:0x0215511c
-data_ov045_02155148 kind:data(any) addr:0x02155148
+_ZTIN9MultiMenu20cMultiGameOverSingleE kind:data(any) addr:0x02155110
+_ZTSN9MultiMenu20cMultiGameOverSingleE kind:data(any) addr:0x0215511c
+_ZTVN9MultiMenu20cMultiGameOverSingleE kind:data(any) addr:0x02155140
 data_ov045_021551b8 kind:data(any) addr:0x021551b8
 data_ov045_021551da kind:data(any) addr:0x021551da
 data_ov045_021551fc kind:data(any) addr:0x021551fc

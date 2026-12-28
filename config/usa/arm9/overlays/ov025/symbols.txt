@@ -6,8 +6,8 @@ func_ov025_02151c78 kind:function(arm,size=0x348) addr:0x02151c78
 func_ov025_02151fc0 kind:function(arm,size=0x240) addr:0x02151fc0
 func_ov025_02152200 kind:function(arm,size=0x10) addr:0x02152200
 func_ov025_02152210 kind:function(arm,size=0x150) addr:0x02152210
-func_ov025_02152360 kind:function(arm,size=0xdc) addr:0x02152360
-func_ov025_0215243c kind:function(arm,size=0xe4) addr:0x0215243c
+_ZN16cMainEquipSelectD1Ev kind:function(arm,size=0xdc) addr:0x02152360
+_ZN16cMainEquipSelectD0Ev kind:function(arm,size=0xe4) addr:0x0215243c
 func_ov025_02152520 kind:function(arm,size=0x100) addr:0x02152520
 func_ov025_02152620 kind:function(arm,size=0xcc) addr:0x02152620
 func_ov025_021526ec kind:function(arm,size=0x4a8) addr:0x021526ec
@@ -49,9 +49,9 @@ data_ov025_021560fc kind:data(any) addr:0x021560fc
 data_ov025_021560fd kind:data(any) addr:0x021560fd
 data_ov025_021560fe kind:data(any) addr:0x021560fe
 data_ov025_021560ff kind:data(any) addr:0x021560ff
-data_ov025_02156140 kind:data(any) addr:0x02156140
-data_ov025_0215614c kind:data(any) addr:0x0215614c
-data_ov025_02156168 kind:data(any) addr:0x02156168
+_ZTI16cMainEquipSelect kind:data(any) addr:0x02156140
+_ZTS16cMainEquipSelect kind:data(any) addr:0x0215614c
+_ZTV16cMainEquipSelect kind:data(any) addr:0x02156160
 data_ov025_021561d8 kind:data(any) addr:0x021561d8
 data_ov025_021561e8 kind:data(any) addr:0x021561e8
 data_ov025_021561fa kind:data(any) addr:0x021561fa

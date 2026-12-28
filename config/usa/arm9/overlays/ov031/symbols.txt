@@ -7,8 +7,8 @@ func_ov031_02151fc0 kind:function(arm,size=0x8) addr:0x02151fc0
 func_ov031_02151fc8 kind:function(arm,size=0x240) addr:0x02151fc8
 func_ov031_02152208 kind:function(arm,size=0x10) addr:0x02152208
 func_ov031_02152218 kind:function(arm,size=0x2ac) addr:0x02152218
-func_ov031_021524c4 kind:function(arm,size=0x110) addr:0x021524c4
-func_ov031_021525d4 kind:function(arm,size=0x118) addr:0x021525d4
+_ZN12ItemShopSell13cItemShopSellD1Ev kind:function(arm,size=0x110) addr:0x021524c4
+_ZN12ItemShopSell13cItemShopSellD0Ev kind:function(arm,size=0x118) addr:0x021525d4
 func_ov031_021526ec kind:function(arm,size=0x124) addr:0x021526ec
 func_ov031_02152810 kind:function(arm,size=0x108) addr:0x02152810
 func_ov031_02152918 kind:function(arm,size=0xcc) addr:0x02152918
@@ -54,9 +54,9 @@ data_ov031_02157b84 kind:data(any) addr:0x02157b84
 data_ov031_02157b85 kind:data(any) addr:0x02157b85
 data_ov031_02157b86 kind:data(any) addr:0x02157b86
 data_ov031_02157b87 kind:data(any) addr:0x02157b87
-data_ov031_02157be0 kind:data(any) addr:0x02157be0
-data_ov031_02157bec kind:data(any) addr:0x02157bec
-data_ov031_02157c14 kind:data(any) addr:0x02157c14
+_ZTIN12ItemShopSell13cItemShopSellE kind:data(any) addr:0x02157be0
+_ZTSN12ItemShopSell13cItemShopSellE kind:data(any) addr:0x02157bec
+_ZTVN12ItemShopSell13cItemShopSellE kind:data(any) addr:0x02157c0c
 data_ov031_02157c84 kind:data(any) addr:0x02157c84
 data_ov031_02157ca6 kind:data(any) addr:0x02157ca6
 data_ov031_02157cc8 kind:data(any) addr:0x02157cc8

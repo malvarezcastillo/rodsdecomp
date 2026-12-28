@@ -50,7 +50,7 @@ from:0x0215aa12 kind:thumb_call to:0x0203f774 module:main
 from:0x0215aa1e kind:thumb_call to:0x020a734c module:main
 from:0x0215aa80 kind:thumb_call to:0x02060778 module:main
 from:0x0215aa84 kind:thumb_call to:0x02061720 module:main
-from:0x0215aa9c kind:load to:0x0215fa1c module:overlay(58)
+from:0x0215aa9c kind:load to:0x0215fa14 add:0x8 module:overlay(58)
 from:0x0215aadc kind:load to:0x020ddb30 module:main
 from:0x0215ab0c kind:load to:0x0215ab5d module:overlay(58)
 from:0x0215ab10 kind:load to:0x0215ab39 module:overlay(58)
@@ -110,7 +110,7 @@ from:0x0215ad0c kind:thumb_call to:0x0203f790 module:main
 from:0x0215ad14 kind:thumb_call to:0x0203f248 module:main
 from:0x0215ad1c kind:thumb_call to:0x0203f5b0 module:main
 from:0x0215ad22 kind:thumb_call to:0x0205e3a8 module:main
-from:0x0215ad2c kind:load to:0x0215fa1c module:overlay(58)
+from:0x0215ad2c kind:load to:0x0215fa14 add:0x8 module:overlay(58)
 from:0x0215ad3c kind:load to:0x0215ab91 module:overlay(58)
 from:0x0215ad44 kind:load to:0x0215ab5d module:overlay(58)
 from:0x0215adc2 kind:thumb_call to:0x020a7368 module:main
@@ -158,7 +158,7 @@ from:0x0215af24 kind:thumb_call to:0x0203f248 module:main
 from:0x0215af2c kind:thumb_call to:0x0203f5b0 module:main
 from:0x0215af32 kind:thumb_call to:0x0205e3a8 module:main
 from:0x0215af38 kind:thumb_call_arm to:0x0208475c module:main
-from:0x0215af40 kind:load to:0x0215fa1c module:overlay(58)
+from:0x0215af40 kind:load to:0x0215fa14 add:0x8 module:overlay(58)
 from:0x0215af50 kind:load to:0x0215ab91 module:overlay(58)
 from:0x0215af58 kind:load to:0x0215ab5d module:overlay(58)
 from:0x0215afca kind:thumb_call to:0x0203f5ec module:main

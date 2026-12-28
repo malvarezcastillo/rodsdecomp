@@ -1,6 +1,6 @@
 func_ov004_0214bb80 kind:function(arm,size=0x13c) addr:0x0214bb80
-func_ov004_0214bcbc kind:function(arm,size=0xcc) addr:0x0214bcbc
-func_ov004_0214bd88 kind:function(arm,size=0xd4) addr:0x0214bd88
+_ZN9cMenuTaskD1Ev kind:function(arm,size=0xcc) addr:0x0214bcbc
+_ZN9cMenuTaskD0Ev kind:function(arm,size=0xd4) addr:0x0214bd88
 func_ov004_0214be5c kind:function(arm,size=0xbc) addr:0x0214be5c
 func_ov004_0214bf18 kind:function(arm,size=0xc0) addr:0x0214bf18
 func_ov004_0214bfd8 kind:function(arm,size=0x190) addr:0x0214bfd8
@@ -10,6 +10,6 @@ func_ov004_0214c348 kind:function(arm,size=0xdc) addr:0x0214c348
 func_ov004_0214c424 kind:function(arm,size=0xb0) addr:0x0214c424
 func_ov004_0214c4d4 kind:function(arm,size=0x4) addr:0x0214c4d4
 func_ov004_0214c4d8 kind:function(arm,size=0x34) addr:0x0214c4d8
-data_ov004_0214c520 kind:data(any) addr:0x0214c520
-data_ov004_0214c52c kind:data(any) addr:0x0214c52c
-data_ov004_0214c540 kind:data(any) addr:0x0214c540
+_ZTS9cMenuTask kind:data(any) addr:0x0214c520
+_ZTI9cMenuTask kind:data(any) addr:0x0214c52c
+_ZTV9cMenuTask kind:data(any) addr:0x0214c538

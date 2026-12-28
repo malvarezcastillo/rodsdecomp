@@ -1,6 +1,6 @@
 func_ov059_0215a840 kind:function(arm,size=0xdc) addr:0x0215a840
-func_ov059_0215a91c kind:function(arm,size=0xbc) addr:0x0215a91c
-func_ov059_0215a9d8 kind:function(arm,size=0xc4) addr:0x0215a9d8
+_ZN9FieldText10cFieldTextD1Ev kind:function(arm,size=0xbc) addr:0x0215a91c
+_ZN9FieldText10cFieldTextD0Ev kind:function(arm,size=0xc4) addr:0x0215a9d8
 func_ov059_0215aa9c kind:function(arm,size=0x78) addr:0x0215aa9c
 func_ov059_0215ab14 kind:function(arm,size=0xbc) addr:0x0215ab14
 func_ov059_0215abd0 kind:function(arm,size=0x98) addr:0x0215abd0
@@ -24,9 +24,9 @@ data_ov059_0215c664 kind:data(any) addr:0x0215c664
 data_ov059_0215c67c kind:data(any) addr:0x0215c67c
 data_ov059_0215c6a4 kind:data(any) addr:0x0215c6a4
 data_ov059_0215c6ea kind:data(any) addr:0x0215c6ea
-data_ov059_0215c730 kind:data(any) addr:0x0215c730
-data_ov059_0215c73c kind:data(any) addr:0x0215c73c
-data_ov059_0215c760 kind:data(any) addr:0x0215c760
+_ZTIN9FieldText10cFieldTextE kind:data(any) addr:0x0215c730
+_ZTSN9FieldText10cFieldTextE kind:data(any) addr:0x0215c73c
+_ZTVN9FieldText10cFieldTextE kind:data(any) addr:0x0215c758
 data_ov059_0215c7d0 kind:data(any) addr:0x0215c7d0
 data_ov059_0215c7f1 kind:data(any) addr:0x0215c7f1
 data_ov059_0215c812 kind:data(any) addr:0x0215c812

@@ -1,6 +1,6 @@
 func_ov040_021510c0 kind:function(arm,size=0xf4) addr:0x021510c0
-func_ov040_021511b4 kind:function(arm,size=0xd4) addr:0x021511b4
-func_ov040_02151288 kind:function(arm,size=0xdc) addr:0x02151288
+_ZN9MultiMenu14cMultiWifiMenuD1Ev kind:function(arm,size=0xd4) addr:0x021511b4
+_ZN9MultiMenu14cMultiWifiMenuD0Ev kind:function(arm,size=0xdc) addr:0x02151288
 func_ov040_02151364 kind:function(arm,size=0x100) addr:0x02151364
 func_ov040_02151464 kind:function(arm,size=0xec) addr:0x02151464
 func_ov040_02151550 kind:function(arm,size=0xc4) addr:0x02151550
@@ -24,9 +24,9 @@ data_ov040_021528c0 kind:data(any) addr:0x021528c0
 data_ov040_021528c1 kind:data(any) addr:0x021528c1
 data_ov040_021528c2 kind:data(any) addr:0x021528c2
 data_ov040_021528c3 kind:data(any) addr:0x021528c3
-data_ov040_021528e0 kind:data(any) addr:0x021528e0
-data_ov040_021528ec kind:data(any) addr:0x021528ec
-data_ov040_02152914 kind:data(any) addr:0x02152914
+_ZTIN9MultiMenu14cMultiWifiMenuE kind:data(any) addr:0x021528e0
+_ZTSN9MultiMenu14cMultiWifiMenuE kind:data(any) addr:0x021528ec
+_ZTVN9MultiMenu14cMultiWifiMenuE kind:data(any) addr:0x0215290c
 data_ov040_02152984 kind:data(any) addr:0x02152984
 data_ov040_021529a6 kind:data(any) addr:0x021529a6
 data_ov040_021529c8 kind:data(any) addr:0x021529c8

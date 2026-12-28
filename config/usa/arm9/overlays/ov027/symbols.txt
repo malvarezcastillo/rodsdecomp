@@ -5,8 +5,8 @@ func_ov027_0215131c kind:function(arm,size=0x98) addr:0x0215131c
 func_ov027_021513b4 kind:function(arm,size=0x4c) addr:0x021513b4
 func_ov027_02151400 kind:function(arm,size=0x1d4) addr:0x02151400
 func_ov027_021515d4 kind:function(arm,size=0x40) addr:0x021515d4
-func_ov027_02151614 kind:function(arm,size=0x120) addr:0x02151614
-func_ov027_02151734 kind:function(arm,size=0x128) addr:0x02151734
+_ZN10cMainGuildD1Ev kind:function(arm,size=0x120) addr:0x02151614
+_ZN10cMainGuildD0Ev kind:function(arm,size=0x128) addr:0x02151734
 func_ov027_0215185c kind:function(arm,size=0x168) addr:0x0215185c
 func_ov027_021519c4 kind:function(arm,size=0x234) addr:0x021519c4
 func_ov027_02151bf8 kind:function(arm,size=0xa4) addr:0x02151bf8
@@ -49,13 +49,13 @@ func_ov027_02155158 kind:function(arm,size=0xa0) addr:0x02155158
 func_ov027_021551f8 kind:function(arm,size=0xb0) addr:0x021551f8
 data_ov027_021552b8 kind:data(any) addr:0x021552b8
 data_ov027_021552c0 kind:data(any) addr:0x021552c0
-data_ov027_021552e0 kind:data(any) addr:0x021552e0
-data_ov027_021552ec kind:data(any) addr:0x021552ec
+_ZTI10cMainGuild kind:data(any) addr:0x021552e0
+_ZTS10cMainGuild kind:data(any) addr:0x021552ec
 data_ov027_021552fc kind:data(any) addr:0x021552fc
 data_ov027_021552fd kind:data(any) addr:0x021552fd
 data_ov027_021552fe kind:data(any) addr:0x021552fe
 data_ov027_021552ff kind:data(any) addr:0x021552ff
-data_ov027_02155328 kind:data(any) addr:0x02155328
+_ZTV10cMainGuild kind:data(any) addr:0x02155320
 data_ov027_02155398 kind:data(any) addr:0x02155398
 data_ov027_021553aa kind:data(any) addr:0x021553aa
 data_ov027_021553bc kind:data(any) addr:0x021553bc

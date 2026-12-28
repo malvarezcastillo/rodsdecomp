@@ -7,8 +7,8 @@ func_ov015_02151fa0 kind:function(arm,size=0x10) addr:0x02151fa0
 func_ov015_02151fb0 kind:function(arm,size=0x4c) addr:0x02151fb0
 func_ov015_02151ffc kind:function(arm,size=0x160) addr:0x02151ffc
 func_ov015_0215215c kind:function(arm,size=0x40) addr:0x0215215c
-func_ov015_0215219c kind:function(arm,size=0x100) addr:0x0215219c
-func_ov015_0215229c kind:function(arm,size=0x108) addr:0x0215229c
+_ZN10cMainEquipD1Ev kind:function(arm,size=0x100) addr:0x0215219c
+_ZN10cMainEquipD0Ev kind:function(arm,size=0x108) addr:0x0215229c
 func_ov015_021523a4 kind:function(arm,size=0xfc) addr:0x021523a4
 func_ov015_021524a0 kind:function(arm,size=0xcc) addr:0x021524a0
 func_ov015_0215256c kind:function(arm,size=0x4dc) addr:0x0215256c
@@ -48,9 +48,9 @@ data_ov015_02156084 kind:data(any) addr:0x02156084
 data_ov015_02156085 kind:data(any) addr:0x02156085
 data_ov015_02156086 kind:data(any) addr:0x02156086
 data_ov015_02156087 kind:data(any) addr:0x02156087
-data_ov015_021560c0 kind:data(any) addr:0x021560c0
-data_ov015_021560cc kind:data(any) addr:0x021560cc
-data_ov015_021560e4 kind:data(any) addr:0x021560e4
+_ZTI10cMainEquip kind:data(any) addr:0x021560c0
+_ZTS10cMainEquip kind:data(any) addr:0x021560cc
+_ZTV10cMainEquip kind:data(any) addr:0x021560dc
 data_ov015_02156154 kind:data(any) addr:0x02156154
 data_ov015_02156164 kind:data(any) addr:0x02156164
 data_ov015_02156176 kind:data(any) addr:0x02156176
