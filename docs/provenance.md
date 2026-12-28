@@ -72,6 +72,8 @@ The flags are in `tools/configure.py`:
 
 The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p5, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions: `RTC_ConvertDateTimeToSecond` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p5 and NitroSystem with sp1p6. The other Nitro libraries match with 2.0/sp2p2.
 
+The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2.
+
 The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ.
 
 ## Libraries
@@ -83,12 +85,15 @@ The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntr
 | NitroSDK | Mostly built from source. 895 of 912 functions identified. |
 | NitroSystem | Built from source. 532 of 539 functions identified. |
 | Metrowerks C library and runtime | 154 of 183 functions identified |
-| NitroDWC, with GameSpy | 951 of 2,228 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
+| GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
+| NitroDWC, without GameSpy | 357 of 1,624 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
 | NitroWiFi, CPS and SSL | Sockets (`soc`) and wireless connection (`wcm`) mostly built from source. 369 of 371 functions identified. |
 
 [evidence/library_ranges.tsv](evidence/library_ranges.tsv) lists the address range of each library object. An object called `?` is unknown.
 
 Some parts differ from the versions in other projects: power management (`pm.c`) was mostly rewritten, and there is a streaming decompression block (`mi_uncomp_stream.c`) that the Pokémon games don't have.
+
+The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer than the version in the game. Its changelogs date the difference: the game has the CD key registration that GP gained in July 2007, but not the uniquenick search over several namespaces (September 2007), the blocked list (October 2007) or the changes to server browsing and NAT negotiation from November 2007. The source in `libs/gamespy` leaves these out. The packet structures of `natneg` use byte arrays for unaligned fields, because mwccarm ignores the `#pragma pack` of the original.
 
 ## Names
 
@@ -97,7 +102,7 @@ Some parts differ from the versions in other projects: power management (`pm.c`)
 | Classes, inheritance, vtables, type info | Verified. RTTI in the ROM. See [classes.md](classes.md). |
 | Destructors (`D0`, `D1`) | Verified. First entries of each vtable, checked by the call to `operator delete`. |
 | `Lua_*` | Verified. The name each function is registered with. See [scripts.md](scripts.md). |
-| Lua and dlmalloc | Verified. Compiled from source. |
+| Lua, dlmalloc and the GameSpy SDK | Verified. Compiled from source. |
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
 | Everything else, such as the methods of `cOverlayManager` | Chosen for this project. |
 

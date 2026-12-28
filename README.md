@@ -17,6 +17,7 @@ The full build links every module and reproduces the ROM. Code that has not been
 
 - Most of NitroSDK and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - The sockets and wireless connection parts of NitroWiFi (`libs/NitroWiFi`)
+- The GameSpy SDK, used for online play (`libs/gamespy`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
 - `cOverlayManager`, the first game class (`src/Main/System`)
