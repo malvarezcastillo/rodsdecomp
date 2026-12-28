@@ -1,5 +1,5 @@
-# Upstream Lua sources keep their formatting
-exclude: ^libs/lua/
+# Upstream sources keep their formatting
+exclude: ^libs/(dlmalloc|lua)/
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

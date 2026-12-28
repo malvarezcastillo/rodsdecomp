@@ -99,3 +99,14 @@ libs/lua/src/lzio.c:
 libs/lua/src/lopcodes.c:
     complete
     .rodata     start:0x020b7b5c end:0x020b7b84
+
+src/Main/System/cOverlayManager.cpp:
+    complete
+    .text       start:0x020a2b80 end:0x020a2cd4
+    .data       start:0x020c8e14 end:0x020c8f50
+    .bss        start:0x0214bb68 end:0x0214bb6c
+
+libs/dlmalloc/src/malloc.c:
+    complete
+    .text       start:0x020814d4 end:0x02084480
+    .bss        start:0x0214b284 end:0x0214b468

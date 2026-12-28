@@ -356,7 +356,7 @@ func_02008430 kind:function(arm,size=0x1c) addr:0x02008430
 func_0200844c kind:function(arm,size=0x78) addr:0x0200844c
 func_020084c4 kind:function(arm,size=0x10) addr:0x020084c4
 func_020084d4 kind:function(arm,size=0x68) addr:0x020084d4
-func_0200853c kind:function(arm,size=0xa0) addr:0x0200853c
+OS_GetTick kind:function(arm,size=0xa0) addr:0x0200853c
 func_020085dc kind:function(arm,size=0x10) addr:0x020085dc
 func_020085ec kind:function(arm,size=0x8c) addr:0x020085ec
 func_02008678 kind:function(arm,size=0x40) addr:0x02008678
@@ -570,8 +570,8 @@ func_0200dd38 kind:function(arm,size=0x94) addr:0x0200dd38
 func_0200ddcc kind:function(arm,size=0xf4) addr:0x0200ddcc
 func_0200dec0 kind:function(arm,size=0xf0) addr:0x0200dec0
 func_0200dfb0 kind:function(arm,size=0x10) addr:0x0200dfb0
-func_0200dfc0 kind:function(arm,size=0x54) addr:0x0200dfc0
-func_0200e014 kind:function(arm,size=0x4c) addr:0x0200e014
+FS_LoadOverlay kind:function(arm,size=0x54) addr:0x0200dfc0
+FS_UnloadOverlay kind:function(arm,size=0x4c) addr:0x0200e014
 func_0200e060 kind:function(arm,size=0x40) addr:0x0200e060
 func_0200e0a0 kind:function(arm,size=0xc8) addr:0x0200e0a0
 func_0200e168 kind:function(arm,size=0xb8) addr:0x0200e168
@@ -922,7 +922,7 @@ func_0201c880 kind:function(arm,size=0x1c) addr:0x0201c880
 func_0201c89c kind:function(arm,size=0x78) addr:0x0201c89c
 memcpy kind:function(arm,size=0x20) addr:0x0201c914
 func_0201c934 kind:function(arm,size=0x4c) addr:0x0201c934
-func_0201c980 kind:function(arm,size=0x14) addr:0x0201c980
+memset kind:function(arm,size=0x14) addr:0x0201c980
 func_0201c994 kind:function(arm,size=0x2c) addr:0x0201c994
 memcmp kind:function(arm,size=0x40) addr:0x0201c9c0
 func_0201ca00 kind:function(arm,size=0xb0) addr:0x0201ca00
@@ -3824,28 +3824,28 @@ func_020813e4 kind:function(arm,size=0x8) addr:0x020813e4
 func_020813ec kind:function(arm,size=0x94) addr:0x020813ec
 func_02081480 kind:function(arm,size=0x50) addr:0x02081480
 func_020814d0 kind:function(arm,size=0x4) addr:0x020814d0
-func_020814d4 kind:function(arm,size=0x34) addr:0x020814d4
-func_02081508 kind:function(arm,size=0x80) addr:0x02081508
-func_02081588 kind:function(arm,size=0x4c) addr:0x02081588
-func_020815d4 kind:function(arm,size=0x2c) addr:0x020815d4
-func_02081600 kind:function(arm,size=0x88) addr:0x02081600
-func_02081688 kind:function(arm,size=0x4a4) addr:0x02081688
-func_02081b2c kind:function(arm,size=0x2b0) addr:0x02081b2c
-func_02081ddc kind:function(arm,size=0x1f4) addr:0x02081ddc
-func_02081fd0 kind:function(arm,size=0x48) addr:0x02081fd0
-func_02082018 kind:function(arm,size=0x5a4) addr:0x02082018
-func_020825bc kind:function(arm,size=0x320) addr:0x020825bc
-func_020828dc kind:function(arm,size=0x228) addr:0x020828dc
-func_02082b04 kind:function(arm,size=0x28c) addr:0x02082b04
-func_02082d90 kind:function(arm,size=0x380) addr:0x02082d90
-func_02083110 kind:function(arm,size=0x724) addr:0x02083110
-func_02083834 kind:function(arm,size=0xa8) addr:0x02083834
-func_020838dc kind:function(arm,size=0x58) addr:0x020838dc
-func_02083934 kind:function(arm,size=0x34) addr:0x02083934
-func_02083968 kind:function(arm,size=0x37c) addr:0x02083968
-func_02083ce4 kind:function(arm,size=0x724) addr:0x02083ce4
-func_02084408 kind:function(arm,size=0x50) addr:0x02084408
-func_02084458 kind:function(arm,size=0x28) addr:0x02084458
+segment_holding kind:function(arm,size=0x34) addr:0x020814d4 local
+init_mparams kind:function(arm,size=0x80) addr:0x02081508 local
+init_top kind:function(arm,size=0x4c) addr:0x02081588 local
+init_bins kind:function(arm,size=0x2c) addr:0x020815d4 local
+reset_on_error kind:function(arm,size=0x88) addr:0x02081600 local
+prepend_alloc kind:function(arm,size=0x4a4) addr:0x02081688 local
+add_segment kind:function(arm,size=0x2b0) addr:0x02081b2c local
+sys_alloc kind:function(arm,size=0x1f4) addr:0x02081ddc local
+sys_trim kind:function(arm,size=0x48) addr:0x02081fd0 local
+tmalloc_large kind:function(arm,size=0x5a4) addr:0x02082018 local
+tmalloc_small kind:function(arm,size=0x320) addr:0x020825bc local
+internal_realloc kind:function(arm,size=0x228) addr:0x020828dc local
+internal_memalign kind:function(arm,size=0x28c) addr:0x02082b04 local
+dlmalloc kind:function(arm,size=0x380) addr:0x02082d90
+dlfree kind:function(arm,size=0x724) addr:0x02083110
+init_user_mstate kind:function(arm,size=0xa8) addr:0x02083834 local
+create_mspace_with_base kind:function(arm,size=0x58) addr:0x020838dc
+destroy_mspace kind:function(arm,size=0x34) addr:0x02083934
+mspace_malloc kind:function(arm,size=0x37c) addr:0x02083968
+mspace_free kind:function(arm,size=0x724) addr:0x02083ce4
+mspace_realloc kind:function(arm,size=0x50) addr:0x02084408
+mspace_memalign kind:function(arm,size=0x28) addr:0x02084458
 func_02084480 kind:function(arm,size=0x18) addr:0x02084480
 func_02084498 kind:function(arm,size=0x38) addr:0x02084498
 func_020844d0 kind:function(arm,size=0x40) addr:0x020844d0
@@ -3865,7 +3865,7 @@ _ZN6cMutexD0Ev kind:function(arm,size=0x14) addr:0x02084748
 _ZdlPv kind:function(arm,size=0x18) addr:0x0208475c
 func_02084774 kind:function(arm,size=0x18) addr:0x02084774
 func_0208478c kind:function(arm,size=0x30) addr:0x0208478c
-func_020847bc kind:function(arm,size=0x30) addr:0x020847bc
+_ZnwmiPKci kind:function(arm,size=0x30) addr:0x020847bc
 func_020847ec kind:function(arm,size=0x30) addr:0x020847ec
 func_0208481c kind:function(thumb,size=0x5c) addr:0x0208481c
 _ZN10cThinkDataD1Ev kind:function(thumb,size=0x30) addr:0x02084878
@@ -4891,14 +4891,14 @@ func_020a2a48 kind:function(thumb,size=0x36) addr:0x020a2a48
 func_020a2a80 kind:function(thumb,size=0x7a) addr:0x020a2a80
 func_020a2afc kind:function(thumb,size=0x4a) addr:0x020a2afc
 func_020a2b48 kind:function(thumb,size=0x36) addr:0x020a2b48
-func_020a2b80 kind:function(arm,size=0x2c) addr:0x020a2b80
+_ZN15cOverlayManagerC1Ev kind:function(arm,size=0x2c) addr:0x020a2b80
 _ZN15cOverlayManagerD1Ev kind:function(arm,size=0x4) addr:0x020a2bac
 _ZN15cOverlayManagerD0Ev kind:function(arm,size=0x14) addr:0x020a2bb0
-func_020a2bc4 kind:function(arm,size=0x4c) addr:0x020a2bc4
-func_020a2c10 kind:function(arm,size=0x4) addr:0x020a2c10
-func_020a2c14 kind:function(arm,size=0x50) addr:0x020a2c14
-func_020a2c64 kind:function(arm,size=0x44) addr:0x020a2c64
-func_020a2ca8 kind:function(arm,size=0x2c) addr:0x020a2ca8
+_ZN15cOverlayManager11GetInstanceEv kind:function(arm,size=0x4c) addr:0x020a2bc4
+_ZN15cOverlayManager13func_020a2c10Ev kind:function(arm,size=0x4) addr:0x020a2c10
+_ZN15cOverlayManager4LoadEj kind:function(arm,size=0x50) addr:0x020a2c14
+_ZN15cOverlayManager6UnloadEi kind:function(arm,size=0x44) addr:0x020a2c64
+_ZN15cOverlayManager7GetSlotEj kind:function(arm,size=0x2c) addr:0x020a2ca8
 func_020a2cd4 kind:function(thumb,size=0x44) addr:0x020a2cd4
 func_020a2d18 kind:function(thumb,size=0x3c) addr:0x020a2d18
 func_020a2d54 kind:function(thumb,size=0x40) addr:0x020a2d54
@@ -7285,8 +7285,8 @@ _ZTS12cSkillObject kind:data(any) addr:0x020c8df4
 _ZTV12cSkillObject kind:data(any) addr:0x020c8e04
 _ZTI15cOverlayManager kind:data(any) addr:0x020c8e14
 _ZTV15cOverlayManager kind:data(any) addr:0x020c8e1c
-data_020c8e2c kind:data(any) addr:0x020c8e2c
-data_020c8e3c kind:data(any) addr:0x020c8e3c
+sLastIds kind:data(any) addr:0x020c8e2c local
+sOverlayNumbers kind:data(any) addr:0x020c8e3c local
 _ZTS15cOverlayManager kind:data(any) addr:0x020c8f3c
 _ZTI10cQuestInfo kind:data(any) addr:0x020c8f50
 _ZTS10cQuestInfo kind:data(any) addr:0x020c8f58
@@ -7514,7 +7514,7 @@ data_020d33d0 kind:bss addr:0x020d33d0
 data_020d3400 kind:bss addr:0x020d3400
 data_020d3500 kind:bss addr:0x020d3500
 data_020d3600 kind:bss addr:0x020d3600
-data_020d3700 kind:bss addr:0x020d3700
+errno kind:bss addr:0x020d3700
 data_020d3704 kind:bss addr:0x020d3704
 data_020d3720 kind:bss addr:0x020d3720
 data_020d3724 kind:bss addr:0x020d3724
@@ -7663,9 +7663,8 @@ data_0214a080 kind:bss addr:0x0214a080
 data_0214a180 kind:bss addr:0x0214a180
 data_0214b080 kind:bss addr:0x0214b080
 data_0214b280 kind:bss addr:0x0214b280
-data_0214b284 kind:bss addr:0x0214b284
-data_0214b2a0 kind:bss addr:0x0214b2a0
-data_0214b2c4 kind:bss addr:0x0214b2c4
+malloc_corruption_error_count kind:bss addr:0x0214b284
+_gm_ kind:bss addr:0x0214b2a0 local
 data_0214b468 kind:bss addr:0x0214b468
 data_0214b474 kind:bss addr:0x0214b474
 data_0214b4f4 kind:bss addr:0x0214b4f4
@@ -7685,7 +7684,7 @@ data_0214ba50 kind:bss addr:0x0214ba50
 data_0214bb5c kind:bss addr:0x0214bb5c
 data_0214bb60 kind:bss addr:0x0214bb60
 data_0214bb64 kind:bss addr:0x0214bb64
-data_0214bb68 kind:bss addr:0x0214bb68
+sInstance kind:bss addr:0x0214bb68 local
 data_0214bb6c kind:bss addr:0x0214bb6c
 data_0214bb70 kind:bss addr:0x0214bb70
 data_0214bb74 kind:bss addr:0x0214bb74

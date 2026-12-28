@@ -31,19 +31,20 @@ WIBO_VERSION = '1.1.0' # sjiswrap v1.2.2 crashes under wibo 1.2.0 and 1.3.0
 SJISWRAP_VERSION = 'v1.2.2'
 OBJDIFF_VERSION = 'v3.8.3'
 MWCC_VERSION = "2.0/sp2p2"
-DECOMP_ME_COMPILER = "mwcc_30_131"
+DECOMP_ME_COMPILER = "mwcc_30_137"
 CC_FLAGS = " ".join([
     "-O4,p",                # Optimize maximally for performance
     "-enum int",            # Use int-sized enums
     "-char signed",         # Char type is signed
-    "-str noreuse",         # Equivalent strings are different objects
+    "-str reuse,pool",      # Merge equivalent strings and pool them per file
     "-proc arm946e",        # Target processor
     "-gccext,on",           # Enable GCC extensions
     "-fp soft",             # Compute float operations in software
     "-inline noauto",       # Inline only functions marked with 'inline'
+    "-ipa file",            # Optimize across functions of the same file
     "-lang=c++",            # Set language to C++
     "-Cpp_exceptions off",  # Disable C++ exceptions
-    "-RTTI off",            # Disable runtime type information
+    "-RTTI on",             # Emit runtime type information
     "-interworking",        # Enable ARM/Thumb interworking
     "-w off",               # Disable warnings
     "-sym on",              # Debug info, including line numbers
@@ -53,7 +54,7 @@ CC_FLAGS = " ".join([
 ])
 # Extra flags for source files under these directories, appended to CC_FLAGS
 DIR_CC_FLAGS = {
-    "libs/lua": "-ipa file",
+    "libs/lua": "-str noreuse,nopool",
 }
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
