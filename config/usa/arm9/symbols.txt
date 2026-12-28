@@ -904,13 +904,13 @@ func_0201b8ac kind:function(arm,size=0x58) addr:0x0201b8ac
 func_0201b904 kind:function(arm,size=0x87c) addr:0x0201b904
 func_0201c180 kind:function(arm,size=0x238) addr:0x0201c180
 func_0201c3b8 kind:function(arm,size=0x24) addr:0x0201c3b8
-func_0201c3dc kind:function(arm,size=0x4c) addr:0x0201c3dc
+exit kind:function(arm,size=0x4c) addr:0x0201c3dc
 func_0201c428 kind:function(arm,size=0x128) addr:0x0201c428
 func_0201c550 kind:function(arm,size=0x18) addr:0x0201c550
 func_0201c568 kind:function(arm,size=0x18) addr:0x0201c568
 func_0201c580 kind:function(arm,size=0x14) addr:0x0201c580
 func_0201c594 kind:function(arm,size=0x68) addr:0x0201c594
-func_0201c5fc kind:function(arm,size=0xc) addr:0x0201c5fc
+abs kind:function(arm,size=0xc) addr:0x0201c5fc
 func_0201c608 kind:function(arm,size=0x4) addr:0x0201c608
 func_0201c60c kind:function(arm,size=0x30) addr:0x0201c60c
 func_0201c63c kind:function(arm,size=0x88) addr:0x0201c63c
@@ -920,11 +920,11 @@ func_0201c834 kind:function(arm,size=0x38) addr:0x0201c834
 func_0201c86c kind:function(arm,size=0x14) addr:0x0201c86c
 func_0201c880 kind:function(arm,size=0x1c) addr:0x0201c880
 func_0201c89c kind:function(arm,size=0x78) addr:0x0201c89c
-func_0201c914 kind:function(arm,size=0x20) addr:0x0201c914
+memcpy kind:function(arm,size=0x20) addr:0x0201c914
 func_0201c934 kind:function(arm,size=0x4c) addr:0x0201c934
 func_0201c980 kind:function(arm,size=0x14) addr:0x0201c980
 func_0201c994 kind:function(arm,size=0x2c) addr:0x0201c994
-func_0201c9c0 kind:function(arm,size=0x40) addr:0x0201c9c0
+memcmp kind:function(arm,size=0x40) addr:0x0201c9c0
 func_0201ca00 kind:function(arm,size=0xb0) addr:0x0201ca00
 func_0201cab0 kind:function(arm,size=0x590) addr:0x0201cab0
 func_0201d040 kind:function(arm,size=0x24c) addr:0x0201d040
@@ -936,40 +936,40 @@ func_0201e2ec kind:function(arm,size=0x824) addr:0x0201e2ec
 func_0201eb10 kind:function(arm,size=0x44) addr:0x0201eb10
 func_0201eb54 kind:function(arm,size=0x68) addr:0x0201eb54
 func_0201ebbc kind:function(arm,size=0x18) addr:0x0201ebbc
-func_0201ebd4 kind:function(arm,size=0x2c) addr:0x0201ebd4
+sprintf kind:function(arm,size=0x2c) addr:0x0201ebd4
 func_0201ec00 kind:function(arm,size=0x15c) addr:0x0201ec00
 func_0201ed5c kind:function(arm,size=0x8) addr:0x0201ed5c
 func_0201ed64 kind:function(arm,size=0x34) addr:0x0201ed64
 func_0201ed98 kind:function(arm,size=0x10) addr:0x0201ed98
 func_0201eda8 kind:function(arm,size=0x84) addr:0x0201eda8
 func_0201ee2c kind:function(arm,size=0x130) addr:0x0201ee2c
-func_0201ef5c kind:function(arm,size=0x1c) addr:0x0201ef5c
+strlen kind:function(arm,size=0x1c) addr:0x0201ef5c
 func_0201ef78 kind:function(arm,size=0xc8) addr:0x0201ef78
-func_0201f040 kind:function(arm,size=0x50) addr:0x0201f040
-func_0201f090 kind:function(arm,size=0x30) addr:0x0201f090
-func_0201f0c0 kind:function(arm,size=0x50) addr:0x0201f0c0
+strncpy kind:function(arm,size=0x50) addr:0x0201f040
+strcat kind:function(arm,size=0x30) addr:0x0201f090
+strncat kind:function(arm,size=0x50) addr:0x0201f0c0
 func_0201f110 kind:function(arm,size=0x114) addr:0x0201f110
 func_0201f224 kind:function(arm,size=0x34) addr:0x0201f224
-func_0201f258 kind:function(arm,size=0x3c) addr:0x0201f258
-func_0201f294 kind:function(arm,size=0x88) addr:0x0201f294
+strchr kind:function(arm,size=0x3c) addr:0x0201f258
+strcoll kind:function(arm,size=0x88) addr:0x0201f294
 func_0201f31c kind:function(arm,size=0x204) addr:0x0201f31c
-func_0201f520 kind:function(arm,size=0xc0) addr:0x0201f520
+strcspn kind:function(arm,size=0xc0) addr:0x0201f520
 func_0201f5e0 kind:function(arm,size=0x6c) addr:0x0201f5e0
 func_0201f64c kind:function(arm,size=0x124c) addr:0x0201f64c
-func_02020898 kind:function(arm,size=0xe0) addr:0x02020898
+strtod kind:function(arm,size=0xe0) addr:0x02020898
 func_02020978 kind:function(arm,size=0x10) addr:0x02020978
 func_02020988 kind:function(arm,size=0x3e8) addr:0x02020988
-func_02020d70 kind:function(arm,size=0x98) addr:0x02020d70
+strtoul kind:function(arm,size=0x98) addr:0x02020d70
 func_02020e08 kind:function(arm,size=0xc8) addr:0x02020e08
 func_02020ed0 kind:function(arm,size=0x14) addr:0x02020ed0
 func_02020ee4 kind:function(arm,size=0x1c) addr:0x02020ee4
 func_02020f00 kind:function(arm,size=0x1188) addr:0x02020f00
 func_02022088 kind:function(arm,size=0x28) addr:0x02022088
 func_020220b0 kind:function(arm,size=0x20) addr:0x020220b0
-func_020220d0 kind:function(arm,size=0x1c0) addr:0x020220d0
+floor kind:function(arm,size=0x1c0) addr:0x020220d0
 func_02022290 kind:function(arm,size=0xbc) addr:0x02022290
 func_0202234c kind:function(arm,size=0x24c) addr:0x0202234c
-func_02022598 kind:function(arm,size=0xc) addr:0x02022598
+pow kind:function(arm,size=0xc) addr:0x02022598
 func_020225a4 kind:function(arm,size=0x6c) addr:0x020225a4
 func_02022610 kind:function(arm,size=0x4c) addr:0x02022610
 func_0202265c kind:function(arm,size=0x4) addr:0x0202265c
@@ -993,21 +993,21 @@ func_02023b1c kind:function(arm,size=0x18) addr:0x02023b1c
 func_02023b34 kind:function(arm,size=0x68) addr:0x02023b34
 func_02023b9c kind:function(arm,size=0xc) addr:0x02023b9c
 func_02023ba8 kind:function(arm,size=0xc) addr:0x02023ba8
-func_02023bb4 kind:function(arm,size=0x318) addr:0x02023bb4
+_dadd kind:function(arm,size=0x318) addr:0x02023bb4
 func_02023ecc kind:function(arm,size=0x104) addr:0x02023ecc
-func_02023fd0 kind:function(arm,size=0x4c) addr:0x02023fd0
+_dfix kind:function(arm,size=0x4c) addr:0x02023fd0
 func_0202401c kind:function(arm,size=0x8c) addr:0x0202401c
-func_020240a8 kind:function(arm,size=0x40) addr:0x020240a8
-func_020240e8 kind:function(arm,size=0x3c) addr:0x020240e8
-func_02024124 kind:function(arm,size=0x364) addr:0x02024124
+_dflt kind:function(arm,size=0x40) addr:0x020240a8
+_dfltu kind:function(arm,size=0x3c) addr:0x020240e8
+_dmul kind:function(arm,size=0x364) addr:0x02024124
 func_02024488 kind:function(arm,size=0x19c) addr:0x02024488
-func_0202463c kind:function(arm,size=0x3b4) addr:0x0202463c
+_dsub kind:function(arm,size=0x3b4) addr:0x0202463c
 func_020249f0 kind:function(arm,size=0x21c) addr:0x020249f0
 func_02024c0c kind:function(arm,size=0x8) addr:0x02024c0c
 func_02024c14 kind:function(arm,size=0x98) addr:0x02024c14
-func_02024cac kind:function(arm,size=0xa4) addr:0x02024cac
-func_02024d50 kind:function(arm,size=0x9c) addr:0x02024d50
-func_02024dec kind:function(arm,size=0x8c) addr:0x02024dec
+_dleq kind:function(arm,size=0xa4) addr:0x02024cac
+_dls kind:function(arm,size=0x9c) addr:0x02024d50
+_deq kind:function(arm,size=0x8c) addr:0x02024dec
 func_02024e78 kind:function(arm,size=0x8c) addr:0x02024e78
 func_02024f04 kind:function(arm,size=0x5c) addr:0x02024f04
 func_02024f60 kind:function(arm,size=0x5c) addr:0x02024f60
@@ -1027,9 +1027,9 @@ func_02025bf0 kind:function(arm,size=0x48) addr:0x02025bf0
 .L_02025bfc kind:label(arm) addr:0x02025bfc
 func_02025c38 kind:function(arm,size=0x20) addr:0x02025c38
 func_02025c58 kind:function(arm,size=0x20c) addr:0x02025c58
-func_02025e64 kind:function(arm,size=0x1e4) addr:0x02025e64
+_u32_div_f kind:function(arm,size=0x1e4) addr:0x02025e64
 .L_02025e6c kind:label(arm) addr:0x02025e6c
-func_02026060 kind:function(arm,size=0x544) addr:0x02026060
+_ddiv kind:function(arm,size=0x544) addr:0x02026060
 func_020265a4 kind:function(arm,size=0x4) addr:0x020265a4
 func_020265a8 kind:function(arm,size=0x14) addr:0x020265a8
 func_020265bc kind:function(arm,size=0x14) addr:0x020265bc
@@ -1037,8 +1037,8 @@ func_020265d0 kind:function(arm,size=0x10) addr:0x020265d0
 func_020265e0 kind:function(arm,size=0x50) addr:0x020265e0
 func_02026630 kind:function(arm,size=0x34) addr:0x02026630
 func_02026664 kind:function(arm,size=0x8) addr:0x02026664
-func_0202666c kind:function(arm,size=0xc) addr:0x0202666c
-func_02026678 kind:function(arm,size=0x10) addr:0x02026678
+setjmp kind:function(arm,size=0xc) addr:0x0202666c
+longjmp kind:function(arm,size=0x10) addr:0x02026678
 func_02026688 kind:function(arm,size=0x8c) addr:0x02026688
 func_02026714 kind:function(arm,size=0x8c) addr:0x02026714
 func_020267a0 kind:function(arm,size=0x64) addr:0x020267a0
@@ -2921,9 +2921,9 @@ func_02060624 kind:function(thumb,size=0x2e) addr:0x02060624
 func_02060654 kind:function(thumb,size=0xc) addr:0x02060654
 func_02060660 kind:function(thumb,size=0x2c) addr:0x02060660
 func_0206068c kind:function(thumb,size=0x70) addr:0x0206068c
-func_020606fc kind:function(thumb,size=0x4) addr:0x020606fc
-func_02060700 kind:function(thumb,size=0x4) addr:0x02060700
-func_02060704 kind:function(thumb,size=0x4) addr:0x02060704
+Lua_DPRINT kind:function(thumb,size=0x4) addr:0x020606fc
+Lua_TraceOn kind:function(thumb,size=0x4) addr:0x02060700
+Lua_TraceOff kind:function(thumb,size=0x4) addr:0x02060704
 func_02060708 kind:function(thumb,size=0x1e) addr:0x02060708
 func_02060728 kind:function(thumb,size=0x50) addr:0x02060728
 func_02060778 kind:function(thumb,size=0x30) addr:0x02060778
@@ -2994,7 +2994,7 @@ func_02062f60 kind:function(thumb,size=0x4f8) addr:0x02062f60
 func_02063458 kind:function(thumb,size=0xb0) addr:0x02063458
 func_02063508 kind:function(thumb,size=0xd8) addr:0x02063508
 func_020635e0 kind:function(thumb,size=0xe8) addr:0x020635e0
-func_020636c8 kind:function(thumb,size=0x10c) addr:0x020636c8
+_ZN10CMapScriptC1Ev kind:function(thumb,size=0x10c) addr:0x020636c8
 _ZN10CMapScriptD1Ev kind:function(thumb,size=0x30) addr:0x020637d4
 _ZN10CMapScriptD0Ev kind:function(thumb,size=0x38) addr:0x02063804
 func_0206383c kind:function(thumb,size=0x2c) addr:0x0206383c
@@ -3015,346 +3015,344 @@ func_02065250 kind:function(thumb,size=0x9c) addr:0x02065250
 func_020652ec kind:function(thumb,size=0x9c) addr:0x020652ec
 func_02065388 kind:function(thumb,size=0xfc) addr:0x02065388
 func_02065484 kind:function(thumb,size=0x70) addr:0x02065484
-func_020654f4 kind:function(arm,size=0x24) addr:0x020654f4
-func_02065518 kind:function(arm,size=0x28) addr:0x02065518
-func_02065540 kind:function(arm,size=0xe0) addr:0x02065540
-func_02065620 kind:function(arm,size=0x20) addr:0x02065620
-func_02065640 kind:function(arm,size=0x24) addr:0x02065640
-func_02065664 kind:function(arm,size=0x74) addr:0x02065664
-func_020656d8 kind:function(arm,size=0x4c) addr:0x020656d8
-func_02065724 kind:function(arm,size=0x38) addr:0x02065724
-func_0206575c kind:function(arm,size=0x90) addr:0x0206575c
-func_020657ec kind:function(arm,size=0x1c) addr:0x020657ec
-func_02065808 kind:function(arm,size=0x1c) addr:0x02065808
-func_02065824 kind:function(arm,size=0x58) addr:0x02065824
-func_0206587c kind:function(arm,size=0x34) addr:0x0206587c
-func_020658b0 kind:function(arm,size=0xc4) addr:0x020658b0
-func_02065974 kind:function(arm,size=0x2c) addr:0x02065974
-func_020659a0 kind:function(arm,size=0x28) addr:0x020659a0
-func_020659c8 kind:function(arm,size=0x64) addr:0x020659c8
-func_02065a2c kind:function(arm,size=0x48) addr:0x02065a2c
-func_02065a74 kind:function(arm,size=0x68) addr:0x02065a74
-func_02065adc kind:function(arm,size=0x48) addr:0x02065adc
-func_02065b24 kind:function(arm,size=0x14) addr:0x02065b24
-func_02065b38 kind:function(arm,size=0x9c) addr:0x02065b38
-func_02065bd4 kind:function(arm,size=0x48) addr:0x02065bd4
-func_02065c1c kind:function(arm,size=0xf0) addr:0x02065c1c
-func_02065d0c kind:function(arm,size=0x28) addr:0x02065d0c
-func_02065d34 kind:function(arm,size=0xbc) addr:0x02065d34
-func_02065df0 kind:function(arm,size=0x44) addr:0x02065df0
-func_02065e34 kind:function(arm,size=0x24) addr:0x02065e34
-func_02065e58 kind:function(arm,size=0x28) addr:0x02065e58
-func_02065e80 kind:function(arm,size=0x74) addr:0x02065e80
-func_02065ef4 kind:function(arm,size=0x10) addr:0x02065ef4
-func_02065f04 kind:function(arm,size=0x38) addr:0x02065f04
-func_02065f3c kind:function(arm,size=0x34) addr:0x02065f3c
-func_02065f70 kind:function(arm,size=0x58) addr:0x02065f70
-func_02065fc8 kind:function(arm,size=0x74) addr:0x02065fc8
-func_0206603c kind:function(arm,size=0x48) addr:0x0206603c
-func_02066084 kind:function(arm,size=0x78) addr:0x02066084
-func_020660fc kind:function(arm,size=0x30) addr:0x020660fc
-func_0206612c kind:function(arm,size=0x28) addr:0x0206612c
-func_02066154 kind:function(arm,size=0x24) addr:0x02066154
-func_02066178 kind:function(arm,size=0x6c) addr:0x02066178
-func_020661e4 kind:function(arm,size=0x44) addr:0x020661e4
-func_02066228 kind:function(arm,size=0x20) addr:0x02066228
-func_02066248 kind:function(arm,size=0x20) addr:0x02066248
-func_02066268 kind:function(arm,size=0x1c) addr:0x02066268
-func_02066284 kind:function(arm,size=0x150) addr:0x02066284
-func_020663d4 kind:function(arm,size=0x28) addr:0x020663d4
-func_020663fc kind:function(arm,size=0x2c) addr:0x020663fc
-func_02066428 kind:function(arm,size=0x28) addr:0x02066428
-func_02066450 kind:function(arm,size=0x34) addr:0x02066450
-func_02066484 kind:function(arm,size=0xb8) addr:0x02066484
-func_0206653c kind:function(arm,size=0x70) addr:0x0206653c
-func_020665ac kind:function(arm,size=0xf0) addr:0x020665ac
-func_0206669c kind:function(arm,size=0x34) addr:0x0206669c
-func_020666d0 kind:function(arm,size=0x13c) addr:0x020666d0
-func_0206680c kind:function(arm,size=0x38) addr:0x0206680c
-func_02066844 kind:function(arm,size=0x11c) addr:0x02066844
-func_02066960 kind:function(arm,size=0x40) addr:0x02066960
-func_020669a0 kind:function(arm,size=0x68) addr:0x020669a0
-func_02066a08 kind:function(arm,size=0x24) addr:0x02066a08
-func_02066a2c kind:function(arm,size=0xbc) addr:0x02066a2c
-func_02066ae8 kind:function(arm,size=0xe4) addr:0x02066ae8
-func_02066bcc kind:function(arm,size=0x70) addr:0x02066bcc
-func_02066c3c kind:function(arm,size=0x38) addr:0x02066c3c
-func_02066c74 kind:function(arm,size=0xb4) addr:0x02066c74
-func_02066d28 kind:function(arm,size=0xb0) addr:0x02066d28
-func_02066dd8 kind:function(arm,size=0xa4) addr:0x02066dd8
-func_02066e7c kind:function(arm,size=0xe4) addr:0x02066e7c
-func_02066f60 kind:function(arm,size=0x20) addr:0x02066f60
-func_02066f80 kind:function(arm,size=0x1f4) addr:0x02066f80
-func_02067174 kind:function(arm,size=0xbc) addr:0x02067174
-func_02067230 kind:function(arm,size=0x94) addr:0x02067230
-func_020672c4 kind:function(arm,size=0xbc) addr:0x020672c4
-func_02067380 kind:function(arm,size=0xa8) addr:0x02067380
-func_02067428 kind:function(arm,size=0x274) addr:0x02067428
-func_0206769c kind:function(arm,size=0x18) addr:0x0206769c
-func_020676b4 kind:function(arm,size=0xc8) addr:0x020676b4
-func_0206777c kind:function(arm,size=0x24) addr:0x0206777c
-func_020677a0 kind:function(arm,size=0x1c) addr:0x020677a0
-func_020677bc kind:function(arm,size=0x9c) addr:0x020677bc
-func_02067858 kind:function(arm,size=0x5c) addr:0x02067858
-func_020678b4 kind:function(arm,size=0x38) addr:0x020678b4
-func_020678ec kind:function(arm,size=0x88) addr:0x020678ec
-func_02067974 kind:function(arm,size=0x34) addr:0x02067974
-func_020679a8 kind:function(arm,size=0x5c) addr:0x020679a8
-func_02067a04 kind:function(arm,size=0x50) addr:0x02067a04
-func_02067a54 kind:function(arm,size=0x78) addr:0x02067a54
-func_02067acc kind:function(arm,size=0x5a4) addr:0x02067acc
-func_02068070 kind:function(arm,size=0x20) addr:0x02068070
-func_02068090 kind:function(arm,size=0x3c) addr:0x02068090
-func_020680cc kind:function(arm,size=0x18c) addr:0x020680cc
-func_02068258 kind:function(arm,size=0x30) addr:0x02068258
-func_02068288 kind:function(arm,size=0xc0) addr:0x02068288
-func_02068348 kind:function(arm,size=0x24) addr:0x02068348
-func_0206836c kind:function(arm,size=0x44) addr:0x0206836c
-func_020683b0 kind:function(arm,size=0x50) addr:0x020683b0
-func_02068400 kind:function(arm,size=0x80) addr:0x02068400
-func_02068480 kind:function(arm,size=0xbc) addr:0x02068480
-func_0206853c kind:function(arm,size=0x40) addr:0x0206853c
-func_0206857c kind:function(arm,size=0x9c) addr:0x0206857c
-func_02068618 kind:function(arm,size=0x4c) addr:0x02068618
-func_02068664 kind:function(arm,size=0x58) addr:0x02068664
-func_020686bc kind:function(arm,size=0x68) addr:0x020686bc
-func_02068724 kind:function(arm,size=0x5c) addr:0x02068724
-func_02068780 kind:function(arm,size=0x128) addr:0x02068780
-func_020688a8 kind:function(arm,size=0x70) addr:0x020688a8
-func_02068918 kind:function(arm,size=0x90) addr:0x02068918
-func_020689a8 kind:function(arm,size=0x28) addr:0x020689a8
-func_020689d0 kind:function(arm,size=0x60) addr:0x020689d0
-func_02068a30 kind:function(arm,size=0xe8) addr:0x02068a30
-func_02068b18 kind:function(arm,size=0x1bc) addr:0x02068b18
-func_02068cd4 kind:function(arm,size=0xc4) addr:0x02068cd4
-func_02068d98 kind:function(arm,size=0x254) addr:0x02068d98
-func_02068fec kind:function(arm,size=0x80) addr:0x02068fec
-func_0206906c kind:function(arm,size=0xb0) addr:0x0206906c
-func_0206911c kind:function(arm,size=0x9c) addr:0x0206911c
-func_020691b8 kind:function(arm,size=0xa0) addr:0x020691b8
-func_02069258 kind:function(arm,size=0x70) addr:0x02069258
-func_020692c8 kind:function(arm,size=0xcc) addr:0x020692c8
-func_02069394 kind:function(arm,size=0x4c) addr:0x02069394
-func_020693e0 kind:function(arm,size=0x94) addr:0x020693e0
-func_02069474 kind:function(arm,size=0xf4) addr:0x02069474
-func_02069568 kind:function(arm,size=0x74) addr:0x02069568
-func_020695dc kind:function(arm,size=0x58) addr:0x020695dc
-func_02069634 kind:function(arm,size=0x78) addr:0x02069634
-func_020696ac kind:function(arm,size=0x44) addr:0x020696ac
-func_020696f0 kind:function(arm,size=0xa8) addr:0x020696f0
-func_02069798 kind:function(arm,size=0x1c) addr:0x02069798
-func_020697b4 kind:function(arm,size=0x3c) addr:0x020697b4
-func_020697f0 kind:function(arm,size=0x98) addr:0x020697f0
-func_02069888 kind:function(arm,size=0x84) addr:0x02069888
-func_0206990c kind:function(arm,size=0xb8) addr:0x0206990c
-func_020699c4 kind:function(arm,size=0x44) addr:0x020699c4
-func_02069a08 kind:function(arm,size=0x6c) addr:0x02069a08
-func_02069a74 kind:function(arm,size=0x14) addr:0x02069a74
-func_02069a88 kind:function(arm,size=0x11c) addr:0x02069a88
-func_02069ba4 kind:function(arm,size=0x4c) addr:0x02069ba4
-func_02069bf0 kind:function(arm,size=0xf0) addr:0x02069bf0
-func_02069ce0 kind:function(arm,size=0x200) addr:0x02069ce0
-func_02069ee0 kind:function(arm,size=0x134) addr:0x02069ee0
-func_0206a014 kind:function(arm,size=0xd4) addr:0x0206a014
-func_0206a0e8 kind:function(arm,size=0x8c) addr:0x0206a0e8
-func_0206a174 kind:function(arm,size=0xc8) addr:0x0206a174
-func_0206a23c kind:function(arm,size=0x178) addr:0x0206a23c
-func_0206a3b4 kind:function(arm,size=0x38) addr:0x0206a3b4
-func_0206a3ec kind:function(arm,size=0x5c) addr:0x0206a3ec
-func_0206a448 kind:function(arm,size=0xf4) addr:0x0206a448
-func_0206a53c kind:function(arm,size=0xa0) addr:0x0206a53c
-func_0206a5dc kind:function(arm,size=0xb0) addr:0x0206a5dc
-func_0206a68c kind:function(arm,size=0x7c) addr:0x0206a68c
-func_0206a708 kind:function(arm,size=0xf8) addr:0x0206a708
-func_0206a800 kind:function(arm,size=0x34) addr:0x0206a800
-func_0206a834 kind:function(arm,size=0x64) addr:0x0206a834
-func_0206a898 kind:function(arm,size=0x40) addr:0x0206a898
-func_0206a8d8 kind:function(arm,size=0x98) addr:0x0206a8d8
-func_0206a970 kind:function(arm,size=0x64) addr:0x0206a970
-func_0206a9d4 kind:function(arm,size=0xcc) addr:0x0206a9d4
-func_0206aaa0 kind:function(arm,size=0x13c) addr:0x0206aaa0
-func_0206abdc kind:function(arm,size=0xb0) addr:0x0206abdc
-func_0206ac8c kind:function(arm,size=0xa8) addr:0x0206ac8c
-func_0206ad34 kind:function(arm,size=0x3c) addr:0x0206ad34
-func_0206ad70 kind:function(arm,size=0x20) addr:0x0206ad70
-func_0206ad90 kind:function(arm,size=0x24) addr:0x0206ad90
-func_0206adb4 kind:function(arm,size=0x88) addr:0x0206adb4
-func_0206ae3c kind:function(arm,size=0x8c) addr:0x0206ae3c
-func_0206aec8 kind:function(arm,size=0x50) addr:0x0206aec8
-func_0206af18 kind:function(arm,size=0x88) addr:0x0206af18
-func_0206afa0 kind:function(arm,size=0x44) addr:0x0206afa0
-func_0206afe4 kind:function(arm,size=0x88) addr:0x0206afe4
-func_0206b06c kind:function(arm,size=0x10) addr:0x0206b06c
-func_0206b07c kind:function(arm,size=0x48) addr:0x0206b07c
-func_0206b0c4 kind:function(arm,size=0xc4) addr:0x0206b0c4
-func_0206b188 kind:function(arm,size=0xa4) addr:0x0206b188
-func_0206b22c kind:function(arm,size=0x74) addr:0x0206b22c
-func_0206b2a0 kind:function(arm,size=0x34) addr:0x0206b2a0
-func_0206b2d4 kind:function(arm,size=0x5c) addr:0x0206b2d4
-func_0206b330 kind:function(arm,size=0x188) addr:0x0206b330
-func_0206b4b8 kind:function(arm,size=0xc8) addr:0x0206b4b8
-func_0206b580 kind:function(arm,size=0x2a0) addr:0x0206b580
-func_0206b820 kind:function(arm,size=0x424) addr:0x0206b820
-func_0206bc44 kind:function(arm,size=0x754) addr:0x0206bc44
-func_0206c398 kind:function(arm,size=0x4c) addr:0x0206c398
-func_0206c3e4 kind:function(arm,size=0x18) addr:0x0206c3e4
-func_0206c3fc kind:function(arm,size=0x90) addr:0x0206c3fc
-func_0206c48c kind:function(arm,size=0x18) addr:0x0206c48c
-func_0206c4a4 kind:function(arm,size=0x54) addr:0x0206c4a4
-func_0206c4f8 kind:function(arm,size=0x34) addr:0x0206c4f8
-func_0206c52c kind:function(arm,size=0x20) addr:0x0206c52c
-func_0206c54c kind:function(arm,size=0x30) addr:0x0206c54c
-func_0206c57c kind:function(arm,size=0xa8) addr:0x0206c57c
-func_0206c624 kind:function(arm,size=0xbc) addr:0x0206c624
-func_0206c6e0 kind:function(arm,size=0x64) addr:0x0206c6e0
-func_0206c744 kind:function(arm,size=0x284) addr:0x0206c744
-func_0206c9c8 kind:function(arm,size=0x28) addr:0x0206c9c8
-func_0206c9f0 kind:function(arm,size=0x120) addr:0x0206c9f0
-func_0206cb10 kind:function(arm,size=0x2c) addr:0x0206cb10
-func_0206cb3c kind:function(arm,size=0x30) addr:0x0206cb3c
-func_0206cb6c kind:function(arm,size=0x6c) addr:0x0206cb6c
-func_0206cbd8 kind:function(arm,size=0x20) addr:0x0206cbd8
-func_0206cbf8 kind:function(arm,size=0x18) addr:0x0206cbf8
-func_0206cc10 kind:function(arm,size=0x18) addr:0x0206cc10
-func_0206cc28 kind:function(arm,size=0x7c) addr:0x0206cc28
-func_0206cca4 kind:function(arm,size=0x28) addr:0x0206cca4
-func_0206cccc kind:function(arm,size=0x14) addr:0x0206cccc
-func_0206cce0 kind:function(arm,size=0x28) addr:0x0206cce0
-func_0206cd08 kind:function(arm,size=0x24) addr:0x0206cd08
-func_0206cd2c kind:function(arm,size=0xdc) addr:0x0206cd2c
-func_0206ce08 kind:function(arm,size=0x5c) addr:0x0206ce08
-func_0206ce64 kind:function(arm,size=0x50) addr:0x0206ce64
-func_0206ceb4 kind:function(arm,size=0x54) addr:0x0206ceb4
-func_0206cf08 kind:function(arm,size=0x14c) addr:0x0206cf08
-func_0206d054 kind:function(arm,size=0x48) addr:0x0206d054
-func_0206d09c kind:function(arm,size=0x30) addr:0x0206d09c
-func_0206d0cc kind:function(arm,size=0xa8) addr:0x0206d0cc
-func_0206d174 kind:function(arm,size=0x48) addr:0x0206d174
-func_0206d1bc kind:function(arm,size=0x8c) addr:0x0206d1bc
-func_0206d248 kind:function(arm,size=0x38) addr:0x0206d248
-func_0206d280 kind:function(arm,size=0x2c) addr:0x0206d280
-func_0206d2ac kind:function(arm,size=0x5c) addr:0x0206d2ac
-func_0206d308 kind:function(arm,size=0x15c) addr:0x0206d308
-func_0206d464 kind:function(arm,size=0xf8) addr:0x0206d464
-func_0206d55c kind:function(arm,size=0x1f8) addr:0x0206d55c
-func_0206d754 kind:function(arm,size=0x90) addr:0x0206d754
-func_0206d7e4 kind:function(arm,size=0x48) addr:0x0206d7e4
-func_0206d82c kind:function(arm,size=0x38) addr:0x0206d82c
-func_0206d864 kind:function(arm,size=0xcc) addr:0x0206d864
-func_0206d930 kind:function(arm,size=0x50) addr:0x0206d930
-func_0206d980 kind:function(arm,size=0x80) addr:0x0206d980
-func_0206da00 kind:function(arm,size=0x4c) addr:0x0206da00
-func_0206da4c kind:function(arm,size=0x1b8) addr:0x0206da4c
-func_0206dc04 kind:function(arm,size=0x118) addr:0x0206dc04
-func_0206dd1c kind:function(arm,size=0xcc) addr:0x0206dd1c
-func_0206dde8 kind:function(arm,size=0x64) addr:0x0206dde8
-func_0206de4c kind:function(arm,size=0x160) addr:0x0206de4c
-func_0206dfac kind:function(arm,size=0x7c) addr:0x0206dfac
-func_0206e028 kind:function(arm,size=0x11c) addr:0x0206e028
-func_0206e144 kind:function(arm,size=0x1b4) addr:0x0206e144
-func_0206e2f8 kind:function(arm,size=0x40) addr:0x0206e2f8
-func_0206e338 kind:function(arm,size=0x168) addr:0x0206e338
-func_0206e4a0 kind:function(arm,size=0xf4) addr:0x0206e4a0
-func_0206e594 kind:function(arm,size=0x10) addr:0x0206e594
-func_0206e5a4 kind:function(arm,size=0x58) addr:0x0206e5a4
-func_0206e5fc kind:function(arm,size=0x38) addr:0x0206e5fc
-func_0206e634 kind:function(arm,size=0xa0) addr:0x0206e634
-func_0206e6d4 kind:function(arm,size=0x15c) addr:0x0206e6d4
-func_0206e830 kind:function(arm,size=0x3c) addr:0x0206e830
-func_0206e86c kind:function(arm,size=0x8c) addr:0x0206e86c
-func_0206e8f8 kind:function(arm,size=0xa4) addr:0x0206e8f8
-func_0206e99c kind:function(arm,size=0xdc) addr:0x0206e99c
-func_0206ea78 kind:function(arm,size=0x30) addr:0x0206ea78
-func_0206eaa8 kind:function(arm,size=0x128) addr:0x0206eaa8
-func_0206ebd0 kind:function(arm,size=0x130) addr:0x0206ebd0
-func_0206ed00 kind:function(arm,size=0x144) addr:0x0206ed00
-func_0206ee44 kind:function(arm,size=0xb4) addr:0x0206ee44
-func_0206eef8 kind:function(arm,size=0x38) addr:0x0206eef8
-func_0206ef30 kind:function(arm,size=0xec) addr:0x0206ef30
-func_0206f01c kind:function(arm,size=0xa0) addr:0x0206f01c
-func_0206f0bc kind:function(arm,size=0x94) addr:0x0206f0bc
-func_0206f150 kind:function(arm,size=0x58) addr:0x0206f150
-func_0206f1a8 kind:function(arm,size=0x58) addr:0x0206f1a8
-func_0206f200 kind:function(arm,size=0x70) addr:0x0206f200
-func_0206f270 kind:function(arm,size=0xd8) addr:0x0206f270
-func_0206f348 kind:function(arm,size=0x154) addr:0x0206f348
-func_0206f49c kind:function(arm,size=0x68) addr:0x0206f49c
-func_0206f504 kind:function(arm,size=0xd4) addr:0x0206f504
-func_0206f5d8 kind:function(arm,size=0x44) addr:0x0206f5d8
-func_0206f61c kind:function(arm,size=0x9c) addr:0x0206f61c
-func_0206f6b8 kind:function(arm,size=0x5c) addr:0x0206f6b8
-func_0206f714 kind:function(arm,size=0x80) addr:0x0206f714
-func_0206f794 kind:function(arm,size=0x3c) addr:0x0206f794
-func_0206f7d0 kind:function(arm,size=0x11c) addr:0x0206f7d0
-func_0206f8ec kind:function(arm,size=0xc) addr:0x0206f8ec
-func_0206f8f8 kind:function(arm,size=0x80) addr:0x0206f8f8
-func_0206f978 kind:function(arm,size=0xe4) addr:0x0206f978
-func_0206fa5c kind:function(arm,size=0xe0) addr:0x0206fa5c
-func_0206fb3c kind:function(arm,size=0xd8) addr:0x0206fb3c
-func_0206fc14 kind:function(arm,size=0x88) addr:0x0206fc14
-func_0206fc9c kind:function(arm,size=0xec) addr:0x0206fc9c
-func_0206fd88 kind:function(arm,size=0x48) addr:0x0206fd88
-func_0206fdd0 kind:function(arm,size=0x68) addr:0x0206fdd0
-func_0206fe38 kind:function(arm,size=0x44) addr:0x0206fe38
-func_0206fe7c kind:function(arm,size=0x90) addr:0x0206fe7c
-func_0206ff0c kind:function(arm,size=0x80) addr:0x0206ff0c
-func_0206ff8c kind:function(arm,size=0x80) addr:0x0206ff8c
-func_0207000c kind:function(arm,size=0xe0) addr:0x0207000c
-func_020700ec kind:function(arm,size=0x16c) addr:0x020700ec
-func_02070258 kind:function(arm,size=0x2c) addr:0x02070258
-func_02070284 kind:function(arm,size=0x98) addr:0x02070284
-func_0207031c kind:function(arm,size=0x84) addr:0x0207031c
-func_020703a0 kind:function(arm,size=0x70) addr:0x020703a0
-func_02070410 kind:function(arm,size=0x4c) addr:0x02070410
-func_0207045c kind:function(arm,size=0x12c) addr:0x0207045c
-func_02070588 kind:function(arm,size=0x8c) addr:0x02070588
-func_02070614 kind:function(arm,size=0x50) addr:0x02070614
-func_02070664 kind:function(arm,size=0xac) addr:0x02070664
-func_02070710 kind:function(arm,size=0x94) addr:0x02070710
-func_020707a4 kind:function(arm,size=0x64) addr:0x020707a4
-func_02070808 kind:function(arm,size=0x58) addr:0x02070808
-func_02070860 kind:function(arm,size=0xd8) addr:0x02070860
-func_02070938 kind:function(arm,size=0x88) addr:0x02070938
-func_020709c0 kind:function(arm,size=0x64) addr:0x020709c0
-func_02070a24 kind:function(arm,size=0x40) addr:0x02070a24
-func_02070a64 kind:function(arm,size=0x68) addr:0x02070a64
-func_02070acc kind:function(arm,size=0x30) addr:0x02070acc
-func_02070afc kind:function(arm,size=0x2c) addr:0x02070afc
-func_02070b28 kind:function(arm,size=0x18) addr:0x02070b28
-func_02070b40 kind:function(arm,size=0x40) addr:0x02070b40
-func_02070b80 kind:function(arm,size=0x24) addr:0x02070b80
-func_02070ba4 kind:function(arm,size=0x5c) addr:0x02070ba4
-func_02070c00 kind:function(arm,size=0x60) addr:0x02070c00
-func_02070c60 kind:function(arm,size=0x1d0) addr:0x02070c60
-func_02070e30 kind:function(arm,size=0x1c0) addr:0x02070e30
-func_02070ff0 kind:function(arm,size=0x114) addr:0x02070ff0
-func_02071104 kind:function(arm,size=0x58) addr:0x02071104
-func_0207115c kind:function(arm,size=0x80) addr:0x0207115c
-func_020711dc kind:function(arm,size=0x6c) addr:0x020711dc
-func_02071248 kind:function(arm,size=0x6c) addr:0x02071248
-func_020712b4 kind:function(arm,size=0x68) addr:0x020712b4
-func_0207131c kind:function(arm,size=0xcc) addr:0x0207131c
-func_020713e8 kind:function(arm,size=0xd0) addr:0x020713e8
-func_020714b8 kind:function(arm,size=0xb8) addr:0x020714b8
-func_02071570 kind:function(arm,size=0x120) addr:0x02071570
-func_02071690 kind:function(arm,size=0x154) addr:0x02071690
-func_020717e4 kind:function(arm,size=0x6c) addr:0x020717e4
-func_02071850 kind:function(arm,size=0xc4) addr:0x02071850
-func_02071914 kind:function(arm,size=0xb4) addr:0x02071914
-func_020719c8 kind:function(arm,size=0x6c) addr:0x020719c8
-func_02071a34 kind:function(arm,size=0x4) addr:0x02071a34
-func_02071a38 kind:function(arm,size=0x94) addr:0x02071a38
-func_02071acc kind:function(arm,size=0xc4) addr:0x02071acc
-func_02071b90 kind:function(arm,size=0x17c) addr:0x02071b90
-func_02071d0c kind:function(arm,size=0x1e4) addr:0x02071d0c
-func_02071ef0 kind:function(arm,size=0x214) addr:0x02071ef0
-func_02072104 kind:function(arm,size=0x13dc) addr:0x02072104
-func_020734e0 kind:function(arm,size=0x8) addr:0x020734e0
-func_020734e8 kind:function(arm,size=0x54) addr:0x020734e8
-func_0207353c kind:function(arm,size=0x4c) addr:0x0207353c
-func_02073588 kind:function(arm,size=0x1c) addr:0x02073588
-func_020735a4 kind:function(arm,size=0x74) addr:0x020735a4
-func_02073618 kind:function(arm,size=0x54) addr:0x02073618
+getS kind:function(arm,size=0x24) addr:0x020654f4 local
+luaL_loadbuffer kind:function(arm,size=0x28) addr:0x02065518
+index2adr kind:function(arm,size=0xe0) addr:0x02065540 local
+getcurrenv kind:function(arm,size=0x20) addr:0x02065620 local
+lua_gettop kind:function(arm,size=0x24) addr:0x02065640
+lua_settop kind:function(arm,size=0x74) addr:0x02065664
+lua_tonumber kind:function(arm,size=0x4c) addr:0x020656d8
+lua_toboolean kind:function(arm,size=0x38) addr:0x02065724
+lua_tolstring kind:function(arm,size=0x90) addr:0x0206575c
+lua_pushnil kind:function(arm,size=0x1c) addr:0x020657ec
+lua_pushnumber kind:function(arm,size=0x1c) addr:0x02065808
+lua_pushlstring kind:function(arm,size=0x58) addr:0x02065824
+lua_pushstring kind:function(arm,size=0x34) addr:0x0206587c
+lua_pushcclosure kind:function(arm,size=0xc4) addr:0x020658b0
+lua_pushboolean kind:function(arm,size=0x2c) addr:0x02065974
+lua_gettable kind:function(arm,size=0x28) addr:0x020659a0
+lua_getfield kind:function(arm,size=0x64) addr:0x020659c8
+lua_rawgeti kind:function(arm,size=0x48) addr:0x02065a2c
+lua_setfield kind:function(arm,size=0x68) addr:0x02065a74
+lua_call kind:function(arm,size=0x48) addr:0x02065adc
+f_call kind:function(arm,size=0x14) addr:0x02065b24 local
+lua_pcall kind:function(arm,size=0x9c) addr:0x02065b38
+lua_load kind:function(arm,size=0x48) addr:0x02065bd4
+lua_gc kind:function(arm,size=0xf0) addr:0x02065c1c
+isnumeral kind:function(arm,size=0x28) addr:0x02065d0c local
+luaK_nil kind:function(arm,size=0xbc) addr:0x02065d34
+luaK_jump kind:function(arm,size=0x44) addr:0x02065df0
+luaK_ret kind:function(arm,size=0x24) addr:0x02065e34
+condjump kind:function(arm,size=0x28) addr:0x02065e58 local
+fixjump kind:function(arm,size=0x74) addr:0x02065e80 local
+luaK_getlabel kind:function(arm,size=0x10) addr:0x02065ef4
+getjump kind:function(arm,size=0x38) addr:0x02065f04 local
+getjumpcontrol kind:function(arm,size=0x34) addr:0x02065f3c local
+need_value kind:function(arm,size=0x58) addr:0x02065f70 local
+patchtestreg kind:function(arm,size=0x74) addr:0x02065fc8 local
+removevalues kind:function(arm,size=0x48) addr:0x0206603c local
+patchlistaux kind:function(arm,size=0x78) addr:0x02066084 local
+dischargejpc kind:function(arm,size=0x30) addr:0x020660fc local
+luaK_patchlist kind:function(arm,size=0x28) addr:0x0206612c
+luaK_patchtohere kind:function(arm,size=0x24) addr:0x02066154
+luaK_concat kind:function(arm,size=0x6c) addr:0x02066178
+luaK_checkstack kind:function(arm,size=0x44) addr:0x020661e4
+luaK_reserveregs kind:function(arm,size=0x20) addr:0x02066228
+freereg kind:function(arm,size=0x20) addr:0x02066248 local
+freeexp kind:function(arm,size=0x1c) addr:0x02066268 local
+addk kind:function(arm,size=0x150) addr:0x02066284 local
+luaK_stringK kind:function(arm,size=0x28) addr:0x020663d4
+luaK_numberK kind:function(arm,size=0x2c) addr:0x020663fc
+boolK kind:function(arm,size=0x28) addr:0x02066428 local
+nilK kind:function(arm,size=0x34) addr:0x02066450 local
+luaK_setreturns kind:function(arm,size=0xb8) addr:0x02066484
+luaK_setoneret kind:function(arm,size=0x70) addr:0x0206653c
+luaK_dischargevars kind:function(arm,size=0xf0) addr:0x020665ac
+code_label kind:function(arm,size=0x34) addr:0x0206669c local
+discharge2reg kind:function(arm,size=0x13c) addr:0x020666d0 local
+discharge2anyreg kind:function(arm,size=0x38) addr:0x0206680c local
+exp2reg kind:function(arm,size=0x11c) addr:0x02066844 local
+luaK_exp2nextreg kind:function(arm,size=0x40) addr:0x02066960
+luaK_exp2anyreg kind:function(arm,size=0x68) addr:0x020669a0
+luaK_exp2val kind:function(arm,size=0x24) addr:0x02066a08
+luaK_exp2RK kind:function(arm,size=0xbc) addr:0x02066a2c
+luaK_storevar kind:function(arm,size=0xe4) addr:0x02066ae8
+luaK_self kind:function(arm,size=0x70) addr:0x02066bcc
+invertjump kind:function(arm,size=0x38) addr:0x02066c3c local
+jumponcond kind:function(arm,size=0xb4) addr:0x02066c74 local
+luaK_goiftrue kind:function(arm,size=0xb0) addr:0x02066d28
+luaK_goiffalse kind:function(arm,size=0xa4) addr:0x02066dd8 local
+codenot kind:function(arm,size=0xe4) addr:0x02066e7c local
+luaK_indexed kind:function(arm,size=0x20) addr:0x02066f60
+constfolding kind:function(arm,size=0x1f4) addr:0x02066f80 local
+codearith kind:function(arm,size=0xbc) addr:0x02067174 local
+codecomp kind:function(arm,size=0x94) addr:0x02067230 local
+luaK_prefix kind:function(arm,size=0xbc) addr:0x020672c4
+luaK_infix kind:function(arm,size=0xa8) addr:0x02067380
+luaK_posfix kind:function(arm,size=0x274) addr:0x02067428
+luaK_fixline kind:function(arm,size=0x18) addr:0x0206769c
+luaK_code kind:function(arm,size=0xc8) addr:0x020676b4 local
+luaK_codeABC kind:function(arm,size=0x24) addr:0x0206777c
+luaK_codeABx kind:function(arm,size=0x1c) addr:0x020677a0
+luaK_setlist kind:function(arm,size=0x9c) addr:0x020677bc
+currentpc kind:function(arm,size=0x5c) addr:0x02067858 local
+currentline kind:function(arm,size=0x38) addr:0x020678b4 local
+lua_getstack kind:function(arm,size=0x88) addr:0x020678ec
+getluaproto kind:function(arm,size=0x34) addr:0x02067974 local
+precheck kind:function(arm,size=0x5c) addr:0x020679a8 local
+luaG_checkopenop kind:function(arm,size=0x50) addr:0x02067a04
+checkArgMode kind:function(arm,size=0x78) addr:0x02067a54 local
+symbexec kind:function(arm,size=0x5a4) addr:0x02067acc local
+luaG_checkcode kind:function(arm,size=0x20) addr:0x02068070
+kname kind:function(arm,size=0x3c) addr:0x02068090 local
+getobjname kind:function(arm,size=0x18c) addr:0x020680cc local
+isinstack kind:function(arm,size=0x30) addr:0x02068258 local
+luaG_typeerror kind:function(arm,size=0xc0) addr:0x02068288
+luaG_concaterror kind:function(arm,size=0x24) addr:0x02068348
+luaG_aritherror kind:function(arm,size=0x44) addr:0x0206836c
+luaG_ordererror kind:function(arm,size=0x50) addr:0x020683b0
+addinfo kind:function(arm,size=0x80) addr:0x02068400 local
+luaG_errormsg kind:function(arm,size=0xbc) addr:0x02068480
+luaG_runerror kind:function(arm,size=0x40) addr:0x0206853c
+luaD_seterrorobj kind:function(arm,size=0x9c) addr:0x0206857c
+restore_stack_limit kind:function(arm,size=0x4c) addr:0x02068618 local
+resetstack kind:function(arm,size=0x58) addr:0x02068664 local
+luaD_throw kind:function(arm,size=0x68) addr:0x020686bc
+luaD_rawrunprotected kind:function(arm,size=0x5c) addr:0x02068724
+correctstack kind:function(arm,size=0x128) addr:0x02068780 local
+luaD_reallocstack kind:function(arm,size=0x70) addr:0x020688a8
+luaD_reallocCI kind:function(arm,size=0x90) addr:0x02068918
+luaD_growstack kind:function(arm,size=0x28) addr:0x020689a8
+growCI kind:function(arm,size=0x60) addr:0x020689d0 local
+luaD_callhook kind:function(arm,size=0xe8) addr:0x02068a30
+adjust_varargs kind:function(arm,size=0x1bc) addr:0x02068b18 local
+tryfuncTM kind:function(arm,size=0xc4) addr:0x02068cd4 local
+luaD_precall kind:function(arm,size=0x254) addr:0x02068d98
+callrethooks kind:function(arm,size=0x80) addr:0x02068fec local
+luaD_poscall kind:function(arm,size=0xb0) addr:0x0206906c
+luaD_call kind:function(arm,size=0x9c) addr:0x0206911c
+resume kind:function(arm,size=0xa0) addr:0x020691b8 local
+resume_error kind:function(arm,size=0x70) addr:0x02069258 local
+lua_resume kind:function(arm,size=0xcc) addr:0x020692c8
+lua_yield kind:function(arm,size=0x4c) addr:0x02069394
+luaD_pcall kind:function(arm,size=0x94) addr:0x020693e0
+f_parser kind:function(arm,size=0xf4) addr:0x02069474 local
+luaD_protectedparser kind:function(arm,size=0x74) addr:0x02069568
+luaF_newCclosure kind:function(arm,size=0x58) addr:0x020695dc
+luaF_newLclosure kind:function(arm,size=0x78) addr:0x02069634
+luaF_newupval kind:function(arm,size=0x44) addr:0x020696ac
+luaF_findupval kind:function(arm,size=0xa8) addr:0x020696f0
+unlinkupval kind:function(arm,size=0x1c) addr:0x02069798 local
+luaF_freeupval kind:function(arm,size=0x3c) addr:0x020697b4
+luaF_close kind:function(arm,size=0x98) addr:0x020697f0
+luaF_newproto kind:function(arm,size=0x84) addr:0x02069888
+luaF_freeproto kind:function(arm,size=0xb8) addr:0x0206990c
+luaF_freeclosure kind:function(arm,size=0x44) addr:0x020699c4
+luaF_getlocalname kind:function(arm,size=0x6c) addr:0x02069a08
+removeentry kind:function(arm,size=0x14) addr:0x02069a74 local
+reallymarkobject kind:function(arm,size=0x11c) addr:0x02069a88 local
+marktmu kind:function(arm,size=0x4c) addr:0x02069ba4 local
+luaC_separateudata kind:function(arm,size=0xf0) addr:0x02069bf0
+traversetable kind:function(arm,size=0x200) addr:0x02069ce0 local
+traverseproto kind:function(arm,size=0x134) addr:0x02069ee0 local
+traverseclosure kind:function(arm,size=0xd4) addr:0x0206a014 local
+checkstacksizes kind:function(arm,size=0x8c) addr:0x0206a0e8 local
+traversestack kind:function(arm,size=0xc8) addr:0x0206a174 local
+propagatemark kind:function(arm,size=0x178) addr:0x0206a23c local
+propagateall kind:function(arm,size=0x38) addr:0x0206a3b4 local
+iscleared kind:function(arm,size=0x5c) addr:0x0206a3ec local
+cleartable kind:function(arm,size=0xf4) addr:0x0206a448 local
+freeobj kind:function(arm,size=0xa0) addr:0x0206a53c local
+sweeplist kind:function(arm,size=0xb0) addr:0x0206a5dc local
+checkSizes kind:function(arm,size=0x7c) addr:0x0206a68c local
+GCTM kind:function(arm,size=0xf8) addr:0x0206a708 local
+luaC_callGCTM kind:function(arm,size=0x34) addr:0x0206a800
+luaC_freeall kind:function(arm,size=0x64) addr:0x0206a834
+markmt kind:function(arm,size=0x40) addr:0x0206a898 local
+markroot kind:function(arm,size=0x98) addr:0x0206a8d8 local
+remarkupvals kind:function(arm,size=0x64) addr:0x0206a970 local
+atomic kind:function(arm,size=0xcc) addr:0x0206a9d4 local
+singlestep kind:function(arm,size=0x13c) addr:0x0206aaa0 local
+luaC_step kind:function(arm,size=0xb0) addr:0x0206abdc
+luaC_fullgc kind:function(arm,size=0xa8) addr:0x0206ac8c
+luaC_barrierf kind:function(arm,size=0x3c) addr:0x0206ad34
+luaC_barrierback kind:function(arm,size=0x20) addr:0x0206ad70
+luaC_link kind:function(arm,size=0x24) addr:0x0206ad90
+luaC_linkupval kind:function(arm,size=0x88) addr:0x0206adb4
+save kind:function(arm,size=0x8c) addr:0x0206ae3c local
+luaX_init kind:function(arm,size=0x50) addr:0x0206aec8
+luaX_token2str kind:function(arm,size=0x88) addr:0x0206af18
+txtToken kind:function(arm,size=0x44) addr:0x0206afa0 local
+luaX_lexerror kind:function(arm,size=0x88) addr:0x0206afe4
+luaX_syntaxerror kind:function(arm,size=0x10) addr:0x0206b06c
+luaX_newstring kind:function(arm,size=0x48) addr:0x0206b07c
+inclinenumber kind:function(arm,size=0xc4) addr:0x0206b0c4 local
+luaX_setinput kind:function(arm,size=0xa4) addr:0x0206b188
+check_next kind:function(arm,size=0x74) addr:0x0206b22c local
+buffreplace kind:function(arm,size=0x34) addr:0x0206b2a0 local
+trydecpoint kind:function(arm,size=0x5c) addr:0x0206b2d4 local
+read_numeral kind:function(arm,size=0x188) addr:0x0206b330 local
+skip_sep kind:function(arm,size=0xc8) addr:0x0206b4b8 local
+read_long_string kind:function(arm,size=0x2a0) addr:0x0206b580 local
+read_string kind:function(arm,size=0x424) addr:0x0206b820 local
+llex kind:function(arm,size=0x754) addr:0x0206bc44 local
+luaX_next kind:function(arm,size=0x4c) addr:0x0206c398
+luaX_lookahead kind:function(arm,size=0x18) addr:0x0206c3e4
+luaM_growaux_ kind:function(arm,size=0x90) addr:0x0206c3fc
+luaM_toobig kind:function(arm,size=0x18) addr:0x0206c48c
+luaM_realloc_ kind:function(arm,size=0x54) addr:0x0206c4a4
+luaO_int2fb kind:function(arm,size=0x34) addr:0x0206c4f8
+luaO_fb2int kind:function(arm,size=0x20) addr:0x0206c52c
+luaO_log2 kind:function(arm,size=0x30) addr:0x0206c54c
+luaO_rawequalObj kind:function(arm,size=0xa8) addr:0x0206c57c
+luaO_str2d kind:function(arm,size=0xbc) addr:0x0206c624
+pushstr kind:function(arm,size=0x64) addr:0x0206c6e0 local
+luaO_pushvfstring kind:function(arm,size=0x284) addr:0x0206c744
+luaO_pushfstring kind:function(arm,size=0x28) addr:0x0206c9c8
+luaO_chunkid kind:function(arm,size=0x120) addr:0x0206c9f0
+anchor_token kind:function(arm,size=0x2c) addr:0x0206cb10 local
+error_expected kind:function(arm,size=0x30) addr:0x0206cb3c local
+errorlimit kind:function(arm,size=0x6c) addr:0x0206cb6c local
+testnext kind:function(arm,size=0x20) addr:0x0206cbd8 local
+check kind:function(arm,size=0x18) addr:0x0206cbf8 local
+checknext kind:function(arm,size=0x18) addr:0x0206cc10 local
+check_match kind:function(arm,size=0x7c) addr:0x0206cc28 local
+str_checkname kind:function(arm,size=0x28) addr:0x0206cca4 local
+init_exp kind:function(arm,size=0x14) addr:0x0206cccc local
+codestring kind:function(arm,size=0x28) addr:0x0206cce0 local
+checkname kind:function(arm,size=0x24) addr:0x0206cd08 local
+registerlocalvar kind:function(arm,size=0xdc) addr:0x0206cd2c local
+new_localvar kind:function(arm,size=0x5c) addr:0x0206ce08 local
+adjustlocalvars kind:function(arm,size=0x50) addr:0x0206ce64 local
+removevars kind:function(arm,size=0x54) addr:0x0206ceb4 local
+indexupvalue kind:function(arm,size=0x14c) addr:0x0206cf08 local
+searchvar kind:function(arm,size=0x48) addr:0x0206d054 local
+markupval kind:function(arm,size=0x30) addr:0x0206d09c local
+singlevaraux kind:function(arm,size=0xa8) addr:0x0206d0cc local
+singlevar kind:function(arm,size=0x48) addr:0x0206d174 local
+adjust_assign kind:function(arm,size=0x8c) addr:0x0206d1bc local
+enterlevel kind:function(arm,size=0x38) addr:0x0206d248 local
+enterblock kind:function(arm,size=0x2c) addr:0x0206d280 local
+leaveblock kind:function(arm,size=0x5c) addr:0x0206d2ac local
+pushclosure kind:function(arm,size=0x15c) addr:0x0206d308 local
+open_func kind:function(arm,size=0xf8) addr:0x0206d464 local
+close_func kind:function(arm,size=0x1f8) addr:0x0206d55c local
+luaY_parser kind:function(arm,size=0x90) addr:0x0206d754
+field kind:function(arm,size=0x48) addr:0x0206d7e4 local
+yindex kind:function(arm,size=0x38) addr:0x0206d82c local
+recfield kind:function(arm,size=0xcc) addr:0x0206d864 local
+closelistfield kind:function(arm,size=0x50) addr:0x0206d930 local
+lastlistfield kind:function(arm,size=0x80) addr:0x0206d980 local
+listfield kind:function(arm,size=0x4c) addr:0x0206da00 local
+constructor kind:function(arm,size=0x1b8) addr:0x0206da4c local
+parlist kind:function(arm,size=0x118) addr:0x0206dc04 local
+body kind:function(arm,size=0xcc) addr:0x0206dd1c local
+explist1 kind:function(arm,size=0x64) addr:0x0206dde8 local
+funcargs kind:function(arm,size=0x160) addr:0x0206de4c local
+prefixexp kind:function(arm,size=0x7c) addr:0x0206dfac local
+primaryexp kind:function(arm,size=0x11c) addr:0x0206e028 local
+simpleexp kind:function(arm,size=0x1b4) addr:0x0206e144 local
+getunopr kind:function(arm,size=0x40) addr:0x0206e2f8 local
+getbinopr kind:function(arm,size=0x168) addr:0x0206e338 local
+subexpr kind:function(arm,size=0xf4) addr:0x0206e4a0 local
+expr kind:function(arm,size=0x10) addr:0x0206e594 local
+block_follow kind:function(arm,size=0x58) addr:0x0206e5a4 local
+block kind:function(arm,size=0x38) addr:0x0206e5fc local
+check_conflict kind:function(arm,size=0xa0) addr:0x0206e634 local
+assignment kind:function(arm,size=0x15c) addr:0x0206e6d4 local
+cond kind:function(arm,size=0x3c) addr:0x0206e830 local
+breakstat kind:function(arm,size=0x8c) addr:0x0206e86c local
+whilestat kind:function(arm,size=0xa4) addr:0x0206e8f8 local
+repeatstat kind:function(arm,size=0xdc) addr:0x0206e99c local
+exp1 kind:function(arm,size=0x30) addr:0x0206ea78 local
+forbody kind:function(arm,size=0x128) addr:0x0206eaa8 local
+fornum kind:function(arm,size=0x130) addr:0x0206ebd0 local
+forlist kind:function(arm,size=0x144) addr:0x0206ed00 local
+forstat kind:function(arm,size=0xb4) addr:0x0206ee44 local
+test_then_block kind:function(arm,size=0x38) addr:0x0206eef8 local
+ifstat kind:function(arm,size=0xec) addr:0x0206ef30 local
+localfunc kind:function(arm,size=0xa0) addr:0x0206f01c local
+localstat kind:function(arm,size=0x94) addr:0x0206f0bc local
+funcname kind:function(arm,size=0x58) addr:0x0206f150 local
+funcstat kind:function(arm,size=0x58) addr:0x0206f1a8 local
+exprstat kind:function(arm,size=0x70) addr:0x0206f200 local
+retstat kind:function(arm,size=0xd8) addr:0x0206f270 local
+statement kind:function(arm,size=0x154) addr:0x0206f348 local
+chunk kind:function(arm,size=0x68) addr:0x0206f49c local
+stack_init kind:function(arm,size=0xd4) addr:0x0206f504 local
+freestack kind:function(arm,size=0x44) addr:0x0206f5d8 local
+f_luaopen kind:function(arm,size=0x9c) addr:0x0206f61c local
+preinit_state kind:function(arm,size=0x5c) addr:0x0206f6b8 local
+close_state kind:function(arm,size=0x80) addr:0x0206f714 local
+luaE_freethread kind:function(arm,size=0x3c) addr:0x0206f794
+lua_newstate kind:function(arm,size=0x11c) addr:0x0206f7d0
+callallgcTM kind:function(arm,size=0xc) addr:0x0206f8ec local
+lua_close kind:function(arm,size=0x80) addr:0x0206f8f8
+luaS_resize kind:function(arm,size=0xe4) addr:0x0206f978
+newlstr kind:function(arm,size=0xe0) addr:0x0206fa5c local
+luaS_newlstr kind:function(arm,size=0xd8) addr:0x0206fb3c
+hashnum kind:function(arm,size=0x88) addr:0x0206fc14 local
+mainposition kind:function(arm,size=0xec) addr:0x0206fc9c local
+arrayindex kind:function(arm,size=0x48) addr:0x0206fd88 local
+computesizes kind:function(arm,size=0x68) addr:0x0206fdd0 local
+countint kind:function(arm,size=0x44) addr:0x0206fe38 local
+numusearray kind:function(arm,size=0x90) addr:0x0206fe7c local
+numusehash kind:function(arm,size=0x80) addr:0x0206ff0c local
+setarrayvector kind:function(arm,size=0x80) addr:0x0206ff8c local
+setnodevector kind:function(arm,size=0xe0) addr:0x0207000c local
+resize kind:function(arm,size=0x16c) addr:0x020700ec local
+luaH_resizearray kind:function(arm,size=0x2c) addr:0x02070258
+rehash kind:function(arm,size=0x98) addr:0x02070284 local
+luaH_new kind:function(arm,size=0x84) addr:0x0207031c
+luaH_free kind:function(arm,size=0x70) addr:0x020703a0
+getfreepos kind:function(arm,size=0x4c) addr:0x02070410 local
+newkey kind:function(arm,size=0x12c) addr:0x0207045c local
+luaH_getnum kind:function(arm,size=0x8c) addr:0x02070588
+luaH_getstr kind:function(arm,size=0x50) addr:0x02070614
+luaH_get kind:function(arm,size=0xac) addr:0x02070664
+luaH_set kind:function(arm,size=0x94) addr:0x02070710
+luaH_setnum kind:function(arm,size=0x64) addr:0x020707a4
+luaH_setstr kind:function(arm,size=0x58) addr:0x02070808
+unbound_search kind:function(arm,size=0xd8) addr:0x02070860 local
+luaH_getn kind:function(arm,size=0x88) addr:0x02070938
+luaT_init kind:function(arm,size=0x64) addr:0x020709c0
+luaT_gettm kind:function(arm,size=0x40) addr:0x02070a24
+luaT_gettmbyobj kind:function(arm,size=0x68) addr:0x02070a64
+error kind:function(arm,size=0x30) addr:0x02070acc local
+LoadBlock kind:function(arm,size=0x2c) addr:0x02070afc local
+LoadChar kind:function(arm,size=0x18) addr:0x02070b28 local
+LoadInt kind:function(arm,size=0x40) addr:0x02070b40 local
+LoadNumber kind:function(arm,size=0x24) addr:0x02070b80 local
+LoadString kind:function(arm,size=0x5c) addr:0x02070ba4 local
+LoadCode kind:function(arm,size=0x60) addr:0x02070c00 local
+LoadConstants kind:function(arm,size=0x1d0) addr:0x02070c60 local
+LoadDebug kind:function(arm,size=0x1c0) addr:0x02070e30 local
+LoadFunction kind:function(arm,size=0x114) addr:0x02070ff0 local
+LoadHeader kind:function(arm,size=0x58) addr:0x02071104 local
+luaU_undump kind:function(arm,size=0x80) addr:0x0207115c
+luaU_header kind:function(arm,size=0x6c) addr:0x020711dc
+luaV_tonumber kind:function(arm,size=0x6c) addr:0x02071248
+luaV_tostring kind:function(arm,size=0x68) addr:0x020712b4
+traceexec kind:function(arm,size=0xcc) addr:0x0207131c local
+callTMres kind:function(arm,size=0xd0) addr:0x020713e8 local
+callTM kind:function(arm,size=0xb8) addr:0x020714b8 local
+luaV_gettable kind:function(arm,size=0x120) addr:0x02071570
+luaV_settable kind:function(arm,size=0x154) addr:0x02071690
+call_binTM kind:function(arm,size=0x6c) addr:0x020717e4 local
+get_compTM kind:function(arm,size=0xc4) addr:0x02071850 local
+call_orderTM kind:function(arm,size=0xb4) addr:0x02071914 local
+l_strcmp kind:function(arm,size=0x70) addr:0x020719c8 local
+luaV_lessthan kind:function(arm,size=0x94) addr:0x02071a38
+lessequal kind:function(arm,size=0xc4) addr:0x02071acc local
+luaV_equalval kind:function(arm,size=0x17c) addr:0x02071b90
+luaV_concat kind:function(arm,size=0x1e4) addr:0x02071d0c
+Arith kind:function(arm,size=0x214) addr:0x02071ef0 local
+luaV_execute kind:function(arm,size=0x13e4) addr:0x02072104
+luaZ_fill kind:function(arm,size=0x54) addr:0x020734e8
+luaZ_lookahead kind:function(arm,size=0x4c) addr:0x0207353c
+luaZ_init kind:function(arm,size=0x1c) addr:0x02073588
+luaZ_read kind:function(arm,size=0x74) addr:0x020735a4
+luaZ_openspace kind:function(arm,size=0x54) addr:0x02073618
 func_0207366c kind:function(thumb,size=0x30) addr:0x0207366c
 func_0207369c kind:function(thumb,size=0x244) addr:0x0207369c
 func_020738e0 kind:function(thumb,size=0x2b0) addr:0x020738e0
@@ -3928,7 +3926,7 @@ func_0208600c kind:function(thumb,size=0x12) addr:0x0208600c
 func_02086020 kind:function(thumb,size=0x10) addr:0x02086020
 func_02086030 kind:function(thumb,size=0xba) addr:0x02086030
 func_020860ec kind:function(thumb,size=0xc) addr:0x020860ec
-func_020860f8 kind:function(thumb,size=0x1c) addr:0x020860f8
+_ZN11CAdvManagerC1Ev kind:function(thumb,size=0x1c) addr:0x020860f8
 _ZN11CAdvManagerD1Ev kind:function(thumb,size=0x48) addr:0x02086114
 _ZN11CAdvManagerD0Ev kind:function(thumb,size=0x4c) addr:0x0208615c
 func_020861a8 kind:function(thumb,size=0x2c) addr:0x020861a8
@@ -3952,7 +3950,7 @@ _ZN13CAdvPrimitiveD1Ev kind:function(thumb,size=0x2) addr:0x0208666c
 _ZN13CAdvPrimitiveD0Ev kind:function(thumb,size=0xc) addr:0x02086670
 func_0208667c kind:function(thumb,size=0x4) addr:0x0208667c
 func_02086680 kind:function(thumb,size=0x2) addr:0x02086680
-func_02086684 kind:function(thumb,size=0x98) addr:0x02086684
+_ZN10CAdvScriptC1Ev kind:function(thumb,size=0x98) addr:0x02086684
 _ZN10CAdvScriptD1Ev kind:function(thumb,size=0x30) addr:0x0208671c
 _ZN10CAdvScriptD0Ev kind:function(thumb,size=0x34) addr:0x0208674c
 func_02086780 kind:function(thumb,size=0xe8c) addr:0x02086780
@@ -3962,128 +3960,128 @@ func_02087c54 kind:function(thumb,size=0xd0) addr:0x02087c54
 func_02087d24 kind:function(thumb,size=0x6) addr:0x02087d24
 func_02087d2c kind:function(thumb,size=0x3c) addr:0x02087d2c
 func_02087d68 kind:function(thumb,size=0x2e) addr:0x02087d68
-func_02087d98 kind:function(thumb,size=0x30) addr:0x02087d98
-func_02087dc8 kind:function(thumb,size=0x22) addr:0x02087dc8
-func_02087dec kind:function(thumb,size=0x64) addr:0x02087dec
-func_02087e50 kind:function(thumb,size=0x50) addr:0x02087e50
-func_02087ea0 kind:function(thumb,size=0x22) addr:0x02087ea0
-func_02087ec4 kind:function(thumb,size=0x100) addr:0x02087ec4
+Lua_LoadMesData kind:function(thumb,size=0x30) addr:0x02087d98
+Lua_UnloadMesData kind:function(thumb,size=0x22) addr:0x02087dc8
+Lua_SetMes kind:function(thumb,size=0x64) addr:0x02087dec
+Lua_SetMesAsync kind:function(thumb,size=0x50) addr:0x02087e50
+Lua_ClearMes kind:function(thumb,size=0x22) addr:0x02087ea0
+Lua_GetTreasure kind:function(thumb,size=0x100) addr:0x02087ec4
 func_02087fc4 kind:function(arm,size=0x8) addr:0x02087fc4
-func_02087fcc kind:function(thumb,size=0x34) addr:0x02087fcc
-func_02088000 kind:function(thumb,size=0x9c) addr:0x02088000
-func_0208809c kind:function(thumb,size=0x38) addr:0x0208809c
-func_020880d4 kind:function(thumb,size=0x11c) addr:0x020880d4
-func_020881f0 kind:function(thumb,size=0x140) addr:0x020881f0
-func_02088330 kind:function(thumb,size=0x50) addr:0x02088330
-func_02088380 kind:function(thumb,size=0x6c) addr:0x02088380
-func_020883ec kind:function(thumb,size=0x32) addr:0x020883ec
-func_02088420 kind:function(thumb,size=0x3c) addr:0x02088420
-func_0208845c kind:function(thumb,size=0x22) addr:0x0208845c
-func_02088480 kind:function(thumb,size=0x2c) addr:0x02088480
-func_020884ac kind:function(thumb,size=0x2c) addr:0x020884ac
-func_020884d8 kind:function(thumb,size=0x90) addr:0x020884d8
-func_02088568 kind:function(thumb,size=0xb4) addr:0x02088568
-func_0208861c kind:function(thumb,size=0x58) addr:0x0208861c
-func_02088674 kind:function(thumb,size=0x6c) addr:0x02088674
-func_020886e0 kind:function(thumb,size=0x78) addr:0x020886e0
-func_02088758 kind:function(thumb,size=0x8c) addr:0x02088758
-func_020887e4 kind:function(thumb,size=0x38) addr:0x020887e4
-func_0208881c kind:function(thumb,size=0x32) addr:0x0208881c
-func_02088850 kind:function(thumb,size=0x32) addr:0x02088850
-func_02088884 kind:function(thumb,size=0x32) addr:0x02088884
-func_020888b8 kind:function(thumb,size=0x94) addr:0x020888b8
-func_0208894c kind:function(thumb,size=0x50) addr:0x0208894c
-func_0208899c kind:function(thumb,size=0x1f0) addr:0x0208899c
-func_02088b8c kind:function(thumb,size=0x6c) addr:0x02088b8c
-func_02088bf8 kind:function(thumb,size=0x284) addr:0x02088bf8
-func_02088e7c kind:function(thumb,size=0x38) addr:0x02088e7c
-func_02088eb4 kind:function(thumb,size=0x88) addr:0x02088eb4
-func_02088f3c kind:function(thumb,size=0x2c) addr:0x02088f3c
-func_02088f68 kind:function(thumb,size=0x3c) addr:0x02088f68
-func_02088fa4 kind:function(thumb,size=0x144) addr:0x02088fa4
-func_020890e8 kind:function(thumb,size=0x8c) addr:0x020890e8
-func_02089174 kind:function(thumb,size=0x74) addr:0x02089174
-func_020891e8 kind:function(thumb,size=0x38) addr:0x020891e8
-func_02089220 kind:function(thumb,size=0x2c) addr:0x02089220
-func_0208924c kind:function(thumb,size=0x1e8) addr:0x0208924c
-func_02089434 kind:function(thumb,size=0x2c) addr:0x02089434
-func_02089460 kind:function(thumb,size=0xe4) addr:0x02089460
-func_02089544 kind:function(thumb,size=0x2c) addr:0x02089544
-func_02089570 kind:function(thumb,size=0x14c) addr:0x02089570
-func_020896bc kind:function(thumb,size=0x38) addr:0x020896bc
-func_020896f4 kind:function(thumb,size=0x144) addr:0x020896f4
-func_02089838 kind:function(thumb,size=0xbc) addr:0x02089838
-func_020898f4 kind:function(thumb,size=0x90) addr:0x020898f4
-func_02089984 kind:function(thumb,size=0x98) addr:0x02089984
-func_02089a1c kind:function(thumb,size=0x188) addr:0x02089a1c
-func_02089ba4 kind:function(thumb,size=0xa8) addr:0x02089ba4
-func_02089c4c kind:function(thumb,size=0x194) addr:0x02089c4c
-func_02089de0 kind:function(thumb,size=0xa8) addr:0x02089de0
-func_02089e88 kind:function(thumb,size=0xa4) addr:0x02089e88
-func_02089f2c kind:function(thumb,size=0x94) addr:0x02089f2c
-func_02089fc0 kind:function(thumb,size=0x228) addr:0x02089fc0
-func_0208a1e8 kind:function(thumb,size=0x3c) addr:0x0208a1e8
-func_0208a224 kind:function(thumb,size=0x6c) addr:0x0208a224
-func_0208a290 kind:function(thumb,size=0x2ec) addr:0x0208a290
-func_0208a57c kind:function(thumb,size=0x470) addr:0x0208a57c
-func_0208a9ec kind:function(thumb,size=0x44) addr:0x0208a9ec
-func_0208aa30 kind:function(thumb,size=0x1bc) addr:0x0208aa30
-func_0208abec kind:function(thumb,size=0x3c) addr:0x0208abec
-func_0208ac28 kind:function(thumb,size=0x68) addr:0x0208ac28
-func_0208ac90 kind:function(thumb,size=0x58) addr:0x0208ac90
-func_0208ace8 kind:function(thumb,size=0x4c) addr:0x0208ace8
-func_0208ad34 kind:function(thumb,size=0x60) addr:0x0208ad34
-func_0208ad94 kind:function(thumb,size=0x54) addr:0x0208ad94
-func_0208ade8 kind:function(thumb,size=0xa8) addr:0x0208ade8
-func_0208ae90 kind:function(thumb,size=0x68) addr:0x0208ae90
-func_0208aef8 kind:function(thumb,size=0x54) addr:0x0208aef8
-func_0208af4c kind:function(thumb,size=0x44) addr:0x0208af4c
-func_0208af90 kind:function(thumb,size=0x38) addr:0x0208af90
-func_0208afc8 kind:function(thumb,size=0x158) addr:0x0208afc8
-func_0208b120 kind:function(thumb,size=0xbc) addr:0x0208b120
-func_0208b1dc kind:function(thumb,size=0xb8) addr:0x0208b1dc
-func_0208b294 kind:function(thumb,size=0xd8) addr:0x0208b294
-func_0208b36c kind:function(thumb,size=0x3c) addr:0x0208b36c
-func_0208b3a8 kind:function(thumb,size=0x50) addr:0x0208b3a8
-func_0208b3f8 kind:function(thumb,size=0x74) addr:0x0208b3f8
-func_0208b46c kind:function(thumb,size=0x6a) addr:0x0208b46c
-func_0208b4d8 kind:function(thumb,size=0x68) addr:0x0208b4d8
-func_0208b540 kind:function(thumb,size=0x7c) addr:0x0208b540
-func_0208b5bc kind:function(thumb,size=0x38) addr:0x0208b5bc
-func_0208b5f4 kind:function(thumb,size=0x34) addr:0x0208b5f4
-func_0208b628 kind:function(thumb,size=0x3c) addr:0x0208b628
-func_0208b664 kind:function(thumb,size=0x28) addr:0x0208b664
-func_0208b68c kind:function(thumb,size=0x28) addr:0x0208b68c
-func_0208b6b4 kind:function(thumb,size=0x24) addr:0x0208b6b4
-func_0208b6d8 kind:function(thumb,size=0x230) addr:0x0208b6d8
-func_0208b908 kind:function(thumb,size=0x32) addr:0x0208b908
-func_0208b93c kind:function(thumb,size=0x48) addr:0x0208b93c
-func_0208b984 kind:function(thumb,size=0x3e) addr:0x0208b984
-func_0208b9c4 kind:function(thumb,size=0x6a) addr:0x0208b9c4
-func_0208ba30 kind:function(thumb,size=0x84) addr:0x0208ba30
-func_0208bab4 kind:function(thumb,size=0x64) addr:0x0208bab4
-func_0208bb18 kind:function(thumb,size=0x32) addr:0x0208bb18
-func_0208bb4c kind:function(thumb,size=0x28) addr:0x0208bb4c
-func_0208bb74 kind:function(thumb,size=0x60) addr:0x0208bb74
-func_0208bbd4 kind:function(thumb,size=0x2c) addr:0x0208bbd4
-func_0208bc00 kind:function(thumb,size=0x24) addr:0x0208bc00
-func_0208bc24 kind:function(thumb,size=0x30) addr:0x0208bc24
-func_0208bc54 kind:function(thumb,size=0x2c) addr:0x0208bc54
-func_0208bc80 kind:function(thumb,size=0x30) addr:0x0208bc80
-func_0208bcb0 kind:function(thumb,size=0x2c) addr:0x0208bcb0
-func_0208bcdc kind:function(thumb,size=0x30) addr:0x0208bcdc
-func_0208bd0c kind:function(thumb,size=0x4a) addr:0x0208bd0c
-func_0208bd58 kind:function(thumb,size=0x32) addr:0x0208bd58
-func_0208bd8c kind:function(thumb,size=0x174) addr:0x0208bd8c
-func_0208bf00 kind:function(thumb,size=0x20) addr:0x0208bf00
-func_0208bf20 kind:function(thumb,size=0x12) addr:0x0208bf20
-func_0208bf34 kind:function(thumb,size=0x12) addr:0x0208bf34
-func_0208bf48 kind:function(thumb,size=0x50) addr:0x0208bf48
-func_0208bf98 kind:function(thumb,size=0x3e) addr:0x0208bf98
-func_0208bfd8 kind:function(thumb,size=0x158) addr:0x0208bfd8
-func_0208c130 kind:function(thumb,size=0x34) addr:0x0208c130
-func_0208c164 kind:function(thumb,size=0x84) addr:0x0208c164
-func_0208c1e8 kind:function(thumb,size=0x148) addr:0x0208c1e8
+Lua_SetBranch kind:function(thumb,size=0x34) addr:0x02087fcc
+Lua_SetBranchSelect kind:function(thumb,size=0x9c) addr:0x02088000
+Lua_GetBranchResult kind:function(thumb,size=0x38) addr:0x0208809c
+Lua_RegistTalkInfo kind:function(thumb,size=0x11c) addr:0x020880d4
+Lua_RegistTalkInfoL kind:function(thumb,size=0x140) addr:0x020881f0
+Lua_ClearTalkInfo kind:function(thumb,size=0x50) addr:0x02088330
+Lua_ClearTalkInfoL kind:function(thumb,size=0x6c) addr:0x02088380
+Lua_SetUnitNameID kind:function(thumb,size=0x32) addr:0x020883ec
+Lua_SetLoadUnitExtraFlag kind:function(thumb,size=0x3c) addr:0x02088420
+Lua_Pass kind:function(thumb,size=0x22) addr:0x0208845c
+Lua_WaitDecide kind:function(thumb,size=0x2c) addr:0x02088480
+Lua_WaitMes kind:function(thumb,size=0x2c) addr:0x020884ac
+Lua_WaitFrame kind:function(thumb,size=0x90) addr:0x020884d8
+Lua_WaitTime kind:function(thumb,size=0xb4) addr:0x02088568
+Lua_GoToWorldMap kind:function(thumb,size=0x58) addr:0x0208861c
+Lua_ChangeMap kind:function(thumb,size=0x6c) addr:0x02088674
+Lua_ChangeMapDefaultPos kind:function(thumb,size=0x78) addr:0x020886e0
+Lua_GetMapPos kind:function(thumb,size=0x8c) addr:0x02088758
+Lua_ChangeScript kind:function(thumb,size=0x38) addr:0x020887e4
+Lua_StartMapMotion kind:function(thumb,size=0x32) addr:0x0208881c
+Lua_StopMapMotion kind:function(thumb,size=0x32) addr:0x02088850
+Lua_WaitMapMotion kind:function(thumb,size=0x32) addr:0x02088884
+Lua_DispExtraCharacter kind:function(thumb,size=0x94) addr:0x020888b8
+Lua_DeleteAllEnemy kind:function(thumb,size=0x50) addr:0x0208894c
+Lua_EnterMultiDungeon kind:function(thumb,size=0x1f0) addr:0x0208899c
+Lua_GetMultiDungeonEnd kind:function(thumb,size=0x6c) addr:0x02088b8c
+Lua_MultiStart kind:function(thumb,size=0x284) addr:0x02088bf8
+Lua_MultiLotin kind:function(thumb,size=0x38) addr:0x02088e7c
+Lua_ExitChatMultiDungeon kind:function(thumb,size=0x88) addr:0x02088eb4
+Lua_EventCameraMode kind:function(thumb,size=0x2c) addr:0x02088f3c
+Lua_CharCameraMode kind:function(thumb,size=0x3c) addr:0x02088f68
+Lua_SetCameraPos kind:function(thumb,size=0x144) addr:0x02088fa4
+Lua_GetCameraPos kind:function(thumb,size=0x8c) addr:0x020890e8
+Lua_ChangeCameraDist kind:function(thumb,size=0x74) addr:0x02089174
+Lua_GetCameraDist kind:function(thumb,size=0x38) addr:0x020891e8
+Lua_WaitCameraDist kind:function(thumb,size=0x2c) addr:0x02089220
+Lua_MoveCamera kind:function(thumb,size=0x1e8) addr:0x0208924c
+Lua_WaitMoveCamera kind:function(thumb,size=0x2c) addr:0x02089434
+Lua_ShakeCamera kind:function(thumb,size=0xe4) addr:0x02089460
+Lua_WaitShakeCamera kind:function(thumb,size=0x2c) addr:0x02089544
+Lua_LoadUnit kind:function(thumb,size=0x14c) addr:0x02089570
+Lua_UnloadUnit kind:function(thumb,size=0x38) addr:0x020896bc
+Lua_SearchUnitID kind:function(thumb,size=0x144) addr:0x020896f4
+Lua_SetUnitDisp kind:function(thumb,size=0xbc) addr:0x02089838
+Lua_SetUnitShadowDisp kind:function(thumb,size=0x90) addr:0x020898f4
+Lua_SetUnitFloor kind:function(thumb,size=0x98) addr:0x02089984
+Lua_SetUnitPos kind:function(thumb,size=0x188) addr:0x02089a1c
+Lua_GetUnitPos kind:function(thumb,size=0xa8) addr:0x02089ba4
+Lua_SetUnitOffset kind:function(thumb,size=0x194) addr:0x02089c4c
+Lua_GetUnitOffset kind:function(thumb,size=0xa8) addr:0x02089de0
+Lua_SetUnitDir kind:function(thumb,size=0xa4) addr:0x02089e88
+Lua_GetUnitDir kind:function(thumb,size=0x94) addr:0x02089f2c
+Lua_MoveUnit kind:function(thumb,size=0x228) addr:0x02089fc0
+Lua_WaitMoveUnit kind:function(thumb,size=0x3c) addr:0x0208a1e8
+Lua_SetUnitThink kind:function(thumb,size=0x6c) addr:0x0208a224
+Lua_StartEmotion kind:function(thumb,size=0x2ec) addr:0x0208a290
+Lua_StartAutoEmotion kind:function(thumb,size=0x470) addr:0x0208a57c
+Lua_EndEmotion kind:function(thumb,size=0x44) addr:0x0208a9ec
+Lua_SetUnitMotion kind:function(thumb,size=0x1bc) addr:0x0208aa30
+Lua_WaitUnitMotion kind:function(thumb,size=0x3c) addr:0x0208abec
+Lua_SetUnitFixMotionFlag kind:function(thumb,size=0x68) addr:0x0208ac28
+Lua_SetUnitScriptFile kind:function(thumb,size=0x58) addr:0x0208ac90
+Lua_GetUnitName kind:function(thumb,size=0x4c) addr:0x0208ace8
+Lua_AddTrust kind:function(thumb,size=0x60) addr:0x0208ad34
+Lua_SetTrustLv kind:function(thumb,size=0x54) addr:0x0208ad94
+Lua_SetEventMoveSpeedRate kind:function(thumb,size=0xa8) addr:0x0208ade8
+Lua_LoadParts kind:function(thumb,size=0x68) addr:0x0208ae90
+Lua_UnloadParts kind:function(thumb,size=0x54) addr:0x0208aef8
+Lua_JobChange kind:function(thumb,size=0x44) addr:0x0208af4c
+Lua_ChkUnarmAllEquipment kind:function(thumb,size=0x38) addr:0x0208af90
+Lua_SetUnitAlpha kind:function(thumb,size=0x158) addr:0x0208afc8
+Lua_AddBaseExp kind:function(thumb,size=0xbc) addr:0x0208b120
+Lua_AddJobExp kind:function(thumb,size=0xb8) addr:0x0208b1dc
+Lua_SetCursor kind:function(thumb,size=0xd8) addr:0x0208b294
+Lua_WaitUnitAlpha kind:function(thumb,size=0x3c) addr:0x0208b36c
+Lua_NameEntry kind:function(thumb,size=0x50) addr:0x0208b3a8
+Lua_GuildMenu kind:function(thumb,size=0x74) addr:0x0208b3f8
+Lua_ShopMenuStart kind:function(thumb,size=0x6a) addr:0x0208b46c
+Lua_GetShopGoodwill kind:function(thumb,size=0x68) addr:0x0208b4d8
+Lua_SetShopGoodwill kind:function(thumb,size=0x7c) addr:0x0208b540
+Lua_TownSmithyMenu kind:function(thumb,size=0x38) addr:0x0208b5bc
+Lua_GetSmithyResult kind:function(thumb,size=0x34) addr:0x0208b5f4
+Lua_SetSmithyMes kind:function(thumb,size=0x3c) addr:0x0208b628
+Lua_DispMoneyWindow kind:function(thumb,size=0x28) addr:0x0208b664
+Lua_EndMoneyWindow kind:function(thumb,size=0x28) addr:0x0208b68c
+Lua_StartKafraMenu kind:function(thumb,size=0x24) addr:0x0208b6b4
+Lua_CreateEffect kind:function(thumb,size=0x230) addr:0x0208b6d8
+Lua_DeleteEffect kind:function(thumb,size=0x32) addr:0x0208b908
+Lua_SPF kind:function(thumb,size=0x48) addr:0x0208b93c
+Lua_VPF kind:function(thumb,size=0x3e) addr:0x0208b984
+Lua_Fadein kind:function(thumb,size=0x6a) addr:0x0208b9c4
+Lua_Fadeout kind:function(thumb,size=0x84) addr:0x0208ba30
+Lua_WaitFade kind:function(thumb,size=0x64) addr:0x0208bab4
+Lua_ResistCallbackFunc kind:function(thumb,size=0x32) addr:0x0208bb18
+Lua_EraseCallbackFunc kind:function(thumb,size=0x28) addr:0x0208bb4c
+Lua_Set2DEffect kind:function(thumb,size=0x60) addr:0x0208bb74
+Lua_Wait2DEffect kind:function(thumb,size=0x2c) addr:0x0208bbd4
+Lua_StartStaffroll kind:function(thumb,size=0x24) addr:0x0208bc00
+Lua_GetMainQuestID kind:function(thumb,size=0x30) addr:0x0208bc24
+Lua_SetMainQuestID kind:function(thumb,size=0x2c) addr:0x0208bc54
+Lua_GetQuestTown kind:function(thumb,size=0x30) addr:0x0208bc80
+Lua_SetQuestTown kind:function(thumb,size=0x2c) addr:0x0208bcb0
+Lua_GetQuestResult kind:function(thumb,size=0x30) addr:0x0208bcdc
+Lua_GetOrderAble kind:function(thumb,size=0x4a) addr:0x0208bd0c
+Lua_UpdateOrderAble kind:function(thumb,size=0x32) addr:0x0208bd58
+Lua_StartQuestView kind:function(thumb,size=0x174) addr:0x0208bd8c
+Lua_StartQuestClearDemo kind:function(thumb,size=0x20) addr:0x0208bf00
+Lua_AddClearQuestCnt kind:function(thumb,size=0x12) addr:0x0208bf20
+Lua_SubClearQuestCnt kind:function(thumb,size=0x12) addr:0x0208bf34
+Lua_OpenTacticsWindow kind:function(thumb,size=0x50) addr:0x0208bf48
+Lua_GetGuildKafra kind:function(thumb,size=0x3e) addr:0x0208bf98
+Lua_LevelUp kind:function(thumb,size=0x158) addr:0x0208bfd8
+Lua_SetContinueTown kind:function(thumb,size=0x34) addr:0x0208c130
+Lua_SetShortcutSlotNo kind:function(thumb,size=0x84) addr:0x0208c164
+Lua_BreakUnitEquipment kind:function(thumb,size=0x148) addr:0x0208c1e8
 func_0208c330 kind:function(thumb,size=0x3c) addr:0x0208c330
 _ZN5CFlagD1Ev kind:function(thumb,size=0x20) addr:0x0208c36c
 _ZN5CFlagD0Ev kind:function(thumb,size=0x24) addr:0x0208c38c
@@ -4137,80 +4135,80 @@ func_0208e330 kind:function(thumb,size=0x2) addr:0x0208e330
 func_0208e334 kind:function(thumb,size=0x6c4) addr:0x0208e334
 func_0208e9f8 kind:function(thumb,size=0x174) addr:0x0208e9f8
 func_0208eb6c kind:function(thumb,size=0xa0) addr:0x0208eb6c
-func_0208ec0c kind:function(thumb,size=0x38) addr:0x0208ec0c
-func_0208ec44 kind:function(thumb,size=0x38) addr:0x0208ec44
-func_0208ec7c kind:function(thumb,size=0x40) addr:0x0208ec7c
-func_0208ecbc kind:function(thumb,size=0x30) addr:0x0208ecbc
-func_0208ecec kind:function(thumb,size=0x34) addr:0x0208ecec
-func_0208ed20 kind:function(thumb,size=0x74) addr:0x0208ed20
-func_0208ed94 kind:function(thumb,size=0x46) addr:0x0208ed94
-func_0208eddc kind:function(thumb,size=0x7e) addr:0x0208eddc
-func_0208ee5c kind:function(thumb,size=0xd0) addr:0x0208ee5c
-func_0208ef2c kind:function(thumb,size=0x60) addr:0x0208ef2c
-func_0208ef8c kind:function(thumb,size=0x80) addr:0x0208ef8c
-func_0208f00c kind:function(thumb,size=0x40) addr:0x0208f00c
-func_0208f04c kind:function(thumb,size=0x5c) addr:0x0208f04c
-func_0208f0a8 kind:function(thumb,size=0x54) addr:0x0208f0a8
-func_0208f0fc kind:function(thumb,size=0x44) addr:0x0208f0fc
-func_0208f140 kind:function(thumb,size=0x30) addr:0x0208f140
-func_0208f170 kind:function(thumb,size=0x56) addr:0x0208f170
-func_0208f1c8 kind:function(thumb,size=0x54) addr:0x0208f1c8
-func_0208f21c kind:function(thumb,size=0x72) addr:0x0208f21c
-func_0208f290 kind:function(thumb,size=0xa4) addr:0x0208f290
-func_0208f334 kind:function(thumb,size=0x2e) addr:0x0208f334
-func_0208f364 kind:function(thumb,size=0x30) addr:0x0208f364
-func_0208f394 kind:function(thumb,size=0x4c) addr:0x0208f394
-func_0208f3e0 kind:function(thumb,size=0x50) addr:0x0208f3e0
-func_0208f430 kind:function(thumb,size=0x40) addr:0x0208f430
-func_0208f470 kind:function(thumb,size=0x374) addr:0x0208f470
-func_0208f7e4 kind:function(thumb,size=0xb0) addr:0x0208f7e4
-func_0208f894 kind:function(thumb,size=0x50) addr:0x0208f894
-func_0208f8e4 kind:function(thumb,size=0xb4) addr:0x0208f8e4
-func_0208f998 kind:function(thumb,size=0x74) addr:0x0208f998
-func_0208fa0c kind:function(thumb,size=0x34) addr:0x0208fa0c
-func_0208fa40 kind:function(thumb,size=0x2e) addr:0x0208fa40
-func_0208fa70 kind:function(thumb,size=0x40) addr:0x0208fa70
-func_0208fab0 kind:function(thumb,size=0x80) addr:0x0208fab0
-func_0208fb30 kind:function(thumb,size=0x30) addr:0x0208fb30
-func_0208fb60 kind:function(thumb,size=0x2c) addr:0x0208fb60
-func_0208fb8c kind:function(thumb,size=0x60) addr:0x0208fb8c
-func_0208fbec kind:function(thumb,size=0x54) addr:0x0208fbec
-func_0208fc40 kind:function(thumb,size=0x64) addr:0x0208fc40
-func_0208fca4 kind:function(thumb,size=0x54) addr:0x0208fca4
-func_0208fcf8 kind:function(thumb,size=0x64) addr:0x0208fcf8
-func_0208fd5c kind:function(thumb,size=0x5c) addr:0x0208fd5c
-func_0208fdb8 kind:function(thumb,size=0x68) addr:0x0208fdb8
-func_0208fe20 kind:function(thumb,size=0x54) addr:0x0208fe20
-func_0208fe74 kind:function(thumb,size=0x6c) addr:0x0208fe74
-func_0208fee0 kind:function(thumb,size=0xc8) addr:0x0208fee0
-func_0208ffa8 kind:function(thumb,size=0x5c) addr:0x0208ffa8
-func_02090004 kind:function(thumb,size=0x74) addr:0x02090004
-func_02090078 kind:function(thumb,size=0x58) addr:0x02090078
-func_020900d0 kind:function(thumb,size=0x70) addr:0x020900d0
-func_02090140 kind:function(thumb,size=0x70) addr:0x02090140
-func_020901b0 kind:function(thumb,size=0xb4) addr:0x020901b0
-func_02090264 kind:function(thumb,size=0xe0) addr:0x02090264
-func_02090344 kind:function(thumb,size=0x88) addr:0x02090344
-func_020903cc kind:function(thumb,size=0xa4) addr:0x020903cc
-func_02090470 kind:function(thumb,size=0x6c) addr:0x02090470
-func_020904dc kind:function(thumb,size=0x40) addr:0x020904dc
-func_0209051c kind:function(thumb,size=0x24) addr:0x0209051c
-func_02090540 kind:function(thumb,size=0x1c) addr:0x02090540
-func_0209055c kind:function(thumb,size=0x34) addr:0x0209055c
-func_02090590 kind:function(thumb,size=0x38) addr:0x02090590
-func_020905c8 kind:function(thumb,size=0x38) addr:0x020905c8
-func_02090600 kind:function(thumb,size=0x38) addr:0x02090600
-func_02090638 kind:function(thumb,size=0x38) addr:0x02090638
-func_02090670 kind:function(thumb,size=0x38) addr:0x02090670
-func_020906a8 kind:function(thumb,size=0x48) addr:0x020906a8
-func_020906f0 kind:function(thumb,size=0x7c) addr:0x020906f0
-func_0209076c kind:function(thumb,size=0x5c) addr:0x0209076c
-func_020907c8 kind:function(thumb,size=0x38) addr:0x020907c8
-func_02090800 kind:function(thumb,size=0x48) addr:0x02090800
-func_02090848 kind:function(thumb,size=0x48) addr:0x02090848
-func_02090890 kind:function(thumb,size=0x60) addr:0x02090890
-func_020908f0 kind:function(thumb,size=0x5c) addr:0x020908f0
-func_0209094c kind:function(thumb,size=0x68) addr:0x0209094c
+Lua_OnGameFlag kind:function(thumb,size=0x38) addr:0x0208ec0c
+Lua_OffGameFlag kind:function(thumb,size=0x38) addr:0x0208ec44
+Lua_CheckGameFlag kind:function(thumb,size=0x40) addr:0x0208ec7c
+Lua_SetGameProgress kind:function(thumb,size=0x30) addr:0x0208ecbc
+Lua_GetGameProgress kind:function(thumb,size=0x34) addr:0x0208ecec
+Lua_SetMapFlag kind:function(thumb,size=0x74) addr:0x0208ed20
+Lua_DispMapModel kind:function(thumb,size=0x46) addr:0x0208ed94
+Lua_GetRand kind:function(thumb,size=0x7e) addr:0x0208eddc
+Lua_GetRandF kind:function(thumb,size=0xd0) addr:0x0208ee5c
+Lua_PlayBgm kind:function(thumb,size=0x60) addr:0x0208ef2c
+Lua_PlaySe kind:function(thumb,size=0x80) addr:0x0208ef8c
+Lua_StopBgm kind:function(thumb,size=0x40) addr:0x0208f00c
+Lua_StopSe kind:function(thumb,size=0x5c) addr:0x0208f04c
+Lua_SetBgmVolume kind:function(thumb,size=0x54) addr:0x0208f0a8
+Lua_SetSeVolume kind:function(thumb,size=0x44) addr:0x0208f0fc
+Lua_SetFieldBgmNo kind:function(thumb,size=0x30) addr:0x0208f140
+Lua_AddItem kind:function(thumb,size=0x56) addr:0x0208f170
+Lua_SubItem kind:function(thumb,size=0x54) addr:0x0208f1c8
+Lua_GetItemNum kind:function(thumb,size=0x72) addr:0x0208f21c
+Lua_CheckItemAdd kind:function(thumb,size=0xa4) addr:0x0208f290
+Lua_GetMoney kind:function(thumb,size=0x2e) addr:0x0208f334
+Lua_SetMoney kind:function(thumb,size=0x30) addr:0x0208f364
+Lua_AddMoney kind:function(thumb,size=0x4c) addr:0x0208f394
+Lua_PartyIn kind:function(thumb,size=0x50) addr:0x0208f3e0
+Lua_PartyOut kind:function(thumb,size=0x40) addr:0x0208f430
+Lua_GuildPartyIn kind:function(thumb,size=0x374) addr:0x0208f470
+Lua_GuildPartyOut kind:function(thumb,size=0xb0) addr:0x0208f7e4
+Lua_IsGuildMember kind:function(thumb,size=0x50) addr:0x0208f894
+Lua_HideParty kind:function(thumb,size=0xb4) addr:0x0208f8e4
+Lua_RegistFieldStartScript kind:function(thumb,size=0x74) addr:0x0208f998
+Lua_RegistEnemyAnnihilationScript kind:function(thumb,size=0x34) addr:0x0208fa0c
+Lua_GetGuildFame kind:function(thumb,size=0x2e) addr:0x0208fa40
+Lua_AddGuildFame kind:function(thumb,size=0x40) addr:0x0208fa70
+Lua_SetGuildFame kind:function(thumb,size=0x80) addr:0x0208fab0
+Lua_GetQuestID kind:function(thumb,size=0x30) addr:0x0208fb30
+Lua_SetQuestID kind:function(thumb,size=0x2c) addr:0x0208fb60
+Lua_SearchPartyMember kind:function(thumb,size=0x60) addr:0x0208fb8c
+Lua_GetBaseLevel kind:function(thumb,size=0x54) addr:0x0208fbec
+Lua_GetGuildBaseLevel kind:function(thumb,size=0x64) addr:0x0208fc40
+Lua_GetJobLevel kind:function(thumb,size=0x54) addr:0x0208fca4
+Lua_GetGuildJobLevel kind:function(thumb,size=0x64) addr:0x0208fcf8
+Lua_GetJob kind:function(thumb,size=0x5c) addr:0x0208fd5c
+Lua_GetGuildJob kind:function(thumb,size=0x68) addr:0x0208fdb8
+Lua_GetTrust kind:function(thumb,size=0x54) addr:0x0208fe20
+Lua_GetGuildTrustLv kind:function(thumb,size=0x6c) addr:0x0208fe74
+Lua_SetGuildTrustLv kind:function(thumb,size=0xc8) addr:0x0208fee0
+Lua_GetTrustLv kind:function(thumb,size=0x5c) addr:0x0208ffa8
+Lua_GetInviteLimitNum kind:function(thumb,size=0x74) addr:0x02090004
+Lua_GetPerson kind:function(thumb,size=0x58) addr:0x02090078
+Lua_GetChrType kind:function(thumb,size=0x70) addr:0x020900d0
+Lua_GetChrSex kind:function(thumb,size=0x70) addr:0x02090140
+Lua_IsBestOfFreind kind:function(thumb,size=0xb4) addr:0x020901b0
+Lua_SetBestOfFreind kind:function(thumb,size=0xe0) addr:0x02090264
+Lua_IsNoClassChange kind:function(thumb,size=0x88) addr:0x02090344
+Lua_SetNoClassChange kind:function(thumb,size=0xa4) addr:0x020903cc
+Lua_IsAllNoClassChangeCheck kind:function(thumb,size=0x6c) addr:0x02090470
+Lua_AllClearNoClassChange kind:function(thumb,size=0x40) addr:0x020904dc
+Lua_ResetMultiDungeonParam kind:function(thumb,size=0x24) addr:0x0209051c
+Lua_CreateMultiDungeon kind:function(thumb,size=0x1c) addr:0x02090540
+Lua_SetMultiDungeonFloor kind:function(thumb,size=0x34) addr:0x0209055c
+Lua_GetMultiDungeonFloor kind:function(thumb,size=0x38) addr:0x02090590
+Lua_GetMultiDungeonType kind:function(thumb,size=0x38) addr:0x020905c8
+Lua_GetMultiDungeonNo kind:function(thumb,size=0x38) addr:0x02090600
+Lua_GetMultiDungeonStart kind:function(thumb,size=0x38) addr:0x02090638
+Lua_GetMultiDungeonGoal kind:function(thumb,size=0x38) addr:0x02090670
+Lua_GetMultiDungeonArea kind:function(thumb,size=0x48) addr:0x020906a8
+Lua_GetMultiDungeonRoute kind:function(thumb,size=0x7c) addr:0x020906f0
+Lua_GetMultiDungeonEnemy kind:function(thumb,size=0x5c) addr:0x0209076c
+Lua_GetMultiDungeonGimmick kind:function(thumb,size=0x38) addr:0x020907c8
+Lua_SetWorkValue kind:function(thumb,size=0x48) addr:0x02090800
+Lua_GetWorkValue kind:function(thumb,size=0x48) addr:0x02090848
+Lua_UnitStatusRefresh kind:function(thumb,size=0x60) addr:0x02090890
+Lua_AllStatusRefresh kind:function(thumb,size=0x5c) addr:0x020908f0
+Lua_UnitStatusDying kind:function(thumb,size=0x68) addr:0x0209094c
 func_020909b4 kind:function(thumb,size=0x20) addr:0x020909b4
 _ZN13cItemDatabaseD1Ev kind:function(thumb,size=0x44) addr:0x020909d4
 func_02090a18 kind:function(arm,size=0x4) addr:0x02090a18
@@ -5293,7 +5291,7 @@ data_020b2f7c kind:data(any) addr:0x020b2f7c
 data_020b2f88 kind:data(any) addr:0x020b2f88
 data_020b2fa0 kind:data(any) addr:0x020b2fa0
 data_020b3020 kind:data(any) addr:0x020b3020
-data_020b30a0 kind:data(any) addr:0x020b30a0
+__ctype_mapC kind:data(any) addr:0x020b30a0
 data_020b31a0 kind:data(any) addr:0x020b31a0
 data_020b31a5 kind:data(any) addr:0x020b31a5
 data_020b31b0 kind:data(any) addr:0x020b31b0
@@ -5922,14 +5920,14 @@ data_020b76bc kind:data(any) addr:0x020b76bc
 data_020b7994 kind:data(any) addr:0x020b7994
 data_020b79a4 kind:data(any) addr:0x020b79a4
 data_020b79c0 kind:data(any) addr:0x020b79c0
-data_020b79d0 kind:data(any) addr:0x020b79d0
-data_020b7a50 kind:data(any) addr:0x020b7a50
-data_020b7a5c kind:data(any) addr:0x020b7a5c
-data_020b7b5c kind:data(any) addr:0x020b7b5c
-data_020b7b84 kind:data(any) addr:0x020b7b84
-data_020b7ba4 kind:data(any) addr:0x020b7ba4
-data_020b7bc0 kind:data(any) addr:0x020b7bc0
-data_020b7bec kind:data(any) addr:0x020b7bec
+luaX_tokens kind:data(any) addr:0x020b79d0
+luaO_nilobject_ kind:data(any) addr:0x020b7a50
+log_2$445 kind:data(any) addr:0x020b7a5c local
+luaP_opmodes kind:data(any) addr:0x020b7b5c
+priority kind:data(any) addr:0x020b7b84 local
+dummynode_ kind:data(any) addr:0x020b7ba4 local
+luaT_typenames kind:data(any) addr:0x020b7bc0
+luaT_eventname$353 kind:data(any) addr:0x020b7bec local
 data_020b7c30 kind:data(any) addr:0x020b7c30
 data_020b7c34 kind:data(any) addr:0x020b7c34
 data_020b7c38 kind:data(any) addr:0x020b7c38
@@ -6570,177 +6568,177 @@ data_020c366f kind:data(any) addr:0x020c366f
 data_020c3680 kind:data(any) addr:0x020c3680
 data_020c368f kind:data(any) addr:0x020c368f
 data_020c36a0 kind:data(any) addr:0x020c36a0
-data_020c36b0 kind:data(any) addr:0x020c36b0
-data_020c36b4 kind:data(any) addr:0x020c36b4
-data_020c36d0 kind:data(any) addr:0x020c36d0
-data_020c36f4 kind:data(any) addr:0x020c36f4
-data_020c370c kind:data(any) addr:0x020c370c
-data_020c3720 kind:data(any) addr:0x020c3720
-data_020c3734 kind:data(any) addr:0x020c3734
-data_020c3738 kind:data(any) addr:0x020c3738
-data_020c3740 kind:data(any) addr:0x020c3740
-data_020c3748 kind:data(any) addr:0x020c3748
-data_020c3750 kind:data(any) addr:0x020c3750
-data_020c3754 kind:data(any) addr:0x020c3754
-data_020c375c kind:data(any) addr:0x020c375c
-data_020c3764 kind:data(any) addr:0x020c3764
-data_020c3788 kind:data(any) addr:0x020c3788
-data_020c37a4 kind:data(any) addr:0x020c37a4
-data_020c37b0 kind:data(any) addr:0x020c37b0
-data_020c37c8 kind:data(any) addr:0x020c37c8
-data_020c37ec kind:data(any) addr:0x020c37ec
-data_020c380c kind:data(any) addr:0x020c380c
-data_020c3818 kind:data(any) addr:0x020c3818
-data_020c382c kind:data(any) addr:0x020c382c
-data_020c3844 kind:data(any) addr:0x020c3844
-data_020c3854 kind:data(any) addr:0x020c3854
-data_020c3858 kind:data(any) addr:0x020c3858
-data_020c3860 kind:data(any) addr:0x020c3860
-data_020c3874 kind:data(any) addr:0x020c3874
-data_020c389c kind:data(any) addr:0x020c389c
-data_020c38b0 kind:data(any) addr:0x020c38b0
-data_020c38e4 kind:data(any) addr:0x020c38e4
-data_020c38ec kind:data(any) addr:0x020c38ec
-data_020c38f0 kind:data(any) addr:0x020c38f0
-data_020c38f4 kind:data(any) addr:0x020c38f4
-data_020c38f8 kind:data(any) addr:0x020c38f8
-data_020c38fc kind:data(any) addr:0x020c38fc
-data_020c3900 kind:data(any) addr:0x020c3900
-data_020c3904 kind:data(any) addr:0x020c3904
-data_020c3908 kind:data(any) addr:0x020c3908
-data_020c390c kind:data(any) addr:0x020c390c
-data_020c3910 kind:data(any) addr:0x020c3910
-data_020c3914 kind:data(any) addr:0x020c3914
-data_020c3918 kind:data(any) addr:0x020c3918
-data_020c391c kind:data(any) addr:0x020c391c
-data_020c3920 kind:data(any) addr:0x020c3920
-data_020c3924 kind:data(any) addr:0x020c3924
-data_020c3928 kind:data(any) addr:0x020c3928
-data_020c3930 kind:data(any) addr:0x020c3930
-data_020c3938 kind:data(any) addr:0x020c3938
-data_020c3940 kind:data(any) addr:0x020c3940
-data_020c3948 kind:data(any) addr:0x020c3948
-data_020c3950 kind:data(any) addr:0x020c3950
-data_020c3958 kind:data(any) addr:0x020c3958
-data_020c3960 kind:data(any) addr:0x020c3960
-data_020c3968 kind:data(any) addr:0x020c3968
-data_020c3970 kind:data(any) addr:0x020c3970
-data_020c3978 kind:data(any) addr:0x020c3978
-data_020c3980 kind:data(any) addr:0x020c3980
-data_020c3988 kind:data(any) addr:0x020c3988
-data_020c3990 kind:data(any) addr:0x020c3990
-data_020c399c kind:data(any) addr:0x020c399c
-data_020c39a8 kind:data(any) addr:0x020c39a8
-data_020c39b4 kind:data(any) addr:0x020c39b4
-data_020c39d0 kind:data(any) addr:0x020c39d0
-data_020c39dc kind:data(any) addr:0x020c39dc
-data_020c39e0 kind:data(any) addr:0x020c39e0
-data_020c39ec kind:data(any) addr:0x020c39ec
-data_020c39fc kind:data(any) addr:0x020c39fc
-data_020c3a18 kind:data(any) addr:0x020c3a18
-data_020c3a2c kind:data(any) addr:0x020c3a2c
-data_020c3a30 kind:data(any) addr:0x020c3a30
-data_020c3a34 kind:data(any) addr:0x020c3a34
-data_020c3a4c kind:data(any) addr:0x020c3a4c
-data_020c3a64 kind:data(any) addr:0x020c3a64
-data_020c3a88 kind:data(any) addr:0x020c3a88
-data_020c3a9c kind:data(any) addr:0x020c3a9c
-data_020c3ab0 kind:data(any) addr:0x020c3ab0
-data_020c3acc kind:data(any) addr:0x020c3acc
-data_020c3aec kind:data(any) addr:0x020c3aec
-data_020c3af0 kind:data(any) addr:0x020c3af0
-data_020c3af4 kind:data(any) addr:0x020c3af4
-data_020c3b1c kind:data(any) addr:0x020c3b1c
-data_020c3b20 kind:data(any) addr:0x020c3b20
-data_020c3b28 kind:data(any) addr:0x020c3b28
-data_020c3b2c kind:data(any) addr:0x020c3b2c
-data_020c3b30 kind:data(any) addr:0x020c3b30
-data_020c3b34 kind:data(any) addr:0x020c3b34
-data_020c3b38 kind:data(any) addr:0x020c3b38
-data_020c3b3c kind:data(any) addr:0x020c3b3c
-data_020c3b48 kind:data(any) addr:0x020c3b48
-data_020c3b4c kind:data(any) addr:0x020c3b4c
-data_020c3b50 kind:data(any) addr:0x020c3b50
-data_020c3b60 kind:data(any) addr:0x020c3b60
-data_020c3b84 kind:data(any) addr:0x020c3b84
-data_020c3bac kind:data(any) addr:0x020c3bac
-data_020c3bd8 kind:data(any) addr:0x020c3bd8
-data_020c3bf4 kind:data(any) addr:0x020c3bf4
-data_020c3c04 kind:data(any) addr:0x020c3c04
-data_020c3c10 kind:data(any) addr:0x020c3c10
-data_020c3c14 kind:data(any) addr:0x020c3c14
-data_020c3c38 kind:data(any) addr:0x020c3c38
-data_020c3c50 kind:data(any) addr:0x020c3c50
-data_020c3c68 kind:data(any) addr:0x020c3c68
-data_020c3c80 kind:data(any) addr:0x020c3c80
-data_020c3c84 kind:data(any) addr:0x020c3c84
-data_020c3ca0 kind:data(any) addr:0x020c3ca0
-data_020c3ca8 kind:data(any) addr:0x020c3ca8
-data_020c3cdc kind:data(any) addr:0x020c3cdc
-data_020c3cf8 kind:data(any) addr:0x020c3cf8
-data_020c3d0c kind:data(any) addr:0x020c3d0c
-data_020c3d38 kind:data(any) addr:0x020c3d38
-data_020c3d48 kind:data(any) addr:0x020c3d48
-data_020c3d60 kind:data(any) addr:0x020c3d60
-data_020c3d74 kind:data(any) addr:0x020c3d74
-data_020c3d80 kind:data(any) addr:0x020c3d80
-data_020c3d8c kind:data(any) addr:0x020c3d8c
-data_020c3d98 kind:data(any) addr:0x020c3d98
-data_020c3da8 kind:data(any) addr:0x020c3da8
-data_020c3db4 kind:data(any) addr:0x020c3db4
-data_020c3dc4 kind:data(any) addr:0x020c3dc4
-data_020c3ddc kind:data(any) addr:0x020c3ddc
-data_020c3df0 kind:data(any) addr:0x020c3df0
-data_020c3e00 kind:data(any) addr:0x020c3e00
-data_020c3e14 kind:data(any) addr:0x020c3e14
-data_020c3e28 kind:data(any) addr:0x020c3e28
-data_020c3e2c kind:data(any) addr:0x020c3e2c
-data_020c3e34 kind:data(any) addr:0x020c3e34
-data_020c3e3c kind:data(any) addr:0x020c3e3c
-data_020c3e44 kind:data(any) addr:0x020c3e44
-data_020c3e4c kind:data(any) addr:0x020c3e4c
-data_020c3e54 kind:data(any) addr:0x020c3e54
-data_020c3e5c kind:data(any) addr:0x020c3e5c
-data_020c3e64 kind:data(any) addr:0x020c3e64
-data_020c3e6c kind:data(any) addr:0x020c3e6c
-data_020c3e74 kind:data(any) addr:0x020c3e74
-data_020c3e7c kind:data(any) addr:0x020c3e7c
-data_020c3e84 kind:data(any) addr:0x020c3e84
-data_020c3e8c kind:data(any) addr:0x020c3e8c
-data_020c3e94 kind:data(any) addr:0x020c3e94
-data_020c3e9c kind:data(any) addr:0x020c3e9c
-data_020c3ea4 kind:data(any) addr:0x020c3ea4
-data_020c3eac kind:data(any) addr:0x020c3eac
-data_020c3eb4 kind:data(any) addr:0x020c3eb4
-data_020c3ebc kind:data(any) addr:0x020c3ebc
-data_020c3ec4 kind:data(any) addr:0x020c3ec4
-data_020c3ecc kind:data(any) addr:0x020c3ecc
-data_020c3ed4 kind:data(any) addr:0x020c3ed4
-data_020c3edc kind:data(any) addr:0x020c3edc
-data_020c3ee8 kind:data(any) addr:0x020c3ee8
-data_020c3ef4 kind:data(any) addr:0x020c3ef4
-data_020c3f00 kind:data(any) addr:0x020c3f00
-data_020c3f0c kind:data(any) addr:0x020c3f0c
-data_020c3f18 kind:data(any) addr:0x020c3f18
-data_020c3f34 kind:data(any) addr:0x020c3f34
-data_020c3f44 kind:data(any) addr:0x020c3f44
-data_020c3f50 kind:data(any) addr:0x020c3f50
-data_020c3f60 kind:data(any) addr:0x020c3f60
-data_020c3f6c kind:data(any) addr:0x020c3f6c
-data_020c3f78 kind:data(any) addr:0x020c3f78
-data_020c3f80 kind:data(any) addr:0x020c3f80
-data_020c3f90 kind:data(any) addr:0x020c3f90
-data_020c3f94 kind:data(any) addr:0x020c3f94
-data_020c3f9c kind:data(any) addr:0x020c3f9c
-data_020c3fa4 kind:data(any) addr:0x020c3fa4
-data_020c3fac kind:data(any) addr:0x020c3fac
-data_020c3fc0 kind:data(any) addr:0x020c3fc0
-data_020c3fc8 kind:data(any) addr:0x020c3fc8
-data_020c3fdc kind:data(any) addr:0x020c3fdc
-data_020c3ff4 kind:data(any) addr:0x020c3ff4
-data_020c4004 kind:data(any) addr:0x020c4004
-data_020c402c kind:data(any) addr:0x020c402c
-data_020c404c kind:data(any) addr:0x020c404c
+@1895 kind:data(any) addr:0x020c36b0 local
+@1268 kind:data(any) addr:0x020c36b4 local
+@1348 kind:data(any) addr:0x020c36d0 local
+@1379 kind:data(any) addr:0x020c36f4 local
+@1759 kind:data(any) addr:0x020c370c local
+@1760 kind:data(any) addr:0x020c3720 local
+@1470 kind:data(any) addr:0x020c3734 local
+@1500 kind:data(any) addr:0x020c3738 local
+@1501 kind:data(any) addr:0x020c3740 local
+@1502 kind:data(any) addr:0x020c3748 local
+@1503 kind:data(any) addr:0x020c3750 local
+@1504 kind:data(any) addr:0x020c3754 local
+@1505 kind:data(any) addr:0x020c375c local
+@1552 kind:data(any) addr:0x020c3764 local
+@1553 kind:data(any) addr:0x020c3788 local
+@1562 kind:data(any) addr:0x020c37a4 local
+@1569 kind:data(any) addr:0x020c37b0 local
+@1576 kind:data(any) addr:0x020c37c8 local
+@1577 kind:data(any) addr:0x020c37ec local
+@1587 kind:data(any) addr:0x020c380c local
+@920 kind:data(any) addr:0x020c3818 local
+@921 kind:data(any) addr:0x020c382c local
+@992 kind:data(any) addr:0x020c3844 local
+@1047 kind:data(any) addr:0x020c3854 local
+@1062 kind:data(any) addr:0x020c3858 local
+@1170 kind:data(any) addr:0x020c3860 local
+@1202 kind:data(any) addr:0x020c3874 local
+@1203 kind:data(any) addr:0x020c389c local
+@1209 kind:data(any) addr:0x020c38b0 local
+@1238 kind:data(any) addr:0x020c38e4 local
+@424 kind:data(any) addr:0x020c38ec local
+@436 kind:data(any) addr:0x020c38f0 local
+@440 kind:data(any) addr:0x020c38f4 local
+@429 kind:data(any) addr:0x020c38f8 local
+@439 kind:data(any) addr:0x020c38fc local
+@425 kind:data(any) addr:0x020c3900 local
+@441 kind:data(any) addr:0x020c3904 local
+@438 kind:data(any) addr:0x020c3908 local
+@417 kind:data(any) addr:0x020c390c local
+@437 kind:data(any) addr:0x020c3910 local
+@427 kind:data(any) addr:0x020c3914 local
+@420 kind:data(any) addr:0x020c3918 local
+@422 kind:data(any) addr:0x020c391c local
+@428 kind:data(any) addr:0x020c3920 local
+@415 kind:data(any) addr:0x020c3924 local
+@433 kind:data(any) addr:0x020c3928 local
+@432 kind:data(any) addr:0x020c3930 local
+@418 kind:data(any) addr:0x020c3938 local
+@416 kind:data(any) addr:0x020c3940 local
+@434 kind:data(any) addr:0x020c3948 local
+@435 kind:data(any) addr:0x020c3950 local
+@421 kind:data(any) addr:0x020c3958 local
+@426 kind:data(any) addr:0x020c3960 local
+@445 kind:data(any) addr:0x020c3968 local
+@419 kind:data(any) addr:0x020c3970 local
+@430 kind:data(any) addr:0x020c3978 local
+@431 kind:data(any) addr:0x020c3980 local
+@443 kind:data(any) addr:0x020c3988 local
+@423 kind:data(any) addr:0x020c3990 local
+@444 kind:data(any) addr:0x020c399c local
+@442 kind:data(any) addr:0x020c39a8 local
+@943 kind:data(any) addr:0x020c39b4 local
+@983 kind:data(any) addr:0x020c39d0 local
+@984 kind:data(any) addr:0x020c39dc local
+@997 kind:data(any) addr:0x020c39e0 local
+@998 kind:data(any) addr:0x020c39ec local
+@1047 kind:data(any) addr:0x020c39fc local
+@1116 kind:data(any) addr:0x020c3a18 local
+@1186 kind:data(any) addr:0x020c3a2c local
+@1187 kind:data(any) addr:0x020c3a30 local
+@1348 kind:data(any) addr:0x020c3a34 local
+@1349 kind:data(any) addr:0x020c3a4c local
+@1352 kind:data(any) addr:0x020c3a64 local
+@1516 kind:data(any) addr:0x020c3a88 local
+@1517 kind:data(any) addr:0x020c3a9c local
+@1524 kind:data(any) addr:0x020c3ab0 local
+@1852 kind:data(any) addr:0x020c3acc local
+@1871 kind:data(any) addr:0x020c3aec local
+@1872 kind:data(any) addr:0x020c3af0 local
+@358 kind:data(any) addr:0x020c3af4 local
+@710 kind:data(any) addr:0x020c3b1c local
+@712 kind:data(any) addr:0x020c3b20 local
+@716 kind:data(any) addr:0x020c3b28 local
+@717 kind:data(any) addr:0x020c3b2c local
+@738 kind:data(any) addr:0x020c3b30 local
+@739 kind:data(any) addr:0x020c3b34 local
+@740 kind:data(any) addr:0x020c3b38 local
+@741 kind:data(any) addr:0x020c3b3c local
+@742 kind:data(any) addr:0x020c3b48 local
+@743 kind:data(any) addr:0x020c3b4c local
+@1537 kind:data(any) addr:0x020c3b50 local
+@1553 kind:data(any) addr:0x020c3b60 local
+@1554 kind:data(any) addr:0x020c3b84 local
+@1573 kind:data(any) addr:0x020c3bac local
+@1602 kind:data(any) addr:0x020c3bd8 local
+@1609 kind:data(any) addr:0x020c3bf4 local
+@1651 kind:data(any) addr:0x020c3c04 local
+@1652 kind:data(any) addr:0x020c3c10 local
+@1707 kind:data(any) addr:0x020c3c14 local
+@1745 kind:data(any) addr:0x020c3c38 local
+@1856 kind:data(any) addr:0x020c3c50 local
+@1880 kind:data(any) addr:0x020c3c68 local
+@1931 kind:data(any) addr:0x020c3c80 local
+@1933 kind:data(any) addr:0x020c3c84 local
+@1938 kind:data(any) addr:0x020c3ca0 local
+@1968 kind:data(any) addr:0x020c3ca8 local
+@1969 kind:data(any) addr:0x020c3cdc local
+@1976 kind:data(any) addr:0x020c3cf8 local
+@2004 kind:data(any) addr:0x020c3d0c local
+@2089 kind:data(any) addr:0x020c3d38 local
+@2090 kind:data(any) addr:0x020c3d48 local
+@2104 kind:data(any) addr:0x020c3d60 local
+@2156 kind:data(any) addr:0x020c3d74 local
+@2157 kind:data(any) addr:0x020c3d80 local
+@2158 kind:data(any) addr:0x020c3d8c local
+@2191 kind:data(any) addr:0x020c3d98 local
+@2192 kind:data(any) addr:0x020c3da8 local
+@2193 kind:data(any) addr:0x020c3db4 local
+@2203 kind:data(any) addr:0x020c3dc4 local
+@481 kind:data(any) addr:0x020c3ddc local
+@1099 kind:data(any) addr:0x020c3df0 local
+@1245 kind:data(any) addr:0x020c3e00 local
+@1247 kind:data(any) addr:0x020c3e14 local
+@338 kind:data(any) addr:0x020c3e28 local
+@356 kind:data(any) addr:0x020c3e2c local
+@358 kind:data(any) addr:0x020c3e34 local
+@367 kind:data(any) addr:0x020c3e3c local
+@368 kind:data(any) addr:0x020c3e44 local
+@359 kind:data(any) addr:0x020c3e4c local
+@361 kind:data(any) addr:0x020c3e54 local
+@366 kind:data(any) addr:0x020c3e5c local
+@365 kind:data(any) addr:0x020c3e64 local
+@348 kind:data(any) addr:0x020c3e6c local
+@362 kind:data(any) addr:0x020c3e74 local
+@363 kind:data(any) addr:0x020c3e7c local
+@364 kind:data(any) addr:0x020c3e84 local
+@343 kind:data(any) addr:0x020c3e8c local
+@360 kind:data(any) addr:0x020c3e94 local
+@347 kind:data(any) addr:0x020c3e9c local
+@357 kind:data(any) addr:0x020c3ea4 local
+@342 kind:data(any) addr:0x020c3eac local
+@341 kind:data(any) addr:0x020c3eb4 local
+@346 kind:data(any) addr:0x020c3ebc local
+@370 kind:data(any) addr:0x020c3ec4 local
+@339 kind:data(any) addr:0x020c3ecc local
+@354 kind:data(any) addr:0x020c3ed4 local
+@340 kind:data(any) addr:0x020c3edc local
+@344 kind:data(any) addr:0x020c3ee8 local
+@369 kind:data(any) addr:0x020c3ef4 local
+@345 kind:data(any) addr:0x020c3f00 local
+@355 kind:data(any) addr:0x020c3f0c local
+@585 kind:data(any) addr:0x020c3f18 local
+@591 kind:data(any) addr:0x020c3f34 local
+@598 kind:data(any) addr:0x020c3f44 local
+@684 kind:data(any) addr:0x020c3f50 local
+@771 kind:data(any) addr:0x020c3f60 local
+@778 kind:data(any) addr:0x020c3f6c local
+@790 kind:data(any) addr:0x020c3f78 local
+@791 kind:data(any) addr:0x020c3f80 local
+@792 kind:data(any) addr:0x020c3f90 local
+@814 kind:data(any) addr:0x020c3f94 local
+@1335 kind:data(any) addr:0x020c3f9c local
+@1411 kind:data(any) addr:0x020c3fa4 local
+@1412 kind:data(any) addr:0x020c3fac local
+@1447 kind:data(any) addr:0x020c3fc0 local
+@1448 kind:data(any) addr:0x020c3fc8 local
+@1692 kind:data(any) addr:0x020c3fdc local
+@2287 kind:data(any) addr:0x020c3ff4 local
+@2294 kind:data(any) addr:0x020c4004 local
+@2295 kind:data(any) addr:0x020c402c local
+@2296 kind:data(any) addr:0x020c404c local
 data_020c4068 kind:data(any) addr:0x020c4068
 data_020c406e kind:data(any) addr:0x020c406e
 data_020c4071 kind:data(any) addr:0x020c4071

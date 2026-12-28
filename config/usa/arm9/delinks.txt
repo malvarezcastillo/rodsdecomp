@@ -5,3 +5,97 @@
     .ctor       start:0x020bade8 end:0x020badf0 kind:rodata align:4
     .data       start:0x020bae00 end:0x020c9b00 kind:data align:32
     .bss        start:0x020c9b00 end:0x0214bb80 kind:bss align:32
+
+libs/lua/src/lauxlib.c:
+    complete
+    .text       start:0x020654f4 end:0x02065540
+
+libs/lua/src/lapi.c:
+    complete
+    .text       start:0x02065540 end:0x02065d0c
+    .data       start:0x020c36b0 end:0x020c36b4
+
+libs/lua/src/lcode.c:
+    complete
+    .text       start:0x02065d0c end:0x02067858
+    .data       start:0x020c36b4 end:0x020c3734
+
+libs/lua/src/ldebug.c:
+    complete
+    .text       start:0x02067858 end:0x0206857c
+    .data       start:0x020c3734 end:0x020c3818
+
+libs/lua/src/ldo.c:
+    complete
+    .text       start:0x0206857c end:0x020695dc
+    .data       start:0x020c3818 end:0x020c38ec
+
+libs/lua/src/lfunc.c:
+    complete
+    .text       start:0x020695dc end:0x02069a74
+
+libs/lua/src/lgc.c:
+    complete
+    .text       start:0x02069a74 end:0x0206ae3c
+
+libs/lua/src/llex.c:
+    complete
+    .text       start:0x0206ae3c end:0x0206c3fc
+    .rodata     start:0x020b79d0 end:0x020b7a50
+    .data       start:0x020c38ec end:0x020c3af4
+
+libs/lua/src/lmem.c:
+    complete
+    .text       start:0x0206c3fc end:0x0206c4f8
+    .data       start:0x020c3af4 end:0x020c3b1c
+
+libs/lua/src/lobject.c:
+    complete
+    .text       start:0x0206c4f8 end:0x0206cb10
+    .rodata     start:0x020b7a50 end:0x020b7b5c
+    .data       start:0x020c3b1c end:0x020c3b50
+
+libs/lua/src/lparser.c:
+    complete
+    .text       start:0x0206cb10 end:0x0206f504
+    .rodata     start:0x020b7b84 end:0x020b7ba4
+    .data       start:0x020c3b50 end:0x020c3ddc
+
+libs/lua/src/lstate.c:
+    complete
+    .text       start:0x0206f504 end:0x0206f978
+    .data       start:0x020c3ddc end:0x020c3df0
+
+libs/lua/src/lstring.c:
+    complete
+    .text       start:0x0206f978 end:0x0206fc14
+
+libs/lua/src/ltable.c:
+    complete
+    .text       start:0x0206fc14 end:0x020709c0
+    .rodata     start:0x020b7ba4 end:0x020b7bc0
+    .data       start:0x020c3df0 end:0x020c3e28
+
+libs/lua/src/ltm.c:
+    complete
+    .text       start:0x020709c0 end:0x02070acc
+    .rodata     start:0x020b7bc0 end:0x020b7c30
+    .data       start:0x020c3e28 end:0x020c3f18
+
+libs/lua/src/lundump.c:
+    complete
+    .text       start:0x02070acc end:0x02071248
+    .data       start:0x020c3f18 end:0x020c3f9c
+
+libs/lua/src/lvm.c:
+    complete
+    .text       start:0x02071248 end:0x020734e8
+    .data       start:0x020c3f9c end:0x020c4068
+
+libs/lua/src/lzio.c:
+    complete
+    .text       start:0x020734e8 end:0x0207366c
+
+libs/lua/src/lopcodes.c:
+    complete
+    .rodata     start:0x020b7b5c end:0x020b7b84

@@ -27,7 +27,7 @@ args = parser.parse_args()
 # Config
 GAME = "rods"
 DSD_VERSION = 'v0.12.1'
-WIBO_VERSION = '1.3.0'
+WIBO_VERSION = '1.1.0' # sjiswrap v1.2.2 crashes under wibo 1.2.0 and 1.3.0
 SJISWRAP_VERSION = 'v1.2.2'
 OBJDIFF_VERSION = 'v3.8.3'
 MWCC_VERSION = "2.0/sp2p2"
@@ -51,6 +51,10 @@ CC_FLAGS = " ".join([
     "-nolink",              # Do not link
     "-msgstyle gcc",        # Use GCC-like messages (some IDEs will make file names clickable)
 ])
+# Extra flags for source files under these directories, appended to CC_FLAGS
+DIR_CC_FLAGS = {
+    "libs/lua": "-ipa file",
+}
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
     "-proc arm946e",        # Target processor
@@ -279,7 +283,7 @@ def main():
         mwcc_implicit = [CC, SJISWRAP]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
-            mwcc_cmd += f" && $python {transform_dep} $basefile.d $basefile.d"
+            mwcc_cmd += f" && {PYTHON} {transform_dep} $basefile.d $basefile.d"
             mwcc_implicit.append(transform_dep)
             if WINE == DEFAULT_WIBO_PATH:
                 mwcc_implicit.append(WINE)
@@ -547,6 +551,9 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             cc_flags.append("-lang=c++")
         elif is_c(source_file):
             cc_flags.append("-lang=c")
+        for flags_dir, flags in DIR_CC_FLAGS.items():
+            if source_file.is_relative_to(root_path / flags_dir):
+                cc_flags.append(flags)
         n.build(
             inputs=str(source_file),
             implicit=mwcc_implicit,

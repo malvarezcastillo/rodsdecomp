@@ -50,7 +50,7 @@ SHA256 = {
     ("dsd-linux-x86_64", "v0.12.1"): "256edde804dd8e5d7bc4c0e4187f85244ee4cd1f42bb427502e01fda6af43ceb",
     ("dsd-windows-x86_64.exe", "v0.12.1"): "5917df26bffc05d4752276a2e0b1edd21bd6e920aabe1992be8a50efc9d10932",
     ("mwccarm.zip", "latest"): "6f7b16098d2b1bc9b45b278f6e6e24327c4da9b3ebf7924be1afd4a721d83976",
-    ("wibo-x86_64", "1.3.0"): "450e321223362a4c09ddc8606f9d6a5722965c290661be20012a4933740dd3c3",
+    ("wibo-x86_64", "1.1.0"): "b9ab9f2c5eb014bc79a97f1a2bee9a7ab177d905a7d2f637da5735820021c40c",
     ("objdiff-cli-linux-x86_64", "v3.8.3"): "e823ae932a56c68dcd86b68d12f2268c953e0c027402162c8a6dfa6a00d65008",
     ("objdiff-cli-windows-x86_64.exe", "v3.8.3"): "dd12dfb5e9e94a7f6c949a37e1815963cf2cffe4c87b4999b7ebc8c15b398a1f",
     ("sjiswrap-windows-x86.exe", "v1.2.2"): "01d50fa1148cfc3c3b16658c6c9b1c0d9f5324cde79ed6c09ef8353af9d63adf",
