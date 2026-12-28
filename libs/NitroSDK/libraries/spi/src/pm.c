@@ -337,7 +337,7 @@ u32 PM_ForceToPowerOff (void) {
     return sendResult;
 }
 
-void PMi_ForceToPowerOff (void) {
+u32 PMi_ForceToPowerOff (void) {
     while (PM_ForceToPowerOff() != PM_SUCCESS) {
         OS_SpinWait(PMi_RETRY_WAIT_CYCLES);
     }

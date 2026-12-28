@@ -239,6 +239,10 @@ libs/NitroSDK/libraries/card/src/card_common.c:
     .text       start:0x020112ec end:0x0201166c
     .bss        start:0x020cbca0 end:0x020cc340
 
+libs/NitroSDK/libraries/card/src/card_spi.c:
+    complete
+    .text       start:0x0201166c end:0x020119f0
+
 libs/NitroSDK/libraries/card/src/card_backup.c:
     complete
     .text       start:0x020119f0 end:0x02011e2c
@@ -252,6 +256,16 @@ libs/NitroSDK/libraries/card/src/card_rom.c:
 libs/NitroSDK/libraries/card/src/card_request.c:
     complete
     .text       start:0x02012520 end:0x020126f8
+
+libs/NitroSDK/libraries/card/src/card_pullOut.c:
+    complete
+    .text       start:0x020126f8 end:0x020128d4
+    .bss        start:0x020cc580 end:0x020cc5a0
+
+libs/NitroSDK/libraries/wm/src/wm_system.c:
+    complete
+    .text       start:0x020128d4 end:0x02013234
+    .bss        start:0x020cc5a0 end:0x020cd040
 
 libs/NitroSDK/libraries/wm/src/wm_sync.c:
     complete

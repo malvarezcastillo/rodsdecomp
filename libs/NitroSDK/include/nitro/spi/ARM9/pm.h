@@ -159,7 +159,7 @@ void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
 
 u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData);
 
-void PMi_ForceToPowerOff(void);
+u32 PMi_ForceToPowerOff(void);
 
 u32 PMi_SetLEDAsync(PMLEDStatus status, PMCallback callback, void * arg);
 u32 PMi_SetLED(PMLEDStatus status);

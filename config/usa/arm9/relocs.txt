@@ -1826,8 +1826,8 @@ from:0x0201314c kind:arm_call to:0x02013194 module:main
 from:0x02013174 kind:arm_call to:0x02007b2c module:main
 from:0x02013180 kind:load to:0x020cc5a0 module:main
 from:0x02013184 kind:load to:0x020cc5f0 module:main
-from:0x0201318c kind:load to:0x020cc604 module:main
-from:0x02013190 kind:load to:0x020cc614 module:main
+from:0x0201318c kind:load to:0x020cc5f0 add:0x14 module:main
+from:0x02013190 kind:load to:0x020cc5f0 add:0x24 module:main
 from:0x020131b4 kind:arm_call to:0x02012cf0 module:main
 from:0x020131d0 kind:load to:0x020cc5a0 module:main
 from:0x020131d8 kind:arm_call to:0x02008a54 module:main
