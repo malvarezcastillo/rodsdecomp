@@ -88,11 +88,13 @@ DIR_CC_FLAGS = {
     "libs/NitroSystem": NITRO_CC_FLAGS,
     "libs/NitroWiFi": NITRO_CC_FLAGS,
     "libs/NitroDWC": NITRO_CC_FLAGS,
+    "libs/gamespy": NITRO_CC_FLAGS,
 }
 # Compiler version for source files under these directories, instead of MWCC_VERSION
 DIR_MWCC_VERSIONS = {
     "libs/NitroSDK": "2.0/sp1p5",
     "libs/NitroSystem": "2.0/sp1p6",
+    "libs/gamespy": "2.0/sp2p3",
 }
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([

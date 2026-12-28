@@ -4,11 +4,140 @@
     .data       start:0x021c9dc0 end:0x021cf5a0 kind:data align:32
     .bss        start:0x021cf5a0 end:0x021d4fa0 kind:bss align:32
 
-
 libs/NitroDWC/libraries/base/src/dwc_memfunc.c:
     complete
     .text       start:0x02169b08 end:0x02169ca8
     .bss        start:0x021cf680 end:0x021cf688
+
+libs/gamespy/src/darray.c:
+    complete
+    .text       start:0x0219ad10 end:0x0219b23c
+
+libs/gamespy/src/hashtable.c:
+    complete
+    .text       start:0x0219b23c end:0x0219b588
+
+libs/gamespy/src/md5c.c:
+    complete
+    .text       start:0x0219b588 end:0x0219b630
+    .rodata     start:0x021c9ab4 end:0x021c9ac8
+
+libs/gamespy/src/nonport.c:
+    complete
+    .text       start:0x0219b630 end:0x0219c0ec
+    .rodata     start:0x021c9ac8 end:0x021c9ad4
+    .data       start:0x021cca38 end:0x021ccab4
+    .bss        start:0x021d26cc end:0x021d27c8
+
+libs/gamespy/src/common/gsAvailable.c:
+    complete
+    .text       start:0x0219c0ec end:0x0219c4a8
+    .data       start:0x021ccab4 end:0x021ccadc
+    .bss        start:0x021d27c8 end:0x021d2820
+
+libs/gamespy/src/common/gsUdpEngine.c:
+    complete
+    .text       start:0x0219c4a8 end:0x0219d520
+    .bss        start:0x021d2820 end:0x021d285c
+
+libs/gamespy/src/gstats/gbucket.c:
+    complete
+    .text       start:0x021aa360 end:0x021aa894
+    .bss        start:0x021d285c end:0x021d286c
+
+libs/gamespy/src/gstats/gstats.c:
+    complete
+    .text       start:0x021aa894 end:0x021ab684
+    .rodata     start:0x021c9ad4 end:0x021c9d7c
+    .data       start:0x021cdcb0 end:0x021cdda8
+    .bss        start:0x021d286c end:0x021d2c9c
+
+libs/gamespy/src/gt2/gt2Auth.c:
+    complete
+    .text       start:0x021ab684 end:0x021ab954
+    .data       start:0x021cdda8 end:0x021cddcc
+
+libs/gamespy/src/gt2/gt2Buffer.c:
+    complete
+    .text       start:0x021ab954 end:0x021aba78
+
+libs/gamespy/src/gt2/gt2Callback.c:
+    complete
+    .text       start:0x021aba78 end:0x021ac150
+
+libs/gamespy/src/gt2/gt2Connection.c:
+    complete
+    .text       start:0x021ac150 end:0x021ac66c
+
+libs/gamespy/src/gt2/gt2Main.c:
+    complete
+    .text       start:0x021ac66c end:0x021aca60
+    .bss        start:0x021d2c9c end:0x021d2ca0
+
+libs/gamespy/src/gt2/gt2Message.c:
+    complete
+    .text       start:0x021aca60 end:0x021ae8c0
+    .data       start:0x021cddcc end:0x021cddd8
+
+libs/gamespy/src/gt2/gt2Socket.c:
+    complete
+    .text       start:0x021ae8c0 end:0x021af1ec
+
+libs/gamespy/src/gt2/gt2Utility.c:
+    complete
+    .text       start:0x021af1ec end:0x021af448
+    .data       start:0x021cddd8 end:0x021cddec
+    .bss        start:0x021d2ca0 end:0x021d2cd0
+
+libs/gamespy/src/natneg/NATify.c:
+    complete
+    .text       start:0x021af448 end:0x021afa78
+    .bss        start:0x021d2cd0 end:0x021d2f1c
+
+libs/gamespy/src/natneg/natneg.c:
+    complete
+    .text       start:0x021afa78 end:0x021b0de4
+    .data       start:0x021cddec end:0x021cde5c
+    .bss        start:0x021d2f1c end:0x021d3220
+
+libs/gamespy/src/qr2/qr2.c:
+    complete
+    .text       start:0x021b0de4 end:0x021b2a34
+    .rodata     start:0x021c9d7c end:0x021c9d84
+    .data       start:0x021cde5c end:0x021cece8
+    .bss        start:0x021d3220 end:0x021d3378
+
+libs/gamespy/src/qr2/qr2regkeys.c:
+    complete
+    .text       start:0x021b2a34 end:0x021b2a9c
+    .data       start:0x021cece8 end:0x021cf234
+
+libs/gamespy/src/serverbrowsing/sb_crypt.c:
+    complete
+    .text       start:0x021b2a9c end:0x021b2d68
+
+libs/gamespy/src/serverbrowsing/sb_queryengine.c:
+    complete
+    .text       start:0x021b2d68 end:0x021b3830
+    .data       start:0x021cf234 end:0x021cf264
+
+libs/gamespy/src/serverbrowsing/sb_server.c:
+    complete
+    .text       start:0x021b3830 end:0x021b42ac
+    .rodata     start:0x021c9d84 end:0x021c9d8c
+    .data       start:0x021cf264 end:0x021cf298
+    .bss        start:0x021d3378 end:0x021d3384
+
+libs/gamespy/src/serverbrowsing/sb_serverbrowsing.c:
+    complete
+    .text       start:0x021b42ac end:0x021b498c
+    .data       start:0x021cf298 end:0x021cf29c
+
+libs/gamespy/src/serverbrowsing/sb_serverlist.c:
+    complete
+    .text       start:0x021b498c end:0x021b7210
+    .data       start:0x021cf29c end:0x021cf2d8
+    .bss        start:0x021d3384 end:0x021d338c
 
 libs/NitroWiFi/libraries/soc/src/socl_startup.c:
     complete

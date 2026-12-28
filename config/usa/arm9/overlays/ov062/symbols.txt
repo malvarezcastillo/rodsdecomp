@@ -1643,9 +1643,9 @@ ArrayClear kind:function(arm,size=0x2c) addr:0x0219b154
 mylsearch kind:function(arm,size=0x58) addr:0x0219b180 local
 mybsearch kind:function(arm,size=0x64) addr:0x0219b1d8 local
 TableNew kind:function(arm,size=0x28) addr:0x0219b23c
-func_ov062_0219b264 kind:function(arm,size=0x7c) addr:0x0219b264
+TableNew2 kind:function(arm,size=0x7c) addr:0x0219b264
 TableFree kind:function(arm,size=0x4c) addr:0x0219b2e0
-func_ov062_0219b32c kind:function(arm,size=0x4c) addr:0x0219b32c
+TableCount kind:function(arm,size=0x4c) addr:0x0219b32c
 TableEnter kind:function(arm,size=0x80) addr:0x0219b378
 TableRemove kind:function(arm,size=0x7c) addr:0x0219b3f8
 TableLookup kind:function(arm,size=0x78) addr:0x0219b474
@@ -1693,10 +1693,10 @@ gsimalloc kind:function(arm,size=0x18) addr:0x0219c09c
 gsirealloc kind:function(arm,size=0x18) addr:0x0219c0b4
 gsifree kind:function(arm,size=0x20) addr:0x0219c0cc
 get_sockaddrin kind:function(arm,size=0x74) addr:0x0219c0ec local
-func_ov062_0219c160 kind:function(arm,size=0x50) addr:0x0219c160
+SendPacket kind:function(arm,size=0x50) addr:0x0219c160 local
 GSIStartAvailableCheckA kind:function(arm,size=0xf8) addr:0x0219c1b0
-func_ov062_0219c2a8 kind:function(arm,size=0xb8) addr:0x0219c2a8
-func_ov062_0219c360 kind:function(arm,size=0x148) addr:0x0219c360
+HandlePacket kind:function(arm,size=0xb8) addr:0x0219c2a8 local
+GSIAvailableCheckThink kind:function(arm,size=0x148) addr:0x0219c360
 gsUdpEngineGetEngine kind:function(arm,size=0xc) addr:0x0219c4a8
 gsUdpMsgHandlerFree kind:function(arm,size=0x10) addr:0x0219c4b4
 gsUdpMsgHandlerCompare kind:function(arm,size=0x10) addr:0x0219c4c4
@@ -1875,7 +1875,7 @@ gpiReadKeyAndValue kind:function(arm,size=0x150) addr:0x021aa150
 gpiSetError kind:function(arm,size=0x24) addr:0x021aa2a0
 gpiSetErrorString kind:function(arm,size=0x14) addr:0x021aa2c4
 gpiEncodeString kind:function(arm,size=0x88) addr:0x021aa2d8
-func_ov062_021aa360 kind:function(arm,size=0x74) addr:0x021aa360
+BucketNew kind:function(arm,size=0x74) addr:0x021aa360
 BucketSet kind:function(arm,size=0x2c) addr:0x021aa3d4
 BucketAdd kind:function(arm,size=0x94) addr:0x021aa400
 BucketSub kind:function(arm,size=0x84) addr:0x021aa494
@@ -1888,42 +1888,42 @@ bfloat kind:function(arm,size=0x1c) addr:0x021aa77c
 stripchars kind:function(arm,size=0x30) addr:0x021aa798 local
 DoSet kind:function(arm,size=0x7c) addr:0x021aa7c8 local
 DoGet kind:function(arm,size=0x20) addr:0x021aa844 local
-func_ov062_021aa864 kind:function(arm,size=0x30) addr:0x021aa864
-func_ov062_021aa894 kind:function(arm,size=0x70) addr:0x021aa894
-func_ov062_021aa904 kind:function(arm,size=0x20) addr:0x021aa904
-func_ov062_021aa924 kind:function(arm,size=0x150) addr:0x021aa924
+DoFind kind:function(arm,size=0x30) addr:0x021aa864 local
+CloseStatsConnection kind:function(arm,size=0x70) addr:0x021aa894
+IsStatsConnected kind:function(arm,size=0x20) addr:0x021aa904
+PersistThink kind:function(arm,size=0x150) addr:0x021aa924
 xcode_buf kind:function(arm,size=0x48) addr:0x021aaa74 local
 value_for_key kind:function(arm,size=0xd4) addr:0x021aaabc local
 value_for_key_safe kind:function(arm,size=0x18) addr:0x021aab90 local
 SocketReadable kind:function(arm,size=0xc) addr:0x021aaba8 local
 FindFinal kind:function(arm,size=0x68) addr:0x021aabb4 local
-FindRequest kind:function(arm,size=0x84) addr:0x021aac1c
-ProcessPlayerAuth kind:function(arm,size=0xb0) addr:0x021aaca0
-ProcessGetPid kind:function(arm,size=0x8c) addr:0x021aad50
+FindRequest kind:function(arm,size=0x84) addr:0x021aac1c local
+ProcessPlayerAuth kind:function(arm,size=0xb0) addr:0x021aaca0 local
+ProcessGetPid kind:function(arm,size=0x8c) addr:0x021aad50 local
 ProcessGetData kind:function(arm,size=0xe4) addr:0x021aaddc local
 ProcessSetData kind:function(arm,size=0x98) addr:0x021aaec0 local
 ProcessStatement kind:function(arm,size=0xe8) addr:0x021aaf58 local
 ProcessInBuffer kind:function(arm,size=0x88) addr:0x021ab040 local
-CallReqCallback kind:function(arm,size=0x104) addr:0x021ab0c8
-func_ov062_021ab1cc kind:function(arm,size=0xf4) addr:0x021ab1cc
-func_ov062_021ab2c0 kind:function(arm,size=0x30) addr:0x021ab2c0
-func_ov062_021ab2f0 kind:function(arm,size=0x30) addr:0x021ab2f0
-func_ov062_021ab320 kind:function(arm,size=0x68) addr:0x021ab320
-func_ov062_021ab388 kind:function(arm,size=0x70) addr:0x021ab388
-func_ov062_021ab3f8 kind:function(arm,size=0x5c) addr:0x021ab3f8
-func_ov062_021ab454 kind:function(arm,size=0x5c) addr:0x021ab454
-func_ov062_021ab4b0 kind:function(arm,size=0x60) addr:0x021ab4b0
-func_ov062_021ab510 kind:function(arm,size=0x5c) addr:0x021ab510
-func_ov062_021ab56c kind:function(arm,size=0x5c) addr:0x021ab56c
-func_ov062_021ab5c8 kind:function(arm,size=0x60) addr:0x021ab5c8
-func_ov062_021ab628 kind:function(arm,size=0x5c) addr:0x021ab628
+CallReqCallback kind:function(arm,size=0x104) addr:0x021ab0c8 local
+ClosePendingCallbacks kind:function(arm,size=0xf4) addr:0x021ab1cc local
+GetTeamIndex kind:function(arm,size=0x30) addr:0x021ab2c0
+GetPlayerIndex kind:function(arm,size=0x30) addr:0x021ab2f0
+ServerOpInt kind:function(arm,size=0x68) addr:0x021ab320 local
+ServerOpFloat kind:function(arm,size=0x70) addr:0x021ab388 local
+ServerOpString kind:function(arm,size=0x5c) addr:0x021ab3f8 local
+TeamOpInt kind:function(arm,size=0x5c) addr:0x021ab454 local
+TeamOpFloat kind:function(arm,size=0x60) addr:0x021ab4b0 local
+TeamOpString kind:function(arm,size=0x5c) addr:0x021ab510 local
+PlayerOpInt kind:function(arm,size=0x5c) addr:0x021ab56c local
+PlayerOpFloat kind:function(arm,size=0x60) addr:0x021ab5c8 local
+PlayerOpString kind:function(arm,size=0x5c) addr:0x021ab628 local
 gti2VerifyChallenge kind:function(arm,size=0x9c) addr:0x021ab684 local
 gti2GetChallenge kind:function(arm,size=0xf8) addr:0x021ab720
 gti2GetResponse kind:function(arm,size=0x108) addr:0x021ab818
 gti2CheckResponse kind:function(arm,size=0x34) addr:0x021ab920
 gti2AllocateBuffer kind:function(arm,size=0x2c) addr:0x021ab954
 gti2GetBufferFreeSpace kind:function(arm,size=0x10) addr:0x021ab980
-func_ov062_021ab990 kind:function(arm,size=0x18) addr:0x021ab990
+gti2BufferWriteByte kind:function(arm,size=0x18) addr:0x021ab990
 gti2BufferWriteUShort kind:function(arm,size=0x30) addr:0x021ab9a8
 gti2BufferWriteData kind:function(arm,size=0x58) addr:0x021ab9d8
 gti2BufferShorten kind:function(arm,size=0x48) addr:0x021aba30
@@ -1960,7 +1960,7 @@ gt2Reject kind:function(arm,size=0xc) addr:0x021ac6f0
 gt2Connect kind:function(arm,size=0x17c) addr:0x021ac6fc
 gt2Send kind:function(arm,size=0x104) addr:0x021ac878
 gt2CloseConnectionHard kind:function(arm,size=0x10) addr:0x021ac97c
-gti2CloseAllConnectionsHardMap kind:function(arm,size=0x10) addr:0x021ac98c
+gti2CloseAllConnectionsHardMap kind:function(arm,size=0x10) addr:0x021ac98c local
 gt2CloseAllConnectionsHard kind:function(arm,size=0x44) addr:0x021ac99c
 gt2GetConnectionState kind:function(arm,size=0x28) addr:0x021ac9e0
 gt2GetRemoteIP kind:function(arm,size=0x8) addr:0x021aca08
@@ -1971,12 +1971,12 @@ gt2GetOutgoingBufferSize kind:function(arm,size=0x8) addr:0x021aca28
 gt2GetOutgoingBufferFreeSpace kind:function(arm,size=0x10) addr:0x021aca30
 gt2GetSocketSOCKET kind:function(arm,size=0x8) addr:0x021aca40
 gt2SetUnrecognizedMessageCallback kind:function(arm,size=0x8) addr:0x021aca48
-func_ov062_021aca50 kind:function(arm,size=0x8) addr:0x021aca50
-func_ov062_021aca58 kind:function(arm,size=0x8) addr:0x021aca58
+gt2SetConnectionData kind:function(arm,size=0x8) addr:0x021aca50
+gt2GetConnectionData kind:function(arm,size=0x8) addr:0x021aca58
 gti2UShortFromBuffer kind:function(arm,size=0x20) addr:0x021aca60 local
 gti2UShortToBuffer kind:function(arm,size=0x14) addr:0x021aca80 local
-gti2SNDiff kind:function(arm,size=0x10) addr:0x021aca94
-gti2ConnectionError kind:function(arm,size=0x94) addr:0x021acaa4
+gti2SNDiff kind:function(arm,size=0x10) addr:0x021aca94 local
+gti2ConnectionError kind:function(arm,size=0x94) addr:0x021acaa4 local
 gti2ConnectionCommunicationError kind:function(arm,size=0x14) addr:0x021acb38 local
 gti2ConnectionMemoryError kind:function(arm,size=0x2c) addr:0x021acb4c local
 gti2HandleESN kind:function(arm,size=0xfc) addr:0x021acb78 local
@@ -1989,7 +1989,7 @@ gti2HandleAccept kind:function(arm,size=0x4c) addr:0x021ad034 local
 gti2HandleReject kind:function(arm,size=0x6c) addr:0x021ad080 local
 gti2HandleClose kind:function(arm,size=0x44) addr:0x021ad0ec local
 gti2DeliverReliableMessage kind:function(arm,size=0x100) addr:0x021ad130 local
-gti2IncomingBufferMessageCompare kind:function(arm,size=0x14) addr:0x021ad230
+gti2IncomingBufferMessageCompare kind:function(arm,size=0x14) addr:0x021ad230 local
 gti2BufferIncomingMessage kind:function(arm,size=0x1b4) addr:0x021ad244 local
 gti2RemoveHoldMessage kind:function(arm,size=0x84) addr:0x021ad3f8 local
 gti2DeliverHoldMessages kind:function(arm,size=0x80) addr:0x021ad47c local
@@ -2001,13 +2001,13 @@ gti2HandlePing kind:function(arm,size=0xc) addr:0x021ad7fc local
 gti2HandlePong kind:function(arm,size=0x94) addr:0x021ad808 local
 gti2HandleClosed kind:function(arm,size=0x38) addr:0x021ad89c local
 gti2HandleUnreliableMessage kind:function(arm,size=0xc4) addr:0x021ad8d4 local
-func_ov062_021ad998 kind:function(arm,size=0x2fc) addr:0x021ad998
+gti2HandleMessage kind:function(arm,size=0x2fc) addr:0x021ad998 local
 gti2HandleConnectionReset kind:function(arm,size=0x100) addr:0x021adc94
 gti2HandleHostUnreachable kind:function(arm,size=0x9c) addr:0x021add94
 gti2ReceiveMessages kind:function(arm,size=0x184) addr:0x021ade30
 gti2StoreOutgoingReliableMessageInfo kind:function(arm,size=0x74) addr:0x021adfb4 local
 gti2BeginReliableMessage kind:function(arm,size=0xf4) addr:0x021ae028 local
-gti2EndReliableMessage kind:function(arm,size=0x48) addr:0x021ae11c
+gti2EndReliableMessage kind:function(arm,size=0x48) addr:0x021ae11c local
 gti2SendAppReliable kind:function(arm,size=0x74) addr:0x021ae164
 gti2SendClientChallenge kind:function(arm,size=0x68) addr:0x021ae1d8
 gti2SendServerChallenge kind:function(arm,size=0x94) addr:0x021ae240
@@ -2024,9 +2024,9 @@ gti2SendClosed kind:function(arm,size=0x1c) addr:0x021ae77c
 gti2SendClosedOnSocket kind:function(arm,size=0x88) addr:0x021ae798
 gti2ResendMessage kind:function(arm,size=0x84) addr:0x021ae820
 gti2Send kind:function(arm,size=0x1c) addr:0x021ae8a4
-gti2ConnectionHash kind:function(arm,size=0x20) addr:0x021ae8c0
-gti2ConnectionCompare kind:function(arm,size=0x34) addr:0x021ae8e0
-gti2ConnectionFree kind:function(arm,size=0x10) addr:0x021ae914
+gti2ConnectionHash kind:function(arm,size=0x20) addr:0x021ae8c0 local
+gti2ConnectionCompare kind:function(arm,size=0x34) addr:0x021ae8e0 local
+gti2ConnectionFree kind:function(arm,size=0x10) addr:0x021ae914 local
 gti2SocketFindConnection kind:function(arm,size=0x38) addr:0x021ae924
 gti2CreateSocket kind:function(arm,size=0x244) addr:0x021ae95c
 gti2CloseSocket kind:function(arm,size=0x44) addr:0x021aeba0
@@ -2035,7 +2035,7 @@ gti2CreateConnectionObject kind:function(arm,size=0x10) addr:0x021aebec local
 gti2NewSocketConnection kind:function(arm,size=0x210) addr:0x021aebfc
 gti2FreeSocketConnection kind:function(arm,size=0xc4) addr:0x021aee0c
 gti2SocketSend kind:function(arm,size=0x214) addr:0x021aeed0
-gti2SocketConnectionsThinkMap kind:function(arm,size=0x58) addr:0x021af0e4
+gti2SocketConnectionsThinkMap kind:function(arm,size=0x58) addr:0x021af0e4 local
 gti2SocketConnectionsThink kind:function(arm,size=0x3c) addr:0x021af13c
 gti2FreeClosedConnections kind:function(arm,size=0x38) addr:0x021af178
 gti2SocketError kind:function(arm,size=0x3c) addr:0x021af1b0
@@ -2045,7 +2045,7 @@ gti2MessageCheck kind:function(arm,size=0x50) addr:0x021af3f8
 GetLocalIP kind:function(arm,size=0x64) addr:0x021af448 local
 GetLocalPort kind:function(arm,size=0x34) addr:0x021af4ac local
 OutputMapping kind:function(arm,size=0x4) addr:0x021af4e0
-Think kind:function(arm,size=0x340) addr:0x021af4e4
+Think kind:function(arm,size=0x340) addr:0x021af4e4 local
 NatifyThink kind:function(arm,size=0xc) addr:0x021af824
 DetermineNatType kind:function(arm,size=0x248) addr:0x021af830
 FindNegotiatorForCookie kind:function(arm,size=0x68) addr:0x021afa78 local
@@ -2059,7 +2059,7 @@ GetLocalPort kind:function(arm,size=0x34) addr:0x021afce0 local
 SendReportPacket kind:function(arm,size=0x154) addr:0x021afd14 local
 StartReport kind:function(arm,size=0xa8) addr:0x021afe68 local
 SendInitPackets kind:function(arm,size=0x278) addr:0x021aff10 local
-func_ov062_021b0188 kind:function(arm,size=0x120) addr:0x021b0188
+SendPingPacket kind:function(arm,size=0x120) addr:0x021b0188 local
 CheckNatifyStatus kind:function(arm,size=0x110) addr:0x021b02a8 local
 NameToIp kind:function(arm,size=0x38) addr:0x021b03b8 local
 ResolveServer kind:function(arm,size=0x40) addr:0x021b03f0 local
@@ -2078,8 +2078,8 @@ qr2_register_natneg_callback kind:function(arm,size=0x18) addr:0x021b0fa8
 qr2_register_clientmessage_callback kind:function(arm,size=0x18) addr:0x021b0fc0
 qr2_register_publicaddress_callback kind:function(arm,size=0x18) addr:0x021b0fd8
 qr2_think kind:function(arm,size=0x3c) addr:0x021b0ff0
-qr2_check_queries kind:function(arm,size=0xac) addr:0x021b102c
-func_ov062_021b10d8 kind:function(arm,size=0x114) addr:0x021b10d8
+qr2_check_queries kind:function(arm,size=0xac) addr:0x021b102c local
+qr2_check_send_heartbeat kind:function(arm,size=0x114) addr:0x021b10d8 local
 qr2_send_statechanged kind:function(arm,size=0x5c) addr:0x021b11ec
 qr2_shutdown kind:function(arm,size=0x84) addr:0x021b1248
 qr2_keybuffer_add kind:function(arm,size=0x3c) addr:0x021b12cc
@@ -2093,19 +2093,19 @@ gs_encode kind:function(arm,size=0xc4) addr:0x021b1520 local
 gs_encrypt kind:function(arm,size=0x144) addr:0x021b15e4 local
 qr_add_packet_header kind:function(arm,size=0x30) addr:0x021b1728 local
 compute_challenge_response kind:function(arm,size=0xa0) addr:0x021b1758 local
-handle_public_address kind:function(arm,size=0xb0) addr:0x021b17f8
-qr_build_partial_query_reply kind:function(arm,size=0x264) addr:0x021b18a8
+handle_public_address kind:function(arm,size=0xb0) addr:0x021b17f8 local
+qr_build_partial_query_reply kind:function(arm,size=0x264) addr:0x021b18a8 local
 qr_build_query_reply kind:function(arm,size=0x58) addr:0x021b1b0c local
 qr_build_split_query_reply kind:function(arm,size=0x2b4) addr:0x021b1b64 local
 qr_process_query kind:function(arm,size=0x194) addr:0x021b1e18 local
-qr_process_client_message kind:function(arm,size=0x128) addr:0x021b1fac
-qr_got_recent_message kind:function(arm,size=0x64) addr:0x021b20d4
-func_ov062_021b2138 kind:function(arm,size=0x174) addr:0x021b2138
-func_ov062_021b22ac kind:function(arm,size=0x60) addr:0x021b22ac
-func_ov062_021b230c kind:function(arm,size=0x44) addr:0x021b230c
+qr_process_client_message kind:function(arm,size=0x128) addr:0x021b1fac local
+qr_got_recent_message kind:function(arm,size=0x64) addr:0x021b20d4 local
+qr2_process_ip_verify kind:function(arm,size=0x174) addr:0x021b2138 local
+qr2_check_ip_verify kind:function(arm,size=0x60) addr:0x021b22ac local
+qr2_expire_ip_verify kind:function(arm,size=0x44) addr:0x021b230c local
 qr2_parse_queryA kind:function(arm,size=0x400) addr:0x021b2350
-func_ov062_021b2750 kind:function(arm,size=0x60) addr:0x021b2750
-send_heartbeat kind:function(arm,size=0x284) addr:0x021b27b0
+send_keepalive kind:function(arm,size=0x60) addr:0x021b2750 local
+send_heartbeat kind:function(arm,size=0x284) addr:0x021b27b0 local
 qr2_internal_is_master_only_key kind:function(arm,size=0x48) addr:0x021b2a34
 qr2_register_keyA kind:function(arm,size=0x20) addr:0x021b2a7c
 keyrand kind:function(arm,size=0xb4) addr:0x021b2a9c local
@@ -2133,9 +2133,9 @@ QueueNextQueries kind:function(arm,size=0x40) addr:0x021b3744 local
 SBQueryEngineThink kind:function(arm,size=0x60) addr:0x021b3784
 SBQueryEngineAddQueryKey kind:function(arm,size=0x20) addr:0x021b37e4
 SBQueryEngineRemoveServerFromFIFOs kind:function(arm,size=0x2c) addr:0x021b3804
-RefStringHash kind:function(arm,size=0x10) addr:0x021b3830
-RefStringCompare kind:function(arm,size=0x14) addr:0x021b3840
-RefStringFree kind:function(arm,size=0x10) addr:0x021b3854
+RefStringHash kind:function(arm,size=0x10) addr:0x021b3830 local
+RefStringCompare kind:function(arm,size=0x14) addr:0x021b3840 local
+RefStringFree kind:function(arm,size=0x10) addr:0x021b3854 local
 SBRefStrHash kind:function(arm,size=0x64) addr:0x021b3864
 SBRefStrHashCleanup kind:function(arm,size=0x40) addr:0x021b38c8
 SBServerFree kind:function(arm,size=0x24) addr:0x021b3908
@@ -2157,10 +2157,10 @@ mytok kind:function(arm,size=0x64) addr:0x021b3bc8 local
 SBServerParseKeyVals kind:function(arm,size=0x90) addr:0x021b3c2c
 SBServerParseQR2FullKeysSingle kind:function(arm,size=0x1ec) addr:0x021b3cbc
 SBServerParseQR2FullKeysSplit kind:function(arm,size=0x258) addr:0x021b3ea8
-StringHash_021b4100 kind:function(arm,size=0x58) addr:0x021b4100
-KeyValFree kind:function(arm,size=0x24) addr:0x021b4158
-KeyValHashKey kind:function(arm,size=0x10) addr:0x021b417c
-KeyValCompareKey kind:function(arm,size=0x24) addr:0x021b418c
+StringHash kind:function(arm,size=0x58) addr:0x021b4100 local
+KeyValFree kind:function(arm,size=0x24) addr:0x021b4158 local
+KeyValHashKey kind:function(arm,size=0x10) addr:0x021b417c local
+KeyValCompareKey kind:function(arm,size=0x24) addr:0x021b418c local
 SBServerGetPing kind:function(arm,size=0x8) addr:0x021b41b0
 SBAllocServer kind:function(arm,size=0xac) addr:0x021b41b8
 SBServerSetFlags kind:function(arm,size=0x8) addr:0x021b4264
@@ -2169,8 +2169,8 @@ SBServerSetICMPIP kind:function(arm,size=0x8) addr:0x021b4278
 SBServerSetState kind:function(arm,size=0x8) addr:0x021b4280
 SBServerGetState kind:function(arm,size=0x8) addr:0x021b4288
 SBIsNullServer kind:function(arm,size=0x1c) addr:0x021b4290
-func_ov062_021b42ac kind:function(arm,size=0x1f8) addr:0x021b42ac
-func_ov062_021b44a4 kind:function(arm,size=0xbc) addr:0x021b44a4
+ListCallback kind:function(arm,size=0x1f8) addr:0x021b42ac local
+EngineCallback kind:function(arm,size=0xbc) addr:0x021b44a4 local
 ServerBrowserNewA kind:function(arm,size=0xd0) addr:0x021b4560
 ServerBrowserFree kind:function(arm,size=0x24) addr:0x021b4630
 ServerBrowserBeginUpdate2 kind:function(arm,size=0x130) addr:0x021b4654
@@ -2186,11 +2186,11 @@ ServerBrowserGetServer kind:function(arm,size=0x10) addr:0x021b4904
 ServerBrowserCount kind:function(arm,size=0x10) addr:0x021b4914
 ServerBrowserSortA kind:function(arm,size=0x60) addr:0x021b4924
 ServerBrowserGetMyPublicIPAddr kind:function(arm,size=0x8) addr:0x021b4984
-func_ov062_021b498c kind:function(arm,size=0x19c) addr:0x021b498c
-func_ov062_021b4b28 kind:function(arm,size=0x70) addr:0x021b4b28
-func_ov062_021b4b98 kind:function(arm,size=0x110) addr:0x021b4b98
-func_ov062_021b4ca8 kind:function(arm,size=0x80) addr:0x021b4ca8
-func_ov062_021b4d28 kind:function(arm,size=0x80) addr:0x021b4d28
+prevKeyCompare kind:function(arm,size=0x19c) addr:0x021b498c local
+IntKeyCompare kind:function(arm,size=0x70) addr:0x021b4b28 local
+FloatKeyCompare kind:function(arm,size=0x110) addr:0x021b4b98 local
+StrCaseKeyCompare kind:function(arm,size=0x80) addr:0x021b4ca8 local
+StrNoCaseKeyCompare kind:function(arm,size=0x80) addr:0x021b4d28 local
 SBServerListSort kind:function(arm,size=0x138) addr:0x021b4da8
 SBServerListAppendServer kind:function(arm,size=0x3c) addr:0x021b4ee0
 SBServerListFindServer kind:function(arm,size=0x54) addr:0x021b4f1c
@@ -2205,10 +2205,10 @@ SBAllocateServerList kind:function(arm,size=0x28) addr:0x021b5134
 SBRefStr kind:function(arm,size=0x70) addr:0x021b515c
 SBReleaseStr kind:function(arm,size=0x54) addr:0x021b51cc
 NTSLengthSB kind:function(arm,size=0x30) addr:0x021b5220
-func_ov062_021b5250 kind:function(arm,size=0xf8) addr:0x021b5250
-ErrorDisconnect kind:function(arm,size=0xbc) addr:0x021b5348
+SBServerListInit kind:function(arm,size=0xf8) addr:0x021b5250
+ErrorDisconnect kind:function(arm,size=0xbc) addr:0x021b5348 local
 StringHash kind:function(arm,size=0x58) addr:0x021b5404 local
-func_ov062_021b545c kind:function(arm,size=0x12c) addr:0x021b545c
+ServerListConnect kind:function(arm,size=0x12c) addr:0x021b545c local
 BufferAddNTS kind:function(arm,size=0x50) addr:0x021b5588 local
 BufferAddByte kind:function(arm,size=0x24) addr:0x021b55d8 local
 BufferAddInt kind:function(arm,size=0x54) addr:0x021b55fc local
@@ -2224,18 +2224,18 @@ SBServerListCleanup kind:function(arm,size=0x38) addr:0x021b5bb4
 InitCryptKey kind:function(arm,size=0x9c) addr:0x021b5bec local
 ServerSizeForFlags kind:function(arm,size=0x2c) addr:0x021b5c88 local
 FullRulesPresent kind:function(arm,size=0x84) addr:0x021b5cb4 local
-AllKeysPresent kind:function(arm,size=0xd8) addr:0x021b5d38
+AllKeysPresent kind:function(arm,size=0xd8) addr:0x021b5d38 local
 ParseServerIPPort kind:function(arm,size=0x70) addr:0x021b5e10 local
 ParseServer kind:function(arm,size=0x2d8) addr:0x021b5e80 local
 IncomingListParseServer kind:function(arm,size=0x130) addr:0x021b6158 local
 SBSetLastListErrorPtr kind:function(arm,size=0x8) addr:0x021b6288
-func_ov062_021b6290 kind:function(arm,size=0x42c) addr:0x021b6290
+ProcessMainListData kind:function(arm,size=0x42c) addr:0x021b6290 local
 ProcessPushKeyList kind:function(arm,size=0xdc) addr:0x021b66bc local
 ProcessPlayerSearch kind:function(arm,size=0x1bc) addr:0x021b6798 local
 ProcessMaploop kind:function(arm,size=0x184) addr:0x021b6954 local
 ProcessDeleteServer kind:function(arm,size=0x8c) addr:0x021b6ad8 local
 ProcessPushServer kind:function(arm,size=0xf8) addr:0x021b6b64 local
-func_ov062_021b6c5c kind:function(arm,size=0x180) addr:0x021b6c5c
+ProcessAdHocData kind:function(arm,size=0x180) addr:0x021b6c5c local
 ProcessIncomingData kind:function(arm,size=0xe4) addr:0x021b6ddc local
 SBSendMessageToServer kind:function(arm,size=0x128) addr:0x021b6ec0
 SBSendNatNegotiateCookieToServer kind:function(arm,size=0xb8) addr:0x021b6fe8
@@ -2797,14 +2797,25 @@ data_ov062_021c9aa0 kind:data(any) addr:0x021c9aa0
 data_ov062_021c9aa2 kind:data(any) addr:0x021c9aa2
 data_ov062_021c9aa8 kind:data(any) addr:0x021c9aa8
 data_ov062_021c9ab0 kind:data(any) addr:0x021c9ab0
-hex_digits kind:data(any) addr:0x021c9ab4
+hex_digits$8315 kind:data(any) addr:0x021c9ab4 local
 alternateEncoding kind:data(any) addr:0x021c9ac8
 urlSafeEncodeing kind:data(any) addr:0x021c9acc
 defaultEncoding kind:data(any) addr:0x021c9ad0
-data_ov062_021c9aec kind:data(any) addr:0x021c9aec
-data_ov062_021c9c7c kind:data(any) addr:0x021c9c7c
-data_ov062_021c9d7c kind:data(any) addr:0x021c9d7c
-data_ov062_021c9d84 kind:data(any) addr:0x021c9d84
+@9738 kind:data(any) addr:0x021c9ad4 local
+@9976 kind:data(any) addr:0x021c9adc local
+@10179 kind:data(any) addr:0x021c9aec local
+@9659 kind:data(any) addr:0x021c9afc local
+@9528 kind:data(any) addr:0x021c9b1a local
+@9684 kind:data(any) addr:0x021c9b39 local
+@9647 kind:data(any) addr:0x021c9b5c local
+@9672 kind:data(any) addr:0x021c9b80 local
+@9824 kind:data(any) addr:0x021c9baa local
+@9736 kind:data(any) addr:0x021c9bd6 local
+@9583 kind:data(any) addr:0x021c9c07 local
+@9997 kind:data(any) addr:0x021c9c3a local
+@9917 kind:data(any) addr:0x021c9c7c local
+@9868 kind:data(any) addr:0x021c9d7c local
+@9797 kind:data(any) addr:0x021c9d84 local
 data_ov062_021c9d8c kind:data(any) addr:0x021c9d8c
 WCM_Bssid_Any kind:data(any) addr:0x021c9d94
 WCM_Essid_Any kind:data(any) addr:0x021c9d9c
@@ -3246,10 +3257,13 @@ data_ov062_021cca00 kind:data(any) addr:0x021cca00
 data_ov062_021cca08 kind:data(any) addr:0x021cca08
 data_ov062_021cca18 kind:data(any) addr:0x021cca18
 data_ov062_021cca28 kind:data(any) addr:0x021cca28
-data_ov062_021cca38 kind:data(any) addr:0x021cca38
-data_ov062_021ccaa8 kind:data(any) addr:0x021ccaa8
-data_ov062_021ccab4 kind:data(any) addr:0x021ccab4
-data_ov062_021ccad8 kind:data(any) addr:0x021ccad8
+randomnum kind:data(any) addr:0x021cca38 local
+gsDebugAssertHandler kind:data(any) addr:0x021cca3c local
+_lpdays kind:data(any) addr:0x021cca40
+_days kind:data(any) addr:0x021cca74
+@10252 kind:data(any) addr:0x021ccaa8 local
+@9170 kind:data(any) addr:0x021ccab4 local
+@9179 kind:data(any) addr:0x021ccad8 local
 data_ov062_021ccadc kind:data(any) addr:0x021ccadc
 data_ov062_021ccaec kind:data(any) addr:0x021ccaec
 data_ov062_021ccafc kind:data(any) addr:0x021ccafc
@@ -3556,111 +3570,117 @@ data_ov062_021cdc54 kind:data(any) addr:0x021cdc54
 data_ov062_021cdc60 kind:data(any) addr:0x021cdc60
 data_ov062_021cdc68 kind:data(any) addr:0x021cdc68
 data_ov062_021cdca0 kind:data(any) addr:0x021cdca0
-enc kind:data(any) addr:0x021cdcb0
-enc1 kind:data(any) addr:0x021cdcfc
-data_ov062_021cdd0c kind:data(any) addr:0x021cdd0c
-data_ov062_021cdd1c kind:data(any) addr:0x021cdd1c
-data_ov062_021cdd20 kind:data(any) addr:0x021cdd20
-data_ov062_021cdd24 kind:data(any) addr:0x021cdd24
-data_ov062_021cdd2c kind:data(any) addr:0x021cdd2c
-data_ov062_021cdd30 kind:data(any) addr:0x021cdd30
-data_ov062_021cdd38 kind:data(any) addr:0x021cdd38
-data_ov062_021cdd40 kind:data(any) addr:0x021cdd40
-data_ov062_021cdd48 kind:data(any) addr:0x021cdd48
-data_ov062_021cdd4c kind:data(any) addr:0x021cdd4c
-data_ov062_021cdd50 kind:data(any) addr:0x021cdd50
-data_ov062_021cdd58 kind:data(any) addr:0x021cdd58
-data_ov062_021cdd60 kind:data(any) addr:0x021cdd60
-data_ov062_021cdd68 kind:data(any) addr:0x021cdd68
-data_ov062_021cdd74 kind:data(any) addr:0x021cdd74
-data_ov062_021cdd80 kind:data(any) addr:0x021cdd80
-data_ov062_021cdd8c kind:data(any) addr:0x021cdd8c
-data_ov062_021cdd98 kind:data(any) addr:0x021cdd98
-data_ov062_021cdda0 kind:data(any) addr:0x021cdda0
+enc kind:data(any) addr:0x021cdcb0 local
+sock kind:data(any) addr:0x021cdcb4 local
+inittimeout kind:data(any) addr:0x021cdcb8 local
+bucketfuncs kind:data(any) addr:0x021cdcbc
+bopfuncs kind:data(any) addr:0x021cdcd8
+enc1 kind:data(any) addr:0x021cdcfc local
+enc3 kind:data(any) addr:0x021cdd0c local
+@10718 kind:data(any) addr:0x021cdd1c local
+@10861 kind:data(any) addr:0x021cdd20 local
+@10949 kind:data(any) addr:0x021cdd24 local
+@10950 kind:data(any) addr:0x021cdd2c local
+@10951 kind:data(any) addr:0x021cdd30 local
+@10964 kind:data(any) addr:0x021cdd38 local
+@10982 kind:data(any) addr:0x021cdd40 local
+@10983 kind:data(any) addr:0x021cdd48 local
+@10984 kind:data(any) addr:0x021cdd4c local
+@10985 kind:data(any) addr:0x021cdd50 local
+@10986 kind:data(any) addr:0x021cdd58 local
+@10999 kind:data(any) addr:0x021cdd60 local
+@11016 kind:data(any) addr:0x021cdd68 local
+@11017 kind:data(any) addr:0x021cdd74 local
+@11018 kind:data(any) addr:0x021cdd80 local
+@11019 kind:data(any) addr:0x021cdd8c local
+@11104 kind:data(any) addr:0x021cdd98 local
+@11125 kind:data(any) addr:0x021cdda0 local
 GT2ChallengeKey kind:data(any) addr:0x021cdda8
-data_ov062_021cddcc kind:data(any) addr:0x021cddcc
-data_ov062_021cddd4 kind:data(any) addr:0x021cddd4
-data_ov062_021cddd8 kind:data(any) addr:0x021cddd8
-data_ov062_021cdde0 kind:data(any) addr:0x021cdde0
-data_ov062_021cdde4 kind:data(any) addr:0x021cdde4
-data_ov062_021cdde8 kind:data(any) addr:0x021cdde8
-natType kind:data(any) addr:0x021cddec
+@10986 kind:data(any) addr:0x021cddcc local
+@11083 kind:data(any) addr:0x021cddd4 local
+@9552 kind:data(any) addr:0x021cddd8 local
+@9553 kind:data(any) addr:0x021cdde0 local
+@9554 kind:data(any) addr:0x021cdde4 local
+@9660 kind:data(any) addr:0x021cdde8 local
+natType kind:data(any) addr:0x021cddec local
+ertSock kind:data(any) addr:0x021cddf0 local
+mappingSock kind:data(any) addr:0x021cddf4 local
 NNMagicData kind:data(any) addr:0x021cddf8
-data_ov062_021cde00 kind:data(any) addr:0x021cde00
-data_ov062_021cde08 kind:data(any) addr:0x021cde08
-data_ov062_021cde24 kind:data(any) addr:0x021cde24
-data_ov062_021cde40 kind:data(any) addr:0x021cde40
-current_rec kind:data(any) addr:0x021cde5c
-data_ov062_021cde60 kind:data(any) addr:0x021cde60
-data_ov062_021cebf4 kind:data(any) addr:0x021cebf4
-data_ov062_021cec14 kind:data(any) addr:0x021cec14
-data_ov062_021cec4c kind:data(any) addr:0x021cec4c
-data_ov062_021cec50 kind:data(any) addr:0x021cec50
-data_ov062_021cec60 kind:data(any) addr:0x021cec60
-data_ov062_021cec6c kind:data(any) addr:0x021cec6c
-data_ov062_021cec74 kind:data(any) addr:0x021cec74
-data_ov062_021cec78 kind:data(any) addr:0x021cec78
-data_ov062_021cec84 kind:data(any) addr:0x021cec84
-data_ov062_021cec8c kind:data(any) addr:0x021cec8c
-data_ov062_021cec98 kind:data(any) addr:0x021cec98
-data_ov062_021ceca4 kind:data(any) addr:0x021ceca4
-data_ov062_021cecac kind:data(any) addr:0x021cecac
-data_ov062_021cecb0 kind:data(any) addr:0x021cecb0
-data_ov062_021cecb4 kind:data(any) addr:0x021cecb4
-data_ov062_021cecc4 kind:data(any) addr:0x021cecc4
-data_ov062_021cecd0 kind:data(any) addr:0x021cecd0
-data_ov062_021cecdc kind:data(any) addr:0x021cecdc
-data_ov062_021cece8 kind:data(any) addr:0x021cece8
-data_ov062_021cecec kind:data(any) addr:0x021cecec
-data_ov062_021cecf4 kind:data(any) addr:0x021cecf4
-data_ov062_021cecfc kind:data(any) addr:0x021cecfc
-data_ov062_021ced04 kind:data(any) addr:0x021ced04
-data_ov062_021ced0c kind:data(any) addr:0x021ced0c
-data_ov062_021ced14 kind:data(any) addr:0x021ced14
-data_ov062_021ced1c kind:data(any) addr:0x021ced1c
-data_ov062_021ced24 kind:data(any) addr:0x021ced24
-data_ov062_021ced2c kind:data(any) addr:0x021ced2c
-data_ov062_021ced34 kind:data(any) addr:0x021ced34
-data_ov062_021ced3c kind:data(any) addr:0x021ced3c
-data_ov062_021ced44 kind:data(any) addr:0x021ced44
-data_ov062_021ced4c kind:data(any) addr:0x021ced4c
-data_ov062_021ced54 kind:data(any) addr:0x021ced54
-data_ov062_021ced5c kind:data(any) addr:0x021ced5c
-data_ov062_021ced68 kind:data(any) addr:0x021ced68
-data_ov062_021ced74 kind:data(any) addr:0x021ced74
-data_ov062_021ced80 kind:data(any) addr:0x021ced80
-data_ov062_021ced8c kind:data(any) addr:0x021ced8c
-data_ov062_021ced98 kind:data(any) addr:0x021ced98
-data_ov062_021ceda4 kind:data(any) addr:0x021ceda4
-data_ov062_021cedb0 kind:data(any) addr:0x021cedb0
-data_ov062_021cedbc kind:data(any) addr:0x021cedbc
-data_ov062_021cedc8 kind:data(any) addr:0x021cedc8
-data_ov062_021cedd4 kind:data(any) addr:0x021cedd4
-data_ov062_021cede0 kind:data(any) addr:0x021cede0
-data_ov062_021cedec kind:data(any) addr:0x021cedec
-data_ov062_021cedf8 kind:data(any) addr:0x021cedf8
-data_ov062_021cee04 kind:data(any) addr:0x021cee04
-data_ov062_021cee10 kind:data(any) addr:0x021cee10
-data_ov062_021cee1c kind:data(any) addr:0x021cee1c
-data_ov062_021cee2c kind:data(any) addr:0x021cee2c
+@9825 kind:data(any) addr:0x021cde00 local
+@9837 kind:data(any) addr:0x021cde08 local
+@9838 kind:data(any) addr:0x021cde24 local
+@9839 kind:data(any) addr:0x021cde40 local
+current_rec kind:data(any) addr:0x021cde5c local
+static_qr2_rec kind:data(any) addr:0x021cde60
+@10282 kind:data(any) addr:0x021cebf4 local
+@10379 kind:data(any) addr:0x021cec14 local
+@10409 kind:data(any) addr:0x021cec4c local
+@10457 kind:data(any) addr:0x021cec50 local
+@10582 kind:data(any) addr:0x021cec60 local
+@10629 kind:data(any) addr:0x021cec6c local
+@10630 kind:data(any) addr:0x021cec74 local
+@10694 kind:data(any) addr:0x021cec78 local
+@10886 kind:data(any) addr:0x021cec84 local
+@10920 kind:data(any) addr:0x021cec8c local
+@10921 kind:data(any) addr:0x021cec98 local
+@10922 kind:data(any) addr:0x021ceca4 local
+@10923 kind:data(any) addr:0x021cecac local
+@10924 kind:data(any) addr:0x021cecb0 local
+@10925 kind:data(any) addr:0x021cecb4 local
+@10926 kind:data(any) addr:0x021cecc4 local
+@10927 kind:data(any) addr:0x021cecd0 local
+@10928 kind:data(any) addr:0x021cecdc local
+@9063 kind:data(any) addr:0x021cece8 local
+@9090 kind:data(any) addr:0x021cecec local
+@9087 kind:data(any) addr:0x021cecf4 local
+@9088 kind:data(any) addr:0x021cecfc local
+@9085 kind:data(any) addr:0x021ced04 local
+@9091 kind:data(any) addr:0x021ced0c local
+@9086 kind:data(any) addr:0x021ced14 local
+@9095 kind:data(any) addr:0x021ced1c local
+@9084 kind:data(any) addr:0x021ced24 local
+@9066 kind:data(any) addr:0x021ced2c local
+@9068 kind:data(any) addr:0x021ced34 local
+@9094 kind:data(any) addr:0x021ced3c local
+@9089 kind:data(any) addr:0x021ced44 local
+@9083 kind:data(any) addr:0x021ced4c local
+@9092 kind:data(any) addr:0x021ced54 local
+@9067 kind:data(any) addr:0x021ced5c local
+@9069 kind:data(any) addr:0x021ced68 local
+@9072 kind:data(any) addr:0x021ced74 local
+@9074 kind:data(any) addr:0x021ced80 local
+@9075 kind:data(any) addr:0x021ced8c local
+@9064 kind:data(any) addr:0x021ced98 local
+@9065 kind:data(any) addr:0x021ceda4 local
+@9082 kind:data(any) addr:0x021cedb0 local
+@9076 kind:data(any) addr:0x021cedbc local
+@9079 kind:data(any) addr:0x021cedc8 local
+@9080 kind:data(any) addr:0x021cedd4 local
+@9071 kind:data(any) addr:0x021cede0 local
+@9073 kind:data(any) addr:0x021cedec local
+@9093 kind:data(any) addr:0x021cedf8 local
+@9070 kind:data(any) addr:0x021cee04 local
+@9078 kind:data(any) addr:0x021cee10 local
+@9081 kind:data(any) addr:0x021cee1c local
+@9077 kind:data(any) addr:0x021cee2c local
 qr2_registered_key_list kind:data(any) addr:0x021cee3c
-data_ov062_021cf234 kind:data(any) addr:0x021cf234
-data_ov062_021cf244 kind:data(any) addr:0x021cf244
-data_ov062_021cf250 kind:data(any) addr:0x021cf250
-data_ov062_021cf25c kind:data(any) addr:0x021cf25c
-data_ov062_021cf264 kind:data(any) addr:0x021cf264
-data_ov062_021cf26c kind:data(any) addr:0x021cf26c
-data_ov062_021cf274 kind:data(any) addr:0x021cf274
-data_ov062_021cf278 kind:data(any) addr:0x021cf278
-data_ov062_021cf280 kind:data(any) addr:0x021cf280
-data_ov062_021cf284 kind:data(any) addr:0x021cf284
-data_ov062_021cf28c kind:data(any) addr:0x021cf28c
-data_ov062_021cf298 kind:data(any) addr:0x021cf298
-data_ov062_021cf29c kind:data(any) addr:0x021cf29c
-data_ov062_021cf2a0 kind:data(any) addr:0x021cf2a0
-data_ov062_021cf2b0 kind:data(any) addr:0x021cf2b0
-data_ov062_021cf2b4 kind:data(any) addr:0x021cf2b4
-data_ov062_021cf2d0 kind:data(any) addr:0x021cf2d0
+@9945 kind:data(any) addr:0x021cf234 local
+@9946 kind:data(any) addr:0x021cf244 local
+@10019 kind:data(any) addr:0x021cf250 local
+@10035 kind:data(any) addr:0x021cf25c local
+@9796 kind:data(any) addr:0x021cf264 local
+@9795 kind:data(any) addr:0x021cf26c local
+@10220 kind:data(any) addr:0x021cf274 local
+@10270 kind:data(any) addr:0x021cf278 local
+@10435 kind:data(any) addr:0x021cf280 local
+@10484 kind:data(any) addr:0x021cf284 local
+@10539 kind:data(any) addr:0x021cf28c local
+@10062 kind:data(any) addr:0x021cf298 local
+QUERY_ERROR$9805 kind:data(any) addr:0x021cf29c local
+@9806 kind:data(any) addr:0x021cf2a0 local
+@10840 kind:data(any) addr:0x021cf2b0 local
+@11060 kind:data(any) addr:0x021cf2b4 local
+@11355 kind:data(any) addr:0x021cf2d0 local
 data_ov062_021cf2d8 kind:data(any) addr:0x021cf2d8
 data_ov062_021cf2dc kind:data(any) addr:0x021cf2dc
 data_ov062_021cf2e4 kind:data(any) addr:0x021cf2e4
@@ -3848,42 +3868,71 @@ data_ov062_021d268c kind:bss addr:0x021d268c
 data_ov062_021d2690 kind:bss addr:0x021d2690
 data_ov062_021d2694 kind:bss addr:0x021d2694
 data_ov062_021d26c8 kind:bss addr:0x021d26c8
-aliases kind:bss addr:0x021d26cc
-data_ov062_021d26e4 kind:bss addr:0x021d26e4
-data_ov062_021d26f4 kind:bss addr:0x021d26f4
-data_ov062_021d2708 kind:bss addr:0x021d2708
+aliases$9325 kind:bss addr:0x021d26cc local
+GSINitroErrno kind:bss addr:0x021d26d0 local
+memmanagercallbacks kind:bss addr:0x021d26d4 local
+localhost$9324 kind:bss addr:0x021d26e4 local
+ips$9323 kind:bss addr:0x021d26f4 local
+ipPtrs$9326 kind:bss addr:0x021d2708 local
+tb kind:bss addr:0x021d2720 local
 __GSIACResult kind:bss addr:0x021d2744
 __GSIACGamename kind:bss addr:0x021d2748
-data_ov062_021d2788 kind:bss addr:0x021d2788
-data_ov062_021d27c8 kind:bss addr:0x021d27c8
-data_ov062_021d27cc kind:bss addr:0x021d27cc
-data_ov062_021d27d0 kind:bss addr:0x021d27d0
-data_ov062_021d27d4 kind:bss addr:0x021d27d4
-data_ov062_021d27d9 kind:bss addr:0x021d27d9
-aUdpObject kind:bss addr:0x021d2820
-j kind:bss addr:0x021d285c
-data_ov062_021d2860 kind:bss addr:0x021d2860
-g kind:bss addr:0x021d2864
-serverreqs kind:bss addr:0x021d286c
-data_ov062_021d289c kind:bss addr:0x021d289c
-data_ov062_021d299c kind:bss addr:0x021d299c
-value kind:bss addr:0x021d2a9c
-data_ov062_021d2c9c kind:bss addr:0x021d2c9c
-nIndex kind:bss addr:0x021d2ca0
-strAddressArray kind:bss addr:0x021d2ca4
-data_ov062_021d2cd0 kind:bss addr:0x021d2cd0
-data_ov062_021d2d1c kind:bss addr:0x021d2d1c
+GSIACHostname kind:bss addr:0x021d2788
+AC kind:bss addr:0x021d27c8 local
+aUdpObject$9336 kind:bss addr:0x021d2820 local
+g_buckets kind:bss addr:0x021d285c
+j$9255 kind:bss addr:0x021d2860 local
+g$9260 kind:bss addr:0x021d2864 local
+gameport kind:bss addr:0x021d286c local
+sesskey kind:bss addr:0x021d2870 local
+rcvlen kind:bss addr:0x021d2874 local
+g_statsgame kind:bss addr:0x021d2878 local
+initstart kind:bss addr:0x021d287c local
+serverreqs kind:bss addr:0x021d2880 local
+rcvmax kind:bss addr:0x021d2884 local
+internal_init kind:bss addr:0x021d2888 local
+valueindex$9913 kind:bss addr:0x021d288c local
+connid kind:bss addr:0x021d2890 local
+rcvbuffer kind:bss addr:0x021d2894 local
+stats_initstate kind:bss addr:0x021d2898 local
+gcd_gamename kind:bss addr:0x021d289c
+gcd_secret_key kind:bss addr:0x021d299c
+value$9918 kind:bss addr:0x021d2a9c local
+closing kind:bss addr:0x021d2c9c local
+nIndex$9333 kind:bss addr:0x021d2ca0 local
+strAddressArray$9332 kind:bss addr:0x021d2ca4 local
+gotADDRESS1b kind:bss addr:0x021d2cd0
+gotERT3 kind:bss addr:0x021d2cd4
+gotERT2 kind:bss addr:0x021d2cd8
+gotERT1 kind:bss addr:0x021d2cdc
+gotADDRESS2 kind:bss addr:0x021d2ce0
+gotADDRESS3 kind:bss addr:0x021d2ce4
+gotADDRESS1a kind:bss addr:0x021d2ce8
+nIndex$9106 kind:bss addr:0x021d2cec local
+strAddressArray$9105 kind:bss addr:0x021d2cf0 local
+data$9195 kind:bss addr:0x021d2d1c local
 negotiateList kind:bss addr:0x021d2f1c
-data_ov062_021d2f24 kind:bss addr:0x021d2f24
-data_ov062_021d2f48 kind:bss addr:0x021d2f48
-indata kind:bss addr:0x021d3020
-num_local_ips kind:bss addr:0x021d3220
-local_ip_list kind:bss addr:0x021d3224
-data_ov062_021d3238 kind:bss addr:0x021d3238
-data_ov062_021d3278 kind:bss addr:0x021d3278
-thestr kind:bss addr:0x021d3378
+Matchup1Hostname kind:bss addr:0x021d2f20
+natMappingScheme kind:bss addr:0x021d2f24 local
+natifyCallback kind:bss addr:0x021d2f28
+natifyStartTime kind:bss addr:0x021d2f2c local
+Matchup3Hostname kind:bss addr:0x021d2f30
+Matchup2Hostname kind:bss addr:0x021d2f34
+activeNatify kind:bss addr:0x021d2f38 local
+matchup3ip kind:bss addr:0x021d2f3c
+matchup2ip kind:bss addr:0x021d2f40
+matchup1ip kind:bss addr:0x021d2f44
+nat kind:bss addr:0x021d2f48
+indata$9371 kind:bss addr:0x021d3020 local
+num_local_ips kind:bss addr:0x021d3220 local
+local_ip_list kind:bss addr:0x021d3224 local
+qr2_hostname kind:bss addr:0x021d3238
+indata$9457 kind:bss addr:0x021d3278 local
+thestr$9812 kind:bss addr:0x021d3378 local
+g_SBRefStrList kind:bss addr:0x021d337c
 SBNullServer kind:bss addr:0x021d3380
-g_sortserverlist kind:bss addr:0x021d3384
+SBOverrideMasterServer kind:bss addr:0x021d3384
+g_sortserverlist kind:bss addr:0x021d3388 local
 data_ov062_021d338c kind:bss addr:0x021d338c
 data_ov062_021d33a0 kind:bss addr:0x021d33a0
 CPSNetMask kind:bss addr:0x021d33a8

@@ -20,9 +20,14 @@ extern FILE __files[];
 #define stderr (&__files[2])
 
 #define EOF (-1)
+#define FILENAME_MAX 256
 #define BUFSIZ 512
 
 int sprintf(char *s, const char *format, ...);
+int snprintf(char *s, size_t n, const char *format, ...);
+int vsprintf(char *s, const char *format, va_list args);
+int vsnprintf(char *s, size_t n, const char *format, va_list args);
+int sscanf(const char *s, const char *format, ...);
 
 FILE *fopen(const char *path, const char *mode);
 FILE *freopen(const char *path, const char *mode, FILE *file);
