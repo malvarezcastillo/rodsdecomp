@@ -70,15 +70,15 @@ void cEffectModel::UpdateRotation() {
 inline void cEffectModel::ApplyScale() {
     cVecFx32 &scale = mModel.mScale;
     if (!(mParams.mFlags & 0x80)) {
-        scale.x = mParams.mUnk_0C;
+        scale.x = mParams.mScale;
     }
     if (!(mParams.mFlags & 0x100)) {
-        scale.y = mParams.mUnk_0C;
+        scale.y = mParams.mScale;
     }
     if (!(mParams.mFlags & 0x200)) {
-        scale.z = mParams.mUnk_0C;
+        scale.z = mParams.mScale;
     }
-    mModel.mDepthOffset = mParams.mUnk_10;
+    mModel.mDepthOffset = mParams.mDepthOffset;
 }
 
 inline void cEffectModel::ApplyFlags() {
@@ -92,7 +92,7 @@ void cEffectModel::Init(EffectParams *params, const VecFx32 &position, u16 rotat
                         bool upload) {
     cEffect::Init(params, position, rotationX, rotationY, mirror, upload);
     mParams.mFlags |= 0x800;
-    u32 type                       = mParams.mUnk_01;
+    u32 type                       = mParams.mModelType;
     cModelResourceManager *manager = cModelResourceManager::Create(type);
     manager->Acquire(mParams.mId);
     if (upload) {
@@ -103,7 +103,7 @@ void cEffectModel::Init(EffectParams *params, const VecFx32 &position, u16 rotat
     mModel.SetMotion(0);
     mModel.Play();
     this->ApplyScale();
-    mModel.Advance(mParams.mUnk_19 << FX32_SHIFT);
+    mModel.Advance(mParams.mStartFrame << FX32_SHIFT);
     this->ApplyFlags();
     this->UpdateRotation();
 }
@@ -160,11 +160,11 @@ bool cEffectModel::Update(fx32 elapsed) {
     this->ApplyScale();
     this->ApplyFlags();
     this->UpdateRotation();
-    mModel.Advance(FX_MulInline(elapsed, mParams.mUnk_14));
+    mModel.Advance(FX_MulInline(elapsed, mParams.mSpeed));
     return true;
 }
 
-void cEffectModel::vfunc_30() {
+void cEffectModel::Draw() {
     cBase3DScene *scene = cBase3DScene::GetCurrent();
     if (mParams.mFlags & 0x800) {
         mModel.mColor = mParams.mColor;

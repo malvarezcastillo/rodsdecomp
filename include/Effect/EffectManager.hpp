@@ -10,17 +10,17 @@ struct EffectParams {
     };
 
     /* 00 */ u8 mType;
-    /* 01 */ u8 mUnk_01;
+    /* 01 */ u8 mModelType; // type of the model resources, for Cell3D the ID of the cell files
     /* 02 */ u16 mId;
     /* 04 */ u16 mColor;
     /* 06 */ u16 mRotationX;
     /* 08 */ u16 mRotationY;
     /* 0A */ u16 mRotationZ;
-    /* 0C */ fx32 mUnk_0C;
-    /* 10 */ fx32 mUnk_10;
-    /* 14 */ fx32 mUnk_14;
+    /* 0C */ fx32 mScale;
+    /* 10 */ fx32 mDepthOffset;
+    /* 14 */ fx32 mSpeed;
     /* 18 */ u8 mAlpha;
-    /* 19 */ u8 mUnk_19;
+    /* 19 */ u8 mStartFrame;
     /* 1A */ u16 mFlags;
     /* 1C */
 
@@ -63,10 +63,10 @@ public:
 
     cEffect();
     virtual ~cEffect();
-    virtual void vfunc_14(const cVecFx32 &position);
+    virtual void MoveTo(const cVecFx32 &position);
     virtual void SetScale(const cVecFx32 &scale);
     virtual cVecFx32 &GetScale();
-    virtual cVecFx32 &vfunc_24();
+    virtual cVecFx32 &GetMovementScale();
     virtual bool Update(fx32 elapsed);
     virtual void SetAlpha(u8 alpha);
     virtual void Init(EffectParams *params, const VecFx32 &position, u16 rotationX, u16 rotationY, bool mirror, bool upload);
@@ -77,7 +77,7 @@ public:
     virtual void Restart();
     virtual void Stop();
     virtual void TogglePause();
-    virtual void vfunc_54(fx32 duration);
+    virtual void SetDelay(fx32 duration);
     virtual void vfunc_58();
 
     void ApplyAlpha();

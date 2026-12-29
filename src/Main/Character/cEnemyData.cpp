@@ -42,7 +42,7 @@ cEnemyData *cEnemyData::GetInstance() {
 void cEnemyData::Load() {
     char path[64];
     sprintf(path, "/script/dbs/enemylist%s.ldb", data_020ddb30->GetLanguageSuffix(data_020ddb30->mLanguage));
-    mBuffer.func_02040528(path);
+    mBuffer.LoadFile(path);
     u8 *data = mBuffer.mData;
     memcpy(&mCount, data, sizeof(mCount));
     mEnemies = (Enemy *) (data + 4);

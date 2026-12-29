@@ -374,7 +374,7 @@ void cWorldMap::LoadObjects() {
     LoadObjPalette(&mMainObjPalette, &mTextPalette, &palette);
     mMainObj.AllocateCharBytes(&mTextChars, sizeof(mText), 0);
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(GetGameData()->GetLocalizedPath("msg_map.msg", 0));
+        mMessageBuffer.LoadFile(GetGameData()->GetLocalizedPath("msg_map.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;

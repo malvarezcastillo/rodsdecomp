@@ -154,7 +154,7 @@ void cFieldGuild::vfunc_10() {
     }
     InitTextTiles(mBg0, mBlankTile, mTextChars, mTextPalette);
     if (!mFameBuffer.mData) {
-        mFameBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_fame.msg", 0));
+        mFameBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_fame.msg", 0));
         mFameMessage.SetData(mFameBuffer.mData);
         mFameMessage.SetMessage(0);
         mFameMessage.mLineSpacing = 4;

@@ -541,7 +541,7 @@ void cField::vfunc_18() {
             cMap::GetInstance()->DrawCollision();
         }
         if (mDrawMap) {
-            cMap::GetInstance()->vfunc_30();
+            cMap::GetInstance()->Draw();
         }
         data_020ddb08->Draw();
         if (mDrawCharacterSize) {
@@ -555,7 +555,7 @@ void cField::vfunc_18() {
         for (int i = 0; i < 3; ++i) {
             cCharacter *character = data_020ddb08->GetCharacter(i + 29);
             if (character) {
-                character->vfunc_30();
+                character->Draw();
             }
         }
         Renderer::GetInstance()->Draw();

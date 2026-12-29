@@ -78,7 +78,7 @@ static inline u32 RoundUp4(u32 n) {
 }
 
 void cChrParam::Load() {
-    mBuffer.func_02040528("/script/dbs/param.ldb");
+    mBuffer.LoadFile("/script/dbs/param.ldb");
     u8 *ptr            = mBuffer.mData;
     mBaseExpCount      = ptr[0];
     mNoviceExpCount    = ptr[1];

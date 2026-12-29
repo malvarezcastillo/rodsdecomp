@@ -17,15 +17,15 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual void Translate(const cVecFx32 &delta);
-    virtual void vfunc_14(const cVecFx32 &position) {
+    virtual void MoveTo(const cVecFx32 &position) {
         this->SetPosition(position);
     }
     virtual void SetPosition(const cVecFx32 &position);
     virtual void SetScale(const cVecFx32 &scale);
     virtual cVecFx32 &GetScale();
-    virtual cVecFx32 &vfunc_24();
-    virtual void vfunc_28(const cVecFx32 &value);
-    virtual void vfunc_30();
+    virtual cVecFx32 &GetMovementScale();
+    virtual void SetMovementScale(const cVecFx32 &value);
+    virtual void Draw();
     virtual void vfunc_44(s32 arg);
     virtual void vfunc_48();
     virtual void LoadParts(u16 id, s32 arg);

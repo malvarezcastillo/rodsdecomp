@@ -361,7 +361,7 @@ void FieldController::ReceivePackets() {
                     network->ReadPosition(packet, &remote, &slot, &pos);
                     cCharacter *unit = manager->GetCharacter(slot);
                     if (unit && remote == room) {
-                        unit->vfunc_14(pos);
+                        unit->MoveTo(pos);
                     }
                 }
                 packet = network->FindPacket(peer, 21);

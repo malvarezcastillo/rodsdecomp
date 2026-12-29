@@ -307,9 +307,9 @@ void cCharacterManager::ApplyMovement(Node *list) {
     for (; list; list = list->mNext) {
         cCharacter *character = list->mCharacter;
         cVecFx32 &movement    = character->mMovement;
-        movement.x            = character->vfunc_24().x * movement.x / FX32_ONE;
-        movement.y            = character->vfunc_24().y * movement.y / FX32_ONE;
-        movement.z            = character->vfunc_24().z * movement.z / FX32_ONE;
+        movement.x            = character->GetMovementScale().x * movement.x / FX32_ONE;
+        movement.y            = character->GetMovementScale().y * movement.y / FX32_ONE;
+        movement.z            = character->GetMovementScale().z * movement.z / FX32_ONE;
         if (character->mBits.mFixMotion) {
             movement.Set(0, 0, 0);
         }
@@ -320,7 +320,7 @@ void cCharacterManager::ApplyMovement(Node *list) {
 void cCharacterManager::Draw() {
     for (int i = 0; i < 32; ++i) {
         if (mCharacters[i]) {
-            mCharacters[i]->vfunc_30();
+            mCharacters[i]->Draw();
         }
     }
 }
@@ -2732,17 +2732,17 @@ static inline void LevelEffect(cCharacter *character, int effect, int sound) {
     cVecFx32 offset(0, 0, 0);
     EffectParams params;
     params.mType           = EffectParams::Particle;
-    params.mUnk_01         = 0;
+    params.mModelType      = 0;
     params.mId             = 0;
     params.mAlpha          = 31;
     params.mColor          = GX_RGB(31, 31, 31);
     params.mRotationX      = 0;
     params.mRotationY      = 0;
     params.mRotationZ      = 0;
-    params.mUnk_0C         = FX32_ONE;
-    params.mUnk_10         = FX32_CONST(0.6);
-    params.mUnk_14         = FX32_ONE;
-    params.mUnk_19         = 0;
+    params.mScale          = FX32_ONE;
+    params.mDepthOffset    = FX32_CONST(0.6);
+    params.mSpeed          = FX32_ONE;
+    params.mStartFrame     = 0;
     params.mFlags          = 0x1000;
     u8 id                  = character->mId;
     EffectManager *manager = EffectManager::GetInstance();

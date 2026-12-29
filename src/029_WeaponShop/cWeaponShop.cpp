@@ -303,7 +303,7 @@ namespace WeaponShop {
             map[i] = i + tile;
         }
         if (!mItemBuffer.mData) {
-            mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+            mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
             mItemMessage.SetData(mItemBuffer.mData);
             this->ResetText();
             mItemMessage.mLineSpacing = 4;

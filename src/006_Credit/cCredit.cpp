@@ -191,7 +191,7 @@ s32 cCredit::vfunc_10() {
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -259,15 +259,15 @@ void cCredit::vfunc_14() {
                 MenuManager::GetInstance()->GetSubBg()->FreeChars(&mSubChars);
                 s32 index = mVisual % 4;
                 s32 pack  = mVisual / 4;
-                cNcl palette(mBackgrounds[pack].vfunc_38(index));
+                cNcl palette(mBackgrounds[pack].GetColors(index));
                 s32 size = palette.GetSize();
                 MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
                 MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-                cNcg chars(mBackgrounds[pack].vfunc_34(index));
+                cNcg chars(mBackgrounds[pack].GetTiles(index));
                 size = chars.GetSize();
                 MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
                 MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-                cNsc screen(mBackgrounds[pack].vfunc_30(index));
+                cNsc screen(mBackgrounds[pack].GetScreen(index));
                 mMainChars.GetTileOffset(3);
             // The screen uses the main palette index even though the tiles are on the sub engine.
                 CopyBgScreen(screen, mSubBg3, mSubChars, mMainPalette, 3, false);

@@ -412,7 +412,7 @@ void cCell3D::SetAnimation(u16 sequence, u8 direction, int bank) {
             mCellAnim.Init(cells, this->GetAnimBank(bank), NULL);
         }
     } else {
-        mPackAnim.vfunc_34(sequence);
+        mPackAnim.SetNextSequence(sequence);
     }
     if (mUsesPack) {
         mFlipH = FlipDirection(direction);
@@ -446,9 +446,9 @@ void cCell3D::SetDirection(u32 sequence, u8 direction) {
             mFlipH = FlipDirection(direction);
         } else {
             if (mReady) {
-                mPackAnim.vfunc_34(sequence);
+                mPackAnim.SetNextSequence(sequence);
             } else {
-                mPackAnim.vfunc_34(sequence);
+                mPackAnim.SetNextSequence(sequence);
                 mReady = true;
             }
             mFlipH = FlipDirection(direction);
@@ -471,7 +471,7 @@ fx32 cCell3D::GetElapsed() {
     NNSG2dAnimController *controller;
 
     if (mUsesPack) {
-        return mPackAnim.vfunc_18();
+        return mPackAnim.GetElapsed();
     }
     controller                         = this->GetController();
     frame                              = NNS_G2dGetAnimCtrlCurrentFrame(controller);
@@ -657,7 +657,7 @@ void cCell3D::TickPack(fx32 elapsed) {
     if (!mUsesPack) {
         return;
     }
-    int sequence = mPackAnim.vfunc_30();
+    int sequence = mPackAnim.GetNextSequence();
     if (sequence != -1 && mPackAnim.SetSequence(sequence, 0)) {
         this->InitPackEntry();
         mCellAnim.SetSequence(0, true);
@@ -670,7 +670,7 @@ void cCell3D::TickPack(fx32 elapsed) {
 
 bool cCell3D::IsActive() const {
     if (mUsesPack) {
-        return mReady && mPackAnim.vfunc_1C() < 1;
+        return mReady && mPackAnim.GetLoops() < 1;
     } else {
         return mReady && mCellAnim.IsActive();
     }
@@ -683,7 +683,7 @@ void cCell3D::Restart() {
     }
 }
 
-void cCell3D::func_02043148() {}
+void cCell3D::Stop() {}
 
 NNSG2dCellDataBank *cCell3D::GetCellBank(int bank) const {
     int index = mCells[bank];

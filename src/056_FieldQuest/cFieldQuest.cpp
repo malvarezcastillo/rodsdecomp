@@ -200,23 +200,23 @@ void cFieldQuest::vfunc_10() {
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mNameBuffer.mData) {
-        mNameBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        mNameBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
         mName.SetData(mNameBuffer.mData);
         this->ResetText();
         mName.mLineSpacing = 4;
     }
     if (!mConditionBuffer.mData) {
-        mConditionBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_quest_condition.msg", 0));
+        mConditionBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_condition.msg", 0));
         mCondition.SetData(mConditionBuffer.mData);
         mCondition.mLineSpacing = 4;
     }
     if (!mClientBuffer.mData) {
-        mClientBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_quest_client.msg", 0));
+        mClientBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_client.msg", 0));
         mClient.SetData(mClientBuffer.mData);
         mClient.mLineSpacing = 4;
     }
     if (!mInfoBuffer.mData) {
-        mInfoBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_quest_info.msg", 0));
+        mInfoBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_info.msg", 0));
         mInfo.SetData(mInfoBuffer.mData);
         mInfo.mLineSpacing = 4;
     }

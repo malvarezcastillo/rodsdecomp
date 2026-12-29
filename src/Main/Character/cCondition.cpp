@@ -563,9 +563,9 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                 }
                 if (create) {
                     params.Init();
-                    params.mUnk_10 = FX32_CONST(0.6);
-                    params.mFlags  = 0x1000;
-                    u16 effect     = 0xff;
+                    params.mDepthOffset = FX32_CONST(0.6);
+                    params.mFlags       = 0x1000;
+                    u16 effect          = 0xff;
                     if (animate) {
                         character->ClearEffect();
                         effect        = character->StartEmotion(animation, 0, 0, 0, 0, 0);
@@ -660,11 +660,11 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                 }
                 if (create) {
                     params.Init();
-                    params.mUnk_10     = FX32_CONST(0.6);
-                    params.mFlags      = 0x1000;
-                    params.mId         = endEffect;
-                    u8 slot            = character->GetId();
-                    EffectManager *mgr = EffectManager::GetInstance();
+                    params.mDepthOffset = FX32_CONST(0.6);
+                    params.mFlags       = 0x1000;
+                    params.mId          = endEffect;
+                    u8 slot             = character->GetId();
+                    EffectManager *mgr  = EffectManager::GetInstance();
                     mgr->AttachEffect(&params, slot, offset, false);
                 }
                 entry->mState = 3;
@@ -797,11 +797,11 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                 }
                 if (create) {
                     params.Init();
-                    params.mId         = effectId;
-                    params.mUnk_10     = FX32_CONST(0.6);
-                    params.mFlags      = 0x1000;
-                    u8 slot            = character->GetId();
-                    EffectManager *mgr = EffectManager::GetInstance();
+                    params.mId          = effectId;
+                    params.mDepthOffset = FX32_CONST(0.6);
+                    params.mFlags       = 0x1000;
+                    u8 slot             = character->GetId();
+                    EffectManager *mgr  = EffectManager::GetInstance();
                     mgr->AttachEffect(&params, slot, offset, false);
                 }
                 entry->mState = 3;

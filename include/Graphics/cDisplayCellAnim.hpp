@@ -13,7 +13,7 @@ public:
     /* 2C */ NNSG2dImageProxy *mImage;
     /* 30 */ NNSG2dImagePaletteProxy *mPalette;
     /* 34 */ cVecFx32 mScale;
-    /* 44 */ cVecFx32 mUnk_44;
+    /* 44 */ cVecFx32 mMovementScale;
     /* 54 */ GXRgb mColor;
     /* 56 */ u8 mAlpha;
     /* 57 */ u8 mPaletteOffset;
@@ -30,7 +30,7 @@ public:
     virtual void DrawCell(DisplayList *manager);
     virtual cVecFx32 &GetScale();
     virtual const cVecFx32 &GetScale() const;
-    virtual cVecFx32 &vfunc_30();
+    virtual cVecFx32 &GetMovementScale();
 };
 
 class cDisplayCellAnimEx : public cDisplayCellAnim {

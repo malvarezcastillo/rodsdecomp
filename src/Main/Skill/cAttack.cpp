@@ -455,7 +455,7 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
     return true;
 }
 
-cVecFx32 &cAttack::vfunc_24() {
+cVecFx32 &cAttack::GetMovementScale() {
     return mUnk_84;
 }
 

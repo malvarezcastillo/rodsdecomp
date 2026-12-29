@@ -2975,9 +2975,9 @@ void cAction::UpdatePart(fx32 elapsed) {
                     EffectParams params;
                     cVecFx32 position;
                     params.Init();
-                    params.mId        = 221;
-                    params.mUnk_10    = FX32_CONST(0.6);
-                    params.mRotationY = mDirection;
+                    params.mId          = 221;
+                    params.mDepthOffset = FX32_CONST(0.6);
+                    params.mRotationY   = mDirection;
                     position.Set(this->GetPosition() + mPart.mOffset);
                     position.y += FX32_CONST(0.2);
                     mPart.mEffect = EffectManager::GetInstance()->CreateEffect(&params, position, false);
@@ -3008,7 +3008,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                                 params.mId = 267;
                                 break;
                         }
-                        params.mUnk_10 = FX32_CONST(1.8);
+                        params.mDepthOffset = FX32_CONST(1.8);
                         position.Set(this->GetPosition() + mPart.mOffset);
                         position.y += FX32_CONST(0.3);
                         if (!right) {
@@ -3039,7 +3039,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                                 params.mId = 268;
                                 break;
                         }
-                        params.mUnk_10 = FX32_CONST(1.8);
+                        params.mDepthOffset = FX32_CONST(1.8);
                         position.Set(this->GetPosition() + mPart.mOffset);
                         position.y += FX32_CONST(0.3);
                         if (!right) {

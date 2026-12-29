@@ -269,7 +269,7 @@ namespace ItemShop {
             map[i] = i + tile;
         }
         if (!mItemBuffer.mData) {
-            mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+            mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
             mItemMessage.SetData(mItemBuffer.mData);
             mItemMessage.SetMessage(0);
             mItemMessage.mLineSpacing = 4;

@@ -910,7 +910,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             game->mCamera.mMode = 0;
             game->ResetMultiDungeon();
             cVecFx32 origin(0, 0, 0);
-            data_020ddb08->GetCharacter(0)->vfunc_14(origin);
+            data_020ddb08->GetCharacter(0)->MoveTo(origin);
             field->ChangeMap(70, 0, -1, 0);
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
@@ -1277,7 +1277,7 @@ int Lua_SetUnitPos(lua_State *state) {
     pos.x = lua.GetFixed(2);
     pos.y = lua.GetFixed(3);
     pos.z = lua.GetFixed(4);
-    data_020ddb08->GetCharacter(slot)->vfunc_14(pos);
+    data_020ddb08->GetCharacter(slot)->MoveTo(pos);
     return 0;
 }
 
@@ -1786,19 +1786,19 @@ int Lua_CreateEffect(lua_State *state) {
     bool flag  = count == 6 || count == 7 ? lua.GetBool(6) : false;
     fx32 scale = count == 7 ? lua.GetFixed(7) : FX32_ONE;
     EffectParams params;
-    params.mType      = type;
-    params.mUnk_01    = 0;
-    params.mId        = 0;
-    params.mAlpha     = 31;
-    params.mColor     = 0x7FFF;
-    params.mRotationX = 0;
-    params.mRotationY = 0;
-    params.mRotationZ = 0;
-    params.mUnk_0C    = scale;
-    params.mUnk_10    = 0;
-    params.mUnk_14    = FX32_ONE;
-    params.mUnk_19    = 0;
-    params.mFlags     = 0;
+    params.mType        = type;
+    params.mModelType   = 0;
+    params.mId          = 0;
+    params.mAlpha       = 31;
+    params.mColor       = 0x7FFF;
+    params.mRotationX   = 0;
+    params.mRotationY   = 0;
+    params.mRotationZ   = 0;
+    params.mScale       = scale;
+    params.mDepthOffset = 0;
+    params.mSpeed       = FX32_ONE;
+    params.mStartFrame  = 0;
+    params.mFlags       = 0;
     lua.PushInt(EffectManager::GetInstance()->CreateEffect(&params, pos, flag, type, id));
     return 1;
 }

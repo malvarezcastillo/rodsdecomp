@@ -123,7 +123,7 @@ void cMainButterfly::vfunc_10() {
         }
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
-    mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_butterfly_0.msg", 0));
+    mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_butterfly_0.msg", 0));
     mMessage.SetData(mMessageBuffer.mData);
     mMessage.SetMessage(0, 0);
     mMessage.mLineSpacing = 4;

@@ -501,9 +501,9 @@ void SkillExecution::EnchantWeapon() {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
         params.Init();
-        params.mFlags  = 0x1000;
-        params.mId     = data->GetTargetEffect();
-        params.mUnk_10 = FX32_CONST(0.5);
+        params.mFlags       = 0x1000;
+        params.mId          = data->GetTargetEffect();
+        params.mDepthOffset = FX32_CONST(0.5);
         if (mSkillId == 136) {
             params.mId = 14;
             switch (mSkill->mCharge) {
@@ -546,8 +546,8 @@ void SkillExecution::CastBolts() {
     u8 index;
     EffectParams effect;
     effect.Init();
-    effect.mId     = data->GetTargetEffect();
-    effect.mUnk_10 = FX32_CONST(0.1);
+    effect.mId          = data->GetTargetEffect();
+    effect.mDepthOffset = FX32_CONST(0.1);
     cVecFx32 pos, origin, velocity(0, 0, 0);
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     fx32 delay;
@@ -568,7 +568,7 @@ void SkillExecution::CastBolts() {
         if (!instance) {
             break;
         }
-        instance->vfunc_54(delay);
+        instance->SetDelay(delay);
         instance->mSkillId = mSkillId;
         SkillEffect *entry = mSkill->StartEffect(index, pos, velocity, 0xff);
         if (entry) {
@@ -653,10 +653,10 @@ void SkillExecution::StrikePositions() {
     }
     EffectParams effect;
     effect.Init();
-    effect.mId     = data->GetTargetEffect();
-    effect.mUnk_10 = FX32_CONST(0.5);
+    effect.mId          = data->GetTargetEffect();
+    effect.mDepthOffset = FX32_CONST(0.5);
     if (mSkillId == 26 || mSkillId == 27) {
-        effect.mUnk_10 = FX32_CONST(0.1);
+        effect.mDepthOffset = FX32_CONST(0.1);
     }
     cVecFx32 pos;
     fx32 radius              = (data->GetRadiusScale() << FX32_SHIFT) / 100;
@@ -672,7 +672,7 @@ void SkillExecution::StrikePositions() {
             if (!instance) {
                 break;
             }
-            instance->vfunc_54(startTime);
+            instance->SetDelay(startTime);
             instance->mSkillId = mSkillId;
             if (mSkillId == 32) {
                 cVecFx32 velocity(0, 0, 0);
@@ -690,7 +690,7 @@ void SkillExecution::StrikePositions() {
             if (!instance) {
                 break;
             }
-            instance->vfunc_54(delay);
+            instance->SetDelay(delay);
             instance->mSkillId = mSkillId;
         }
         if (mSkillId == 26 || mSkillId == 27) {
@@ -743,7 +743,7 @@ void SkillExecution::StrikeLine() {
             if (!instance) {
                 break;
             }
-            instance->vfunc_54(delay);
+            instance->SetDelay(delay);
             instance->mSkillId = mSkillId;
             cAttack *attack    = CreateAttack(params, pos, 0, mCaster, delay);
             if (!attack) {
@@ -858,9 +858,9 @@ void SkillExecution::ShootMagic() {
     cVecFx32 pos;
 
     effect.Init();
-    effect.mId        = data->GetTargetEffect();
-    effect.mUnk_10    = FX32_CONST(0.5);
-    effect.mRotationY = caster->mDirection;
+    effect.mId          = data->GetTargetEffect();
+    effect.mDepthOffset = FX32_CONST(0.5);
+    effect.mRotationY   = caster->mDirection;
     cVecFx32 velocity;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     RotateY(velocity, params->mVelocity.x, params->mVelocity.y, params->mVelocity.z, caster->mDirection);
@@ -880,7 +880,7 @@ void SkillExecution::ShootMagic() {
             if (!instance) {
                 break;
             }
-            instance->vfunc_54(delay << FX32_SHIFT);
+            instance->SetDelay(delay << FX32_SHIFT);
             instance->mSkillId = mSkillId;
             cAttack *attack    = CreateAttack(params, pos, caster->mDirection, mCaster, delay << FX32_SHIFT);
             if (!attack) {
@@ -974,7 +974,7 @@ void SkillExecution::CastMagnusExorcismus() {
     u8 index          = CreateEffect(249, pos, scale, FX32_CONST(0.1));
     cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
     if (instance) {
-        instance->vfunc_54(level->mDuration << FX32_SHIFT);
+        instance->SetDelay(level->mDuration << FX32_SHIFT);
         instance->mSkillId       = mSkillId;
         const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
         cAttack *attack          = CreateAttack(params, pos, 0, mCaster, data->GetAttackDelay() << FX32_SHIFT);
@@ -998,7 +998,7 @@ void SkillExecution::StrikeTarget() {
     u8 index          = AttachEffect(data->GetHitEffect(), target->GetId());
     cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
     if (instance) {
-        instance->vfunc_54(data->GetAttackDelay() << FX32_SHIFT);
+        instance->SetDelay(data->GetAttackDelay() << FX32_SHIFT);
         instance->mSkillId    = mSkillId;
         s16 slot              = mSkill->mTarget;
         SkillManager *manager = SkillManager::GetInstance();
@@ -1109,8 +1109,8 @@ void SkillExecution::AttackArea() {
     cVecFx32 pos;
     effect.Init();
     if (data->GetInitialEffect()) {
-        effect.mId     = data->GetInitialEffect();
-        effect.mUnk_10 = FX32_CONST(0.5);
+        effect.mId          = data->GetInitialEffect();
+        effect.mDepthOffset = FX32_CONST(0.5);
         if (mSkillId == 46) {
             effect.mRotationY = caster->mDirection;
         }
@@ -1141,12 +1141,12 @@ void SkillExecution::AttackArea() {
     }
     pos = mSkill->mPositions[0];
     if (data->GetTargetEffect()) {
-        effect.mId     = data->GetTargetEffect();
-        effect.mUnk_0C = scale;
+        effect.mId    = data->GetTargetEffect();
+        effect.mScale = scale;
         if (mSkillId == 163) {
-            effect.mUnk_10 = FX32_CONST(0.1);
+            effect.mDepthOffset = FX32_CONST(0.1);
         } else {
-            effect.mUnk_10 = FX32_CONST(0.5);
+            effect.mDepthOffset = FX32_CONST(0.5);
         }
         u8 index          = EffectManager::GetInstance()->CreateEffect(&effect, pos, false);
         cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
@@ -1183,15 +1183,15 @@ void SkillExecution::Shoot() {
     cVecFx32 pos;
     effect.Init();
     if (data->GetInitialEffect()) {
-        effect.mId        = data->GetInitialEffect();
-        effect.mUnk_10    = FX32_CONST(0.5);
-        pos               = caster->GetPosition();
-        u8 index          = EffectManager::GetInstance()->CreateEffect(&effect, pos, false);
-        cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
+        effect.mId          = data->GetInitialEffect();
+        effect.mDepthOffset = FX32_CONST(0.5);
+        pos                 = caster->GetPosition();
+        u8 index            = EffectManager::GetInstance()->CreateEffect(&effect, pos, false);
+        cEffect *instance   = EffectManager::GetInstance()->GetEffect(index);
         if (instance) {
             instance->mSkillId = mSkillId;
         }
-        effect.mUnk_10 = 0;
+        effect.mDepthOffset = 0;
     }
     effect.mId        = data->GetTargetEffect();
     effect.mRotationY = caster->mDirection;
@@ -1211,7 +1211,7 @@ void SkillExecution::Shoot() {
         u8 index          = EffectManager::GetInstance()->CreateEffect(&effect, pos, false);
         cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
         if (instance) {
-            instance->vfunc_54(delay << FX32_SHIFT);
+            instance->SetDelay(delay << FX32_SHIFT);
             instance->mSkillId = mSkillId;
         }
         cAttack *attack = CreateAttack(params, pos, caster->mDirection, mCaster, delay << FX32_SHIFT);
@@ -1316,10 +1316,10 @@ void SkillExecution::CastFalconArrow() {
     cVecFx32 velocity, pos;
     params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     effect.Init();
-    effect.mId        = data->GetTargetEffect();
-    effect.mUnk_10    = FX32_CONST(0.5);
-    effect.mRotationY = caster->mDirection + 0x8000;
-    pos               = caster->GetPosition();
+    effect.mId          = data->GetTargetEffect();
+    effect.mDepthOffset = FX32_CONST(0.5);
+    effect.mRotationY   = caster->mDirection + 0x8000;
+    pos                 = caster->GetPosition();
     velocity.Set(0, 288, 0);
     u8 index          = effects->CreateEffect(&effect, pos, false);
     cEffect *instance = effects->GetEffect(index);
@@ -1334,7 +1334,7 @@ void SkillExecution::CastFalconArrow() {
         velocity.Set(0, -288, 0);
         index    = effects->CreateEffect(&effect, pos, false);
         instance = effects->GetEffect(index);
-        instance->vfunc_54(data->GetAttackDelay() << FX32_SHIFT);
+        instance->SetDelay(data->GetAttackDelay() << FX32_SHIFT);
         SkillEffect *entry = mSkill->StartEffect(index, pos, velocity, attack->mId);
         if (entry) {
             entry->mDelay = data->GetAttackDelay();
@@ -1395,7 +1395,7 @@ void SkillExecution::SpringTrap() {
         u8 index          = CreateEffect(data->GetHitEffect(), pos, FX32_ONE, FX32_CONST(0.5));
         cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
         if (instance) {
-            instance->vfunc_54(time);
+            instance->SetDelay(time);
             instance->mSkillId = mSkillId;
         }
         trap->mFuse = time >> FX32_SHIFT;
@@ -1502,7 +1502,7 @@ void SkillExecution::RevealHidden() {
         } else {
             SendFalcon(pos, 240, &delay, false);
             if (instance) {
-                instance->vfunc_54(delay);
+                instance->SetDelay(delay);
             }
         }
     }
@@ -1551,14 +1551,14 @@ void SkillExecution::RaiseElementRate() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-u8 SkillExecution::CreateEffect(u16 id, const cVecFx32 &position, fx32 scale, fx32 arg) {
+u8 SkillExecution::CreateEffect(u16 id, const cVecFx32 &position, fx32 scale, fx32 depthOffset) {
     EffectParams effect;
     effect.Init();
-    effect.mId        = id;
-    effect.mUnk_0C    = scale;
-    effect.mUnk_10    = arg;
-    u8 index          = EffectManager::GetInstance()->CreateEffect(&effect, position, false);
-    cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
+    effect.mId          = id;
+    effect.mScale       = scale;
+    effect.mDepthOffset = depthOffset;
+    u8 index            = EffectManager::GetInstance()->CreateEffect(&effect, position, false);
+    cEffect *instance   = EffectManager::GetInstance()->GetEffect(index);
     if (instance) {
         instance->mCaster  = mCaster;
         instance->mSkillId = mSkillId;
@@ -1570,11 +1570,11 @@ u8 SkillExecution::AttachEffect(u16 id, u8 target) {
     EffectParams effect;
     cVecFx32 offset(0, 0, 0);
     effect.Init();
-    effect.mId        = id;
-    effect.mUnk_10    = FX32_CONST(0.5);
-    effect.mFlags     = 0x1000;
-    u8 index          = EffectManager::GetInstance()->AttachEffect(&effect, target, offset, false);
-    cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
+    effect.mId          = id;
+    effect.mDepthOffset = FX32_CONST(0.5);
+    effect.mFlags       = 0x1000;
+    u8 index            = EffectManager::GetInstance()->AttachEffect(&effect, target, offset, false);
+    cEffect *instance   = EffectManager::GetInstance()->GetEffect(index);
     if (instance) {
         instance->mCaster  = mCaster;
         instance->mSkillId = mSkillId;
@@ -1600,8 +1600,8 @@ bool SkillExecution::SendFalcon(const cVecFx32 &position, fx32 speed, fx32 *time
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     EffectParams effect;
     effect.Init();
-    effect.mId     = 87;
-    effect.mUnk_10 = FX32_CONST(0.5);
+    effect.mId          = 87;
+    effect.mDepthOffset = FX32_CONST(0.5);
     cVecFx32 velocity;
     cVecFx32 dest = position;
     cVecFx32 origin;
@@ -1630,7 +1630,7 @@ bool SkillExecution::SendFalcon(const cVecFx32 &position, fx32 speed, fx32 *time
     if (!instance) {
         return false;
     }
-    instance->vfunc_54(data->GetAttackDelay() << FX32_SHIFT);
+    instance->SetDelay(data->GetAttackDelay() << FX32_SHIFT);
     instance->mSkillId = mSkillId;
     u8 attackId        = 0xff;
     if (attack) {

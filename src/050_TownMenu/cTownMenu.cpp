@@ -540,7 +540,7 @@ namespace TownMenu {
         this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
         InitTextMap(mBg1, mTextChars, mTextPalette, 1);
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_town_menu.msg", 0));
+            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_town_menu.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;

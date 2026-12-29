@@ -260,7 +260,7 @@ void cMainStatus::vfunc_10() {
     mBackgroundLoaded = true;
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mBuffer.mData) {
-        mBuffer.func_02040528(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
+        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_6C = 0;

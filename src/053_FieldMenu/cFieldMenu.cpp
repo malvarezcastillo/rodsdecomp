@@ -181,7 +181,7 @@ void cFieldMenu::vfunc_10() {
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mBarChars, sizeof(mBars), 0);
     MI_CpuClearFast(mBars, sizeof(mBars));
     if (!mBuffer.mData) {
-        mBuffer.func_02040528(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
+        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         this->ResetText();

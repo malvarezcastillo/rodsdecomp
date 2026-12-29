@@ -319,7 +319,7 @@ void cMainGuildConfirm::vfunc_10() {
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
         sprintf(path, data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
-        mMessageBuffer.func_02040528(path);
+        mMessageBuffer.LoadFile(path);
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_1E0 = 0;

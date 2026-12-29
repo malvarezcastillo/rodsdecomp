@@ -22,7 +22,7 @@ void cEffectCell3D::Init(EffectParams *params, const VecFx32 &position, u16 rota
 void cEffectCell3D::Attach(EffectParams *params, u8 slot, const cVecFx32 &offset, u16 rotationX, u16 rotationY, bool mirror,
                            bool upload) {
     cEffect::Attach(params, slot, offset, rotationX, rotationY, mirror, upload);
-    u32 id = params->mUnk_01;
+    u32 id = params->mModelType;
     mCell.LoadPalette(4, id, 6, 0);
     mCell.LoadFiles(4, id, 6, 0, 0, 0);
     if (upload) {
@@ -34,8 +34,8 @@ void cEffectCell3D::Attach(EffectParams *params, u8 slot, const cVecFx32 &offset
     mCell.mAlpha      = params->mAlpha;
     mCell.mDrawShadow = !(params->mFlags & 2);
     mCell.mDrawSprite = !(params->mFlags & 4);
-    mCell.mOffset.z   = params->mUnk_10;
-    mCell.Tick(params->mUnk_19 << FX32_SHIFT);
+    mCell.mOffset.z   = params->mDepthOffset;
+    mCell.Tick(params->mStartFrame << FX32_SHIFT);
 }
 
 void cEffectCell3D::Reset() {
@@ -59,7 +59,7 @@ void cEffectCell3D::Restart() {
 }
 
 void cEffectCell3D::Stop() {
-    mCell.func_02043148();
+    mCell.Stop();
 }
 
 void cEffectCell3D::TogglePause() {
@@ -88,12 +88,12 @@ bool cEffectCell3D::Update(fx32 elapsed) {
     }
     mCell.mDrawShadow = !(mParams.mFlags & 2);
     mCell.mDrawSprite = !(mParams.mFlags & 4);
-    mCell.mOffset.z   = mParams.mUnk_10;
-    mCell.Tick(FX_MulInline(elapsed, mParams.mUnk_14));
+    mCell.mOffset.z   = mParams.mDepthOffset;
+    mCell.Tick(FX_MulInline(elapsed, mParams.mSpeed));
     return true;
 }
 
-void cEffectCell3D::vfunc_30() {
+void cEffectCell3D::Draw() {
     cBase3DScene *scene = cBase3DScene::GetCurrent();
     if (mParams.mFlags & 0x800) {
         mCell.mColor = mParams.mColor;
@@ -119,7 +119,7 @@ void cEffectCell3D::UploadTexture(bool beginEnd) {
 
 void cEffect::vfunc_58() {}
 
-cVecFx32 &cEffect::vfunc_24() {
+cVecFx32 &cEffect::GetMovementScale() {
     return mScale;
 }
 

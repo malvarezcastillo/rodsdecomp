@@ -609,13 +609,13 @@ void cMainHave::vfunc_10() {
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     InitTextMap(mBg1, mTextChars, mTextPalette, 1);
     if (!mItemBuffer.mData) {
-        mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
         mItemMessage.mLineSpacing = 4;
     }
     if (!mQuestBuffer.mData) {
-        mQuestBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        mQuestBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
         mQuestMessage.SetData(mQuestBuffer.mData);
         mQuestMessage.SetMessage(0);
         mQuestMessage.mLineSpacing = 4;
@@ -669,10 +669,10 @@ void cMainHave::vfunc_08() {
                 EffectParams params;
                 cVecFx32 pos(0, 0x30B, 0);
                 params.Init();
-                params.mId     = 256;
-                params.mUnk_10 = 0x800;
-                params.mFlags  = 0x1000;
-                params.mUnk_0C = 0x731;
+                params.mId          = 256;
+                params.mDepthOffset = 0x800;
+                params.mFlags       = 0x1000;
+                params.mScale       = 0x731;
                 EffectManager::GetInstance()->AttachEffect(i + 61, &params, i + 29, pos, 0, 0, 0, 0);
             }
         }
@@ -2981,9 +2981,9 @@ void cMainHave::UseItem() {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
         params.Init();
-        params.mId     = bag->GetConsumptionEffect(id);
-        params.mUnk_10 = FX32_ONE / 2;
-        params.mFlags  = 0x1000;
+        params.mId          = bag->GetConsumptionEffect(id);
+        params.mDepthOffset = FX32_ONE / 2;
+        params.mFlags       = 0x1000;
         EffectManager::GetInstance()->AttachEffect(60, &params, menu->GetCharacterSlot() + 29, offset, 0, 0, false, false);
         this->SelectCharacter(menu->GetCharacterSlot());
     }

@@ -286,7 +286,7 @@ s32 SkillTarget::SelectPoints(u16 elapsed) {
                 cEffect *effect        = effects->GetEffect(effectId);
                 cVecFx32 pos;
                 data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
-                effect->vfunc_14(pos);
+                effect->MoveTo(pos);
             } else if (touch.flags & MenuTouch::Released) {
                 u8 effectId            = mSkill->mEffectIds[mSkill->mPointCount];
                 EffectManager *effects = EffectManager::GetInstance();
@@ -647,7 +647,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
             cEffect *effect        = effects->GetEffect(effectId);
             cVecFx32 pos;
             data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
-            effect->vfunc_14(pos);
+            effect->MoveTo(pos);
         } else if (touch.flags & MenuTouch::Released) {
             s32 result = 7;
             if (mSkillId == 129) {
@@ -888,9 +888,9 @@ s32 SkillTarget::SelectLevel(u16 elapsed) {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
         params.Init();
-        params.mId     = 12;
-        params.mUnk_0C = FX32_CONST(0.4);
-        params.mUnk_10 += FX32_CONST(3);
+        params.mId    = 12;
+        params.mScale = FX32_CONST(0.4);
+        params.mDepthOffset += FX32_CONST(3);
         params.mFlags         = 0x1000;
         cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
         offset.y -= FX_MulInline(character->vfunc_3C(), FX32_CONST(0.25));
@@ -936,12 +936,12 @@ s32 SkillTarget::SelectLevel(u16 elapsed) {
     return result;
 }
 
-void SkillTarget::CreateEffect(const cVecFx32 &position, u16 id, fx32 arg, bool append) {
+void SkillTarget::CreateEffect(const cVecFx32 &position, u16 id, fx32 scale, bool append) {
     EffectParams params;
     params.Init();
-    params.mId     = id;
-    params.mUnk_0C = arg;
-    params.mUnk_10 += FX32_CONST(3);
+    params.mId    = id;
+    params.mScale = scale;
+    params.mDepthOffset += FX32_CONST(3);
     u8 effect = EffectManager::GetInstance()->CreateEffect(&params, position, false);
     if (append) {
         mSkill->AddEffect(effect);
@@ -955,7 +955,7 @@ void SkillTarget::AttachEffect(u16 id) {
     cVecFx32 offset(0, 0, 0);
     params.Init();
     params.mId = id;
-    params.mUnk_10 += FX32_CONST(0.8);
+    params.mDepthOffset += FX32_CONST(0.8);
     params.mFlags          = 0x1000;
     s16 target             = mSkill->mTarget;
     EffectManager *effects = EffectManager::GetInstance();

@@ -1202,7 +1202,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         cVecFx32 offset(0, 0, 0);
         params.Init();
         params.mId             = effect + variant;
-        params.mUnk_10         = FX32_CONST(0.5);
+        params.mDepthOffset    = FX32_CONST(0.5);
         params.mFlags          = 0x1000;
         EffectManager *manager = EffectManager::GetInstance();
         manager->AttachEffect(&params, slot, offset, false);

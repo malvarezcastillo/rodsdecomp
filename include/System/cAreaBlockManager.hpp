@@ -14,8 +14,8 @@ public:
     void Clear();
     void Free(cAreaBlock *block);
     void SetRange(u32 start, u32 size);
-    bool func_0203fa68(cAreaBlock *block, u32 size, s32 alignment, u32 start, u32 length);
+    bool AllocateBlock(cAreaBlock *block, u32 size, s32 alignment, u32 start, u32 length);
     bool Allocate(cAreaBlock *block, u32 size, s32 alignment, u32 start, u32 length);
-    bool func_0203fcfc(cAreaBlock *block, u32 start, u32 size);
+    bool AllocateBlockAt(cAreaBlock *block, u32 start, u32 size);
     bool AllocateAt(cAreaBlock *block, u32 start, u32 size);
 };

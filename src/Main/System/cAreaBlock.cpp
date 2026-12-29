@@ -57,7 +57,7 @@ void cAreaBlockManager::SetRange(u32 start, u32 size) {
     this->Set(NULL, start, size);
 }
 
-bool cAreaBlockManager::func_0203fa68(cAreaBlock *block, u32 size, s32 alignment, u32 start, u32 length) {
+bool cAreaBlockManager::AllocateBlock(cAreaBlock *block, u32 size, s32 alignment, u32 start, u32 length) {
     return this->Allocate(block, size, alignment, start, length);
 }
 
@@ -169,7 +169,7 @@ bool cAreaBlockManager::Allocate(cAreaBlock *block, u32 size, s32 alignment, u32
     }
 }
 
-bool cAreaBlockManager::func_0203fcfc(cAreaBlock *block, u32 start, u32 size) {
+bool cAreaBlockManager::AllocateBlockAt(cAreaBlock *block, u32 start, u32 size) {
     return this->AllocateAt(block, start, size);
 }
 

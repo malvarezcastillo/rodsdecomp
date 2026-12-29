@@ -448,13 +448,13 @@ void cFieldMenuMap::vfunc_10() {
     palette.Load(data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mFontPalette, &palette);
     if (!mMapBuffer.mData) {
-        mMapBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_map.msg", 0));
+        mMapBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_map.msg", 0));
         mMap.SetData(mMapBuffer.mData);
         mMap.SetMessage(0);
         mMap.mLineSpacing = 4;
     }
     if (!mTownBuffer.mData) {
-        mTownBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_town_menu_sub.msg", 0));
+        mTownBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_town_menu_sub.msg", 0));
         mTown.SetData(mTownBuffer.mData);
         mTown.SetMessage(0);
         mTown.mLineSpacing = 4;

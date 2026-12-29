@@ -458,19 +458,19 @@ void CMapScript::UpdateAreaEffects(const cVecFx32 &) {
     }
 
     EffectParams params;
-    params.mType      = EffectParams::Particle;
-    params.mUnk_01    = 0;
-    params.mId        = 0;
-    params.mAlpha     = 31;
-    params.mColor     = 0x7FFF;
-    params.mRotationX = 0;
-    params.mRotationY = 0;
-    params.mRotationZ = 0;
-    params.mUnk_0C    = FX32_ONE;
-    params.mUnk_10    = 0;
-    params.mUnk_14    = FX32_ONE;
-    params.mUnk_19    = 0;
-    params.mFlags     = 0;
+    params.mType        = EffectParams::Particle;
+    params.mModelType   = 0;
+    params.mId          = 0;
+    params.mAlpha       = 31;
+    params.mColor       = 0x7FFF;
+    params.mRotationX   = 0;
+    params.mRotationY   = 0;
+    params.mRotationZ   = 0;
+    params.mScale       = FX32_ONE;
+    params.mDepthOffset = 0;
+    params.mSpeed       = FX32_ONE;
+    params.mStartFrame  = 0;
+    params.mFlags       = 0;
 
     for (s32 i = 0; i < mAreaCount; ++i) {
         Area *area = &mAreas[i];
@@ -758,7 +758,7 @@ void CMapScript::SpawnSummon(u8 position, u8 enemy) {
         params.Init();
         cVecFx32 offset(0, 0, 0);
         params.mId             = 60;
-        params.mUnk_10         = FX32_CONST(0.6);
+        params.mDepthOffset    = FX32_CONST(0.6);
         params.mFlags          = 0x1000;
         u8 id                  = character->GetId();
         EffectManager *effects = EffectManager::GetInstance();

@@ -17,7 +17,7 @@ void Keyboard::Load() {
     mAnimation.Init(mCells.mData, mAnimations.mData, NULL);
     mAnimation.SetSequence(0, true);
     if (!mBuffer.mData) {
-        mBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_nameEntry.msg", 0));
+        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_nameEntry.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;

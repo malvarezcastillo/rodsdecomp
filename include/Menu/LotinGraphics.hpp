@@ -67,19 +67,19 @@ namespace MultiMenu {
 
         InitTextMap(mBg1, mTextChars, mTextPalette, 1);
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
         }
         if (!mSundriesBuffer.mData) {
-            mSundriesBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+            mSundriesBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
             mSundries.SetData(mSundriesBuffer.mData);
             mSundries.SetMessage(0);
             mSundries.mLineSpacing = 4;
         }
         if (!mCardBuffer.mData) {
-            mCardBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
+            mCardBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
             mCards.SetData(mCardBuffer.mData);
             mCards.SetMessage(0);
             mCards.mLineSpacing = 4;

@@ -122,15 +122,15 @@ void cNtrPack::RemoveCells() {
     RemoveGroup(3);
 }
 
-void cNtrPack::vfunc_70() {
+void cNtrPack::RemoveColors() {
     RemoveGroup(2);
 }
 
-void cNtrPack::vfunc_6C() {
+void cNtrPack::RemoveTiles() {
     RemoveGroup(1);
 }
 
-void cNtrPack::vfunc_68() {
+void cNtrPack::RemoveScreens() {
     RemoveGroup(0);
 }
 
@@ -150,15 +150,15 @@ u32 cNtrPack::GetCellSize(s32 index) {
     return mEntries[3][index].mSize;
 }
 
-u32 cNtrPack::vfunc_54(s32 index) {
+u32 cNtrPack::GetColorSize(s32 index) {
     return mEntries[2][index].mSize;
 }
 
-u32 cNtrPack::vfunc_50(s32 index) {
+u32 cNtrPack::GetTileSize(s32 index) {
     return mEntries[1][index].mSize;
 }
 
-u32 cNtrPack::vfunc_4C(s32 index) {
+u32 cNtrPack::GetScreenSize(s32 index) {
     return mEntries[0][index].mSize;
 }
 
@@ -178,15 +178,15 @@ void *cNtrPack::GetCells(s32 index) {
     return mEntries[3][index].mData;
 }
 
-void *cNtrPack::vfunc_38(s32 index) {
+void *cNtrPack::GetColors(s32 index) {
     return mEntries[2][index].mData;
 }
 
-void *cNtrPack::vfunc_34(s32 index) {
+void *cNtrPack::GetTiles(s32 index) {
     return mEntries[1][index].mData;
 }
 
-void *cNtrPack::vfunc_30(s32 index) {
+void *cNtrPack::GetScreen(s32 index) {
     return mEntries[0][index].mData;
 }
 
@@ -206,14 +206,14 @@ u8 cNtrPack::GetCellCount() {
     return ((Header *) mData)->counts[3];
 }
 
-u8 cNtrPack::vfunc_1C() {
+u8 cNtrPack::GetColorCount() {
     return ((Header *) mData)->counts[2];
 }
 
-u8 cNtrPack::vfunc_18() {
+u8 cNtrPack::GetTileCount() {
     return ((Header *) mData)->counts[1];
 }
 
-u8 cNtrPack::vfunc_14() {
+u8 cNtrPack::GetScreenCount() {
     return ((Header *) mData)->counts[0];
 }

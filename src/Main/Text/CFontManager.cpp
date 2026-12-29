@@ -29,9 +29,9 @@ void CFontManager::Load() {
             continue;
         }
         if (i == 0) {
-            mBuffers[i].func_02040528(data_020ddb30->GetLocalizedPath(sFontNames[i], 0), 0);
+            mBuffers[i].LoadFile(data_020ddb30->GetLocalizedPath(sFontNames[i], 0), 0);
         } else {
-            mBuffers[i].func_02040528(data_020ddb30->GetLocalizedPath(sFontNames[i], 1), 0);
+            mBuffers[i].LoadFile(data_020ddb30->GetLocalizedPath(sFontNames[i], 1), 0);
         }
         mFonts[i].SetData(mBuffers[i].mData);
     }

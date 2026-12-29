@@ -168,7 +168,7 @@ void cMainOption::vfunc_10() {
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_option.msg", 0));
+        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_option.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_58 = 0;

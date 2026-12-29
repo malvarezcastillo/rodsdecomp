@@ -83,7 +83,7 @@ MenuData::MenuData() :
 
 void MenuManager::LoadMessages() {
     if (!mJobBuffer.mData) {
-        mJobBuffer.func_02040528(GetGameData()->GetLocalizedPath("msg_job.msg", 0));
+        mJobBuffer.LoadFile(GetGameData()->GetLocalizedPath("msg_job.msg", 0));
         mJobMessage.SetData(mJobBuffer.mData);
         mJobMessage.SetMessage(0);
         mJobMessage.mLineSpacing = 4;

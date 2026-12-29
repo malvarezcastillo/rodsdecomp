@@ -266,7 +266,7 @@ void cMainQuest::vfunc_10() {
     mBackgroundLoaded = true;
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
         mQuestName.SetData(mMessageBuffer.mData);
         mQuestName.SetMessage(0);
         mQuestName.mLineSpacing = 4;

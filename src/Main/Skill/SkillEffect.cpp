@@ -56,7 +56,7 @@ void SkillEffect::Update() {
     mPosition.Add(mVelocity);
     cBase3DObject *effect = EffectManager::GetInstance()->GetEffect(mEffectId);
     if (effect) {
-        effect->vfunc_14(mPosition);
+        effect->MoveTo(mPosition);
     }
     if (mLifetime) {
         --mLifetime;

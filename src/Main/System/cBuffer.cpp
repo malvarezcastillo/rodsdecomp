@@ -183,6 +183,6 @@ bool cBuffer::Load(FSFileID id, int alignment) {
     return false;
 }
 
-bool cBuffer::func_02040528(const char *path, int alignment) {
+bool cBuffer::LoadFile(const char *path, int alignment) {
     return this->Load(path, alignment);
 }

@@ -2062,13 +2062,13 @@ void cCell3DCharacter::SetScale(const cVecFx32 &scale) {
     }
 }
 
-cVecFx32 &cCell3DCharacter::vfunc_24() {
-    return mCells[0].vfunc_30();
+cVecFx32 &cCell3DCharacter::GetMovementScale() {
+    return mCells[0].GetMovementScale();
 }
 
-void cCell3DCharacter::vfunc_28(const cVecFx32 &value) {
+void cCell3DCharacter::SetMovementScale(const cVecFx32 &value) {
     for (int i = 0; i < 6; i++) {
-        mCells[i].vfunc_30() = value;
+        mCells[i].GetMovementScale() = value;
     }
 }
 
@@ -2076,7 +2076,7 @@ void cCell3DCharacter::func_0204e874(const cVecFx32 &value) {
     mUnk_3D8 = value;
 }
 
-void cCell3DCharacter::vfunc_30() {
+void cCell3DCharacter::Draw() {
     if (mBits.mHidden) {
         return;
     }
@@ -2674,20 +2674,20 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
         } else {
             mUnk_325 = 0;
             EffectParams params;
-            params.mType      = EffectParams::Cell3D;
-            params.mUnk_01    = id;
-            params.mId        = id;
-            params.mAlpha     = 31;
-            params.mColor     = GX_RGB(31, 31, 31);
-            params.mRotationX = Renderer::GetInstance()->mPitch;
-            params.mRotationY = 0;
-            params.mRotationZ = 0;
-            params.mUnk_0C    = FX32_ONE;
-            params.mUnk_10    = FX32_CONST(0.6);
-            params.mUnk_14    = FX32_ONE;
-            params.mUnk_19    = 0;
-            params.mFlags     = 0x1042;
-            bool particle     = false;
+            params.mType        = EffectParams::Cell3D;
+            params.mModelType   = id;
+            params.mId          = id;
+            params.mAlpha       = 31;
+            params.mColor       = GX_RGB(31, 31, 31);
+            params.mRotationX   = Renderer::GetInstance()->mPitch;
+            params.mRotationY   = 0;
+            params.mRotationZ   = 0;
+            params.mScale       = FX32_ONE;
+            params.mDepthOffset = FX32_CONST(0.6);
+            params.mSpeed       = FX32_ONE;
+            params.mStartFrame  = 0;
+            params.mFlags       = 0x1042;
+            bool particle       = false;
             int resource;
             switch (id) {
                 case 0:
@@ -2711,7 +2711,7 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
             offset.x = x;
             if (particle) {
                 params.mType           = EffectParams::Particle;
-                params.mUnk_01         = 0;
+                params.mModelType      = 0;
                 params.mId             = 0;
                 u8 slot                = mId;
                 EffectManager *manager = EffectManager::GetInstance();

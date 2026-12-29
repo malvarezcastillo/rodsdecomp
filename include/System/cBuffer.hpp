@@ -22,5 +22,5 @@ public:
     bool Load(cFile *file, int alignment = 0);
     bool Load(const char *path, int alignment = 0);
     bool Load(FSFileID id, int alignment = 0);
-    bool func_02040528(const char *path, int alignment = 0);
+    bool LoadFile(const char *path, int alignment = 0);
 };

@@ -237,7 +237,7 @@ void cMainSkill::vfunc_10() {
         map[i] = i + tile;
     }
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_skill.msg", 0));
+        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill.msg", 0));
         mSkillMessage.SetData(mSkillBuffer.mData);
         mSkillMessage.SetMessage(0);
         mSkillMessage.mLineSpacing = 4;

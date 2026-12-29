@@ -239,7 +239,7 @@ static inline void SetEffectType(EffectParams *params, bool loop, int type, u16 
         case EffectParams::Cell3D:
             break;
         case EffectParams::Model:
-            params->mId = sModelEffects[params->mUnk_01].mIndices[id];
+            params->mId = sModelEffects[params->mModelType].mIndices[id];
             break;
         case EffectParams::Particle:
             params->mId = id;
@@ -316,7 +316,7 @@ void EffectManager::UpdateEffect(s32 id, fx32 step) {
 void EffectManager::Draw() {
     for (int i = 0; i < 64; ++i) {
         if (mEffects[i]) {
-            mEffects[i]->vfunc_30();
+            mEffects[i]->Draw();
         }
     }
 }
@@ -340,19 +340,19 @@ void EffectManager::RemoveSkillEffects() {
 }
 
 void EffectParams::Init() {
-    mType      = Particle;
-    mUnk_01    = 0;
-    mId        = 0;
-    mAlpha     = 31;
-    mColor     = GX_RGB(31, 31, 31);
-    mRotationX = 0;
-    mRotationY = 0;
-    mRotationZ = 0;
-    mUnk_0C    = FX32_ONE;
-    mUnk_10    = 0;
-    mUnk_14    = FX32_ONE;
-    mUnk_19    = 0;
-    mFlags     = 0;
+    mType        = Particle;
+    mModelType   = 0;
+    mId          = 0;
+    mAlpha       = 31;
+    mColor       = GX_RGB(31, 31, 31);
+    mRotationX   = 0;
+    mRotationY   = 0;
+    mRotationZ   = 0;
+    mScale       = FX32_ONE;
+    mDepthOffset = 0;
+    mSpeed       = FX32_ONE;
+    mStartFrame  = 0;
+    mFlags       = 0;
 }
 
 void EffectManager::UploadTextures(bool beginEnd) {

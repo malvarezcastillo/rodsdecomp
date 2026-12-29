@@ -217,14 +217,14 @@ void cMainSetShortcut::vfunc_10() {
         map[i] = i + tile;
     }
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_skill_sub.msg", 0));
+        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill_sub.msg", 0));
         mSkillMessage.SetData(mSkillBuffer.mData);
         mSkillMessage.SetMessage(0);
         this->ResetText();
         mSkillMessage.mLineSpacing = 4;
     }
     if (!mItemBuffer.mData) {
-        mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
         this->ResetText();

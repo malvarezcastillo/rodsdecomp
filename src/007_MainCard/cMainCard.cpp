@@ -338,13 +338,13 @@ void cMainCard::vfunc_10() {
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
 
     if (!mCardBuffer.mData) {
-        mCardBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
+        mCardBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
         mCardMessage.SetData(mCardBuffer.mData);
         this->ResetText();
         mCardMessage.mLineSpacing = 4;
     }
     if (!mEquipmentBuffer.mData) {
-        mEquipmentBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+        mEquipmentBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
         mEquipmentMessage.SetData(mEquipmentBuffer.mData);
         this->ResetText();
         mEquipmentMessage.mLineSpacing = 4;

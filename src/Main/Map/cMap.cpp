@@ -511,7 +511,7 @@ cVecFx32 &cMap::GetScale() {
     return mPosition;
 }
 
-cVecFx32 &cMap::vfunc_24() {
+cVecFx32 &cMap::GetMovementScale() {
     return mPosition;
 }
 
@@ -527,7 +527,7 @@ bool cMap::Update(fx32 elapsed) {
     return true;
 }
 
-void cMap::vfunc_30() {
+void cMap::Draw() {
     Model *model = mModels;
     if (model) {
         cBase3DScene::GetCurrent();

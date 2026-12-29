@@ -280,7 +280,7 @@ void cMainMenu::vfunc_10() {
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mBuffer.mData) {
-        mBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_64 = 0;
@@ -349,10 +349,10 @@ void cMainMenu::vfunc_08() {
             EffectParams params;
             cVecFx32 pos(0, 0x30B, 0);
             params.Init();
-            params.mId     = 256;
-            params.mUnk_10 = 0x800;
-            params.mFlags  = 0x1000;
-            params.mUnk_0C = 0x731;
+            params.mId          = 256;
+            params.mDepthOffset = 0x800;
+            params.mFlags       = 0x1000;
+            params.mScale       = 0x731;
             EffectManager::GetInstance()->AttachEffect(i + 61, &params, i + 29, pos, 0, 0, 0, 0);
             cEffect *effect = EffectManager::GetInstance()->GetEffect(i + 61);
             if (effect) {

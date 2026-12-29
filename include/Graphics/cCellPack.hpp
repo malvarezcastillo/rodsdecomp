@@ -87,10 +87,10 @@ public:
     virtual int GetSequence() const {
         return mSequence;
     }
-    virtual u32 vfunc_18() const {
+    virtual u32 GetElapsed() const {
         return mElapsed;
     }
-    virtual s32 vfunc_1C() const {
+    virtual s32 GetLoops() const {
         return mLoops;
     }
     virtual cCellPack::Entry *GetEntry() {
@@ -105,10 +105,10 @@ public:
     virtual NNSG2dCharacterData *GetCharData() {
         return mCharacters.mData;
     }
-    virtual s32 vfunc_30() const {
+    virtual s32 GetNextSequence() const {
         return mNextSequence;
     }
-    virtual void vfunc_34(s32 value) {
+    virtual void SetNextSequence(s32 value) {
         mNextSequence = value;
     }
     virtual void SetSpeed(fx32 speed) {

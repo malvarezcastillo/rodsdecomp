@@ -16,7 +16,7 @@ public:
 class cNcg : public cNitroCharacter {
 public:
     struct Header {
-        /* 00 */ u32 mUnk_00;
+        /* 00 */ u32 mSignature;
         /* 04 */ u16 mTileCount;
         /* 06 */ u8 mFlags;
         /* 07 */ u8 mUnk_07;
@@ -35,7 +35,7 @@ public:
 class cNcl : public cNitroCharacter {
 public:
     struct Header {
-        /* 00 */ u32 mUnk_00;
+        /* 00 */ u32 mSignature;
         /* 04 */ u16 mColorCount;
         /* 06 */ u16 mUnk_06;
         /* 08 */
@@ -53,7 +53,7 @@ public:
 class cNsc : public cNitroCharacter {
 public:
     struct Header {
-        /* 00 */ u32 mUnk_00;
+        /* 00 */ u32 mSignature;
         /* 04 */ u16 mUnk_04;
         /* 06 */ u8 mFormat;
         /* 07 */ u8 mUnk_07;

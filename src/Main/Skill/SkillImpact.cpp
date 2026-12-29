@@ -543,8 +543,8 @@ void SkillImpact::HitBolt(s16 target, s16 attack, bool flag) {
 u8 SkillImpact::CreateEffect(s32 target, u16 effect) {
     EffectParams params;
     params.Init();
-    params.mId     = effect;
-    params.mUnk_10 = FX32_CONST(0.5);
+    params.mId          = effect;
+    params.mDepthOffset = FX32_CONST(0.5);
     cVecFx32 offset(0, 0, 0);
     return EffectManager::GetInstance()->AttachEffect(&params, target, offset, false);
 }

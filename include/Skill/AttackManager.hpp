@@ -81,7 +81,7 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual cVecFx32 &GetScale();
-    virtual cVecFx32 &vfunc_24();
+    virtual cVecFx32 &GetMovementScale();
     virtual bool Update(fx32 elapsed);
 
     void Init(u8 id, const AttackData *data, const VecFx32 &position, u16 direction, bool mirror, u8 kind);

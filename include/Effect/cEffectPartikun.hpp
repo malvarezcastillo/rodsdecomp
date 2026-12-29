@@ -27,8 +27,8 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual bool Update(fx32 elapsed);
-    virtual void vfunc_30();
-    virtual void vfunc_54(fx32 duration);
+    virtual void Draw();
+    virtual void SetDelay(fx32 duration);
     u32 GetResourceIndex(u32 index);
     virtual void vfunc_58();
     virtual void SetScale(const cVecFx32 &scale);

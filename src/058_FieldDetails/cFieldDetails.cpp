@@ -291,40 +291,40 @@ void cFieldDetails::vfunc_10() {
     }
 
     if (!mConsumptionBuffer.mData) {
-        mConsumptionBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mConsumptionBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
         mConsumption.SetData(mConsumptionBuffer.mData);
         mConsumption.SetMessage(0);
         this->ResetText();
         mConsumption.mLineSpacing = 4;
     }
     if (!mEquipmentBuffer.mData) {
-        mEquipmentBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_equipment.msg", 0));
+        mEquipmentBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment.msg", 0));
         mEquipment.SetData(mEquipmentBuffer.mData);
         mEquipment.SetMessage(0);
         mEquipment.mLineSpacing = 4;
     }
     if (!mSundriesBuffer.mData) {
-        mSundriesBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+        mSundriesBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
         mSundries.SetData(mSundriesBuffer.mData);
         mSundries.SetMessage(0);
         this->ResetText();
         mSundries.mLineSpacing = 4;
     }
     if (!mEventBuffer.mData) {
-        mEventBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_eventitem.msg", 0));
+        mEventBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_eventitem.msg", 0));
         mEvent.SetData(mEventBuffer.mData);
         mEvent.SetMessage(0);
         this->ResetText();
         mEvent.mLineSpacing = 4;
     }
     if (!mCardBuffer.mData) {
-        mCardBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
+        mCardBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
         mCard.SetData(mCardBuffer.mData);
         mCard.SetMessage(0);
         mCard.mLineSpacing = 4;
     }
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_skill.msg", 0));
+        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill.msg", 0));
         mSkill.SetData(mSkillBuffer.mData);
         mSkill.SetMessage(0);
         mSkill.mLineSpacing = 4;

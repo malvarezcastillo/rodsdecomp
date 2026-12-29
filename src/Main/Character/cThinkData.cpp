@@ -35,7 +35,7 @@ cThinkData *cThinkData::GetInstance() {
 void cThinkData::LoadCharacters(const char *file, s32 job) {
     char path[64];
     sprintf(path, "/script/dbs/%s.ldb", file);
-    mCharacterBuffers[job].func_02040528(path);
+    mCharacterBuffers[job].LoadFile(path);
     u8 *data = mCharacterBuffers[job].mData;
     memcpy(&mCharacterCounts[job], data, sizeof(s32));
     mCharacters[job] = (CharacterTable *) (data + sizeof(s32));
@@ -51,7 +51,7 @@ void cThinkData::LoadCharacters(const char *file, s32 job) {
 void cThinkData::LoadEnemies(const char *file) {
     char path[64];
     sprintf(path, "/script/dbs/%s.ldb", file);
-    mEnemyBuffer.func_02040528(path);
+    mEnemyBuffer.LoadFile(path);
     u8 *data = mEnemyBuffer.mData;
     memcpy(&mEnemyCount, data, sizeof(s32));
     mEnemies = (EnemyTable *) (data + sizeof(s32));

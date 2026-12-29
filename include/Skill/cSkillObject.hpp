@@ -49,7 +49,7 @@ public:
     s32 SelectTrap(u16 elapsed);
     s32 SelectLevel(u16 elapsed);
 
-    void CreateEffect(const cVecFx32 &position, u16 id, fx32 arg, bool append);
+    void CreateEffect(const cVecFx32 &position, u16 id, fx32 scale, bool append);
     void AttachEffect(u16 id);
     bool FindEnemy(const Point &start, const Point &end);
     bool FindTrap(const Point &start, const Point &end);
@@ -110,7 +110,7 @@ public:
     void CreateProtection();
     void RaiseElementRate();
 
-    u8 CreateEffect(u16 id, const cVecFx32 &position, fx32 scale, fx32 arg);
+    u8 CreateEffect(u16 id, const cVecFx32 &position, fx32 scale, fx32 depthOffset);
     u8 AttachEffect(u16 id, u8 target);
     cAttack *CreateAttack(const AttackData *params, const cVecFx32 &position, u16 direction, u8 source, fx32 delay);
     bool SendFalcon(const cVecFx32 &position, fx32 speed, fx32 *time, bool attack);

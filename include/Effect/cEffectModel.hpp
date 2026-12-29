@@ -35,7 +35,7 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual bool Update(fx32 elapsed);
-    virtual void vfunc_30();
+    virtual void Draw();
     virtual void vfunc_58();
 
 private:

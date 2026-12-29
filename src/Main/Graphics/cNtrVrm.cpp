@@ -149,10 +149,10 @@ bool cNtrBgVrmMngr::ReserveScreen(cNtrBgScrVrmBlk *block, u32 offset) {
         size += block->mHeight;
         size = (rowBytes * size) >> 1;
     }
-    return this->func_0203fcfc(block, first + base, size);
+    return this->AllocateBlockAt(block, first + base, size);
 }
 
-bool cNtrBgVrmMngr::vfunc_10() const {
+bool cNtrBgVrmMngr::IsBg0As3D() const {
     return false;
 }
 
@@ -223,7 +223,7 @@ bool cNtrBgVrmMngr::AllocateChars(cNtrBgChrVrmBlk *block, u8 layers, u16 count, 
     if (space < size) {
         return false;
     }
-    if (!this->func_0203fa68(block, size, tileBytes, low + mStart, space)) {
+    if (!this->AllocateBlock(block, size, tileBytes, low + mStart, space)) {
         return false;
     }
     u32 start = block->GetOffset();
@@ -268,20 +268,20 @@ cNtrBgVrmMngrA::cNtrBgVrmMngrA() :
     mBank       = 0;
     mScreenBase = 0;
     mCharBase   = 0;
-    mUnk_44     = false;
+    mBg0As3D    = false;
 }
 
-void cNtrBgVrmMngrA::Init(u32 bank, u32 mode, bool arg) {
-    this->Init(bank, mode, arg, 0, 0);
+void cNtrBgVrmMngrA::Init(u32 bank, u32 mode, bool bg0As3D) {
+    this->Init(bank, mode, bg0As3D, 0, 0);
 }
 
-void cNtrBgVrmMngrA::Init(u32 bank, u32 mode, bool arg, u32 charBase, u32 screenBase) {
+void cNtrBgVrmMngrA::Init(u32 bank, u32 mode, bool bg0As3D, u32 charBase, u32 screenBase) {
     cNtrBgVrmMngr::Init(HW_BG_VRAM, GetBgSize(bank), mode);
     mBank = bank;
     if (mode == 6) {
-        arg = true;
+        bg0As3D = true;
     }
-    mUnk_44     = arg;
+    mBg0As3D    = bg0As3D;
     mCharBase   = charBase;
     mScreenBase = screenBase;
 }
@@ -294,8 +294,8 @@ u32 cNtrBgVrmMngrA::GetScreenOffset(u32 base) const {
     return (mScreenBase << 16) + cNtrBgVrmMngr::GetScreenOffset(base);
 }
 
-bool cNtrBgVrmMngrA::vfunc_10() const {
-    return mUnk_44;
+bool cNtrBgVrmMngrA::IsBg0As3D() const {
+    return mBg0As3D;
 }
 
 cNtrBgVrmMngrB::cNtrBgVrmMngrB() :
@@ -447,7 +447,7 @@ bool cNtrObjChrVrmMngr::AllocateChars(cNtrObjChrVrmBlk *block, u32 format, u16 c
             break;
     }
     u32 size = tileBytes * count;
-    if (!this->func_0203fa68(block, size, alignment, mStart, mSize)) {
+    if (!this->AllocateBlock(block, size, alignment, mStart, mSize)) {
         return false;
     }
     u16 offset = block->GetOffset() / 32;
@@ -598,7 +598,7 @@ void cNtrPltRamMngr::Init(u32 type) {
 
 bool cNtrPltRamMngr::Allocate(cNtrPltRamBlk *block, u32 size) {
     u32 bytes   = mColorsPerPalette * 2;
-    bool result = this->func_0203fa68(block, size, bytes, mStart, mSize);
+    bool result = this->AllocateBlock(block, size, bytes, mStart, mSize);
     if (result) {
         u16 first = block->GetOffset() / bytes;
         u16 count = block->mSize / bytes;

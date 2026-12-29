@@ -499,9 +499,9 @@ void cMainEffect::DrawDamageNumbers() {
                     DamageEffectId effect = DAMAGE_EFFECT_CRITICAL;
                     EffectParams params;
                     params.Init();
-                    params.mType   = EffectParams::Particle;
-                    params.mId     = effect;
-                    params.mUnk_10 = FX32_CONST(0.6);
+                    params.mType        = EffectParams::Particle;
+                    params.mId          = effect;
+                    params.mDepthOffset = FX32_CONST(0.6);
                     character->mDamageNumbers[j].mEffectId =
                         EffectManager::GetInstance()->CreateEffect(&params, character->mDamageNumbers[j].mPosition, false);
                 }
@@ -529,7 +529,7 @@ void cMainEffect::DrawDamageNumbers() {
                     if (effects->GetEffect(character->mDamageNumbers[j].mEffectId)) {
                         EffectManager::GetInstance()
                             ->GetEffect(character->mDamageNumbers[j].mEffectId)
-                            ->vfunc_14(character->mDamageNumbers[j].mPosition);
+                            ->MoveTo(character->mDamageNumbers[j].mPosition);
                     }
                 }
             }
@@ -1801,7 +1801,7 @@ void cMainEffect::ResetMessage() {
 
 bool cMainEffect::LoadMessage(const char *file) {
     this->UnloadMessage();
-    mMessageBuffer.func_02040528(file);
+    mMessageBuffer.LoadFile(file);
     mMessage.SetData(mMessageBuffer.mData);
     mMessage.mLineSpacing = 4;
     this->ResetMessage();
@@ -2594,7 +2594,7 @@ void cMainEffect::UpdateWarp() {
             cVecFx32 offset(0, 0, 0);
             params.Init();
             params.mId             = 160;
-            params.mUnk_10         = FX32_ONE / 2;
+            params.mDepthOffset    = FX32_ONE / 2;
             params.mFlags          = 0x1000;
             u8 unit                = character->GetId();
             EffectManager *effects = EffectManager::GetInstance();

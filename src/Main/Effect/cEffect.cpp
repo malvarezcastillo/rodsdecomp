@@ -15,7 +15,7 @@ cEffect::cEffect() {
 
 cEffect::~cEffect() {}
 
-void cEffect::vfunc_14(const cVecFx32 &position) {
+void cEffect::MoveTo(const cVecFx32 &position) {
     this->GetPosition() = position;
 }
 
@@ -105,11 +105,11 @@ bool cEffect::Update(fx32 elapsed) {
             cVecFx32 position;
             position.Set(character->GetPosition());
             position.Add(mOffset);
-            this->vfunc_14(position);
+            this->MoveTo(position);
         }
     }
     this->ApplyAlpha();
     return true;
 }
 
-void cEffect::vfunc_54(fx32 duration) {}
+void cEffect::SetDelay(fx32 duration) {}

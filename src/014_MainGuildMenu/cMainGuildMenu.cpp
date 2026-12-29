@@ -205,7 +205,7 @@ void cMainGuildMenu::vfunc_10() {
     buffer.Free();
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
+        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_250 = 0;

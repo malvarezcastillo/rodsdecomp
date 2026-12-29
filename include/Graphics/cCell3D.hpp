@@ -73,7 +73,7 @@ public:
     void TickPack(fx32 elapsed);
     bool IsActive() const;
     void Restart();
-    void func_02043148();
+    void Stop();
     NNSG2dCellDataBank *GetCellBank(int bank) const;
     NNSG2dAnimBankData *GetAnimBank(int bank) const;
     NNSG2dCharacterData *GetCharData(int bank) const;

@@ -74,10 +74,10 @@ inline void cEffectPartikun::LoadParticle(bool mirror, bool upload) {
     mTextureBytes     = mParticle.mTextureBytes;
     mParticle.mMirror = mirror;
     mParticle.SetAlpha(mParams.mAlpha);
-    mParticle.mScale       = mParams.mUnk_0C;
-    mParticle.mDepthOffset = mParams.mUnk_10;
+    mParticle.mScale       = mParams.mScale;
+    mParticle.mDepthOffset = mParams.mDepthOffset;
     mParticle.mTransform   = (mParams.mFlags & 8) != 0;
-    mParticle.mStartFrame  = mParams.mUnk_19;
+    mParticle.mStartFrame  = mParams.mStartFrame;
     this->UpdateRotation();
 }
 
@@ -136,15 +136,15 @@ bool cEffectPartikun::Update(fx32 elapsed) {
     if (!cEffect::Update(elapsed)) {
         return false;
     }
-    mParticle.mScale       = mParams.mUnk_0C;
-    mParticle.mDepthOffset = mParams.mUnk_10;
+    mParticle.mScale       = mParams.mScale;
+    mParticle.mDepthOffset = mParams.mDepthOffset;
     mParticle.mTransform   = (mParams.mFlags & 8) != 0;
     this->UpdateRotation();
-    mParticle.Update(FX_MulInline(elapsed, mParams.mUnk_14));
+    mParticle.Update(FX_MulInline(elapsed, mParams.mSpeed));
     return true;
 }
 
-void cEffectPartikun::vfunc_30() {
+void cEffectPartikun::Draw() {
     cBase3DScene *scene = cBase3DScene::GetCurrent();
     if (mParams.mFlags & 0x800) {
         mParticle.SetColor(mParams.mColor);
@@ -154,7 +154,7 @@ void cEffectPartikun::vfunc_30() {
     Renderer::GetInstance()->Add(&mParticle);
 }
 
-void cEffectPartikun::vfunc_54(fx32 duration) {
+void cEffectPartikun::SetDelay(fx32 duration) {
     mDelay = duration;
     this->TogglePause();
 }

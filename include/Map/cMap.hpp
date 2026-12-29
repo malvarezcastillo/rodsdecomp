@@ -80,9 +80,9 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual cVecFx32 &GetScale();
-    virtual cVecFx32 &vfunc_24();
+    virtual cVecFx32 &GetMovementScale();
     virtual bool Update(fx32 elapsed);
-    virtual void vfunc_30();
+    virtual void Draw();
     void DrawCollision();
     void StartMotion(u16 index);
     void StopMotion(u16 index);

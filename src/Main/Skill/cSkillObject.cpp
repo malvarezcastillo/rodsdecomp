@@ -570,7 +570,7 @@ bool cSkillObject::WaitForCastEffect() {
         cSkillData *data       = cSkillDatabase::GetInstance()->GetSkill(id);
         EffectParams params;
         params.Init();
-        params.mUnk_10 += FX32_CONST(0.5);
+        params.mDepthOffset += FX32_CONST(0.5);
         if (mHasCastTime) {
             params.mId        = 253;
             cVecFx32 position = character->GetPosition();
@@ -687,8 +687,8 @@ bool cSkillObject::StartCast() {
     cVecFx32 position;
     EffectParams params;
     params.Init();
-    params.mId     = 3;
-    params.mUnk_0C = FX32_CONST(0.4);
+    params.mId    = 3;
+    params.mScale = FX32_CONST(0.4);
     if (mTargetType == 0) {
         for (u8 i = 0; i < mPointCount; ++i) {
             position        = mPositions[i];
@@ -731,7 +731,7 @@ bool cSkillObject::StartCast() {
         EffectParams params;
         params.Init();
         params.mId = 24;
-        params.mUnk_10 += FX32_CONST(0.5);
+        params.mDepthOffset += FX32_CONST(0.5);
         cVecFx32 position = character->GetPosition();
         if (character->GetAppearance().mKind == 1 && job != 75 && job != 81 && job != 125) {
             position.y += character->mFloatHeight;
@@ -935,7 +935,7 @@ bool cSkillObject::UpdateMovement() {
         next.y                   = ground.mHeight + FX32_ONE / 128;
         character->mGroundHeight = ground.mHeight;
     }
-    character->vfunc_14(next);
+    character->MoveTo(next);
     if (mSkillId == 129 && mMoveFrames % 5 == 0) {
         character->SetDirection(character->mDirection + 0x8000);
     }

@@ -340,7 +340,7 @@ namespace ItemShopSell {
             map[i] = i + tile;
         }
         if (!mItemBuffer.mData) {
-            mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+            mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
             mItemMessage.SetData(mItemBuffer.mData);
             mItemMessage.SetMessage(0);
             mItemMessage.mLineSpacing = 4;
@@ -1510,7 +1510,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mUnk_EAC = 0;
         }
         mItemBuffer.Free();
-        mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
     }
@@ -1528,7 +1528,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mUnk_EAC = 0;
         }
         mItemBuffer.Free();
-        mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
     }
@@ -1546,7 +1546,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mUnk_EAC = 0;
         }
         mItemBuffer.Free();
-        mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
     }

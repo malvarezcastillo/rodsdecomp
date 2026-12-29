@@ -51,7 +51,7 @@ public:
     void Init(u32 start, u32 size, u32 mode);
     virtual u32 GetCharOffset(u32 base) const;
     virtual u32 GetScreenOffset(u32 base) const;
-    virtual bool vfunc_10() const;
+    virtual bool IsBg0As3D() const;
     bool ReserveScreen(cNtrBgScrVrmBlk *block, u32 offset);
     bool AllocateScreen(cNtrBgScrVrmBlk *block, u8 layer, u16 firstRow, u16 endRow, u32 size, u32 color, u32 charBase,
                         u32 screenBase);
@@ -69,15 +69,15 @@ public:
     /* 38 */ u32 mBank;
     /* 3C */ u32 mCharBase;
     /* 40 */ u32 mScreenBase;
-    /* 44 */ bool mUnk_44;
+    /* 44 */ bool mBg0As3D;
     /* 48 */
 
     cNtrBgVrmMngrA();
-    void Init(u32 bank, u32 mode, bool arg);
-    void Init(u32 bank, u32 mode, bool arg, u32 charBase, u32 screenBase);
+    void Init(u32 bank, u32 mode, bool bg0As3D);
+    void Init(u32 bank, u32 mode, bool bg0As3D, u32 charBase, u32 screenBase);
     virtual u32 GetCharOffset(u32 base) const;
     virtual u32 GetScreenOffset(u32 base) const;
-    virtual bool vfunc_10() const;
+    virtual bool IsBg0As3D() const;
 };
 
 class cNtrBgVrmMngrB : public cNtrBgVrmMngr {

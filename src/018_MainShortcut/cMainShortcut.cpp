@@ -235,7 +235,7 @@ void cMainShortcut::vfunc_10() {
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_skill_sub.msg", 0));
+        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill_sub.msg", 0));
         mSkillMessage.SetData(mSkillBuffer.mData);
         mSkillMessage.SetMessage(0);
         mUnk_304 = 0;
@@ -243,7 +243,7 @@ void cMainShortcut::vfunc_10() {
         mSkillMessage.mLineSpacing = 4;
     }
     if (!mItemBuffer.mData) {
-        mItemBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
         mUnk_304 = 0;

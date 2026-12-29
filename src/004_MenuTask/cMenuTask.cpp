@@ -189,17 +189,17 @@ void cMenuTask::vfunc_18() {
         for (s32 i = 0; i < 3; ++i) {
             cCharacter *character = data_020ddb08->GetCharacter(i + 29);
             if (character != NULL) {
-                character->vfunc_30();
+                character->Draw();
                 u8 effect = character->mEffectId;
                 if (effect != 0xFF) {
-                    EffectManager::GetInstance()->GetEffect(effect)->vfunc_30();
+                    EffectManager::GetInstance()->GetEffect(effect)->Draw();
                 }
             }
         }
         for (s32 i = 0; i < 4; ++i) {
             cBase3DObject *effect = EffectManager::GetInstance()->GetEffect(i + 60);
             if (effect != NULL) {
-                effect->vfunc_30();
+                effect->Draw();
             }
         }
         Renderer::GetInstance()->Draw();

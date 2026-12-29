@@ -25,6 +25,6 @@ public:
     virtual const cVecFx32 &GetPosition() const;
     virtual void SetScale(const cVecFx32 &scale);
     virtual bool Update(fx32 elapsed);
-    virtual void vfunc_30();
+    virtual void Draw();
     void UploadTexture(bool beginEnd);
 };

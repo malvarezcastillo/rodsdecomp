@@ -35,7 +35,7 @@ cDisplayDirect::~cDisplayDirect() {}
 cDisplayCellAnim::cDisplayCellAnim() :
     cDisplayObject(Cell),
     mScale(FX32_ONE),
-    mUnk_44(FX32_ONE) {
+    mMovementScale(FX32_ONE) {
     mAnimation     = NULL;
     mColor         = GX_RGB(31, 31, 31);
     mAlpha         = 31;
@@ -56,8 +56,8 @@ cVecFx32 &cDisplayCellAnim::GetScale() {
 const cVecFx32 &cDisplayCellAnim::GetScale() const {
     return mScale;
 }
-cVecFx32 &cDisplayCellAnim::vfunc_30() {
-    return mUnk_44;
+cVecFx32 &cDisplayCellAnim::GetMovementScale() {
+    return mMovementScale;
 }
 
 bool cDisplayCellAnim::IsTranslucent() const {

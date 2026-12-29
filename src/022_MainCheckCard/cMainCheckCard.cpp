@@ -229,13 +229,13 @@ void cMainCheckCard::vfunc_10() {
         map[i] = i + tile;
     }
     if (!mCardBuffer.mData) {
-        mCardBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
+        mCardBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
         mCardMessage.SetData(mCardBuffer.mData);
         mCardMessage.SetMessage(0);
         mCardMessage.mLineSpacing = 4;
     }
     if (!mEquipmentBuffer.mData) {
-        mEquipmentBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+        mEquipmentBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
         mEquipmentMessage.SetData(mEquipmentBuffer.mData);
         mEquipmentMessage.SetMessage(0);
         mEquipmentMessage.mLineSpacing = 4;

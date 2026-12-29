@@ -265,7 +265,7 @@ int cTitle::vfunc_10() {
     MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, 480);
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -281,15 +281,15 @@ int cTitle::vfunc_10() {
     if (data_020ddb30->mFlags->Test(4000)) {
         data_020ddb30->mFlags->Clear(4000);
         {
-            cNcl palette(mBackgrounds.vfunc_38(6));
+            cNcl palette(mBackgrounds.GetColors(6));
             s32 size = palette.GetSize();
             MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mMainPalette.GetAddress(), size);
-            cNcg chars(mBackgrounds.vfunc_34(6));
+            cNcg chars(mBackgrounds.GetTiles(6));
             size = chars.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mMainChars, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mMainChars.GetAddress(), size);
-            cNsc map(mBackgrounds.vfunc_30(6));
+            cNsc map(mBackgrounds.GetScreen(6));
             CopyBgScreen(map, mMainBg3, mMainChars, mMainPalette, 3);
             MenuCharacters objChars;
             MenuPalette objPalette;
@@ -314,15 +314,15 @@ int cTitle::vfunc_10() {
             mButtons[2].SetSequence(4, true);
         }
         {
-            cNcl palette(mBackgrounds.vfunc_38(5));
+            cNcl palette(mBackgrounds.GetColors(5));
             s32 size = palette.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-            cNcg chars(mBackgrounds.vfunc_34(5));
+            cNcg chars(mBackgrounds.GetTiles(5));
             size = chars.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-            cNsc map(mBackgrounds.vfunc_30(5));
+            cNsc map(mBackgrounds.GetScreen(5));
             CopyBgScreen(map, mSubBg3, mSubChars, mSubPalette, 3);
             MenuCharacters objChars;
             MenuPalette objPalette;
@@ -424,7 +424,7 @@ int cTitle::ShowCardError() {
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -487,27 +487,27 @@ void cTitle::vfunc_14() {
             MI_CpuClear8(G2_GetBG3CharPtr(), 32 * 32 * 64);
             *(u16 *) HW_BG_PLTT = GX_RGB(31, 31, 31);
             {
-                cNcl palette(mBackgrounds.vfunc_38(2));
+                cNcl palette(mBackgrounds.GetColors(2));
                 s32 size = palette.GetSize();
                 MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, size);
                 MI_CpuCopyFast(palette.GetColors(), mMainPalette.GetAddress(), size);
-                cNcg chars(mBackgrounds.vfunc_34(2));
+                cNcg chars(mBackgrounds.GetTiles(2));
                 size = chars.GetSize();
                 MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mMainChars, 8, size);
                 MI_CpuCopyFast(chars.GetTiles(), mMainChars.GetAddress(), size);
-                cNsc map(mBackgrounds.vfunc_30(2));
+                cNsc map(mBackgrounds.GetScreen(2));
                 CopyBgScreen(map, mMainBg3, mMainChars, mMainPalette, 3);
             }
             {
-                cNcl palette(mBackgrounds.vfunc_38(3));
+                cNcl palette(mBackgrounds.GetColors(3));
                 s32 size = palette.GetSize();
                 MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
                 MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-                cNcg chars(mBackgrounds.vfunc_34(3));
+                cNcg chars(mBackgrounds.GetTiles(3));
                 size = chars.GetSize();
                 MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
                 MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-                cNsc map(mBackgrounds.vfunc_30(3));
+                cNsc map(mBackgrounds.GetScreen(3));
                 CopyBgScreen(map, mSubBg3, mSubChars, mSubPalette, 3);
             }
             G2_SetBG3Offset(0, 0);
@@ -542,27 +542,27 @@ void cTitle::vfunc_14() {
             }
             break;
         case 0x0: {
-            cNcl palette(mBackgrounds.vfunc_38(1));
+            cNcl palette(mBackgrounds.GetColors(1));
             s32 size = palette.GetSize();
             MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mMainPalette.GetAddress(), size);
-            cNcg chars(mBackgrounds.vfunc_34(1));
+            cNcg chars(mBackgrounds.GetTiles(1));
             size = chars.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mMainChars, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mMainChars.GetAddress(), size);
-            cNsc map(mBackgrounds.vfunc_30(1));
+            cNsc map(mBackgrounds.GetScreen(1));
             CopyBgScreen(map, mMainBg3, mMainChars, mMainPalette, 3);
         }
             {
-                cNcl palette(mBackgrounds.vfunc_38(0));
+                cNcl palette(mBackgrounds.GetColors(0));
                 s32 size = palette.GetSize();
                 MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
                 MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-                cNcg chars(mBackgrounds.vfunc_34(0));
+                cNcg chars(mBackgrounds.GetTiles(0));
                 size = chars.GetSize();
                 MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
                 MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-                cNsc map(mBackgrounds.vfunc_30(0));
+                cNsc map(mBackgrounds.GetScreen(0));
                 CopyBgScreen(map, mSubBg3, mSubChars, mSubPalette, 3);
             }
             G2_SetBG3Offset(0, 0);
@@ -602,15 +602,15 @@ void cTitle::vfunc_14() {
                 data_020ddbd8->SetBgmVolume(127, 60);
             }
             {
-                cNcl palette(mBackgrounds.vfunc_38(4));
+                cNcl palette(mBackgrounds.GetColors(4));
                 s32 size = palette.GetSize();
                 MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, size);
                 MI_CpuCopyFast(palette.GetColors(), mMainPalette.GetAddress(), size);
-                cNcg chars(mBackgrounds.vfunc_34(4));
+                cNcg chars(mBackgrounds.GetTiles(4));
                 size = chars.GetSize();
                 MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mMainChars, 8, size);
                 MI_CpuCopyFast(chars.GetTiles(), mMainChars.GetAddress(), size);
-                cNsc map(mBackgrounds.vfunc_30(4));
+                cNsc map(mBackgrounds.GetScreen(4));
                 CopyBgScreen(map, mMainBg3, mMainChars, mMainPalette, 3);
             }
             if (data_020ddb30->mLanguage == 1) {
@@ -619,15 +619,15 @@ void cTitle::vfunc_14() {
                 *(u16 *) HW_DB_BG_PLTT = GX_RGB(31, 31, 31);
                 G2_SetBlendAlpha(0, 15, 0, 15);
             } else {
-                cNcl palette(mBackgrounds.vfunc_38(7));
+                cNcl palette(mBackgrounds.GetColors(7));
                 s32 size = palette.GetSize();
                 MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
                 MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-                cNcg chars(mBackgrounds.vfunc_34(7));
+                cNcg chars(mBackgrounds.GetTiles(7));
                 size = chars.GetSize();
                 MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
                 MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-                cNsc map(mBackgrounds.vfunc_30(7));
+                cNsc map(mBackgrounds.GetScreen(7));
                 CopyBgScreen(map, mSubBg3, mSubChars, mSubPalette, 3);
             }
             GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_64K);
@@ -667,15 +667,15 @@ void cTitle::vfunc_14() {
             }
             break;
         case 0x20: {
-            cNcl palette(mBackgrounds.vfunc_38(6));
+            cNcl palette(mBackgrounds.GetColors(6));
             s32 size = palette.GetSize();
             MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mMainPalette.GetAddress(), size);
-            cNcg chars(mBackgrounds.vfunc_34(6));
+            cNcg chars(mBackgrounds.GetTiles(6));
             size = chars.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mMainChars, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mMainChars.GetAddress(), size);
-            cNsc map(mBackgrounds.vfunc_30(6));
+            cNsc map(mBackgrounds.GetScreen(6));
             CopyBgScreen(map, mMainBg3, mMainChars, mMainPalette, 3);
             MenuCharacters objChars;
             MenuPalette objPalette;
@@ -741,15 +741,15 @@ void cTitle::vfunc_14() {
                         mSubAnimation.SetSequence(1, true);
                     }
                     {
-                        cNcl palette(mBackgrounds.vfunc_38(5));
+                        cNcl palette(mBackgrounds.GetColors(5));
                         s32 size = palette.GetSize();
                         MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
                         MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-                        cNcg chars(mBackgrounds.vfunc_34(5));
+                        cNcg chars(mBackgrounds.GetTiles(5));
                         size = chars.GetSize();
                         MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
                         MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-                        cNsc map(mBackgrounds.vfunc_30(5));
+                        cNsc map(mBackgrounds.GetScreen(5));
                         CopyBgScreen(map, mSubBg3, mSubChars, mSubPalette, 3);
                     }
                     G2S_SetBlendAlpha(0, 15, 0, 15);
@@ -789,15 +789,15 @@ void cTitle::vfunc_14() {
             mSubAnimation.Tick(FX32_ONE);
             if (!FadeManager::GetInstance()->mFading) {
                 if (data_020ddb30->mLanguage != 1) {
-                    cNcl palette(mBackgrounds.vfunc_38(5));
+                    cNcl palette(mBackgrounds.GetColors(5));
                     s32 size = palette.GetSize();
                     MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
                     MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
-                    cNcg chars(mBackgrounds.vfunc_34(5));
+                    cNcg chars(mBackgrounds.GetTiles(5));
                     size = chars.GetSize();
                     MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars, 8, size);
                     MI_CpuCopyFast(chars.GetTiles(), mSubChars.GetAddress(), size);
-                    cNsc map(mBackgrounds.vfunc_30(5));
+                    cNsc map(mBackgrounds.GetScreen(5));
                     CopyBgScreen(map, mSubBg3, mSubChars, mSubPalette, 3);
                     FadeManager::GetInstance()->FadeIn(false, true, 15);
                 }
