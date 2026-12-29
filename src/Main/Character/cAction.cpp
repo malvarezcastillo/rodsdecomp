@@ -2880,6 +2880,7 @@ static inline void FreePartEffect(cAction::PartState &part) {
 }
 
 void cAction::UpdatePart(fx32 elapsed) {
+    bool right;
     cVecFx32 bob;
     u32 angle       = (u16) ((mPart.mAngle << 16) / 360);
     bob.x           = FX_MulInline(FX_CosIdx((u16) angle), FX32_CONST(0.02));
@@ -2946,7 +2947,7 @@ void cAction::UpdatePart(fx32 elapsed) {
             }
             break;
         case 4: {
-            bool right = this->SetPartDirection(parent->mDirection);
+            right = this->SetPartDirection(parent->mDirection);
             switch (mPart.mStep) {
                 case 0:
                     if (mPart.mTimer > FX32_CONST(24)) {
@@ -2967,7 +2968,7 @@ void cAction::UpdatePart(fx32 elapsed) {
             break;
         }
         case 5: {
-            bool right = this->SetPartDirection(parent->mDirection);
+            right = this->SetPartDirection(parent->mDirection);
             switch (mPart.mStep) {
                 case 0: {
                     EffectParams params;
@@ -3053,7 +3054,7 @@ void cAction::UpdatePart(fx32 elapsed) {
             break;
         }
         case 6: {
-            bool right = this->SetPartDirection(parent->mDirection);
+            right = this->SetPartDirection(parent->mDirection);
             switch (mPart.mStep) {
                 case 0:
                     if (right) {
