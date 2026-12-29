@@ -74,7 +74,7 @@ static inline fx32 LengthXZ(fx32 x, fx32 z) {
 static inline fx32 WallEdgeCross(fx32 ax, fx32 ay, fx32 bx, fx32 by, fx32 along, fx32 height) {
     fx32 dx = bx - ax;
     fx32 dy = by - ay;
-    CP_SetSqrt64((s64) dy * dy + (s64) dx * dx);
+    CP_SetSqrt64((s64) dx * dx + (s64) dy * dy);
     fx32 cross = FX_MUL(dx, height - ay) - FX_MUL(dy, along - ax);
     return cross;
 }
@@ -108,9 +108,9 @@ bool cApfBin::ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 
             PlaneData plane;
             this->GetPlane(&plane, wall.mPlane);
             // Work in the wall plane, measuring distance along the normal and along the wall.
-            fx32 distance      = wall.mDistance;
             fx32 nx            = plane.mNormal->x;
             fx32 nz            = plane.mNormal->z;
+            fx32 distance      = wall.mDistance;
             fx32 endX          = x + movement.x;
             fx32 endZ          = z + movement.z;
             fx32 endDistance   = FX_MUL(endX, nx) + FX_MUL(endZ, nz) - distance;
@@ -142,39 +142,57 @@ bool cApfBin::ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 
             if (bottom >= minY) {
                 if (bx - ax < 0) {
                     fx32 cross = WallEdgeCross(ax, ay, bx, by, along, bottom + radius);
-                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
-                        continue;
+                    if (cross < 0) {
+                        fx32 length = CP_GetSqrtResult32();
+                        if (-cross >= FX_MUL(length, radius)) {
+                            continue;
+                        }
                     }
                 }
                 if (cx - bx < 0) {
                     fx32 cross = WallEdgeCross(bx, by, cx, cy, along, bottom + radius);
-                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
-                        continue;
+                    if (cross < 0) {
+                        fx32 length = CP_GetSqrtResult32();
+                        if (-cross >= FX_MUL(length, radius)) {
+                            continue;
+                        }
                     }
                 }
                 if (ax - cx < 0) {
                     fx32 cross = WallEdgeCross(cx, cy, ax, ay, along, bottom + radius);
-                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
-                        continue;
+                    if (cross < 0) {
+                        fx32 length = CP_GetSqrtResult32();
+                        if (-cross >= FX_MUL(length, radius)) {
+                            continue;
+                        }
                     }
                 }
             } else if (top <= maxY) {
                 if (bx - ax > 0) {
                     fx32 cross = WallEdgeCross(ax, ay, bx, by, along, top - radius);
-                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
-                        continue;
+                    if (cross < 0) {
+                        fx32 length = CP_GetSqrtResult32();
+                        if (-cross >= FX_MUL(length, radius)) {
+                            continue;
+                        }
                     }
                 }
                 if (cx - bx > 0) {
                     fx32 cross = WallEdgeCross(bx, by, cx, cy, along, top - radius);
-                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
-                        continue;
+                    if (cross < 0) {
+                        fx32 length = CP_GetSqrtResult32();
+                        if (-cross >= FX_MUL(length, radius)) {
+                            continue;
+                        }
                     }
                 }
                 if (ax - cx > 0) {
                     fx32 cross = WallEdgeCross(cx, cy, ax, ay, along, top - radius);
-                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
-                        continue;
+                    if (cross < 0) {
+                        fx32 length = CP_GetSqrtResult32();
+                        if (-cross >= FX_MUL(length, radius)) {
+                            continue;
+                        }
                     }
                 }
             }
@@ -184,7 +202,7 @@ bool cApfBin::ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 
                 normal = radius;
             } else if (along < min) {
                 fx32 diff   = min - along;
-                s64 squared = (s64) endDistance * endDistance + (s64) diff * diff;
+                s64 squared = (s64) diff * diff + (s64) endDistance * endDistance;
                 if (squared > radiusSq) {
                     continue;
                 }
@@ -194,7 +212,7 @@ bool cApfBin::ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 
                 normal      = FX_MUL32x64C(endDistance, scale);
             } else {
                 fx32 diff   = along - max;
-                s64 squared = (s64) endDistance * endDistance + (s64) diff * diff;
+                s64 squared = (s64) diff * diff + (s64) endDistance * endDistance;
                 if (squared > radiusSq) {
                     continue;
                 }
