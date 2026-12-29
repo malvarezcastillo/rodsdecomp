@@ -22,7 +22,8 @@ public:
     /* 0D9C */ cMessage mJobMessage;
     /* 0DC4 */ u8 mUnk_DC4[0xC];
     /* 0DD0 */ cMessage mMenuMessage;
-    /* 0DF8 */ u8 mUnk_DF8[0x9C];
+    /* 0DF8 */ u8 mUnk_DF8[0x9B];
+    /* 0E93 */ u8 mUnk_E93;
     /* 0E94 */ u16 mItemId;
     /* 0E96 */ u8 mUnk_E96[6];
     /* 0E9C */ s32 mUnk_E9C;
@@ -121,6 +122,8 @@ public:
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void func_02061f24(s32 arg);
     s32 GetTownIndex(s32 mapType);
+    void func_02061d24(u8 value);
+    u8 func_02061d30();
     void SetMenuMessage(s32 id);
     void SetButtonState(u8 index, u8 enabled, u8 pressed);
     s32 GetButtonState(u8 index);

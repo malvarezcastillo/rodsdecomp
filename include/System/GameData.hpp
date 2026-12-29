@@ -23,7 +23,8 @@ struct GameData {
     /* 38 */ s8 mMapType;
     /* 39 */ u8 mMapNo;
     /* 3A */ u8 mUnk_3A;
-    /* 3B */ u8 mUnk_3B[0x29];
+    /* 3B */ u8 mUnk_3B[5];
+    /* 40 */ VecFx32 mPartyPositions[3];
     /* 64 */ char mScript[64];
     /* A4 */ u8 mUnk_A4[0x40];
     /* E4 */ CFlag *mUnk_E4;
@@ -72,6 +73,7 @@ struct GameData {
     s32 func_0207423c();
     bool func_02074c38();
     void func_02076038(s32 value, s32 arg);
+    void SavePartyPositions();
     void RestoreConditions(u8 id);
     void func_02074c2c(u8 value);
     u8 func_02074c38();

@@ -16,6 +16,10 @@ public:
     /* 304 */ u8 mUnk_304[0xC];
     /* 310 */ s32 mUnk_310;
     /* 164 */ u8 mUnk_164[0x1B0];
+    /* 164 */ u8 mUnk_164[0x1C];
+    /* 180 */ CharacterAppearance mAppearance;
+    /* 1A8 */ s32 mUnk_1A8;
+    /* 1AC */ u8 mUnk_1AC[0x168];
     /* 314 */ u8 mEffectId;
     /* 315 */ u8 mUnk_315[0x8F];
     /* 3A4 */ s32 mUnk_3A4;
@@ -71,4 +75,7 @@ public:
         mFlags &= ~flag;
     }
     bool func_0204be30(s32 arg, fx32 rate);
+    /* 3AC */ u8 mUnk_3AC[0xD8];
+    /* 484 */ char mName[32];
+    /* 4A4 ... */
 };

@@ -71,4 +71,13 @@ private:
 
     inline void Lock();
     inline void Finish();
+    /* 00 */ u8 mUnk_00[8];
+    /* 08 */ s32 mOperation;
+    /* 0C */ u8 mUnk_0C[0xC];
+    /* 18 */ s32 mResult;
+    /* 1C ... */
+
+    static SaveManager *GetInstance();
+    void Update();
+    void Start(s32 operation);
 };
