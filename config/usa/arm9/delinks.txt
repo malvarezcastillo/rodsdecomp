@@ -1424,6 +1424,10 @@ src/Main/Skill/SkillEffect.cpp:
     complete
     .text       start:0x020a2cd4 end:0x020a2e50
 
+src/Main/Skill/SkillHit.cpp:
+    complete
+    .text       start:0x020a2e50 end:0x020a2f74
+
 src/Main/Quest/cQuestInfo.cpp:
     complete
     .text       start:0x020a2f74 end:0x020a32cc

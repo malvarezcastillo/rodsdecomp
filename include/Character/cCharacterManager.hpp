@@ -40,6 +40,7 @@ public:
         return slot != 0xFF ? mCharacters[slot] : NULL;
     }
 
+    s32 func_02050a38(u8 target, u8 source, u16 arg, s32 arg4, s32 arg5);
     void RemovePartyMember(u8 slot);
     void func_020559c8(u8 slot);
     void func_02057260(s32 arg);
