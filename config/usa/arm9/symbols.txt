@@ -6296,7 +6296,7 @@ _ZTV9cResource kind:data(any) addr:0x020c1f30
 _ZTV16cResourceManager kind:data(any) addr:0x020c1f4c
 sScale kind:data(any) addr:0x020c1f78 local
 _ZTV18cDisplayCellAnimEx kind:data(any) addr:0x020c1f84
-data_020c1fc0 kind:data(any) addr:0x020c1fc0
+sObject kind:data(any) addr:0x020c1fc0 local
 _ZTI17cDisplayRenderObj kind:data(any) addr:0x020c1fc4
 _ZTI14cDisplayDirect kind:data(any) addr:0x020c1fd0
 _ZTS14cDisplayDirect kind:data(any) addr:0x020c1fdc

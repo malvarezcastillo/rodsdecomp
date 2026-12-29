@@ -135,11 +135,11 @@ static void ApplyMaterial(NNSG3dRS *state) {
     GXRgb color = sObject->mColor;
     if (color != GX_RGB(31, 31, 31)) {
         u32 diffuse = material->prmMatColor0;
-        u32 tinted  = (diffuse & ~0x7fff) | 0x8000;
         int r       = (int) (diffuse & GX_RGB_R_MASK) * (color & GX_RGB_R_MASK) / 31;
+        u32 tinted  = (diffuse & ~0x7fff) | 0x8000 | r;
         int g       = (int) ((diffuse & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT) * ((color & GX_RGB_G_MASK) >> GX_RGB_G_SHIFT) / 31;
         int b       = (int) ((diffuse & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT) * ((color & GX_RGB_B_MASK) >> GX_RGB_B_SHIFT) / 31;
-        material->prmMatColor0 = tinted | (r | g << GX_RGB_G_SHIFT) | b << GX_RGB_B_SHIFT;
+        material->prmMatColor0 = tinted | g << GX_RGB_G_SHIFT | b << GX_RGB_B_SHIFT;
     }
 }
 
