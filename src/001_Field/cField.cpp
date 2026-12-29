@@ -855,11 +855,11 @@ void cField::ChangeMap() {
     }
     u8 previous;
     int leader;
-    GameData *game                = GetGameData();
+    GameData &game                = *data_020ddb30;
     FieldController *field        = data_020ddbbc;
     cCharacterManager *characters = data_020ddb08;
     u8 oldCategory                = gMapCategories[field->mPreviousMapType];
-    u8 category                   = gMapCategories[(u8) game->mMapType];
+    u8 category                   = gMapCategories[(u8) game.mMapType];
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 10 &&
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mUnk_26) {
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02155974();
@@ -885,9 +885,9 @@ void cField::ChangeMap() {
         CMapScript::GetInstance()->func_0206506c();
     }
     if (oldCategory != category) {
-        characters->func_02054b28(game->mPartyIds[0], 0, true);
-        characters->func_02054b28(game->mPartyIds[1], 1, true);
-        characters->func_02054b28(game->mPartyIds[2], 2, true);
+        characters->func_02054b28(game.mPartyIds[0], 0, true);
+        characters->func_02054b28(game.mPartyIds[1], 1, true);
+        characters->func_02054b28(game.mPartyIds[2], 2, true);
         if (previous != MenuManager::GetInstance()->mTownIcons && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
             static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ReloadIcons();
         }
@@ -897,7 +897,7 @@ void cField::ChangeMap() {
         SetFieldPosition(field, position);
         field->mDefaultPosition = false;
     }
-    game->UpdateDay();
+    game.UpdateDay();
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 10 &&
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mUnk_40) {
         if (MenuManager::GetInstance()->mUnk_EDA[1]) {
@@ -910,7 +910,7 @@ void cField::ChangeMap() {
             lua.RunFile("/script/town_menu/game_over.lbn");
             lua.Close();
         }
-        game->mFlags->Clear(0xFB0);
+        game.mFlags->Clear(0xFB0);
         cVecFx32 position(CMapScript::GetInstance()->mPositions[0]);
         SetFieldPosition(field, position);
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02155bf0();
@@ -918,9 +918,9 @@ void cField::ChangeMap() {
         characters->func_020559a4(0);
         characters->func_020559a4(1);
         characters->func_020559a4(2);
-        characters->func_02054b28(game->mPartyIds[0], 0, true);
-        characters->func_02054b28(game->mPartyIds[1], 1, true);
-        characters->func_02054b28(game->mPartyIds[2], 2, true);
+        characters->func_02054b28(game.mPartyIds[0], 0, true);
+        characters->func_02054b28(game.mPartyIds[1], 1, true);
+        characters->func_02054b28(game.mPartyIds[2], 2, true);
     }
     {
         cVecFx32 position(GetFieldPosition(field));
@@ -971,31 +971,34 @@ void cField::ChangeMap() {
     }
     {
         cVecFx32 target;
-        u16 id                 = GetLocalId();
+        u16 id = 0;
+        if (Multiplayer::GetInstance()) {
+            id = Multiplayer::GetInstance()->GetLocalId();
+        }
         const cVecFx32 &offset = field->mOffset.mValue;
         cCharacter *camera     = characters->GetCharacter(id);
         target.Set(camera->GetPosition() + offset);
         CMapScript::GetInstance()->func_02064988(target);
-        game->mCamera.mTarget.Set(target);
+        game.mCamera.mTarget.Set(target);
         this->UpdateCamera();
-        if (strlen(game->mScript)) {
-            CAdvManager::GetInstance()->mScript->Start(game->mScript);
-            memset(game->mScript, 0, sizeof(game->mScript));
+        if (strlen(game.mScript)) {
+            CAdvManager::GetInstance()->mScript->Start(game.mScript);
+            memset(game.mScript, 0, sizeof(game.mScript));
         } else if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
             bool sub = MenuManager::GetInstance()->mUnk_1017;
             FadeManager::GetInstance()->FadeIn(true, sub, 8);
         }
-        PlayFieldBgm(game);
-        s8 type = game->mMapType;
+        PlayFieldBgm(&game);
+        s8 type = game.mMapType;
         if (type >= 67 && type <= 69) {
             cFieldMenuMap *map = static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
             memset(map->mMessages, 0, sizeof(map->mMessages));
             map->mFirstMessage = 0;
             map->mMessageCount = 0;
             map->mRedraw       = true;
-            s8 gimmick         = game->mGimmick;
+            s8 gimmick         = game.mGimmick;
             if (gimmick > 0 && gimmick < 8) {
-                if (!game->IsGimmickCleared()) {
+                if (!game.IsGimmickCleared()) {
                     static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(20, NULL, 0);
                     static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(21, NULL, 0);
                 }
@@ -1004,10 +1007,10 @@ void cField::ChangeMap() {
             }
         }
     }
-    game->func_02074c44();
-    game->mMode         = 3;
-    game->mChangingTask = false;
-    game->mUnk_1C       = 0;
+    game.func_02074c44();
+    game.mMode         = 3;
+    game.mChangingTask = false;
+    game.mUnk_1C       = 0;
 }
 
 void CreateField() {
