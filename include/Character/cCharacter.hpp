@@ -17,9 +17,12 @@ public:
     /* 1B2 */ u16 mDirection;
     /* 1B4 */ u8 mUnk_1B4[0x14];
     /* 1C8 */ VecFx32 mOffset;
-    /* 1D4 */ u8 mUnk_1D4[0x12C];
+    /* 1D4 */ u8 mUnk_1D4[0x118];
+    /* 2EC */ fx32 mGroundHeight;
+    /* 2F0 */ u8 mUnk_2F0[0x10];
     /* 300 */ fx32 mUnk_300;
-    /* 304 */ u8 mUnk_304[8];
+    /* 304 */ u8 mUnk_304[4];
+    /* 308 */ fx32 mUnk_308;
     /* 30C */ fx32 mEventMoveSpeedRate;
     /* 310 */ s32 mUnk_310;
     /* 314 */ u8 mEffectId;
@@ -34,7 +37,9 @@ public:
     /* 3CD */ u8 mStartAlpha;
     /* 3D0 */ fx32 mAlphaTime;
     /* 3D4 */ fx32 mAlphaDuration;
-    /* 3D8 */ u8 mUnk_3D8[0x34];
+    /* 3D8 */ u8 mUnk_3D8[0x20];
+    /* 3F8 */ fx32 mUnk_3F8;
+    /* 3FC */ u8 mUnk_3FC[0x10];
     /* 40C */ union {
         u32 mFlags;
         struct {
@@ -45,12 +50,15 @@ public:
             u32 mUnk_06 : 1;
             u32 mUnk_07 : 7;
             u32 mFixMotion : 1;
+            u32 : 3;
+            u32 mUnk_18 : 1;
         } mBits;
     };
     /* 410 */ u8 mUnk_410[0x40];
     /* 450 */ fx32 mUnk_450;
     /* 454 */ u8 mUnk_454[0xC];
-    /* 460 */ char mScriptFile[36];
+    /* 460 */ char mScriptFile[32];
+    /* 480 */ s32 mSkillId;
     /* 484 */ char mName[64];
     /* 4C4 */ u8 mUnk_4C4[0x24];
     /* 4E8 */ u8 mUnk_4E8[10][0x30];

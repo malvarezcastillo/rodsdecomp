@@ -31,14 +31,18 @@ public:
     /* 39 */ u8 mUnk_39;
     /* 3A */ u8 mUnk_3A[0x16];
     /* 50 */ u8 mFlags;
-    /* 51 ... */
+    /* 54 */ fx32 mLifetime;
+    /* 58 */ fx32 mTime;
+    /* 5C ... */
+
+    void SetLifetime(fx32 duration);
 };
 
 class EffectManager {
 public:
     static EffectManager *GetInstance();
     cEffect *GetEffect(u16 id);
-    u8 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg);
+    u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg);
     u16 func_0205b994(u16 id, EffectParams *params, u8 slot, const cVecFx32 &offset, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
     u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg, s32 type, u16 id);
     u16 func_0205bae0(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag, u8 type, u16 id);

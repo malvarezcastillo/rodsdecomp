@@ -428,12 +428,12 @@ void Multiplayer::ClearEvents() {
     }
 }
 
-void Multiplayer::func_02080f28(bool flag, u16 a, u16 b, u16 c, u16 id, u16 d) {
+void Multiplayer::func_02080f28(u8 caster, u16 a, u16 b, u16 c, u16 id, u16 d) {
     u8 index                 = mActionSequence % 4;
     mLastAction              = index;
     mActions[index].sequence = mActionSequence;
     mActions[index].type     = 0;
-    mActions[index].flag     = flag;
+    mActions[index].caster   = caster;
     mActions[index].id       = id;
     mActions[index].arg1     = a;
     mActions[index].arg2     = b;
@@ -449,12 +449,12 @@ void Multiplayer::func_02080f28(bool flag, u16 a, u16 b, u16 c, u16 id, u16 d) {
     }
 }
 
-void Multiplayer::func_02081008(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u16 d) {
+void Multiplayer::func_02081008(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, u16 d) {
     u8 index                     = mActionSequence % 4;
     mLastAction                  = index;
     mActions[index].sequence     = mActionSequence;
     mActions[index].type         = 1;
-    mActions[index].flag         = flag;
+    mActions[index].caster       = caster;
     mActions[index].id           = 255;
     mActions[index].arg1         = a;
     mActions[index].arg2         = b;
@@ -470,13 +470,13 @@ void Multiplayer::func_02081008(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u1
     }
 }
 
-void Multiplayer::func_020810e8(bool flag, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions) {
+void Multiplayer::func_020810e8(u8 caster, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions) {
     u8 i;
     u8 index                 = mActionSequence % 4;
     mLastAction              = index;
     mActions[index].sequence = mActionSequence;
     mActions[index].type     = 2;
-    mActions[index].flag     = flag;
+    mActions[index].caster   = caster;
     mActions[index].id       = 255;
     mActions[index].arg1     = a;
     mActions[index].arg2     = b;
@@ -495,12 +495,13 @@ void Multiplayer::func_020810e8(bool flag, u16 a, u16 b, u16 c, u8 count, const 
     }
 }
 
-void Multiplayer::func_0208120c(bool flag, u16 a, u16 b, u16 c, cVecFx32 first, cVecFx32 second, cVecFx32 third) {
+void Multiplayer::func_0208120c(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &first, const cVecFx32 &second,
+                                const cVecFx32 &third) {
     u8 index                     = mActionSequence % 4;
     mLastAction                  = index;
     mActions[index].sequence     = mActionSequence;
     mActions[index].type         = 3;
-    mActions[index].flag         = flag;
+    mActions[index].caster       = caster;
     mActions[index].id           = 255;
     mActions[index].arg1         = a;
     mActions[index].arg2         = b;
@@ -516,12 +517,12 @@ void Multiplayer::func_0208120c(bool flag, u16 a, u16 b, u16 c, cVecFx32 first, 
     }
 }
 
-void Multiplayer::func_020812e0(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, fx32 value) {
+void Multiplayer::func_020812e0(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, fx32 value) {
     u8 index                     = mActionSequence % 4;
     mLastAction                  = index;
     mActions[index].sequence     = mActionSequence;
     mActions[index].type         = 4;
-    mActions[index].flag         = flag;
+    mActions[index].caster       = caster;
     mActions[index].id           = 255;
     mActions[index].arg1         = a;
     mActions[index].arg2         = b;

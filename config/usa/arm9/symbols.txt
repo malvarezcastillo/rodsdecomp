@@ -2322,9 +2322,9 @@ _ZN5CFlag4TestEi kind:function(arm,size=0x30) addr:0x0204a884
 func_0204a8b4 kind:function(thumb,size=0x158) addr:0x0204a8b4
 _ZN4cMap13func_0204aa0cEb kind:function(thumb,size=0xfc) addr:0x0204aa0c
 _ZN4cMap9GetMotionEh kind:function(thumb,size=0xc) addr:0x0204ab08
-func_0204ab14 kind:function(thumb,size=0x98) addr:0x0204ab14
-func_0204abac kind:function(thumb,size=0x98) addr:0x0204abac
-func_0204ac44 kind:function(thumb,size=0x92) addr:0x0204ac44
+_ZNK4cMap9GetGroundEPN7cApfBin6GroundERK7VecFx32 kind:function(thumb,size=0x98) addr:0x0204ab14
+_ZNK4cMap9GetGroundEPN7cApfBin6GroundERK8Cylinder kind:function(thumb,size=0x98) addr:0x0204abac
+_ZNK4cMap15ResolveMovementEP7VecFx32RK8CylinderRKS0_ kind:function(thumb,size=0x92) addr:0x0204ac44
 func_0204acd8 kind:function(thumb,size=0x12a) addr:0x0204acd8
 func_0204ae04 kind:function(thumb,size=0xc) addr:0x0204ae04
 func_0204ae10 kind:function(thumb,size=0xc) addr:0x0204ae10
@@ -2544,7 +2544,7 @@ _ZN17cCharacterManager13func_02055cc8Eh kind:function(thumb,size=0x2d8) addr:0x0
 func_02055fa0 kind:function(thumb,size=0x24) addr:0x02055fa0
 func_02055fc4 kind:function(thumb,size=0x408) addr:0x02055fc4
 _ZN17cCharacterManager6AddExpEhibb kind:function(thumb,size=0x2e4) addr:0x020563cc
-func_020566b0 kind:function(thumb,size=0x114) addr:0x020566b0
+_ZN17cCharacterManager13func_020566b0EiiP11cChrAbility kind:function(thumb,size=0x114) addr:0x020566b0
 func_020567c4 kind:function(thumb,size=0x64) addr:0x020567c4
 _ZN17cCharacterManager9JobChangeEii kind:function(thumb,size=0x428) addr:0x02056828
 func_02056c50 kind:function(thumb,size=0x32) addr:0x02056c50
@@ -2746,7 +2746,7 @@ func_0205b61c kind:function(arm,size=0x4) addr:0x0205b61c
 func_0205b620 kind:function(arm,size=0x4) addr:0x0205b620
 func_0205b624 kind:function(arm,size=0x50) addr:0x0205b624
 func_0205b674 kind:function(arm,size=0x4) addr:0x0205b674
-func_0205b678 kind:function(arm,size=0x20) addr:0x0205b678
+_ZN7cEffect11SetLifetimeEi kind:function(arm,size=0x20) addr:0x0205b678
 func_0205b698 kind:function(arm,size=0x148) addr:0x0205b698
 func_0205b7e0 kind:function(arm,size=0x4) addr:0x0205b7e0
 func_0205b7e4 kind:function(thumb,size=0x3c) addr:0x0205b7e4
@@ -3815,11 +3815,11 @@ _ZN11Multiplayer12GetLastEventEv kind:function(arm,size=0x24) addr:0x02080e3c
 _ZN11Multiplayer16GetEventSequenceEv kind:function(arm,size=0x8) addr:0x02080e60
 _ZN11Multiplayer11RecordEventEjt kind:function(arm,size=0x68) addr:0x02080e68
 _ZN11Multiplayer11ClearEventsEv kind:function(arm,size=0x58) addr:0x02080ed0
-_ZN11Multiplayer13func_02080f28Ebttttt kind:function(arm,size=0xe0) addr:0x02080f28
-_ZN11Multiplayer13func_02081008Ebttt8cVecFx32t kind:function(arm,size=0xe0) addr:0x02081008
-_ZN11Multiplayer13func_020810e8EbttthPK8cVecFx32 kind:function(arm,size=0x124) addr:0x020810e8
-_ZN11Multiplayer13func_0208120cEbttt8cVecFx32S0_S0_ kind:function(arm,size=0xd4) addr:0x0208120c
-_ZN11Multiplayer13func_020812e0Ebttt8cVecFx32i kind:function(arm,size=0xe0) addr:0x020812e0
+_ZN11Multiplayer13func_02080f28Ehttttt kind:function(arm,size=0xe0) addr:0x02080f28
+_ZN11Multiplayer13func_02081008EhtttRK8cVecFx32t kind:function(arm,size=0xe0) addr:0x02081008
+_ZN11Multiplayer13func_020810e8EhttthPK8cVecFx32 kind:function(arm,size=0x124) addr:0x020810e8
+_ZN11Multiplayer13func_0208120cEhtttRK8cVecFx32S2_S2_ kind:function(arm,size=0xd4) addr:0x0208120c
+_ZN11Multiplayer13func_020812e0EhtttRK8cVecFx32i kind:function(arm,size=0xe0) addr:0x020812e0
 _ZN11Multiplayer13GetLastActionEv kind:function(arm,size=0x24) addr:0x020813c0
 _ZN11Multiplayer17GetActionSequenceEv kind:function(arm,size=0x8) addr:0x020813e4
 _ZN11Multiplayer12RecordActionEjh kind:function(arm,size=0x94) addr:0x020813ec
@@ -4658,45 +4658,45 @@ _ZN11SaveManager5EraseEv kind:function(thumb,size=0xc2) addr:0x02096a50
 _ZN11SaveManager4PollEv kind:function(thumb,size=0x4c) addr:0x02096b14
 _ZN11SaveManager10SetRegionsEPKNS_6RegionEi kind:function(thumb,size=0x3a) addr:0x02096b60
 _ZN11SaveManager5StartEi kind:function(thumb,size=0x50) addr:0x02096b9c
-func_02096bec kind:function(thumb,size=0x14) addr:0x02096bec
+_ZN11SkillEffectD1Ev kind:function(thumb,size=0x14) addr:0x02096bec
 _ZN12cSkillObjectC1Ev kind:function(thumb,size=0x70) addr:0x02096c00
 _ZN12cSkillObjectD1Ev kind:function(thumb,size=0x40) addr:0x02096c70
 _ZN12cSkillObjectD0Ev kind:function(thumb,size=0x48) addr:0x02096cb0
-func_02096cf8 kind:function(thumb,size=0xe4) addr:0x02096cf8
-_ZN12cSkillObject13func_02096ddcEv kind:function(thumb,size=0x5cc) addr:0x02096ddc
-_ZN12cSkillObject13func_020973a8Ev kind:function(thumb,size=0x188) addr:0x020973a8
+_ZN12cSkillObject5ResetEv kind:function(thumb,size=0xe4) addr:0x02096cf8
+_ZN12cSkillObject15UpdateTargetingEv kind:function(thumb,size=0x5cc) addr:0x02096ddc
+_ZN12cSkillObject6UpdateEv kind:function(thumb,size=0x188) addr:0x020973a8
 _ZN12cSkillObject5StartEshs kind:function(thumb,size=0xe8) addr:0x02097530
 _ZN12cSkillObject5StartEshssRK8cVecFx32 kind:function(thumb,size=0x28c) addr:0x02097618
 _ZN12cSkillObject5StartEshssPK8cVecFx32jtih kind:function(thumb,size=0x25c) addr:0x020978a4
 _ZN12cSkillObject4StopEv kind:function(thumb,size=0x104) addr:0x02097b00
-_ZN12cSkillObject13func_02097c04Eiib kind:function(thumb,size=0xa) addr:0x02097c04
+_ZN12cSkillObject11ApplyImpactEiib kind:function(thumb,size=0xa) addr:0x02097c04
 _ZN12cSkillObject13func_02097c10Ei kind:function(thumb,size=0xc) addr:0x02097c10
-func_02097c1c kind:function(thumb,size=0x1c0) addr:0x02097c1c
-func_02097ddc kind:function(thumb,size=0xe8) addr:0x02097ddc
-func_02097ec4 kind:function(thumb,size=0x4c) addr:0x02097ec4
-func_02097f10 kind:function(thumb,size=0x214) addr:0x02097f10
-func_02098124 kind:function(thumb,size=0x8c) addr:0x02098124
-func_020981b0 kind:function(thumb,size=0x134) addr:0x020981b0
-func_020982e4 kind:function(thumb,size=0x2d4) addr:0x020982e4
-func_020985b8 kind:function(thumb,size=0x30) addr:0x020985b8
-func_020985e8 kind:function(thumb,size=0x28) addr:0x020985e8
-func_02098610 kind:function(thumb,size=0x34) addr:0x02098610
-func_02098644 kind:function(thumb,size=0x20) addr:0x02098644
-func_02098664 kind:function(thumb,size=0x58) addr:0x02098664
-func_020986bc kind:function(thumb,size=0x3a) addr:0x020986bc
-func_020986f8 kind:function(thumb,size=0x26) addr:0x020986f8
-func_02098720 kind:function(thumb,size=0x34) addr:0x02098720
-func_02098754 kind:function(thumb,size=0x25c) addr:0x02098754
-func_020989b0 kind:function(thumb,size=0xc8) addr:0x020989b0
-func_02098a78 kind:function(thumb,size=0x1f4) addr:0x02098a78
-func_02098c6c kind:function(thumb,size=0x8c) addr:0x02098c6c
-func_02098cf8 kind:function(thumb,size=0x64) addr:0x02098cf8
-func_02098d5c kind:function(thumb,size=0x1c4) addr:0x02098d5c
-func_02098f20 kind:function(thumb,size=0xb4) addr:0x02098f20
-func_02098fd4 kind:function(thumb,size=0x168) addr:0x02098fd4
-func_0209913c kind:function(thumb,size=0xc4) addr:0x0209913c
-func_02099200 kind:function(thumb,size=0x90) addr:0x02099200
-func_02099290 kind:function(thumb,size=0x90) addr:0x02099290
+_ZN12cSkillObject13WaitForActionEv kind:function(thumb,size=0x1c0) addr:0x02097c1c
+_ZN12cSkillObject13func_02097ddcEv kind:function(thumb,size=0xe8) addr:0x02097ddc
+_ZN12cSkillObject13func_02097ec4Ev kind:function(thumb,size=0x4c) addr:0x02097ec4
+_ZN12cSkillObject13func_02097f10Ev kind:function(thumb,size=0x214) addr:0x02097f10
+_ZN12cSkillObject7ExecuteEv kind:function(thumb,size=0x8c) addr:0x02098124
+_ZN12cSkillObject13func_020981b0Ev kind:function(thumb,size=0x134) addr:0x020981b0
+_ZN12cSkillObject13func_020982e4Ev kind:function(thumb,size=0x2d4) addr:0x020982e4
+_ZN12cSkillObject11AddPositionERK8cVecFx32 kind:function(thumb,size=0x30) addr:0x020985b8
+_ZN12cSkillObject9AddEffectEh kind:function(thumb,size=0x28) addr:0x020985e8
+_ZN12cSkillObject12ClearEffectsEv kind:function(thumb,size=0x34) addr:0x02098610
+_ZN12cSkillObject12RemoveEffectEi kind:function(thumb,size=0x20) addr:0x02098644
+_ZN12cSkillObject11StartEffectEhRK8cVecFx32S2_h kind:function(thumb,size=0x58) addr:0x02098664
+_ZN12cSkillObject10StopEffectEi kind:function(thumb,size=0x3a) addr:0x020986bc
+_ZN12cSkillObject13StartMovementERK8cVecFx32hh kind:function(thumb,size=0x26) addr:0x020986f8
+_ZN12cSkillObject13func_02098720Ev kind:function(thumb,size=0x34) addr:0x02098720
+_ZN12cSkillObject10MoveCasterEsRK8cVecFx32 kind:function(thumb,size=0x25c) addr:0x02098754
+_ZN12cSkillObject10IsCanceledEv kind:function(thumb,size=0xc8) addr:0x020989b0
+_ZN12cSkillObject14UpdateMovementEv kind:function(thumb,size=0x1f4) addr:0x02098a78
+_ZN12cSkillObject13func_02098c6cEv kind:function(thumb,size=0x8c) addr:0x02098c6c
+_ZN12cSkillObject17UpdateCameraShakeEv kind:function(thumb,size=0x64) addr:0x02098cf8
+_ZN12cSkillObject13func_02098d5cEh kind:function(thumb,size=0x1c4) addr:0x02098d5c
+_ZN12cSkillObject13func_02098f20Eh kind:function(thumb,size=0xb4) addr:0x02098f20
+_ZN12cSkillObject13func_02098fd4Eh kind:function(thumb,size=0x168) addr:0x02098fd4
+_ZN12cSkillObject13func_0209913cEh kind:function(thumb,size=0xc4) addr:0x0209913c
+_ZN12cSkillObject13func_02099200Eh kind:function(thumb,size=0x90) addr:0x02099200
+_ZN12cSkillObject12SnapToGroundER8cVecFx32 kind:function(thumb,size=0x90) addr:0x02099290
 _ZN8SkillHitD1Ev kind:function(thumb,size=0x2) addr:0x02099320
 _ZN9SkillTrapD1Ev kind:function(thumb,size=0x2) addr:0x02099324
 _ZN12SkillManagerC1Ev kind:function(thumb,size=0x84) addr:0x02099328
@@ -4738,10 +4738,10 @@ _ZN12SkillManager11ShakeCameraEiii kind:function(thumb,size=0x20) addr:0x0209a0e
 _ZN12SkillManager6CanUseEihhbh kind:function(thumb,size=0x328) addr:0x0209a104
 _ZN12SkillManager13func_0209a42cEihh kind:function(thumb,size=0x8a) addr:0x0209a42c
 _ZN12SkillManager13func_0209a4b8Ei kind:function(thumb,size=0x34) addr:0x0209a4b8
-func_0209a4ec kind:function(thumb,size=0x2c) addr:0x0209a4ec
-func_0209a518 kind:function(thumb,size=0x48) addr:0x0209a518
-func_0209a560 kind:function(thumb,size=0x2a) addr:0x0209a560
-func_0209a58c kind:function(thumb,size=0x100) addr:0x0209a58c
+_ZN11SkillTargetC1Ev kind:function(thumb,size=0x2c) addr:0x0209a4ec
+_ZN11SkillTarget5StartEP12cSkillObjectsh kind:function(thumb,size=0x48) addr:0x0209a518
+_ZN11SkillTarget5ResetEv kind:function(thumb,size=0x2a) addr:0x0209a560
+_ZN11SkillTarget6UpdateEv kind:function(thumb,size=0x100) addr:0x0209a58c
 func_0209a68c kind:function(thumb,size=0x142) addr:0x0209a68c
 func_0209a7d0 kind:function(thumb,size=0x19c) addr:0x0209a7d0
 func_0209a96c kind:function(thumb,size=0x1ac) addr:0x0209a96c
@@ -4765,11 +4765,11 @@ func_0209c03c kind:function(thumb,size=0xc0) addr:0x0209c03c
 func_0209c0fc kind:function(thumb,size=0x74) addr:0x0209c0fc
 func_0209c170 kind:function(thumb,size=0xb8) addr:0x0209c170
 func_0209c228 kind:function(thumb,size=0x7c) addr:0x0209c228
-func_0209c2a4 kind:function(thumb,size=0x10) addr:0x0209c2a4
-func_0209c2b4 kind:function(thumb,size=0x4a) addr:0x0209c2b4
-func_0209c300 kind:function(thumb,size=0x24) addr:0x0209c300
-func_0209c324 kind:function(thumb,size=0x1d8) addr:0x0209c324
-func_0209c4fc kind:function(thumb,size=0x3a) addr:0x0209c4fc
+_ZN11SkillImpactC1Ev kind:function(thumb,size=0x10) addr:0x0209c2a4
+_ZN11SkillImpact5StartEP12cSkillObjectshs kind:function(thumb,size=0x4a) addr:0x0209c2b4
+_ZN11SkillImpact5ResetEv kind:function(thumb,size=0x24) addr:0x0209c300
+_ZN11SkillImpact5ApplyEiib kind:function(thumb,size=0x1d8) addr:0x0209c324
+_ZN11SkillImpact13func_0209c4fcEi kind:function(thumb,size=0x3a) addr:0x0209c4fc
 func_0209c538 kind:function(thumb,size=0xd4) addr:0x0209c538
 func_0209c60c kind:function(thumb,size=0x1dc) addr:0x0209c60c
 func_0209c7e8 kind:function(thumb,size=0x56) addr:0x0209c7e8
@@ -4790,10 +4790,10 @@ func_0209d4e8 kind:function(thumb,size=0x4e) addr:0x0209d4e8
 func_0209d538 kind:function(thumb,size=0x48) addr:0x0209d538
 func_0209d580 kind:function(thumb,size=0xd8) addr:0x0209d580
 func_0209d658 kind:function(thumb,size=0x2e) addr:0x0209d658
-func_0209d688 kind:function(thumb,size=0xe) addr:0x0209d688
-func_0209d698 kind:function(thumb,size=0x2e) addr:0x0209d698
-func_0209d6c8 kind:function(thumb,size=0xa) addr:0x0209d6c8
-func_0209d6d4 kind:function(thumb,size=0x4d4) addr:0x0209d6d4
+_ZN14SkillExecutionC1Ev kind:function(thumb,size=0xe) addr:0x0209d688
+_ZN14SkillExecution5StartEP12cSkillObjectshs kind:function(thumb,size=0x2e) addr:0x0209d698
+_ZN14SkillExecution5ResetEv kind:function(thumb,size=0xa) addr:0x0209d6c8
+_ZN14SkillExecution7ExecuteEv kind:function(thumb,size=0x4d4) addr:0x0209d6d4
 func_0209dba8 kind:function(thumb,size=0x238) addr:0x0209dba8
 func_0209dde0 kind:function(thumb,size=0x16c) addr:0x0209dde0
 func_0209df4c kind:function(thumb,size=0xcc) addr:0x0209df4c
@@ -5216,20 +5216,20 @@ func_020a8e90 kind:function(thumb,size=0x6c) addr:0x020a8e90
 func_020a8efc kind:function(thumb,size=0x88) addr:0x020a8efc
 func_020a8f84 kind:function(thumb,size=0xbc) addr:0x020a8f84
 func_020a9040 kind:function(thumb,size=0x40) addr:0x020a9040
-func_020a9080 kind:function(thumb,size=0x90) addr:0x020a9080
+_ZN7cAction13func_020a9080Ev kind:function(thumb,size=0x90) addr:0x020a9080
 func_020a9110 kind:function(thumb,size=0x7c) addr:0x020a9110
-func_020a918c kind:function(thumb,size=0x4e0) addr:0x020a918c
+_ZN7cAction13func_020a918cEiii kind:function(thumb,size=0x4e0) addr:0x020a918c
 func_020a966c kind:function(thumb,size=0x5c) addr:0x020a966c
 func_020a96c8 kind:function(thumb,size=0x10e4) addr:0x020a96c8
 .L_020aa786 kind:label(thumb) addr:0x020aa786
 func_020aa7ac kind:function(thumb,size=0x80) addr:0x020aa7ac
 func_020aa82c kind:function(thumb,size=0x38) addr:0x020aa82c
 _ZN7cAction8SetThinkEh kind:function(thumb,size=0x18) addr:0x020aa864
-func_020aa87c kind:function(thumb,size=0x14) addr:0x020aa87c
+_ZN7cAction13func_020aa87cEh kind:function(thumb,size=0x14) addr:0x020aa87c
 _ZN7cAction4MoveE8cVecFx32ibbb kind:function(thumb,size=0x170) addr:0x020aa890
 func_020aaa00 kind:function(thumb,size=0x7c) addr:0x020aaa00
 func_020aaa7c kind:function(thumb,size=0x24) addr:0x020aaa7c
-func_020aaaa0 kind:function(thumb,size=0xc) addr:0x020aaaa0
+_ZN7cAction13func_020aaaa0Eiib kind:function(thumb,size=0xc) addr:0x020aaaa0
 func_020aaaac kind:function(thumb,size=0x104) addr:0x020aaaac
 func_020aabb0 kind:function(thumb,size=0x58) addr:0x020aabb0
 func_020aac08 kind:function(thumb,size=0x5c) addr:0x020aac08
@@ -5259,7 +5259,7 @@ func_020aca14 kind:function(thumb,size=0x30a) addr:0x020aca14
 func_020acd20 kind:function(thumb,size=0x1d8) addr:0x020acd20
 func_020acef8 kind:function(thumb,size=0x11c) addr:0x020acef8
 func_020ad014 kind:function(thumb,size=0x170) addr:0x020ad014
-func_020ad184 kind:function(thumb,size=0x28) addr:0x020ad184
+_ZN7cAction13func_020ad184Ev kind:function(thumb,size=0x28) addr:0x020ad184
 func_020ad1ac kind:function(thumb,size=0x270) addr:0x020ad1ac
 func_020ad41c kind:function(thumb,size=0x38) addr:0x020ad41c
 func_020ad454 kind:function(thumb,size=0x8c) addr:0x020ad454
@@ -5953,13 +5953,13 @@ sConsumptionEffects kind:data(any) addr:0x020b9184 local
 sRefineData kind:data(any) addr:0x020b9208 local
 sEquipmentBonuses kind:data(any) addr:0x020b9298 local
 @113 kind:data(any) addr:0x020b9a6c local
-data_020b9a70 kind:data(any) addr:0x020b9a70
-data_020b9a78 kind:data(any) addr:0x020b9a78
-data_020b9a81 kind:data(any) addr:0x020b9a81
-data_020b9a8b kind:data(any) addr:0x020b9a8b
-data_020b9a9a kind:data(any) addr:0x020b9a9a
-data_020b9aae kind:data(any) addr:0x020b9aae
-sSpearAttack kind:data(any) addr:0x020b9adc local
+@14045 kind:data(any) addr:0x020b9a70 local
+@14012 kind:data(any) addr:0x020b9a78 local
+@14152 kind:data(any) addr:0x020b9a81 local
+@14021 kind:data(any) addr:0x020b9a8b local
+@14123 kind:data(any) addr:0x020b9a9a local
+@14076 kind:data(any) addr:0x020b9aae local
+sSpearAttack kind:data(any) addr:0x020b9ad8 local
 sAttackData kind:data(any) addr:0x020b9b34 local
 sAttack15 kind:data(any) addr:0x020b9b90 local
 sAttack20 kind:data(any) addr:0x020b9c40 local

@@ -17,8 +17,13 @@
 
 static SkillManager *sInstance;
 
-static const AttackData sSpearAttack = {0,   0, 448, -0x5555555, 0x5555555, 256, 0, 384, 0, 0,  0,  320,
-                                        384, 0, 0,   40,         0,         10,  0, 0x2, 0, 32, -64};
+// Group the unreferenced word before the spear attack with the record to keep it linked.
+// The code only refers to the attack at +4.
+static const struct {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ AttackData mAttack;
+    /* 5C */
+} sSpearAttack = {5, {0, 0, 448, -0x5555555, 0x5555555, 256, 0, 384, 0, 0, 0, 320, 384, 0, 0, 40, 0, 10, 0, 0x2, 0, 32, -64}};
 
 // Each pair holds the two sides of one attack. Declaration order preserves the original table layout.
 static const AttackData sAttack02[2] = {
@@ -164,13 +169,13 @@ void SkillManager::Init() {
 
 void SkillManager::func_02099480() {
     for (s32 i = 0; i < 32; ++i) {
-        mSkills[i].func_02096ddc();
+        mSkills[i].UpdateTargeting();
     }
 }
 
 void SkillManager::Update() {
     for (s32 i = 0; i < 32; ++i) {
-        mSkills[i].func_020973a8();
+        mSkills[i].Update();
     }
     UpdateTraps();
     if (mTimer) {
@@ -243,7 +248,7 @@ void SkillManager::UpdateHits() {
 }
 
 void SkillManager::func_02099880(s32 index, s32 target, s32 attack, bool flag) {
-    mSkills[index].func_02097c04(target, attack, flag);
+    mSkills[index].ApplyImpact(target, attack, flag);
 }
 
 void SkillManager::func_020998a0(s32 index, s32 arg) {
@@ -485,7 +490,7 @@ const AttackData *SkillManager::GetAttackData(u8 index, u8 caster) {
         s32 unit      = character->GetAppearance().mUnk_00;
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &type, NULL);
         if (type == ITEM_1H_SPEAR || type == ITEM_2H_SPEAR) {
-            return &sSpearAttack;
+            return &sSpearAttack.mAttack;
         }
     }
     return &sAttackData[index][side];

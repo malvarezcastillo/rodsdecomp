@@ -536,7 +536,7 @@ struct MultiplayerEvent {
 struct MultiplayerAction {
     /* 00 */ u8 sequence;
     /* 01 */ u8 type;
-    /* 02 */ bool flag;
+    /* 02 */ u8 caster;
     /* 03 */ u8 id;
     /* 04 */ u16 arg1;
     /* 06 */ u16 arg2;
@@ -636,11 +636,11 @@ public:
     u8 GetEventSequence();
     bool RecordEvent(u32 sender, u16 sequence);
     void ClearEvents();
-    void func_02080f28(bool flag, u16 a, u16 b, u16 c, u16 id, u16 d);
-    void func_02081008(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u16 d);
-    void func_020810e8(bool flag, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions);
-    void func_0208120c(bool flag, u16 a, u16 b, u16 c, cVecFx32 first, cVecFx32 second, cVecFx32 third);
-    void func_020812e0(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, fx32 value);
+    void func_02080f28(u8 caster, u16 a, u16 b, u16 c, u16 id, u16 d);
+    void func_02081008(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, u16 d);
+    void func_020810e8(u8 caster, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions);
+    void func_0208120c(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &first, const cVecFx32 &second, const cVecFx32 &third);
+    void func_020812e0(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, fx32 value);
     MultiplayerAction *GetLastAction();
     u8 GetActionSequence();
     bool RecordAction(u32 sender, u8 sequence);

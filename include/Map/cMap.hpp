@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Graphics/cBase3DObject.hpp"
+#include "Map/cApf.hpp"
 
 class cMap : public cBase3DObject {
 public:
@@ -17,4 +18,7 @@ public:
     void ShowModel(u16 index, bool visible);
     static void CreateMultiDungeon();
     void func_0204aa0c(bool arg);
+    bool GetGround(cApfBin::Ground *out, const VecFx32 &position) const;
+    bool GetGround(cApfBin::Ground *out, const Cylinder &area) const;
+    bool ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 &delta) const;
 };

@@ -14,6 +14,7 @@ public:
     /* 2C */
 
     SkillEffect();
+    ~SkillEffect();
     void Start(s16 skillId, u8 effectId, const cVecFx32 &position, const cVecFx32 &velocity, u8 attackId);
     void Stop();
     void Update();
