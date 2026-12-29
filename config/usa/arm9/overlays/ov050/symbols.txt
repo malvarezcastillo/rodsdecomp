@@ -1,90 +1,60 @@
 _ZN8TownMenu9cTownMenuC1Ev kind:function(arm,size=0x16c) addr:0x021510c0
 _ZN8TownMenu9cTownMenuD1Ev kind:function(arm,size=0x13c) addr:0x0215122c
 _ZN8TownMenu9cTownMenuD0Ev kind:function(arm,size=0x144) addr:0x02151368
-func_ov050_021514ac kind:function(arm,size=0x1dc) addr:0x021514ac
-func_ov050_02151688 kind:function(arm,size=0x174) addr:0x02151688
-func_ov050_021517fc kind:function(arm,size=0x100) addr:0x021517fc
-func_ov050_021518fc kind:function(arm,size=0xa10) addr:0x021518fc
-func_ov050_0215230c kind:function(arm,size=0x464) addr:0x0215230c
-func_ov050_02152770 kind:function(arm,size=0x2fc) addr:0x02152770
-func_ov050_02152a6c kind:function(arm,size=0x68) addr:0x02152a6c
-func_ov050_02152ad4 kind:function(arm,size=0x264) addr:0x02152ad4
-func_ov050_02152d38 kind:function(arm,size=0x310) addr:0x02152d38
-func_ov050_02153048 kind:function(arm,size=0x4c) addr:0x02153048
-func_ov050_02153094 kind:function(arm,size=0x30) addr:0x02153094
-func_ov050_021530c4 kind:function(arm,size=0x224) addr:0x021530c4
-func_ov050_021532e8 kind:function(arm,size=0x18) addr:0x021532e8
-func_ov050_02153300 kind:function(arm,size=0x6c) addr:0x02153300
-func_ov050_0215336c kind:function(arm,size=0xa4) addr:0x0215336c
-func_ov050_02153410 kind:function(arm,size=0x8c) addr:0x02153410
-func_ov050_0215349c kind:function(arm,size=0x90) addr:0x0215349c
-func_ov050_0215352c kind:function(arm,size=0xa4) addr:0x0215352c
-func_ov050_021535d0 kind:function(arm,size=0x24) addr:0x021535d0
-func_ov050_021535f4 kind:function(arm,size=0x24) addr:0x021535f4
-func_ov050_02153618 kind:function(arm,size=0x1f4) addr:0x02153618
-func_ov050_0215380c kind:function(arm,size=0xc4) addr:0x0215380c
-func_ov050_021538d0 kind:function(arm,size=0x2c4) addr:0x021538d0
-func_ov050_02153b94 kind:function(arm,size=0x7c) addr:0x02153b94
-func_ov050_02153c10 kind:function(arm,size=0xa0) addr:0x02153c10
-func_ov050_02153cb0 kind:function(arm,size=0x68) addr:0x02153cb0
-func_ov050_02153d18 kind:function(arm,size=0x58) addr:0x02153d18
-func_ov050_02153d70 kind:function(arm,size=0x178) addr:0x02153d70
-func_ov050_02153ee8 kind:function(arm,size=0xf0) addr:0x02153ee8
-func_ov050_02153fd8 kind:function(arm,size=0xc8) addr:0x02153fd8
-data_ov050_021540a0 kind:data(any) addr:0x021540a0
-data_ov050_021540a1 kind:data(any) addr:0x021540a1
-data_ov050_021540a2 kind:data(any) addr:0x021540a2
-data_ov050_021540a3 kind:data(any) addr:0x021540a3
-data_ov050_021540b8 kind:data(any) addr:0x021540b8
-data_ov050_021540d4 kind:data(any) addr:0x021540d4
-data_ov050_0215410c kind:data(any) addr:0x0215410c
-data_ov050_02154144 kind:data(any) addr:0x02154144
-data_ov050_0215417c kind:data(any) addr:0x0215417c
-data_ov050_021541b4 kind:data(any) addr:0x021541b4
-data_ov050_02154208 kind:data(any) addr:0x02154208
-data_ov050_0215425c kind:data(any) addr:0x0215425c
-data_ov050_021542b0 kind:data(any) addr:0x021542b0
-data_ov050_02154304 kind:data(any) addr:0x02154304
-data_ov050_02154374 kind:data(any) addr:0x02154374
-data_ov050_021543e4 kind:data(any) addr:0x021543e4
-data_ov050_0215448c kind:data(any) addr:0x0215448c
-data_ov050_02154534 kind:data(any) addr:0x02154534
-data_ov050_021545dc kind:data(any) addr:0x021545dc
-data_ov050_021546a0 kind:data(any) addr:0x021546a0
-data_ov050_02154764 kind:data(any) addr:0x02154764
-data_ov050_02154828 kind:data(any) addr:0x02154828
-data_ov050_02154908 kind:data(any) addr:0x02154908
-data_ov050_02154a04 kind:data(any) addr:0x02154a04
-data_ov050_02154b1c kind:data(any) addr:0x02154b1c
+_ZN8TownMenu9cTownMenu8vfunc_08Ev kind:function(arm,size=0x1dc) addr:0x021514ac
+_ZN8TownMenu9cTownMenu12InitGraphicsEv kind:function(arm,size=0x174) addr:0x02151688
+_ZN8TownMenu9cTownMenu8vfunc_0CEv kind:function(arm,size=0x100) addr:0x021517fc
+_ZN8TownMenu9cTownMenu8vfunc_10Ev kind:function(arm,size=0xa10) addr:0x021518fc
+_ZN8TownMenu9cTownMenu8vfunc_2CEi kind:function(arm,size=0x464) addr:0x0215230c
+_ZN8TownMenu9cTownMenu8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x2fc) addr:0x02152770
+_ZN8TownMenu9cTownMenu8vfunc_30Ev kind:function(arm,size=0x68) addr:0x02152a6c
+_ZN8TownMenu9cTownMenu8DrawTextEv kind:function(arm,size=0x264) addr:0x02152ad4
+_ZN8TownMenu9cTownMenu11DrawButtonsEv kind:function(arm,size=0x310) addr:0x02152d38
+_ZN8TownMenu9cTownMenu8vfunc_20Ei kind:function(arm,size=0x4c) addr:0x02153048
+_ZN8TownMenu9cTownMenu8vfunc_1CEv kind:function(arm,size=0x30) addr:0x02153094
+_ZN8TownMenu9cTownMenu8vfunc_18Ev kind:function(arm,size=0x224) addr:0x021530c4
+_ZN8TownMenu9cTownMenu9ClearTextEv kind:function(arm,size=0x18) addr:0x021532e8
+_ZN8TownMenu9cTownMenu8vfunc_60EP9MenuTouchh kind:function(arm,size=0x6c) addr:0x02153300
+_ZN8TownMenu9cTownMenu11CheckButtonEP9MenuTouchhPh kind:function(arm,size=0xa4) addr:0x0215336c
+_ZN8TownMenu9cTownMenu8vfunc_64EP9MenuTouchh kind:function(arm,size=0x8c) addr:0x02153410
+_ZN8TownMenu9cTownMenu11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x90) addr:0x0215349c
+_ZN8TownMenu9cTownMenu8vfunc_58Ev kind:function(arm,size=0xa4) addr:0x0215352c
+_ZN8TownMenu9cTownMenu12StartMessageEh kind:function(arm,size=0x24) addr:0x021535d0
+_ZN8TownMenu9cTownMenu8NextPageEv kind:function(arm,size=0x24) addr:0x021535f4
+_ZN8TownMenu9cTownMenu15DrawDescriptionEPvtiP8cMessagettihh kind:function(arm,size=0x1f4) addr:0x02153618
+_ZN8TownMenu9cTownMenu11SelectEntryEv kind:function(arm,size=0xc4) addr:0x0215380c
+_ZN8TownMenu9cTownMenu9MovePartyEv kind:function(arm,size=0x2c4) addr:0x021538d0
+_ZN8TownMenu9cTownMenu12OpenSaveMenuEv kind:function(arm,size=0x7c) addr:0x02153b94
+_ZN8TownMenu9cTownMenu13ChangeSubMenuEi kind:function(arm,size=0xa0) addr:0x02153c10
+_ZN8TownMenu9cTownMenu6ScrollEb kind:function(arm,size=0x68) addr:0x02153cb0
+_ZN8TownMenu9cTownMenu9RunScriptEv kind:function(arm,size=0x58) addr:0x02153d18
+_ZN8TownMenu9cTownMenu11LoadEntriesEh kind:function(arm,size=0x178) addr:0x02153d70
+_ZN8TownMenu9cTownMenu11StartScrollEh kind:function(arm,size=0xf0) addr:0x02153ee8
+_ZN8TownMenu9cTownMenu9FreeFieldEv kind:function(arm,size=0xc8) addr:0x02153fd8
+_ZN8TownMenu8sButtonsE kind:data(any) addr:0x021540a0 local
+_ZN8TownMenu11sTextColorsE kind:data(any) addr:0x021540b8 local
+_ZN8TownMenu15sTown3LocationsE kind:data(any) addr:0x021540d4 local
+_ZN8TownMenu15sTown4LocationsE kind:data(any) addr:0x0215410c local
+_ZN8TownMenu15sTown0LocationsE kind:data(any) addr:0x02154144 local
+_ZN8TownMenu15sTown1LocationsE kind:data(any) addr:0x0215417c local
+_ZN8TownMenu11sTown2ExitsE kind:data(any) addr:0x021541b4 local
+_ZN8TownMenu11sTown3ExitsE kind:data(any) addr:0x02154208 local
+_ZN8TownMenu11sTown4ExitsE kind:data(any) addr:0x0215425c local
+_ZN8TownMenu11sTown1ExitsE kind:data(any) addr:0x021542b0 local
+_ZN8TownMenu11sTown0ExitsE kind:data(any) addr:0x02154304 local
+_ZN8TownMenu10sTown1MenuE kind:data(any) addr:0x02154374 local
+_ZN8TownMenu11sTown4ShopsE kind:data(any) addr:0x021543e4 local
+_ZN8TownMenu10sTown0MenuE kind:data(any) addr:0x0215448c local
+_ZN8TownMenu11sTown0ShopsE kind:data(any) addr:0x02154534 local
+_ZN8TownMenu11sTown3ShopsE kind:data(any) addr:0x021545dc local
+_ZN8TownMenu11sTown1ShopsE kind:data(any) addr:0x021546a0 local
+_ZN8TownMenu11sTown2ShopsE kind:data(any) addr:0x02154764 local
+_ZN8TownMenu10sTown3MenuE kind:data(any) addr:0x02154828 local
+_ZN8TownMenu15sTown2LocationsE kind:data(any) addr:0x02154908 local
+_ZN8TownMenu10sTown4MenuE kind:data(any) addr:0x02154a04 local
+_ZN8TownMenu10sTown2MenuE kind:data(any) addr:0x02154b1c local
 _ZTIN8TownMenu9cTownMenuE kind:data(any) addr:0x02154cc0
 _ZTSN8TownMenu9cTownMenuE kind:data(any) addr:0x02154ccc
-data_ov050_02154ce4 kind:data(any) addr:0x02154ce4
+_ZN8TownMenu6sListsE kind:data(any) addr:0x02154ce4 local
 _ZTVN8TownMenu9cTownMenuE kind:data(any) addr:0x02154d34
-data_ov050_02154dac kind:data(any) addr:0x02154dac
-data_ov050_02154dd2 kind:data(any) addr:0x02154dd2
-data_ov050_02154df8 kind:data(any) addr:0x02154df8
-data_ov050_02154e1e kind:data(any) addr:0x02154e1e
-data_ov050_02154e44 kind:data(any) addr:0x02154e44
-data_ov050_02154e69 kind:data(any) addr:0x02154e69
-data_ov050_02154e8e kind:data(any) addr:0x02154e8e
-data_ov050_02154eb5 kind:data(any) addr:0x02154eb5
-data_ov050_02154ed3 kind:data(any) addr:0x02154ed3
-data_ov050_02154ef1 kind:data(any) addr:0x02154ef1
-data_ov050_02154f0f kind:data(any) addr:0x02154f0f
-data_ov050_02154f2d kind:data(any) addr:0x02154f2d
-data_ov050_02154f4b kind:data(any) addr:0x02154f4b
-data_ov050_02154f69 kind:data(any) addr:0x02154f69
-data_ov050_02154f87 kind:data(any) addr:0x02154f87
-data_ov050_02154fa5 kind:data(any) addr:0x02154fa5
-data_ov050_02154fc3 kind:data(any) addr:0x02154fc3
-data_ov050_02154fe1 kind:data(any) addr:0x02154fe1
-data_ov050_02154fff kind:data(any) addr:0x02154fff
-data_ov050_0215501d kind:data(any) addr:0x0215501d
-data_ov050_0215503b kind:data(any) addr:0x0215503b
-data_ov050_02155059 kind:data(any) addr:0x02155059
-data_ov050_02155077 kind:data(any) addr:0x02155077
-data_ov050_02155097 kind:data(any) addr:0x02155097
-data_ov050_021550b7 kind:data(any) addr:0x021550b7
-data_ov050_021550d7 kind:data(any) addr:0x021550d7
-data_ov050_021550e1 kind:data(any) addr:0x021550e1
-data_ov050_021550f3 kind:data(any) addr:0x021550f3
+@stringBase0 kind:data(any) addr:0x02154dac local

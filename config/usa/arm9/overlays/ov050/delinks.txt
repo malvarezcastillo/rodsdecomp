@@ -3,3 +3,8 @@
     .ctor       start:0x02154ca4 end:0x02154ca4 kind:rodata align:4
     .data       start:0x02154cc0 end:0x02155120 kind:data align:32
     .bss        start:0x02155120 end:0x02155120 kind:bss align:32
+
+src/050_TownMenu/cTownMenu.cpp:
+    .text       start:0x021510c0 end:0x021540a0
+    .rodata     start:0x021540a0 end:0x02154ca4
+    .data       start:0x02154cc0 end:0x02155120
