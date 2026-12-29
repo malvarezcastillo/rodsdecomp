@@ -2044,9 +2044,9 @@ static inline void StopFieldMovement() {
         player->mBits.mUnk_11 = 0;
         player->mActionState  = 0;
         FieldCursor::GetInstance()->ClearTouch();
-        data_020ddbbc->mUnk_FB5 = true;
+        data_020ddbbc->mIgnoreMoves = true;
     }
-    data_020ddbbc->mUnk_FB4 = true;
+    data_020ddbbc->mMenuEnabled = true;
 }
 
 void cCharacterManager::func_02053eb8(fx32 elapsed) {
@@ -2118,7 +2118,7 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
     }
     if (mSpawnPending) {
         if (mSpawnTimer <= 0) {
-            CMapScript::GetInstance()->func_0206511c();
+            CMapScript::GetInstance()->RespawnEnemy();
             mSpawnPending = 0;
             mSpawnTimer   = 0;
         } else {
@@ -2488,9 +2488,9 @@ void cCharacterManager::func_02054b28(s32 characterId, u8 slot, bool initialize)
 
 void cCharacterManager::func_02054e58(u8 slot) {
     GameData *game                 = GetGameData();
-    u8 gender                      = game->mUnk_16CF;
-    u8 hair                        = game->mUnk_16D0;
-    u8 color                       = game->mUnk_16D1;
+    u8 gender                      = game->mGender;
+    u8 hair                        = game->mFace;
+    u8 color                       = game->mColor;
     cUnit leader                   = *game->GetUnit(0);
     CharacterAppearance appearance = leader.GetAppearance();
     appearance.mUnk_08             = hair + 23 * gender;
@@ -2616,7 +2616,7 @@ void cCharacterManager::func_020558bc(s32) {
     RemovePartyMember(1);
     RemovePartyMember(2);
     GameData *game = GetGameData();
-    memcpy(game->mPartyIds, game->mUnk_F3, sizeof(game->mPartyIds));
+    memcpy(game->mPartyIds, game->mSavedPartyIds, sizeof(game->mPartyIds));
     func_02054b28(GetGameData()->mPartyIds[0], 0, true);
     func_02054b28(GetGameData()->mPartyIds[1], 1, true);
     func_02054b28(GetGameData()->mPartyIds[2], 2, true);
@@ -2752,7 +2752,7 @@ static inline void LevelEffect(cCharacter *character, int effect, int sound) {
 }
 
 void cCharacterManager::func_02055fc4(CharacterStats *enemy) {
-    int kind = GetGameData()->mUnk_1688;
+    int kind = GetGameData()->mDayKind;
     for (int i = 0; i < 3; i++) {
         cCharacter *character = GetCharacter(i);
         if (!character) {

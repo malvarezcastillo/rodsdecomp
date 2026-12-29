@@ -274,7 +274,7 @@ void cMainCheckCard::vfunc_08() {
             mValidSelection = true;
         }
     }
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     switch (MenuManager::GetInstance()->mUnk_EEC) {
         case 3:
         case 5:
@@ -308,7 +308,7 @@ s32 cMainCheckCard::vfunc_2C(fx32 step) {
         case 8:
             return 60;
         case 5:
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             break;
     }
     return 21;
@@ -529,7 +529,7 @@ u8 cMainCheckCard::vfunc_5C(MenuTouch *touch, u8 result) {
             multi = false;
         }
     }
-    if (multi && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

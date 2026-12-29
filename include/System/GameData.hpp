@@ -42,18 +42,18 @@ struct GameData {
     /* 0018 */ u8 mUnk_18;
     /* 0019 */ bool mChangingTask;
     /* 001A */ u8 mUnk_1A[2];
-    /* 001C */ s32 mUnk_1C;
+    /* 001C */ s32 mExitRequest;
     /* 0020 */ s32 mLanguage;
     /* 0024 */ s32 mOptions;
     /* 0028 */ s32 mTextSpeed;
-    /* 002C */ s32 mUnk_2C;
+    /* 002C */ s32 mSaveVersion;
     /* 0030 */ CFlag *mFlags;
     /* 0034 */ s32 mProgress;
     /* 0038 */ s8 mMapType;
     /* 0039 */ s8 mMapNo;
-    /* 003A */ s8 mUnk_3A;
+    /* 003A */ s8 mPosNo;
     /* 003B */ u8 mUnk_3B;
-    /* 003C */ s32 mUnk_3C;
+    /* 003C */ s32 mMapPoint;
     /* 0040 */ VecFx32 mPartyPositions[3];
     /* 0064 */ char mScript[64];
     /* 00A4 */ char mEnemyAnnihilationScript[64];
@@ -61,17 +61,17 @@ struct GameData {
     /* 00E8 */ s32 mFieldBgm;
     /* 00EC */ cUnit *mUnits;
     /* 00F0 */ s8 mPartyIds[3];
-    /* 00F3 */ u8 mUnk_F3[3];
+    /* 00F3 */ u8 mSavedPartyIds[3];
     /* 00F6 */ u8 mMemo[16][28][8];
     /* 0EF8 */ SavedConditions mSavedConditions[3];
     /* 1684 */ u32 mDay;
-    /* 1688 */ s32 mUnk_1688;
+    /* 1688 */ s32 mDayKind;
     /* 168C */ u8 mUnk_168C[0x28];
     /* 16B4 */ char mLoginName[27];
-    /* 16CF */ u8 mUnk_16CF;
-    /* 16D0 */ u8 mUnk_16D0;
-    /* 16D1 */ u8 mUnk_16D1;
-    /* 16D2 */ u16 mUnk_16D2;
+    /* 16CF */ u8 mGender;
+    /* 16D0 */ u8 mFace;
+    /* 16D1 */ u8 mColor;
+    /* 16D2 */ u16 mConnectedPlayers;
     /* 16D4 */ DWCUserData mWifiUser;
     /* 1714 */ bool mWifiSavePending;
     /* 1718 */ DWCFriendData mFriends[20];
@@ -98,7 +98,7 @@ struct GameData {
     /* 1C44 */ s32 mGimmickRemaining;
     /* 1C48 */ s32 mShopPoints[5];
     /* 1C5C */ s32 mShopSpending[5];
-    /* 1C70 */ u8 mUnk_1C70;
+    /* 1C70 */ u8 mNameEntryType;
     /* 1C74 */ VecFx32 mSavedPositions[3];
     /* 1C98 */ Camera mCamera;
     /* 1CE4 */ float mWork[8];
@@ -132,7 +132,7 @@ struct GameData {
     const char *Get2DPath(const char *file);
     s16 GetTextCapacityMultiplier();
     void InitFlags();
-    s32 func_02074208();
+    s32 GetRecruitCount();
     s32 func_0207423c();
     s32 AddRecruit(s32 index);
     void RemoveRecruit(s32 unit);
@@ -147,7 +147,7 @@ struct GameData {
     cCharacter *GetCameraCharacter();
     void InitCamera(u16 distance, bool reset);
     void UpdateCameraDistance();
-    void func_02076038(s32 value, s32 arg);
+    void ChangeCameraDistance(s32 distance, s32 duration);
     cUnit *GetUnit(u8 id) {
         return &mUnits[id];
     }
@@ -162,7 +162,7 @@ struct GameData {
     s32 ValidateSaveData(const SaveData *save);
     s32 LoadSaveData(const SaveData *save);
     void CopyPartyIds() {
-        memcpy(mUnk_F3, mPartyIds, sizeof(mPartyIds));
+        memcpy(mSavedPartyIds, mPartyIds, sizeof(mPartyIds));
     }
     void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
@@ -246,13 +246,13 @@ struct GameData {
     u8 GetShopGoodwill(s8 town);
     u8 GetShopGoodwill2(s8 town);
     void SetShopGoodwill(u8 town, u8 level, s32 amount);
-    bool func_02075458();
-    bool func_020754b4();
+    bool CanUseButterfly();
+    bool CanUseFly();
     void SetShopGoodwill2(u8 town, u8 level, s32 amount);
     void AddShopPoints(s32 town, s32 amount);
     void AddShopSpending(s32 town, s32 amount);
-    void func_02075520();
-    void func_020762c8();
+    void UpdateOverlayHeap();
+    void SaveContinueTown();
     u16 GetContinueMap();
     void UpdateContinueTown();
 };

@@ -214,7 +214,7 @@ void cWorldMap::vfunc_50() {
     LoadPoints();
     mTouchingPoint = false;
     mConfirm       = false;
-    mCurrent       = GetGameData()->mUnk_3C;
+    mCurrent       = GetGameData()->mMapPoint;
     mDestination   = mCurrent;
     mHighlight     = mCurrent;
     SetCamera(WorldMapData::GetInstance()->GetPosition(mCurrent));
@@ -234,7 +234,7 @@ void cWorldMap::vfunc_50() {
     for (u32 i = 0; i < 31; ++i) {
         if (GetGameData()->mFlags->Test(250 + i)) {
             mPanFrom     = i;
-            mDestination = GetGameData()->mUnk_3C;
+            mDestination = GetGameData()->mMapPoint;
             SetCamera(WorldMapData::GetInstance()->GetPosition(mPanFrom));
             mState    = WaitToPan;
             mDuration = WorldMapData::GetInstance()->mWait;
@@ -822,7 +822,7 @@ void cWorldMap::EnterField() {
     WorldMapData::GetInstance()->CallPoint(mDestination);
     data_020ddb30->mMapType = WorldMapData::GetInstance()->mMapType;
     data_020ddb30->mMapNo   = WorldMapData::GetInstance()->mMapNo;
-    data_020ddb30->mUnk_3A  = 0;
+    data_020ddb30->mPosNo   = 0;
     GetGameData()->mFlags->Clear(250 + mDestination);
     cTaskID::GetInstance()->mNext = 2;
     FadeManager::GetInstance()->FadeOut(true, true, 0, 8);

@@ -187,8 +187,8 @@ namespace MultiMenu {
         mPlayers = Multiplayer::GetInstance()->GetAidBitmap();
         ResetExchange(*this);
         mStartTime = 0;
-        if (MenuManager::GetInstance()->mUnk_EF6 == 0xFFFF) {
-            MenuManager::GetInstance()->mUnk_EF6 = 301;
+        if (MenuManager::GetInstance()->mTimeLimit == 0xFFFF) {
+            MenuManager::GetInstance()->mTimeLimit = 301;
         }
         MenuManager::GetInstance()->mShowLinkLevel = true;
     }
@@ -506,7 +506,7 @@ namespace MultiMenu {
         }
     }
     void cMultiLobby::UpdateTimer() {
-        MenuManager::GetInstance()->func_020629ec();
+        MenuManager::GetInstance()->UpdateTime();
     }
 
     inline void FinishEquipmentExchange(cMultiLobby &menu) {
@@ -521,7 +521,7 @@ namespace MultiMenu {
 
 namespace MultiMenu {
     void cMultiLobby::ExchangeVotes() {
-        if (MenuManager::GetInstance()->mUnk_EF8 == 0) {
+        if (MenuManager::GetInstance()->mTimeLeft == 0) {
             switch (mPage) {
                 case 0:
                     this->StartExchange();
@@ -806,8 +806,8 @@ namespace MultiMenu {
         for (i = 0; i < 3; ++i) {
             multi->SetCounter((u16) i, 0);
         }
-        MenuManager::GetInstance()->mUnk_EF6 = 0xFFFF;
-        MenuManager::GetInstance()->func_02062994();
+        MenuManager::GetInstance()->mTimeLimit = 0xFFFF;
+        MenuManager::GetInstance()->ResetTime();
         ResetExchange(*this);
     }
 } // namespace MultiMenu

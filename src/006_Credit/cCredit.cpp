@@ -312,7 +312,7 @@ void cCredit::vfunc_14() {
                 } else {
                     data_020ddb30->mMapType       = 5;
                     data_020ddb30->mMapNo         = 0;
-                    data_020ddb30->mUnk_3A        = 0;
+                    data_020ddb30->mPosNo         = 0;
                     cTaskID::GetInstance()->mNext = 2;
                     mUnk_08                       = 0;
                     mState                        = 256;

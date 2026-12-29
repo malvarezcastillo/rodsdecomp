@@ -90,8 +90,8 @@ public:
     /* 0EF0 */ ItemType mUnk_EF0;
     /* 0EF4 */ u8 mLocalId;
     /* 0EF5 */ u8 mUnk_EF5;
-    /* 0EF6 */ u16 mUnk_EF6;
-    /* 0EF8 */ u16 mUnk_EF8;
+    /* 0EF6 */ u16 mTimeLimit;
+    /* 0EF8 */ u16 mTimeLeft;
     /* 0EFA */ u8 mUnk_EFA;
     /* 0EFC */ OSTick mStartTick;
     /* 0F04 */ char mLoginName[27];
@@ -267,8 +267,8 @@ public:
         mUnk_EB0 = 0;
     }
     void SlideButtons(s32 step);
-    void func_02062994();
-    void func_020629ec();
+    void ResetTime();
+    void UpdateTime();
     void DrawTime(cMessage *message, void *text, u16 stride);
     void func_02062be8();
     void SetButtonState(u8 index, u8 enabled, u8 pressed);

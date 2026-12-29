@@ -2575,7 +2575,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
     mUnk_434 = delay;
     mStats.func_02095aa8(true);
     if (GetAppearance().mUnk_00 == 0) {
-        data_020ddbbc->mUnk_FB4 = false;
+        data_020ddbbc->mMenuEnabled = false;
     }
     if (GetAppearance().mUnk_20 != 0) {
         if (GetAppearance().mJob >= 0 && GetAppearance().mJob <= 7) {
@@ -2584,7 +2584,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
             static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(13, mName, 0);
         }
         if (mScriptFile[0]) {
-            data_020ddbbc->mUnk_FB4 = false;
+            data_020ddbbc->mMenuEnabled = false;
         } else if (GetGameData()->mEnemyAnnihilationScript[0]) {
             bool allDead = true;
             for (int i = 3; i < 13; i++) {
@@ -2598,7 +2598,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
                 }
             }
             if (allDead) {
-                data_020ddbbc->mUnk_FB4 = false;
+                data_020ddbbc->mMenuEnabled = false;
                 strcpy(mScriptFile, GetGameData()->mEnemyAnnihilationScript);
                 memset(GetGameData()->mEnemyAnnihilationScript, 0, sizeof(GetGameData()->mEnemyAnnihilationScript));
                 cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId()));
@@ -2606,7 +2606,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
                     player->ClearFlag(0x800);
                     player->mActionState = 0;
                     FieldCursor::GetInstance()->ClearTouch();
-                    data_020ddbbc->mUnk_FB5 = true;
+                    data_020ddbbc->mIgnoreMoves = true;
                 }
                 SkillManager::GetInstance()->func_020998b4();
                 EffectManager::GetInstance()->RemoveSkillEffects();

@@ -242,7 +242,7 @@ void NameEntry::LoadSub() {
             style = data_020ddb30->mUnits[1].mAppearance.mUnk_08;
             hair  = data_020ddb30->mUnits[1].mAppearance.mUnk_0C;
         } else {
-            u8 id       = data_020ddb30->mUnk_1C70 + 1;
+            u8 id       = data_020ddb30->mNameEntryType + 1;
             cUnit *unit = data_020ddb30->GetUnit(id);
             style       = unit->mAppearance.mUnk_08;
             hair        = unit->mAppearance.mUnk_0C;
@@ -610,7 +610,7 @@ void NameEntry::DrawSub() {
                 sp    = data_020ddb30->mUnits[1].mStats.mMaxSp;
                 job   = 15;
             } else {
-                u8 id       = data_020ddb30->mUnk_1C70 + 1;
+                u8 id       = data_020ddb30->mNameEntryType + 1;
                 cUnit *unit = data_020ddb30->GetUnit(id);
                 base        = unit->mStats.mBaseLevel;
                 level       = unit->mStats.mJobLevel;

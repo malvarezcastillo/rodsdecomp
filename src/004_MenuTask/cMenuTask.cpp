@@ -81,8 +81,8 @@ cMenuTask::~cMenuTask() {
         }
     }
     GameData *game = data_020ddb30;
-    if (game->mUnk_1C70 == 3) {
-        game->mUnk_1C70 = 0;
+    if (game->mNameEntryType == 3) {
+        game->mNameEntryType = 0;
     }
 }
 
@@ -145,7 +145,7 @@ void cMenuTask::vfunc_14() {
                     cTaskID::GetInstance()->mNext = 6;
                     mUnk_08                       = 0;
                 } else if (MenuManager::GetInstance()->GetMainMenu()->mNextMenuId == 12) {
-                    data_020ddb30->mUnk_1C70      = 1;
+                    data_020ddb30->mNameEntryType = 1;
                     data_020ddb30->mMode          = 2;
                     cTaskID::GetInstance()->mNext = 5;
                     mUnk_08                       = 0;

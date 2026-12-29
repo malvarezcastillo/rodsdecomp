@@ -70,9 +70,9 @@ namespace MultiMenu {
         GameData *game                = data_020ddb30;
         cCharacterManager *characters = data_020ddb08;
         char *name                    = game->mLoginName;
-        u8 gender                     = game->mUnk_16CF;
-        u8 face                       = game->mUnk_16D0;
-        u8 color                      = game->mUnk_16D1;
+        u8 gender                     = game->mGender;
+        u8 face                       = game->mFace;
+        u8 color                      = game->mColor;
         unit                          = *data_020ddb30->GetUnit(ExchangeUnit<T>());
         CharacterAppearance appearance;
         appearance         = unit.mAppearance;
@@ -240,8 +240,8 @@ namespace MultiMenu {
         MenuManager::GetInstance()->mUnk_E9C                   = 8;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
         MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
-        MenuManager::GetInstance()->mUnk_EF6 = 0xFFFF;
-        MenuManager::GetInstance()->func_02062994();
+        MenuManager::GetInstance()->mTimeLimit = 0xFFFF;
+        MenuManager::GetInstance()->ResetTime();
     }
 
     template <class T, int FirstSlot> void ExchangeEquipment(T &menu) {

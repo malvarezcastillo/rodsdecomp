@@ -113,18 +113,18 @@ public:
     void LoadType(const char *file);
     void Load(const char *typeFile, const char *mapFile);
     void Free();
-    bool func_02064988(cVecFx32 &position);
-    void func_02064a3c(const cVecFx32 &position);
-    void func_02064c44(const cVecFx32 &position);
+    bool ClampCamera(cVecFx32 &position);
+    void UpdateAreaEffects(const cVecFx32 &position);
+    void UpdateEffects(const cVecFx32 &position);
     void RemoveEffects();
-    void func_02064d74();
-    void func_0206506c();
+    void LoadNpcs();
+    void SpawnEnemies();
 
     CMapScript();
     static void DestroyInstance();
     void Open();
     s32 FindArea(const cVecFx32 *position);
-    void func_0206511c();
+    void RespawnEnemy();
     void SummonEnemies(u32 count);
     void SpawnEnemy(u8 position, u8 enemy);
     void SpawnSummon(u8 position, u8 enemy);

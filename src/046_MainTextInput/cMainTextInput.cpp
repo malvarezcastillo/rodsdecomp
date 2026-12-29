@@ -213,7 +213,7 @@ namespace TextInput {
                         Multiplayer *multi = Multiplayer::GetInstance();
                         u16 sender         = multi->GetLocalId();
                         network->SendMessageCounters(sender, multi->GetCounters());
-                        data_020ddbbc->func_02077238();
+                        data_020ddbbc->ReceivePackets();
                         break;
                     }
                     case PAGE_COUNT:

@@ -590,7 +590,7 @@ u8 cMainDataLoad::vfunc_5C(MenuTouch *touch, u8 result) {
                     data_020ddbd8->StopBgm(20);
                     data_020ddb08->RemovePartyMember(0);
                     data_020ddb30->LoadSaveData(&mSaveData[mSelection]);
-                    data_020ddb30->mUnk_3A = -1;
+                    data_020ddb30->mPosNo = -1;
                     data_020ddb30->CopyPartyIds();
                     MenuManager::GetInstance()->mUnk_E9C                   = 7;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;

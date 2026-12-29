@@ -651,7 +651,7 @@ void cMainGuild::DrawText() {
             heading              = 431;
             notice               = 453;
             cGuildManager *guild = cGuildManager::GetInstance();
-            u32 count            = data_020ddb30->func_02074208();
+            u32 count            = data_020ddb30->GetRecruitCount();
             if (count >= guild->GetMemberLimit(NULL)) {
                 warning = true;
                 notice  = 458;
@@ -738,7 +738,7 @@ void cMainGuild::DrawText() {
             this->DrawMessage(mText, 32, 1, message, false, 72, 151, 0, 0);
             GameData *data = data_020ddb30;
             s32 limit      = cGuildManager::GetInstance()->GetMemberLimit(NULL);
-            s32 available  = limit - data->func_02074208();
+            s32 available  = limit - data->GetRecruitCount();
             sprintf(text, "%2d", available);
             this->DrawString(mText, 32, available <= 0 ? 12 : 1, text, 155, 151, 0, 0);
             menu->SetMenuMessage(434);
@@ -1289,7 +1289,7 @@ bool cMainGuild::ToggleParty(bool check) {
 
 bool cMainGuild::Recruit(bool check) {
     cGuildManager *guild = cGuildManager::GetInstance();
-    u32 count            = data_020ddb30->func_02074208();
+    u32 count            = data_020ddb30->GetRecruitCount();
     if (count >= guild->GetMemberLimit(NULL)) {
         return false;
     }

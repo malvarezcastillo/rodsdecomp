@@ -222,18 +222,18 @@ GameData::GameData() :
     mMultiplayerMode = 0;
     mUnk_18          = 0;
     mChangingTask    = true;
-    mUnk_1C          = 0;
+    mExitRequest     = 0;
     mFlags           = NULL;
     mProgress        = 0;
     mMapFlags        = NULL;
     mLanguage        = 1;
-    mUnk_2C          = 0;
+    mSaveVersion     = 0;
     mDay             = 0;
-    mUnk_1688        = 0;
+    mDayKind         = 0;
     mMapType         = 0;
     mMapNo           = 0;
-    mUnk_3A          = 0;
-    mUnk_3C          = 21;
+    mPosNo           = 0;
+    mMapPoint        = 21;
     for (s32 i = 0; i < 3; ++i) {
         mPartyPositions[i].x = 0;
         mPartyPositions[i].y = 0;
@@ -245,8 +245,8 @@ GameData::GameData() :
     mFieldBgm = 2;
     mUnits    = NULL;
     for (s32 i = 0; i < 3; ++i) {
-        mPartyIds[i] = -1;
-        mUnk_F3[i]   = mPartyIds[i];
+        mPartyIds[i]      = -1;
+        mSavedPartyIds[i] = mPartyIds[i];
     }
     for (u8 i = 0; i < 3; ++i) {
         mSavedConditions[i].mUnitId = -1;
@@ -272,10 +272,10 @@ GameData::GameData() :
     memset(mShopPoints, 0, sizeof(mShopPoints));
     memset(mShopSpending, 0, sizeof(mShopSpending));
     strcpy(mLoginName, gCharacterNames[mLanguage * sNameCount]);
-    mUnk_16CF = 0;
-    mUnk_16D0 = 1;
-    mUnk_16D1 = 1;
-    mUnk_16D2 = 0;
+    mGender           = 0;
+    mFace             = 1;
+    mColor            = 1;
+    mConnectedPlayers = 0;
     memset(mWork, 0, sizeof(mWork));
     this->ResetMultiDungeon();
     mDungeonSyncPhase  = 0;
@@ -441,7 +441,7 @@ bool GameData::IsInParty(u8 unit) {
     return mPartyIds[0] == unit || mPartyIds[1] == unit || mPartyIds[2] == unit;
 }
 
-s32 GameData::func_02074208() {
+s32 GameData::GetRecruitCount() {
     s32 count = 0;
     for (u32 i = 5; i <= 15; ++i) {
         if (this->GetUnit(i)->mFlags & 1) {
@@ -616,11 +616,11 @@ void GameData::UpdateDay() {
     RTC_GetDate(&date);
     mDay = date.day;
     if (mDay % 3 == 0) {
-        mUnk_1688 = 2;
+        mDayKind = 2;
     } else if (mDay % 2 == 0) {
-        mUnk_1688 = 0;
+        mDayKind = 0;
     } else {
-        mUnk_1688 = 1;
+        mDayKind = 1;
     }
 }
 
@@ -1039,7 +1039,7 @@ void GameData::AddShopSpending(s32 town, s32 amount) {
     mShopSpending[town] = mShopSpending[town] > 1500000000 ? 1500000000 : mShopSpending[town];
 }
 
-bool GameData::func_02075458() {
+bool GameData::CanUseButterfly() {
     if (mFlags->Test(4006)) {
         return false;
     }
@@ -1052,7 +1052,7 @@ bool GameData::func_02075458() {
     return false;
 }
 
-bool GameData::func_020754b4() {
+bool GameData::CanUseFly() {
     if (mFlags->Test(4006)) {
         return false;
     }
@@ -1068,7 +1068,7 @@ bool GameData::func_020754b4() {
     return true;
 }
 
-void GameData::func_02075520() {
+void GameData::UpdateOverlayHeap() {
     if ((mMapType >= 67 && mMapType <= 70) || mMapType == 74) {
         if (gHeapManager.mHeaps[3].mSpace) {
             gHeapManager.DestroyHeap(3);
@@ -1142,8 +1142,8 @@ void GameData::InitSaveRegions() {
 }
 
 void GameData::WriteSaveData(SaveData *save) {
-    this->func_020762c8();
-    save->mVersion    = mUnk_2C;
+    this->SaveContinueTown();
+    save->mVersion    = mSaveVersion;
     save->mSize       = 0x48b8;
     save->mSaveSlot   = mSaveSlot;
     save->mLanguage   = mLanguage;
@@ -1200,9 +1200,9 @@ void GameData::WriteSaveData(SaveData *save) {
     for (u8 i = 0; i < 27; ++i) {
         name[i] = mLoginName[i];
     }
-    appearance[0] = mUnk_16D0;
-    appearance[1] = mUnk_16D1;
-    appearance[2] = mUnk_16CF;
+    appearance[0] = mFace;
+    appearance[1] = mColor;
+    appearance[2] = mGender;
     appearance[3] = 0xff;
     memcpy(save->mLoginName, name, sizeof(name));
     memcpy(save->mAppearance, appearance, sizeof(appearance));
@@ -1227,7 +1227,7 @@ s32 GameData::LoadSaveData(const SaveData *save) {
     if (SaveChecksum((const u8 *) save, 0x48b8) != save->mChecksum) {
         return 3;
     }
-    mUnk_2C             = save->mVersion;
+    mSaveVersion        = save->mVersion;
     mSaveSlot           = save->mSaveSlot;
     mLanguage           = save->mLanguage;
     u32 frames          = save->mFrameCount;
@@ -1290,9 +1290,9 @@ s32 GameData::LoadSaveData(const SaveData *save) {
     for (u8 i = 0; i < 27; ++i) {
         mLoginName[i] = name[i];
     }
-    mUnk_16D0 = appearance[0];
-    mUnk_16D1 = appearance[1];
-    mUnk_16CF = appearance[2];
+    mFace   = appearance[0];
+    mColor  = appearance[1];
+    mGender = appearance[2];
     memcpy(&mWifiUser, &save->mWifiUser, sizeof(mWifiUser));
     memcpy(mFriends, save->mFriends, sizeof(mFriends));
     memcpy(mFriendNames, save->mFriendNames, sizeof(mFriendNames));
@@ -1373,11 +1373,11 @@ void GameData::UpdateCameraDistance() {
     }
 }
 
-void GameData::func_02076038(s32 value, s32 arg) {
+void GameData::ChangeCameraDistance(s32 distance, s32 duration) {
     if (mCamera.mChangingDistance) {
         return;
     }
-    if (!value) {
+    if (!distance) {
         mCamera.mStep = FX32_ONE / 2;
         if (mCamera.mDistance <= 100) {
             mCamera.mDirection = 1;
@@ -1391,25 +1391,25 @@ void GameData::func_02076038(s32 value, s32 arg) {
         }
     } else {
         Renderer *renderer = Renderer::GetInstance();
-        if ((u32) value < mCamera.mDistance) {
+        if ((u32) distance < mCamera.mDistance) {
             mCamera.mDirection = 2;
-            mCamera.mDistance  = value;
+            mCamera.mDistance  = distance;
             fx32 target        = FX_MUL(mCamera.mBaseDistance, FX_Div(mCamera.mDistance, 100));
-            fx32 distance      = renderer->mDistance;
-            if (arg == 0) {
+            fx32 current       = renderer->mDistance;
+            if (duration == 0) {
                 mCamera.mStep = FX32_ONE / 2;
             } else {
-                mCamera.mStep = FX_Div(distance - target, FX32_CONST((u32) arg));
+                mCamera.mStep = FX_Div(current - target, FX32_CONST((u32) duration));
             }
-        } else if ((u32) value > mCamera.mDistance) {
+        } else if ((u32) distance > mCamera.mDistance) {
             mCamera.mDirection = 1;
-            mCamera.mDistance  = value;
+            mCamera.mDistance  = distance;
             fx32 target        = FX_MUL(mCamera.mBaseDistance, FX_Div(mCamera.mDistance, 100));
-            fx32 distance      = renderer->mDistance;
-            if (arg == 0) {
+            fx32 current       = renderer->mDistance;
+            if (duration == 0) {
                 mCamera.mStep = FX32_ONE / 2;
             } else {
-                mCamera.mStep = FX_Div(target - distance, FX32_CONST((u32) arg));
+                mCamera.mStep = FX_Div(target - current, FX32_CONST((u32) duration));
             }
         } else {
             return;
@@ -1483,7 +1483,7 @@ static u64 SaveChecksum(const u8 *buffer, u32 size) {
     return ((u64) sum << 32) | product;
 }
 
-void GameData::func_020762c8() {
+void GameData::SaveContinueTown() {
     s8 town = MenuManager::GetInstance()->mShopTown;
     if (town != -1) {
         mContinueTown = town;

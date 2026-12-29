@@ -523,8 +523,8 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
             case 25:
                 MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
                 MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
-                data_020ddb30->mMode     = 8;
-                data_020ddb30->mUnk_1C70 = mIndex - 1;
+                data_020ddb30->mMode          = 8;
+                data_020ddb30->mNameEntryType = mIndex - 1;
                 MenuManager::GetInstance()->func_0206170c(26);
                 data_020ddbd8->PlaySound(0);
                 break;

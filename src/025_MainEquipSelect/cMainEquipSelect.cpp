@@ -272,7 +272,7 @@ void cMainEquipSelect::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     mState                           = 6;
     u8 member                        = MenuManager::GetInstance()->GetCharacterSlot();
     CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
@@ -319,7 +319,7 @@ s32 cMainEquipSelect::vfunc_2C(fx32 step) {
         case 8:
             return 60;
         case 5:
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
             if (MenuManager::GetInstance()->HasMessage() && MenuManager::GetInstance()->TickMessage()) {
@@ -610,7 +610,7 @@ u8 cMainEquipSelect::vfunc_5C(MenuTouch *touch, u8 result) {
     if (FadeManager::GetInstance()->mFading) {
         return 0;
     }
-    if (Multiplayer::IsActive() && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (Multiplayer::IsActive() && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

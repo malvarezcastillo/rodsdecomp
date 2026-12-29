@@ -260,7 +260,7 @@ void cMainShortcut::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     MenuManager::GetInstance()->mButtons[1].mOffset = -64;
     MenuManager::GetInstance()->mButtons[2].mOffset = 64;
     MenuManager::GetInstance()->mButtons[1].mTarget = 0;
@@ -301,7 +301,7 @@ s32 cMainShortcut::vfunc_2C(fx32 step) {
             return 60;
         case 5:
             mCursor.Tick(FX32_ONE);
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
                 MenuManager::GetInstance()->mUnk_EB0 = 0;
             }
@@ -549,7 +549,7 @@ u8 cMainShortcut::vfunc_5C(MenuTouch *touch, u8 result) {
             multi = false;
         }
     }
-    if (multi && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

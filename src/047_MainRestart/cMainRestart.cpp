@@ -496,7 +496,7 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
                         data_020ddbd8->StopBgm(20);
                         data_020ddb08->RemovePartyMember(0);
                         data_020ddb30->LoadSaveData(mSaveData);
-                        data_020ddb30->mUnk_3A = -1;
+                        data_020ddb30->mPosNo = -1;
                         data_020ddb30->CopyPartyIds();
                         ReturnToFieldMenu();
                         mStep = 0x100;

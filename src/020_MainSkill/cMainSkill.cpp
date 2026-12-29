@@ -251,7 +251,7 @@ void cMainSkill::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     MenuManager::GetInstance()->mButtons[1].mOffset = -32;
     MenuManager::GetInstance()->mButtons[1].mTarget = 0;
     mState                                          = 6;
@@ -303,7 +303,7 @@ s32 cMainSkill::vfunc_2C(fx32 step) {
         case 8:
             return 60;
         case 5:
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
             mIcon.Tick(FX32_ONE);
@@ -716,7 +716,7 @@ u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
             multi = false;
         }
     }
-    if (multi && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

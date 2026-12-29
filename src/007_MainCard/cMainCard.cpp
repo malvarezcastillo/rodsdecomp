@@ -360,7 +360,7 @@ void cMainCard::vfunc_08() {
     this->vfunc_0C();
     this->vfunc_10();
     mState = 6;
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     MenuManager::GetInstance()->mUnk_ECB            = false;
     MenuManager::GetInstance()->mButtons[1].mOffset = -32;
     MenuManager::GetInstance()->mButtons[2].mOffset = -32;
@@ -448,7 +448,7 @@ s32 cMainCard::vfunc_2C(fx32 step) {
             }
             return 60;
         case 5:
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
             mCursor.Tick(FX32_ONE);
@@ -1105,7 +1105,7 @@ u8 cMainCard::vfunc_5C(MenuTouch *touch, u8 result) {
     if (FadeManager::GetInstance()->mFading) {
         return 0;
     }
-    if (Multiplayer::IsActive() && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (Multiplayer::IsActive() && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

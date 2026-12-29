@@ -14,7 +14,7 @@ public:
     /* F44 */ VectorInterpolation mOffset;
     /* F7C */ s32 mMode;
     /* F80 */ s8 mCharacter;
-    /* F81 */ u8 mUnk_F81;
+    /* F81 */ u8 mPaused;
     /* F82 */ u8 mUnk_F82;
     /* F83 */ u8 mUnk_F83[1];
     /* F84 */ s16 mItemTarget;
@@ -30,8 +30,8 @@ public:
     /* FA8 */ u16 mUnk_FA8;
     /* FAA */ u16 mWaitTime;
     /* FAC */ OSTick mWaitStart;
-    /* FB4 */ bool mUnk_FB4;
-    /* FB5 */ bool mUnk_FB5;
+    /* FB4 */ bool mMenuEnabled;
+    /* FB5 */ bool mIgnoreMoves;
     /* FB8 */
 
     FieldController();
@@ -46,24 +46,24 @@ public:
     void ScreenToWorld(s32 x, s32 y, cVecFx32 *position, u16 scale);
     void Update(fx32 elapsed);
     s32 func_02077204(cCharacter *character, s32 state);
-    void func_02077238();
-    void func_020782e8();
+    void ReceivePackets();
+    void ReceiveSpawns();
     void UpdateDungeonSync();
-    void func_02078610(cCharacter *character);
-    void func_0207886c(cCharacter *character);
+    void ReceiveSkill(cCharacter *character);
+    void ReceiveItemUse(cCharacter *character);
     void HandleTouch(cCharacter *character, MenuTouch *touch);
     void HandlePadInput(cCharacter *character, s32 action);
-    void func_02078df8(cCharacter *character, MenuTouch *touch);
-    void func_02079360(cCharacter *character, MenuTouch *touch);
-    void func_020793f4(cCharacter *character, MenuTouch *touch);
-    void func_0207941c(cCharacter *character, MenuTouch *touch);
-    void func_020795dc(cCharacter *character, MenuTouch *touch);
-    void func_02079670(cCharacter *character, MenuTouch *touch);
-    void func_020797f0(cCharacter *character, MenuTouch *touch);
-    void func_0207983c(cCharacter *character, MenuTouch *touch);
-    bool func_02079888(u8 source, u8 target);
-    void func_0207998c();
-    void func_02079d5c();
+    void HandleFieldTouch(cCharacter *character, MenuTouch *touch);
+    void HandleMenuTouch(cCharacter *character, MenuTouch *touch);
+    void HandleSkillTouch(cCharacter *character, MenuTouch *touch);
+    void HandleMessageTouch(cCharacter *character, MenuTouch *touch);
+    void HandleTacticsTouch(cCharacter *character, MenuTouch *touch);
+    void HandleItemTouch(cCharacter *character, MenuTouch *touch);
+    void HandleGameOverTouch(cCharacter *character, MenuTouch *touch);
+    void HandleBranchTouch(cCharacter *character, MenuTouch *touch);
+    bool UseItem(u8 source, u8 target);
+    void CheckAreas();
+    void DeselectCharacter();
     void ChangeMap(s32 type, s32 number, s32 position, u8 white);
 
     void RestoreParty();
@@ -74,7 +74,7 @@ public:
 
     void SetMode(s32 mode) {
         if (mMode != 0) {
-            this->func_02079d5c();
+            this->DeselectCharacter();
         }
         mMode = mode;
     }

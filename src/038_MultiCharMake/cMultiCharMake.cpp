@@ -119,9 +119,9 @@ namespace MultiMenu {
         this->vfunc_10();
         if (MenuManager::GetInstance()->mPreviousMainMenuId != 36) {
             strcpy(mName, data_020ddb30->mLoginName);
-            mGender = data_020ddb30->mUnk_16CF;
-            mFace   = sFaces[data_020ddb30->mUnk_16D0];
-            mColor  = sColors[data_020ddb30->mUnk_16D1];
+            mGender = data_020ddb30->mGender;
+            mFace   = sFaces[data_020ddb30->mFace];
+            mColor  = sColors[data_020ddb30->mColor];
             strcpy(MenuManager::GetInstance()->mLoginName, mName);
             u8 gender                            = mGender;
             MenuManager::GetInstance()->mUnk_F1F = gender;
@@ -506,10 +506,10 @@ namespace MultiMenu {
             case 6:
                 if (mPage == 4 && this->CheckButton(touch, 1, &result)) {
                     strcpy(data_020ddb30->mLoginName, mName);
-                    data_020ddb30->mUnk_16CF = mGender;
-                    data_020ddb30->mUnk_16D0 = sFaces[mFace];
+                    data_020ddb30->mGender = mGender;
+                    data_020ddb30->mFace   = sFaces[mFace];
                     // The two tables have identical entries for all eight colors.
-                    data_020ddb30->mUnk_16D1 = sFaces[mColor];
+                    data_020ddb30->mColor = sFaces[mColor];
                     ReturnToFieldMenu();
                     data_020ddbd8->PlaySound(0);
                     return result;

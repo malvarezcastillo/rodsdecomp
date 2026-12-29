@@ -1460,7 +1460,7 @@ void SkillExecution::func_020a0e4c() {
     MenuManager::GetInstance()->mMainMenu->mState      = 7;
     FieldController *field                             = data_020ddbbc;
     if (field->mMode != 0) {
-        field->func_02079d5c();
+        field->DeselectCharacter();
     }
     field->mMode         = 2;
     data_020ddb30->mMode = 6;

@@ -42,15 +42,15 @@ static inline Network *GetNetwork() {
 FieldController::FieldController() {
     mUnitSlot          = 255;
     mMode              = 0;
-    mUnk_F81           = 0;
+    mPaused            = 0;
     mUnk_F82           = 0;
     mItemTarget        = 255;
     mCharacter         = -1;
     mPickingItemTarget = 0;
     mDefaultPosition   = false;
     mChoosingMessage   = 0;
-    mUnk_FB4           = true;
-    mUnk_FB5           = true;
+    mMenuEnabled       = true;
+    mIgnoreMoves       = true;
     mMessageIndex      = 0;
 }
 
@@ -205,14 +205,14 @@ void FieldController::Update(fx32 elapsed) {
                     this->HandleTouch(character, &touch);
                 }
             } else {
-                this->func_020797f0(character, &touch);
+                this->HandleGameOverTouch(character, &touch);
             }
         }
     } else {
         MenuTouch touch;
         GetTouch(&touch);
         if (!GetGameData()->mFlags->Test(4005)) {
-            this->func_0207941c(NULL, &touch);
+            this->HandleMessageTouch(NULL, &touch);
         }
     }
     for (u8 i = 0; i < 3; ++i) {
@@ -268,7 +268,7 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
     }
 }
 
-// Fake match: a plain GetGameData() gives the pointer another place on the stack in func_02077238. The constant local
+// Fake match: a plain GetGameData() gives the pointer another place on the stack in ReceivePackets. The constant local
 // variable has no other purpose.
 static inline GameData *GetGame() {
     GameData *const game = data_020ddb30;
@@ -286,7 +286,7 @@ static inline void ClearConditions(cCharacter *unit) {
     }
 }
 
-void FieldController::func_02077238() {
+void FieldController::ReceivePackets() {
     const u32 firstPeerUnit       = 16;
     cCharacterManager *manager    = data_020ddb08;
     cCharacterManager::Node *node = manager->BuildList();
@@ -299,7 +299,7 @@ void FieldController::func_02077238() {
     }
     if (Multiplayer::IsActive()) {
         MenuManager::GetInstance();
-        u16 connected = game->mUnk_16D2;
+        u16 connected = game->mConnectedPlayers;
         for (u32 peer = 0; peer < 3; ++peer) {
             if (multi->IsConnected(peer) && peer != multi->GetLocalId()) {
                 s8 room = game->GetDungeonNo();
@@ -490,8 +490,8 @@ void FieldController::func_02077238() {
             if (GetGameData()->mMapType == 74 && peer != Multiplayer::GetLocalPlayerId() && (connected & (1 << peer)) &&
                 !multi->IsConnected(peer)) {
                 connected &= ~(u16) (1 << peer);
-                game->mUnk_16D2    = connected;
-                cFieldMenuMap *map = MapMenu();
+                game->mConnectedPlayers = connected;
+                cFieldMenuMap *map      = MapMenu();
                 map->ShowMessage(23, game->GetUnit(peer + firstPeerUnit)->mName, 0);
                 cCharacterManager *characters = data_020ddb08;
                 if (characters->GetCharacter(peer)) {
@@ -567,7 +567,7 @@ void FieldController::func_02077238() {
 
         if ((CAdvManager::GetInstance()->mScript->IsRunning() ||
              (unit->mUnk_3B0 == 1 && !FadeManager::GetInstance()->mFading)) &&
-            unit->IsDead() == false && !mUnk_FB5) {
+            unit->IsDead() == false && !mIgnoreMoves) {
             packet = network->FindPacket(id, 24);
             if (packet && unit->mEventMoveState != 8) {
                 unit->vfunc_58(1);
@@ -657,8 +657,8 @@ void FieldController::func_02077238() {
                 Multiplayer::GetLocalPlayerId();
                 unit->MoveToTarget(network->ReadInteractTarget(packet), FX32_CONST(110), false);
             }
-            this->func_02078610(unit);
-            this->func_0207886c(unit);
+            this->ReceiveSkill(unit);
+            this->ReceiveItemUse(unit);
         } else if (unit->mUnk_3B0 == 0) {
             packet = network->FindPacket(id, 34);
             if (packet) {
@@ -684,10 +684,10 @@ void FieldController::func_02077238() {
             }
         }
     }
-    mUnk_FB5 = false;
+    mIgnoreMoves = false;
 }
 
-void FieldController::func_020782e8() {
+void FieldController::ReceiveSpawns() {
     u32 i;
     Network *network = Network::GetInstance();
     if (GetGameData()->GetDungeonSyncPhase()) {
@@ -807,7 +807,7 @@ static inline bool RecordSkill(cCharacter *character, u8 sequence) {
     return multi->RecordAction(id, sequence);
 }
 
-void FieldController::func_02078610(cCharacter *character) {
+void FieldController::ReceiveSkill(cCharacter *character) {
     Network *network = Network::GetInstance();
     if (!GetGameData()->mMultiplayerMode || character->GetId() >= 3 || character->GetId() == Multiplayer::GetLocalPlayerId()) {
         return;
@@ -867,7 +867,7 @@ static inline cMainEffect *MainEffect() {
     return static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu());
 }
 
-void FieldController::func_0207886c(cCharacter *character) {
+void FieldController::ReceiveItemUse(cCharacter *character) {
     u32 slot;
     Network *network           = Network::GetInstance();
     Inventory *inventory       = Inventory::GetInstance();
@@ -899,29 +899,29 @@ void FieldController::HandleTouch(cCharacter *character, MenuTouch *touch) {
     switch (mMode) {
         case 0:
             if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
-                this->func_02078df8(character, touch);
+                this->HandleFieldTouch(character, touch);
             }
             break;
         case 2:
-            this->func_02079360(character, touch);
+            this->HandleMenuTouch(character, touch);
             break;
         case 1:
-            this->func_020793f4(character, touch);
+            this->HandleSkillTouch(character, touch);
             break;
         case 3:
-            this->func_0207941c(character, touch);
+            this->HandleMessageTouch(character, touch);
             break;
         case 4:
-            this->func_020795dc(character, touch);
+            this->HandleTacticsTouch(character, touch);
             break;
         case 5:
-            this->func_02079670(character, touch);
+            this->HandleItemTouch(character, touch);
             break;
         case 6:
-            this->func_020797f0(character, touch);
+            this->HandleGameOverTouch(character, touch);
             break;
         case 7:
-            this->func_0207983c(character, touch);
+            this->HandleBranchTouch(character, touch);
             break;
     }
 }
@@ -1055,7 +1055,7 @@ struct TouchAction {
     /* 20 */
 };
 
-void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
+void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) {
     Network *network = Network::GetInstance();
     TouchAction action;
     action.mType   = TouchAction::None;
@@ -1121,7 +1121,7 @@ void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
                     }
                     case 0:
                         if (!Multiplayer::IsActive() && target->GetId() != 0) {
-                            this->func_02079d5c();
+                            this->DeselectCharacter();
                             if (target->mSkillId == 255) {
                                 u8 id               = target->GetId();
                                 FieldCursor *cursor = FieldCursor::GetInstance();
@@ -1135,7 +1135,7 @@ void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
                         break;
                     case 2:
                     case 3: {
-                        this->func_02079d5c();
+                        this->DeselectCharacter();
                         u8 id               = target->GetId();
                         FieldCursor *cursor = FieldCursor::GetInstance();
                         cursor->SetUnit(id, 3, true);
@@ -1151,7 +1151,7 @@ void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
             }
         }
         if (!target) {
-            this->func_02079d5c();
+            this->DeselectCharacter();
             if (!(touch->flags & MenuTouch::Held) && (touch->flags & MenuTouch::Down)) {
                 FieldCursor::GetInstance()->ClearTouch();
             }
@@ -1208,13 +1208,13 @@ void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
     }
 }
 
-void FieldController::func_02079360(cCharacter *, MenuTouch *touch) {
+void FieldController::HandleMenuTouch(cCharacter *, MenuTouch *touch) {
     MenuManager *manager = MenuManager::GetInstance();
     cFieldMenuMode *menu = MenuManager::GetInstance()->GetMainMenu();
     if (menu->mMenuId == 0) {
         if (menu->mState == 6) {
             this->SetMode(0);
-            mUnk_F81 = 0;
+            mPaused  = 0;
             mUnk_F82 = 0;
         }
     } else if (menu->mState == 5 && !MenuManager::GetInstance()->IsFieldMenuFading()) {
@@ -1226,13 +1226,13 @@ void FieldController::func_02079360(cCharacter *, MenuTouch *touch) {
     }
 }
 
-void FieldController::func_020793f4(cCharacter *, MenuTouch *touch) {
+void FieldController::HandleSkillTouch(cCharacter *, MenuTouch *touch) {
     if (!MainEffect()->vfunc_5C(touch, 0)) {
-        SkillManager::GetInstance()->func_02099480();
+        SkillManager::GetInstance()->UpdateTargeting();
     }
 }
 
-void FieldController::func_0207941c(cCharacter *, MenuTouch *touch) {
+void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
     if (MainEffect()->mPrinting && MainEffect()->GetCharDelay()) {
         if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
             MainEffect()->vfunc_4C();
@@ -1266,7 +1266,7 @@ void FieldController::func_0207941c(cCharacter *, MenuTouch *touch) {
     }
 }
 
-void FieldController::func_020795dc(cCharacter *, MenuTouch *touch) {
+void FieldController::HandleTacticsTouch(cCharacter *, MenuTouch *touch) {
     u8 result = MainEffect()->vfunc_5C(touch, 0);
     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
         MainEffect()->vfunc_58();
@@ -1277,7 +1277,7 @@ void FieldController::func_020795dc(cCharacter *, MenuTouch *touch) {
     CheckMenuButton(touch);
 }
 
-void FieldController::func_02079670(cCharacter *character, MenuTouch *touch) {
+void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
     if (MainEffect()->vfunc_5C(touch, 0)) {
         return;
     }
@@ -1299,7 +1299,7 @@ void FieldController::func_02079670(cCharacter *character, MenuTouch *touch) {
                 }
             }
             if (slot) {
-                this->func_02079888(character->GetId(), slot);
+                this->UseItem(character->GetId(), slot);
                 mPickingItemTarget = false;
                 mItemTarget        = 255;
             }
@@ -1318,21 +1318,21 @@ void FieldController::func_02079670(cCharacter *character, MenuTouch *touch) {
             return;
         }
         mItemTarget = 255;
-        this->func_02079888(character->GetId(), target->GetId());
+        this->UseItem(character->GetId(), target->GetId());
     }
 }
 
-void FieldController::func_020797f0(cCharacter *, MenuTouch *touch) {
+void FieldController::HandleGameOverTouch(cCharacter *, MenuTouch *touch) {
     MainEffect()->func_ov008_021550e4(touch, 0);
     CheckMenuButton(touch);
 }
 
-void FieldController::func_0207983c(cCharacter *, MenuTouch *touch) {
+void FieldController::HandleBranchTouch(cCharacter *, MenuTouch *touch) {
     MainEffect()->func_ov008_02154e88(touch, 0);
     CheckMenuButton(touch);
 }
 
-bool FieldController::func_02079888(u8 source, u8 target) {
+bool FieldController::UseItem(u8 source, u8 target) {
     u8 item;
     u16 rate;
     u16 localId;
@@ -1378,7 +1378,7 @@ bool FieldController::func_02079888(u8 source, u8 target) {
     return true;
 }
 
-void FieldController::func_0207998c() {
+void FieldController::CheckAreas() {
     if (CAdvManager::GetInstance()->mScript->IsRunning() || GetGameData()->mFlags->Test(4004) == true ||
         GetGameData()->mChangingTask) {
         return;
@@ -1442,7 +1442,7 @@ void FieldController::func_0207998c() {
                     unit->SetManualAction(0);
                     unit->vfunc_74();
                     FieldCursor::GetInstance()->ClearTouch();
-                    mUnk_FB5 = true;
+                    mIgnoreMoves = true;
                 }
                 CAdvManager::GetInstance()->mScript->Start(area.mScript);
                 SkillManager::GetInstance()->func_020998b4();
@@ -1452,16 +1452,16 @@ void FieldController::func_0207998c() {
             }
             case 3: {
                 GameData *game = GetGameData();
-                if (!game->GetDungeonSyncPhase() && GetGameData()->mUnk_1C != 2) {
+                if (!game->GetDungeonSyncPhase() && GetGameData()->mExitRequest != 2) {
                     network->SendMapChange(i, game->mFloor, area.mMapNo, area.mPosNo);
                     GetGameData()->SetNextDungeonNo(area.mMapNo);
                     GetGameData()->SetNextPosition(area.mPosNo);
-                    GetGameData()->mUnk_1C = 1;
+                    GetGameData()->mExitRequest = 1;
                 }
                 return;
             }
             case 4:
-                if (GetGameData()->IsGimmickCleared() && GetGameData()->mUnk_1C != 1) {
+                if (GetGameData()->IsGimmickCleared() && GetGameData()->mExitRequest != 1) {
                     switch (GetGameData()->GetDungeonSyncPhase()) {
                         case 0:
                             if (Multiplayer::GetLocalPlayerId() == 0) {
@@ -1471,7 +1471,7 @@ void FieldController::func_0207998c() {
                                 GetGameData()->SetDungeonSyncPhase(1);
                                 GetNetwork()->SendDungeonRequest(i);
                             }
-                            GetGameData()->mUnk_1C = 2;
+                            GetGameData()->mExitRequest = 2;
                             this->BeginDungeonSync(true);
                             break;
                         case 1:
@@ -1495,7 +1495,7 @@ void FieldController::func_0207998c() {
     }
 }
 
-void FieldController::func_02079d5c() {
+void FieldController::DeselectCharacter() {
     if (mCharacter != -1) {
         cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter));
         if (character) {
@@ -1578,7 +1578,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
             mPreviousMapType = previous;
             game->mMapType   = eventType;
             game->mMapNo     = eventNo;
-            game->mUnk_3A    = -1;
+            game->mPosNo     = -1;
             cVecFx32 pos;
             pos.x = x;
             pos.y = y;
@@ -1608,7 +1608,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         mPreviousMapType   = previous;
         game->mMapType     = type;
         game->mMapNo       = number;
-        game->mUnk_3A      = position;
+        game->mPosNo       = position;
         const VecFx32 *destination;
         if (position != -1) {
             destination = &CMapScript::GetInstance()->mPositions[position];
@@ -1630,7 +1630,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         MenuManager::GetInstance()->mUnk_1017 = previous != type;
         if (type == 74) {
             WifiConnection::GetInstance()->SetDisconnecting(true);
-            game->mUnk_16D2 = Multiplayer::GetInstance()->GetAidBitmap();
+            game->mConnectedPlayers = Multiplayer::GetInstance()->GetAidBitmap();
         }
         if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
             FadeManager::GetInstance()->FadeOut(true, previous != type, 0, 8);
@@ -1669,7 +1669,7 @@ void FieldController::RestoreParty() {
     game->mFlags->Clear(4000);
     game->mFlags->Clear(4004);
     game->mFlags->Clear(54);
-    mUnk_FB4 = true;
+    mMenuEnabled = true;
     for (s32 i = 0; i < 3; ++i) {
         cCharacter *character = manager->GetCharacter(i);
         if (character) {

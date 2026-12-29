@@ -300,7 +300,7 @@ void cMainMenu::vfunc_08() {
     this->vfunc_10();
     if (MenuManager::GetInstance()->mUnk_EB9) {
         mMultiplayer = true;
-        MenuManager::GetInstance()->func_02062994();
+        MenuManager::GetInstance()->ResetTime();
     }
     if (MenuManager::GetInstance()->mCharacterSource != 0) {
         MenuManager::GetInstance()->SetCharacterSlot(0);
@@ -390,7 +390,7 @@ s32 cMainMenu::vfunc_2C(fx32 step) {
         case 5:
             MenuManager *menu = MenuManager::GetInstance();
             mIcon.Tick(FX32_ONE);
-            menu->func_020629ec();
+            menu->UpdateTime();
             if (++mBlinkTimer == 40) {
                 mShowNotices ^= 1;
                 mBlinkTimer = 0;
@@ -848,7 +848,7 @@ void cMainMenu::vfunc_58() {
 }
 
 u8 cMainMenu::vfunc_5C(MenuTouch *touch, u8 result) {
-    if (this->IsMultiplayer() && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (this->IsMultiplayer() && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

@@ -1388,7 +1388,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
         return 0;
     }
     if ((game->mMapType < 67 || game->mMapType > 69) && game->mMapType != 74) {
-        if (!game->mFlags->Test(4010) && data_020ddbbc->mUnk_FB4 && this->TouchButton(touch, 0, &result, true)) {
+        if (!game->mFlags->Test(4010) && data_020ddbbc->mMenuEnabled && this->TouchButton(touch, 0, &result, true)) {
             menu->mUnk_E9C                                         = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 1;
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
@@ -1401,7 +1401,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
             menu->SetMainPage(0);
             menu->SetGuildPage(0xff);
             data_020ddbd8->PlaySound(4);
-        } else if (data_020ddbbc->mUnk_FB4 && gPadPressed == PAD_BUTTON_R && gPadHeld == PAD_BUTTON_R) {
+        } else if (data_020ddbbc->mMenuEnabled && gPadPressed == PAD_BUTTON_R && gPadHeld == PAD_BUTTON_R) {
             this->CancelShortcut();
             menu->ClearButtons();
             menu->SetButtonState(0, 1, 0);
@@ -1426,7 +1426,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
             if (character->mStats.mConditions.mActive[3]) {
                 data_020ddbd8->PlaySound(2);
             } else {
-                game->func_02076038(0, 0);
+                game->ChangeCameraDistance(0, 0);
                 data_020ddbd8->PlaySound(0);
             }
         }
@@ -1546,7 +1546,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
         }
     }
     if (!game->mFlags->Test(4010) && (game->mMapType < 67 || game->mMapType > 69) && game->mMapType != 74 &&
-        !data_020ddbbc->mChoosingMessage && data_020ddbbc->mUnk_FB4 && !CAdvManager::GetInstance()->mScript->IsRunning()) {
+        !data_020ddbbc->mChoosingMessage && data_020ddbbc->mMenuEnabled && !CAdvManager::GetInstance()->mScript->IsRunning()) {
         if (gPadPressed & (PAD_BUTTON_A | PAD_BUTTON_X | PAD_BUTTON_Y | PAD_BUTTON_B)) {
 
             if (gPadPressed & PAD_BUTTON_A) {
@@ -2609,7 +2609,7 @@ void cMainEffect::UpdateWarp() {
                     member->mBits.mUnk_11 = 0;
                 }
             }
-            field->mUnk_F81 = 1;
+            field->mPaused = 1;
             data_020ddbd8->PlaySound(99);
             break;
         }
@@ -2627,7 +2627,7 @@ void cMainEffect::UpdateWarp() {
         case 3:
             menu->mUnk_1018 = 0;
             field->ChangeMap(34, 0, 0, 1);
-            field->mUnk_F81 = 0;
+            field->mPaused = 0;
             break;
         case 6: {
             menu->mUnk_1018 = 0;
@@ -2641,7 +2641,7 @@ void cMainEffect::UpdateWarp() {
             s32 pos  = lua.GetIntField("%s%d%s", "FLY_INFO", map + 1, "PosNo");
             lua.Close();
             field->ChangeMap(type, no, pos, 1);
-            field->mUnk_F81 = 0;
+            field->mPaused = 0;
             if (gMapCategories[(u8) type] == 2) {
                 data_020ddb30->mFlags->Set(4019);
             }

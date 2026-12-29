@@ -168,7 +168,7 @@ void SkillManager::Init() {
     mShaking   = false;
 }
 
-void SkillManager::func_02099480() {
+void SkillManager::UpdateTargeting() {
     for (s32 i = 0; i < 32; ++i) {
         mSkills[i].UpdateTargeting();
     }
@@ -598,7 +598,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
         }
     }
-    s32 value = data_020ddb30->mUnk_1688;
+    s32 value = data_020ddb30->mDayKind;
     switch (skillId) {
         case 101:
             if (!conditions->IsActive(31)) {
@@ -637,7 +637,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
             break;
         case 73:
-            if (!data_020ddb30->func_02075458()) {
+            if (!data_020ddb30->CanUseButterfly()) {
                 return false;
             }
             break;

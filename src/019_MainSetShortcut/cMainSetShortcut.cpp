@@ -239,7 +239,7 @@ void cMainSetShortcut::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     mState                                          = 6;
     MenuManager::GetInstance()->mButtons[4].mOffset = -32;
     u8 slot                                         = MenuManager::GetInstance()->GetCharacterSlot();
@@ -299,7 +299,7 @@ s32 cMainSetShortcut::vfunc_2C(fx32 step) {
         case 8:
             return 60;
         case 5:
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
             if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
@@ -546,7 +546,7 @@ u8 cMainSetShortcut::vfunc_5C(MenuTouch *touch, u8 result) {
             multi = false;
         }
     }
-    if (multi && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

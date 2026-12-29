@@ -1381,7 +1381,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             }
             break;
         case 9:
-            if (id == 16 && usable && data_020ddb30->func_02075458()) {
+            if (id == 16 && usable && data_020ddb30->CanUseButterfly()) {
                 if (!checkOnly) {
                     MenuManager *menu = MenuManager::GetInstance();
                     menu->ClearButtons();
@@ -1393,7 +1393,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                     FieldController *field                                 = data_020ddbbc;
                     if (field->mMode) {
-                        field->func_02079d5c();
+                        field->DeselectCharacter();
                     }
                     field->mMode         = 2;
                     data_020ddb30->mMode = 6;
@@ -1402,7 +1402,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     menu->SetGuildPage(255);
                 }
                 result = true;
-            } else if (id == 21 && usable && data_020ddb30->func_020754b4()) {
+            } else if (id == 21 && usable && data_020ddb30->CanUseFly()) {
                 if (!checkOnly) {
                     MenuManager::GetInstance()->mUnk_1018 = 4;
                 }

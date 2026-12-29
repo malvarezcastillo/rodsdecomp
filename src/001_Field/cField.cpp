@@ -161,7 +161,7 @@ cField::~cField() {
 
 int cField::vfunc_10() {
     this->MakeCurrent();
-    GetGameData()->func_02075520();
+    GetGameData()->UpdateOverlayHeap();
     if ((MenuManager::GetInstance()->GetSubMenu() && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 &&
          MenuManager::GetInstance()->GetMainMenu()->mMenuId == 24) ||
         MenuManager::GetInstance()->mUnk_ED8) {
@@ -189,8 +189,8 @@ int cField::vfunc_10() {
     if (!MenuManager::GetInstance()->GetSubMenu() || MenuManager::GetInstance()->mPreviousMainMenuId != 11) {
         FieldCursor::GetInstance()->Init();
     }
-    data_020ddbbc->func_02077238();
-    data_020ddbbc->func_020782e8();
+    data_020ddbbc->ReceivePackets();
+    data_020ddbbc->ReceiveSpawns();
     BOOL running = CAdvManager::GetInstance()->mScript->IsRunning() ? TRUE : FALSE;
     if (!running) {
         cTaskManager::GetInstance()->mUnk_FA = true;
@@ -281,7 +281,7 @@ void cField::vfunc_54() {
             if (type != 0xff) {
                 GetGameData()->mMapType = type;
                 GetGameData()->mMapNo   = number;
-                GetGameData()->mUnk_3A  = 0;
+                GetGameData()->mPosNo   = 0;
                 cVecFx32 pos;
                 pos.x = x;
                 pos.y = y;
@@ -337,17 +337,17 @@ void cField::vfunc_54() {
         }
         if (MenuManager::GetInstance()->mUnk_EDA[0]) {
             MenuManager::GetInstance()->mUnk_EDA[0] = 0;
-            GetGameData()->mUnk_3A                  = -1;
+            GetGameData()->mPosNo                   = -1;
         }
         for (int i = 0; i < 3; ++i) {
             if (GetGameData()->mPartyIds[(u8) i] != -1) {
-                this->PositionCharacter(i, GetGameData()->mUnk_3A);
+                this->PositionCharacter(i, GetGameData()->mPosNo);
             }
         }
         data_020ddb08->DeleteEnemies();
         data_020ddb08->func_0204ff1c();
-        CMapScript::GetInstance()->func_0206506c();
-        CMapScript::GetInstance()->func_02064d74();
+        CMapScript::GetInstance()->SpawnEnemies();
+        CMapScript::GetInstance()->LoadNpcs();
         cCharacter *camera = GetGameData()->GetCameraCharacter();
         cVecFx32 target;
         target.Set(camera->GetPosition() + data_020ddbbc->mOffset.mValue);
@@ -356,7 +356,7 @@ void cField::vfunc_54() {
         MenuManager::GetInstance()->func_02060a70();
         GetGameData()->mUnk_18 = 1;
     } else {
-        GetGameData()->func_02075520();
+        GetGameData()->UpdateOverlayHeap();
         LoadMap(false);
         if (MenuManager::GetInstance()->GetPreviousMode() == 1 || MenuManager::GetInstance()->mUnk_ED8) {
             MenuManager::GetInstance()->LoadFieldMenus(false, true);
@@ -369,7 +369,7 @@ void cField::vfunc_54() {
             // The original checks map type 6 twice.
             if (GetGameData()->mMapType == 5 || GetGameData()->mMapType == 6 || GetGameData()->mMapType == 6) {
                 data_020ddb08->func_0204ff1c();
-                CMapScript::GetInstance()->func_02064d74();
+                CMapScript::GetInstance()->LoadNpcs();
             }
         }
     }
@@ -501,7 +501,7 @@ void cField::Update() {
         EffectManager::GetInstance()->Update(FX32_ONE);
         AttackManager::GetInstance()->Update(FX32_ONE);
         SkillManager::GetInstance()->UpdateHits();
-        if (!data_020ddbbc->mUnk_F81) {
+        if (!data_020ddbbc->mPaused) {
             if (!fading || CAdvManager::GetInstance()->mScript->IsRunning()) {
                 if (i == 0) {
                     data_020ddbbc->Update(FX32_ONE);
@@ -510,12 +510,12 @@ void cField::Update() {
                 data_020ddb08->func_02050760();
                 data_020ddb08->func_0204ff80(FX32_ONE);
                 if (i == 0) {
-                    data_020ddbbc->func_02077238();
+                    data_020ddbbc->ReceivePackets();
                 }
             }
             data_020ddb08->Update(FX32_ONE);
             if (i == 0) {
-                data_020ddbbc->func_020782e8();
+                data_020ddbbc->ReceiveSpawns();
             }
         }
         SkillManager::GetInstance()->Update();
@@ -527,7 +527,7 @@ void cField::Update() {
     data_020ddb08->func_0204ffa0(count << FX32_SHIFT);
     ShortcutManager::GetInstance()->Update();
     if (GetGameData()->mMode != 6) {
-        data_020ddbbc->func_0207998c();
+        data_020ddbbc->CheckAreas();
     }
     data_020ddbbc->UpdateDungeonSync();
     MenuManager::GetInstance()->Update(FX32_ONE);
@@ -645,10 +645,10 @@ void cField::UpdateField() {
     }
     cVecFx32 target;
     target.Set(position + data_020ddbbc->mOffset.mValue);
-    CMapScript::GetInstance()->func_02064988(target);
+    CMapScript::GetInstance()->ClampCamera(target);
     GetGameData()->mCamera.mTarget.Set(target);
-    CMapScript::GetInstance()->func_02064a3c(target);
-    CMapScript::GetInstance()->func_02064c44(target);
+    CMapScript::GetInstance()->UpdateAreaEffects(target);
+    CMapScript::GetInstance()->UpdateEffects(target);
 }
 
 void cField::UpdateCamera() {
@@ -837,7 +837,7 @@ void cField::UpdateNetwork(bool local, bool wifi) {
 
 void cField::ReloadMap() {
     cMap::GetInstance()->Unload(true);
-    GetGameData()->func_02075520();
+    GetGameData()->UpdateOverlayHeap();
     LoadMap(true);
 }
 
@@ -880,9 +880,9 @@ void cField::ChangeMap() {
     }
     this->ReloadMap();
     FieldCursor::GetInstance()->Reset();
-    CMapScript::GetInstance()->func_02064d74();
+    CMapScript::GetInstance()->LoadNpcs();
     if (GetLocalId() == 0) {
-        CMapScript::GetInstance()->func_0206506c();
+        CMapScript::GetInstance()->SpawnEnemies();
     }
     if (oldCategory != category) {
         characters->func_02054b28(game.mPartyIds[0], 0, true);
@@ -978,7 +978,7 @@ void cField::ChangeMap() {
         const cVecFx32 &offset = field->mOffset.mValue;
         cCharacter *camera     = characters->GetCharacter(id);
         target.Set(camera->GetPosition() + offset);
-        CMapScript::GetInstance()->func_02064988(target);
+        CMapScript::GetInstance()->ClampCamera(target);
         game.mCamera.mTarget.Set(target);
         this->UpdateCamera();
         if (strlen(game.mScript)) {
@@ -1010,7 +1010,7 @@ void cField::ChangeMap() {
     game.IncrementMapCount();
     game.mMode         = 3;
     game.mChangingTask = false;
-    game.mUnk_1C       = 0;
+    game.mExitRequest  = 0;
 }
 
 void CreateField() {

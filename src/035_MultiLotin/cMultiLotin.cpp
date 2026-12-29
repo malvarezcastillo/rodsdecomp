@@ -277,8 +277,8 @@ namespace MultiMenu {
             mAllDecided = false;
             RestoreParty(true);
             this->SetPage(0);
-            if (MenuManager::GetInstance()->mUnk_EF6 == 0xFFFF) {
-                MenuManager::GetInstance()->mUnk_EF6 = 301;
+            if (MenuManager::GetInstance()->mTimeLimit == 0xFFFF) {
+                MenuManager::GetInstance()->mTimeLimit = 301;
             }
         }
         MenuManager::GetInstance()->mItemId = 0;
@@ -390,10 +390,10 @@ namespace MultiMenu {
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
                     mState                               = 5;
                     MenuManager::GetInstance()->mUnk_E9C = 5;
-                    MenuManager::GetInstance()->func_02062994();
-                    MenuManager::GetInstance()->mUnk_EF6 = 301;
-                    mWait                                = 400;
-                    mWaitStart                           = 0;
+                    MenuManager::GetInstance()->ResetTime();
+                    MenuManager::GetInstance()->mTimeLimit = 301;
+                    mWait                                  = 400;
+                    mWaitStart                             = 0;
                     this->SetPage(5);
                     mListPage  = 0;
                     mStartTime = OS_GetTick();
@@ -1104,19 +1104,19 @@ namespace MultiMenu {
         network->SendLotinItems(mLocalId, mCount, mReceived == mPlayers);
         if (mWait < WAITING && mWait < OS_TicksToMilliSeconds(this->Elapsed() - mWaitStart)) {
             this->SetPage(1);
-            MenuManager::GetInstance()->mUnk_EF6 = 301;
-            mStartTime                           = OS_GetTick();
+            MenuManager::GetInstance()->mTimeLimit = 301;
+            mStartTime                             = OS_GetTick();
             this->ResetExchange(ROLL_WAITING);
         }
     }
 
     void cMultiLotin::UpdateTimer() {
-        MenuManager::GetInstance()->func_020629ec();
+        MenuManager::GetInstance()->UpdateTime();
     }
 
     void cMultiLotin::ExchangeRolls() {
         u16 receivedIndex;
-        if (MenuManager::GetInstance()->mUnk_EF8 == 0) {
+        if (MenuManager::GetInstance()->mTimeLeft == 0) {
             switch (mPage) {
                 case 0:
                     break;
@@ -1212,7 +1212,7 @@ namespace MultiMenu {
     }
 
     void cMultiLotin::UpdateVotes() {
-        if (MenuManager::GetInstance()->mUnk_EF8 == 0 && mPage == 6) {
+        if (MenuManager::GetInstance()->mTimeLeft == 0 && mPage == 6) {
             mWait = 0;
         }
         this->CheckReady<15, 300>();
@@ -1230,7 +1230,7 @@ namespace MultiMenu {
     }
 
     void cMultiLotin::WaitForExit() {
-        if (MenuManager::GetInstance()->mUnk_EF8 == 0) {
+        if (MenuManager::GetInstance()->mTimeLeft == 0) {
             mWait = 0;
         }
         this->CheckReady<15, 300>();
@@ -1305,7 +1305,7 @@ namespace MultiMenu {
                 MenuManager::GetInstance()->mUnk_E9C                   = 8;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
                 MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
-                MenuManager::GetInstance()->mUnk_EF6 = 0xFFFF;
+                MenuManager::GetInstance()->mTimeLimit = 0xFFFF;
                 break;
             case 2:
                 ReturnToFieldMenu();

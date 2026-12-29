@@ -1028,7 +1028,7 @@ namespace TownMenu {
     void cTownMenu::MoveParty() {
         data_020ddb30->mMapType = mEntries[mSelected].mapType;
         data_020ddb30->mMapNo   = mEntries[mSelected].mapNo;
-        data_020ddb30->mUnk_3A  = 0;
+        data_020ddb30->mPosNo   = 0;
         cVecFx32 pos;
         for (u8 i = 0; i < 3; i++) {
             if (i == 0) {

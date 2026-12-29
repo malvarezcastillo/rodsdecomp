@@ -31,7 +31,7 @@ namespace MultiMenu {
         ReturnToFieldMenu();
         data_020ddb30->mMapType = data_020ddb30->mDungeonType;
         data_020ddb30->mMapNo   = data_020ddb30->mAreas[data_020ddb30->mDungeonNo];
-        data_020ddb30->mUnk_3A  = 0;
+        data_020ddb30->mPosNo   = 0;
     }
     template <class T> inline void DrawLobbyActions(T &menu) {
         if (menu.mMotion.mSlots[0].type != 4) {

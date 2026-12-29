@@ -331,7 +331,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
     GetGameData()->mMapType   = mMapType;
     GetGameData()->mMapNo     = mMapNo;
     s32 value                 = CMapScript::GetInstance()->mMapPoint;
-    GetGameData()->mUnk_3C    = value;
+    GetGameData()->mMapPoint  = value;
 }
 
 bool cMap::IsModelHidden(s32 type, u8 number, u16 index) const {

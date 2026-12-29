@@ -50,11 +50,11 @@ void cNewGame::vfunc_14() {
     data_020ddb30->mPartyIds[0] = 0;
     data_020ddb30->mPartyIds[1] = -1;
     data_020ddb30->mPartyIds[2] = -1;
-    data_020ddb30->mUnk_2C      = 0;
+    data_020ddb30->mSaveVersion = 0;
     strcpy(data_020ddb30->mScript, mLua.GetStringField("%s%s", "NEWGAME_INFO", "FirstScript"));
     data_020ddb30->mMapType  = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapType");
     data_020ddb30->mMapNo    = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapNo");
-    data_020ddb30->mUnk_3A   = 0;
+    data_020ddb30->mPosNo    = 0;
     data_020ddb30->mProgress = 0;
     data_020ddb30->mFlags->ClearAll();
     data_020ddb30->InitFlags();

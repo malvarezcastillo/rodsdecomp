@@ -343,42 +343,42 @@ void MenuManager::SlideButtons(s32 step) {
     }
 }
 
-void MenuManager::func_02062994() {
+void MenuManager::ResetTime() {
     mUnk_EFA = 0;
     if (Multiplayer::IsActive()) {
-        mLocalId = Multiplayer::GetLocalPlayerId();
-        mUnk_EF8 = 300;
+        mLocalId  = Multiplayer::GetLocalPlayerId();
+        mTimeLeft = 300;
     }
 }
 
-void MenuManager::func_020629ec() {
+void MenuManager::UpdateTime() {
     if (!Multiplayer::IsActive()) {
         return;
     }
     if (mLocalId == 0) {
-        if (GetInstance()->mUnk_EF6 == 301) {
-            GetInstance()->mUnk_EF6 = 300;
-            mStartTick              = OS_GetTick();
+        if (GetInstance()->mTimeLimit == 301) {
+            GetInstance()->mTimeLimit = 300;
+            mStartTick                = OS_GetTick();
         }
         OSTick now     = OS_GetTick();
         OSTick elapsed = now < mStartTick ? now + mStartTick : now - mStartTick;
         Network::GetInstance()->SendMenuTimeLeft(0, 300 - OS_TicksToSeconds(elapsed));
-    } else if (GetInstance()->mUnk_EF6 == 301) {
+    } else if (GetInstance()->mTimeLimit == 301) {
         u32 packet = Network::GetInstance()->FindPacket(0, 13, NULL);
         if (packet) {
-            u16 seconds             = Network::GetInstance()->ReadMenuTimeLeft(packet);
-            GetInstance()->mUnk_EF6 = seconds;
-            mStartTick              = OS_GetTick();
+            u16 seconds               = Network::GetInstance()->ReadMenuTimeLeft(packet);
+            GetInstance()->mTimeLimit = seconds;
+            mStartTick                = OS_GetTick();
         }
     }
-    if (GetInstance()->mUnk_EF6 < 301) {
+    if (GetInstance()->mTimeLimit < 301) {
         OSTick now     = OS_GetTick();
         OSTick elapsed = now < mStartTick ? now + mStartTick : now - mStartTick;
         OSTick seconds = OS_TicksToSeconds(elapsed);
-        if (seconds < GetInstance()->mUnk_EF6) {
-            mUnk_EF8 = GetInstance()->mUnk_EF6 - seconds;
-        } else if (mUnk_EF8) {
-            mUnk_EF8 = 0;
+        if (seconds < GetInstance()->mTimeLimit) {
+            mTimeLeft = GetInstance()->mTimeLimit - seconds;
+        } else if (mTimeLeft) {
+            mTimeLeft = 0;
         }
     }
 }
@@ -387,7 +387,7 @@ void MenuManager::DrawTime(cMessage *message, void *text, u16 stride) {
     char buffer[16];
     message->SetMessage(177);
     GetInstance()->GetMainMenu()->DrawMessage(text, stride, 0, message, false, 197, 3, 0, 0);
-    sprintf(buffer, "%d:%02d", mUnk_EF8 / 60, mUnk_EF8 % 60);
+    sprintf(buffer, "%d:%02d", mTimeLeft / 60, mTimeLeft % 60);
     GetInstance()->GetMainMenu()->DrawString(text, stride, 0, buffer, 224, 3, 0, 0);
 }
 

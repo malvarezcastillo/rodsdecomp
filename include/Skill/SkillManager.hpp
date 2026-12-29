@@ -32,7 +32,7 @@ public:
     SkillManager();
     static SkillManager *GetInstance();
     void Init();
-    void func_02099480();
+    void UpdateTargeting();
     void Update();
     void Draw();
     void UpdateHits();

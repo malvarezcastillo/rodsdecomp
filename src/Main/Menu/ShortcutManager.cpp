@@ -198,11 +198,11 @@ void ShortcutManager::Update() {
                 }
             }
             if (slot->mType == 1) {
-                if (slot->mId == 16 && !GetGameData()->func_02075458()) {
+                if (slot->mId == 16 && !GetGameData()->CanUseButterfly()) {
                     slot->mUsable = 0;
                     continue;
                 }
-                if (slot->mId == 21 && !GetGameData()->func_020754b4()) {
+                if (slot->mId == 21 && !GetGameData()->CanUseFly()) {
                     slot->mUsable = 0;
                     continue;
                 }

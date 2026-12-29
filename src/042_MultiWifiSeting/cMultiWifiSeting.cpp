@@ -102,7 +102,7 @@ namespace MultiMenu {
         data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[1], 1, true);
         data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[2], 2, true);
         data_020ddb08->func_0204ff1c();
-        CMapScript::GetInstance()->func_02064d74();
+        CMapScript::GetInstance()->LoadNpcs();
 
         MenuManager::GetInstance()->mUnk_E9C                   = 0;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 51;

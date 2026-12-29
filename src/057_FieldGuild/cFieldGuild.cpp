@@ -240,7 +240,7 @@ void cFieldGuild::DrawText() {
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 24, 122, 0, 0);
     s32 count            = data_020ddb30->func_0207423c();
     cGuildManager *guild = cGuildManager::GetInstance();
-    s32 members          = data_020ddb30->func_02074208();
+    s32 members          = data_020ddb30->GetRecruitCount();
     sprintf(text, "%d/%d", count + members, count + guild->GetMemberLimit(NULL));
     this->DrawString(mText, 32, 1, text, 136, 122, 0, 0);
 

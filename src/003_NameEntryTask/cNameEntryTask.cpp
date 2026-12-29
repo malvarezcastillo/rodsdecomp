@@ -128,8 +128,8 @@ cNameEntryTask::cNameEntryTask() {}
 
 cNameEntryTask::~cNameEntryTask() {
     delete mEntry;
-    if (data_020ddb30->mUnk_1C70 != 3) {
-        data_020ddb30->mUnk_1C70 = 0;
+    if (data_020ddb30->mNameEntryType != 3) {
+        data_020ddb30->mNameEntryType = 0;
     }
 }
 
@@ -145,7 +145,7 @@ int cNameEntryTask::vfunc_10() {
     char initial[48];
     initial[0] = 0;
     int capacity;
-    switch (data_020ddb30->mUnk_1C70) {
+    switch (data_020ddb30->mNameEntryType) {
         case 1:
             capacity = 8;
             if (data_020ddb30->mLanguage == 1) {
@@ -213,7 +213,7 @@ int cNameEntryTask::vfunc_1C() {
 void cNameEntryTask::vfunc_14() {
     if (!FadeManager::GetInstance()->mFading) {
         if (mEntry->mState == 3) {
-            switch (data_020ddb30->mUnk_1C70) {
+            switch (data_020ddb30->mNameEntryType) {
                 case 1:
                     strcpy(data_020ddb30->mUnits[0].mName, mName);
                     strcpy(data_020ddb30->mLoginName, mName);
@@ -235,12 +235,12 @@ void cNameEntryTask::vfunc_14() {
                 case 12:
                 case 13:
                 case 14: {
-                    u8 unit = data_020ddb30->mUnk_1C70 + 1;
+                    u8 unit = data_020ddb30->mNameEntryType + 1;
                     strcpy(data_020ddb30->mUnits[unit].mName, mName);
                     break;
                 }
             }
-            if (data_020ddb30->mUnk_1C70 == 3) {
+            if (data_020ddb30->mNameEntryType == 3) {
                 MenuManager::GetInstance()->mFieldTextId           = 38;
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 7;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
@@ -251,7 +251,7 @@ void cNameEntryTask::vfunc_14() {
                 data_020ddbbc->SetMode(2);
                 cTaskID::GetInstance()->mNext = 3;
                 mUnk_08                       = 0;
-            } else if (data_020ddb30->mUnk_1C70 >= 4 && data_020ddb30->mUnk_1C70 <= 14) {
+            } else if (data_020ddb30->mNameEntryType >= 4 && data_020ddb30->mNameEntryType <= 14) {
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 5;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 23;
@@ -260,7 +260,7 @@ void cNameEntryTask::vfunc_14() {
                 data_020ddb30->mMode          = 9;
                 cTaskID::GetInstance()->mNext = 3;
                 mUnk_08                       = 0;
-            } else if (data_020ddb30->mUnk_1C70 == 1) {
+            } else if (data_020ddb30->mNameEntryType == 1) {
                 MenuManager::GetInstance()->mFieldTextId           = 37;
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 7;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;

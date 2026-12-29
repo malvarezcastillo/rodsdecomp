@@ -632,7 +632,7 @@ void cMainHave::vfunc_08() {
     this->vfunc_10();
     if (MenuManager::GetInstance()->mUnk_EB9) {
         mMultiplayer = true;
-        MenuManager::GetInstance()->func_02062994();
+        MenuManager::GetInstance()->ResetTime();
     }
     for (s32 i = 0; i < 3; ++i) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
@@ -740,7 +740,7 @@ s32 cMainHave::vfunc_2C(fx32 step) {
         case 8:
             return 60;
         case 5:
-            menu->func_020629ec();
+            menu->UpdateTime();
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
             mCursor.Tick(FX32_ONE);
@@ -1587,10 +1587,10 @@ void cMainHave::DrawTargetText() {
             mItemMessage.Format(cItemDatabase::GetInstance()->GetItem(mType, mItemId)->GetName());
             this->DrawMessage(mText, 32, 1, &mItemMessage, false, 29, 42, 0, 0);
 
-            if (mItemId == 16 && !data_020ddb30->func_02075458()) {
+            if (mItemId == 16 && !data_020ddb30->CanUseButterfly()) {
                 menu->SetMenuMessage(28);
                 color = 12;
-            } else if (mItemId == 21 && !data_020ddb30->func_020754b4()) {
+            } else if (mItemId == 21 && !data_020ddb30->CanUseFly()) {
                 menu->SetMenuMessage(30);
                 color = 12;
             } else {
@@ -1748,10 +1748,10 @@ void cMainHave::DrawTargetButtons() {
         bool enabled = true;
         s32 index    = MenuManager::GetInstance()->mItemId;
         if (Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried) == 16) {
-            if (!data_020ddb30->func_02075458()) {
+            if (!data_020ddb30->CanUseButterfly()) {
                 enabled = false;
             }
-        } else if (!data_020ddb30->func_020754b4()) {
+        } else if (!data_020ddb30->CanUseFly()) {
             enabled = false;
         }
         if (!enabled) {
@@ -2171,7 +2171,7 @@ void cMainHave::vfunc_58() {
 
 u8 cMainHave::vfunc_5C(MenuTouch *touch, u8 result) {
     MenuManager *menu = MenuManager::GetInstance();
-    if (Multiplayer::IsActive() && menu->mUnk_EF8 == 0) {
+    if (Multiplayer::IsActive() && menu->mTimeLeft == 0) {
         menu->func_02062be8();
         return result;
     }
@@ -2512,7 +2512,7 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
     if (mUseHere) {
         s32 index = MenuManager::GetInstance()->mItemId;
         if (Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried) == 16) {
-            if (!data_020ddb30->func_02075458()) {
+            if (!data_020ddb30->CanUseButterfly()) {
                 if (touch->flags & 4) {
                     MenuManager::GetInstance()->mUnk_EAC = 1;
                     this->CloseTarget();
@@ -2520,7 +2520,7 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
                 }
                 return result;
             }
-        } else if (!data_020ddb30->func_020754b4()) {
+        } else if (!data_020ddb30->CanUseFly()) {
             if (touch->flags & 4) {
                 MenuManager::GetInstance()->mUnk_EAC = 1;
                 this->CloseTarget();

@@ -277,7 +277,7 @@ void cMainStatus::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    MenuManager::GetInstance()->func_02062994();
+    MenuManager::GetInstance()->ResetTime();
     this->ReadStats();
     mUnk_24               = data_020ddb30->mMode == 2;
     u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
@@ -326,7 +326,7 @@ s32 cMainStatus::vfunc_2C(fx32 step) {
         case 8:
             return 60;
         case 5: {
-            menu->func_020629ec();
+            menu->UpdateTime();
             if (mTransition < 0x2000) {
                 mPlus.Tick(FX32_ONE);
                 mMinus.Tick(FX32_ONE);
@@ -782,7 +782,7 @@ u8 cMainStatus::vfunc_5C(MenuTouch *touch, u8 result) {
             multi = false;
         }
     }
-    if (multi && menu->mUnk_EF8 == 0) {
+    if (multi && menu->mTimeLeft == 0) {
         menu->func_02062be8();
         return result;
     }

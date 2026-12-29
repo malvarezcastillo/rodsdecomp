@@ -479,7 +479,7 @@ void CAdvScript::Update() {
             }
             break;
         case WAIT_NAME_ENTRY:
-            if (!game->mUnk_1C70) {
+            if (!game->mNameEntryType) {
                 mState = WAIT_MAP_CHANGE;
             }
             break;
@@ -776,7 +776,7 @@ int Lua_WaitTime(lua_State *state) {
 int Lua_GoToWorldMap(lua_State *state) {
     LuaScript lua(state);
     data_020ddbbc->ChangeMap(34, 0, 0, 0);
-    data_020ddb30->mUnk_3C                      = lua.GetInt(1);
+    data_020ddb30->mMapPoint                    = lua.GetInt(1);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MAP_CHANGE;
     return lua.Yield();
 }
@@ -1090,11 +1090,11 @@ int Lua_ChangeCameraDist(lua_State *state) {
     s32 count = lua.GetCount();
     if (count == 1) {
         u16 distance = lua.GetInt(1);
-        data_020ddb30->func_02076038(distance, 0);
+        data_020ddb30->ChangeCameraDistance(distance, 0);
     } else if (count == 2) {
         s32 arg      = lua.GetInt(2);
         u16 distance = lua.GetInt(1);
-        data_020ddb30->func_02076038(distance, arg);
+        data_020ddb30->ChangeCameraDistance(distance, arg);
     }
     return 0;
 }
@@ -1663,7 +1663,7 @@ int Lua_WaitUnitAlpha(lua_State *state) {
 
 int Lua_NameEntry(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mUnk_1C70                    = lua.GetInt(1) + 1;
+    data_020ddb30->mNameEntryType               = lua.GetInt(1) + 1;
     data_020ddb30->mMode                        = 8;
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_NAME_ENTRY;
     return lua.Yield();
@@ -1984,7 +1984,7 @@ int Lua_StartQuestView(lua_State *state) {
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
     FieldController *field                                 = data_020ddbbc;
     if (field->mMode) {
-        field->func_02079d5c();
+        field->DeselectCharacter();
     }
     field->mMode                                = 2;
     data_020ddb30->mMode                        = 6;

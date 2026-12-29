@@ -372,7 +372,7 @@ u8 cMainGuildMenu::vfunc_5C(MenuTouch *touch, u8 result) {
                             data_020ddbd8->PlaySound(0);
                             break;
                         case 1:
-                            if (data_020ddb30->func_02074208()) {
+                            if (data_020ddb30->GetRecruitCount()) {
                                 this->OpenMemberList();
                                 MenuManager::GetInstance()->ClearNotice();
                                 data_020ddbd8->PlaySound(0);

@@ -302,7 +302,7 @@ void cMainEquip::vfunc_08() {
     if (menu->mUnk_EB9) {
         mUnk_24        = true;
         menu->mUnk_EBB = false;
-        menu->func_02062994();
+        menu->ResetTime();
     }
     if (Multiplayer::IsActive()) {
         s32 local = 0;
@@ -368,7 +368,7 @@ s32 cMainEquip::vfunc_2C(fx32 step) {
             MenuManager::GetInstance()->ClearNotice();
             return 60;
         case 5:
-            MenuManager::GetInstance()->func_020629ec();
+            MenuManager::GetInstance()->UpdateTime();
             if (mButtonTimer > 0 && --mButtonTimer == 0) {
                 this->vfunc_58();
             }
@@ -693,7 +693,7 @@ u8 cMainEquip::vfunc_5C(MenuTouch *touch, u8 result) {
     if (FadeManager::GetInstance()->mFading || mButtonTimer > 0) {
         return 0;
     }
-    if (Multiplayer::IsActive() && MenuManager::GetInstance()->mUnk_EF8 == 0) {
+    if (Multiplayer::IsActive() && MenuManager::GetInstance()->mTimeLeft == 0) {
         MenuManager::GetInstance()->func_02062be8();
         return result;
     }

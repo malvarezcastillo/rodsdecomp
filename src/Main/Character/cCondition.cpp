@@ -164,7 +164,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
         Remove(func_0208d640());
     }
     if (id == 3 && LocalId() == mOwner) {
-        data_020ddb30->func_02076038(100, 0);
+        data_020ddb30->ChangeCameraDistance(100, 0);
     }
     return true;
 }

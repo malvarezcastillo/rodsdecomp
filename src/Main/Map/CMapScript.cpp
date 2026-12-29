@@ -425,7 +425,7 @@ s32 CMapScript::FindArea(const cVecFx32 *position) {
     return -1;
 }
 
-bool CMapScript::func_02064988(cVecFx32 &position) {
+bool CMapScript::ClampCamera(cVecFx32 &position) {
     cVecFx32 corner, center;
     data_020ddbbc->ScreenToWorld(255, 191, &corner, 0);
     center.Set(GetGameData()->mCamera.mTarget);
@@ -450,7 +450,7 @@ bool CMapScript::func_02064988(cVecFx32 &position) {
     return clamped;
 }
 
-void CMapScript::func_02064a3c(const cVecFx32 &) {
+void CMapScript::UpdateAreaEffects(const cVecFx32 &) {
     bool enabled = !GetGameData()->mFlags->Test(4004);
     bool running = false;
     if (CAdvManager::GetInstance()->mScript->IsRunning()) {
@@ -504,7 +504,7 @@ void CMapScript::func_02064a3c(const cVecFx32 &) {
     }
 }
 
-void CMapScript::func_02064c44(const cVecFx32 &) {
+void CMapScript::UpdateEffects(const cVecFx32 &) {
     EffectParams params;
     params.Init();
     params.mType = EffectParams::Particle;
@@ -542,7 +542,7 @@ void CMapScript::RemoveEffects() {
 
 static u16 sGimmickHp[] = {20, 30, 35, 40, 50, 65, 70, 85, 90, 100};
 
-void CMapScript::func_02064d74() {
+void CMapScript::LoadNpcs() {
     GameData *game             = GetGameData();
     cCharacterManager *manager = data_020ddb08;
     u8 slot                    = 0;
@@ -642,7 +642,7 @@ void CMapScript::func_02064d74() {
     }
 }
 
-void CMapScript::func_0206506c() {
+void CMapScript::SpawnEnemies() {
     if (GetGameData()->mFlags->Test(4001) || GetGameData()->mFlags->Test(4015) || !mSpawnPositionCount) {
         return;
     }
@@ -660,7 +660,7 @@ void CMapScript::func_0206506c() {
     }
 }
 
-void CMapScript::func_0206511c() {
+void CMapScript::RespawnEnemy() {
     if (!GetGameData()->mFlags->Test(4001) && mSpawnPositionCount) {
         u8 *positions = new(2, NULL, 0) u8[mSpawnPositionCount];
         this->ShufflePositions(positions, mSpawnPositionCount);

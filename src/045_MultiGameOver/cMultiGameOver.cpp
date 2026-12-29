@@ -112,8 +112,8 @@ namespace MultiMenu {
             this->SetPage(2);
         } else {
             mLocalId = Multiplayer::GetLocalPlayerId();
-            if (MenuManager::GetInstance()->mUnk_EF6 == 0xffff) {
-                MenuManager::GetInstance()->mUnk_EF6 = 301;
+            if (MenuManager::GetInstance()->mTimeLimit == 0xffff) {
+                MenuManager::GetInstance()->mTimeLimit = 301;
             }
             this->SetPage(0);
         }
@@ -466,11 +466,11 @@ namespace MultiMenu {
     }
 
     void cMultiGameOver::UpdateTimer() {
-        MenuManager::GetInstance()->func_020629ec();
+        MenuManager::GetInstance()->UpdateTime();
     }
 
     void cMultiGameOver::UpdateVotes() {
-        if (MenuManager::GetInstance()->mUnk_EF8 == 0) {
+        if (MenuManager::GetInstance()->mTimeLeft == 0) {
             switch (mPage) {
                 case 0:
                     mDelay = 0;
@@ -556,8 +556,8 @@ namespace MultiMenu {
             this->LeaveGame();
             this->SetPage(1);
         }
-        MenuManager::GetInstance()->mUnk_EF6 = 0xffff;
-        MenuManager::GetInstance()->func_02062994();
+        MenuManager::GetInstance()->mTimeLimit = 0xffff;
+        MenuManager::GetInstance()->ResetTime();
         mVoted = 0;
         mReady = 0;
         mDelay = 501;

@@ -951,7 +951,7 @@ void cTitle::vfunc_14() {
                     data_020ddb30->InitUnits();
                     ShortcutManager::GetInstance()->ClearType(3);
                     ShortcutManager::GetInstance()->Set(0, 0, 0, 183, 0, 0, 1);
-                    data_020ddb30->mUnk_1C70      = 1;
+                    data_020ddb30->mNameEntryType = 1;
                     data_020ddb30->mMode          = 2;
                     cTaskID::GetInstance()->mNext = 5;
                     mButtons[0].SetSequence(5, true);

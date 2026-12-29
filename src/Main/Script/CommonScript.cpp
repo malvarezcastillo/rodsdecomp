@@ -455,7 +455,7 @@ int Lua_GuildPartyIn(lua_State *state) {
     u32 id = script.GetInt(1);
     if ((s32) id >= 22) {
         cGuildManager *guild = cGuildManager::GetInstance();
-        u32 count            = data_020ddb30->func_02074208();
+        u32 count            = data_020ddb30->GetRecruitCount();
         if (count >= guild->GetMemberLimit(NULL)) {
             return 0;
         }
