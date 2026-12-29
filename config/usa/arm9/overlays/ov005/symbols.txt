@@ -1,39 +1,33 @@
 _Z11CreateTitlev kind:function(arm,size=0x38) addr:0x0214bb80
-func_ov005_0214bbb8 kind:function(arm,size=0x17c) addr:0x0214bbb8
+_ZN6cTitleC1Ev kind:function(arm,size=0x17c) addr:0x0214bbb8
 _ZN6cTitleD1Ev kind:function(arm,size=0x240) addr:0x0214bd34
 _ZN6cTitleD0Ev kind:function(arm,size=0x248) addr:0x0214bf74
-func_ov005_0214c1bc kind:function(arm,size=0xde0) addr:0x0214c1bc
-func_ov005_0214cf9c kind:function(arm,size=0x5b8) addr:0x0214cf9c
-func_ov005_0214d554 kind:function(arm,size=0x90) addr:0x0214d554
-func_ov005_0214d5e4 kind:function(arm,size=0xec) addr:0x0214d5e4
-func_ov005_0214d6d0 kind:function(arm,size=0x28) addr:0x0214d6d0
-func_ov005_0214d6f8 kind:function(arm,size=0x23a0) addr:0x0214d6f8
-func_ov005_0214fa98 kind:function(arm,size=0x43c) addr:0x0214fa98
-func_ov005_0214fed4 kind:function(arm,size=0x68c) addr:0x0214fed4
-func_ov005_02150560 kind:function(arm,size=0xa0) addr:0x02150560
-func_ov005_02150600 kind:function(arm,size=0x4c) addr:0x02150600
-data_ov005_0215064c kind:data(any) addr:0x0215064c
-data_ov005_02150660 kind:data(any) addr:0x02150660
-data_ov005_02150662 kind:data(any) addr:0x02150662
-data_ov005_0215066b kind:data(any) addr:0x0215066b
-data_ov005_02150674 kind:data(any) addr:0x02150674
-data_ov005_0215067e kind:data(any) addr:0x0215067e
-data_ov005_02150688 kind:data(any) addr:0x02150688
-data_ov005_02150692 kind:data(any) addr:0x02150692
-data_ov005_0215069d kind:data(any) addr:0x0215069d
-data_ov005_021506ad kind:data(any) addr:0x021506ad
-data_ov005_021506bd kind:data(any) addr:0x021506bd
-data_ov005_021506d4 kind:data(any) addr:0x021506d4
-data_ov005_021506d8 kind:data(any) addr:0x021506d8
-data_ov005_021506dc kind:data(any) addr:0x021506dc
-data_ov005_021506e0 kind:data(any) addr:0x021506e0
-data_ov005_02150708 kind:data(any) addr:0x02150708
-data_ov005_02150761 kind:data(any) addr:0x02150761
-data_ov005_021507e9 kind:data(any) addr:0x021507e9
+_ZN6cTitle8vfunc_10Ev kind:function(arm,size=0xde0) addr:0x0214c1bc
+_ZN6cTitle13ShowCardErrorEv kind:function(arm,size=0x5b8) addr:0x0214cf9c
+_ZN6cTitle11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x90) addr:0x0214d554
+_ZN6cTitle11DrawMessageEPvtP8cMessagetti kind:function(arm,size=0xec) addr:0x0214d5e4
+_ZN6cTitle8vfunc_1CEv kind:function(arm,size=0x28) addr:0x0214d6d0
+_ZN6cTitle8vfunc_14Ev kind:function(arm,size=0x23a0) addr:0x0214d6f8
+_ZN6cTitle11UpdateIntroEi kind:function(arm,size=0x43c) addr:0x0214fa98
+_ZN6cTitle8vfunc_18Ev kind:function(arm,size=0x68c) addr:0x0214fed4
+_ZN6cTitle10WaitVBlankEi kind:function(arm,size=0xa0) addr:0x02150560
+_ZN6cTitle7HitTestEPK9MenuTouchPKNS_6ButtonE kind:function(arm,size=0x4c) addr:0x02150600
+@12516 kind:data(any) addr:0x0215064c local
+sMessageCount kind:data(any) addr:0x02150660 local
+sEnContinue kind:data(any) addr:0x02150662 local
+sEnNewGame kind:data(any) addr:0x0215066b local
+sKrLoadGame kind:data(any) addr:0x02150674 local
+sKrNewGame kind:data(any) addr:0x0215067e local
+sEnLoadGame kind:data(any) addr:0x02150688 local
+sKrContinue kind:data(any) addr:0x02150692 local
+sJpNewGame kind:data(any) addr:0x0215069d local
+sJpLoadGame kind:data(any) addr:0x021506ad local
+sJpContinue kind:data(any) addr:0x021506bd local
+sMessages kind:data(any) addr:0x021506d4 local
+sEnCardError kind:data(any) addr:0x02150708 local
+sKrCardError kind:data(any) addr:0x02150761 local
+sJpCardError kind:data(any) addr:0x021507e9 local
 _ZTS6cTitle kind:data(any) addr:0x02150874
 _ZTI6cTitle kind:data(any) addr:0x0215087c
 _ZTV6cTitle kind:data(any) addr:0x02150888
-data_ov005_021508ec kind:data(any) addr:0x021508ec
-data_ov005_02150903 kind:data(any) addr:0x02150903
-data_ov005_0215091c kind:data(any) addr:0x0215091c
-data_ov005_02150926 kind:data(any) addr:0x02150926
+@stringBase0 kind:data(any) addr:0x021508ec local
