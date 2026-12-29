@@ -106,6 +106,15 @@ public:
         MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, top + (s16) y, tile, palette,
                                                            2, sequence, 0);
     }
+    void GetItemButton(u8 index, bool remote, u8 &sequence, s16 &y) {
+        if (remote) {
+            sequence = MAIN_MENU_BUTTON_DISABLED;
+            y        = 0;
+        } else {
+            sequence = GetButtonSequence(index, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            y        = MenuManager::GetInstance()->GetButtonState(index);
+        }
+    }
     void DrawNotices(u8 page);
     void UpdateLevelEffect(u8 slot);
     void ClearText();
@@ -587,6 +596,8 @@ void cMainMenu::DrawButtons() {
     s16 offset   = this->GetPanelOffset();
     s32 priority = 3;
     MenuButtonSequence sequence;
+    s16 yOffset;
+    u8 optionSequence;
     switch (MenuManager::GetInstance()->GetMainPage()) {
         case 0: {
             this->DrawPanel(offset);
@@ -604,49 +615,25 @@ void cMainMenu::DrawButtons() {
             priority    = 2;
             bool remote = this->IsRemote();
             {
-                u8 sequence;
-                s16 y;
-                if (remote) {
-                    sequence = MAIN_MENU_BUTTON_DISABLED;
-                    y        = 0;
-                } else {
-                    sequence = GetButtonSequence(3, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    y        = MenuManager::GetInstance()->GetButtonState(3);
-                }
+                this->GetItemButton(3, remote, optionSequence, yOffset);
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 60 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
+                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 60 + yOffset, tile,
+                                                                   palette, 2, optionSequence, 0);
             }
             {
-                u8 sequence;
-                s16 y;
-                if (remote) {
-                    sequence = MAIN_MENU_BUTTON_DISABLED;
-                    y        = 0;
-                } else {
-                    sequence = GetButtonSequence(4, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    y        = MenuManager::GetInstance()->GetButtonState(4);
-                }
+                this->GetItemButton(4, remote, optionSequence, yOffset);
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
+                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + yOffset, tile,
+                                                                   palette, 2, optionSequence, 0);
             }
             {
-                u8 sequence;
-                s16 y;
-                if (remote) {
-                    sequence = MAIN_MENU_BUTTON_DISABLED;
-                    y        = 0;
-                } else {
-                    sequence = GetButtonSequence(5, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    y        = MenuManager::GetInstance()->GetButtonState(5);
-                }
+                this->GetItemButton(5, remote, optionSequence, yOffset);
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 124 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
+                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 124 + yOffset, tile,
+                                                                   palette, 2, optionSequence, 0);
             }
             break;
         }
@@ -656,19 +643,17 @@ void cMainMenu::DrawButtons() {
             sequence = GetButtonSequence(6, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
             this->DrawPanelButton(6, offset, 60, sequence);
             {
-                u8 sequence;
-                s16 y;
                 if (data_020ddb30->mProgress >= 500) {
-                    sequence = GetButtonSequence(7, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    y        = MenuManager::GetInstance()->GetButtonState(7);
+                    optionSequence = GetButtonSequence(7, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+                    yOffset        = MenuManager::GetInstance()->GetButtonState(7);
                 } else {
-                    sequence = MAIN_MENU_BUTTON_DISABLED;
-                    y        = 0;
+                    optionSequence = MAIN_MENU_BUTTON_DISABLED;
+                    yOffset        = 0;
                 }
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
+                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + yOffset, tile,
+                                                                   palette, 2, optionSequence, 0);
             }
             sequence = GetButtonSequence(8, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
             this->DrawPanelButton(8, offset, 124, sequence);
@@ -680,19 +665,17 @@ void cMainMenu::DrawButtons() {
             sequence = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
             this->DrawPanelButton(9, offset, 60, sequence);
             {
-                u8 sequence;
-                s16 y;
                 if (data_020ddb30->mFlags->Test(4007)) {
-                    sequence = MAIN_MENU_BUTTON_DISABLED;
-                    y        = 0;
+                    optionSequence = MAIN_MENU_BUTTON_DISABLED;
+                    yOffset        = 0;
                 } else {
-                    sequence = GetButtonSequence(10, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    y        = MenuManager::GetInstance()->GetButtonState(10);
+                    optionSequence = GetButtonSequence(10, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+                    yOffset        = MenuManager::GetInstance()->GetButtonState(10);
                 }
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
+                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + yOffset, tile,
+                                                                   palette, 2, optionSequence, 0);
             }
             break;
         }
