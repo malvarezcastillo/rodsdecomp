@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Character/cUnit.hpp"
 #include "Graphics/cNtrVrm.hpp"
 #include "Item/cItemBase.hpp"
 #include "Menu/MenuOam.hpp"
@@ -7,8 +8,6 @@
 
 class cFieldMenuMode;
 struct SaveData;
-struct UnitStats;
-struct StatModifiers;
 
 class MenuManager {
 public:
@@ -33,7 +32,11 @@ public:
     /* 0D9C */ cMessage mJobMessage;
     /* 0DC4 */ u8 mUnk_DC4[0xC];
     /* 0DD0 */ cMessage mMenuMessage;
-    /* 0DF8 */ u8 mUnk_DF8[0x9B];
+    /* 0DF8 */ u8 mUnk_DF8[0xC];
+    /* 0E04 */ UnitStats mStats;
+    /* 0E48 */ u8 mUnk_E48[0x48];
+    /* 0E90 */ bool mStatsChanged;
+    /* 0E91 */ u8 mUnk_E91[2];
     /* 0E93 */ u8 mCharacterSlot;
     /* 0E94 */ u16 mItemId;
     /* 0E96 */ u8 mUnk_E96[2];
@@ -169,11 +172,17 @@ public:
     s32 GetTownIndex(s32 mapType);
     void func_02061cf4(u8 value);
     void func_02061d0c(u8 value);
+    void ApplyStats();
+    UnitStats *GetStats() {
+        return &mStats;
+    }
     void SetCharacterSlot(u8 value);
     u8 GetCharacterSlot();
     void SetMenuMessage(s32 id);
+    void PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 dex, u16 luk);
     void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
     void func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
+    s32 GetStatColor(s32 change);
     s32 GetQuantityColor(s32 quantity, s32 limit);
     void ClearButtons();
     bool TickMessage() {

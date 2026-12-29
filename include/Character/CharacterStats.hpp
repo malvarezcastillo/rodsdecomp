@@ -62,7 +62,7 @@ public:
     bool AddBaseExp(u32 amount);
     void SetJobExp(u32 value);
     bool AddJobExp(s32 job, u32 amount);
-    void SetStatusPoints(u16 value);
+    void SetStatusPoints(s16 value);
     u16 AddStatusPoints(s16 amount);
 
     void SetSkillPoints(u8 value);

@@ -46,6 +46,7 @@ public:
 
     s32 func_02050a38(u8 target, u8 source, u16 arg, s32 arg4, s32 arg5);
     s32 LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *appearance);
+    cCharacter *CreateCharacter(u8 slot, CharacterAppearance appearance, s32 arg, bool initialize);
     void DeleteCharacter(u8 slot);
     void AddExp(u8 slot, s32 amount, bool job, bool arg);
     void JobChange(s32 slot, s32 job);

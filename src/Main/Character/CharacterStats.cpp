@@ -279,7 +279,7 @@ bool CharacterStats::AddJobExp(s32 job, u32 amount) {
     return gained;
 }
 
-void CharacterStats::SetStatusPoints(u16 value) {
+void CharacterStats::SetStatusPoints(s16 value) {
     mBase.mStatusPoints = value;
     if (mBase.mStatusPoints > 9999) {
         mBase.mStatusPoints = 9999;
