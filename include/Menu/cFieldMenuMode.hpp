@@ -52,6 +52,27 @@ public:
     virtual s32 vfunc_68();
     virtual void vfunc_6C();
 
+    s32 UpdateFieldMenu(s32 id) {
+        switch (mState) {
+            case 0:
+                this->vfunc_08();
+                break;
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                break;
+            case 7:
+                mState = 8;
+                break;
+            case 8:
+                return 60;
+        }
+        return id;
+    }
+
     u16 DrawString(void *tiles, u16 stride, s32 color, const char *text, u16 x, u16 y, s32 font, u8 spacing);
     void ResetText();
     void DrawShortMessage(void *tiles, u16 stride, s32 color, cMessage *message, bool partial, u16 x, u16 y, s32 font,

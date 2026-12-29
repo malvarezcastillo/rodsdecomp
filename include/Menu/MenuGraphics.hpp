@@ -19,7 +19,7 @@ inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
         size = info->numPalette * 32;
     }
     if (!block->IsAllocated()) {
-        cMenuManager::GetInstance()->mSubBgPalette.Allocate(block, size);
+        cMenuManager::GetInstance()->GetSubBgPalette()->Allocate(block, size);
     }
     MI_CpuCopyFast(data->pRawData, block->GetAddress(), size);
 }
@@ -28,7 +28,7 @@ inline void LoadSubBgPalette(cMenuManager *menu, cNtrPltRamBlk *block, cBuffer &
     buffer.Load(data_020ddb30->Get2DPath(path));
     cNcl palette(buffer.mData);
     u32 size = palette.GetSize();
-    menu->mSubBgPalette.Allocate(block, size);
+    menu->GetSubBgPalette()->Allocate(block, size);
     MI_CpuCopyFast(palette.GetColors(), block->GetAddress(), size);
 }
 
@@ -36,7 +36,7 @@ inline void LoadSubBgChars(cMenuManager *menu, cNtrBgChrVrmBlk *block, cBuffer &
     buffer.Load(data_020ddb30->Get2DPath(path));
     cNcg chars(buffer.mData);
     u32 size = chars.GetSize();
-    menu->mSubBg.AllocateChars(block, layers, size);
+    menu->GetSubBg()->AllocateChars(block, layers, size);
     MI_CpuCopyFast(chars.GetTiles(), block->GetAddress(), size);
 }
 
@@ -58,7 +58,7 @@ inline void LoadBgScreen(cBuffer &buffer, const char *path, cNtrBgScrVrmBlk &scr
 inline void InitTextTiles(cMenuManager *menu, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrBgChrVrmBlk &text,
                           cNtrPltRamBlk &palette) {
     if (!blank.IsAllocated()) {
-        menu->mSubBg.AllocateTiles(&blank, 1, 1);
+        menu->GetSubBg()->AllocateTiles(&blank, 1, 1);
     }
     MI_CpuClearFast(blank.GetAddress(), blank.GetSize());
     MI_CpuFill16(screen.GetAddress(), blank.GetTileOffset(0), screen.GetSize());
@@ -75,5 +75,5 @@ inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16
     u8 palette         = colors.mFirstPalette;
     tile               = chars.mTileOffset;
     cMenuManager *menu = cMenuManager::GetInstance();
-    menu->mSubOam.DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
+    menu->GetSubOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
 }

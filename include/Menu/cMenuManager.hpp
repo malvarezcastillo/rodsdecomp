@@ -44,6 +44,26 @@ public:
         return mSubMenu;
     }
 
+    cNtrBgVrmMngrB *GetSubBg() {
+        return &mSubBg;
+    }
+
+    cNtrObjChrVrmMngrB *GetSubObj() {
+        return &mSubObj;
+    }
+
+    cNtrPltRamMngr *GetSubBgPalette() {
+        return &mSubBgPalette;
+    }
+
+    cNtrPltRamMngr *GetSubObjPalette() {
+        return &mSubObjPalette;
+    }
+
+    cMenuOam *GetSubOam() {
+        return &mSubOam;
+    }
+
     void func_02060a70();
     void ReleaseMenus(bool sub, bool main);
     void LoadMenu(bool sub, s32 id);
