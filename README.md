@@ -22,7 +22,7 @@ The full build links every module and reproduces the ROM. Code that has not been
 - The Metrowerks C library and C++ runtime (`libs/msl`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
-- Part of the game itself: memory, files, resources, fonts, sound, wireless play, scripts, items, skills, quests, the base classes of scenes and menus, and some overlays (`src`)
+- Most of the game itself: memory, files, resources, fonts, graphics, sound, wireless play, scripts, items, skills, quests, maps, characters, effects, and most scenes and menus (`src`)
 
 Run `ninja report` to get the current progress figures.
 

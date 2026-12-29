@@ -20,7 +20,6 @@ public:
     };
 
     struct StatusPalette : MenuStatusPalette {};
-    struct StatusPalette : MenuStatusPalette {};
 
     /* 0020 */ cFieldDetails *mSelf;
     /* 0024 */ cNtrPltRamMngr mExtPalette;

@@ -624,8 +624,8 @@ namespace MultiMenu {
                     routes[i]                       = Network::GetInstance()->func_020a28a8(offset, i);
                     data_020ddb30->mRoutes[(s32) i] = routes[i];
                     if (i < 4) {
-                        values[i]                         = Network::GetInstance()->func_020a2900(offset, i);
-                        data_020ddb30->mUnk_1A78[(s32) i] = values[i];
+                        values[i]                            = Network::GetInstance()->func_020a2900(offset, i);
+                        data_020ddb30->mGimmickData[(s32) i] = values[i];
                     }
                 }
                 mReceived = 1;
@@ -648,7 +648,7 @@ namespace MultiMenu {
                     CheckDungeonEntry(routes[i], &GameData::mRoutes, i, same);
                     if (i < 4) {
                         values[i] = Network::GetInstance()->func_020a2900(offset, i);
-                        CheckDungeonEntry(values[i], &GameData::mUnk_1A78, i, same);
+                        CheckDungeonEntry(values[i], &GameData::mGimmickData, i, same);
                     }
                 }
                 if (same) {
@@ -669,7 +669,7 @@ namespace MultiMenu {
             areas[i]  = game->mAreas[(s32) i];
             routes[i] = game->mRoutes[(s32) i];
             if (i < 4) {
-                values[i] = game->mUnk_1A78[(s32) i];
+                values[i] = game->mGimmickData[(s32) i];
             }
         }
         Network::GetInstance()->func_020a25cc(mLocalId, floor, type, number, gimmick, start, goal, areas, routes, values,
