@@ -10,7 +10,7 @@ _ZN9MultiMenu16cMultiWifiSeting8vfunc_30Ev kind:function(arm,size=0x8) addr:0x02
 _ZN9MultiMenu16cMultiWifiSeting8vfunc_20Ei kind:function(arm,size=0x4) addr:0x021513cc
 _ZN9MultiMenu16cMultiWifiSeting8vfunc_1CEv kind:function(arm,size=0x4) addr:0x021513d0
 _ZN9MultiMenu16cMultiWifiSeting8vfunc_18Ev kind:function(arm,size=0x4) addr:0x021513d4
-@10601 kind:data(any) addr:0x021513d8 local
+@10602 kind:data(any) addr:0x021513d8 local
 _ZTIN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x02151400
 _ZTSN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x0215140c
 _ZTVN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x0215142c

@@ -98,11 +98,31 @@ void cFieldShortcut::vfunc_10() {
     mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
     mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
     cBuffer buffer(0);
-    LoadSubBgPalette(menu, &mBgPalette, buffer, "/up_menu/bg/sis1500_menu_bg_ncl.bin");
-    LoadSubBgChars(menu, &mBgChars, buffer, "/up_menu/bg/sis1500_menu_bg_ncg.bin", 0xE);
-    LoadBgScreen(buffer, "/up_menu/bg/sis1500_menu_bg2_nsc.bin", mBg1, mBgChars, mBgPalette, 1);
-    LoadBgScreen(buffer, "/up_menu/bg/sis1520_scso_bg1_nsc.bin", mBg2, mBgChars, mBgPalette, 2);
-    LoadBgScreen(buffer, "/up_menu/bg/sis1520_scso_bg0_nsc.bin", mBg3, mBgChars, mBgPalette, 3);
+    {
+        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
+        cNcl palette(buffer.mData);
+        CopySubBgPalette(menu, mBgPalette, palette);
+    }
+    {
+        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
+        cNcg chars(buffer.mData);
+        CopySubBgChars(menu, mBgChars, chars, 0xE);
+    }
+    {
+        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg2_nsc.bin"));
+        cNsc map(buffer.mData);
+        CopyBgScreen(map, mBg1, mBgChars, mBgPalette, 1);
+    }
+    {
+        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1520_scso_bg1_nsc.bin"));
+        cNsc map(buffer.mData);
+        CopyBgScreen(map, mBg2, mBgChars, mBgPalette, 2);
+    }
+    {
+        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1520_scso_bg0_nsc.bin"));
+        cNsc map(buffer.mData);
+        CopyBgScreen(map, mBg3, mBgChars, mBgPalette, 3);
+    }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     InitTextTiles(menu, mBg0, mBlankTile, mTextChars, mTextPalette);
 }

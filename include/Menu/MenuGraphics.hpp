@@ -24,26 +24,19 @@ inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
     MI_CpuCopyFast(data->pRawData, block->GetAddress(), size);
 }
 
-inline void LoadSubBgPalette(cMenuManager *menu, cNtrPltRamBlk *block, cBuffer &buffer, const char *path) {
-    buffer.Load(data_020ddb30->Get2DPath(path));
-    cNcl palette(buffer.mData);
+inline void CopySubBgPalette(cMenuManager *menu, cNtrPltRamBlk &block, cNcl &palette) {
     u32 size = palette.GetSize();
-    menu->GetSubBgPalette()->Allocate(block, size);
-    MI_CpuCopyFast(palette.GetColors(), block->GetAddress(), size);
+    menu->GetSubBgPalette()->Allocate(&block, size);
+    MI_CpuCopyFast(palette.GetColors(), block.GetAddress(), size);
 }
 
-inline void LoadSubBgChars(cMenuManager *menu, cNtrBgChrVrmBlk *block, cBuffer &buffer, const char *path, u32 layers) {
-    buffer.Load(data_020ddb30->Get2DPath(path));
-    cNcg chars(buffer.mData);
+inline void CopySubBgChars(cMenuManager *menu, cNtrBgChrVrmBlk &block, cNcg &chars, u32 layers) {
     u32 size = chars.GetSize();
-    menu->GetSubBg()->AllocateChars(block, layers, size);
-    MI_CpuCopyFast(chars.GetTiles(), block->GetAddress(), size);
+    menu->GetSubBg()->AllocateChars(&block, layers, size);
+    MI_CpuCopyFast(chars.GetTiles(), block.GetAddress(), size);
 }
 
-inline void LoadBgScreen(cBuffer &buffer, const char *path, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &chars,
-                         cNtrPltRamBlk &palette, u32 layer) {
-    buffer.Load(data_020ddb30->Get2DPath(path));
-    cNsc map(buffer.mData);
+inline void CopyBgScreen(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &chars, cNtrPltRamBlk &palette, u32 layer) {
     // The game queries the offset twice for each screen.
     chars.GetTileOffset(layer);
     u16 stride, width, height;
