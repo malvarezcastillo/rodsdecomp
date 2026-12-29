@@ -11,7 +11,10 @@ struct Ability;
 class cChrAbility;
 
 struct CharacterAppearance {
-    /* 00 */ s32 mUnk_00;
+    enum UnitId {
+        NETWORK_UNIT_BASE = 16
+    };
+    /* 00 */ UnitId mUnk_00;
     /* 04 */ s32 mJob;
     /* 08 */ s32 mUnk_08;
     /* 0C */ s32 mUnk_0C;

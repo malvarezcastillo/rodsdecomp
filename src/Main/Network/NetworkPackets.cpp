@@ -270,7 +270,7 @@ bool Network::ReadAppearance(u32 offset, u16 id, CharacterAppearance *appearance
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 3) {
-        appearance->mUnk_00 = id + 16;
+        appearance->mUnk_00 = static_cast<CharacterAppearance::UnitId>(id + CharacterAppearance::NETWORK_UNIT_BASE);
         appearance->mJob    = (data + offset)[1];
         appearance->mUnk_08 = (data + offset)[2];
         appearance->mUnk_0C = (data + offset)[3];

@@ -489,7 +489,7 @@ s32 GameData::AddRecruit(s32 index) {
     unit                           = this->GetUnit(id);
     cGuildManager *guild           = cGuildManager::GetInstance();
     CharacterAppearance appearance = guild->mRecruits[guild->mOrder[index]].mAppearance;
-    appearance.mUnk_00             = id;
+    appearance.mUnk_00             = static_cast<CharacterAppearance::UnitId>(id);
     guild                          = cGuildManager::GetInstance();
     UnitStats stats                = guild->mRecruits[guild->mOrder[index]].mStats;
     Inventory::GetInstance()->func_02094860(id, NULL);
@@ -549,7 +549,7 @@ void GameData::RemoveRecruit(s32 unit) {
             break;
         }
         memcpy(&mUnits[i], &mUnits[i + 1], sizeof(cUnit));
-        mUnits[i].mAppearance.mUnk_00 = i;
+        mUnits[i].mAppearance.mUnk_00 = static_cast<CharacterAppearance::UnitId>(i);
         cUnit *next                   = &mUnits[i + 1];
         next->mFlags &= ~1;
         mUnits[i + 1].mFlags = 0;

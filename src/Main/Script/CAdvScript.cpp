@@ -1160,7 +1160,7 @@ int Lua_LoadUnit(lua_State *state) {
         slot    = data_020ddb08->LoadUnit(type, id, arg, NULL);
     } else if (count == 4) {
         CharacterAppearance appearance;
-        appearance.mUnk_00 = lua.GetInt(1);
+        appearance.mUnk_00 = static_cast<CharacterAppearance::UnitId>(lua.GetInt(1));
         appearance.mJob    = lua.GetInt(2);
         appearance.mUnk_08 = lua.GetInt(3);
         appearance.mUnk_0C = lua.GetInt(4);

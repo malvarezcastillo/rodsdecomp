@@ -5,8 +5,8 @@
 #include "Menu/cFieldMenuMode.hpp"
 #include "System/GameData.hpp"
 
-inline void ReturnToFieldMenu() {
-    MenuManager::GetInstance()->mUnk_E9C                   = 7;
+inline void ReturnToFieldMenu(s32 transition = 7) {
+    MenuManager::GetInstance()->mUnk_E9C                   = transition;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;

@@ -466,7 +466,7 @@ int Lua_GuildPartyIn(lua_State *state) {
                 continue;
             }
             CharacterAppearance appearance = cChrParam::GetInstance()->mAppearances[index];
-            appearance.mUnk_00             = i;
+            appearance.mUnk_00             = static_cast<CharacterAppearance::UnitId>(i);
             UnitStats stats                = cChrParam::GetInstance()->mStats[index];
             const AbilityData *abilities   = cChrParam::GetInstance()->mAbilities;
             AbilityData skills             = abilities[index];
