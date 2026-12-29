@@ -31,15 +31,12 @@ struct GameData {
     /* E8 */ u8 mUnk_E8[4];
     /* EC */ cUnit *mUnits;
     /* F0 */ s8 mPartyIds[3];
-    /* F3 */ u8 mUnk_F3[0x190A];
+    /* F3 */ u8 mUnk_F3[3];
+    /* F6 */ u8 mMemo[16][28][8];
+    /* EF6 */ u8 mUnk_EF6[0xB07];
     /* 19FD */ u8 mUnk_19FD;
     /* 19FE */ u8 mUnk_19FE[6];
     /* 1A04 */ s8 mFloor;
-    /* F3 */ u8 mUnk_F3[0x1911];
-    /* F3 */ u8 mUnk_F3[3];
-    /* F6 */ u8 mMemo[16][28][8];
-    /* EF6 */ u8 mUnk_EF6[0xB0E];
-    /* 1A04 */ bool mUnk_1A04;
     /* 1A05 */ u8 mUnk_1A05[0x8C];
     /* 1A91 */ char mQuickMessages[12][36];
     /* 1C41 */ u8 mUnk_1C41[0x2F];
@@ -71,7 +68,6 @@ struct GameData {
     void InitFlags();
     s32 func_02074208();
     s32 func_0207423c();
-    bool func_02074c38();
     void func_02076038(s32 value, s32 arg);
     void SavePartyPositions();
     void RestoreConditions(u8 id);

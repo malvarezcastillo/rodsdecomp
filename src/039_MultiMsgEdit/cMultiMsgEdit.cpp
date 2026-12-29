@@ -3,6 +3,7 @@
 #include "Menu/MenuInput.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Sound/SoundManager.hpp"
+#include "System/Pad.hpp"
 
 namespace MultiMenu {
     static const MenuRect sButtons[] = {
@@ -235,16 +236,16 @@ namespace MultiMenu {
             mSelection = mCurrentPage * 4 + row;
             data_020ddbd8->PlaySound(0);
         }
-        if (data_020dd8fc & PAD_BUTTON_A) {
+        if (gPadPressed & PAD_BUTTON_A) {
             this->AssignMessage(0);
             data_020ddbd8->PlaySound(0);
-        } else if (data_020dd8fc & PAD_BUTTON_B) {
+        } else if (gPadPressed & PAD_BUTTON_B) {
             this->AssignMessage(1);
             data_020ddbd8->PlaySound(0);
-        } else if (data_020dd8fc & PAD_BUTTON_X) {
+        } else if (gPadPressed & PAD_BUTTON_X) {
             this->AssignMessage(2);
             data_020ddbd8->PlaySound(0);
-        } else if (data_020dd8fc & PAD_BUTTON_Y) {
+        } else if (gPadPressed & PAD_BUTTON_Y) {
             this->AssignMessage(3);
             data_020ddbd8->PlaySound(0);
         }

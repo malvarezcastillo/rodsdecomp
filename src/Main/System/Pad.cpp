@@ -15,9 +15,9 @@ struct PadState {
     void Update(u16 buttons);
 };
 
-u16 gPadHeld;
-u16 gPadRepeat;
-u16 gPadPressed;
+volatile u16 gPadHeld;
+volatile u16 gPadRepeat;
+volatile u16 gPadPressed;
 static PadState sPad;
 
 void InitPad() {

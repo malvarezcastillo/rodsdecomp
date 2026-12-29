@@ -2,9 +2,9 @@
 
 #include "types.h"
 
-extern u16 gPadPressed;
-extern u16 gPadRepeat;
-extern u16 gPadHeld;
+extern volatile u16 gPadPressed;
+extern volatile u16 gPadRepeat;
+extern volatile u16 gPadHeld;
 
 void InitPad();
 void UpdatePad();

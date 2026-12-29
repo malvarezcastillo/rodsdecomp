@@ -239,8 +239,8 @@ namespace MultiMenu {
             }
             characters->func_020558bc(0);
             MenuManager::GetInstance()->func_02061738();
-            game->mUnk_1A04 = false;
-            multi->mUnk_04  = false;
+            game->mFloor   = 0;
+            multi->mUnk_04 = false;
         }
         return result;
     }

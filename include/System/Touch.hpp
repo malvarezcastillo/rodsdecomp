@@ -27,8 +27,6 @@ void ResetTouch();
 bool UpdateTouch(MenuTouch *touch);
 bool GetTouch(MenuTouch *touch);
 
-extern volatile u16 data_020dd8fc;
-
 struct MenuRect {
     /* 00 */ u8 left;
     /* 01 */ u8 top;
