@@ -35,3 +35,21 @@ inline bool CheckMenuButton(cFieldMenuMode &menu, MenuTouch *touch, u8 index, u8
     }
     return false;
 }
+
+inline bool HitMenuButton(const MenuRect *buttons, MenuTouch *touch, u8 index) {
+    if (index != 0xFF && touch->x >= buttons[index].left && touch->x <= buttons[index].right &&
+        touch->y >= buttons[index].top && touch->y <= buttons[index].bottom) {
+        return true;
+    }
+    return false;
+}
+
+inline bool CancelMenuButton(cFieldMenuMode &menu, const MenuRect *buttons, MenuTouch *touch, u8 index) {
+    if (index != 0xFF && (touch->flags & 2) &&
+        (touch->x < buttons[index].left || touch->x > buttons[index].right || touch->y < buttons[index].top ||
+         touch->y > buttons[index].bottom)) {
+        menu.vfunc_58();
+        return true;
+    }
+    return false;
+}

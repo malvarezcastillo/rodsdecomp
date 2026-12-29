@@ -294,21 +294,11 @@ namespace MultiMenu {
     }
 
     bool cMultiWifiMenu::vfunc_60(MenuTouch *touch, u8 index) {
-        if (index != 0xFF && touch->x >= sButtons[index].left && touch->x <= sButtons[index].right &&
-            touch->y >= sButtons[index].top && touch->y <= sButtons[index].bottom) {
-            return true;
-        }
-        return false;
+        return HitMenuButton(sButtons, touch, index);
     }
 
     bool cMultiWifiMenu::vfunc_64(MenuTouch *touch, u8 index) {
-        if (index != 0xFF && (touch->flags & 2) &&
-            (touch->x < sButtons[index].left || touch->x > sButtons[index].right || touch->y < sButtons[index].top ||
-             touch->y > sButtons[index].bottom)) {
-            this->vfunc_58();
-            return true;
-        }
-        return false;
+        return CancelMenuButton(*this, sButtons, touch, index);
     }
 
     bool cMultiWifiMenu::CheckButton(MenuTouch *touch, u8 index, u8 *result) {

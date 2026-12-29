@@ -57,9 +57,12 @@ inline void CopySubBgChars(MenuManager *menu, cNtrBgChrVrmBlk &block, cNcg &char
     MI_CpuCopyFast(chars.GetTiles(), block.GetAddress(), size);
 }
 
-inline void CopyBgScreen(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &chars, cNtrPltRamBlk &palette, u32 layer) {
-    // The game queries the offset twice for each screen.
-    chars.GetTileOffset(layer);
+inline void CopyBgScreen(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &chars, cNtrPltRamBlk &palette, u32 layer,
+                         bool queryOffset = true) {
+    // Some menus query the tile offset twice.
+    if (queryOffset) {
+        chars.GetTileOffset(layer);
+    }
     u16 stride, width, height;
     height    = map.mData->mHeight;
     width     = map.mData->mWidth;

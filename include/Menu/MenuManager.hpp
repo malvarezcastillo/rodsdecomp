@@ -99,6 +99,6 @@ public:
     void func_02061f24(s32 arg);
     s32 GetTownIndex(s32 mapType);
     void SetMenuMessage(s32 id);
-    void SetButtonState(s32 index, u8 enabled, u8 pressed);
-    s32 GetButtonState(s32 index);
+    void SetButtonState(u8 index, u8 enabled, u8 pressed);
+    s32 GetButtonState(u8 index);
 };

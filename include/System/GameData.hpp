@@ -14,7 +14,7 @@ struct GameData {
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 mUnk_18[8];
     /* 20 */ s32 mLanguage;
-    /* 24 */ s32 mUnk_24;
+    /* 24 */ s32 mOptions;
     /* 28 */ s32 mTextSpeed;
     /* 2C */ s32 mUnk_2C;
     /* 30 */ CFlag *mFlags;
@@ -43,6 +43,20 @@ struct GameData {
     /* 1C71 */ u8 mUnk_1C71[0x37];
     /* 1CA8 */ cVecFx32 mCameraTarget;
     /* 1CB8 ... */
+
+    bool IsOptionEnabled(s32 mask) const {
+        return (mOptions & mask) != 0;
+    }
+    void SetOption(s32 mask, bool enabled) {
+        if (enabled) {
+            mOptions |= mask;
+        } else {
+            mOptions &= ~mask;
+        }
+    }
+    s32 GetTextSpeed() const {
+        return mTextSpeed;
+    }
 
     const char *GetLanguageSuffix(s32 language);
     const char *GetLocalizedPath(const char *name, s32 directory);

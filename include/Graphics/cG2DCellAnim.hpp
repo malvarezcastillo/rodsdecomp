@@ -32,4 +32,7 @@ public:
     void SetSequence(u16 index, bool restart);
     const NNSG2dAnimSequence *GetSequence() const;
     bool IsActive() const;
+    void Tick(fx32 step) {
+        NNS_G2dTickCellAnimation(&mAnimation, step);
+    }
 };
