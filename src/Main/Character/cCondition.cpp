@@ -283,17 +283,16 @@ void cCondition::Update(fx32 elapsed) {
             } else if (mColorTimer >= COLOR_TIME) {
                 color = GetColor(mPrevious);
             } else {
-                mFromColor      = GetColor(mPrevious);
-                mToColor        = GetColor(mCurrent);
-                s32 red         = mFromColor & 31;
-                s32 green       = (mFromColor & 0x3e0) >> 5;
-                s32 blue        = (mFromColor & 0x7c00) >> 10;
-                s32 targetRed   = mToColor & 31;
-                s32 targetGreen = (mToColor & 0x3e0) >> 5;
-                s32 targetBlue  = (mToColor & 0x7c00) >> 10;
-                red += (COLOR_TIME - mColorTimer) * (targetRed - red) / COLOR_TIME;
-                green += (COLOR_TIME - mColorTimer) * (targetGreen - green) / COLOR_TIME;
-                blue += (COLOR_TIME - mColorTimer) * (targetBlue - blue) / COLOR_TIME;
+                mFromColor = GetColor(mPrevious);
+                mToColor   = GetColor(mCurrent);
+                s32 to;
+                s32 red   = mFromColor & 0x1f;
+                s32 green = (mFromColor & 0x3e0) >> 5;
+                s32 blue  = (mFromColor & 0x7c00) >> 10;
+                to        = mToColor;
+                red += (COLOR_TIME - mColorTimer) * ((to & 0x1f) - red) / COLOR_TIME;
+                green += (COLOR_TIME - mColorTimer) * (((to & 0x3e0) >> 5) - green) / COLOR_TIME;
+                blue += (COLOR_TIME - mColorTimer) * (((to & 0x7c00) >> 10) - blue) / COLOR_TIME;
                 color = red | green << 5 | blue << 10;
             }
             mColor = color;

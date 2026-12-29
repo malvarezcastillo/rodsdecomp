@@ -5949,7 +5949,7 @@ sSounds kind:data(any) addr:0x020b7db4 local
 sArenas kind:data(any) addr:0x020b8f7c local
 @13666 kind:data(any) addr:0x020b8f80 local
 @11817 kind:data(any) addr:0x020b8fcc local
-colors$11514 kind:data(any) addr:0x020b901c local
+colors$15478 kind:data(any) addr:0x020b901c local
 sStackLimits kind:data(any) addr:0x020b9088 local
 sRules kind:data(any) addr:0x020b9090 local
 sGroups kind:data(any) addr:0x020b90cc local
