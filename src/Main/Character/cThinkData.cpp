@@ -77,7 +77,7 @@ void cThinkData::Free() {
     mEnemyCount = 0;
 }
 
-s32 cThinkData::func_02084a50(u8 job, u8 index) {
+s8 cThinkData::func_02084a50(u8 job, u8 index) {
     s8 result = -1;
     u8 count  = mCharacters[job][index].mCounts[1];
     for (s32 i = 0; i < count; ++i) {
@@ -91,7 +91,7 @@ s32 cThinkData::func_02084a50(u8 job, u8 index) {
     return result;
 }
 
-s32 cThinkData::func_02084aa8(u8 job, u8 index, bool adjust) {
+s8 cThinkData::func_02084aa8(u8 job, u8 index, bool adjust) {
     s8 result = -1;
     u8 count  = mCharacters[job][index].mCounts[2];
     for (s32 i = 0; i < count; ++i) {
@@ -114,7 +114,7 @@ s32 cThinkData::func_02084aa8(u8 job, u8 index, bool adjust) {
     return result;
 }
 
-s32 cThinkData::func_02084b28(u8 job, u8 index, u8 group) {
+s8 cThinkData::func_02084b28(u8 job, u8 index, u8 group) {
     s8 result = -1;
     u8 count  = mCharacters[job][index].mCounts[3];
     for (s32 i = 0; i < count; ++i) {
@@ -128,7 +128,7 @@ s32 cThinkData::func_02084b28(u8 job, u8 index, u8 group) {
     return result;
 }
 
-s32 cThinkData::func_02084b84(s32 index, bool secondHalf) {
+s8 cThinkData::func_02084b84(s32 index, bool secondHalf) {
     s8 result = -1;
     u8 count  = mEnemies[index].mCounts[3];
     s32 start = 0;
@@ -146,7 +146,7 @@ s32 cThinkData::func_02084b84(s32 index, bool secondHalf) {
     return result;
 }
 
-s32 cThinkData::func_02084be0(s32 index, bool secondHalf) {
+s8 cThinkData::func_02084be0(s32 index, bool secondHalf) {
     s8 result = -1;
     u8 count  = mEnemies[index].mCounts[1];
     s32 start = 0;
@@ -164,7 +164,7 @@ s32 cThinkData::func_02084be0(s32 index, bool secondHalf) {
     return result;
 }
 
-s32 cThinkData::func_02084c3c(s32 index, bool secondHalf) {
+s8 cThinkData::func_02084c3c(s32 index, bool secondHalf) {
     s8 result = -1;
     u8 count  = mEnemies[index].mCounts[2];
     for (s32 i = 0; i < count; ++i) {

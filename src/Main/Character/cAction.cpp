@@ -1586,7 +1586,7 @@ bool cAction::ChoosePartyAction(fx32 &elapsed) {
     s32 person        = mPerson;
     s32 job           = mJob;
     cThinkData *think = cThinkData::GetInstance();
-    s32 rule          = think->func_02084a50(job, person);
+    s8 rule           = think->func_02084a50(job, person);
     bool fixed        = false;
     if (!mIgnoreOrders) {
         switch (mUnk_3B4) {
@@ -1816,21 +1816,20 @@ bool cAction::ChooseEnemyAction(fx32 &elapsed) {
     return true;
 }
 
-// Not matching yet: r1 and r2 are swapped where the position is copied to the destination. A branch between that copy
-// and the assignment of mCurrentAction gives the right registers, but the original has no compare there.
 void cAction::UpdateTarget() {
     mTargetId = mCommandTarget;
     if (mTargetId == -1) {
         return;
     }
     cCharacter *character = data_020ddb08->GetCharacter(mTargetId);
-    if (!character) {
+    if (character) {
+        mTargetRadius   = character->GetSize()->mRadius;
+        mTargetDistance = VEC_Distance(&this->GetPosition(), &character->GetPosition());
+        mDestination    = character->GetPosition();
+    } else {
         return;
     }
-    mTargetRadius   = character->GetSize()->mRadius;
-    mTargetDistance = VEC_Distance(&this->GetPosition(), &character->GetPosition());
-    mDestination    = character->GetPosition();
-    mCurrentAction  = mCommand;
+    mCurrentAction = mCommand;
     if (!Inventory::GetInstance()->HasArrows(this->GetAppearance().mUnk_00)) {
         mCurrentAction = 0;
     }
@@ -2238,7 +2237,7 @@ s8 cAction::FindBuffTarget(s32 skill) {
     return slot;
 }
 
-s32 cAction::FindTarget(s32 rule) {
+s32 cAction::FindTarget(s8 rule) {
     s32 target = -1;
     if (rule >= 0 && rule < 6) {
         switch (rule) {
@@ -2405,7 +2404,7 @@ s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
     return target;
 }
 
-s8 cAction::FindTargetByVictim(s32 rule, u32 first, u32 last) {
+s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
     s8 target            = -1;
     cCharacter *leader   = data_020ddb08->GetCharacter(0);
     CharacterStats *best = NULL;

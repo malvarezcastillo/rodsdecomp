@@ -207,9 +207,9 @@ public:
     void StartTargetSkill();
     bool UpdateThreat();
     s8 FindBuffTarget(s32 skill);
-    s32 FindTarget(s32 rule);
+    s32 FindTarget(s8 rule);
     s8 FindTargetByStats(s8 rule, u32 first, u32 last);
-    s8 FindTargetByVictim(s32 rule, u32 first, u32 last);
+    s8 FindTargetByVictim(s8 rule, u32 first, u32 last);
     s8 FindLowTarget(s8 rule, u8 limit, u32 first, u32 last);
     s8 FindAttacker(s8 rule, u8 limit, u32 first, u32 last);
     s8 FindConditionTarget(s32 condition, u32 first, u32 last);

@@ -57,10 +57,10 @@ public:
     void LoadCharacters(const char *file, s32 job);
     void LoadEnemies(const char *file);
     void Free();
-    s32 func_02084a50(u8 job, u8 index);
-    s32 func_02084aa8(u8 job, u8 index, bool adjust);
-    s32 func_02084b28(u8 job, u8 index, u8 group);
-    s32 func_02084b84(s32 index, bool secondHalf);
-    s32 func_02084be0(s32 index, bool secondHalf);
-    s32 func_02084c3c(s32 index, bool secondHalf);
+    s8 func_02084a50(u8 job, u8 index);
+    s8 func_02084aa8(u8 job, u8 index, bool adjust);
+    s8 func_02084b28(u8 job, u8 index, u8 group);
+    s8 func_02084b84(s32 index, bool secondHalf);
+    s8 func_02084be0(s32 index, bool secondHalf);
+    s8 func_02084c3c(s32 index, bool secondHalf);
 };

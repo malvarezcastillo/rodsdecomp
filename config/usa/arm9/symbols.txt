@@ -5253,9 +5253,9 @@ _ZN7cAction12UpdateThreatEv kind:function(thumb,size=0x366) addr:0x020abb9c
 _ZN7cAction15GetThreatTargetEv kind:function(thumb,size=0xac) addr:0x020abf04
 _ZN7cAction11ChooseSkillEi kind:function(thumb,size=0x58c) addr:0x020abfb0
 _ZN7cAction14FindBuffTargetEi kind:function(thumb,size=0xcc) addr:0x020ac53c
-_ZN7cAction10FindTargetEi kind:function(thumb,size=0x18c) addr:0x020ac608
+_ZN7cAction10FindTargetEa kind:function(thumb,size=0x18c) addr:0x020ac608
 _ZN7cAction17FindTargetByStatsEajj kind:function(thumb,size=0x280) addr:0x020ac794
-_ZN7cAction18FindTargetByVictimEijj kind:function(thumb,size=0x30a) addr:0x020aca14
+_ZN7cAction18FindTargetByVictimEajj kind:function(thumb,size=0x30a) addr:0x020aca14
 _ZN7cAction13FindLowTargetEahjj kind:function(thumb,size=0x1d8) addr:0x020acd20
 _ZN7cAction19FindConditionTargetEijj kind:function(thumb,size=0x11c) addr:0x020acef8
 _ZN7cAction12FindAttackerEahjj kind:function(thumb,size=0x170) addr:0x020ad014
@@ -5990,9 +5990,9 @@ sTargetData kind:data(any) addr:0x020bab60 local
 @392 kind:data(any) addr:0x020bacf7 local
 sMemberLimits kind:data(any) addr:0x020bad5c local
 @746 kind:data(any) addr:0x020bad6c local
-data_020badb0 kind:data(any) addr:0x020badb0
-data_020badc6 kind:data(any) addr:0x020badc6
-data_020badd4 kind:data(any) addr:0x020badd4
+kFollowTurn$19097 kind:data(any) addr:0x020badb0 local
+@19342 kind:data(any) addr:0x020badc6 local
+@19313 kind:data(any) addr:0x020badd4 local
 .p__sinit_HeapManager.cpp kind:data(word) addr:0x020bade8 local
 .p__sinit_Inventory.cpp kind:data(word) addr:0x020badec local
 sIsDispOn kind:data(any) addr:0x020bae00 local
