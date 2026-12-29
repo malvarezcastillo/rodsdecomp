@@ -4,6 +4,20 @@
 #include "Menu/MenuManager.hpp"
 #include "System/GameData.hpp"
 
+enum MenuButtonSequence {
+    MAIN_MENU_BUTTON      = 4,
+    MAIN_MENU_BUTTON_DOWN = 5,
+    SHORTCUT_BUTTON       = 7,
+    SHORTCUT_BUTTON_DOWN  = 8,
+    ACTION_BUTTON         = 91,
+    ACTION_BUTTON_DOWN    = 92
+};
+
+inline MenuButtonSequence GetButtonSequence(u8 index, MenuButtonSequence normal, MenuButtonSequence pressed) {
+    u8 sequence = MenuManager::GetInstance()->GetButtonState(index) ? pressed : normal;
+    return (MenuButtonSequence) sequence;
+}
+
 struct PaletteTiming {
     /* 00 */ u8 frames[8];
     /* 08 */

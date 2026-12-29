@@ -7,3 +7,8 @@
 src/025_MainEquipSelect/MainEquipSelectPreview.cpp:
     complete
     .text       start:0x021510c0 end:0x02152200
+
+src/025_MainEquipSelect/cMainEquipSelect.cpp:
+    .text       start:0x02152200 end:0x021560ec
+    .rodata     start:0x021560ec end:0x02156130
+    .data       start:0x02156140 end:0x021562e0
