@@ -932,14 +932,14 @@ memset kind:function(arm,size=0x14) addr:0x0201c980
 memchr kind:function(arm,size=0x2c) addr:0x0201c994
 memcmp kind:function(arm,size=0x40) addr:0x0201c9c0
 __fill_mem kind:function(arm,size=0xb0) addr:0x0201ca00
-parse_format kind:function(arm,size=0x590) addr:0x0201cab0
-long2str kind:function(arm,size=0x24c) addr:0x0201d040
-longlong2str kind:function(arm,size=0x2fc) addr:0x0201d28c
-double2hex kind:function(arm,size=0x4dc) addr:0x0201d588
-round_decimal kind:function(arm,size=0x124) addr:0x0201da64
-float2str kind:function(arm,size=0x764) addr:0x0201db88
-__pformatter kind:function(arm,size=0x824) addr:0x0201e2ec
-__StringWrite kind:function(arm,size=0x44) addr:0x0201eb10
+parse_format kind:function(arm,size=0x590) addr:0x0201cab0 local
+long2str kind:function(arm,size=0x24c) addr:0x0201d040 local
+longlong2str kind:function(arm,size=0x2fc) addr:0x0201d28c local
+double2hex kind:function(arm,size=0x4dc) addr:0x0201d588 local
+round_decimal kind:function(arm,size=0x124) addr:0x0201da64 local
+float2str kind:function(arm,size=0x764) addr:0x0201db88 local
+__pformatter kind:function(arm,size=0x824) addr:0x0201e2ec local
+__StringWrite kind:function(arm,size=0x44) addr:0x0201eb10 local
 vsnprintf kind:function(arm,size=0x68) addr:0x0201eb54
 vsprintf kind:function(arm,size=0x18) addr:0x0201ebbc
 sprintf kind:function(arm,size=0x2c) addr:0x0201ebd4
@@ -6059,17 +6059,17 @@ _current_locale kind:data(any) addr:0x020c0cc0
 @7 kind:data(any) addr:0x020c0ce8 local
 @8 kind:data(any) addr:0x020c0d40 local
 char_coll_tableC kind:data(any) addr:0x020c0dc8 local
-printf_double2hex_0p0 kind:data(any) addr:0x020c0e88
-printf_double2hex_neg_inf_upper kind:data(any) addr:0x020c0e90
-printf_double2hex_neg_inf_lower kind:data(any) addr:0x020c0e98
-printf_double2hex_inf_upper kind:data(any) addr:0x020c0ea0
-printf_double2hex_inf_lower kind:data(any) addr:0x020c0ea4
-printf_double2hex_neg_nan_upper kind:data(any) addr:0x020c0ea8
-printf_double2hex_neg_nan_lower kind:data(any) addr:0x020c0eb0
-printf_double2hex_nan_upper kind:data(any) addr:0x020c0eb8
-printf_double2hex_nan_lower kind:data(any) addr:0x020c0ebc
-__pformatter_empty_string_1 kind:data(any) addr:0x020c0ec0
-__pformatter_empty_string_2 kind:data(any) addr:0x020c0ec4
+@1412 kind:data(any) addr:0x020c0e88 local
+@1413 kind:data(any) addr:0x020c0e90 local
+@1414 kind:data(any) addr:0x020c0e98 local
+@1415 kind:data(any) addr:0x020c0ea0 local
+@1416 kind:data(any) addr:0x020c0ea4 local
+@1417 kind:data(any) addr:0x020c0ea8 local
+@1418 kind:data(any) addr:0x020c0eb0 local
+@1419 kind:data(any) addr:0x020c0eb8 local
+@1420 kind:data(any) addr:0x020c0ebc local
+@1817 kind:data(any) addr:0x020c0ec0 local
+@1818 kind:data(any) addr:0x020c0ec4 local
 random_next kind:data(any) addr:0x020c0ec8 local
 digit_values$475 kind:data(any) addr:0x020c0ecc local
 @755 kind:data(any) addr:0x020c0f0c local
