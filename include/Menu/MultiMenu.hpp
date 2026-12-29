@@ -48,10 +48,7 @@ namespace MultiMenu {
         }
     }
 
-    template <class T> inline void ReleaseMainResources(T &menu) {
-        menu.ClearText();
-        MI_CpuCopyFast(menu.mText, menu.mTextChars.GetAddress(), sizeof(menu.mText));
-        menu.mMessageBuffer.Free();
+    template <class T> inline void ReleaseMainTiles(T &menu) {
         MenuManager::GetInstance()->GetMainOam()->Clear();
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         menu.mCells.Free();
@@ -66,6 +63,13 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->FreeScreen(&menu.mBg1);
         MenuManager::GetInstance()->GetMainBg()->FreeScreen(&menu.mBg2);
         MenuManager::GetInstance()->GetMainBg()->FreeScreen(&menu.mBg3);
+    }
+
+    template <class T> inline void ReleaseMainResources(T &menu) {
+        menu.ClearText();
+        MI_CpuCopyFast(menu.mText, menu.mTextChars.GetAddress(), sizeof(menu.mText));
+        menu.mMessageBuffer.Free();
+        ReleaseMainTiles(menu);
     }
 
     template <class T> inline void FreeMainGraphics(T &menu) {

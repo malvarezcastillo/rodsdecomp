@@ -38,22 +38,22 @@ from:0x02151490 kind:arm_call to:0x0215152c module:overlay(36)
 from:0x021514ac kind:arm_call to:0x0215152c module:overlay(36)
 from:0x021514dc kind:arm_call_thumb to:0x02060354 module:main
 from:0x021514e8 kind:load to:0x02157644 module:overlay(36)
-from:0x021514ec kind:load to:0x02157664 module:overlay(36)
-from:0x021514f0 kind:load to:0x02157669 module:overlay(36)
-from:0x021514f4 kind:load to:0x02157673 module:overlay(36)
-from:0x021514f8 kind:load to:0x0215767b module:overlay(36)
-from:0x021514fc kind:load to:0x02157682 module:overlay(36)
-from:0x02151500 kind:load to:0x0215768d module:overlay(36)
-from:0x02151504 kind:load to:0x02157694 module:overlay(36)
-from:0x02151508 kind:load to:0x0215769b module:overlay(36)
-from:0x0215150c kind:load to:0x021576a3 module:overlay(36)
-from:0x02151510 kind:load to:0x021576ab module:overlay(36)
-from:0x02151514 kind:load to:0x021576b3 module:overlay(36)
-from:0x02151518 kind:load to:0x021576bb module:overlay(36)
-from:0x0215151c kind:load to:0x021576bf module:overlay(36)
-from:0x02151520 kind:load to:0x021576cd module:overlay(36)
-from:0x02151524 kind:load to:0x021576c8 module:overlay(36)
-from:0x02151528 kind:load to:0x021576d6 module:overlay(36)
+from:0x021514ec kind:load to:0x02157644 add:0x20 module:overlay(36)
+from:0x021514f0 kind:load to:0x02157644 add:0x25 module:overlay(36)
+from:0x021514f4 kind:load to:0x02157644 add:0x2f module:overlay(36)
+from:0x021514f8 kind:load to:0x02157644 add:0x37 module:overlay(36)
+from:0x021514fc kind:load to:0x02157644 add:0x3e module:overlay(36)
+from:0x02151500 kind:load to:0x02157644 add:0x49 module:overlay(36)
+from:0x02151504 kind:load to:0x02157644 add:0x50 module:overlay(36)
+from:0x02151508 kind:load to:0x02157644 add:0x57 module:overlay(36)
+from:0x0215150c kind:load to:0x02157644 add:0x5f module:overlay(36)
+from:0x02151510 kind:load to:0x02157644 add:0x67 module:overlay(36)
+from:0x02151514 kind:load to:0x02157644 add:0x6f module:overlay(36)
+from:0x02151518 kind:load to:0x02157644 add:0x77 module:overlay(36)
+from:0x0215151c kind:load to:0x02157644 add:0x7b module:overlay(36)
+from:0x02151520 kind:load to:0x02157644 add:0x89 module:overlay(36)
+from:0x02151524 kind:load to:0x02157644 add:0x84 module:overlay(36)
+from:0x02151528 kind:load to:0x02157644 add:0x92 module:overlay(36)
 from:0x02151548 kind:arm_call_thumb to:0x02060348 module:main
 from:0x02151550 kind:arm_call_thumb to:0x02060358 module:main
 from:0x0215155c kind:arm_call to:0x02065664 module:main
@@ -66,14 +66,14 @@ from:0x02151734 kind:arm_call_thumb to:0x0206053c module:main
 from:0x02151754 kind:arm_call_thumb to:0x0206053c module:main
 from:0x02151788 kind:arm_call_thumb to:0x020603cc module:main
 from:0x02151790 kind:arm_call_thumb to:0x02060354 module:main
-from:0x021517a0 kind:load to:0x021576dd module:overlay(36)
-from:0x021517a4 kind:load to:0x02157664 module:overlay(36)
-from:0x021517a8 kind:load to:0x021576fd module:overlay(36)
-from:0x021517ac kind:load to:0x021576bb module:overlay(36)
-from:0x021517b0 kind:load to:0x0215770d module:overlay(36)
-from:0x021517b4 kind:load to:0x02157706 module:overlay(36)
-from:0x021517b8 kind:load to:0x021576cd module:overlay(36)
-from:0x021517bc kind:load to:0x021576d6 module:overlay(36)
+from:0x021517a0 kind:load to:0x02157644 add:0x99 module:overlay(36)
+from:0x021517a4 kind:load to:0x02157644 add:0x20 module:overlay(36)
+from:0x021517a8 kind:load to:0x02157644 add:0xb9 module:overlay(36)
+from:0x021517ac kind:load to:0x02157644 add:0x77 module:overlay(36)
+from:0x021517b0 kind:load to:0x02157644 add:0xc9 module:overlay(36)
+from:0x021517b4 kind:load to:0x02157644 add:0xc2 module:overlay(36)
+from:0x021517b8 kind:load to:0x02157644 add:0x89 module:overlay(36)
+from:0x021517bc kind:load to:0x02157644 add:0x92 module:overlay(36)
 from:0x021517e4 kind:arm_call to:0x02025c58 module:main
 from:0x02151838 kind:arm_call_thumb to:0x02091c20 module:main
 from:0x02151848 kind:arm_call_thumb to:0x02092df0 module:main
@@ -361,20 +361,20 @@ from:0x02153890 kind:arm_call to:0x0203d0d0 module:main
 from:0x021538a0 kind:arm_call to:0x0203d0ec module:main
 from:0x021538b0 kind:arm_call to:0x0203fe30 module:main
 from:0x021538bc kind:load to:0x020ddb30 module:main
-from:0x021538c0 kind:load to:0x02157716 module:overlay(36)
-from:0x021538c4 kind:load to:0x02157738 module:overlay(36)
-from:0x021538c8 kind:load to:0x0215775a module:overlay(36)
-from:0x021538d0 kind:load to:0x0215777c module:overlay(36)
-from:0x021538d4 kind:load to:0x0215779e module:overlay(36)
-from:0x021538d8 kind:load to:0x021577c0 module:overlay(36)
-from:0x021538dc kind:load to:0x021577e6 module:overlay(36)
-from:0x021538e0 kind:load to:0x0215780c module:overlay(36)
-from:0x021538e4 kind:load to:0x02157833 module:overlay(36)
-from:0x021538e8 kind:load to:0x0215785a module:overlay(36)
-from:0x021538ec kind:load to:0x02157881 module:overlay(36)
-from:0x021538f0 kind:load to:0x0215788b module:overlay(36)
-from:0x021538f4 kind:load to:0x0215789d module:overlay(36)
-from:0x021538f8 kind:load to:0x021578ae module:overlay(36)
+from:0x021538c0 kind:load to:0x02157644 add:0xd2 module:overlay(36)
+from:0x021538c4 kind:load to:0x02157644 add:0xf4 module:overlay(36)
+from:0x021538c8 kind:load to:0x02157644 add:0x116 module:overlay(36)
+from:0x021538d0 kind:load to:0x02157644 add:0x138 module:overlay(36)
+from:0x021538d4 kind:load to:0x02157644 add:0x15a module:overlay(36)
+from:0x021538d8 kind:load to:0x02157644 add:0x17c module:overlay(36)
+from:0x021538dc kind:load to:0x02157644 add:0x1a2 module:overlay(36)
+from:0x021538e0 kind:load to:0x02157644 add:0x1c8 module:overlay(36)
+from:0x021538e4 kind:load to:0x02157644 add:0x1ef module:overlay(36)
+from:0x021538e8 kind:load to:0x02157644 add:0x216 module:overlay(36)
+from:0x021538ec kind:load to:0x02157644 add:0x23d module:overlay(36)
+from:0x021538f0 kind:load to:0x02157644 add:0x247 module:overlay(36)
+from:0x021538f4 kind:load to:0x02157644 add:0x259 module:overlay(36)
+from:0x021538f8 kind:load to:0x02157644 add:0x26a module:overlay(36)
 from:0x02153974 kind:arm_call_thumb to:0x020a7984 module:main
 from:0x02153984 kind:arm_call to:0x02029eec module:main
 from:0x02153994 kind:arm_call to:0x02029eec module:main
@@ -545,7 +545,7 @@ from:0x02154cec kind:arm_call_thumb to:0x0205e2b8 module:main
 from:0x02154d00 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02154d28 kind:arm_call_thumb to:0x0205e330 module:main
 from:0x02154d34 kind:load to:0x020ddb30 module:main
-from:0x02154d38 kind:load to:0x021578bb module:overlay(36)
+from:0x02154d38 kind:load to:0x02157644 add:0x277 module:overlay(36)
 from:0x02154d54 kind:arm_call to:0x0203d0ec module:main
 from:0x02154d90 kind:arm_call_thumb to:0x0205e5c0 module:main
 from:0x02154dc0 kind:arm_call to:0x0203d0ec module:main
@@ -657,12 +657,12 @@ from:0x02155c4c kind:arm_call_thumb to:0x0205e2b8 module:main
 from:0x02155c60 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02155ca0 kind:arm_call_thumb to:0x0205e2b8 module:main
 from:0x02155cf0 kind:arm_call to:0x02157168 module:overlay(36)
-from:0x02155cfc kind:load to:0x021578c2 module:overlay(36)
+from:0x02155cfc kind:load to:0x02157644 add:0x27e module:overlay(36)
 from:0x02155d00 kind:load to:0x020ddb30 module:main
-from:0x02155d04 kind:load to:0x021578ca module:overlay(36)
+from:0x02155d04 kind:load to:0x02157644 add:0x286 module:overlay(36)
 from:0x02155d08 kind:load to:0x020c8118 module:main
 from:0x02155d10 kind:load to:0x020c4cc0 module:main
-from:0x02155d14 kind:load to:0x021578d0 module:overlay(36)
+from:0x02155d14 kind:load to:0x02157644 add:0x28c module:overlay(36)
 from:0x02155d24 kind:arm_call to:0x02156a44 module:overlay(36)
 from:0x02155d34 kind:arm_call to:0x0203d0ec module:main
 from:0x02155d70 kind:arm_call_thumb to:0x0205e5c0 module:main
@@ -777,9 +777,9 @@ from:0x02156bbc kind:arm_call to:0x0203e3ac module:main
 from:0x02156bd0 kind:arm_call to:0x0203e178 module:main
 from:0x02156bd8 kind:arm_call to:0x0203fe30 module:main
 from:0x02156be4 kind:load to:0x020ddb30 module:main
-from:0x02156be8 kind:load to:0x02157833 module:overlay(36)
-from:0x02156bec kind:load to:0x021578d4 module:overlay(36)
-from:0x02156bf0 kind:load to:0x021578fb module:overlay(36)
+from:0x02156be8 kind:load to:0x02157644 add:0x1ef module:overlay(36)
+from:0x02156bec kind:load to:0x02157644 add:0x290 module:overlay(36)
+from:0x02156bf0 kind:load to:0x02157644 add:0x2b7 module:overlay(36)
 from:0x02156c14 kind:arm_call_thumb to:0x0203ec74 module:main
 from:0x02156c24 kind:arm_call to:0x02156d64 module:overlay(36)
 from:0x02156c34 kind:arm_call to:0x02009764 module:main
@@ -812,9 +812,9 @@ from:0x02156d2c kind:arm_call_thumb to:0x02060778 module:main
 from:0x02156d38 kind:arm_call_thumb to:0x0203edd8 module:main
 from:0x02156d78 kind:load to:0x02009708 module:main
 from:0x02156dd8 kind:load to:0x02157558 module:overlay(36)
-from:0x02156ddc kind:load to:0x0215755a module:overlay(36)
-from:0x02156de0 kind:load to:0x02157559 module:overlay(36)
-from:0x02156de4 kind:load to:0x0215755b module:overlay(36)
+from:0x02156ddc kind:load to:0x02157558 add:0x2 module:overlay(36)
+from:0x02156de0 kind:load to:0x02157558 add:0x1 module:overlay(36)
+from:0x02156de4 kind:load to:0x02157558 add:0x3 module:overlay(36)
 from:0x02156e20 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02156e30 kind:arm_call_thumb to:0x020628ec module:main
 from:0x02156e34 kind:arm_call_thumb to:0x02060778 module:main
@@ -826,9 +826,9 @@ from:0x02156f10 kind:arm_call_thumb to:0x020628ec module:main
 from:0x02156f14 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02156f30 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02156fe8 kind:load to:0x02157558 module:overlay(36)
-from:0x02156fec kind:load to:0x0215755a module:overlay(36)
-from:0x02156ff0 kind:load to:0x02157559 module:overlay(36)
-from:0x02156ff4 kind:load to:0x0215755b module:overlay(36)
+from:0x02156fec kind:load to:0x02157558 add:0x2 module:overlay(36)
+from:0x02156ff0 kind:load to:0x02157558 add:0x1 module:overlay(36)
+from:0x02156ff4 kind:load to:0x02157558 add:0x3 module:overlay(36)
 from:0x0215700c kind:arm_call_thumb to:0x020a7d9c module:main
 from:0x02157018 kind:arm_call_thumb to:0x020a7dbc module:main
 from:0x02157028 kind:arm_call to:0x020294a4 module:main
