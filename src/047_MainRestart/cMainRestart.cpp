@@ -4,21 +4,17 @@
 #include "Menu/MenuFace.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSave.hpp"
 #include "Script/CFlag.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/Memory.hpp"
-#include "System/SaveData.hpp"
-#include "System/SaveManager.hpp"
 #include "System/cFile.hpp"
 #include "System/cTaskID.hpp"
-#include "System/cTaskManager.hpp"
 #include <string.h>
 
 #include <stdio.h>
 
 extern "C" void func_0207b974();
-
-extern "C" void func_0207be48();
 
 static const MenuRect sButtons[] = {{64, 148, 112, 172}, {144, 148, 192, 172}};
 
@@ -211,14 +207,7 @@ void cMainRestart::vfunc_08() {
     }
     mSaveData = new(0, NULL, 0) SaveData;
     memset(mSaveData, 0, sizeof(SaveData));
-    data_020ddb30->mSaveData = mSaveData;
-    SaveManager::GetInstance()->Start(7);
-    while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
-        cTaskManager::GetInstance()->GetThread();
-        func_0207be48();
-        SaveManager::GetInstance()->Update();
-    }
-    mSaveResult = SaveManager::GetInstance()->mResult;
+    mSaveResult = ReadMenuSave(mSaveData, 7);
     if (mSaveResult == SaveManager::SUCCESS) {
         cUnit *unit = data_020ddb30->GetUnit(0);
         UnitStats stats;
@@ -254,7 +243,7 @@ s32 cMainRestart::vfunc_2C(fx32 step) {
                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                 cFieldMenu *menu = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
                 if (menu) {
-                    menu->mUnk_81C8 = false;
+                    menu->mShowParty = false;
                 }
             }
             break;

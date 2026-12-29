@@ -1251,6 +1251,10 @@ src/Main/Menu/cFieldMenuMode.cpp:
     .rodata     start:0x020b79a4 end:0x020b79c0
     .data       start:0x020c308c end:0x020c3120
 
+src/Main/Menu/cFieldMenuRTTI.cpp:
+    complete
+    .data       start:0x020c33d8 end:0x020c33f4
+
 libs/lua/src/lapi.c:
     complete
     .text       start:0x02065540 end:0x02065d0c

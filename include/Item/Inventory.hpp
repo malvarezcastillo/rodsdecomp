@@ -135,6 +135,8 @@ public:
 
     Inventory();
     static void Create();
+    /* 004 ... */
+
     static Inventory *GetInstance();
     void Init(bool arg);
     void AddMoney(s32 amount);
