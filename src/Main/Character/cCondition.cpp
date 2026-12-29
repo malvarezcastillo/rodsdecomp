@@ -1,0 +1,909 @@
+#include "Character/cCondition.hpp"
+#include "Character/cAction.hpp"
+#include "Character/cChrParam.hpp"
+#include "Effect/EffectManager.hpp"
+#include "Menu/MenuManager.hpp"
+#include "Menu/cFieldMenuMode.hpp"
+#include "Network/Network.hpp"
+#include "Skill/SkillManager.hpp"
+#include "System/GameData.hpp"
+#include "System/Memory.hpp"
+
+#pragma thumb on
+
+static const fx32 COLOR_TIME = FX32_CONST(60);
+
+cCondition::cCondition() {
+    Init();
+}
+
+cCondition::~cCondition() {
+    Free();
+}
+
+void cCondition::Init() {
+    mAilments  = NULL;
+    mModifiers = NULL;
+    for (s32 i = 0; i < 53; i++) {
+        mActive[i] = 0;
+    }
+    mPending      = 0;
+    mPrevious     = 0;
+    mCurrent      = 0;
+    mUnk_54       = 0;
+    mFromColor    = 0;
+    mColor        = 0;
+    mToColor      = 0;
+    mColorTimer   = 0;
+    mEffectActive = false;
+    for (s32 i = 0; i < 4; i++) {
+        mEffects[i].mCondition = 0;
+        mEffects[i].mId        = 0xff;
+    }
+}
+
+void cCondition::Free() {
+    ClearAilments();
+    ClearModifiers();
+}
+
+void cCondition::ClearAilments() {
+    Entry *entry = mAilments;
+    while (entry) {
+        Entry *old = entry;
+        entry      = entry->mNext;
+        if (old) {
+            delete old;
+        }
+    }
+    mAilments = NULL;
+    for (s32 i = 0; i < 11; i++) {
+        mActive[i] = 0;
+    }
+    mPending    = 0;
+    mPrevious   = 0;
+    mCurrent    = 0;
+    mUnk_54     = 0;
+    mFromColor  = 0;
+    mColor      = 0;
+    mToColor    = 0;
+    mColorTimer = 0;
+    for (s32 i = 0; i < 4; i++) {
+        if (mEffects[i].mId != 0xff) {
+            EffectManager *manager = EffectManager::GetInstance();
+            manager->RemoveEffect(mEffects[i].mId);
+        }
+        mEffects[i].mCondition = 0;
+        mEffects[i].mId        = 0xff;
+    }
+}
+
+void cCondition::ClearModifiers() {
+    Entry *entry = mModifiers;
+    while (entry) {
+        Entry *old = entry;
+        entry      = entry->mNext;
+        if (old) {
+            delete old;
+        }
+    }
+    mModifiers = NULL;
+}
+
+static inline s32 LocalId() {
+    s32 id = 0;
+    if (Multiplayer::GetInstance()) {
+        id = Multiplayer::GetInstance()->GetLocalId();
+    }
+    return id;
+}
+
+bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
+    if (HasExclusive()) {
+        return false;
+    }
+    if (id >= 7 && id <= 10) {
+        ClearAilments();
+    }
+    Entry *last = GetList(id);
+    if (mActive[id]) {
+        while (last) {
+            if (last->mId == id) {
+                last->mDuration = duration;
+                last->mValue    = value;
+                last->mValue2   = value2;
+                last->mState    = 0;
+                if (id >= 1 && id <= 10) {
+                    mColorTimer = COLOR_TIME;
+                    mPrevious   = 0;
+                    mCurrent    = id;
+                    mUnk_54     = id;
+                }
+                return true;
+            }
+            last = last->mNext;
+        }
+    } else if (last) {
+        Entry *next;
+        while ((next = last->mNext) != NULL) {
+            last = next;
+        }
+    }
+    Entry *entry     = new(1, NULL, 0) Entry;
+    entry->mId       = id;
+    entry->mValue    = value;
+    entry->mValue2   = value2;
+    entry->mDuration = duration;
+    entry->mTimer    = 0;
+    if (!last) {
+        if (id >= 1 && id <= 10) {
+            mAilments    = entry;
+            entry->mNext = NULL;
+        } else {
+            mModifiers   = entry;
+            entry->mNext = NULL;
+        }
+    } else {
+        last->mNext  = entry;
+        entry->mNext = NULL;
+    }
+    // The unsigned index keeps the compiler from caching the array base across calls.
+    mActive[(u32) id] = true;
+    if (id >= 1 && id <= 10) {
+        mColorTimer = COLOR_TIME;
+        mPrevious   = 0;
+        mCurrent    = id;
+        mUnk_54     = id;
+    }
+    entry->mState = 0;
+    if (id <= 10 && CountAilments() > 4) {
+        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+        if (character) {
+            character->ClearEffect();
+        }
+        Remove(func_0208d640());
+    }
+    if (id == 3 && LocalId() == mOwner) {
+        data_020ddb30->func_02076038(100, 0);
+    }
+    return true;
+}
+
+bool cCondition::RequestRemoval(s32 id) {
+    Entry *entry = GetList(id);
+    if (IsActive(id)) {
+        if (entry->mId == id) {
+            entry->mState = 2;
+            mPending      = id;
+            return true;
+        }
+        while ((entry = entry->mNext) != NULL) {
+            if (entry->mId == id) {
+                entry->mState = 2;
+                mPending      = id;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool cCondition::Remove(s32 id) {
+    Entry *entry = GetList(id);
+    if (IsActive(id)) {
+        u8 effect = GetEffect(mPending);
+        if (effect != 0xff) {
+            EffectManager::GetInstance()->RemoveEffect(effect);
+            SetEffect(mCurrent, 0xff);
+        }
+        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+        if (character && (id == 2 || id == 5)) {
+            character->ClearEffect();
+        }
+        if (entry->mId == id) {
+            mActive[(u32) id] = false;
+            if (id >= 1 && id <= 10) {
+                if (mAilments->mNext) {
+                    Entry *old = mAilments;
+                    mAilments  = mAilments->mNext;
+                    if (old) {
+                        delete old;
+                    }
+                } else {
+                    if (mAilments) {
+                        delete mAilments;
+                        mAilments = NULL;
+                    }
+                }
+                if (mAilments) {
+                    mUnk_54 = mAilments->mId;
+                } else {
+                    mUnk_54 = 0;
+                }
+            } else {
+                if (mModifiers->mNext) {
+                    Entry *old = mModifiers;
+                    mModifiers = mModifiers->mNext;
+                    if (old) {
+                        delete old;
+                    }
+                } else {
+                    if (mModifiers) {
+                        delete mModifiers;
+                        mModifiers = NULL;
+                    }
+                }
+            }
+            mEffectActive = false;
+            character->vfunc_74();
+            return true;
+        }
+        Entry *next;
+        while ((next = entry->mNext) != NULL) {
+            if (next->mId == id) {
+                mActive[(u32) id] = false;
+                Entry *old        = entry->mNext;
+                entry->mNext      = old->mNext;
+                if (old) {
+                    delete old;
+                }
+                if (id >= 1 && id <= 10) {
+                    if (entry) {
+                        mUnk_54 = entry->mId;
+                    } else {
+                        mUnk_54 = 0;
+                    }
+                }
+                mEffectActive = false;
+                character->vfunc_74();
+                return true;
+            }
+            entry = next;
+        }
+    }
+    return false;
+}
+
+void cCondition::Update(fx32 elapsed) {
+    if (HasAilments()) {
+        if (HasExclusive()) {
+            mColor = GetColor(mCurrent);
+        } else {
+            u16 color;
+            s32 last = LastAilment();
+            if (mColorTimer <= 0) {
+                color     = mToColor;
+                mPrevious = mCurrent;
+                if (mCurrent) {
+                    mCurrent = 0;
+                } else {
+                    mCurrent = last;
+                }
+                mColorTimer = COLOR_TIME;
+            } else if (mColorTimer >= COLOR_TIME) {
+                color = GetColor(mPrevious);
+            } else {
+                mFromColor      = GetColor(mPrevious);
+                mToColor        = GetColor(mCurrent);
+                s32 red         = mFromColor & 31;
+                s32 green       = (mFromColor & 0x3e0) >> 5;
+                s32 blue        = (mFromColor & 0x7c00) >> 10;
+                s32 targetRed   = mToColor & 31;
+                s32 targetGreen = (mToColor & 0x3e0) >> 5;
+                s32 targetBlue  = (mToColor & 0x7c00) >> 10;
+                red += (COLOR_TIME - mColorTimer) * (targetRed - red) / COLOR_TIME;
+                green += (COLOR_TIME - mColorTimer) * (targetGreen - green) / COLOR_TIME;
+                blue += (COLOR_TIME - mColorTimer) * (targetBlue - blue) / COLOR_TIME;
+                color = red | green << 5 | blue << 10;
+            }
+            mColor = color;
+            mColorTimer -= elapsed;
+        }
+        UpdateEntries(elapsed);
+    } else if (HasAny()) {
+        if (mActive[34]) {
+            mColor = GetColor(34);
+            data_020ddb08->GetCharacter(mOwner)->mFlags |= 0x400;
+        } else if (mActive[32]) {
+            mColor = GetColor(32);
+            data_020ddb08->GetCharacter(mOwner)->mFlags |= 0x400;
+        } else {
+            mColor = GetColor(0);
+            data_020ddb08->GetCharacter(mOwner)->mFlags &= ~0x400;
+        }
+        UpdateEntries(elapsed);
+    } else {
+        mColor = GetColor(0);
+        data_020ddb08->GetCharacter(mOwner)->mFlags &= ~0x400;
+    }
+}
+
+u16 cCondition::GetColor(s32 id) {
+    static const u16 colors[53] = {0x7fff, 0x6d38, 0x69ac, 0x14a5, 0x313b, 0x0ed9, 0x122e, 0x5294, 0x72e4, 0x2abf, 0x522d,
+                                   0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+                                   0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x3fde,
+                                   0x7fff, 0x3fde, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+                                   0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff};
+    return colors[id];
+}
+
+bool cCondition::HasAilments() {
+    for (s32 i = 0; i < 11; i++) {
+        if (mActive[i]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool cCondition::HasAny() {
+    for (s32 i = 0; i < 53; i++) {
+        if (mActive[i]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+s32 cCondition::LastAilment() {
+    Entry *entry = mAilments;
+    if (!entry) {
+        return 0;
+    }
+    s32 id = entry->mId;
+    while (entry->mNext) {
+        entry = entry->mNext;
+        if (entry->mId <= 10) {
+            id = entry->mId;
+        }
+    }
+    return id;
+}
+
+s32 cCondition::func_0208d640() {
+    Entry *entry = mAilments;
+    if (!entry) {
+        return 0;
+    }
+    s32 id = entry->mId;
+    while (entry->mNext) {
+        entry = entry->mNext;
+        if (entry->mId <= 10) {
+            id = entry->mId;
+            break;
+        }
+    }
+    return id;
+}
+
+void cCondition::RefreshStats() {
+    UnitStats stats;
+    UnitStats base;
+    UnitStats modified;
+    StatModifiers bonuses;
+    StatModifiers rates;
+    StatModifiers initial;
+    cCharacter *character = data_020ddb08->GetCharacter(mOwner);
+    u32 id                = character->GetAppearance().mUnk_00;
+    character->mStats.GetBase(&stats);
+    character->mStats.GetBonuses(&bonuses);
+    character->mStats.GetRates(&rates);
+    MI_CpuFill16(&rates, 100, sizeof(rates));
+    character->mStats.GetBase(&base);
+    if (id <= 18) {
+        {
+            u8 slot           = character->GetId();
+            cChrParam *params = cChrParam::GetInstance();
+            params->func_0205cdb8(&initial, slot, 0, false, true, true);
+        }
+        {
+            bool special      = character->IsType4();
+            u8 slot           = character->GetId();
+            cChrParam *params = cChrParam::GetInstance();
+            params->func_0205cbd4(&base, &initial, NULL, slot, special, 0);
+        }
+    }
+    for (Entry *entry = mAilments; entry; entry = entry->mNext) {
+        if (entry->mId == 4) {
+            bonuses.mLuk = -stats.mLuk;
+            character->mStats.SetBonuses(&bonuses);
+        }
+    }
+    for (Entry *entry = mModifiers; entry; entry = entry->mNext) {
+        switch (entry->mId) {
+            case 14:
+            case 15:
+                rates.mUnk_22 += entry->mValue;
+                break;
+            case 17:
+                rates.mUnk_12 -= entry->mValue;
+                rates.mUnk_10 += entry->mValue2;
+                break;
+            case 24:
+                rates.mAgi -= entry->mValue;
+                rates.mDex -= entry->mValue;
+                break;
+            case 25:
+                rates.mUnk_12 += entry->mValue;
+                break;
+            case 22:
+                rates.mUnk_04 -= 50;
+                rates.mInt -= 50;
+                rates.mDex -= 50;
+                break;
+            case 27:
+            case 28:
+                rates.mUnk_22 += entry->mValue;
+                break;
+            case 29:
+                rates.mUnk_10 += entry->mValue;
+                break;
+            case 38:
+                rates.mUnk_12 += entry->mValue;
+                break;
+            case 40:
+                rates.mUnk_22 += entry->mValue;
+                break;
+            case 42:
+                rates.mUnk_22 += entry->mValue;
+                break;
+            case 49:
+                rates.mUnk_22 += entry->mValue;
+                break;
+            case 51:
+                bonuses.mUnk_10 += entry->mValue;
+                character->mStats.SetBonuses(&bonuses);
+                break;
+            case 52:
+                bonuses.mUnk_14 += entry->mValue;
+                character->mStats.SetBonuses(&bonuses);
+                break;
+        }
+    }
+    {
+        u8 slot           = character->GetId();
+        cChrParam *params = cChrParam::GetInstance();
+        params->func_0205cdb8(&bonuses, slot, 0, true, false, true);
+    }
+    if (id <= 18) {
+        character->mStats.GetBase(&modified);
+        {
+            bool special      = character->IsType4();
+            u8 slot           = character->GetId();
+            cChrParam *params = cChrParam::GetInstance();
+            params->func_0205cbd4(&modified, &bonuses, &rates, slot, special, 0);
+        }
+        character->mStats.SetRates(&rates);
+        u8 slot           = character->GetId();
+        cChrParam *params = cChrParam::GetInstance();
+        params->func_0205dc98(&modified, &base, 0, slot);
+        cChrParam::GetInstance()->func_0205d954(&rates, id, 0);
+    }
+    character->mStats.SetRates(&rates);
+    if (id <= 18) {
+        bool special      = character->IsType4();
+        u8 slot           = character->GetId();
+        cChrParam *params = cChrParam::GetInstance();
+        params->func_0205cbd4(&stats, &bonuses, &rates, slot, special, 0);
+    } else {
+        cChrParam::GetInstance()->func_0205cd78(&stats, &bonuses, &rates, 0);
+    }
+    character->mStats.SetBase(&stats);
+    character->mStats.SetBonuses(&bonuses);
+}
+
+void cCondition::UpdateEntries(fx32 elapsed) {
+    UpdateAilments(elapsed);
+    UpdateModifiers(elapsed);
+}
+
+void cCondition::UpdateAilments(fx32 elapsed) {
+    bool local = true;
+    if (mOwner >= 29) {
+        local = false;
+    }
+    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+    for (Entry *entry = mAilments; entry; entry = entry->mNext) {
+        if (local) {
+            entry->mDuration -= elapsed;
+        }
+        s32 effectId;
+        s32 animation;
+        bool persist;
+        bool animate;
+        s32 endEffect;
+        fx32 rate;
+        u32 limit;
+        switch (entry->mState) {
+            case 0: {
+                EffectParams params;
+                cVecFx32 offset(0, 0, 0);
+                bool create = true;
+                persist     = false;
+                animate     = false;
+                switch (entry->mId) {
+                    case 1:
+                        effectId = 26;
+                        break;
+                    case 2:
+                        animation = 10;
+                        animate   = true;
+                        break;
+                    case 3:
+                        effectId = 27;
+                        break;
+                    case 4:
+                        effectId = 28;
+                        break;
+                    case 5:
+                        animation = 1;
+                        animate   = true;
+                        break;
+                    case 6:
+                        effectId = 29;
+                        break;
+                    case 9:
+                        effectId = 30;
+                        persist  = true;
+                        break;
+                    case 10:
+                        effectId = 31;
+                        persist  = true;
+                        break;
+                    case 8:
+                        if (local) {
+                            effectId = 16;
+                            persist  = true;
+                        } else {
+                            create = false;
+                        }
+                        break;
+                    default:
+                        create = false;
+                        break;
+                }
+                if (create) {
+                    params.Init();
+                    params.mUnk_10 = FX32_CONST(0.6);
+                    params.mFlags  = 0x1000;
+                    u16 effect     = 0xff;
+                    if (animate) {
+                        character->ClearEffect();
+                        effect        = character->func_0204f8c0(animation, 0, 0, 0, 0, 0);
+                        mEffectActive = true;
+                        if (!local && effect != 0xff) {
+                            EffectManager::GetInstance()->GetEffect(effect)->mUnk_39 = 0;
+                        }
+                    } else {
+                        if (persist == true) {
+                            params.mId = effectId;
+                            u16 slot   = mOwner - 29;
+                            if (local == true) {
+                                EffectManager *manager = EffectManager::GetInstance();
+                                effect                 = manager->func_0205bae0(&params, mOwner, offset, true, 2, effectId);
+                            } else {
+                                params.mFlags |= 1;
+                                EffectManager *manager = EffectManager::GetInstance();
+                                effect = manager->func_0205b994(slot + 61, &params, mOwner, offset, 0, 0, 0, 0);
+                                if (effect != 0xff) {
+                                    EffectManager::GetInstance()->GetEffect(effect)->mUnk_39 = 0;
+                                }
+                            }
+                            if (effect != 0xff) {
+                                EffectManager::GetInstance()->GetEffect(effect)->mFlags |= 8;
+                            }
+                        } else if (local == true) {
+                            EffectManager *manager = EffectManager::GetInstance();
+                            effect                 = manager->func_0205bae0(&params, mOwner, offset, false, 2, effectId);
+                        }
+                        if (persist && effect != 0xff) {
+                            SetEffect(mCurrent, effect);
+                        }
+                    }
+                }
+                character->SetFlag(0x400);
+                entry->mState = 1;
+                if (local) {
+                    RefreshStats();
+                }
+            }
+        // Fall through.
+            case 1:
+                if (entry->mDuration <= 0) {
+                    entry->mState = 2;
+                    mPending      = entry->mId;
+                    break;
+                }
+                switch (entry->mId) {
+                    case 1:
+                        entry->mTimer += elapsed;
+                        if (entry->mTimer >= FX32_CONST(cChrParam::GetInstance()->mHpDrainInterval)) {
+                            entry->mTimer      = 0;
+                            cCharacter *target = data_020ddb08->GetCharacter(mOwner);
+                            limit              = cChrParam::GetInstance()->mHpDrainLimit;
+                            s32 hp             = target->mStats.GetHp();
+                            if (100 * hp / target->mStats.GetMaxHp() > limit) {
+                                rate         = FX_Div(FX32_CONST(cChrParam::GetInstance()->mHpDrainPercent), FX32_CONST(100));
+                                fx32 current = FX32_CONST(target->mStats.GetHp());
+                                target->mStats.SetHp(target->mStats.GetHp() - (FX_MulInline(current, rate) >> 12));
+                                MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
+                            }
+                        }
+                        break;
+                    case 2:
+                    case 5:
+                        if (mEffectActive) {
+                            entry->mTimer += elapsed;
+                            if (entry->mTimer >= FX32_CONST(120)) {
+                                mEffectActive = false;
+                                mPending      = entry->mId;
+                            }
+                        }
+                        break;
+                }
+                break;
+            case 2: {
+                EffectParams params;
+                cVecFx32 offset(0, 0, 0);
+
+                bool create = true;
+
+                switch (entry->mId) {
+                    case 8:
+                        endEffect = 17;
+                        break;
+                    case 4:
+                        create = false;
+                        break;
+                    default:
+                        create = false;
+                        break;
+                }
+                if (create) {
+                    params.Init();
+                    params.mUnk_10     = FX32_CONST(0.6);
+                    params.mFlags      = 0x1000;
+                    params.mId         = endEffect;
+                    u8 slot            = character->GetId();
+                    EffectManager *mgr = EffectManager::GetInstance();
+                    mgr->func_0205bb4c(&params, slot, offset, false);
+                }
+                entry->mState = 3;
+                break;
+            }
+            case 3:
+                if (entry->mId == 2 || entry->mId == 5) {
+                    character->func_0204fab8();
+                }
+                Remove(entry->mId);
+                if (local) {
+                    RefreshStats();
+                }
+                break;
+        }
+    }
+}
+
+void cCondition::UpdateModifiers(fx32 elapsed) {
+    if (mOwner >= 29) {
+        return;
+    }
+    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+    for (Entry *entry = mModifiers; entry; entry = entry->mNext) {
+        entry->mDuration -= elapsed;
+        switch (entry->mState) {
+            case 0:
+                switch (entry->mId) {
+                    case 31:
+                        character->SetFlag(0x10000);
+                        // The original clears and resets bit zero in one assignment.
+                        character->mFlags = (character->mFlags & ~1) | 1;
+                        character->SetFlag(2);
+                        character->SetFlag(8);
+                        break;
+                    case 48: {
+                        character->SetFlag(0x2000);
+                        s32 player = LocalId();
+                        u8 slot    = character->GetId();
+                        if (slot == player) {
+                            SkillManager::GetInstance()->func_02099f28(entry->mValue2, slot);
+                        }
+                        entry->mValue2 = 0;
+                        break;
+                    }
+                }
+                entry->mState = 1;
+                RefreshStats();
+            // Fall through.
+            case 1:
+                if (entry->mDuration <= 0) {
+                    entry->mState = 2;
+                    mPending      = entry->mId;
+                    break;
+                }
+                switch (entry->mId) {
+                    case 33:
+                        entry->mDuration += elapsed;
+                        break;
+                    case 35:
+                        entry->mTimer += elapsed;
+                        if (entry->mTimer >= FX32_CONST(60 * entry->mValue)) {
+                            if (character->mStats.mBase.mSp > 0) {
+                                character->mStats.AddSp(-1);
+                                MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
+                            } else {
+                                RequestRemoval(35);
+                            }
+                            entry->mTimer = 0;
+                        }
+                        break;
+                    case 41:
+                    case 42:
+                        entry->mTimer += elapsed;
+                        if (entry->mTimer >= FX32_CONST(60 * entry->mValue2)) {
+                            if (character->mStats.GetHp() > 5) {
+                                character->mStats.AddHp(-5);
+                                MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
+                            } else {
+                                RequestRemoval(entry->mId);
+                            }
+                            entry->mTimer = 0;
+                        }
+                        break;
+                    case 48: {
+                        ++entry->mValue2;
+                        s32 player = LocalId();
+                        u8 slot    = character->GetId();
+                        if (slot == player) {
+                            SkillManager::GetInstance()->func_02099f50(entry->mValue2);
+                        }
+                        break;
+                    }
+                    case 13:
+                        if (entry->mTimer < FX32_CONST(20)) {
+                            entry->mTimer += elapsed;
+                            entry->mDuration += elapsed;
+                        } else {
+                            entry->mValue = 1;
+                        }
+                        break;
+                }
+                break;
+            case 2: {
+                EffectParams params;
+                cVecFx32 offset(0, 0, 0);
+                bool create = false;
+                s32 effectId;
+                switch (entry->mId) {
+                    case 31:
+                        character->ClearFlag(0x10000);
+                        character->ClearFlag(1);
+                        if (!(character->mStats.mSettings.mUnk_28 & 0x20)) {
+                            character->ClearFlag(2);
+                        }
+                        character->ClearFlag(8);
+                        effectId = 113;
+                        create   = true;
+                        break;
+                    case 48: {
+                        character->ClearFlag(0x2000);
+                        s32 player = LocalId();
+                        u8 slot    = character->GetId();
+                        if (slot == player) {
+                            SkillManager::GetInstance()->func_02099f44();
+                        }
+                        create = false;
+                        break;
+                    }
+                }
+                if (create) {
+                    params.Init();
+                    params.mId         = effectId;
+                    params.mUnk_10     = FX32_CONST(0.6);
+                    params.mFlags      = 0x1000;
+                    u8 slot            = character->GetId();
+                    EffectManager *mgr = EffectManager::GetInstance();
+                    mgr->func_0205bb4c(&params, slot, offset, false);
+                }
+                entry->mState = 3;
+                break;
+            }
+            case 3:
+                character->func_0204fab8();
+                if (GetEffect(mPending) != 0xff) {
+                    EffectManager *manager = EffectManager::GetInstance();
+                    manager->RemoveEffect(GetEffect(mPending));
+                    SetEffect(mCurrent, 0xff);
+                }
+                Remove(entry->mId);
+                RefreshStats();
+                break;
+        }
+    }
+}
+
+u8 cCondition::CountAilments() {
+    u8 count = 0;
+    for (s32 i = 0; i < 11; i++) {
+        if (mActive[i]) {
+            ++count;
+        }
+    }
+    return count;
+}
+
+void cCondition::SetEffect(s32 condition, u8 id) {
+    for (s32 i = 0; i < 4; i++) {
+        if (mEffects[i].mId == 0xff) {
+            mEffects[i].mCondition = condition;
+            mEffects[i].mId        = id;
+            return;
+        }
+        if (mEffects[i].mCondition == condition) {
+            if (id != 0xff) {
+                return;
+            }
+            mEffects[i].mCondition = 0;
+            mEffects[i].mId        = id;
+        }
+    }
+}
+
+u8 cCondition::GetEffect(s32 condition) {
+    for (s32 i = 0; i < 4; i++) {
+        if (mEffects[i].mCondition == condition) {
+            return mEffects[i].mId;
+        }
+    }
+    return 0xff;
+}
+
+u8 cCondition::GetValue(s32 id) {
+    if (!IsActive(id)) {
+        return 0;
+    }
+    for (Entry *entry = GetList(id); entry; entry = entry->mNext) {
+        if (entry->mId == id) {
+            return entry->mValue;
+        }
+    }
+    return 0;
+}
+
+u8 cCondition::GetValue2(s32 id) {
+    if (!IsActive(id)) {
+        return 0;
+    }
+    for (Entry *entry = GetList(id); entry; entry = entry->mNext) {
+        if (entry->mId == id) {
+            return entry->mValue2;
+        }
+    }
+    return 0;
+}
+
+u8 cCondition::CopyTo(SavedEntry *output, u8 limit) {
+    Entry *entry = mAilments;
+    u8 count     = 0;
+    for (; entry; entry = entry->mNext) {
+        output->mId       = entry->mId;
+        output->mDuration = entry->mDuration;
+        output->mValue    = entry->mValue;
+        output->mValue2   = entry->mValue2;
+        ++output;
+        if (++count > limit) {
+            break;
+        }
+    }
+    for (entry = mModifiers; entry; entry = entry->mNext) {
+        output->mId       = entry->mId;
+        output->mDuration = entry->mDuration;
+        output->mValue    = entry->mValue;
+        output->mValue2   = entry->mValue2;
+        ++output;
+        if (++count > limit) {
+            break;
+        }
+    }
+    return count;
+}

@@ -63,6 +63,7 @@ void SkillEffect::Update() {
         if (!mLifetime) {
             if (mSkillId == 35) {
                 EffectParams params;
+                params.Init();
                 params.mType = 2;
                 params.mId   = 69;
                 EffectManager::GetInstance()->CreateEffect(&params, mPosition, false);

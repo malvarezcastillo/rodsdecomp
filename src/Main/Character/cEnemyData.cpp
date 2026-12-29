@@ -187,6 +187,7 @@ bool cEnemyData::DropItem(s32 id, s32 bonus, s32 slot) {
     s16 total    = 0;
     s16 roll     = RandomRangeInclusive(0, 100);
     EffectSpawn effect;
+    effect.mParams.Init();
     effect.mPosition = data_020ddb08->GetCharacter(slot)->GetPosition();
     for (s32 i = 0; i < 8; i++) {
         if (enemy->mDropIds[i] == -1) {

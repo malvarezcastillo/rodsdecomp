@@ -11,6 +11,10 @@ public:
     /* 1347 */ u8 mUnk_1347;
     /* 1348 */ u16 mUnk_1348;
     /* 134C */
+
+    u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+    void func_0204fab8();
+    void ClearEffect();
 };
 
 class cAction : public cCell3DCharacter {

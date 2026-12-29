@@ -47,6 +47,7 @@ struct GameData {
     s32 func_02074208();
     s32 func_0207423c();
     bool func_02074c38();
+    void func_02076038(s32 value, s32 arg);
     void RestoreConditions(u8 id);
 };
 

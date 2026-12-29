@@ -19,7 +19,11 @@ public:
     /* 04C */ u16 mTrustThresholds[5];
     /* 056 */ u8 mUnk_56[10];
     /* 060 */ s16 mFameThresholds[17];
-    /* 082 */ u8 mUnk_82[0xB2];
+    /* 082 */ u8 mUnk_82[0x56];
+    /* 0D8 */ u32 mHpDrainInterval;
+    /* 0DC */ u32 mHpDrainPercent;
+    /* 0E0 */ u32 mHpDrainLimit;
+    /* 0E4 */ u8 mUnk_E4[0x50];
     /* 134 */ s16 mJobLevelCaps[6];
     /* 140 ... */
 
@@ -27,7 +31,11 @@ public:
     virtual ~cChrParam();
     static cChrParam *GetInstance();
     s16 func_0205c310(s32 index, ElementRates values);
-    void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, s32 arg3, s32 arg4);
+    void func_0205cbd4(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, u8 slot, bool arg5, s32 arg6);
+    void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
+    void func_0205cdb8(StatModifiers *bonuses, u8 slot, s32 arg3, bool arg4, bool arg5, bool arg6);
+    void func_0205d954(StatModifiers *rates, u32 id, s32 arg3);
+    void func_0205dc98(UnitStats *stats, UnitStats *base, s32 arg3, u8 slot);
     s32 GetTrustLevel(u16 trust);
 
     u8 GetMaxBaseLevel() {

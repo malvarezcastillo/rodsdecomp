@@ -34,6 +34,7 @@ void SkillTrap::Start(cSkillObject *skill, const cVecFx32 &position, s16 skillId
 
     // The effect's local position is constructed but the call uses the supplied position.
     EffectSpawn effect;
+    effect.mParams.Init();
     effect.mParams.mId     = 161;
     effect.mParams.mUnk_10 = 0x19a;
     mEffectId              = EffectManager::GetInstance()->CreateEffect(&effect.mParams, position, false);
@@ -103,6 +104,7 @@ void SkillTrap::Trigger() {
     cVecFx32 position = GetPosition();
     if (data->vfunc_20()) {
         EffectParams params;
+        params.Init();
         params.mId     = data->vfunc_20();
         params.mUnk_10 = FX32_ONE / 2;
         EffectManager::GetInstance()->CreateEffect(&params, position, false);

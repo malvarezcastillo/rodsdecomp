@@ -16,7 +16,7 @@ struct EffectParams {
     /* 1A */ u16 mFlags;
     /* 1C */
 
-    EffectParams();
+    void Init();
 };
 
 struct EffectSpawn {
@@ -25,11 +25,23 @@ struct EffectSpawn {
     /* 2C */
 };
 
+class cEffect : public cBase3DObject {
+public:
+    /* 04 */ u8 mUnk_04[0x35];
+    /* 39 */ u8 mUnk_39;
+    /* 3A */ u8 mUnk_3A[0x16];
+    /* 50 */ u8 mFlags;
+    /* 51 ... */
+};
+
 class EffectManager {
 public:
     static EffectManager *GetInstance();
-    cBase3DObject *GetEffect(u16 id);
+    cEffect *GetEffect(u16 id);
     u8 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg);
+    u16 func_0205b994(u16 id, EffectParams *params, u8 slot, const cVecFx32 &offset, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
+    u16 func_0205bae0(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag, u8 type, u16 id);
+    u16 func_0205bb4c(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag);
     void RemoveEffect(u16 id);
     void UpdateEffect(s32 id, fx32 step);
     void func_0205bd10(s32 arg);

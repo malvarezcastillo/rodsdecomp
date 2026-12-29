@@ -605,26 +605,26 @@ void CharacterStats::Refresh(s32 hp, s32 sp) {
     SetHp(hp);
     SetSp(sp);
     func_02095aa8(false);
-    mConditions.func_0208d23c(1);
-    mConditions.func_0208d23c(2);
-    mConditions.func_0208d23c(3);
-    mConditions.func_0208d23c(4);
-    mConditions.func_0208d23c(5);
-    mConditions.func_0208d23c(6);
-    mConditions.func_0208d23c(7);
-    mConditions.func_0208d23c(8);
-    mConditions.func_0208d23c(9);
-    mConditions.func_0208d23c(10);
-    mConditions.func_0208d284(1);
-    mConditions.func_0208d284(2);
-    mConditions.func_0208d284(3);
-    mConditions.func_0208d284(4);
-    mConditions.func_0208d284(5);
-    mConditions.func_0208d284(6);
-    mConditions.func_0208d284(7);
-    mConditions.func_0208d284(8);
-    mConditions.func_0208d284(9);
-    mConditions.func_0208d284(10);
+    mConditions.RequestRemoval(1);
+    mConditions.RequestRemoval(2);
+    mConditions.RequestRemoval(3);
+    mConditions.RequestRemoval(4);
+    mConditions.RequestRemoval(5);
+    mConditions.RequestRemoval(6);
+    mConditions.RequestRemoval(7);
+    mConditions.RequestRemoval(8);
+    mConditions.RequestRemoval(9);
+    mConditions.RequestRemoval(10);
+    mConditions.Remove(1);
+    mConditions.Remove(2);
+    mConditions.Remove(3);
+    mConditions.Remove(4);
+    mConditions.Remove(5);
+    mConditions.Remove(6);
+    mConditions.Remove(7);
+    mConditions.Remove(8);
+    mConditions.Remove(9);
+    mConditions.Remove(10);
 }
 
 CharacterStats::CharacterStats() {

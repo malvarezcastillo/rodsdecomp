@@ -122,5 +122,6 @@ public:
     static Multiplayer *GetInstance();
     void func_02080698();
     void func_020806c0();
+    u16 GetLocalId();
     int GetLinkLevel();
 };
