@@ -1420,6 +1420,10 @@ src/Main/System/cOverlayManager.cpp:
     .data       start:0x020c8e14 end:0x020c8f50
     .bss        start:0x0214bb68 end:0x0214bb6c
 
+src/Main/Skill/SkillEffect.cpp:
+    complete
+    .text       start:0x020a2cd4 end:0x020a2e50
+
 src/Main/Quest/cQuestInfo.cpp:
     complete
     .text       start:0x020a2f74 end:0x020a32cc
