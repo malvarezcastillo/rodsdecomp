@@ -1217,6 +1217,16 @@ src/Main/Character/cAbilityList.cpp:
     .text       start:0x02085f80 end:0x020860f8
     .data       start:0x020c71bc end:0x020c71e4
 
+src/Main/Script/CAdvMessage.cpp:
+    complete
+    .text       start:0x020863a8 end:0x0208665c
+    .data       start:0x020c720c end:0x020c7248
+
+src/Main/Script/CAdvPrimitive.cpp:
+    complete
+    .text       start:0x0208665c end:0x02086684
+    .data       start:0x020c7248 end:0x020c7270
+
 src/Main/Script/CFlag.cpp:
     .text       start:0x0208c330 end:0x0208c4b8
     .data       start:0x020c78fc end:0x020c7940

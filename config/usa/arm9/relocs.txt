@@ -14794,7 +14794,7 @@ from:0x02086538 kind:thumb_call_arm to:0x0201c980 module:main
 from:0x0208657c kind:thumb_call_arm to:0x0201c914 module:main
 from:0x02086590 kind:load to:0x020c7234 module:main
 from:0x02086594 kind:load to:0x020ddb30 module:main
-from:0x0208659c kind:load to:0x020c723b module:main
+from:0x0208659c kind:load to:0x020c7234 add:0x7 module:main
 from:0x020865d2 kind:thumb_call_arm to:0x0201c980 module:main
 from:0x020865fe kind:thumb_call_arm to:0x0201c980 module:main
 from:0x02086628 kind:thumb_call_arm to:0x0201c9c0 module:main
