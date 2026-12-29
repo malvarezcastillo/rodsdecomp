@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Graphics/cNitroCharacter.hpp"
-#include "Menu/cMenuManager.hpp"
+#include "Menu/MenuManager.hpp"
 #include "System/GameData.hpp"
 
 void LoadObjChars(cNtrObjChrVrmMngr *manager, cNtrObjChrVrmBlk *block, MenuCharacters *file);
@@ -19,18 +19,18 @@ inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
         size = info->numPalette * 32;
     }
     if (!block->IsAllocated()) {
-        cMenuManager::GetInstance()->GetSubBgPalette()->Allocate(block, size);
+        MenuManager::GetInstance()->GetSubBgPalette()->Allocate(block, size);
     }
     MI_CpuCopyFast(data->pRawData, block->GetAddress(), size);
 }
 
-inline void CopySubBgPalette(cMenuManager *menu, cNtrPltRamBlk &block, cNcl &palette) {
+inline void CopySubBgPalette(MenuManager *menu, cNtrPltRamBlk &block, cNcl &palette) {
     u32 size = palette.GetSize();
     menu->GetSubBgPalette()->Allocate(&block, size);
     MI_CpuCopyFast(palette.GetColors(), block.GetAddress(), size);
 }
 
-inline void CopySubBgChars(cMenuManager *menu, cNtrBgChrVrmBlk &block, cNcg &chars, u32 layers) {
+inline void CopySubBgChars(MenuManager *menu, cNtrBgChrVrmBlk &block, cNcg &chars, u32 layers) {
     u32 size = chars.GetSize();
     menu->GetSubBg()->AllocateChars(&block, layers, size);
     MI_CpuCopyFast(chars.GetTiles(), block.GetAddress(), size);
@@ -48,7 +48,7 @@ inline void CopyBgScreen(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &ch
     map.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, palette.mFirstPalette);
 }
 
-inline void InitTextTiles(cMenuManager *menu, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrBgChrVrmBlk &text,
+inline void InitTextTiles(MenuManager *menu, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrBgChrVrmBlk &text,
                           cNtrPltRamBlk &palette) {
     if (!blank.IsAllocated()) {
         menu->GetSubBg()->AllocateTiles(&blank, 1, 1);
@@ -65,8 +65,8 @@ inline void InitTextTiles(cMenuManager *menu, cNtrBgScrVrmBlk &screen, cNtrBgChr
 inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, const cNtrObjChrVrmBlk &chars,
                         const cNtrPltRamBlk &colors, int priority, u16 sequence, u16 frame) {
     u16 tile;
-    u8 palette         = colors.mFirstPalette;
-    tile               = chars.mTileOffset;
-    cMenuManager *menu = cMenuManager::GetInstance();
+    u8 palette        = colors.mFirstPalette;
+    tile              = chars.mTileOffset;
+    MenuManager *menu = MenuManager::GetInstance();
     menu->GetSubOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
 }

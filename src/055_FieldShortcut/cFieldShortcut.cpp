@@ -73,16 +73,16 @@ void cFieldShortcut::InitGraphics() {
 }
 
 void cFieldShortcut::vfunc_0C() {
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 4, 0);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 1, 2);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 1, 4);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 1, 6);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 4, 0);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 1, 2);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 1, 4);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 1, 6);
     MI_CpuClearFast(mText, sizeof(mText));
     mRedraw = true;
 }
 
 void cFieldShortcut::vfunc_10() {
-    cMenuManager *menu = cMenuManager::GetInstance();
+    MenuManager *menu = MenuManager::GetInstance();
     MI_CpuFill8((void *) HW_DB_BG_PLTT, 0, HW_DB_BG_PLTT_SIZE);
     menu->GetSubBg()->AllocateTiles(&mTextChars, 1, 32 * 24);
     {
@@ -164,14 +164,14 @@ void cFieldShortcut::LoadPalette(cNtrPltRamBlk *block, const char *path) {
 }
 
 void cFieldShortcut::DrawSprites() {
-    if (cMenuManager::GetInstance()->mUnk_ECF) {
+    if (MenuManager::GetInstance()->mUnk_ECF) {
         u8 sequence = 17;
         s32 level   = 0;
         if (data_020ddb30->mUnk_14 == 2) {
             sequence = 21;
         }
-        if (cMultiplayer::GetInstance() != NULL) {
-            level = cMultiplayer::GetInstance()->GetLinkLevel();
+        if (Multiplayer::GetInstance() != NULL) {
+            level = Multiplayer::GetInstance()->GetLinkLevel();
         }
         sequence += level;
         DrawSubCell(&mCells, &mAnimations, 240, 0, mObjChars, mObjPalette, 0, sequence, 0);
@@ -182,8 +182,8 @@ void cFieldShortcut::DrawSprites() {
 }
 
 void cFieldShortcut::DrawText() {
-    cMenuManager::GetInstance()->SetMenuMessage(34);
-    this->DrawMessage(mText, 32, 1, &cMenuManager::GetInstance()->mMenuMessage, false, 30, 82, 0, 0);
+    MenuManager::GetInstance()->SetMenuMessage(34);
+    this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 30, 82, 0, 0);
 }
 
 void cFieldShortcut::ClearText() {
@@ -192,7 +192,7 @@ void cFieldShortcut::ClearText() {
 
 void cFieldShortcut::vfunc_20(s32 arg) {
     if (mState == 5 || mState == 6) {
-        MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+        MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
     }
 }
@@ -204,19 +204,19 @@ void cFieldShortcut::vfunc_18() {
     MI_CpuClearFast(mTextChars.GetAddress(), sizeof(mText));
     mCells.Free();
     mAnimations.Free();
-    cMenuManager::GetInstance()->GetSubOam()->Clear();
-    MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
-    cMenuManager::GetInstance()->GetSubObj()->FreeChars(&mObjChars);
-    cMenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mObjPalette);
-    cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mBgChars);
-    cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mBlankTile);
-    cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mTextChars);
-    cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mBgPalette);
-    cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTextPalette);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg0);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
+    MenuManager::GetInstance()->GetSubOam()->Clear();
+    MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+    MenuManager::GetInstance()->GetSubObj()->FreeChars(&mObjChars);
+    MenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mObjPalette);
+    MenuManager::GetInstance()->GetSubBg()->FreeChars(&mBgChars);
+    MenuManager::GetInstance()->GetSubBg()->FreeChars(&mBlankTile);
+    MenuManager::GetInstance()->GetSubBg()->FreeChars(&mTextChars);
+    MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mBgPalette);
+    MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTextPalette);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg0);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
     GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 

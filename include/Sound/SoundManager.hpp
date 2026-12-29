@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-class cSoundManager {
+class SoundManager {
 public:
     void Init();
     void Shutdown();
@@ -10,4 +10,4 @@ public:
     bool StopBgm(s32 fade);
 };
 
-extern cSoundManager *data_020ddbd8;
+extern SoundManager *data_020ddbd8;

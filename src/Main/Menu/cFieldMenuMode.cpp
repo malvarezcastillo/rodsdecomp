@@ -1,5 +1,5 @@
 #include "Menu/cFieldMenuMode.hpp"
-#include "Menu/cMenuManager.hpp"
+#include "Menu/MenuManager.hpp"
 #include "Script/CAdvManager.hpp"
 #include "System/GameData.hpp"
 #include "Text/CFontManager.hpp"
@@ -270,7 +270,7 @@ bool cFieldMenuMode::AdvanceText(cMessage *message, bool enabled) {
                 mCharDelay  = 0;
                 mCharTimer  = 0;
                 mPrinting   = false;
-                cMenuManager::GetInstance()->func_020628ec(37, 1, 0);
+                MenuManager::GetInstance()->func_020628ec(37, 1, 0);
                 if (mPage + 1 < message->mPageCount) {
                     mHasNextPage = true;
                 } else {

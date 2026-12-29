@@ -1,9 +1,9 @@
 #include "Character/cCharacterManager.hpp"
 #include "Graphics/Vram.hpp"
 #include "Map/CMapScript.hpp"
+#include "Menu/MenuManager.hpp"
 #include "Menu/cFieldMenuMode.hpp"
-#include "Menu/cMenuManager.hpp"
-#include "Sound/cSoundManager.hpp"
+#include "Sound/SoundManager.hpp"
 #include "System/GameData.hpp"
 #include "System/Memory.hpp"
 #include "System/Nitro.hpp"
@@ -89,7 +89,7 @@ namespace MultiMenu {
         GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
         GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
         GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
-        cMenuManager::GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_OBJ_16_I);
+        MenuManager::GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_OBJ_16_I);
 
         data_020ddb08->func_02054b28(0, 0, true);
         data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[1], 1, true);
@@ -97,10 +97,10 @@ namespace MultiMenu {
         data_020ddb08->func_0204ff1c();
         CMapScript::GetInstance()->func_02064d74();
 
-        cMenuManager::GetInstance()->mUnk_E9C                   = 0;
-        cMenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 51;
-        cMenuManager::GetInstance()->GetMainMenu()->mState      = 8;
-        cMenuManager::GetInstance()->GetSubMenu()->mState       = 8;
+        MenuManager::GetInstance()->mUnk_E9C                   = 0;
+        MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 51;
+        MenuManager::GetInstance()->GetMainMenu()->mState      = 8;
+        MenuManager::GetInstance()->GetSubMenu()->mState       = 8;
         return 58;
     }
 

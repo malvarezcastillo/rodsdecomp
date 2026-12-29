@@ -56,12 +56,12 @@ public:
 cFieldButterfly::cFieldButterfly() :
     mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
-    mMenuId                                      = 9;
-    mNextMenuId                                  = 9;
-    mState                                       = 0;
-    cMenuManager::GetInstance()->mShowCharacters = false;
-    mSelection                                   = -1;
-    mMap                                         = 0;
+    mMenuId                                     = 9;
+    mNextMenuId                                 = 9;
+    mState                                      = 0;
+    MenuManager::GetInstance()->mShowCharacters = false;
+    mSelection                                  = -1;
+    mMap                                        = 0;
 }
 
 cFieldButterfly::~cFieldButterfly() {
@@ -93,10 +93,10 @@ void cFieldButterfly::InitGraphics() {
 }
 
 void cFieldButterfly::vfunc_0C() {
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 0);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 2);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 1, 2, 3);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 0);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 2);
+    MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 1, 2, 3);
     MI_CpuClearFast(mText, sizeof(mText));
     mRedraw = true;
 }
@@ -107,20 +107,20 @@ void cFieldButterfly::vfunc_10() {
     MI_CpuClear8(G2S_GetBG3CharPtr(), 0xC000);
     MI_CpuClear8(G2S_GetBG1ScrPtr(), 0x800);
     MI_CpuClear8(G2S_GetBG3ScrPtr(), 0x1000);
-    cMenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
+    MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
 
     {
         MenuCharacters chars;
         chars.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NCGR"));
-        LoadObjChars(cMenuManager::GetInstance()->GetSubObj(), &mObjChars, &chars);
+        LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &chars);
         MenuPalette palette;
         palette.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NCLR"));
-        LoadObjPalette(cMenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &palette);
+        LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &palette);
         mCells.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NCER"));
         mAnimations.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NANR"));
     }
 
-    mMap = static_cast<cMainButterfly *>(cMenuManager::GetInstance()->GetMainMenu())->mMap;
+    mMap = static_cast<cMainButterfly *>(MenuManager::GetInstance()->GetMainMenu())->mMap;
     cBuffer buffer(0);
     char path[64];
     {
@@ -129,14 +129,14 @@ void cFieldButterfly::vfunc_10() {
         buffer.Load(path);
         cNcl palette(buffer.mData);
         u32 size = palette.GetSize();
-        cMenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
+        MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
 
         sprintf(path, data_020ddb30->Get2DPath("/butterfly/bg/%s_ncg.bin"), name);
         buffer.Load(path);
         cNcg chars(buffer.mData);
         size = chars.GetSize();
-        cMenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
+        MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
         MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
 
         sprintf(path, data_020ddb30->Get2DPath("/butterfly/bg/%s_nsc.bin"), name);
@@ -171,7 +171,7 @@ void cFieldButterfly::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    cMenuManager::GetInstance()->func_02061f24(0);
+    MenuManager::GetInstance()->func_02061f24(0);
     mState = 6;
 }
 
@@ -211,10 +211,10 @@ void cFieldButterfly::DrawSprites() {
             end   = 5;
         }
         for (s32 i = start; i < end; ++i) {
-            u8 sequence        = i == mSelection ? 1 : 0;
-            u8 palette         = mObjPalette.mFirstPalette;
-            u16 tile           = mObjChars.mTileOffset;
-            cMenuManager *menu = cMenuManager::GetInstance();
+            u8 sequence       = i == mSelection ? 1 : 0;
+            u8 palette        = mObjPalette.mFirstPalette;
+            u16 tile          = mObjChars.mTileOffset;
+            MenuManager *menu = MenuManager::GetInstance();
             menu->GetSubOam()->DrawCell(&mCells, &mAnimations, sMapPoints[i].x, sMapPoints[i].y, tile, palette, 2, sequence,
                                         0);
         }
@@ -230,9 +230,9 @@ void cFieldButterfly::ClearText() {
 
 void cFieldButterfly::vfunc_20(s32 arg) {
     if (mState == 5 || mState == 6) {
-        MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+        MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
-        cMenuManager::GetInstance()->GetSubOam()->Clear();
+        MenuManager::GetInstance()->GetSubOam()->Clear();
     }
 }
 
@@ -243,20 +243,20 @@ void cFieldButterfly::vfunc_18() {
     this->ClearText();
     MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
     mMessageBuffer.Free();
-    cMenuManager::GetInstance()->GetSubOam()->Clear();
-    MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+    MenuManager::GetInstance()->GetSubOam()->Clear();
+    MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
     mCells.Free();
     mAnimations.Free();
-    cMenuManager::GetInstance()->GetSubObj()->FreeChars(&mObjChars);
-    cMenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mObjPalette);
-    cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mTextChars);
-    cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mBgChars);
-    cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTextPalette);
-    cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mBgPalette);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg0);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
-    cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
+    MenuManager::GetInstance()->GetSubObj()->FreeChars(&mObjChars);
+    MenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mObjPalette);
+    MenuManager::GetInstance()->GetSubBg()->FreeChars(&mTextChars);
+    MenuManager::GetInstance()->GetSubBg()->FreeChars(&mBgChars);
+    MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTextPalette);
+    MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mBgPalette);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg0);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
+    MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 

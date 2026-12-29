@@ -1,7 +1,7 @@
 #include "Script/CAdvMessage.hpp"
 #include "Character/cUnit.hpp"
+#include "Menu/MenuManager.hpp"
 #include "Menu/cFieldMenuMode.hpp"
-#include "Menu/cMenuManager.hpp"
 #include "System/GameData.hpp"
 
 #include <string.h>
@@ -34,27 +34,27 @@ void CAdvMessage::Update() {}
 
 void CAdvMessage::LoadMesData(const char *file) {
     GameData *game         = data_020ddb30;
-    cFieldMenuMode *window = cMenuManager::GetInstance()->mMainMenu;
+    cFieldMenuMode *window = MenuManager::GetInstance()->mMainMenu;
     const char *path       = game->GetLocalizedPath(file, 0);
     func_ov008_02155518(window, path);
 }
 
 void CAdvMessage::UnloadMesData() {
-    func_ov008_0215554c(cMenuManager::GetInstance()->mMainMenu);
+    func_ov008_0215554c(MenuManager::GetInstance()->mMainMenu);
 }
 
 void CAdvMessage::SetMes(s32 id, s32 arg) {
-    func_ov008_0215581c(cMenuManager::GetInstance()->mMainMenu, arg);
-    func_ov008_0215555c(cMenuManager::GetInstance()->mMainMenu, id);
+    func_ov008_0215581c(MenuManager::GetInstance()->mMainMenu, arg);
+    func_ov008_0215555c(MenuManager::GetInstance()->mMainMenu, id);
 }
 
 void CAdvMessage::ClearMes() {
     func_02076a94(func_02076984());
-    func_ov008_02155820(cMenuManager::GetInstance()->mMainMenu, 0);
+    func_ov008_02155820(MenuManager::GetInstance()->mMainMenu, 0);
 }
 
 u8 CAdvMessage::func_02086468() {
-    return cMenuManager::GetInstance()->mMainMenu->mUnk_1F;
+    return MenuManager::GetInstance()->mMainMenu->mUnk_1F;
 }
 
 void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 arg, s32 arg2) {

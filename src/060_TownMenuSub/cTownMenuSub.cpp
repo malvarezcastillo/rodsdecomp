@@ -1,4 +1,4 @@
-#include "Graphics/cFadeManager.hpp"
+#include "Graphics/FadeManager.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 
@@ -62,7 +62,7 @@ namespace TownMenu {
         }
         GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
         GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
-        cMenuManager::GetInstance()->GetSubBg()->Init(GX_VRAM_SUB_BG_128_C, 0);
+        MenuManager::GetInstance()->GetSubBg()->Init(GX_VRAM_SUB_BG_128_C, 0);
         this->InitGraphics();
         this->vfunc_0C();
         this->vfunc_10();
@@ -94,15 +94,15 @@ namespace TownMenu {
     }
 
     void cTownMenuSub::vfunc_0C() {
-        cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
-        cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 1, 5, 2);
-        cMenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 1);
+        MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
+        MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 1, 5, 2);
+        MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 1);
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
     // The original assumes that the current map belongs to one of these five towns.
 #define TOWN_BG_PATH(path, ext)                                                   \
-    switch (cMenuManager::GetInstance()->GetTownIndex(data_020ddb30->mMapType)) { \
+    switch (MenuManager::GetInstance()->GetTownIndex(data_020ddb30->mMapType)) {  \
         case 0:                                                                   \
             path = data_020ddb30->Get2DPath("/town_menu/bg/sis1924_" ext ".bin"); \
             break;                                                                \
@@ -122,18 +122,18 @@ namespace TownMenu {
 
     void cTownMenuSub::vfunc_10() {
         MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
-        cMenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-        cMenuManager::GetInstance()->GetSubOam()->Clear();
-        MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+        MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
+        MenuManager::GetInstance()->GetSubOam()->Clear();
+        MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         {
             MenuCharacters chars;
             chars.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCGR"));
-            LoadObjChars(cMenuManager::GetInstance()->GetSubObj(), &mObjChars, &chars);
+            LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &chars);
         }
         {
             MenuPalette palette;
             palette.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCLR"));
-            LoadObjPalette(cMenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &palette);
+            LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &palette);
         }
         mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCER"));
         mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NANR"));
@@ -143,14 +143,14 @@ namespace TownMenu {
             buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
             cNcl palette(buffer.mData);
             u32 size = palette.GetSize();
-            cMenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
+            MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
         }
         {
             buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
             cNcg chars(buffer.mData);
             u32 size = chars.GetSize();
-            cMenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
+            MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
@@ -177,7 +177,7 @@ namespace TownMenu {
             buffer.Load(path);
             cNcg chars(buffer.mData);
             u32 size = chars.GetSize();
-            cMenuManager::GetInstance()->GetSubBg()->AllocateChars(&mTownChars, 4, size);
+            MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mTownChars, 4, size);
             MI_CpuCopyFast(chars.GetTiles(), mTownChars.GetAddress(), size);
         }
         {
@@ -231,7 +231,7 @@ namespace TownMenu {
     }
 
     s32 cTownMenuSub::vfunc_5C(MenuTouch *touch, s32 result) {
-        if (cFadeManager::GetInstance()->mFading) {
+        if (FadeManager::GetInstance()->mFading) {
             result = 0;
         }
         return result;
@@ -263,8 +263,8 @@ namespace TownMenu {
 
     void cTownMenuSub::vfunc_20(s32 arg) {
         if (mState == 5 || mState == 6 || mState == 10) {
-            MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
-            cMenuManager::GetInstance()->GetSubOam()->Clear();
+            MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+            MenuManager::GetInstance()->GetSubOam()->Clear();
             MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
         }
     }
@@ -278,28 +278,28 @@ namespace TownMenu {
             this->ClearText();
             MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
             mMessageBuffer.Free();
-            cMenuManager::GetInstance()->GetSubOam()->Clear();
-            MI_CpuCopyFast(cMenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+            MenuManager::GetInstance()->GetSubOam()->Clear();
+            MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
             mCells.Free();
             mAnimations.Free();
-            cMenuManager::GetInstance()->GetSubObj()->FreeChars(&mObjChars);
-            cMenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mObjPalette);
+            MenuManager::GetInstance()->GetSubObj()->FreeChars(&mObjChars);
+            MenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mObjPalette);
             mExtPalette.Clear();
-            cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mTextChars);
-            cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mTownChars);
-            cMenuManager::GetInstance()->GetSubBg()->FreeChars(&mBgChars);
-            cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTextPalette);
-            cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTownPalette);
-            cMenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mBgPalette);
-            cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
-            cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
-            cMenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
+            MenuManager::GetInstance()->GetSubBg()->FreeChars(&mTextChars);
+            MenuManager::GetInstance()->GetSubBg()->FreeChars(&mTownChars);
+            MenuManager::GetInstance()->GetSubBg()->FreeChars(&mBgChars);
+            MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTextPalette);
+            MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mTownPalette);
+            MenuManager::GetInstance()->GetSubBgPalette()->FreePalette(&mBgPalette);
+            MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
+            MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
+            MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
             GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
         }
         if (mNextMenuId == 0) {
             GX_DisableBankForSubBGExtPltt();
             GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
-            cMenuManager::GetInstance()->GetSubBg()->Init(GX_VRAM_SUB_BG_32_H, 0);
+            MenuManager::GetInstance()->GetSubBg()->Init(GX_VRAM_SUB_BG_32_H, 0);
         }
     }
 

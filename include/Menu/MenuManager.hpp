@@ -1,23 +1,23 @@
 #pragma once
 
 #include "Graphics/cNtrVrm.hpp"
-#include "Menu/cMenuOam.hpp"
+#include "Menu/MenuOam.hpp"
 #include "Text/cMessage.hpp"
 
 class cFieldMenuMode;
 
-class cMenuManager {
+class MenuManager {
 public:
     /* 0000 */ cNtrBgVrmMngrA mMainBg;
     /* 0048 */ cNtrObjChrVrmMngrA mMainObj;
     /* 0074 */ cNtrPltRamMngr mMainBgPalette;
     /* 00A0 */ cNtrPltRamMngr mMainObjPalette;
-    /* 00CC */ cMenuOam mMainOam;
+    /* 00CC */ MenuOam mMainOam;
     /* 06D4 */ cNtrBgVrmMngrB mSubBg;
     /* 0710 */ cNtrObjChrVrmMngrB mSubObj;
     /* 073C */ cNtrPltRamMngr mSubBgPalette;
     /* 0768 */ cNtrPltRamMngr mSubObjPalette;
-    /* 0794 */ cMenuOam mSubOam;
+    /* 0794 */ MenuOam mSubOam;
     /* 0D9C */ cMessage mJobMessage;
     /* 0DC4 */ u8 mUnk_DC4[0xC];
     /* 0DD0 */ cMessage mMenuMessage;
@@ -34,7 +34,7 @@ public:
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */
 
-    static cMenuManager *GetInstance();
+    static MenuManager *GetInstance();
 
     cFieldMenuMode *GetMainMenu() {
         return mMainMenu;
@@ -60,7 +60,7 @@ public:
         return &mSubObjPalette;
     }
 
-    cMenuOam *GetSubOam() {
+    MenuOam *GetSubOam() {
         return &mSubOam;
     }
 

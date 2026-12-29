@@ -7,7 +7,7 @@ typedef cG2DFile<NNSG2dPaletteData, NNS_G2D_BINFILE_SIG_PALETTEDATA> MenuPalette
 typedef cG2DFile<NNSG2dCellDataBank, NNS_G2D_BINFILE_SIG_CELL> MenuCells;
 typedef cG2DFile<NNSG2dAnimBankData, NNS_G2D_BINFILE_SIG_CELLANIM> MenuAnimations;
 
-class cMenuOam {
+class MenuOam {
 public:
     /* 000 */ u8 mCount;
     /* 001 */ u8 mUnk_01[7];
