@@ -2549,7 +2549,7 @@ func_020566b0 kind:function(thumb,size=0x114) addr:0x020566b0
 func_020567c4 kind:function(thumb,size=0x64) addr:0x020567c4
 func_02056828 kind:function(thumb,size=0x428) addr:0x02056828
 func_02056c50 kind:function(thumb,size=0x32) addr:0x02056c50
-func_02056c84 kind:function(thumb,size=0x24c) addr:0x02056c84
+_ZN17cCharacterManager15GenerateRecruitEP19CharacterAppearanceP9UnitStatsP12UnitSettingsP11cChrAbilityP7AbilityPii kind:function(thumb,size=0x24c) addr:0x02056c84
 func_02056ed0 kind:function(thumb,size=0x78) addr:0x02056ed0
 func_02056f48 kind:function(thumb,size=0x13c) addr:0x02056f48
 _ZN10cSkillData11GetMaxLevelEv kind:function(arm,size=0x8) addr:0x02057084
@@ -2775,7 +2775,7 @@ _ZN13EffectManager13func_0205bd10Ei kind:function(thumb,size=0x24) addr:0x0205bd
 func_0205bd34 kind:function(thumb,size=0x104) addr:0x0205bd34
 _ZN9cChrParamD1Ev kind:function(thumb,size=0x20) addr:0x0205be38
 _ZN9cChrParamD0Ev kind:function(thumb,size=0x24) addr:0x0205be58
-func_0205be7c kind:function(thumb,size=0x30) addr:0x0205be7c
+_ZN9cChrParam11GetInstanceEv kind:function(thumb,size=0x30) addr:0x0205be7c
 func_0205beac kind:function(thumb,size=0x368) addr:0x0205beac
 func_0205c214 kind:function(thumb,size=0xfc) addr:0x0205c214
 func_0205c310 kind:function(thumb,size=0x54) addr:0x0205c310
@@ -3889,7 +3889,7 @@ _ZN7JobData13GetSkillCountEi kind:function(thumb,size=0x7a) addr:0x02084f3c
 _ZN7JobData13GetSkillIndexEii kind:function(thumb,size=0x198) addr:0x02084fb8
 func_02085150 kind:function(thumb,size=0x6) addr:0x02085150
 func_02085158 kind:function(thumb,size=0x6) addr:0x02085158
-func_02085160 kind:function(thumb,size=0x14) addr:0x02085160
+_ZN11cChrAbilityC1Ev kind:function(thumb,size=0x14) addr:0x02085160
 _ZN11cChrAbilityD1Ev kind:function(thumb,size=0x14) addr:0x02085174
 _ZN11cChrAbilityD0Ev kind:function(thumb,size=0x1c) addr:0x02085188
 func_020851a4 kind:function(thumb,size=0x14) addr:0x020851a4
@@ -4920,23 +4920,23 @@ _ZN10cQuestInfo4LoadEii kind:function(thumb,size=0x220) addr:0x020a3000
 _ZN10cQuestInfo13func_020a3220Ev kind:function(thumb,size=0x2) addr:0x020a3220
 _ZN10cQuestInfo8GetStateEib kind:function(thumb,size=0x58) addr:0x020a3224
 _ZN10cQuestInfo8SetStateEihb kind:function(thumb,size=0x50) addr:0x020a327c
-func_020a32cc kind:function(thumb,size=0xe) addr:0x020a32cc
-func_020a32dc kind:function(thumb,size=0xe) addr:0x020a32dc
-func_020a32ec kind:function(thumb,size=0x38) addr:0x020a32ec
+_ZN13cGuildManager7RecruitC1Ev kind:function(thumb,size=0xe) addr:0x020a32cc
+_ZN13cGuildManager7RecruitD1Ev kind:function(thumb,size=0xe) addr:0x020a32dc
+_ZN13cGuildManagerC1Ev kind:function(thumb,size=0x38) addr:0x020a32ec
 _ZN13cGuildManagerD1Ev kind:function(thumb,size=0x1c) addr:0x020a3324
 _ZN13cGuildManagerD0Ev kind:function(thumb,size=0x20) addr:0x020a3340
 _ZN13cGuildManager11GetInstanceEv kind:function(thumb,size=0x30) addr:0x020a3360
-func_020a3390 kind:function(thumb,size=0x64) addr:0x020a3390
-func_020a33f4 kind:function(thumb,size=0x14) addr:0x020a33f4
+_ZN13cGuildManager4InitEv kind:function(thumb,size=0x64) addr:0x020a3390
+_ZN13cGuildManager10ResetOrderEv kind:function(thumb,size=0x14) addr:0x020a33f4
 _ZN13cGuildManager7AddFameEi kind:function(thumb,size=0x8c) addr:0x020a3408
-func_020a3494 kind:function(thumb,size=0x12) addr:0x020a3494
+_ZN13cGuildManager12SubtractFameEj kind:function(thumb,size=0x12) addr:0x020a3494
 _ZN13cGuildManager14GetMemberLimitEPh kind:function(thumb,size=0x58) addr:0x020a34a8
-func_020a3500 kind:function(thumb,size=0x4c) addr:0x020a3500
-func_020a354c kind:function(thumb,size=0x158) addr:0x020a354c
-func_020a36a4 kind:function(thumb,size=0x38) addr:0x020a36a4
-func_020a36dc kind:function(thumb,size=0xf4) addr:0x020a36dc
-func_020a37d0 kind:function(thumb,size=0x58) addr:0x020a37d0
-func_020a3828 kind:function(thumb,size=0x6c) addr:0x020a3828
+_ZN13cGuildManager14GetQuestResultEv kind:function(thumb,size=0x4c) addr:0x020a3500
+_ZN13cGuildManager15UpdateOrderAbleEs kind:function(thumb,size=0x158) addr:0x020a354c
+_ZN13cGuildManager19StartQuestClearDemoEv kind:function(thumb,size=0x38) addr:0x020a36a4
+_ZN13cGuildManager9FindQuestEPN10cQuestInfo5QuestEss kind:function(thumb,size=0xf4) addr:0x020a36dc
+_ZN13cGuildManager16GenerateRecruitsEi kind:function(thumb,size=0x58) addr:0x020a37d0
+_ZN13cGuildManager14ReplaceRecruitEii kind:function(thumb,size=0x6c) addr:0x020a3828
 func_020a3894 kind:function(thumb,size=0x1e) addr:0x020a3894
 func_020a38b4 kind:function(thumb,size=0x70) addr:0x020a38b4
 func_020a3924 kind:function(thumb,size=0x3a) addr:0x020a3924
@@ -5998,7 +5998,7 @@ data_020bab7a kind:data(any) addr:0x020bab7a
 data_020bab7c kind:data(any) addr:0x020bab7c
 @370 kind:data(any) addr:0x020bac94 local
 @392 kind:data(any) addr:0x020bacf7 local
-data_020bad5c kind:data(any) addr:0x020bad5c
+sInviteLimits kind:data(any) addr:0x020bad5c local
 @746 kind:data(any) addr:0x020bad6c local
 data_020badb0 kind:data(any) addr:0x020badb0
 data_020badc6 kind:data(any) addr:0x020badc6
@@ -7297,16 +7297,15 @@ _ZTI10cQuestInfo kind:data(any) addr:0x020c8f50
 _ZTS10cQuestInfo kind:data(any) addr:0x020c8f58
 _ZTV10cQuestInfo kind:data(any) addr:0x020c8f68
 @stringBase0 kind:data(any) addr:0x020c8f78 local
-data_020c918c kind:data(any) addr:0x020c918c
-data_020c918e kind:data(any) addr:0x020c918e
-data_020c9194 kind:data(any) addr:0x020c9194
-data_020c919b kind:data(any) addr:0x020c919b
-data_020c91a8 kind:data(any) addr:0x020c91a8
+sNameCount kind:data(any) addr:0x020c918c local
+@8818 kind:data(any) addr:0x020c918e local
+@8819 kind:data(any) addr:0x020c9194 local
+@8817 kind:data(any) addr:0x020c919b local
+sNames kind:data(any) addr:0x020c91a8 local
 _ZTI13cGuildManager kind:data(any) addr:0x020c91b8
 _ZTV13cGuildManager kind:data(any) addr:0x020c91c0
 _ZTS13cGuildManager kind:data(any) addr:0x020c91d0
-data_020c91e0 kind:data(any) addr:0x020c91e0
-data_020c91e1 kind:data(any) addr:0x020c91e1
+@stringBase0 kind:data(any) addr:0x020c91e0 local
 @736 kind:data(any) addr:0x020c91e4 local
 @744 kind:data(any) addr:0x020c91e8 local
 @745 kind:data(any) addr:0x020c91ec local
@@ -7676,6 +7675,6 @@ data_0214bb60 kind:bss addr:0x0214bb60
 data_0214bb64 kind:bss addr:0x0214bb64
 sInstance kind:bss addr:0x0214bb68 local
 sInstance kind:bss addr:0x0214bb6c local
-data_0214bb70 kind:bss addr:0x0214bb70
+sInstance kind:bss addr:0x0214bb70 local
 sInstance kind:bss addr:0x0214bb74 local
 data_0214bb78 kind:bss addr:0x0214bb78

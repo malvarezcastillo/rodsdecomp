@@ -19,7 +19,12 @@ public:
     /* 04 */ cAbilityList *mLists[2];
     /* 0C */ u8 mCounts[2];
     /* 0E */ u16 mUnk_0E;
-    /* 10 ... */
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mSelectedSkill;
+    /* 18 */ u8 mSelectedOrder;
+    /* 19 */ u8 mSelectedLevel;
+    /* 1A */ u8 mSelectedWeight;
+    /* 1C */
 
     cChrAbility();
     virtual ~cChrAbility();

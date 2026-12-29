@@ -32,22 +32,27 @@ struct UnitStats {
     /* 44 */
 };
 
+struct UnitSettings {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0C */ u16 mUnk_0C[3];
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14[10];
+    /* 28 */ u8 mUnk_28;
+    /* 2A */ u16 mUnk_2A;
+    /* 2C */ u16 mUnk_2C;
+    /* 2E */ u16 mUnk_2E;
+    /* 30 */ u8 mGrowthIndex;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3C */
+};
+
 class cUnit {
 public:
     /* 00 (vtable) */
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0C */ s32 mUnk_0C;
-    /* 10 */ u16 mUnk_10[3];
-    /* 16 */ u16 mUnk_16;
-    /* 18 */ u16 mUnk_18[10];
-    /* 2C */ u8 mUnk_2C;
-    /* 2E */ u16 mUnk_2E;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u8 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3C */ s32 mUnk_3C;
+    /* 04 */ UnitSettings mSettings;
     /* 40 */ UnitStats mStats;
     /* 84 */ s16 mUnk_84[18];
     /* A8 */ Ability mAbilities[26];

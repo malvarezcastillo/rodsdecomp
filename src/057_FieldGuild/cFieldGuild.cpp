@@ -230,7 +230,7 @@ void cFieldGuild::DrawText() {
     MenuManager::GetInstance()->SetMenuMessage(437);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 24, 98, 0, 0);
     s32 rank = cGuildManager::GetInstance()->mRank;
-    if (cGuildManager::GetInstance()->mUnk_16 >= 99) {
+    if (cGuildManager::GetInstance()->mClearQuestCount >= 99) {
         rank = 17;
     }
     mFameMessage.SetMessage(rank);
@@ -246,7 +246,8 @@ void cFieldGuild::DrawText() {
 
     MenuManager::GetInstance()->SetMenuMessage(175);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 24, 146, 0, 0);
-    fx32 percent = FX_Div(FX_MulInline(FX32_CONST(cGuildManager::GetInstance()->mUnk_16), FX32_CONST(100)), FX32_CONST(99));
+    fx32 percent =
+        FX_Div(FX_MulInline(FX32_CONST(cGuildManager::GetInstance()->mClearQuestCount), FX32_CONST(100)), FX32_CONST(99));
     sprintf(text, "%d%%", (percent + FX32_HALF) >> FX32_SHIFT);
     this->DrawString(mText, 32, 1, text, 136, 146, 0, 0);
 }

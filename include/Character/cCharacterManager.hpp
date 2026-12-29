@@ -4,6 +4,20 @@
 #include <stddef.h>
 
 class cCharacter;
+struct UnitStats;
+struct UnitSettings;
+struct Ability;
+class cChrAbility;
+
+struct CharacterAppearance {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mJob;
+    /* 08 */ s32 mUnk_08;
+    /* 0C */ s32 mUnk_0C;
+    /* 10 */ s32 mUnk_10[3];
+    /* 1C */ s32 mUnk_1C[3];
+    /* 28 */
+};
 
 class cCharacterManager {
 public:
@@ -19,6 +33,8 @@ public:
     cCharacterManager();
     virtual ~cCharacterManager();
     static cCharacterManager *GetInstance();
+    void GenerateRecruit(CharacterAppearance *appearance, UnitStats *stats, UnitSettings *settings, cChrAbility *abilities,
+                         Ability *skills, s32 *arg, s32 level);
 
     cCharacter *GetCharacter(u8 slot) {
         return slot != 0xFF ? mCharacters[slot] : NULL;

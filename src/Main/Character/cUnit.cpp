@@ -41,35 +41,35 @@ void cUnit::SetAbilities(const Ability *abilities, u8 count) {
 }
 
 void cUnit::func_02094e94(u8 arg) {
-    mUnk_04    = 0;
-    mUnk_08    = 5;
-    mUnk_0C    = 0;
-    mUnk_10[0] = 100;
-    mUnk_10[1] = 100;
-    mUnk_10[2] = 100;
-    mUnk_18[0] = 100;
-    mUnk_18[1] = 100;
-    mUnk_18[2] = 100;
-    mUnk_18[3] = 100;
-    mUnk_18[4] = 100;
-    mUnk_18[5] = 100;
-    mUnk_18[6] = 100;
-    mUnk_18[7] = 100;
-    mUnk_18[8] = 100;
-    mUnk_18[9] = 100;
-    mUnk_2C    = 0;
-    mUnk_3C    = 0;
-    mUnk_2E    = 0;
-    mUnk_30    = 0;
-    mUnk_32    = 48;
-    mUnk_38    = 0;
-    mUnk_34    = 0;
-    mUnk_2E    = 300;
-    mUnk_34    = arg;
+    mSettings.mUnk_00      = 0;
+    mSettings.mUnk_04      = 5;
+    mSettings.mUnk_08      = 0;
+    mSettings.mUnk_0C[0]   = 100;
+    mSettings.mUnk_0C[1]   = 100;
+    mSettings.mUnk_0C[2]   = 100;
+    mSettings.mUnk_14[0]   = 100;
+    mSettings.mUnk_14[1]   = 100;
+    mSettings.mUnk_14[2]   = 100;
+    mSettings.mUnk_14[3]   = 100;
+    mSettings.mUnk_14[4]   = 100;
+    mSettings.mUnk_14[5]   = 100;
+    mSettings.mUnk_14[6]   = 100;
+    mSettings.mUnk_14[7]   = 100;
+    mSettings.mUnk_14[8]   = 100;
+    mSettings.mUnk_14[9]   = 100;
+    mSettings.mUnk_28      = 0;
+    mSettings.mUnk_38      = 0;
+    mSettings.mUnk_2A      = 0;
+    mSettings.mUnk_2C      = 0;
+    mSettings.mUnk_2E      = 48;
+    mSettings.mUnk_34      = 0;
+    mSettings.mGrowthIndex = 0;
+    mSettings.mUnk_2A      = 300;
+    mSettings.mGrowthIndex = arg;
 }
 
 void cUnit::SetHpSp(s32 hp, s32 sp) {
-    mStats.mHp = hp;
-    mStats.mSp = sp;
-    mUnk_3C    = 0;
+    mStats.mHp        = hp;
+    mStats.mSp        = sp;
+    mSettings.mUnk_38 = 0;
 }
