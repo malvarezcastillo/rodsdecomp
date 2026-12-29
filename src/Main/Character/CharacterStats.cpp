@@ -534,7 +534,7 @@ u16 CharacterStats::func_02095d88() {
 }
 
 void CharacterStats::func_02095db8(s32 value) {
-    mSettings.mUnk_00 = value;
+    mSettings.mElement = (UnitSettings::Element) value;
 }
 
 void CharacterStats::func_02095dbc(s32 value) {
@@ -549,7 +549,7 @@ void CharacterStats::func_02095dc4(Values4 values) {
     mSettings.mUnk_0C[0] = values.mValues[0];
     mSettings.mUnk_0C[1] = values.mValues[1];
     mSettings.mUnk_0C[2] = values.mValues[2];
-    mSettings.mUnk_12    = values.mValues[3];
+    mSettings.mUnk_0C[3] = values.mValues[3];
 }
 
 void CharacterStats::func_02095dec(ElementRates values) {

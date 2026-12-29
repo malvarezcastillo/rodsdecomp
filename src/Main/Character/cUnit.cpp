@@ -41,7 +41,7 @@ void cUnit::SetAbilities(const Ability *abilities, u8 count) {
 }
 
 void cUnit::InitSettings(s32 growthIndex) {
-    mSettings.mUnk_00      = 0;
+    mSettings.mElement     = UnitSettings::ELEMENT_NEUTRAL;
     mSettings.mUnk_04      = 5;
     mSettings.mUnk_08      = 0;
     mSettings.mUnk_0C[0]   = 100;

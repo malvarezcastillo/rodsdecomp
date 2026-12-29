@@ -247,7 +247,7 @@ void SkillExecution::Heal() {
     if (mSkillId == 168) {
         amount = amount * 70 / 100;
     }
-    if (mSkillId == 69 && target->mStats.mSettings.mUnk_00 == 9) {
+    if (mSkillId == 69 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         AttachEffect(data->GetHitEffect(), target->GetId());
         if (data_020ddb30->mGimmick == 9 && mSkill->mTarget >= 3) {
             return;
@@ -282,7 +282,7 @@ void SkillExecution::func_0209dde0() {
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
-    if (mSkillId == 81 && target->mStats.mSettings.mUnk_00 == 9) {
+    if (mSkillId == 81 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         s32 amount;
         AttachEffect(data->GetHitEffect(), target->GetId());
         if (data_020ddb30->mGimmick == 9 && mSkill->mTarget >= 3) {
@@ -427,7 +427,7 @@ void SkillExecution::func_0209e314() {
     if (data->GetInitialEffect()) {
         AttachEffect(data->GetInitialEffect(), target->GetId());
     }
-    if (mSkillId == 68 && (stats->mSettings.mUnk_00 == 9 || stats->mSettings.mUnk_04 == 0)) {
+    if (mSkillId == 68 && (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mUnk_04 == 0)) {
         if (!(stats->mSettings.mUnk_28 & 0x10)) {
             conditions->Add(22, level->mConditionDuration << FX32_SHIFT, level->mUnk_06, level->mUnk_08);
         }
@@ -491,7 +491,7 @@ void SkillExecution::func_0209e748() {
     cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
     PlayMotion(mCaster);
     u8 type = data->vfunc_18();
-    if (mSkillId == 79 && target->mStats.mSettings.mUnk_00 == 9) {
+    if (mSkillId == 79 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         AttachEffect(data->GetHitEffect(), slot);
         if (data_020ddb30->mGimmick == 9 && slot >= 3) {
             return;

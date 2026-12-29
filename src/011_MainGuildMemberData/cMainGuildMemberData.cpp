@@ -8,14 +8,11 @@ static inline bool IsSavedUnit(u32 unit) {
     return unit <= 18;
 }
 
-static struct MemberButtons {
-    /* 00 */ GuildButton buttons[3];
-    /* 0C */ GuildCell cells[4];
-    /* 18 */
-} sLayout = {{{44, 152, 72, 20}, {148, 152, 72, 20}, {224, 176, 32, 16}},
-             {{2, 24, 48}, {91, 44, 152}, {91, 148, 152}, {0, 224, 176}}};
-
 class cMainGuildMemberData : public cFieldMenuMode {
+    static const s32 ButtonCount;
+    static const s32 PreviewSlot;
+    static const s32 RecruitId;
+
 public:
     /* 0020 */ cNtrBgScrVrmBlk mBg0;
     /* 004C */ cNtrBgScrVrmBlk mBg1;
@@ -58,6 +55,13 @@ public:
     bool Hit(MenuTouch touch, GuildButton button);
 };
 
+const s32 cMainGuildMemberData::ButtonCount = 3;
+const s32 cMainGuildMemberData::PreviewSlot = 29;
+const s32 cMainGuildMemberData::RecruitId   = 20;
+
+static GuildCell sCells[]     = {{2, 24, 48}, {91, 44, 152}, {91, 148, 152}, {0, 224, 176}};
+static GuildButton sButtons[] = {{44, 152, 72, 20}, {148, 152, 72, 20}, {224, 176, 32, 16}};
+
 cMainGuildMemberData::cMainGuildMemberData() :
     mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
@@ -83,7 +87,7 @@ void cMainGuildMemberData::vfunc_08() {
     this->vfunc_10();
     MenuManager *menu = MenuManager::GetInstance();
     menu->ClearButtons();
-    mPressed = 3;
+    mPressed = ButtonCount;
     for (s32 i = 0; i <= 1; ++i) {
         menu->SetButtonOffset(i, -32, 0);
     }
@@ -177,7 +181,7 @@ void cMainGuildMemberData::vfunc_10() {
     }
     InitTextMap(mBg1, mTextChars, mTextPalette, 1);
     bool inParty = false;
-    s32 slot     = 29;
+    s32 slot     = PreviewSlot;
     CharacterAppearance appearance;
     EquipmentSet equipment;
     // The menu opens only for a saved unit (modes 0, 15, 34) or a recruit (21).
@@ -216,11 +220,11 @@ void cMainGuildMemberData::vfunc_10() {
             index                = MenuManager::GetInstance()->GetCharacterSlot();
             guild                = cGuildManager::GetInstance();
             stats                = guild->mRecruits[guild->mOrder[index]].mStats;
-            unit                 = 20;
+            unit                 = RecruitId;
             break;
         }
     }
-    cCharacter *preview = data_020ddb08->CreateCharacter(29, appearance, 0, true);
+    cCharacter *preview = data_020ddb08->CreateCharacter(PreviewSlot, appearance, 0, true);
     if (preview) {
         cVecFx32 position;
         data_020ddbbc->func_02076edc(74, 130, &position, 136);
@@ -262,8 +266,8 @@ void cMainGuildMemberData::vfunc_18() {
 
 void cMainGuildMemberData::vfunc_1C() {
     this->vfunc_18();
-    if (data_020ddb08->GetCharacter(29)) {
-        data_020ddb08->DeleteCharacter(29);
+    if (data_020ddb08->GetCharacter(PreviewSlot)) {
+        data_020ddb08->DeleteCharacter(PreviewSlot);
     }
 }
 
@@ -276,18 +280,18 @@ void cMainGuildMemberData::vfunc_20(s32 arg) {
 }
 
 u8 cMainGuildMemberData::vfunc_5C(MenuTouch *touch, u8 result) {
-    u32 button = 3;
-    for (u32 i = 0; i < 3; ++i) {
+    u32 button = ButtonCount;
+    for (u32 i = 0; i < ButtonCount; ++i) {
         if (i == 2 || MenuManager::GetInstance()->IsButtonReady(i)) {
-            if (this->Hit(*touch, sLayout.buttons[i])) {
+            if (this->Hit(*touch, sButtons[i])) {
                 button = i;
                 break;
             }
         }
     }
-    if (button == 3) {
-        if (mPressed != 3) {
-            mPressed = 3;
+    if (button == ButtonCount) {
+        if (mPressed != ButtonCount) {
+            mPressed = ButtonCount;
         }
     } else {
         switch (button) {
@@ -456,7 +460,7 @@ void cMainGuildMemberData::DrawText() {
         if (mUnitId >= 1 && mUnitId <= 4) {
             index = mUnitId + 6;
         }
-    } else if (mUnitId == 20) {
+    } else if (mUnitId == RecruitId) {
         u8 slot              = menu->GetCharacterSlot();
         cGuildManager *guild = cGuildManager::GetInstance();
         settings             = guild->mRecruits[guild->mOrder[slot]].mSettings;
@@ -498,9 +502,9 @@ void cMainGuildMemberData::DrawButtons() {
         palette           = mObjPalette.mFirstPalette;
         tile              = mObjChars.mTileOffset;
         MenuManager *menu = MenuManager::GetInstance();
-        s32 position      = sLayout.cells[1].y + offset;
-        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[1].x, position + y, tile, palette, 3,
-                                     sLayout.cells[1].sequence + offset, 0);
+        s32 position      = sCells[1].y + offset;
+        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sCells[1].x, position + y, tile, palette, 3,
+                                     sCells[1].sequence + offset, 0);
     }
 
     {
@@ -514,9 +518,9 @@ void cMainGuildMemberData::DrawButtons() {
         palette           = mObjPalette.mFirstPalette;
         tile              = mObjChars.mTileOffset;
         MenuManager *menu = MenuManager::GetInstance();
-        s32 position      = sLayout.cells[2].y + offset;
-        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[2].x, position + y, tile, palette, 3,
-                                     sLayout.cells[2].sequence + offset, 0);
+        s32 position      = sCells[2].y + offset;
+        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sCells[2].x, position + y, tile, palette, 3,
+                                     sCells[2].sequence + offset, 0);
     }
 
     {
@@ -524,8 +528,8 @@ void cMainGuildMemberData::DrawButtons() {
         u8 palette        = mObjPalette.mFirstPalette;
         u16 tile          = mObjChars.mTileOffset;
         MenuManager *menu = MenuManager::GetInstance();
-        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[3].x, sLayout.cells[3].y + offset, tile, palette, 2,
-                                     sLayout.cells[3].sequence + offset, 0);
+        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sCells[3].x, sCells[3].y + offset, tile, palette, 2,
+                                     sCells[3].sequence + offset, 0);
     }
 }
 

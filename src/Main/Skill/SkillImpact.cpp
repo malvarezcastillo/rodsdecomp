@@ -127,7 +127,7 @@ void SkillImpact::Heal(s16 target, s16 attack, bool flag) {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     cCharacter *character    = data_020ddb08->GetCharacter(target);
-    if (character->mStats.mSettings.mUnk_00 == 9) {
+    if (character->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         u32 unit = character->GetAppearance().mUnk_00;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             return;
@@ -298,7 +298,7 @@ void SkillImpact::func_0209cb60(s16 target, s16 attack, bool flag) {
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
         return;
     }
-    if (stats->mSettings.mUnk_00 == 9 || stats->mSettings.mUnk_04 == 0) {
+    if (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mUnk_04 == 0) {
         if (stats->mConditions.IsActive(31)) {
             mCooldown[target] = 180;
             return;

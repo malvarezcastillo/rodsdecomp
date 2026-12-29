@@ -66,11 +66,15 @@ struct StatModifiers {
 };
 
 struct UnitSettings {
-    /* 00 */ s32 mUnk_00;
+    enum Element {
+        ELEMENT_NEUTRAL = 0,
+        ELEMENT_UNDEAD  = 9,
+    };
+
+    /* 00 */ Element mElement;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
-    /* 0C */ u16 mUnk_0C[3];
-    /* 12 */ u16 mUnk_12;
+    /* 0C */ u16 mUnk_0C[4];
     /* 14 */ u16 mUnk_14[10];
     /* 28 */ u8 mUnk_28;
     /* 2A */ u16 mTrust;

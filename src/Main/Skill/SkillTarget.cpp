@@ -1086,7 +1086,7 @@ bool SkillTarget::CanRevive(u8 slot) {
         if (mSkillId != 81) {
             return false;
         }
-        if (character->mStats.mSettings.mUnk_00 == 9 && character->mStats.GetHp() > 0) {
+        if (character->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD && character->mStats.GetHp() > 0) {
             return true;
         }
     }

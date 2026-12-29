@@ -16,7 +16,8 @@ _ZN20cMainGuildMemberData11DrawButtonsEv kind:function(arm,size=0x1b8) addr:0x02
 _ZN20cMainGuildMemberData11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x90) addr:0x02152dc0
 _ZN20cMainGuildMemberData9ClearTextEv kind:function(arm,size=0x18) addr:0x02152e50
 _ZN20cMainGuildMemberData3HitE9MenuTouch11GuildButton kind:function(arm,size=0x4c) addr:0x02152e68
-sLayout kind:data(any) addr:0x02152ec0 local
+sButtons kind:data(any) addr:0x02152ec0 local
+sCells kind:data(any) addr:0x02152ecc local
 _ZTI20cMainGuildMemberData kind:data(any) addr:0x02152ed8
 _ZTS20cMainGuildMemberData kind:data(any) addr:0x02152ee4
 _ZTV20cMainGuildMemberData kind:data(any) addr:0x02152efc
