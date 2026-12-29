@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "Text/cStrTbl.hpp"
 #include <stddef.h>
 
 class cCharacter;
@@ -8,11 +8,18 @@ class cCharacter;
 class cCharacterManager {
 public:
     /* 00 (vtable) */
-    /* 04 */ u8 mUnk_04[0x10];
+    /* 04 */ cStrTbl mTypeNames;
     /* 14 */ cCharacter *mCharacters[32];
-    /* 94 ... */
+    /* 94 */ u8 mUnk_94[0x100];
+    /* 194 */ u8 mUnk_194;
+    /* 198 */ s32 mUnk_198;
+    /* 19C */ u8 mUnk_19C;
+    /* 1A0 */
 
+    cCharacterManager();
     virtual ~cCharacterManager();
+    static cCharacterManager *GetInstance();
+
     cCharacter *GetCharacter(u8 slot) {
         return slot != 0xFF ? mCharacters[slot] : NULL;
     }

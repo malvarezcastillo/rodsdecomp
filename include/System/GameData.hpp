@@ -40,6 +40,7 @@ struct GameData {
     void InitFlags();
     s32 func_02074208();
     s32 func_0207423c();
+    void RestoreConditions(u8 id);
 };
 
 extern GameData *data_020ddb30;

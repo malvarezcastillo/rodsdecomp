@@ -4,9 +4,17 @@
 
 class cTaskBase;
 
-class cTaskManager {
+class cThreadObj {
 public:
-    /* 000 */ u8 mUnk_00[0xCC];
+    /* 00 (vtable) */
+    /* 04 */ u8 mUnk_04[0xC8];
+    /* CC */
+
+    virtual ~cThreadObj();
+};
+
+class cTaskManager : public cThreadObj {
+public:
     /* 0CC */ cTaskBase *mCurrentTask;
     /* 0D0 */ cTaskBase *mNextTask;
     /* 0D4 */ s32 mUnk_D4;
@@ -17,6 +25,7 @@ public:
     /* 100 */ u8 mUnk_100[0x28];
     /* 128 */
 
+    virtual ~cTaskManager();
     static cTaskManager *GetInstance();
     void WaitVBlank();
     void SwapBuffersAndWaitVBlank();

@@ -21,6 +21,13 @@ public:
     void GetGlobal(const char *key) {
         lua_getglobal(mState, key);
     }
+    BOOL IsRunning() {
+        lua_Debug frame;
+        return lua_getstack(mState, 0, &frame) || lua_gettop(mState);
+    }
+    s32 GetMemoryUsage() {
+        return lua_gc(mState, LUA_GCCOUNTB, 0) + (lua_gc(mState, LUA_GCCOUNT, 0) << 10);
+    }
     s32 GetInt(const char *key);
     const char *GetString(const char *key);
     s32 GetIntField(const char *format, ...);

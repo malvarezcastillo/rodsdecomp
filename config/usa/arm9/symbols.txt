@@ -3367,7 +3367,7 @@ _ZN8GameData13func_0207423cEv kind:function(thumb,size=0x3a) addr:0x0207423c
 func_02074278 kind:function(thumb,size=0x3cc) addr:0x02074278
 func_02074644 kind:function(thumb,size=0x170) addr:0x02074644
 func_020747b4 kind:function(thumb,size=0x114) addr:0x020747b4
-func_020748c8 kind:function(thumb,size=0x94) addr:0x020748c8
+_ZN8GameData17RestoreConditionsEh kind:function(thumb,size=0x94) addr:0x020748c8
 func_0207495c kind:function(thumb,size=0x4c) addr:0x0207495c
 func_020749a8 kind:function(thumb,size=0x1c0) addr:0x020749a8
 func_02074b68 kind:function(thumb,size=0x94) addr:0x02074b68
@@ -3932,8 +3932,8 @@ _ZN11CAdvManagerC1Ev kind:function(thumb,size=0x1c) addr:0x020860f8
 _ZN11CAdvManagerD1Ev kind:function(thumb,size=0x48) addr:0x02086114
 _ZN11CAdvManagerD0Ev kind:function(thumb,size=0x4c) addr:0x0208615c
 _ZN11CAdvManager11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x020861a8
-func_020861d4 kind:function(thumb,size=0x6c) addr:0x020861d4
-func_02086240 kind:function(thumb,size=0x168) addr:0x02086240
+_ZN11CAdvManager4InitEv kind:function(thumb,size=0x6c) addr:0x020861d4
+_ZN11CAdvManager6UpdateEv kind:function(thumb,size=0x168) addr:0x02086240
 _ZN11CAdvMessageC1Ev kind:function(thumb,size=0x1c) addr:0x020863a8
 _ZN11CAdvMessageD1Ev kind:function(thumb,size=0x2) addr:0x020863c4
 _ZN11CAdvMessageD0Ev kind:function(thumb,size=0xc) addr:0x020863c8
@@ -3955,9 +3955,9 @@ _ZN13CAdvPrimitive6UpdateEv kind:function(thumb,size=0x2) addr:0x02086680
 _ZN10CAdvScriptC1Ev kind:function(thumb,size=0x98) addr:0x02086684
 _ZN10CAdvScriptD1Ev kind:function(thumb,size=0x30) addr:0x0208671c
 _ZN10CAdvScriptD0Ev kind:function(thumb,size=0x34) addr:0x0208674c
-func_02086780 kind:function(thumb,size=0xe8c) addr:0x02086780
-func_0208760c kind:function(thumb,size=0x54) addr:0x0208760c
-func_02087660 kind:function(thumb,size=0x5f4) addr:0x02087660
+_ZN10CAdvScript4InitEv kind:function(thumb,size=0xe8c) addr:0x02086780
+_ZN10CAdvScript5ResetEv kind:function(thumb,size=0x54) addr:0x0208760c
+_ZN10CAdvScript6UpdateEv kind:function(thumb,size=0x5f4) addr:0x02087660
 func_02087c54 kind:function(thumb,size=0xd0) addr:0x02087c54
 func_02087d24 kind:function(thumb,size=0x6) addr:0x02087d24
 func_02087d2c kind:function(thumb,size=0x3c) addr:0x02087d2c
@@ -7660,7 +7660,7 @@ _gm_ kind:bss addr:0x0214b2a0 local
 gHeapManager kind:bss addr:0x0214b474
 data_0214b51c kind:bss addr:0x0214b51c
 gJobData kind:bss addr:0x0214b520
-data_0214b524 kind:bss addr:0x0214b524
+sInstance kind:bss addr:0x0214b524 local
 data_0214b528 kind:bss addr:0x0214b528
 sInstance kind:bss addr:0x0214b52c local
 data_0214b530 kind:bss addr:0x0214b530
