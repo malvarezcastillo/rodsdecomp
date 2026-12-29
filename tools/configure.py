@@ -92,7 +92,7 @@ DIR_CC_FLAGS = {
 }
 # Compiler version for source files under these directories, instead of MWCC_VERSION
 DIR_MWCC_VERSIONS = {
-    "libs/NitroSDK": "2.0/sp1p5",
+    "libs/NitroSDK": "2.0/sp1p2",
     "libs/NitroSystem": "2.0/sp1p6",
     "libs/gamespy": "2.0/sp2p3",
 }
@@ -109,8 +109,17 @@ LD_FLAGS = " ".join([
 MODULE_LD_FLAGS = " ".join([
     "-library",             # Link as a static library
 ])
+# Symbols that Nintendo's linker script defines and the one by dsd doesn't
+LCF_SYMBOLS = {
+    "SDK_IRQ_STACKSIZE": "0x800",   # Size of the IRQ stack
+    "SDK_SYS_STACKSIZE": "0",       # The system stack takes the rest of the DTCM
+    "SDK_MAIN_ARENA_LO": "OV063_BSS_END",   # End of the overlay that reaches the highest address
+    "SDK_SECTION_ARENA_ITCM_START": "ITCM_BSS_END",
+    "SDK_SECTION_ARENA_DTCM_START": "DTCM_BSS_END",
+}
 # Only passed to the final arm9.o link
 ARM9_LD_FLAGS = " ".join([
+    "-force_active Hash2Constants", # Keep code that is only used with fixed offsets
     "-m Entry",             # Set entry function
 ])
 DSD_OBJDIFF_ARGS = " ".join([
@@ -243,6 +252,10 @@ class Project:
             return ""
         return self.delinks_json['arm9_lcf_file']
 
+    def arm9_link_lcf_file(self) -> Path:
+        '''Linker script with LCF_SYMBOLS added'''
+        return self.game_build / "arm9_link.lcf"
+
     def arm9_objects_file(self) -> str:
         if self.delinks_json is None:
             return ""
@@ -332,6 +345,13 @@ def main():
         n.rule(
             name="lcf",
             command=f"{DSD} {DSD_BASE_FLAGS} lcf -c $config_path"
+        )
+        n.newline()
+
+        lcf_symbols = " ".join(f"{name}={value}" for name, value in LCF_SYMBOLS.items())
+        n.rule(
+            name="lcf_symbols",
+            command=f"{PYTHON} tools/lcf_symbols.py $in $out {lcf_symbols}"
         )
         n.newline()
 
@@ -528,7 +548,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.comment("Run linker")
     objects_to_link = [file['object_to_link'] for file in project.files()]
     elf_file = str(project.arm9_o())
-    lcf_file = project.arm9_lcf_file()
+    lcf_file = str(project.arm9_link_lcf_file())
     objects_file = project.arm9_objects_file()
     if len(objects_to_link) > 0:
         n.build(
@@ -538,7 +558,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
             outputs=elf_file,
             variables={
                 'extra_ld_flags': ARM9_LD_FLAGS,
-                'lcf_file': str(lcf_file),
+                'lcf_file': lcf_file,
                 'objects_file': str(objects_file),
             }
         )
@@ -676,6 +696,14 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
         variables={
             "config_path": str(project.arm9_config_yaml()),
         }
+    )
+    n.newline()
+
+    n.build(
+        inputs=lcf_file,
+        implicit="tools/lcf_symbols.py",
+        rule="lcf_symbols",
+        outputs=str(project.arm9_link_lcf_file()),
     )
     n.newline()
 

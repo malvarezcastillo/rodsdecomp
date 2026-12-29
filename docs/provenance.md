@@ -70,7 +70,7 @@ The flags are in `tools/configure.py`:
 - Each source file is either ARM or Thumb. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
-The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p5, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions: `RTC_ConvertDateTimeToSecond` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p5 and NitroSystem with sp1p6. The other Nitro libraries match with 2.0/sp2p2.
+The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6. The other Nitro libraries match with 2.0/sp2p2.
 
 The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2.
 

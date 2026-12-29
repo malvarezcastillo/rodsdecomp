@@ -8,7 +8,9 @@ extern "C" {
 #if defined(SDK_CW) || defined(__MWERKS__)
 #ifdef SDK_ARM9
 #pragma define_section ITCM ".itcm" ".itcm.bss" abs32 RWX
-#pragma define_section DTCM ".dtcm" ".dtcm.bss" abs32 RWX
+// dsd links uninitialized DTCM variables from .dtcm. It can't link initialized ones, so they need a source file of
+// their own, which belongs to the DTCM module instead of the main module.
+#pragma define_section DTCM ".dtcm" ".dtcm" abs32 RWX
 #else
 #pragma define_section WRAM ".wram" ".wram.bss" abs32 RWX
 #endif

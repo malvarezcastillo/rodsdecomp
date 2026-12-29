@@ -5,7 +5,7 @@
 1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. The ARM7 program is not decompiled in this project.
 2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects.
 3. **Compile.** `mwccarm` compiles every file in `src/` and `libs/`.
-4. **Link.** `dsd` writes a linker script, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
+4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
 5. **Build the ROM.** `ds-rom` packs the linked modules and the extracted files into `rods_usa.nds`.
 6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build.
 
@@ -38,7 +38,8 @@ The files under `libs/Nitro*` keep the names and the layout of Nintendo's librar
 
 - dsd only places code in `.text`. The startup parameters at `0x02000ba0` (`BuildInfo`) are therefore an asm function in `crt0.c` instead of an array, and the middleware version strings that follow stay in the original code.
 - dsd looks for the symbols `Entry`, `BuildInfo` and `AutoloadCallback`. `nitro/init/crt0.h` maps the SDK's names to them.
-- `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script.
+- `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script. `LCF_SYMBOLS` in `tools/configure.py` defines the symbols for the stacks and the memory arenas, which dsd doesn't have.
+- dsd links uninitialized DTCM variables from the section `.dtcm` of a source file of the main module, but it can't link initialized ones. The interrupt table (`OS_IRQTable`) is therefore in a file of its own, `os_irqTable_dtcm.c`, which belongs to the DTCM module.
 
 Files that contain no code from the ROM were left out.
 

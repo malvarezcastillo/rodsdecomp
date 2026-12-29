@@ -175,6 +175,7 @@
 
 	#define sprintf   OS_SPrintf
 	#define snprintf  OS_SNPrintf
+	#define sscanf    STD_TSScanf
 
 	// Raw sockets are undefined on Nitro
 	#define SB_NO_ICMP_SUPPORT

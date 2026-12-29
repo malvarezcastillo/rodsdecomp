@@ -93,6 +93,135 @@ libs/NitroSDK/libraries/gx/src/gxasm.c:
     complete
     .text       start:0x02006118 end:0x02006184
 
+libs/NitroSDK/libraries/os/src/os_irqHandler.c:
+    complete
+    .text       start:0x02006184 end:0x020061f8
+    .itcm       start:0x01ff8000 end:0x01ff81e4
+    .dtcm       start:0x027e0060 end:0x027e0080
+
+libs/NitroSDK/libraries/os/src/os_irqTable.c:
+    complete
+    .text       start:0x020061f8 end:0x02006304
+    .data       start:0x020bae08 end:0x020bae18
+    .bss        start:0x020c9b5c end:0x020c9bbc
+
+libs/NitroSDK/libraries/os/src/os_interrupt.c:
+    complete
+    .text       start:0x02006304 end:0x020065ac
+
+libs/NitroSDK/libraries/os/src/os_spinLock.c:
+    complete
+    .text       start:0x020065ac end:0x02006960
+    .bss        start:0x020c9bbc end:0x020c9bc0
+
+libs/NitroSDK/libraries/os/src/os_printf.c:
+    complete
+    .text       start:0x02006960 end:0x020069d4
+
+libs/NitroSDK/libraries/os/src/os_thread.c:
+    complete
+    .text       start:0x020069d4 end:0x02007508
+    .bss        start:0x020c9bc0 end:0x020c9e3c
+
+libs/NitroSDK/libraries/os/src/os_context.c:
+    complete
+    .text       start:0x02007508 end:0x0200761c
+
+libs/NitroSDK/libraries/os/src/os_emulator.c:
+    complete
+    .text       start:0x0200761c end:0x0200763c
+    .data       start:0x020bae18 end:0x020bae1c
+
+libs/NitroSDK/libraries/os/src/os_message.c:
+    complete
+    .text       start:0x0200763c end:0x020078b4
+
+libs/NitroSDK/libraries/os/src/os_mutex.c:
+    complete
+    .text       start:0x020078b4 end:0x02007aa4
+
+libs/NitroSDK/libraries/os/src/os_cache.c:
+    complete
+    .text       start:0x02007aa4 end:0x02007ba0
+
+libs/NitroSDK/libraries/os/src/os_init.c:
+    complete
+    .text       start:0x02007ba0 end:0x02007c08
+
+libs/NitroSDK/libraries/os/src/os_arena.c:
+    complete
+    .text       start:0x02007c08 end:0x02007f68
+    .bss        start:0x020c9e3c end:0x020c9e44
+
+libs/NitroSDK/libraries/os/src/os_alloc.c:
+    complete
+    .text       start:0x02007f68 end:0x020081c4
+    .bss        start:0x020c9e44 end:0x020c9e68
+
+libs/NitroSDK/libraries/os/src/os_tcm.c:
+    complete
+    .text       start:0x020081c4 end:0x020081d8
+
+libs/NitroSDK/libraries/os/src/os_protectionUnit.c:
+    complete
+    .text       start:0x020081d8 end:0x020081f8
+
+libs/NitroSDK/libraries/os/src/os_protectionRegion.c:
+    complete
+    .text       start:0x020081f8 end:0x0200821c
+
+libs/NitroSDK/libraries/os/src/os_exception.c:
+    complete
+    .text       start:0x0200821c end:0x02008430
+    .bss        start:0x020c9e68 end:0x020c9f14
+
+libs/NitroSDK/libraries/os/src/os_timer.c:
+    complete
+    .text       start:0x02008430 end:0x0200844c
+    .bss        start:0x020c9f14 end:0x020c9f18
+
+libs/NitroSDK/libraries/os/src/os_tick.c:
+    complete
+    .text       start:0x0200844c end:0x020085ec
+    .bss        start:0x020c9f18 end:0x020c9f28
+
+libs/NitroSDK/libraries/os/src/os_alarm.c:
+    complete
+    .text       start:0x020085ec end:0x020089f8
+    .bss        start:0x020c9f28 end:0x020c9f34
+
+libs/NitroSDK/libraries/os/src/os_valarm.c:
+    complete
+    .text       start:0x020089f8 end:0x02008a40
+    .bss        start:0x020c9f34 end:0x020c9f48
+
+libs/NitroSDK/libraries/os/src/os_system.c:
+    complete
+    .text       start:0x02008a40 end:0x02008aec
+
+libs/NitroSDK/libraries/os/src/os_reset.c:
+    complete
+    .text       start:0x02008aec end:0x02008c5c
+    .itcm       start:0x01ff81e4 end:0x01ff8480
+    .bss        start:0x020c9f48 end:0x020c9f4c
+
+libs/NitroSDK/libraries/os/src/os_ownerInfo.c:
+    complete
+    .text       start:0x02008c5c end:0x02008cfc
+
+libs/NitroSDK/libraries/os/src/os_vramExclusive.c:
+    complete
+    .text       start:0x02008cfc end:0x02008dc0
+    .bss        start:0x020c9f4c end:0x020c9f64
+
+libs/NitroSDK/libraries/os/src/os_entropy.c:
+    complete
+    .text       start:0x02008dc0 end:0x02008e90
+
+libs/NitroSDK/libraries/os/src/os_terminate_proc.c:
+    complete
+    .text       start:0x02008e90 end:0x02008eac
+
 libs/NitroSDK/libraries/mi/src/mi_wram.c:
     complete
     .text       start:0x02008eac end:0x02008ebc
@@ -204,6 +333,25 @@ libs/NitroSDK/libraries/fs/src/fs_overlay.c:
     .text       start:0x0200da34 end:0x0200e060
     .rodata     start:0x020b2ee8 end:0x020b2f28
     .data       start:0x020bae24 end:0x020bae2c
+
+libs/NitroSDK/libraries/dgt/src/hash1.c:
+    complete
+    .text       start:0x0200e060 end:0x0200e5d4
+    .data       start:0x020bae2c end:0x020baff0
+
+libs/NitroSDK/libraries/dgt/src/hash2.c:
+    complete
+    .text       start:0x0200e5d4 end:0x0200ea08
+    .rodata     start:0x020b2f28 end:0x020b2f7c
+    .data       start:0x020baff0 end:0x020bb10c
+
+libs/NitroSDK/libraries/dgt/src/hmac.c:
+    complete
+    .text       start:0x0200ea08 end:0x0200ebc0
+
+libs/NitroSDK/libraries/dgt/src/sha1s-arm4cw.c:
+    complete
+    .text       start:0x0200ebc0 end:0x0200ee54
 
 libs/NitroSDK/libraries/cp/src/cp_context.c:
     complete
@@ -361,6 +509,14 @@ libs/NitroSDK/libraries/math/src/math.c:
 libs/NitroSDK/libraries/math/src/crc.c:
     complete
     .text       start:0x0201ad8c end:0x0201af80
+
+libs/NitroSDK/libraries/std/src/std_string.c:
+    complete
+    .text       start:0x0201af80 end:0x0201b090
+
+libs/NitroSDK/libraries/std/src/std_sprintf.c:
+    complete
+    .text       start:0x0201b090 end:0x0201c180
 
 libs/NitroSystem/libraries/fnd/src/list_nnsfnd.c:
     complete
