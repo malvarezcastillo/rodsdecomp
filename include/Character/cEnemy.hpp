@@ -12,7 +12,6 @@ public:
     virtual u8 vfunc_68();
     virtual u8 vfunc_6C();
     virtual u8 vfunc_70();
-    virtual s32 vfunc_D8();
     virtual s32 vfunc_DC();
     virtual s32 vfunc_E0();
     virtual s32 vfunc_E4();

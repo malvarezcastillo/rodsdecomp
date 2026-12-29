@@ -1,0 +1,70 @@
+#include "Character/cPlayer.hpp"
+
+cPlayer::cPlayer(u8 slot, CharacterAppearance appearance) :
+    cAction(slot, appearance) {
+    mUnk_143E = 0;
+    mUnk_1454 = 31;
+    mUnk_1458 = 0;
+    mUnk_145C = -1;
+    mUnk_1460 = 0;
+}
+
+cPlayer::~cPlayer() {}
+
+bool cPlayer::vfunc_A8(fx32 elapsed) {
+    return false;
+}
+
+u8 cPlayer::vfunc_68() {
+    switch (mUnk_39C) {
+        case 0:
+        case 3:
+            return 1;
+        case 1:
+        case 2:
+            if (mBits.mUnk_11) {
+                return 2;
+            }
+            return 1;
+    }
+    return 0xFF;
+}
+
+u8 cPlayer::vfunc_6C() {
+    switch (mUnk_39C) {
+        case 0:
+        case 2:
+        case 3:
+            return 0;
+        case 1:
+            return 0;
+    }
+    return 0xFF;
+}
+
+u8 cPlayer::vfunc_70() {
+    switch (mUnk_39C) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            return 0;
+    }
+    return 0xFF;
+}
+
+s32 cPlayer::vfunc_D8() {
+    return 250;
+}
+s32 cPlayer::vfunc_E8() {
+    return 2;
+}
+s32 cPlayer::vfunc_E4() {
+    return 0;
+}
+s32 cPlayer::vfunc_E0() {
+    return 12;
+}
+s32 cPlayer::vfunc_DC() {
+    return 3;
+}
