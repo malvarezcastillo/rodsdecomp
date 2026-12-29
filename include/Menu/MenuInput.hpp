@@ -5,14 +5,14 @@
 #include "Menu/cFieldMenuMode.hpp"
 #include "System/GameData.hpp"
 
-inline void ReturnToFieldMenu(s32 transition = 7) {
+inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {
     MenuManager::GetInstance()->mUnk_E9C                   = transition;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
     data_020ddbbc->SetMode(0);
-    data_020ddb30->mMode = 7;
+    data_020ddb30->mMode = mode;
 }
 
 inline void ChangeMainMenu(s32 id) {

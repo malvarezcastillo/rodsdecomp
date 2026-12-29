@@ -12,5 +12,6 @@ public:
 
     cFieldMenu();
     bool IsFading();
+    void LoadFaces();
     void func_ov053_0215e5cc();
 };
