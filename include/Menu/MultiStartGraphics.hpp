@@ -1,6 +1,6 @@
 #pragma once
 
-// The local wireless and Wi-Fi start menus use the same graphics and messages.
+// The start menus and the lobbies use the same graphics setup and messages.
 namespace MultiMenu {
     void StartMenu::InitGraphics() {
         InitMainGraphics();
@@ -48,7 +48,11 @@ namespace MultiMenu {
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            if (StartMenu::MULTIPLAYER_LOBBY) {
+                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1981_loby_bg2_nsc.bin"));
+            } else {
+                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            }
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }

@@ -1,10 +1,15 @@
 #pragma once
 
+#include "Character/cCharacter.hpp"
 #include "Menu/MultiStart.hpp"
 
 namespace MultiMenu {
-    template <class T, int Packet> inline void CheckReady(T &menu) {
-        if (Multiplayer::GetLocalPlayerId() == 0) {
+    template <class T> inline s32 ExchangeUnit() {
+        return T::MULTIPLAYER_LOBBY ? 16 + Multiplayer::GetLocalPlayerId() : 0;
+    }
+
+    template <class T, int Packet> inline void CheckReady(T &menu, u16 localId = Multiplayer::GetLocalPlayerId()) {
+        if (localId == 0) {
             if (!(menu.mReady & 1) && menu.mReceived == menu.mPlayers) {
                 menu.mReady |= 1;
             }
@@ -14,6 +19,12 @@ namespace MultiMenu {
                     if (offset) {
                         u16 ready;
                         switch (Packet) {
+                            case 2:
+                                ready = Network::GetInstance()->ReadFloorReady(offset);
+                                break;
+                            case 11:
+                                ready = Network::GetInstance()->ReadExchangeReady(offset);
+                                break;
                             case 3:
                                 ready = Network::GetInstance()->func_020a1f34(offset);
                                 break;
@@ -37,7 +48,7 @@ namespace MultiMenu {
                 }
             }
             // Equipment packets only require receipt by the host. The other stages wait for every acknowledgment.
-            if (menu.mDelay == WAITING && (Packet >= 6 ? menu.mReceived : menu.mReady) == menu.mPlayers) {
+            if (menu.mDelay == WAITING && (Packet == 6 || Packet == 7 ? menu.mReceived : menu.mReady) == menu.mPlayers) {
                 menu.mDelay     = START_DELAY;
                 menu.mStartTime = OS_GetTick();
             }
@@ -56,18 +67,21 @@ namespace MultiMenu {
 
     template <class T> void ExchangeAppearance(T &menu) {
         cUnit unit;
-        GameData *game = data_020ddb30;
-        char *name     = game->mLoginName;
-        u8 gender      = game->mUnk_16CF;
-        u8 face        = game->mUnk_16D0;
-        u8 color       = game->mUnk_16D1;
-        unit           = *game->GetUnit(0);
+        GameData *game                = data_020ddb30;
+        cCharacterManager *characters = data_020ddb08;
+        char *name                    = game->mLoginName;
+        u8 gender                     = game->mUnk_16CF;
+        u8 face                       = game->mUnk_16D0;
+        u8 color                      = game->mUnk_16D1;
+        unit                          = *data_020ddb30->GetUnit(ExchangeUnit<T>());
         CharacterAppearance appearance;
         appearance         = unit.mAppearance;
         appearance.mUnk_00 = (CharacterAppearance::UnitId)(16 + Multiplayer::GetLocalPlayerId());
         appearance.mUnk_08 = gender * 23 + face;
         appearance.mUnk_0C = gender * 8 + color;
-        appearance.mJob += gender * 17;
+        if (!T::MULTIPLAYER_LOBBY) {
+            appearance.mJob += gender * 17;
+        }
         bool option = data_020ddb30->IsOptionEnabled(8);
 
         CheckReady<T, 3>(menu);
@@ -100,6 +114,9 @@ namespace MultiMenu {
                         } else {
                             data_020ddb30->mOptions &= ~(1 << i);
                         }
+                        if (T::MULTIPLAYER_LOBBY) {
+                            characters->GetCharacter(i)->SetAppearance(other);
+                        }
                         menu.mReceived |= 1 << i;
                     }
                 }
@@ -116,7 +133,7 @@ namespace MultiMenu {
 
     template <class T> void ExchangeStats(T &menu) {
         cUnit unit;
-        unit = *data_020ddb30->GetUnit(0);
+        unit = *data_020ddb30->GetUnit(ExchangeUnit<T>());
         UnitStats stats;
         stats = unit.mStats;
         CheckReady<T, 4>(menu);
@@ -151,12 +168,12 @@ namespace MultiMenu {
     template <class T> void ExchangeAbilities(T &menu) {
         s32 ids[8]   = {};
         u8 levels[8] = {};
-        cUnit *unit  = data_020ddb30->GetUnit(0);
-        u32 count    = 0;
+
+        u32 count = 0;
         u32 i;
         s32 skillId;
-        u8 total           = unit->mAbilityCount;
-        Ability *abilities = unit->mAbilities;
+        Ability *abilities = data_020ddb30->GetUnit(ExchangeUnit<T>())->mAbilities;
+        u8 total           = data_020ddb30->GetUnit(ExchangeUnit<T>())->mAbilityCount;
         for (i = 0; i < total; ++i) {
             Ability &ability = abilities[i];
             skillId          = ability.mSkillId;
@@ -201,10 +218,29 @@ namespace MultiMenu {
         if (menu.mDelay < WAITING && menu.mDelay < OS_TicksToMilliSeconds(menu.Elapsed())) {
             menu.SetPage(T::APPEARANCE + 3);
             ResetExchange(menu);
-            Inventory::GetInstance()->ClearEquipment(16);
-            Inventory::GetInstance()->ClearEquipment(17);
-            Inventory::GetInstance()->ClearEquipment(18);
+            if (T::MULTIPLAYER_LOBBY) {
+                for (u32 i = 0; i < 3; ++i) {
+                    if (i != Multiplayer::GetLocalPlayerId()) {
+                        Inventory::GetInstance()->ClearEquipment(16 + i);
+                    }
+                }
+            } else {
+                Inventory::GetInstance()->ClearEquipment(16);
+                Inventory::GetInstance()->ClearEquipment(17);
+                Inventory::GetInstance()->ClearEquipment(18);
+            }
         }
+    }
+
+    template <class T> inline void FinishEquipmentExchange(T &menu) {
+        data_020ddb30->CopyPartyIds();
+        data_020ddb08->func_0205540c(1);
+        menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
+        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
+        MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+        MenuManager::GetInstance()->mUnk_EF6 = 0xFFFF;
+        MenuManager::GetInstance()->func_02062994();
     }
 
     template <class T, int FirstSlot> void ExchangeEquipment(T &menu) {
@@ -212,9 +248,9 @@ namespace MultiMenu {
         Equipment *local;
         Equipment items[4];
         for (u32 i = 0; i < 4; ++i) {
-            items[i] = *Inventory::GetInstance()->GetEquippedData(0, FirstSlot + i);
+            items[i] = *Inventory::GetInstance()->GetEquippedData(ExchangeUnit<T>(), FirstSlot + i);
         }
-        cUnit *unit = data_020ddb30->GetUnit(0);
+        cUnit *unit = data_020ddb30->GetUnit(ExchangeUnit<T>());
         s32 playerId;
         s32 otherJob;
         s32 job = unit->mAppearance.mJob % 17;
@@ -259,14 +295,7 @@ namespace MultiMenu {
             if (FirstSlot == 0) {
                 menu.SetPage(T::APPEARANCE + 4);
             } else {
-                data_020ddb30->CopyPartyIds();
-                data_020ddb08->func_0205540c(1);
-                menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
-                MenuManager::GetInstance()->mUnk_E9C                   = 8;
-                MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
-                MenuManager::GetInstance()->mUnk_EF6 = 0xFFFF;
-                MenuManager::GetInstance()->func_02062994();
+                FinishEquipmentExchange(menu);
             }
             ResetExchange(menu);
         }

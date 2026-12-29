@@ -65,7 +65,8 @@ namespace MultiMenu {
         void SetPage(u8 page);
 
         enum {
-            APPEARANCE = 3
+            MULTIPLAYER_LOBBY = false,
+            APPEARANCE        = 3
         };
         OSTick Elapsed() const {
             return OS_GetTick() - mStartTime;

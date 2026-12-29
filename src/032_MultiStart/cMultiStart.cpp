@@ -78,7 +78,8 @@ namespace MultiMenu {
         void SetPage(u8 page);
 
         enum {
-            APPEARANCE = 4
+            MULTIPLAYER_LOBBY = false,
+            APPEARANCE        = 4
         };
         OSTick Elapsed() const {
             OSTick now = OS_GetTick();

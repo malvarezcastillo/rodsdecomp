@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MultiLobby.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
@@ -50,6 +51,9 @@ namespace MultiMenu {
         virtual bool vfunc_60(MenuTouch *touch, u8 index);
         virtual bool vfunc_64(MenuTouch *touch, u8 index);
 
+        enum {
+            MULTIPLAYER_LOBBY = false
+        };
         void InitGraphics();
         void DrawText();
         void DrawButtons();
@@ -82,70 +86,12 @@ namespace MultiMenu {
         this->SetPage(0);
     }
 
-    void cMultiLobbySingle::InitGraphics() {
-        InitMainGraphics();
-    }
+    typedef cMultiLobbySingle StartMenu;
+} // namespace MultiMenu
 
-    void cMultiLobbySingle::vfunc_0C() {
-        AllocateMainScreens(*this);
-    }
+#include "Menu/MultiStartGraphics.hpp"
 
-    void cMultiLobbySingle::vfunc_10() {
-        MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
-        MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-        {
-            MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
-            LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
-        }
-        {
-            MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
-            LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-        }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
-
-        cBuffer buffer(0);
-        {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
-            cNcl file(buffer.mData);
-            CopyMainBgPalette(mBgPalette, file);
-        }
-        {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
-            cNcg file(buffer.mData);
-            CopyMainBgChars(mBg2Chars, file, 4);
-        }
-        {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
-            cNcg file(buffer.mData);
-            CopyMainBgChars(mBg3Chars, file, 8);
-        }
-        {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
-            cNsc file(buffer.mData);
-            CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
-        }
-        {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
-            cNsc file(buffer.mData);
-            CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
-        }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
-        u16 *map = (u16 *) mBg1.GetAddress();
-        u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
-        for (u16 i = 0; i < 32 * 24; ++i) {
-            map[i] = i + tile;
-        }
-        if (!mMessageBuffer.mData) {
-            mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
-            mMessage.SetData(mMessageBuffer.mData);
-            mMessage.SetMessage(0);
-            mMessage.mLineSpacing = 4;
-        }
-    }
-
+namespace MultiMenu {
     s32 cMultiLobbySingle::vfunc_2C(fx32 step) {
         switch (mState) {
             case 0:
@@ -189,14 +135,7 @@ namespace MultiMenu {
                     if ((touch->flags & MenuTouch::Released) && MenuManager::GetInstance()->mPressedButton == i + 4) {
                         MenuManager::GetInstance()->SetButtonState(i + 4, 1, 0);
                         if (i == 0) {
-                            MenuManager::GetInstance()->mUnk_EB9                  = true;
-                            MenuManager::GetInstance()->mUnk_E9C                  = 8;
-                            MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                            MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
-                            MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
-                            MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
-                            MenuManager::GetInstance()->ClearButtons();
-                            MenuManager::GetInstance()->ClearNotice();
+                            OpenLobbyEquipment();
                             MenuManager::GetInstance()->SetCharacterSlot(Multiplayer::GetLocalPlayerId());
                             MenuManager::GetInstance()->SetMainPage(0);
                         } else if (i == 1) {
@@ -248,17 +187,7 @@ namespace MultiMenu {
                     }
                     if ((touch->flags & MenuTouch::Released) && MenuManager::GetInstance()->mPressedButton == i + 1) {
                         MenuManager::GetInstance()->SetButtonState(i + 1, 1, 0);
-                        switch (i) {
-                            case 0:
-                                data_020ddb30->mFloor = 0;
-                                break;
-                            case 1:
-                                data_020ddb30->mFloor = 15;
-                                break;
-                            case 2:
-                                data_020ddb30->mFloor = 30;
-                                break;
-                        }
+                        SelectStartingFloor(i);
                         this->SetPage(5);
                         data_020ddbd8->PlaySound(0);
                     }
@@ -296,28 +225,10 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
         switch (mPage) {
             case 0:
-                if (mMotion.mSlots[0].type != 4) {
-                    mMessage.SetMessage(14);
-                    this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 70, 0, 0);
-                }
-                if (mMotion.mSlots[1].type != 4) {
-                    mMessage.SetMessage(15);
-                    this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 102, 0, 0);
-                }
+                DrawLobbyActions(*this);
                 break;
             case 1:
-                if (mMotion.mSlots[0].type != 4) {
-                    mMessage.SetMessage(11);
-                    this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 54, 0, 0);
-                }
-                if (mMotion.mSlots[1].type != 4) {
-                    mMessage.SetMessage(12);
-                    this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 86, 0, 0);
-                }
-                if (mMotion.mSlots[2].type != 4) {
-                    mMessage.SetMessage(13);
-                    this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 118, 0, 0);
-                }
+                DrawFloorOptions(*this, 70);
                 break;
             case 5:
                 break;
@@ -409,21 +320,13 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         switch (mPage) {
             case 0:
-                mMotion.MoveY(4, -16, 6, 0, 0, true);
-                mMotion.MoveY(4, -48, 6, 0, 1, true);
-                MenuManager::GetInstance()->mFieldTextId = 5;
+                ShowLobbyActions(mMotion);
                 break;
             case 1:
-                mMotion.MoveY(4, 0, 6, 0, 0, true);
-                mMotion.MoveY(4, -32, 6, 0, 1, true);
-                mMotion.MoveY(4, -64, 6, 0, 2, true);
-                MenuManager::GetInstance()->mFieldTextId = 6;
+                ShowFloorOptions(mMotion);
                 break;
             case 5:
-                ReturnToFieldMenu();
-                data_020ddb30->mMapType = data_020ddb30->mDungeonType;
-                data_020ddb30->mMapNo   = data_020ddb30->mAreas[data_020ddb30->mDungeonNo];
-                data_020ddb30->mUnk_3A  = 0;
+                EnterDungeon();
                 break;
         }
     }
