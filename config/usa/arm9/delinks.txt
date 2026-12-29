@@ -1157,6 +1157,11 @@ src/Main/Skill/cSkillDatabase.cpp:
     .data       start:0x020c8c54 end:0x020c8d70
     .bss        start:0x0214b538 end:0x0214b53c
 
+src/Main/Character/cUnit.cpp:
+    complete
+    .text       start:0x02094d9c end:0x02094eec
+    .data       start:0x020c8dcc end:0x020c8dec
+
 src/Main/System/cOverlayManager.cpp:
     complete
     .text       start:0x020a2b80 end:0x020a2cd4

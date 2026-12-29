@@ -1,0 +1,71 @@
+#pragma once
+
+#include "Character/cChrAbility.hpp"
+
+struct AbilityData {
+    /* 00 */ const u8 *mSkillIds;
+    /* 04 */ const u8 *mLevels;
+    /* 08 */ const u8 *mUses;
+    /* 0C */ s32 mCount;
+    /* 10 */
+};
+
+struct UnitStats {
+    /* 00 */ s8 mUnk_00;
+    /* 01 */ s8 mBaseLevel;
+    /* 02 */ s8 mJobLevel;
+    /* 04 */ s32 mHp;
+    /* 08 */ s32 mMaxHp;
+    /* 0C */ s32 mSp;
+    /* 10 */ s32 mMaxSp;
+    /* 14 */ s32 mBaseExp;
+    /* 18 */ s32 mJobExp;
+    /* 1C */ u16 mStatusPoints;
+    /* 1E */ u8 mSkillPoints;
+    /* 20 */ u16 mStr;
+    /* 22 */ u16 mInt;
+    /* 24 */ u16 mVit;
+    /* 26 */ u16 mAgi;
+    /* 28 */ u16 mDex;
+    /* 2A */ u16 mLuk;
+    /* 2C */ u8 mUnk_2C[0x18];
+    /* 44 */
+};
+
+class cUnit {
+public:
+    /* 00 (vtable) */
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0C */ s32 mUnk_0C;
+    /* 10 */ u16 mUnk_10[3];
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u16 mUnk_18[10];
+    /* 2C */ u8 mUnk_2C;
+    /* 2E */ u16 mUnk_2E;
+    /* 30 */ u16 mUnk_30;
+    /* 32 */ u16 mUnk_32;
+    /* 34 */ u8 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3C */ s32 mUnk_3C;
+    /* 40 */ UnitStats mStats;
+    /* 84 */ s16 mUnk_84[18];
+    /* A8 */ Ability mAbilities[26];
+    /* 1E0 */ u8 mUnk_1E0[0x28];
+    /* 208 */ s32 mUnk_208;
+    /* 20C */ s32 mUnk_20C;
+    /* 210 */ u32 mFlags;
+    /* 214 */ u8 mAbilityCount;
+    /* 215 */ char mName[32];
+    /* 238 */
+
+    cUnit();
+    virtual ~cUnit();
+
+    void Init();
+    void SetAbilities(cChrAbility *abilities);
+    void SetAbilities(AbilityData data);
+    void SetAbilities(const Ability *abilities, u8 count);
+    void func_02094e94(u8 arg);
+    void SetHpSp(s32 hp, s32 sp);
+};
