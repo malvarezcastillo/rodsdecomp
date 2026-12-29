@@ -399,6 +399,10 @@ void MenuManager::func_02062be8() {
     mUnk_EB9                                  = false;
 }
 
+static inline bool IsBow(ItemType type) {
+    return type == ITEM_BOW;
+}
+
 void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, StatModifiers *modifiers) {
     if (!stats || !modifiers) {
         return;
@@ -428,7 +432,8 @@ void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, St
     this->AddSavedEquipmentRates(save, &rates);
     inventory->GetEquippedItem(0, SLOT_LEFT_HAND, &left, NULL);
     inventory->GetEquippedItem(0, SLOT_RIGHT_HAND, &right, NULL);
-    cChrParam::GetInstance()->func_0205ccdc(&base, &bonuses, &rates, job, left, right, right == ITEM_BOW, false);
+    cChrParam *params = cChrParam::GetInstance();
+    params->func_0205ccdc(&base, &bonuses, &rates, job, left, right, IsBow(right), false);
     cChrParam::GetInstance()->func_0205dae0(&base, &bonuses, &rates, &extra);
     bonuses.mUnk_00 += extra.mUnk_00;
     bonuses.mUnk_02 += extra.mUnk_02;
