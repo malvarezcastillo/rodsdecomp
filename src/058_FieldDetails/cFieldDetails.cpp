@@ -537,7 +537,7 @@ void cFieldDetails::UpdatePalette(u8 index, u8 frame) {
 void cFieldDetails::DrawText() {
     switch (MenuManager::GetInstance()->mDetailCategory) {
         case 8:
-            this->func_ov058_0215bfb0();
+            this->DrawStatusText();
             break;
         case 0:
             this->DrawConsumption();
@@ -566,7 +566,7 @@ void cFieldDetails::DrawText() {
     }
 }
 
-void cFieldDetails::func_ov058_0215bfb0() {
+void cFieldDetails::DrawStatusText() {
     s32 offset;
     MenuManager *menu = MenuManager::GetInstance();
     char text[16];

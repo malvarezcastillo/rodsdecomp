@@ -17,7 +17,7 @@
 #include "System/Memory.hpp"
 #include <string.h>
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 static GuildCell sCells[] = {{20, 216, 40}, {9, 228, 160}};
 
@@ -483,7 +483,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
-        func_0207b974();
+        HaltSystem();
     }
     if (touch->flags == MenuTouch::Released) {
         MenuManager::GetInstance()->mTransition = 8;

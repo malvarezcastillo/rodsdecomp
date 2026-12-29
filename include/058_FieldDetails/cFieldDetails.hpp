@@ -93,7 +93,7 @@ public:
     void DrawStatus();
     void UpdatePalette(u8 index, u8 frame);
     void DrawText();
-    void func_ov058_0215bfb0();
+    void DrawStatusText();
     void DrawConsumption();
     void DrawEquipment();
     void DrawSundries();

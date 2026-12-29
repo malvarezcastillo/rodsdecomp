@@ -34,7 +34,7 @@ public:
     /* 62F4 */ Face mFaces[3];
     /* 6420 */ u8 mFaceCount;
     /* 6421 */ u8 mPressed;
-    /* 6424 */ const char *mUnk_6424;
+    /* 6424 */ const char *mMessageFormat;
     /* 6428 */ s32 mUnk_6428;
     /* 642C */ u8 mUnk_642C;
     /* 642D */ u8 mUnk_642D;

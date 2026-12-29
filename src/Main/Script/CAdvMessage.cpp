@@ -48,7 +48,7 @@ void CAdvMessage::ClearMes() {
     static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->CloseMessage(false);
 }
 
-u8 CAdvMessage::func_02086468() {
+u8 CAdvMessage::IsMessageOpen() {
     return MenuManager::GetInstance()->mMainMenu->mMessageOpen;
 }
 

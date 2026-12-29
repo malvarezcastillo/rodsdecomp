@@ -409,7 +409,7 @@ void CAdvScript::Update() {
             }
             break;
         case WAIT_MESSAGE:
-            if (!AdvMessage()->func_02086468()) {
+            if (!AdvMessage()->IsMessageOpen()) {
                 resume = true;
             }
             break;

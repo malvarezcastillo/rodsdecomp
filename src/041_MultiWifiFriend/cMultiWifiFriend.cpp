@@ -8,7 +8,7 @@
 #include "Sound/SoundManager.hpp"
 #include "System/SaveManager.hpp"
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 namespace MultiMenu {
     static const MenuRect sButtons[] = {
@@ -1117,7 +1117,7 @@ namespace MultiMenu {
     }
 
     void cMultiWifiFriend::Halt() {
-        func_0207b974();
+        HaltSystem();
     }
 
 } // namespace MultiMenu

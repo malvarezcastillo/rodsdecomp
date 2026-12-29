@@ -22,7 +22,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 class cTitle : public cBase3DScene {
 public:
@@ -440,7 +440,7 @@ int cTitle::ShowCardError() {
     for (int i = 0; i < 25; ++i) {
         cTaskManager::GetInstance()->GetThread()->Sleep();
     }
-    func_0207b974();
+    HaltSystem();
     return 0;
 }
 

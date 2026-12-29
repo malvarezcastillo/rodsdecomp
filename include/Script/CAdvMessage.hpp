@@ -29,7 +29,7 @@ public:
     void UnloadMesData();
     void SetMes(s32 id, s32 arg);
     void ClearMes();
-    u8 func_02086468();
+    u8 IsMessageOpen();
     void RegisterTalkInfo(const char *name, s32 id, fx32 offsetY, s32 offsetX);
     void ClearTalkInfo();
     void SelectSpeaker(const u16 *name);

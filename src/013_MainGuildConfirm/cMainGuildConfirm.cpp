@@ -15,7 +15,7 @@
 #include "System/Memory.hpp"
 #include <string.h>
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 static GuildButton sButtons[] = {{64, 144, 48, 24}, {144, 144, 48, 24}};
 static GuildCell sCells[]     = {{20, 216, 40}, {7, 64, 144}, {7, 144, 144}};
@@ -34,7 +34,7 @@ cMainGuildConfirm::cMainGuildConfirm() :
     mMessageBuffer(0),
     mFaceCount(0),
     mPressed(0),
-    mUnk_6424(0),
+    mMessageFormat(0),
     mUnk_6428(0),
     mUnk_642C(0),
     mUnk_642D(0),
@@ -386,7 +386,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
-        func_0207b974();
+        HaltSystem();
     }
     u32 button = 2;
     for (u32 i = 0; i < 2; ++i) {
@@ -696,7 +696,7 @@ void cMainGuildConfirm::DrawText() {
         default:
             MenuManager::GetInstance()->SetMenuMessage(65);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
-            mMessage.Format(mUnk_6424);
+            mMessage.Format(mMessageFormat);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 43, 0, 0);
             break;
     }

@@ -14,7 +14,7 @@
 
 #include <stdio.h>
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 static const MenuRect sButtons[] = {{64, 148, 112, 172}, {144, 148, 192, 172}};
 
@@ -561,7 +561,7 @@ u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
             }
             break;
         case 0xFFF:
-            func_0207b974();
+            HaltSystem();
             break;
     }
     return result;

@@ -15,7 +15,7 @@
 
 #include <stdio.h>
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
 
@@ -629,7 +629,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
             }
             break;
         case 0xFFF:
-            func_0207b974();
+            HaltSystem();
             break;
     }
     return result;

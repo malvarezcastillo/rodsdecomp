@@ -247,7 +247,7 @@ void cTaskManager::Run() {
     }
 }
 
-extern "C" void func_0207b974() {
+extern "C" void HaltSystem() {
     data_020ddbd8->StopBgm(0);
     data_020ddbd8->StopSound(0, -1);
     for (int i = 0; i < 20; i++) {

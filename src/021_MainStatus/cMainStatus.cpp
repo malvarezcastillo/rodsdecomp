@@ -24,7 +24,7 @@ static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
 class cMainStatus : public cFieldMenuMode {
 public:
     /* 0020 */ cMainStatus *mSelf;
-    /* 0024 */ bool mUnk_24;
+    /* 0024 */ bool mNewCharacter;
     /* 0025 */ bool mBackgroundLoaded;
     /* 0026 */ bool mConfirm;
     /* 0027 */ bool mApply;
@@ -160,7 +160,7 @@ cMainStatus::cMainStatus() :
     mConfirm          = false;
     mConfirmExit      = false;
     mApply            = false;
-    mUnk_24           = false;
+    mNewCharacter     = false;
     mCanRaise         = false;
     mPoints           = 0;
     for (s32 i = 0; i < 6; ++i) {
@@ -279,7 +279,7 @@ void cMainStatus::Init() {
     this->LoadGraphics();
     MenuManager::GetInstance()->ResetTime();
     this->ReadStats();
-    mUnk_24               = data_020ddb30->mMode == 2;
+    mNewCharacter         = data_020ddb30->mMode == 2;
     u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     if (character) {
@@ -292,7 +292,7 @@ void cMainStatus::Init() {
         }
         data_020ddb08->CreateCharacter(29, character->GetAppearance(), 0, false);
     }
-    if (mUnk_24) {
+    if (mNewCharacter) {
         MenuManager::GetInstance()->mNotice     = 23;
         MenuManager::GetInstance()->mNoticeTime = 300;
         mTransition                             = 0x2000;
@@ -571,7 +571,7 @@ void cMainStatus::DrawText() {
         }
         this->DrawString(mText, 32, 0, text, 174, 131, 0, 0);
     }
-    if (MenuManager::GetInstance()->mStatsChanged || mUnk_24) {
+    if (MenuManager::GetInstance()->mStatsChanged || mNewCharacter) {
         {
             s32 x = 0;
             if (data_020ddb30->mLanguage == 1) {
@@ -608,7 +608,7 @@ void cMainStatus::DrawButtons() {
         DrawMainAnimation(mIcon, 228, 160, mObjChars, mObjPalette, 0);
         return;
     }
-    if (menu->mStatsChanged || mUnk_24) {
+    if (menu->mStatsChanged || mNewCharacter) {
         {
             sequence   = menu->GetButtonState(1) ? 92 : 91;
             u8 palette = mObjPalette.mFirstPalette;
@@ -827,7 +827,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
         }
     }
     if (!mConfirm && !mConfirmExit) {
-        if ((menu->mStatsChanged || mUnk_24) && this->HitButton(touch, 1)) {
+        if ((menu->mStatsChanged || mNewCharacter) && this->HitButton(touch, 1)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(1, 1, 1);
                 menu->mPressedButton = 1;
@@ -850,7 +850,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
                 data_020ddbd8->PlaySound(0);
             }
         }
-        if ((menu->mStatsChanged || mUnk_24) && this->HitButton(touch, 2)) {
+        if ((menu->mStatsChanged || mNewCharacter) && this->HitButton(touch, 2)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(2, 1, 1);
                 menu->mPressedButton = 2;

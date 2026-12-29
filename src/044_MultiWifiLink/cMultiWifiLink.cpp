@@ -7,7 +7,7 @@
 #include "Sound/SoundManager.hpp"
 #include "System/SaveManager.hpp"
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 namespace MultiMenu {
     struct LinkMessages {
@@ -681,6 +681,6 @@ namespace MultiMenu {
         this->SetStep(8);
     }
     void cMultiWifiLink::Halt() {
-        func_0207b974();
+        HaltSystem();
     }
 } // namespace MultiMenu

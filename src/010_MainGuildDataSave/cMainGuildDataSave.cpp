@@ -13,7 +13,7 @@
 #include "System/Memory.hpp"
 #include <string.h>
 
-extern "C" void func_0207b974();
+extern "C" void HaltSystem();
 
 static const struct SaveTiming {
     /* 00 */ u32 unk_00;
@@ -298,7 +298,7 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
-        func_0207b974();
+        HaltSystem();
     }
     u32 button = 3;
     for (u32 i = 0; i < 3; ++i) {

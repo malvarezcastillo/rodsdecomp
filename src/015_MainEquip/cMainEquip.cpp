@@ -59,7 +59,7 @@ class cMainEquip : public cFieldMenuMode {
 
 public:
     /* 0020 */ cMainEquip *mSelf;
-    /* 0024 */ bool mUnk_24;
+    /* 0024 */ bool mMultiplayer;
     /* 0025 */ bool mRightDisabled;
     /* 0026 */ bool mLeftDisabled;
     /* 0027 */ bool mHelmetDisabled;
@@ -179,7 +179,7 @@ cMainEquip::Face::Face() {
 
 cMainEquip::cMainEquip() {
     mSelf                                           = this;
-    mUnk_24                                         = false;
+    mMultiplayer                                    = false;
     mMenuId                                         = 17;
     mNextMenuId                                     = 17;
     mState                                          = 0;
@@ -300,7 +300,7 @@ void cMainEquip::Init() {
     MenuManager *menu = MenuManager::GetInstance();
     menu->mEquipped   = true;
     if (menu->mFromLobby) {
-        mUnk_24                   = true;
+        mMultiplayer              = true;
         menu->mCanSelectCharacter = false;
         menu->ResetTime();
     }
@@ -698,7 +698,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
         return result;
     }
 
-    if (((!mUnk_24 && MenuManager::GetInstance()->mPreviousMainMenuId == 11) ||
+    if (((!mMultiplayer && MenuManager::GetInstance()->mPreviousMainMenuId == 11) ||
          MenuManager::GetInstance()->mPreviousMainMenuId == 18 || MenuManager::GetInstance()->mPreviousMainMenuId == 20 ||
          MenuManager::GetInstance()->mPreviousMainMenuId == 21 || MenuManager::GetInstance()->mPreviousMainMenuId == 10) &&
         MenuManager::GetInstance()->mCanSelectCharacter) {
