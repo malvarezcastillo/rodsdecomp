@@ -153,17 +153,17 @@ from:0x0215b228 kind:arm_call to:0x0203d0ec module:main
 from:0x0215b23c kind:arm_call to:0x0203fe30 module:main
 from:0x0215b250 kind:load to:0x020ddb30 module:main
 from:0x0215b254 kind:load to:0x0215bbb4 module:overlay(57)
-from:0x0215b258 kind:load to:0x0215bbd5 module:overlay(57)
-from:0x0215b25c kind:load to:0x0215bbf6 module:overlay(57)
-from:0x0215b260 kind:load to:0x0215bc17 module:overlay(57)
-from:0x0215b264 kind:load to:0x0215bc38 module:overlay(57)
-from:0x0215b268 kind:load to:0x0215bc5c module:overlay(57)
-from:0x0215b26c kind:load to:0x0215bc80 module:overlay(57)
-from:0x0215b274 kind:load to:0x0215bca7 module:overlay(57)
-from:0x0215b278 kind:load to:0x0215bccb module:overlay(57)
-from:0x0215b27c kind:load to:0x0215bcf0 module:overlay(57)
-from:0x0215b280 kind:load to:0x0215bd15 module:overlay(57)
-from:0x0215b284 kind:load to:0x0215bd1f module:overlay(57)
+from:0x0215b258 kind:load to:0x0215bbb4 add:0x21 module:overlay(57)
+from:0x0215b25c kind:load to:0x0215bbb4 add:0x42 module:overlay(57)
+from:0x0215b260 kind:load to:0x0215bbb4 add:0x63 module:overlay(57)
+from:0x0215b264 kind:load to:0x0215bbb4 add:0x84 module:overlay(57)
+from:0x0215b268 kind:load to:0x0215bbb4 add:0xa8 module:overlay(57)
+from:0x0215b26c kind:load to:0x0215bbb4 add:0xcc module:overlay(57)
+from:0x0215b274 kind:load to:0x0215bbb4 add:0xf3 module:overlay(57)
+from:0x0215b278 kind:load to:0x0215bbb4 add:0x117 module:overlay(57)
+from:0x0215b27c kind:load to:0x0215bbb4 add:0x13c module:overlay(57)
+from:0x0215b280 kind:load to:0x0215bbb4 add:0x161 module:overlay(57)
+from:0x0215b284 kind:load to:0x0215bbb4 add:0x16b module:overlay(57)
 from:0x0215b29c kind:arm_call to:0x0215aa68 module:overlay(57)
 from:0x0215b374 kind:arm_call to:0x0215b954 module:overlay(57)
 from:0x0215b37c kind:arm_call to:0x0215b428 module:overlay(57)
@@ -242,8 +242,8 @@ from:0x0215b8e4 kind:arm_call to:0x02002888 module:main
 from:0x0215b8f8 kind:arm_call to:0x0201ebd4 module:main
 from:0x0215b930 kind:arm_call_thumb to:0x0205e400 module:main
 from:0x0215b93c kind:load to:0x020ddb30 module:main
-from:0x0215b94c kind:load to:0x0215bd2c module:overlay(57)
-from:0x0215b950 kind:load to:0x0215bd32 module:overlay(57)
+from:0x0215b94c kind:load to:0x0215bbb4 add:0x178 module:overlay(57)
+from:0x0215b950 kind:load to:0x0215bbb4 add:0x17e module:overlay(57)
 from:0x0215b968 kind:load to:0x02009708 module:main
 from:0x0215b984 kind:arm_call_thumb to:0x02060778 module:main
 from:0x0215b990 kind:arm_call to:0x020409cc module:main

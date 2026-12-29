@@ -21,6 +21,7 @@ public:
     virtual ~cMessage();
     void SetData(const void *data);
     void SetMessage(s32 id, s32 page = 0);
+    void Format(const char *format, ...);
     u16 GetChar(bool advance);
     u32 SetPosition(u32 position);
 };

@@ -124,7 +124,10 @@ void cFieldShortcut::vfunc_10() {
         CopyBgScreen(map, mBg3, mBgChars, mBgPalette, 3);
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
-    InitTextTiles(menu, mBg0, mBlankTile, mTextChars, mTextPalette);
+    if (!mBlankTile.IsAllocated()) {
+        menu->GetSubBg()->AllocateTiles(&mBlankTile, 1, 1);
+    }
+    InitTextTiles(mBg0, mBlankTile, mTextChars, mTextPalette);
 }
 
 void cFieldShortcut::vfunc_08() {

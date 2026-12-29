@@ -36,8 +36,10 @@ struct GameData {
     const char *GetLanguageSuffix(s32 language);
     const char *GetLocalizedPath(const char *name, s32 directory);
     const char *Get2DPath(const char *file);
-    s32 GetTextCapacityMultiplier();
+    s16 GetTextCapacityMultiplier();
     void InitFlags();
+    s32 func_02074208();
+    s32 func_0207423c();
 };
 
 extern GameData *data_020ddb30;

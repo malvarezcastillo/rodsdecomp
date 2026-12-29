@@ -128,7 +128,7 @@ void cFieldButterfly::vfunc_10() {
         sprintf(path, data_020ddb30->Get2DPath("/butterfly/bg/%s_ncl.bin"), name);
         buffer.Load(path);
         cNcl palette(buffer.mData);
-        u32 size = palette.GetSize();
+        s32 size = palette.GetSize();
         MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
 

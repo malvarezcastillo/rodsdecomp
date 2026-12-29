@@ -16,6 +16,7 @@ public:
     /* 608 */
 
     void Clear();
+    u32 EndFrame();
     u8 DrawCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, u16 tile, u8 palette, int priority, u16 sequence,
                 u16 frame);
 };

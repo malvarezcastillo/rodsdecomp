@@ -48,11 +48,7 @@ inline void CopyBgScreen(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &ch
     map.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, palette.mFirstPalette);
 }
 
-inline void InitTextTiles(MenuManager *menu, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrBgChrVrmBlk &text,
-                          cNtrPltRamBlk &palette) {
-    if (!blank.IsAllocated()) {
-        menu->GetSubBg()->AllocateTiles(&blank, 1, 1);
-    }
+inline void InitTextTiles(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrBgChrVrmBlk &text, cNtrPltRamBlk &palette) {
     MI_CpuClearFast(blank.GetAddress(), blank.GetSize());
     MI_CpuFill16(screen.GetAddress(), blank.GetTileOffset(0), screen.GetSize());
     u16 *map = (u16 *) screen.GetAddress();
