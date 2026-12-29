@@ -1945,24 +1945,24 @@ _ZN9cTaskListD1Ev kind:function(arm,size=0x14) addr:0x0203fe00
 _ZN7cBufferC1Ei kind:function(arm,size=0x1c) addr:0x0203fe14
 _ZN7cBufferD1Ev kind:function(arm,size=0x20) addr:0x0203fe30
 _ZN7cBufferD0Ev kind:function(arm,size=0x28) addr:0x0203fe50
-func_0203fe78 kind:function(arm,size=0x50) addr:0x0203fe78
+_ZN7cBuffer8AllocateEji kind:function(arm,size=0x50) addr:0x0203fe78
 _ZN7cBuffer4FreeEv kind:function(arm,size=0x34) addr:0x0203fec8
-func_0203fefc kind:function(arm,size=0x38) addr:0x0203fefc
-func_0203ff34 kind:function(arm,size=0x68) addr:0x0203ff34
+_ZN7cBuffer6ResizeEj kind:function(arm,size=0x38) addr:0x0203fefc
+_ZN7cBuffer4ReadEP5cFilei kind:function(arm,size=0x68) addr:0x0203ff34
 _ZN7cBuffer4ReadEPKci kind:function(arm,size=0x6c) addr:0x0203ff9c
-func_02040008 kind:function(arm,size=0xc) addr:0x02040008
-func_02040014 kind:function(arm,size=0xc) addr:0x02040014
-func_02040020 kind:function(arm,size=0xc) addr:0x02040020
-func_0204002c kind:function(arm,size=0xc) addr:0x0204002c
-func_02040038 kind:function(arm,size=0xc) addr:0x02040038
-func_02040044 kind:function(arm,size=0xc) addr:0x02040044
-func_02040050 kind:function(arm,size=0xc) addr:0x02040050
-func_0204005c kind:function(arm,size=0xc) addr:0x0204005c
-func_02040068 kind:function(arm,size=0xc) addr:0x02040068
-func_02040074 kind:function(arm,size=0x17c) addr:0x02040074
-func_020401f0 kind:function(arm,size=0xc4) addr:0x020401f0
-func_020402b4 kind:function(arm,size=0xc4) addr:0x020402b4
-func_02040378 kind:function(arm,size=0xc4) addr:0x02040378
+_Z10InitStreamP17MIUncompContextRLPhPK19MICompressionHeader kind:function(arm,size=0xc) addr:0x02040008 local
+_Z10InitStreamP17MIUncompContextLZPhPK19MICompressionHeader kind:function(arm,size=0xc) addr:0x02040014 local
+_Z10InitStreamP22MIUncompContextHuffmanPhPK19MICompressionHeader kind:function(arm,size=0xc) addr:0x02040020 local
+_Z5Read8P17MIUncompContextRLPKhj kind:function(arm,size=0xc) addr:0x0204002c local
+_Z6Read16P17MIUncompContextRLPKhj kind:function(arm,size=0xc) addr:0x02040038 local
+_Z5Read8P17MIUncompContextLZPKhj kind:function(arm,size=0xc) addr:0x02040044 local
+_Z6Read16P17MIUncompContextLZPKhj kind:function(arm,size=0xc) addr:0x02040050 local
+_Z5Read8P22MIUncompContextHuffmanPKhj kind:function(arm,size=0xc) addr:0x0204005c local
+_Z6Read16P22MIUncompContextHuffmanPKhj kind:function(arm,size=0xc) addr:0x02040068 local
+_ZN7cBuffer4LoadEP5cFilei kind:function(arm,size=0x17c) addr:0x02040074
+_Z10ReadStreamI22MIUncompContextHuffmanEvPhP5cFilePT_PK19MICompressionHeader kind:function(arm,size=0xc4) addr:0x020401f0 local
+_Z10ReadStreamI17MIUncompContextLZEvPhP5cFilePT_PK19MICompressionHeader kind:function(arm,size=0xc4) addr:0x020402b4 local
+_Z10ReadStreamI17MIUncompContextRLEvPhP5cFilePT_PK19MICompressionHeader kind:function(arm,size=0xc4) addr:0x02040378 local
 _ZN7cBuffer4LoadEPKci kind:function(arm,size=0x6c) addr:0x0204043c
 _ZN7cBuffer4LoadE8FSFileIDi kind:function(arm,size=0x80) addr:0x020404a8
 _ZN7cBuffer13func_02040528EPKci kind:function(arm,size=0xc) addr:0x02040528
@@ -7587,7 +7587,7 @@ sCurrentPlt kind:bss addr:0x020db8e8 local
 sPixInstance kind:bss addr:0x020db8ec local
 sCurrent kind:bss addr:0x020db8f0 local
 data_020db8f4 kind:bss addr:0x020db8f4
-data_020db8fc kind:bss addr:0x020db8fc
+sReadBuffers kind:bss addr:0x020db8fc local
 data_020dd8fc kind:bss addr:0x020dd8fc
 data_020dd8fe kind:bss addr:0x020dd8fe
 data_020dd900 kind:bss addr:0x020dd900

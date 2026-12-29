@@ -1090,6 +1090,12 @@ src/Main/System/cAreaBlock.cpp:
     .text       start:0x0203f868 end:0x0203fe00
     .data       start:0x020c1adc end:0x020c1afc
 
+src/Main/System/cBuffer.cpp:
+    complete
+    .text       start:0x0203fe14 end:0x02040534
+    .data       start:0x020c1afc end:0x020c1b20
+    .bss        start:0x020db8fc end:0x020dd8fc
+
 src/Main/System/cFile.cpp:
     complete
     .text       start:0x02040534 end:0x020406f4
