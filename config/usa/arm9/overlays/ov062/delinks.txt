@@ -552,6 +552,12 @@ libs/NitroDWC/libraries/util/src/dwc_mov_mbp.c:
     .data       start:0x021cc378 end:0x021cc664
     .bss        start:0x021d2640 end:0x021d2644
 
+libs/NitroDWC/libraries/util/src/dwc_mov_wh.c:
+    complete
+    .text       start:0x02195cf4 end:0x02196e94
+    .data       start:0x021cc664 end:0x021cc9cc
+    .bss        start:0x021d2644 end:0x021d264c
+
 libs/NitroDWC/libraries/util/src/dwc_moveid.c:
     complete
     .text       start:0x02196e94 end:0x02197cec
