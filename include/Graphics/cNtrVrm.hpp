@@ -54,6 +54,10 @@ public:
     virtual void Reset();
     cNtrBgScrVrmBlk();
     virtual ~cNtrBgScrVrmBlk();
+    void SetRows(u16 first, u16 end, u16 height);
+    void SetScreen(u8 layer, u16 firstRow, u16 endRow, u32 size, u32 color, u32 charBase, u32 screenBase);
+    bool IsBitmap() const;
+    u8 GetTileSize() const;
     void Release();
 };
 
@@ -67,6 +71,7 @@ public:
     virtual void Reset();
     cNtrBgChrVrmBlk();
     virtual ~cNtrBgChrVrmBlk();
+    void SetTiles(u16 a, u16 b, u16 c, u16 d, u16 count, u8 tileBytes);
     u16 GetTileOffset(u32 layer) const;
     void Release();
 };
@@ -83,10 +88,13 @@ public:
     virtual u32 GetCharOffset(u32 base) const;
     virtual u32 GetScreenOffset(u32 base) const;
     virtual bool vfunc_10() const;
-    bool AllocateScreen(cNtrBgScrVrmBlk *block, u8 layer, u16 firstRow, u16 endRow, u32 size, u32 colorMode, u32 charBase,
+    bool ReserveScreen(cNtrBgScrVrmBlk *block, u32 offset);
+    bool AllocateScreen(cNtrBgScrVrmBlk *block, u8 layer, u16 firstRow, u16 endRow, u32 size, u32 color, u32 charBase,
                         u32 screenBase);
-    bool AllocateChars(cNtrBgChrVrmBlk *block, u32 layers, u32 size);
-    bool AllocateTiles(cNtrBgChrVrmBlk *block, u32 layers, u16 count);
+    u8 GetTileSize(u8 layers) const;
+    bool AllocateChars(cNtrBgChrVrmBlk *block, u8 layers, u16 count, u8 tileBytes);
+    bool AllocateChars(cNtrBgChrVrmBlk *block, u8 layers, u32 size);
+    bool AllocateTiles(cNtrBgChrVrmBlk *block, u8 layers, u16 count);
     void FreeScreen(cNtrBgScrVrmBlk *block);
     void FreeChars(cNtrBgChrVrmBlk *block);
     void Clear();
@@ -128,6 +136,7 @@ public:
     virtual void Reset();
     cNtrObjChrVrmBlk();
     virtual ~cNtrObjChrVrmBlk();
+    void SetTiles(u32 format, u16 offset, u16 count, u8 tileBytes);
     void Release();
 };
 
@@ -139,6 +148,10 @@ public:
     cNtrObjChrVrmMngr(bool mainEngine);
     virtual ~cNtrObjChrVrmMngr();
     void Init(u32 start, u32 size, u32 mapping);
+    bool AllocateChars(cNtrObjChrVrmBlk *block, u32 format, u16 count, u8 tileBytes);
+    bool AllocateCharBytes(cNtrObjChrVrmBlk *block, u32 size, u32 format);
+    bool AllocateTiles(cNtrObjChrVrmBlk *block, u32 count, u32 format);
+    bool AllocateTexture(cNtrObjChrVrmBlk *block, u32 size, u32 format);
     void FreeChars(cNtrObjChrVrmBlk *block);
     void Clear();
 };
