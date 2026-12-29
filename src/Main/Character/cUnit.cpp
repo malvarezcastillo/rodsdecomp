@@ -58,18 +58,18 @@ void cUnit::func_02094e94(u8 arg) {
     mSettings.mUnk_14[8]   = 100;
     mSettings.mUnk_14[9]   = 100;
     mSettings.mUnk_28      = 0;
-    mSettings.mUnk_38      = 0;
-    mSettings.mUnk_2A      = 0;
+    mSettings.mFlags       = 0;
+    mSettings.mTrust       = 0;
     mSettings.mUnk_2C      = 0;
     mSettings.mUnk_2E      = 48;
     mSettings.mUnk_34      = 0;
     mSettings.mGrowthIndex = 0;
-    mSettings.mUnk_2A      = 300;
+    mSettings.mTrust       = 300;
     mSettings.mGrowthIndex = arg;
 }
 
 void cUnit::SetHpSp(s32 hp, s32 sp) {
-    mStats.mHp        = hp;
-    mStats.mSp        = sp;
-    mSettings.mUnk_38 = 0;
+    mStats.mHp       = hp;
+    mStats.mSp       = sp;
+    mSettings.mFlags = 0;
 }

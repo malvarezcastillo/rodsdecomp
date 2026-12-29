@@ -1349,6 +1349,10 @@ src/Main/Character/cUnit.cpp:
     .text       start:0x02094d9c end:0x02094eec
     .data       start:0x020c8dcc end:0x020c8dec
 
+src/Main/Character/CharacterStats.cpp:
+    complete
+    .text       start:0x02094eec end:0x02096020
+
 src/Main/System/cOverlayManager.cpp:
     complete
     .text       start:0x020a2b80 end:0x020a2cd4

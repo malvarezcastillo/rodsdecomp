@@ -4,12 +4,74 @@
 
 class cChrParam {
 public:
-    /* 00 (vtable) */
-    /* 04 */ u8 mUnk_04[0x5C];
-    /* 60 */ s16 mFameThresholds[17];
-    /* 82 ... */
+    /* 000 (vtable) */
+    /* 004 */ u8 mBaseExpCount;
+    /* 005 */ u8 mNoviceExpCount;
+    /* 006 */ u8 mFirstJobExpCount;
+    /* 007 */ u8 mSecondJobExpCount;
+    /* 008 */ u32 *mBaseExp;
+    /* 00C */ u32 *mNoviceExp;
+    /* 010 */ u32 *mFirstJobExp;
+    /* 014 */ u32 *mSecondJobExp;
+    /* 018 */ u8 *mStatusPoints;
+    /* 01C */ u8 mUnk_1C[0x30];
+    /* 04C */ u16 mTrustThresholds[5];
+    /* 056 */ u8 mUnk_56[10];
+    /* 060 */ s16 mFameThresholds[17];
+    /* 082 */ u8 mUnk_82[0xB2];
+    /* 134 */ s16 mJobLevelCaps[6];
+    /* 140 ... */
 
     cChrParam();
     virtual ~cChrParam();
     static cChrParam *GetInstance();
+    s32 GetTrustLevel(u16 trust);
+
+    u8 GetMaxBaseLevel() {
+        return mBaseExpCount + 1;
+    }
+
+    u8 GetMaxJobLevel(s32 job, s32 rank) {
+        if (job == 0) {
+            return mNoviceExpCount + 1;
+        }
+        if (job < 8) {
+            return mFirstJobExpCount + 1;
+        }
+        const s16 *caps = mJobLevelCaps;
+        if (rank == 0) {
+            return caps[0];
+        }
+        if (rank == 1) {
+            return caps[1];
+        }
+        if (rank == 2) {
+            return caps[2];
+        }
+        if (rank == 3) {
+            return caps[3];
+        }
+        if (rank == 4) {
+            return caps[4];
+        }
+        return caps[5];
+    }
+
+    u32 GetBaseExp(u8 level) {
+        return level >= mBaseExpCount ? mBaseExp[mBaseExpCount - 1] : mBaseExp[level - 1];
+    }
+
+    s32 GetStatusPoints(u8 level) {
+        return level >= mBaseExpCount ? mStatusPoints[mBaseExpCount - 1] : mStatusPoints[level - 1];
+    }
+
+    u32 GetJobExp(s32 job, s32 level) {
+        if (job == 0) {
+            return level - 1 >= mNoviceExpCount ? mNoviceExp[mNoviceExpCount - 1] : mNoviceExp[level - 1];
+        }
+        if (job < 8) {
+            return level - 1 >= mFirstJobExpCount ? mFirstJobExp[mFirstJobExpCount - 1] : mFirstJobExp[level - 1];
+        }
+        return level - 1 >= mSecondJobExpCount ? mSecondJobExp[mSecondJobExpCount - 1] : mSecondJobExp[level - 1];
+    }
 };
