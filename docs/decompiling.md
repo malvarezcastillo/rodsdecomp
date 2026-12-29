@@ -3,7 +3,6 @@
 - [Add a source file](#add-a-source-file)
 - [Match its functions](#match-its-functions)
 - [Mark it as complete](#mark-it-as-complete)
-- [Functions that don't match yet](#functions-that-dont-match-yet)
 - [Fake matches](#fake-matches)
 - [ARM and Thumb](#arm-and-thumb)
 - [Classes](#classes)
@@ -49,16 +48,6 @@ If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me
 When every function and all of the data match, add `complete` below the file's name in `delinks.txt` and run `ninja`. The build now links your code instead of the original, and checks the whole ROM.
 
 If only symbol names differ, `ninja apply` copies the names from your code to `symbols.txt`. It can't choose between a static variable and its section when both have the same address. In that case, rename the symbol by hand and add `local` at the end of its line.
-
-## Functions that don't match yet
-
-Nearly all of the game has source code, but some functions still differ from the original. A comment that starts with `Not matching yet` marks each of them and says what the difference is. Most are a pair of swapped registers or instructions. This command lists them:
-
-```shell
-git grep -n -A1 'Not matching yet' -- src libs
-```
-
-The build links the original code of a file until all of its functions match. Remove the comment when a function matches.
 
 ## Fake matches
 
@@ -120,6 +109,11 @@ The compiler chooses registers and stack slots from the form of the source. Thes
 - The type of a local variable matters even when its value stays the same. In `LotinDraw.hpp`, `s32 sequence` instead of `u16 sequence` moves another load. An enum type instead of `s32` can change where a value is loaded, as with `CharacterAppearance::UnitId` in `cMainEquipSelect::CompareEquipment`.
 - `a ? 0 : 1` and the same expression with two enumerators give `movne` and `moveq` in the opposite order. `cMultiCharMake::SetPage` has an example.
 - `Equipment item; item = *source;` copies member by member and leaves out the members that nothing uses. `Equipment item = *source;` copies the whole structure. `cMainCard::DrawDialogText` has an example.
+- Narrow types (`bool`, `u8`, `s16`) for parameters, return values and local variables change the order of instructions, even where the conversion itself disappears. A single function that differs only in its first instructions can mean that a parameter has the wrong type in the whole class: `Inventory::AddItem` only matches with `bool carried`.
+- A branch with `else { return; }` ends a block of code, while an early `return` for the opposite condition doesn't. The compiler assigns registers differently after it. `cAction::UpdateTarget` has an example.
+- A reference to the object behind a global pointer, used for all accesses, fixes swapped registers in `CMapScript::SpawnEnemy`. A reference to a member does the same in `MenuManager::RecalculateStats`.
+- The compiler moves the calculation of a local variable that is used once into the `if` that uses it. A `const` variable stays where it is, as in `cMainEffect::SetSmithyMes`.
+- `Cylinder cylinder = {position, radius, height};` copies the position as one block. An assignment to the member copies three words. `cCharacter::GetCylinder` has an example.
 - In `Inventory::GetInstance()->Add(x)`, the compiler may load `x` after the call to `GetInstance`. If the original loads it first, store the instance in a pointer, as in `cMainHave::DrawDiscardButtons`.
 
 ## Order of data
@@ -134,10 +128,11 @@ In a file with classes, the type info takes part too. Put it in front of the rev
 
 If variables of the same size are in the wrong order, change the order of their declarations. A missing variable, for example one that only an unused function needs, also changes the result. `hash2.c` in NitroSDK has such a case.
 
-Two more rules decide which data exists at all:
+A few more rules decide which data exists and where:
 
 - A string in an `inline` function becomes an object of its own. All other strings of a file share one, `@stringBase0`.
 - The compiler drops a static variable of a file if nothing uses it, but it keeps an unused static variable of a function. `cMainEffect::DrawGauges` has an example.
+- `static T *p = NULL;` goes to `.bss`, but `static const T *p = NULL;` goes to `.data`. A null pointer in `.data` therefore means a pointer to `const`, as in `cDisplayObject.cpp`.
 
 ## Useful commands
 

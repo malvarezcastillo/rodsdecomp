@@ -1,7 +1,7 @@
 Ragnarok DS
 =============
 
-A work-in-progress matching decompilation of ***Ragnarok DS*** (Nintendo DS, USA release). It recreates C and C++ source code that compiles to the same bytes as the original game. The repository contains no game assets: you need your own copy of the game to build the ROM.
+A matching decompilation of ***Ragnarok DS*** (Nintendo DS, USA release). It recreates C and C++ source code that compiles to the same bytes as the original game. The repository contains no game assets: you need your own copy of the game to build the ROM.
 
 It builds this ROM:
 
@@ -13,18 +13,20 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The full build links every module and reproduces the ROM. Whatever has no matching source yet is taken from your ROM at build time. These parts are built from source:
+The full build links every module and reproduces the ROM. All of the game's code is built from source, and so are its libraries:
 
 - NitroSDK (except the BIOS calls) and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
 - The GameSpy SDK, used for online play (`libs/gamespy`)
-- NitroDWC, Nintendo Wi-Fi Connection, except one file (`libs/NitroDWC`)
+- NitroDWC, Nintendo Wi-Fi Connection (`libs/NitroDWC`)
 - The Metrowerks C library and C++ runtime (`libs/msl`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
-- The game itself (`src`), except the files with [functions that don't match yet](docs/decompiling.md#functions-that-dont-match-yet)
+- The game itself (`src`)
 
-Some data also comes from the ROM: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service.
+Some functions only match with a trick, and many functions and members don't have a real name yet. See [Fake matches](docs/decompiling.md#fake-matches) and [CONTRIBUTING.md](CONTRIBUTING.md#names).
+
+The build takes the BIOS calls, a few version strings and some data from your ROM: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service.
 
 Run `ninja report` to get the current progress figures.
 

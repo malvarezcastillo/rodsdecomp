@@ -47,15 +47,15 @@ NitroSystem is linked too, but has no version tag.
 
 ## Compiler
 
-**The game was compiled with mwccarm 2.0/sp2p2 (build 137).** It is the only version that reproduces all the functions whose source matches:
+**The game was compiled with mwccarm 2.0/sp2p2 (build 137).** It is the only version that reproduces the whole game:
 
 | Code | Functions | Match with sp1p7 and sp2 | Match with sp2p2 | Match with sp2p3 and sp2p4 |
 | --- | --- | --- | --- | --- |
-| Game | 5,259 | 5,162 | 5,226 | 5,213 |
+| Game | 5,261 | 5,186 | 5,257 | 5,244 |
 | Lua | 338 | 337 | 338 | 338 |
 | dlmalloc | 22 | 22 | 22 | 20 |
 
-No function matches with another version but not with sp2p2. The source of the game was written with sp2p2, so some of its differences may only reflect that. Lua and dlmalloc don't have this problem, because their source is the original. `luaV_execute` rules out the versions before sp2p2. `dlmalloc` and `init_mparams` rule out those after it, if the allocator was compiled with the same version as the game. The first version for the DSi, `dsi/1.1`, rejects 17 of the source files.
+These are the figures of objdiff, which reports four functions as different although the ROM built with sp2p2 is identical. No function matches with another version but not with sp2p2. The source of the game was written with sp2p2, so some of its differences may only reflect that. Lua and dlmalloc don't have this problem, because their source is the original. `luaV_execute` rules out the versions before sp2p2. `dlmalloc` and `init_mparams` rule out those after it, if the allocator was compiled with the same version as the game. The first version for the DSi, `dsi/1.1`, rejects 16 of the source files.
 
 To repeat the comparison, change `MWCC_VERSION` in `tools/configure.py`, run `ninja report` and compare the number of matching functions.
 
@@ -96,7 +96,7 @@ The reconstruction of NitroDWC has C source for `account` and most of `base`. Th
 | NitroSystem | Built from source. 532 of 539 functions identified. |
 | Metrowerks C library and runtime | Built from source. 174 of 176 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
-| NitroDWC, without GameSpy | 1,613 of 1,624 functions built from source: everything except `test.c` in `ac`, which is still linked from the original code. 379 functions identified. Most of the others only have address labels in other projects. |
+| NitroDWC, without GameSpy | Built from source, 1,624 functions. 379 functions identified. Most of the others only have address labels in other projects. |
 | NitroWiFi, including CPS and SSL | Built from source, 367 functions. |
 | RC4 (`libcrypto`) | Built from source, 2 functions. The name of the library comes from pokeplatinum. |
 
