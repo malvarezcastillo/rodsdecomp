@@ -1095,6 +1095,7 @@ src/Main/Graphics/Vram.cpp:
     .text       start:0x0203e5d8 end:0x0203e614
 
 src/Main/System/Random.cpp:
+    complete
     .text       start:0x0203e614 end:0x0203e7ec
     .bss        start:0x020db8f4 end:0x020db8fc
 

@@ -11,13 +11,9 @@ u64 GetRandomSeed() {
         time.second = 25;
     }
     u64 tick        = OS_GetTick();
-    u64 hourTicks   = OS_SecondsToTicks((u64) time.hour * 3600);
     u64 minuteTicks = OS_SecondsToTicks((u64) time.minute * 60);
     u64 secondTicks = OS_SecondsToTicks(time.second);
-    tick += secondTicks;
-    tick += minuteTicks;
-    tick += hourTicks;
-    return tick;
+    return minuteTicks + (secondTicks + tick) + OS_SecondsToTicks((u64) time.hour * 3600);
 }
 
 void SetRandomSeed(u64 seed) {
