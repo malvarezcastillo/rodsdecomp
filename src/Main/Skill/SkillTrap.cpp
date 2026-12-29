@@ -115,12 +115,12 @@ void SkillTrap::Trigger() {
     attackData            = manager->GetAttackData(data->vfunc_34(), id);
     cAttack *attack       = AttackManager::GetInstance()->CreateAttack(attackData, position, 0, false, 0);
     if (attack) {
-        attack->mUnk_50 = caster->mId;
-        attack->mUnk_54 = mSkill->mIndex;
+        attack->mSource     = caster->mId;
+        attack->mSkillIndex = mSkill->mIndex;
         attack->func_0205f55c((data->vfunc_30() << 12) / 100);
         attack->mUnk_38 = data->vfunc_48() << 12;
     }
-    mSkill->mUnk_25C = 0;
+    mSkill->mPauseTimer = 0;
     if (data->vfunc_28()) {
         SoundManager *sound = data_020ddbd8;
         sound->PlaySound(data->vfunc_28(), -1);

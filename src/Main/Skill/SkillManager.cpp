@@ -247,12 +247,12 @@ void SkillManager::UpdateHits() {
     }
 }
 
-void SkillManager::func_02099880(s32 index, s32 target, s32 attack, bool flag) {
+void SkillManager::ApplyImpact(s32 index, s16 target, s16 attack, bool flag) {
     mSkills[index].ApplyImpact(target, attack, flag);
 }
 
-void SkillManager::func_020998a0(s32 index, s32 arg) {
-    mSkills[index].func_02097c10(arg);
+bool SkillManager::CanHit(s32 index, s32 target) {
+    return mSkills[index].CanHit(target);
 }
 
 void SkillManager::func_020998b4() {
@@ -648,13 +648,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
             break;
         case 92: {
-            bool multi = false;
-            if (Multiplayer::GetInstance()) {
-                multi = true;
-                if (Multiplayer::GetInstance()->mMode != 1 && Multiplayer::GetInstance()->mMode != 2) {
-                    multi = false;
-                }
-            }
+            bool multi = Multiplayer::IsActive();
             if (multi) {
                 return false;
             }

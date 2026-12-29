@@ -45,6 +45,10 @@ public:
     }
 
     s32 func_02050a38(u8 target, u8 source, u16 arg, s32 arg4, s32 arg5);
+    bool func_020522a0(s32 skill, u8 level, cCharacter *target, s32 condition, u16 rate, s32 *duration,
+                       cChrAbility *abilities);
+    void func_0205347c(u8 source, u8 target, s32 arg3, s32 arg4, s16 amount, u16 arg6, u16 arg7, s16 condition, s16 duration,
+                       s16 arg10, s16 arg11);
     s32 LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *appearance);
     cCharacter *CreateCharacter(u8 slot, CharacterAppearance appearance, s32 arg, bool initialize);
     void DeleteCharacter(u8 slot);

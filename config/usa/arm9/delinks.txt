@@ -1548,6 +1548,10 @@ src/Main/Skill/SkillTarget.cpp:
     .text       start:0x0209a4ec end:0x0209c2a4
     .rodata     start:0x020bab60 end:0x020bac94
 
+src/Main/Skill/SkillImpact.cpp:
+    complete
+    .text       start:0x0209c2a4 end:0x0209d688
+
 src/Main/Network/NetworkPackets.cpp:
     complete
     .text       start:0x020a1658 end:0x020a2b80

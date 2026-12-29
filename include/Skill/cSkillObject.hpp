@@ -3,6 +3,7 @@
 #include "Skill/SkillEffect.hpp"
 
 class cSkillObject;
+class cCharacter;
 
 class SkillTarget {
 public:
@@ -78,16 +79,37 @@ public:
     /* 06 */ u8 mLevel;
     /* 07 */ u8 mType;
     /* 08 */ s16 mCaster;
-    /* 0A */ u8 mUnk_0A;
-    /* 0C */ s16 mUnk_0C;
-    /* 0E */ s16 mUnk_0E[32];
+    /* 0A */ u8 mHitCount;
+    /* 0C */ s16 mLastTarget;
+    /* 0E */ s16 mCooldown[32];
     /* 50 */
 
     SkillImpact();
     void Start(cSkillObject *skill, s16 id, u8 level, s16 caster);
     void Reset();
-    void Apply(s32 target, s32 attack, bool flag);
-    void func_0209c4fc(s32 arg);
+    void Apply(s16 target, s16 attack, bool flag);
+    bool CanHit(s32 target);
+    void Heal(s16 target, s16 attack, bool flag);
+    void ApplyCondition(s16 target, s16 attack, bool flag);
+    void func_0209c7e8(s16 target, s16 attack, bool flag);
+    void func_0209c840(s16 target, s16 attack, bool flag);
+    void func_0209c9c4(s16 target, s16 attack, bool flag);
+    void func_0209ca80(s16 target, s16 attack, bool flag);
+    void func_0209cb10(s16 target, s16 attack, bool flag);
+    void func_0209cb60(s16 target, s16 attack, bool flag);
+    void func_0209cc64(s16 target, s16 attack, bool flag);
+    void func_0209cd04(s16 target, s16 attack, bool flag);
+    void func_0209ce70(s16 target, s16 attack, bool flag);
+    void func_0209cf84(s16 target, s16 attack, bool flag);
+    void func_0209d1d8(s16 target, s16 attack, bool flag);
+    void func_0209d258(s16 target, s16 attack, bool flag);
+    void func_0209d35c(s16 target, s16 attack, bool flag);
+    void func_0209d468(s16 target, s16 attack, bool flag);
+    void func_0209d4e8(s16 target, s16 attack, bool flag);
+
+    u8 CreateEffect(s32 target, u16 effect);
+    void KnockBack(s32 target, u16 direction, fx32 scale);
+    void HitReaction(cCharacter *character);
 };
 
 class cSkillObject {
@@ -115,9 +137,9 @@ public:
     /* 24E */ u16 mWaitTime;
     /* 250 */ u8 mEffectIds[8];
     /* 258 */ fx32 mDuration;
-    /* 25C */ u8 mUnk_25C;
+    /* 25C */ u8 mPauseTimer;
     /* 25E */ u16 mUnk_25E;
-    /* 260 */ u16 mUnk_260;
+    /* 260 */ u16 mConditionRate;
     /* 264 */ s32 mUnk_264;
     /* 268 */ u8 mUnk_268;
     /* 269 */ u8 mUnk_269;
@@ -139,8 +161,8 @@ public:
     void Start(s16 skillId, u8 level, s16 caster, s16 target, const cVecFx32 *positions, u32 count, u16 arg, fx32 radius,
                u8 tier);
     void Stop();
-    void ApplyImpact(s32 target, s32 attack, bool flag);
-    void func_02097c10(s32 arg);
+    void ApplyImpact(s16 target, s16 attack, bool flag);
+    bool CanHit(s32 target);
 
     bool WaitForAction();
     bool func_02097ddc();

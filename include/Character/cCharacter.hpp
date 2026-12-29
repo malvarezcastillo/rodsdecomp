@@ -15,7 +15,9 @@ public:
     /* 1B0 */ u8 mId;
     /* 1B1 */ u8 mUnk_1B1;
     /* 1B2 */ u16 mDirection;
-    /* 1B4 */ u8 mUnk_1B4[0x14];
+    /* 1B4 */ u8 mUnk_1B4[4];
+    /* 1B8 */ VecFx32 mKnockback;
+    /* 1C4 */ u8 mUnk_1C4[4];
     /* 1C8 */ VecFx32 mOffset;
     /* 1D4 */ u8 mUnk_1D4[0x118];
     /* 2EC */ fx32 mGroundHeight;
@@ -50,7 +52,9 @@ public:
             u32 mUnk_06 : 1;
             u32 mUnk_07 : 7;
             u32 mFixMotion : 1;
-            u32 : 3;
+            u32 : 1;
+            u32 mUnk_16 : 1;
+            u32 : 1;
             u32 mUnk_18 : 1;
         } mBits;
     };

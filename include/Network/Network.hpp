@@ -587,6 +587,18 @@ public:
     static void SetInstances(LocalWireless *local, WifiConnection *wifi, Multiplayer *multiplayer);
     static void ClearInstances();
     static Multiplayer *GetInstance();
+
+    static bool IsActive() {
+        bool active = false;
+        if (GetInstance()) {
+            active = true;
+            if (GetInstance()->mMode != 1 && GetInstance()->mMode != 2) {
+                active = false;
+            }
+        }
+        return active;
+    }
+
     void func_02080458(s32 mode);
     void Update();
     void CheckLocalError();

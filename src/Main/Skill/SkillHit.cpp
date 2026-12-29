@@ -38,7 +38,7 @@ void SkillHit::Update() {
     --mTimer;
     cCharacter *target = data_020ddb08->GetCharacter(mTarget);
     if (!target || !target->mStats.GetHp()) {
-        mSkill->mUnk_25C = 0;
+        mSkill->mPauseTimer = 0;
         Stop();
         return;
     }
@@ -51,7 +51,7 @@ void SkillHit::Update() {
         --mRemaining;
         mTimer = mInterval;
         if (!mRemaining) {
-            mSkill->mUnk_25C = 0;
+            mSkill->mPauseTimer = 0;
             Stop();
         }
     }

@@ -18,17 +18,6 @@
 
 #pragma thumb on
 
-static inline bool InMultiplayer() {
-    bool active = false;
-    if (Multiplayer::GetInstance()) {
-        active = true;
-        if (Multiplayer::GetInstance()->mMode != 1 && Multiplayer::GetInstance()->mMode != 2) {
-            active = false;
-        }
-    }
-    return active;
-}
-
 SkillEffect::~SkillEffect() {}
 
 cSkillObject::cSkillObject() {
@@ -57,15 +46,15 @@ void cSkillObject::Reset() {
     for (u8 i = 0; i < 8; i++) {
         mEffectIds[i] = 0xFF;
     }
-    mState    = 0;
-    mDuration = 0;
-    mUnk_25C  = 0;
-    mUnk_25E  = 0;
-    mUnk_260  = 0;
-    mUnk_264  = 3;
-    mUnk_268  = 0;
-    mUnk_269  = 0;
-    mUnk_26A  = 0;
+    mState         = 0;
+    mDuration      = 0;
+    mPauseTimer    = 0;
+    mUnk_25E       = 0;
+    mConditionRate = 0;
+    mUnk_264       = 3;
+    mUnk_268       = 0;
+    mUnk_269       = 0;
+    mUnk_26A       = 0;
     mMoveStep.Set(0, 0, 0);
     mMoveFrames = 0;
     mAttackId   = 0xFF;
@@ -99,7 +88,7 @@ void cSkillObject::UpdateTargeting() {
             }
             mTargetType = 1;
             u8 sequence = 0;
-            if (InMultiplayer()) {
+            if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
                 multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mCharge);
             }
@@ -109,7 +98,7 @@ void cSkillObject::UpdateTargeting() {
         case 2: {
             mTargetType = 1;
             u8 sequence = 0;
-            if (InMultiplayer()) {
+            if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
                 multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mTapCount);
             }
@@ -119,7 +108,7 @@ void cSkillObject::UpdateTargeting() {
         case 3: {
             mTargetType = 0;
             u8 sequence = 0;
-            if (InMultiplayer()) {
+            if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
                 multi->func_02081008(mCaster, mSkillId, mLevel, mTier, mPositions[0], mCharge);
             }
@@ -130,7 +119,7 @@ void cSkillObject::UpdateTargeting() {
         case 4: {
             mTargetType = 0;
             u8 sequence = 0;
-            if (InMultiplayer()) {
+            if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
                 multi->func_0208120c(mCaster, mSkillId, mLevel, mTier, mPositions[0], mPositions[1], mPositions[2]);
             }
@@ -141,7 +130,7 @@ void cSkillObject::UpdateTargeting() {
         case 5: {
             mTargetType = 0;
             u8 sequence = 0;
-            if (InMultiplayer()) {
+            if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
                 multi->func_020810e8(mCaster, mSkillId, mLevel, mTier, mPointCount, mPositions);
             }
@@ -153,7 +142,7 @@ void cSkillObject::UpdateTargeting() {
             fx32 radius = FX_MulInline(mRadius, FX32_CONST(1000)) & 0x7FFFF000;
             mTargetType = 0;
             u8 sequence = 0;
-            if (InMultiplayer()) {
+            if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
                 multi->func_020812e0(mCaster, mSkillId, mLevel, mTier, mPositions[0], radius);
             }
@@ -467,12 +456,12 @@ void cSkillObject::Stop() {
     mImpact.Reset();
 }
 
-void cSkillObject::ApplyImpact(s32 target, s32 attack, bool flag) {
+void cSkillObject::ApplyImpact(s16 target, s16 attack, bool flag) {
     mImpact.Apply(target, attack, flag);
 }
 
-void cSkillObject::func_02097c10(s32 arg) {
-    mImpact.func_0209c4fc(arg);
+bool cSkillObject::CanHit(s32 target) {
+    return mImpact.CanHit(target);
 }
 
 bool cSkillObject::WaitForAction() {
@@ -485,7 +474,7 @@ bool cSkillObject::WaitForAction() {
     if (!Network::GetInstance()->func_0207cd3c(mCaster, &offset, &type, &flag)) {
         return true;
     }
-    if (InMultiplayer()) {
+    if (Multiplayer::IsActive()) {
         u8 sequence = Network::GetInstance()->func_0207e500(offset);
         Multiplayer::GetInstance()->RecordAction((u8) mCaster, sequence);
     }
@@ -672,7 +661,7 @@ bool cSkillObject::func_020981b0() {
     if (mSkillId == 34) {
         UpdateCameraShake();
     }
-    if (!mUnk_25C) {
+    if (!mPauseTimer) {
         mDuration -= FX32_ONE;
     }
     return true;
@@ -959,8 +948,8 @@ void cSkillObject::func_02098c6c() {
     u16 direction          = character->mDirection;
     AttackManager *manager = AttackManager::GetInstance();
     cAttack *attack        = manager->CreateAttack(data, character->GetPosition(), direction, false, 0);
-    attack->mUnk_50        = character->GetId();
-    attack->mUnk_54        = mIndex;
+    attack->mSource        = character->GetId();
+    attack->mSkillIndex    = mIndex;
     mUnk_25E *= 2;
 }
 

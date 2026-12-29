@@ -36,8 +36,8 @@ public:
     void Update();
     void Draw();
     void UpdateHits();
-    void func_02099880(s32 index, s32 target, s32 attack, bool flag);
-    void func_020998a0(s32 index, s32 arg);
+    void ApplyImpact(s32 index, s16 target, s16 attack, bool flag);
+    bool CanHit(s32 index, s32 target);
     void func_020998b4();
     s32 StartSkill(s16 skillId, u8 level, s16 caster);
     s32 StartSkill(s16 skillId, u8 level, s16 caster, s16 target, const cVecFx32 &position);
