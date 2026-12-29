@@ -674,6 +674,8 @@ void cField::ApplySceneSettings(bool initialize) {
 }
 
 void cField::UpdateTimers(bool multiplayer) {
+    u32 j;
+    u16 id;
     Network *network = Network::GetInstance();
     if (CAdvManager::GetInstance()->mScript->IsRunning()) {
         return;
@@ -698,18 +700,18 @@ void cField::UpdateTimers(bool multiplayer) {
             multi->StartTimer(0);
         }
         if (!multi->IsTimerActive(0)) {
-            for (u32 i = 0; i < 3; ++i) {
-                if (i == GetLocalId()) {
+            for (j = 0; j < 3; ++j) {
+                if (j == GetLocalId()) {
                     continue;
                 }
-                u32 packet = network->FindPacket(i, 44, NULL);
+                u32 packet = network->FindPacket(j, 44, NULL);
                 if (packet) {
                     multi->SetTimer(0, network->func_0207ecc0(packet));
                 }
             }
         }
         if (multi->IsTimerActive(0)) {
-            u16 id = GetLocalId();
+            id = GetLocalId();
             network->func_0207ec80(id, multi->GetTimeLeft(0));
             if (multi->CheckTimeout(0)) {
                 CAdvManager::GetInstance()->mScript->Start("/script/event/multi_gameover.lbn");
