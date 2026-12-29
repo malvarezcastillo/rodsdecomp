@@ -249,22 +249,112 @@ public:
 
 class LocalWireless {
 public:
-    /* 00 */ u8 mUnk_00[0x3C];
+    enum Request {
+        InitRequest               = 1,
+        ResetRequest              = 2,
+        MeasureRequest            = 4,
+        SetParentRequest          = 8,
+        StartParentRequest        = 0x10,
+        StartMPRequest            = 0x20,
+        GameInfoRequest           = 0x40,
+        EntryRequest              = 0x80,
+        DisconnectChildrenRequest = 0x100,
+        EndMPRequest              = 0x200,
+        EndParentRequest          = 0x400,
+        ScanRequest               = 0x800,
+        EndScanRequest            = 0x1000,
+        ConnectRequest            = 0x2000,
+        DisconnectRequest         = 0x4000,
+        EndRequest                = 0x8000
+    };
+
+    /* 00 */ bool mUnk_00;
+    /* 01 */ bool mClosing;
+    /* 04 */ s32 mMode;
+    /* 08 */ s32 mState;
+    /* 0C */ u32 mPending;
+    /* 10 */ bool mStopRequested;
+    /* 12 */ u16 mTgid;
+    /* 14 */ bool mParent;
+    /* 15 */ u8 mChannel;
+    /* 16 */ u8 mEntry;
+    /* 17 */ bool mUnk_17;
+    /* 18 */ u16 mChannels;
+    /* 1A */ u8 mBusyRatio;
+    /* 1B */ u8 mScanTimeout[3];
+    /* 1E */ u16 mFound;
+    /* 20 */ u8 mParentIndex;
+    /* 21 */ u8 mSsid[WM_SIZE_CHILD_SSID];
+    /* 3A */ u16 mAid;
     /* 3C */ u16 mCharacter;
-    /* 3E */ u8 mUnk_3E[6];
+    /* 3E */ u16 mAidBitmap;
+    /* 40 */ bool mReceived;
     /* 44 */ s32 mUnk_44;
     /* 48 */
 
     LocalWireless();
     ~LocalWireless();
-
+    static void SetInstance(LocalWireless *instance);
+    static void ClearInstance();
     static LocalWireless *GetInstance();
+    void Initialize();
+    void ResetChannels();
+    void MeasureChannel();
+    void SetParentParameters();
+    void StartParent();
+    void StartParentMP();
+    void StartParentSharing();
+    void SetGameInfo();
+    void SetEntry(bool enabled);
+    void EndParentSharing();
+    void DisconnectChildren();
+    void EndParentMP();
+    void EndParent();
+    void StartScan();
+    void ContinueScan();
+    void EndScan();
+    void StopScan();
+    void Connect();
+    void StartChildMP();
+    void StartChildSharing();
+    void CheckSharing();
+    void EndChildSharing();
+    void EndChildMP();
+    void Disconnect();
+    void ResetWireless();
+    void End();
+    void Shutdown();
+    void FreeBuffers();
+    void Clear();
+    bool SetMode(s32 mode);
+    bool IsMode(s32 mode) const;
+    bool SetState(s32 state);
+    s32 GetState() const;
+    bool IsState(s32 state) const;
+    void SetPending(u32 request, bool enabled);
+
+    bool func_020a403c(s32 arg);
     void func_020a462c(int value);
     void Reset();
     bool func_020a464c() const;
+    bool IsClosing() const;
     bool func_020a47c0() const;
     bool func_020a47d0() const;
+    u16 GetAidBitmap() const;
+    void AdvanceState(s32 state);
+    void ClearPending(u32 request);
+    void ClearAllPending();
+    void SelectChannel(u8 channel, u8 busyRatio);
+    void UpdateParentList(bool found, bool entry);
+    void UpdateChild(u16 aid, const u8 *mac, const u8 *ssid, bool connected);
+    void SetConnected(u16 aid, bool connected);
 };
+
+extern WMScanParam gScanParam;
+extern u16 gUserGameInfo[42];
+extern WMBssDesc gParents[3];
+extern WMDataSharingInfo gSharing;
+extern WMDataSet gDataSet;
 
 class WifiConnection {
 public:

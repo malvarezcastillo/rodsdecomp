@@ -3705,62 +3705,62 @@ _ZN7Network9GetSenderEt kind:function(thumb,size=0xc) addr:0x0207ed0c
 _ZN7Network13GetPacketTypeEt kind:function(thumb,size=0xa) addr:0x0207ed18
 _ZN13LocalWirelessC1Ev kind:function(arm,size=0xa0) addr:0x0207ed24
 _ZN13LocalWirelessD1Ev kind:function(arm,size=0x54) addr:0x0207edc4
-func_0207ee18 kind:function(arm,size=0x10) addr:0x0207ee18
-func_0207ee28 kind:function(arm,size=0x14) addr:0x0207ee28
+_ZN13LocalWireless11SetInstanceEPS_ kind:function(arm,size=0x10) addr:0x0207ee18
+_ZN13LocalWireless13ClearInstanceEv kind:function(arm,size=0x14) addr:0x0207ee28
 _ZN13LocalWireless11GetInstanceEv kind:function(arm,size=0x10) addr:0x0207ee3c
-func_0207ee4c kind:function(arm,size=0x5c) addr:0x0207ee4c
-func_0207eea8 kind:function(arm,size=0x90) addr:0x0207eea8
-func_0207ef38 kind:function(arm,size=0xdc) addr:0x0207ef38
-func_0207f014 kind:function(arm,size=0xd0) addr:0x0207f014
-func_0207f0e4 kind:function(arm,size=0x50) addr:0x0207f0e4
-func_0207f134 kind:function(arm,size=0x100) addr:0x0207f134
-func_0207f234 kind:function(arm,size=0x4c) addr:0x0207f234
-func_0207f280 kind:function(arm,size=0x84) addr:0x0207f280
-func_0207f304 kind:function(arm,size=0x28) addr:0x0207f304
-func_0207f32c kind:function(arm,size=0x14) addr:0x0207f32c
-func_0207f340 kind:function(arm,size=0x84) addr:0x0207f340
-func_0207f3c4 kind:function(arm,size=0x78) addr:0x0207f3c4
-func_0207f43c kind:function(arm,size=0x50) addr:0x0207f43c
-func_0207f48c kind:function(arm,size=0x13c) addr:0x0207f48c
-func_0207f5c8 kind:function(arm,size=0x170) addr:0x0207f5c8
-func_0207f738 kind:function(arm,size=0x68) addr:0x0207f738
-func_0207f7a0 kind:function(arm,size=0x40) addr:0x0207f7a0
-func_0207f7e0 kind:function(arm,size=0x74) addr:0x0207f7e0
-func_0207f854 kind:function(arm,size=0x100) addr:0x0207f854
-func_0207f954 kind:function(arm,size=0x4c) addr:0x0207f954
-func_0207f9a0 kind:function(arm,size=0x24) addr:0x0207f9a0
-func_0207f9c4 kind:function(arm,size=0x2c) addr:0x0207f9c4
-func_0207f9f0 kind:function(arm,size=0x50) addr:0x0207f9f0
-func_0207fa40 kind:function(arm,size=0x54) addr:0x0207fa40
-func_0207fa94 kind:function(arm,size=0x50) addr:0x0207fa94
-func_0207fae4 kind:function(arm,size=0x50) addr:0x0207fae4
-func_0207fb34 kind:function(arm,size=0x30) addr:0x0207fb34
-func_0207fb64 kind:function(arm,size=0x4c) addr:0x0207fb64
-func_0207fbb0 kind:function(arm,size=0x90) addr:0x0207fbb0
-func_0207fc40 kind:function(arm,size=0x1c) addr:0x0207fc40
-func_0207fc5c kind:function(arm,size=0x14) addr:0x0207fc5c
-func_0207fc70 kind:function(arm,size=0x1c) addr:0x0207fc70
-func_0207fc8c kind:function(arm,size=0x8) addr:0x0207fc8c
-func_0207fc94 kind:function(arm,size=0x14) addr:0x0207fc94
-func_0207fca8 kind:function(arm,size=0x1c) addr:0x0207fca8
-func_0207fcc4 kind:function(arm,size=0x2c) addr:0x0207fcc4
-func_0207fcf0 kind:function(arm,size=0x2c) addr:0x0207fcf0
-func_0207fd1c kind:function(arm,size=0x3c) addr:0x0207fd1c
-func_0207fd58 kind:function(arm,size=0x2c) addr:0x0207fd58
-func_0207fd84 kind:function(arm,size=0x100) addr:0x0207fd84
-func_0207fe84 kind:function(arm,size=0x50) addr:0x0207fe84
-func_0207fed4 kind:function(arm,size=0x2c) addr:0x0207fed4
-func_0207ff00 kind:function(arm,size=0x20) addr:0x0207ff00
-func_0207ff20 kind:function(arm,size=0x2c) addr:0x0207ff20
-func_0207ff4c kind:function(arm,size=0x2c) addr:0x0207ff4c
-func_0207ff78 kind:function(arm,size=0x2c) addr:0x0207ff78
-func_0207ffa4 kind:function(arm,size=0x64) addr:0x0207ffa4
-func_02080008 kind:function(arm,size=0x2c) addr:0x02080008
-func_02080034 kind:function(arm,size=0x184) addr:0x02080034
-func_020801b8 kind:function(arm,size=0x50) addr:0x020801b8
-func_02080208 kind:function(arm,size=0x2c) addr:0x02080208
-func_02080234 kind:function(arm,size=0x2c) addr:0x02080234
-func_02080260 kind:function(arm,size=0x2c) addr:0x02080260
+_ZN13LocalWireless10InitializeEv kind:function(arm,size=0x5c) addr:0x0207ee4c
+_ZN13LocalWireless13ResetChannelsEv kind:function(arm,size=0x90) addr:0x0207eea8
+_ZN13LocalWireless14MeasureChannelEv kind:function(arm,size=0xdc) addr:0x0207ef38
+_ZN13LocalWireless19SetParentParametersEv kind:function(arm,size=0xd0) addr:0x0207f014
+_ZN13LocalWireless11StartParentEv kind:function(arm,size=0x50) addr:0x0207f0e4
+_ZN13LocalWireless13StartParentMPEv kind:function(arm,size=0x100) addr:0x0207f134
+_ZN13LocalWireless18StartParentSharingEv kind:function(arm,size=0x4c) addr:0x0207f234
+_ZN13LocalWireless11SetGameInfoEv kind:function(arm,size=0x84) addr:0x0207f280
+_ZN13LocalWireless8SetEntryEb kind:function(arm,size=0x28) addr:0x0207f304
+_ZN13LocalWireless16EndParentSharingEv kind:function(arm,size=0x14) addr:0x0207f32c
+_ZN13LocalWireless18DisconnectChildrenEv kind:function(arm,size=0x84) addr:0x0207f340
+_ZN13LocalWireless11EndParentMPEv kind:function(arm,size=0x78) addr:0x0207f3c4
+_ZN13LocalWireless9EndParentEv kind:function(arm,size=0x50) addr:0x0207f43c
+_ZN13LocalWireless9StartScanEv kind:function(arm,size=0x13c) addr:0x0207f48c
+_ZN13LocalWireless12ContinueScanEv kind:function(arm,size=0x170) addr:0x0207f5c8
+_ZN13LocalWireless7EndScanEv kind:function(arm,size=0x68) addr:0x0207f738
+_ZN13LocalWireless8StopScanEv kind:function(arm,size=0x40) addr:0x0207f7a0
+_ZN13LocalWireless7ConnectEv kind:function(arm,size=0x74) addr:0x0207f7e0
+_ZN13LocalWireless12StartChildMPEv kind:function(arm,size=0x100) addr:0x0207f854
+_ZN13LocalWireless17StartChildSharingEv kind:function(arm,size=0x4c) addr:0x0207f954
+_ZN13LocalWireless12CheckSharingEv kind:function(arm,size=0x24) addr:0x0207f9a0
+_ZN13LocalWireless15EndChildSharingEv kind:function(arm,size=0x2c) addr:0x0207f9c4
+_ZN13LocalWireless10EndChildMPEv kind:function(arm,size=0x50) addr:0x0207f9f0
+_ZN13LocalWireless10DisconnectEv kind:function(arm,size=0x54) addr:0x0207fa40
+_ZN13LocalWireless13ResetWirelessEv kind:function(arm,size=0x50) addr:0x0207fa94
+_ZN13LocalWireless3EndEv kind:function(arm,size=0x50) addr:0x0207fae4
+_ZN13LocalWireless8ShutdownEv kind:function(arm,size=0x30) addr:0x0207fb34
+_ZN13LocalWireless11FreeBuffersEv kind:function(arm,size=0x4c) addr:0x0207fb64
+_ZN13LocalWireless5ClearEv kind:function(arm,size=0x90) addr:0x0207fbb0
+_ZN13LocalWireless7SetModeEi kind:function(arm,size=0x1c) addr:0x0207fc40
+_ZNK13LocalWireless6IsModeEi kind:function(arm,size=0x14) addr:0x0207fc5c
+_ZN13LocalWireless8SetStateEi kind:function(arm,size=0x1c) addr:0x0207fc70
+_ZNK13LocalWireless8GetStateEv kind:function(arm,size=0x8) addr:0x0207fc8c
+_ZNK13LocalWireless7IsStateEi kind:function(arm,size=0x14) addr:0x0207fc94
+_ZN13LocalWireless10SetPendingEjb kind:function(arm,size=0x1c) addr:0x0207fca8
+_Z6OnInitPv kind:function(arm,size=0x2c) addr:0x0207fcc4 local
+_Z7OnResetPv kind:function(arm,size=0x2c) addr:0x0207fcf0 local
+_Z9OnMeasurePv kind:function(arm,size=0x3c) addr:0x0207fd1c local
+_Z11OnSetParentPv kind:function(arm,size=0x2c) addr:0x0207fd58 local
+_Z13OnStartParentPv kind:function(arm,size=0x100) addr:0x0207fd84 local
+_Z15OnStartParentMPPv kind:function(arm,size=0x50) addr:0x0207fe84 local
+_Z10OnGameInfoPv kind:function(arm,size=0x2c) addr:0x0207fed4 local
+_Z7OnEntryPv kind:function(arm,size=0x20) addr:0x0207ff00 local
+_Z20OnDisconnectChildrenPv kind:function(arm,size=0x2c) addr:0x0207ff20 local
+_Z13OnEndParentMPPv kind:function(arm,size=0x2c) addr:0x0207ff4c local
+_Z11OnEndParentPv kind:function(arm,size=0x2c) addr:0x0207ff78 local
+_Z6OnScanPv kind:function(arm,size=0x64) addr:0x0207ffa4 local
+_Z9OnEndScanPv kind:function(arm,size=0x2c) addr:0x02080008 local
+_Z9OnConnectPv kind:function(arm,size=0x184) addr:0x02080034 local
+_Z14OnStartChildMPPv kind:function(arm,size=0x50) addr:0x020801b8 local
+_Z12OnEndChildMPPv kind:function(arm,size=0x2c) addr:0x02080208 local
+_Z12OnDisconnectPv kind:function(arm,size=0x2c) addr:0x02080234 local
+_Z5OnEndPv kind:function(arm,size=0x2c) addr:0x02080260 local
 _ZN11MultiplayerC1Ev kind:function(arm,size=0xd8) addr:0x0208028c
 func_02080364 kind:function(arm,size=0x3c) addr:0x02080364
 func_020803a0 kind:function(arm,size=0x28) addr:0x020803a0
@@ -4954,7 +4954,7 @@ _ZN10cSkillInfo13func_020a3e18Ev kind:function(thumb,size=0x2) addr:0x020a3e18
 _ZN10cSkillInfo17CheckRequirementsEiP11cChrAbilityi kind:function(thumb,size=0x120) addr:0x020a3e1c
 func_020a3f3c kind:function(arm,size=0x68) addr:0x020a3f3c
 func_020a3fa4 kind:function(arm,size=0x98) addr:0x020a3fa4
-func_020a403c kind:function(arm,size=0x298) addr:0x020a403c
+_ZN13LocalWireless13func_020a403cEi kind:function(arm,size=0x298) addr:0x020a403c
 func_020a42d4 kind:function(arm,size=0x7c) addr:0x020a42d4
 func_020a4350 kind:function(arm,size=0x84) addr:0x020a4350
 func_020a43d4 kind:function(arm,size=0x8) addr:0x020a43d4
@@ -4964,7 +4964,7 @@ _ZN13LocalWireless13func_020a462cEi kind:function(arm,size=0x8) addr:0x020a462c
 func_020a4634 kind:function(arm,size=0x8) addr:0x020a4634
 _ZN13LocalWireless5ResetEv kind:function(arm,size=0x10) addr:0x020a463c
 _ZNK13LocalWireless13func_020a464cEv kind:function(arm,size=0x98) addr:0x020a464c
-func_020a46e4 kind:function(arm,size=0x8) addr:0x020a46e4
+_ZNK13LocalWireless9IsClosingEv kind:function(arm,size=0x8) addr:0x020a46e4
 func_020a46ec kind:function(arm,size=0x98) addr:0x020a46ec
 func_020a4784 kind:function(arm,size=0x3c) addr:0x020a4784
 _ZNK13LocalWireless13func_020a47c0Ev kind:function(arm,size=0x10) addr:0x020a47c0
@@ -4972,20 +4972,20 @@ _ZNK13LocalWireless13func_020a47d0Ev kind:function(arm,size=0x10) addr:0x020a47d
 func_020a47e0 kind:function(arm,size=0x1c) addr:0x020a47e0
 func_020a47fc kind:function(arm,size=0x14) addr:0x020a47fc
 func_020a4810 kind:function(arm,size=0x8) addr:0x020a4810
-func_020a4818 kind:function(arm,size=0x8) addr:0x020a4818
+_ZNK13LocalWireless12GetAidBitmapEv kind:function(arm,size=0x8) addr:0x020a4818
 func_020a4820 kind:function(arm,size=0x1c) addr:0x020a4820
 func_020a483c kind:function(arm,size=0xc) addr:0x020a483c
 func_020a4848 kind:function(arm,size=0x14) addr:0x020a4848
 func_020a485c kind:function(arm,size=0x14) addr:0x020a485c
 func_020a4870 kind:function(arm,size=0x20) addr:0x020a4870
 func_020a4890 kind:function(arm,size=0x1c) addr:0x020a4890
-func_020a48ac kind:function(arm,size=0x14c) addr:0x020a48ac
-func_020a49f8 kind:function(arm,size=0x14) addr:0x020a49f8
-func_020a4a0c kind:function(arm,size=0x14) addr:0x020a4a0c
-func_020a4a20 kind:function(arm,size=0x14) addr:0x020a4a20
-func_020a4a34 kind:function(arm,size=0x234) addr:0x020a4a34
-func_020a4c68 kind:function(arm,size=0x168) addr:0x020a4c68
-func_020a4dd0 kind:function(arm,size=0x38) addr:0x020a4dd0
+_ZN13LocalWireless12AdvanceStateEi kind:function(arm,size=0x14c) addr:0x020a48ac
+_ZN13LocalWireless12ClearPendingEj kind:function(arm,size=0x14) addr:0x020a49f8
+_ZN13LocalWireless15ClearAllPendingEv kind:function(arm,size=0x14) addr:0x020a4a0c
+_ZN13LocalWireless13SelectChannelEhh kind:function(arm,size=0x14) addr:0x020a4a20
+_ZN13LocalWireless16UpdateParentListEbb kind:function(arm,size=0x234) addr:0x020a4a34
+_ZN13LocalWireless11UpdateChildEtPKhS1_b kind:function(arm,size=0x168) addr:0x020a4c68
+_ZN13LocalWireless12SetConnectedEtb kind:function(arm,size=0x38) addr:0x020a4dd0
 _ZN14WifiConnectionC1Ev kind:function(arm,size=0xe4) addr:0x020a4e08
 _ZN14WifiConnectionD1Ev kind:function(arm,size=0x4) addr:0x020a4eec
 func_020a4ef0 kind:function(arm,size=0x10) addr:0x020a4ef0
@@ -7614,17 +7614,17 @@ _ZN11SoundPlayer8sStreamsE kind:bss addr:0x020ddca4 local
 _ZN11SoundPlayer8sArchiveE kind:bss addr:0x020ddce4 local
 _ZN11SoundPlayer11sHeapBufferE kind:bss addr:0x020ddd78 local
 sNetwork kind:bss addr:0x02149578 local
-data_0214957c kind:bss addr:0x0214957c local
-data_02149580 kind:bss addr:0x02149580
-data_021495a0 kind:bss addr:0x021495a0
-data_021495c0 kind:bss addr:0x021495c0
-data_02149600 kind:bss addr:0x02149600
-data_02149660 kind:bss addr:0x02149660
-data_02149720 kind:bss addr:0x02149720
-data_02149960 kind:bss addr:0x02149960
-data_0214a080 kind:bss addr:0x0214a080
-data_0214a180 kind:bss addr:0x0214a180
-data_0214b080 kind:bss addr:0x0214b080
+sReceive kind:bss addr:0x02149580 local
+sInstance kind:bss addr:0x02149584 local
+sSend kind:bss addr:0x02149588 local
+gScanParam kind:bss addr:0x021495a0
+sParent kind:bss addr:0x021495c0 local
+gUserGameInfo kind:bss addr:0x02149600
+sScanResult kind:bss addr:0x02149660 local
+gParents kind:bss addr:0x02149720
+gSharing kind:bss addr:0x02149960
+sWork kind:bss addr:0x0214a180 local
+gDataSet kind:bss addr:0x0214b080
 data_0214b280 kind:bss addr:0x0214b280
 malloc_corruption_error_count kind:bss addr:0x0214b284
 _gm_ kind:bss addr:0x0214b2a0 local
