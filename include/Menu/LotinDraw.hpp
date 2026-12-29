@@ -138,7 +138,7 @@ namespace MultiMenu {
                 menu.DrawMessage(menu.mText, 32, 0, &names->mMenuMessage, false, 33, 43 + row * 24, 0, 0);
                 s32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
                 if (slots) {
-                    u16 sequence = data_020c4cc0[slots - 1][0];
+                    s32 sequence = data_020c4cc0[slots - 1][0];
                     DrawMainCell(&menu.mCells, &menu.mAnimations, 214, 40 + row * 24, menu.mObjChars, menu.mObjPalette, 1,
                                  sequence, 0);
                 }
