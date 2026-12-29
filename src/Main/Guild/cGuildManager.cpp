@@ -212,7 +212,7 @@ void cGuildManager::StartQuestClearDemo() {
     sprintf(path, "%s", quest.mFile);
     CAdvScript *script = CAdvManager::GetInstance()->mScript;
     strcpy(script->mFile, path);
-    script->mState = 10;
+    script->mState = CAdvScript::CHANGE_SCRIPT;
 }
 
 void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
