@@ -24,11 +24,9 @@ main	0x02005024	0x02005ca4	NitroSDK/gx	gx_load2d
 main	0x02005ca4	0x02006118	NitroSDK/gx	gx_load3d
 main	0x02006118	0x02006184	NitroSDK/gx	gxasm
 main	0x02006184	0x020061f8	NitroSDK/os	os_irqHandler
-main	0x020061f8	0x020061fc	NitroSDK/os	?
-main	0x020061fc	0x02006304	NitroSDK/os	os_irqTable
+main	0x020061f8	0x02006304	NitroSDK/os	os_irqTable
 main	0x02006304	0x020065ac	NitroSDK/os	os_interrupt
-main	0x020065ac	0x020068b0	NitroSDK/os	os_spinLock
-main	0x020068b0	0x02006960	NitroSDK/os	?
+main	0x020065ac	0x02006960	NitroSDK/os	os_spinLock
 main	0x02006960	0x020069d4	NitroSDK/os	os_printf
 main	0x020069d4	0x02007508	NitroSDK/os	os_thread
 main	0x02007508	0x0200761c	NitroSDK/os	os_context
@@ -37,8 +35,7 @@ main	0x0200763c	0x020078b4	NitroSDK/os	os_message
 main	0x020078b4	0x02007aa4	NitroSDK/os	os_mutex
 main	0x02007aa4	0x02007ba0	NitroSDK/os	os_cache
 main	0x02007ba0	0x02007c08	NitroSDK/os	os_init
-main	0x02007c08	0x02007f54	NitroSDK/os	os_arena
-main	0x02007f54	0x02007f68	NitroSDK/os	?
+main	0x02007c08	0x02007f68	NitroSDK/os	os_arena
 main	0x02007f68	0x020081c4	NitroSDK/os	os_alloc
 main	0x020081c4	0x020081d8	NitroSDK/os	os_tcm
 main	0x020081d8	0x020081f8	NitroSDK/os	os_protectionUnit
@@ -49,8 +46,7 @@ main	0x0200844c	0x020085ec	NitroSDK/os	os_tick
 main	0x020085ec	0x020089f8	NitroSDK/os	os_alarm
 main	0x020089f8	0x02008a40	NitroSDK/os	os_valarm
 main	0x02008a40	0x02008aec	NitroSDK/os	os_system
-main	0x02008aec	0x02008ba0	NitroSDK/os	os_reset
-main	0x02008ba0	0x02008c5c	NitroSDK/os	?
+main	0x02008aec	0x02008c5c	NitroSDK/os	os_reset
 main	0x02008c5c	0x02008cfc	NitroSDK/os	os_ownerInfo
 main	0x02008cfc	0x02008dc0	NitroSDK/os	os_vramExclusive
 main	0x02008dc0	0x02008e90	NitroSDK/os	os_entropy
@@ -83,7 +79,7 @@ main	0x0200da34	0x0200e060	NitroSDK/fs	fs_overlay
 main	0x0200e060	0x0200e5d4	NitroSDK/dgt	hash1
 main	0x0200e5d4	0x0200ea08	NitroSDK/dgt	hash2
 main	0x0200ea08	0x0200ebc0	NitroSDK/dgt	hmac
-main	0x0200ebd4	0x0200ee54	NitroSDK/dgt	sha1s-arm4cw
+main	0x0200ebc0	0x0200ee54	NitroSDK/dgt	sha1s-arm4cw
 main	0x0200ee54	0x0200eed0	NitroSDK/cp	cp_context
 main	0x0200eed0	0x0200f964	NitroSDK/spi	tp
 main	0x0200f964	0x0201085c	NitroSDK/spi	pm
@@ -117,10 +113,8 @@ main	0x0201a860	0x0201abb8	NitroSDK/ctrdg	ctrdg_proc
 main	0x0201abb8	0x0201ad48	NitroSDK/ctrdg	ctrdg_task
 main	0x0201ad48	0x0201ad8c	NitroSDK/math	math
 main	0x0201ad8c	0x0201af80	NitroSDK/math	crc
-main	0x0201af80	0x0201b03c	NitroSDK/std	string
-main	0x0201b03c	0x0201b068	NitroSDK/std	?
-main	0x0201b068	0x0201b090	MSL	MSL_Common_scanf
-main	0x0201b090	0x0201c180	NitroSDK/std	?
+main	0x0201af80	0x0201b090	NitroSDK/std	std_string
+main	0x0201b090	0x0201c180	NitroSDK/std	std_sprintf
 main	0x0201c3b8	0x0201c550	MSL	MSL_ARM_abort_exit
 main	0x0201c550	0x0201c568	MSL	MSL_ARM_math
 main	0x0201c568	0x0201c594	MSL	MSL_C_alloc

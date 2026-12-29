@@ -18,7 +18,7 @@ main	0x0200016e	function	SVC_WaitByLoop	NitroSDK/syscall:secure	high	BIOS stub: 
 main	0x020001e0	function	SVC_Div	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x9; donor name: pokeheartgold
 main	0x02000236	function	SVC_UncompressHuffmanFromDevice	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x13; donor name: pokeheartgold
 main	0x02000292	function	SVC_DivRem	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x9; donor name: pokeheartgold
-main	0x0200030a	function	IsMmemExpanded	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0xf; donor name: pokeheartgold
+main	0x0200030a	function	SVC_IsMmemExpanded	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0xf; donor name: pokeheartgold
 main	0x02000382	function	SVC_Sqrt	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0xd; donor name: pokeheartgold
 main	0x020003e6	function	SVC_Halt	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x6; donor name: pokeheartgold
 main	0x02000446	function	SVC_WaitVBlankIntr	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x5; donor name: pokeheartgold
@@ -234,6 +234,7 @@ main	0x02006118	function	GX_SendFifo48B	NitroSDK/gx:gxasm	high	unique masked mat
 main	0x0200613c	function	GX_SendFifo64B	NitroSDK/gx:gxasm	high	unique masked match of 28 fixed bytes; 1 matched caller(s); donor: pokeheartgold, pokeplatinum C
 main	0x02006158	function	GX_SendFifo128B	NitroSDK/gx:gxasm	high	unique masked match of 44 fixed bytes; 1 matched caller(s); donor: pokeplatinum C
 main	0x02006184	function	OS_WaitIrq	NitroSDK/os:os_irqHandler	high	unique masked match of 96 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
+main	0x020061f8	function	OS_IrqDummy	NitroSDK/os:os_irqTable	high	name from the ntrtwl NitroSDK source; compiled source matches
 main	0x020061fc	function	OSi_IrqCallback	NitroSDK/os:os_irqTable	high	unique masked match of 112 fixed bytes; 8 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02006284	function	OSi_IrqDma0	NitroSDK/os:os_irqTable	high	masked match (own-relocs) of 12 fixed bytes; donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02006294	function	OSi_IrqDma1	NitroSDK/os:os_irqTable	high	masked match (own-relocs) of 12 fixed bytes; donor: pmd-sky, pokediamond C, pokeheartgold
@@ -346,6 +347,7 @@ main	0x02007da0	function	OS_GetInitArenaHi	NitroSDK/os:os_arena	high	unique mask
 main	0x02007e84	function	OS_GetInitArenaLo	NitroSDK/os:os_arena	high	unique masked match of 144 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02007f2c	function	OS_SetArenaHi	NitroSDK/os:os_arena	high	unique masked match of 20 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02007f40	function	OS_SetArenaLo	NitroSDK/os:os_arena	high	unique masked match of 20 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
+main	0x02007f54	function	OS_DisableMainExArena	NitroSDK/os:os_arena	high	name from the ntrtwl NitroSDK source; compiled source matches
 main	0x02007f68	function	DLAddFront	NitroSDK/os:os_alloc	high	unique masked match of 28 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
 main	0x02007f84	function	DLExtract	NitroSDK/os:os_alloc	high	unique masked match of 40 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02007fac	function	DLInsert	NitroSDK/os:os_alloc	high	unique masked match of 168 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
@@ -390,6 +392,7 @@ main	0x02008ad0	function	OS_WaitVBlankIntr	NitroSDK/os:os_system	high	unique mas
 main	0x02008aec	function	OS_InitReset	NitroSDK/os:os_reset	high	unique masked match of 64 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02008b40	function	OSi_CommonCallback	NitroSDK/os:os_reset	high	unique masked match of 44 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold; local
 main	0x02008b74	function	OSi_SendToPxi	NitroSDK/os:os_reset	high	unique masked match of 40 fixed bytes; donor: pmd-sky, pokediamond C, pokeheartgold; local
+main	0x02008ba0	function	OS_ResetSystem	NitroSDK/os:os_reset	high	name from the ntrtwl NitroSDK source; compiled source matches
 main	0x02008c5c	function	OS_GetMacAddress	NitroSDK/os:os_ownerInfo	high	unique masked match of 24 fixed bytes; 12 matched caller(s); donor: pokediamond C, pokeheartgold
 main	0x02008c78	function	OS_GetOwnerInfo	NitroSDK/os:os_ownerInfo	high	unique masked match of 124 fixed bytes; 4 matched caller(s); donor: pokeheartgold
 main	0x02008cfc	function	OsCountZeroBits	NitroSDK/os:os_vramExclusive	high	masked match (reloc) of 8 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold; local
@@ -885,18 +888,18 @@ main	0x0201aec8	function	MATHi_CRC32UpdateRev	NitroSDK/math:crc	high	unique mask
 main	0x0201af04	function	MATH_CalcCRC8	NitroSDK/math:crc	high	unique masked match of 36 fixed bytes; donor: pmd-sky, pokediamond C, pokeheartgold, pokeplatinum C
 main	0x0201af2c	function	MATH_CalcCRC16	NitroSDK/math:crc	high	unique masked match of 36 fixed bytes; 4 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold, pokeplatinum C
 main	0x0201af54	function	MATH_CalcCRC32	NitroSDK/math:crc	high	unique masked match of 40 fixed bytes; 4 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold, pokeplatinum C
-main	0x0201af80	function	STD_CopyString	NitroSDK/std:string	high	unique masked match of 52 fixed bytes; directly before STD_CopyLString; donor: khdays-decomp, kh-recoded-decomp
-main	0x0201afb4	function	STD_CopyLString	NitroSDK/std	high	unique masked match of 92 fixed bytes; 1 matched caller(s); donor: pokeheartgold
-main	0x0201b014	function	STD_GetStringLength	NitroSDK/std:string	high	unique masked match of 40 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
-main	0x0201b03c	function	STD_CompareString	NitroSDK/std	high	unique masked match of 44 fixed bytes; donor: pokeheartgold
-main	0x0201b068	function	sscanf	MSL:MSL_Common_scanf	high	masked match (reloc) of 36 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold
-main	0x0201b090	function	Stdi_IsSpace	NitroSDK/std	medium	unique masked match of 40 fixed bytes; 1 matched caller(s); donor: pmd-sky; name known only from pmd-sky
-main	0x0201b0b8	function	Stdi_FillBitset	NitroSDK/std	medium	unique masked match of 84 fixed bytes; 1 matched caller(s); donor: pmd-sky; name known only from pmd-sky
-main	0x0201b10c	function	Std_TvsScanf	NitroSDK/std	medium	unique masked match of 1772 fixed bytes; donor: pmd-sky; name known only from pmd-sky
-main	0x0201b828	function	string_put_char	NitroSDK/std	high	unique masked match of 48 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
-main	0x0201b858	function	string_fill_char	NitroSDK/std	high	unique masked match of 84 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
-main	0x0201b8ac	function	string_put_string	NitroSDK/std	high	unique masked match of 88 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
-main	0x0201b904	function	STD_TVSNPrintf	NitroSDK/std	high	unique masked match of 2096 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokeheartgold
+main	0x0201af80	function	STD_CopyString	NitroSDK/std:std_string	high	unique masked match of 52 fixed bytes; directly before STD_CopyLString; donor: khdays-decomp, kh-recoded-decomp
+main	0x0201afb4	function	STD_CopyLString	NitroSDK/std:std_string	high	unique masked match of 92 fixed bytes; 1 matched caller(s); donor: pokeheartgold
+main	0x0201b014	function	STD_GetStringLength	NitroSDK/std:std_string	high	unique masked match of 40 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
+main	0x0201b03c	function	STD_CompareString	NitroSDK/std:std_string	high	unique masked match of 44 fixed bytes; donor: pokeheartgold
+main	0x0201b068	function	STD_TSScanf	NitroSDK/std:std_string	high	masked match (reloc) of 36 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold; name from the SDK header nitro/std/string.h; compiled source matches; alt name: sscanf
+main	0x0201b090	function	STDi_IsSpace	NitroSDK/std:std_sprintf	high	unique masked match of 40 fixed bytes; 1 matched caller(s); donor: pmd-sky; compiled source matches; alt name: Stdi_IsSpace
+main	0x0201b0b8	function	STDi_FillBitset	NitroSDK/std:std_sprintf	high	unique masked match of 84 fixed bytes; 1 matched caller(s); donor: pmd-sky; compiled source matches; alt name: Stdi_FillBitset
+main	0x0201b10c	function	STD_TVSScanf	NitroSDK/std:std_sprintf	high	unique masked match of 1772 fixed bytes; donor: pmd-sky; name from the SDK header nitro/std/string.h; compiled source matches; alt name: Std_TvsScanf
+main	0x0201b828	function	string_put_char	NitroSDK/std:std_sprintf	high	unique masked match of 48 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
+main	0x0201b858	function	string_fill_char	NitroSDK/std:std_sprintf	high	unique masked match of 84 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
+main	0x0201b8ac	function	string_put_string	NitroSDK/std:std_sprintf	high	unique masked match of 88 fixed bytes; 1 matched caller(s); donor: pokediamond C, pokeheartgold
+main	0x0201b904	function	STD_TVSNPrintf	NitroSDK/std:std_sprintf	high	unique masked match of 2096 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokeheartgold
 main	0x0201c3b8	function	abort	MSL:MSL_ARM_abort_exit	high	unique masked match of 24 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x0201c3dc	function	exit	MSL:MSL_ARM_abort_exit	high	unique masked match of 64 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x0201c428	function	__exit	MSL:MSL_ARM_abort_exit	high	unique masked match of 252 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold

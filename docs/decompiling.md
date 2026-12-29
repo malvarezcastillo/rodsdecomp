@@ -6,6 +6,7 @@
 - [ARM and Thumb](#arm-and-thumb)
 - [Classes](#classes)
 - [Static initializers](#static-initializers)
+- [Order of data](#order-of-data)
 - [Useful commands](#useful-commands)
 
 ## Add a source file
@@ -53,6 +54,16 @@ See [classes.md](classes.md) for the class hierarchy. `tools/vtable_sym.py` is n
 ## Static initializers
 
 The compiler generates the functions in `.init` to construct global objects and register their destructors. To get one, define a global variable whose class has a constructor. The game has just one, `0x020ae23c` in the main module.
+
+## Order of data
+
+The compiler sorts the static data of a file by size, so its order in the ROM is not the order in the source. This rule predicts it for the files checked so far:
+
+1. List the variables in the order of their declarations. The strings in an initializer come before the variable. The hidden constants that initialize local structures and arrays are also in the list, but strings used directly in a function are not.
+2. Reverse the list and sort it by size, smallest first, with the heap sort of the Metrowerks C library. Heap sort changes the order of elements with the same size.
+3. Variables that a function addresses together form one section, placed where its first variable is.
+
+If variables of the same size are in the wrong order, change the order of their declarations. A missing variable, for example one that only an unused function needs, also changes the result. `hash2.c` in NitroSDK has such a case.
 
 ## Useful commands
 

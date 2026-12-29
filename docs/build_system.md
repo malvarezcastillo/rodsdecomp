@@ -40,6 +40,8 @@ The files under `libs/Nitro*` keep the names and the layout of Nintendo's librar
 - dsd looks for the symbols `Entry`, `BuildInfo` and `AutoloadCallback`. `nitro/init/crt0.h` maps the SDK's names to them.
 - `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script. `LCF_SYMBOLS` in `tools/configure.py` defines the symbols for the stacks and the memory arenas, which dsd doesn't have.
 - dsd links uninitialized DTCM variables from the section `.dtcm` of a source file of the main module, but it can't link initialized ones. The interrupt table (`OS_IRQTable`) is therefore in a file of its own, `os_irqTable_dtcm.c`, which belongs to the DTCM module.
+- `DGTi_hash2_arm4_small` in `sha1s-arm4cw.c` loads the constants in front of it with fixed offsets, so the linker sees no reference to them. `-force_active` in `ARM9_LD_FLAGS` keeps them.
+- The BIOS calls (`SVC_*`, `0x0200008c` to `0x020007a8`) stay in the original code. They are 18 stubs of two or three instructions with filler bytes between them that differ from game to game. Half of the stubs start at an address that isn't a multiple of 4, where the linker can't place compiled code.
 
 Files that contain no code from the ROM were left out.
 

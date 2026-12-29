@@ -82,9 +82,9 @@ The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntr
 | --- | --- |
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
-| NitroSDK | Mostly built from source. 895 of 912 functions identified. |
+| NitroSDK | Built from source, except the BIOS calls (`syscall`). 911 of 913 functions identified. |
 | NitroSystem | Built from source. 532 of 539 functions identified. |
-| Metrowerks C library and runtime | 154 of 183 functions identified |
+| Metrowerks C library and runtime | 153 of 182 functions identified |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
 | NitroDWC, without GameSpy | 357 of 1,624 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
 | NitroWiFi, CPS and SSL | Sockets (`soc`) and wireless connection (`wcm`) mostly built from source. 369 of 371 functions identified. |
