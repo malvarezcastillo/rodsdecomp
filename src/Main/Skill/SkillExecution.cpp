@@ -860,7 +860,7 @@ void SkillExecution::func_0209f4d8() {
     effect.Init();
     effect.mId        = data->GetTargetEffect();
     effect.mUnk_10    = FX32_CONST(0.5);
-    effect.mUnk_06[1] = caster->mDirection;
+    effect.mRotationY = caster->mDirection;
     cVecFx32 velocity;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     RotateY(velocity, params->mVelocityX, params->mVelocityY, params->mVelocityZ, caster->mDirection);
@@ -1112,7 +1112,7 @@ void SkillExecution::func_0209ff34() {
         effect.mId     = data->GetInitialEffect();
         effect.mUnk_10 = FX32_CONST(0.5);
         if (mSkillId == 46) {
-            effect.mUnk_06[1] = caster->mDirection;
+            effect.mRotationY = caster->mDirection;
         }
         pos               = caster->GetPosition();
         u8 index          = EffectManager::GetInstance()->CreateEffect(&effect, pos, false);
@@ -1194,7 +1194,7 @@ void SkillExecution::func_020a01e0() {
         effect.mUnk_10 = 0;
     }
     effect.mId        = data->GetTargetEffect();
-    effect.mUnk_06[1] = caster->mDirection;
+    effect.mRotationY = caster->mDirection;
     cVecFx32 velocity;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     RotateY(velocity, params->mVelocityX, params->mVelocityY, params->mVelocityZ, caster->mDirection);
@@ -1318,7 +1318,7 @@ void SkillExecution::func_020a0808() {
     effect.Init();
     effect.mId        = data->GetTargetEffect();
     effect.mUnk_10    = FX32_CONST(0.5);
-    effect.mUnk_06[1] = caster->mDirection + 0x8000;
+    effect.mRotationY = caster->mDirection + 0x8000;
     pos               = caster->GetPosition();
     velocity.Set(0, 288, 0);
     u8 index          = effects->CreateEffect(&effect, pos, false);
@@ -1614,12 +1614,12 @@ bool SkillExecution::func_020a13f8(const cVecFx32 &position, fx32 speed, fx32 *t
     fx32 distance;
     if (x < 128) {
         data_020ddbbc->func_02076edc(255, (u16) y, &origin, 0);
-        effect.mUnk_06[1] = 0x4000;
+        effect.mRotationY = 0x4000;
         direction         = 0xc000;
         distance          = origin.x - dest.x;
     } else {
         data_020ddbbc->func_02076edc(0, (u16) y, &origin, 0);
-        effect.mUnk_06[1] = 0xc000;
+        effect.mRotationY = 0xc000;
         direction         = 0x4000;
         distance          = dest.x - origin.x;
     }

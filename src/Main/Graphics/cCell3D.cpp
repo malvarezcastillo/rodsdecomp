@@ -196,7 +196,7 @@ NNSG2dImagePaletteProxy *cCell3D::GetPalette() {
     return NULL;
 }
 
-void cCell3D::AllocateTexture(u32 kind, u32 id, u32 part) {
+void cCell3D::AllocateTexture(u32 kind, u32 id, u32 part, u8 slot) {
     mKind    = kind;
     mId      = id;
     mPart    = part;

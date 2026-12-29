@@ -7,7 +7,9 @@ struct EffectParams {
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mId;
     /* 04 */ u16 mColor;
-    /* 06 */ u16 mUnk_06[3];
+    /* 06 */ u16 mRotationX;
+    /* 08 */ u16 mRotationY;
+    /* 0A */ u16 mRotationZ;
     /* 0C */ fx32 mUnk_0C;
     /* 10 */ fx32 mUnk_10;
     /* 14 */ fx32 mUnk_14;
@@ -27,27 +29,52 @@ struct EffectSpawn {
 
 class cEffect : public cBase3DObject {
 public:
-    /* 04 */ u8 mUnk_04[0x35];
+    /* 04 */ EffectParams mParams;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ cVecFx32 mScale;
+    /* 34 */ u16 mRotationX;
+    /* 36 */ u16 mRotationY;
+    /* 38 */ bool mMirror;
     /* 39 */ u8 mAlpha;
-    /* 3A */ u8 mUnk_3A[0x12];
+    /* 3A */ u8 mSlot;
+    /* 3C */ cVecFx32 mOffset;
     /* 4C */ u8 mCaster;
-    /* 4D */ u8 mUnk_4D[1];
+    /* 4D */ u8 mUnk_4D;
     /* 4E */ s16 mSkillId;
-    /* 50 */ u8 mFlags;
+    /* 50 */ union {
+        u8 mFlags;
+        struct {
+            u8 mFading : 1;
+            u8 mFinished : 1;
+            u8 mRemove : 1;
+            u8 mPersistent : 1;
+        };
+    };
+    /* 51 */ u8 mId;
     /* 54 */ fx32 mLifetime;
     /* 58 */ fx32 mTime;
-    /* 5C ... */
+    /* 5C */
 
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
+    cEffect();
+    virtual ~cEffect();
+    virtual void vfunc_14(const cVecFx32 &position);
+    virtual void SetScale(const cVecFx32 &scale);
+    virtual cVecFx32 &GetScale();
+    virtual cVecFx32 &vfunc_24();
+    virtual bool Update(fx32 elapsed);
+    virtual void SetAlpha(u8 alpha);
+    virtual void Init(EffectParams *params, const VecFx32 &position, u16 rotationX, u16 rotationY, bool mirror, bool upload);
+    virtual void Attach(EffectParams *params, u8 slot, const cVecFx32 &offset, u16 rotationX, u16 rotationY, bool mirror,
+                        bool upload);
+    virtual void Reset();
+    virtual bool IsActive();
+    virtual void Restart();
+    virtual void Stop();
+    virtual void TogglePause();
     virtual void vfunc_54(fx32 duration);
+    virtual void vfunc_58();
 
+    void ApplyAlpha();
     void SetLifetime(fx32 duration);
 };
 

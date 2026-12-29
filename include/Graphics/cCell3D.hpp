@@ -50,7 +50,7 @@ public:
     virtual ~cCell3D();
     NNSG2dImageProxy *GetImage();
     NNSG2dImagePaletteProxy *GetPalette();
-    void AllocateTexture(u32 kind, u32 id, u32 part);
+    void AllocateTexture(u32 kind, u32 id, u32 part, u8 slot);
     void LoadFiles(u32 kind, u32 id, u32 part, int bank, u32 variant, u32 slot);
     void LoadPack(u32 id, u32 part, u32 variant, u32 slot);
     void GetPath(char *path, u32 kind, u32 id, u32 part, int bank, u32 variant, u32 slot, const char *extension) const;

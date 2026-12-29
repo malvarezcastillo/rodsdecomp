@@ -1273,6 +1273,21 @@ src/Main/Effect/cPtkResource.cpp:
     .rodata     start:0x020b6030 end:0x020b707c
     .data       start:0x020c2b1c end:0x020c2c78
 
+src/Main/Effect/cEffectCell3D.cpp:
+    complete
+    .text       start:0x0205a2ac end:0x0205a678
+    .data       start:0x020c2cf0 end:0x020c2d88
+
+src/Main/Effect/cEffectModel.cpp:
+    complete
+    .text       start:0x0205a678 end:0x0205ac18
+    .data       start:0x020c2d88 end:0x020c2e54
+
+src/Main/Effect/cEffect.cpp:
+    complete
+    .text       start:0x0205b2fc end:0x0205b7e4
+    .data       start:0x020c2ed8 end:0x020c2f3c
+
 src/Main/Character/cEnemy.cpp:
     complete
     .text       start:0x0205e01c end:0x0205e1ac

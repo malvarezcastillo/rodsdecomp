@@ -1791,9 +1791,9 @@ int Lua_CreateEffect(lua_State *state) {
     params.mId        = 0;
     params.mAlpha     = 31;
     params.mColor     = 0x7FFF;
-    params.mUnk_06[0] = 0;
-    params.mUnk_06[1] = 0;
-    params.mUnk_06[2] = 0;
+    params.mRotationX = 0;
+    params.mRotationY = 0;
+    params.mRotationZ = 0;
     params.mUnk_0C    = scale;
     params.mUnk_10    = 0;
     params.mUnk_14    = FX32_ONE;
