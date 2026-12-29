@@ -2881,11 +2881,11 @@ _ZN11cPlayerBaseC1Eh19CharacterAppearance kind:function(thumb,size=0x3c) addr:0x
 _ZN11cPlayerBaseD1Ev kind:function(thumb,size=0xc) addr:0x0205f2d8
 _ZN11cPlayerBaseD0Ev kind:function(thumb,size=0x12) addr:0x0205f2e4
 _ZN11cPlayerBase8vfunc_A8Ei kind:function(thumb,size=0xc4) addr:0x0205f2f8
-func_0205f3bc kind:function(thumb,size=0x78) addr:0x0205f3bc
+_ZN7cAttackC1Ev kind:function(thumb,size=0x78) addr:0x0205f3bc
 _ZN7cAttackD1Ev kind:function(thumb,size=0x2c) addr:0x0205f434
 _ZN7cAttackD0Ev kind:function(thumb,size=0x32) addr:0x0205f460
-func_0205f494 kind:function(thumb,size=0x4c) addr:0x0205f494
-func_0205f4e0 kind:function(thumb,size=0x40) addr:0x0205f4e0
+_ZN7cAttack4InitEhPK10AttackDataRK7VecFx32tbh kind:function(thumb,size=0x4c) addr:0x0205f494
+_ZN7cAttack5ResetEv kind:function(thumb,size=0x40) addr:0x0205f4e0
 func_0205f520 kind:function(thumb,size=0x3a) addr:0x0205f520
 _ZN7cAttack14SetRadiusScaleEi kind:function(thumb,size=0x2e) addr:0x0205f55c
 func_0205f58c kind:function(thumb,size=0x2a) addr:0x0205f58c
@@ -2897,11 +2897,11 @@ func_0205f6b4 kind:function(thumb,size=0x448) addr:0x0205f6b4
 func_0205fafc kind:function(thumb,size=0x664) addr:0x0205fafc
 func_02060160 kind:function(thumb,size=0x4) addr:0x02060160
 func_02060164 kind:function(thumb,size=0x4) addr:0x02060164
-func_02060168 kind:function(thumb,size=0x44) addr:0x02060168
+_ZN13AttackManagerC1Ev kind:function(thumb,size=0x44) addr:0x02060168
 _ZN13AttackManager11GetInstanceEv kind:function(thumb,size=0x30) addr:0x020601ac
-func_020601dc kind:function(thumb,size=0x20) addr:0x020601dc
-func_020601fc kind:function(thumb,size=0x18) addr:0x020601fc
-_ZN13AttackManager12CreateAttackEPK10AttackDataRK7VecFx32tbh kind:function(thumb,size=0x42) addr:0x02060214
+_ZN13AttackManager10AllocateIdEv kind:function(thumb,size=0x20) addr:0x020601dc
+_ZN13AttackManager9ReleaseIdEh kind:function(thumb,size=0x18) addr:0x020601fc
+_ZN13AttackManager12CreateAttackEPK10AttackDataRK7VecFx32tbi kind:function(thumb,size=0x42) addr:0x02060214
 _ZN13AttackManager12RemoveAttackEh kind:function(thumb,size=0x30) addr:0x02060258
 _ZN13AttackManager5ClearEv kind:function(thumb,size=0x18) addr:0x02060288
 _ZN13AttackManager9GetAttackEh kind:function(thumb,size=0x20) addr:0x020602a0
@@ -7273,7 +7273,7 @@ data_020ddb08 kind:bss addr:0x020ddb08
 data_020ddb0c kind:bss addr:0x020ddb0c
 sInstance kind:bss addr:0x020ddb10 local
 sInstance kind:bss addr:0x020ddb14 local
-data_020ddb18 kind:bss addr:0x020ddb18
+sInstance kind:bss addr:0x020ddb18 local
 sInstance kind:bss addr:0x020ddb1c local
 sInstance kind:bss addr:0x020ddb20 local
 sMessageKr06 kind:bss addr:0x020ddb24 local

@@ -1261,6 +1261,11 @@ src/Main/Character/cPlayerBase.cpp:
     .text       start:0x0205f29c end:0x0205f3bc
     .data       start:0x020c323c end:0x020c3350
 
+src/Main/Skill/AttackManager.cpp:
+    complete
+    .text       start:0x02060168 end:0x02060348
+    .bss        start:0x020ddb18 end:0x020ddb1c
+
 src/Main/Script/LuaScript.cpp:
     complete
     .text       start:0x02060348 end:0x02060728
