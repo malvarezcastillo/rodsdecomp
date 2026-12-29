@@ -1,16 +1,20 @@
 #pragma once
 
+#include "Graphics/VectorInterpolation.hpp"
 #include "System/Touch.hpp"
 
-class cVecFx32;
 class cCharacter;
 
 class FieldController {
 public:
-    /* 000 */ u8 mUnk_00[0xF7C];
+    /* 000 */ u8 mUnk_00[0xF40];
+    /* F40 */ u8 mUnk_F40;
+    /* F44 */ VectorInterpolation mUnk_F44;
     /* F7C */ s32 mMode;
     /* F80 */ s8 mCharacter;
-    /* F81 */ u8 mUnk_F81[0x1C];
+    /* F81 */ u8 mUnk_F81[0xB];
+    /* F8C */ cVecFx32 mUnk_F8C;
+    /* F9C */ u8 mUnk_F9C;
     /* F9D */ bool mDefaultPosition;
     /* F9E */ u8 mUnk_F9E[0x1A];
     /* FB8 */

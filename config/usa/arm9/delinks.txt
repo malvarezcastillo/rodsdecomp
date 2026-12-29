@@ -1254,15 +1254,27 @@ libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540
 
+src/Main/Graphics/VectorInterpolation.cpp:
+    complete
+    .text       start:0x0204b6bc end:0x0204b7dc
+
 src/Main/Character/cPlayer.cpp:
     complete
     .text       start:0x02057294 end:0x02057448
     .data       start:0x020c2a0c end:0x020c2b1c
 
+src/Main/System/FileIdTable.cpp:
+    complete
+    .text       start:0x02057448 end:0x0205751c
+
 src/Main/Character/cEnemy.cpp:
     complete
     .text       start:0x0205e01c end:0x0205e1ac
     .data       start:0x020c2f78 end:0x020c308c
+
+src/Main/Menu/MenuGraphics.cpp:
+    complete
+    .text       start:0x0205e1ac end:0x0205e378
 
 src/Main/Menu/cFieldMenuMode.cpp:
     complete
