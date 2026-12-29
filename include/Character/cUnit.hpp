@@ -85,7 +85,8 @@ struct UnitSettings {
     /* 38 */ union {
         u32 mFlags;
         struct {
-            u16 : 2;
+            u16 mUnk_00 : 1;
+            u16 mUnk_01 : 1;
             u16 mUnk_02 : 1;
             u16 mUnk_03 : 1;
         } mBits;

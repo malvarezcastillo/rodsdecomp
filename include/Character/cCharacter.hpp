@@ -104,7 +104,16 @@ public:
     /* 458 */ u16 mUnk_458;
     /* 45A */ u16 mUnk_45A;
     /* 45C */ s32 mUnk_45C;
-    /* 460 */ char mScriptFile[32];
+    /* 460 */ union {
+        char mScriptFile[32];
+        struct {
+            /* 460 */ s32 mTag;
+            /* 464 */ s32 mType;
+            /* 468 */ s32 mItemId;
+            /* 46C */ s32 mCount;
+            /* 470 */ s32 mFlag;
+        } mInteraction;
+    };
     /* 480 */ s32 mSkillId;
     /* 484 */ char mName[64];
     /* 4C4 */ u8 mUnk_4C4[5];
@@ -172,6 +181,17 @@ public:
     }
     bool IsType4() {
         return mAppearance.mUnk_24 == 4;
+    }
+    void SetTreasure(s32 type, s32 id, s32 count, s32 flag) {
+        mInteraction.mTag    = 0xFCFC00;
+        mInteraction.mType   = type;
+        mInteraction.mItemId = id;
+        mInteraction.mCount  = count;
+        mInteraction.mFlag   = flag;
+    }
+    void SetGimmick(s32 type) {
+        mInteraction.mTag  = 0xFDFD00;
+        mInteraction.mType = type;
     }
     void SetFlag(u32 flag) {
         mFlags |= flag;

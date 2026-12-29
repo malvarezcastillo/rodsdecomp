@@ -869,7 +869,7 @@ int Lua_DeleteAllEnemy(lua_State *state) {
     for (s32 i = 3; i < 13; ++i) {
         data_020ddb08->DeleteCharacter(i);
     }
-    CMapScript::GetInstance()->mUnk_A8 = 0;
+    CMapScript::GetInstance()->mSpawned = 0;
     data_020ddb30->mFlags->Set(4001);
     return 0;
 }

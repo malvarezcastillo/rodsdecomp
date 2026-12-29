@@ -1266,6 +1266,12 @@ src/Main/Menu/MenuData.cpp:
     .rodata     start:0x020b79c0 end:0x020b79d0
     .data       start:0x020c3404 end:0x020c3428
 
+src/Main/Map/CMapScript.cpp:
+    complete
+    .text       start:0x020636c8 end:0x020654f4
+    .data       start:0x020c3428 end:0x020c36b0
+    .bss        start:0x020ddb20 end:0x020ddb24
+
 libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540

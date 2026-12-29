@@ -62,7 +62,7 @@ public:
                        cChrAbility *abilities);
     void func_0205347c(u8 source, u8 target, s32 arg3, s32 arg4, s16 amount, u16 arg6, u16 arg7, s16 condition, s16 duration,
                        s16 arg10, s16 arg11);
-    s32 LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *appearance);
+    u8 LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *appearance);
     cCharacter *CreateCharacter(u8 slot, CharacterAppearance appearance, s32 arg, bool initialize);
     void DeleteCharacter(u8 slot);
     void AddExp(u8 slot, s32 amount, bool job, bool arg);
@@ -70,6 +70,7 @@ public:
     void func_02055148(u16 slot);
     void func_020558bc(s32 arg);
     void func_02055cc8(u8 slot);
+    void func_02055fa0(u8 slot);
     void RemovePartyMember(u8 slot);
     void func_020559c8(u8 slot);
     fx32 func_020566b0(s32 type, s32 person, cChrAbility *abilities);
