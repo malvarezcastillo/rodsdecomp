@@ -2513,7 +2513,7 @@ _ZN17cCharacterManager17GetWeaponElementsEPiS0_h kind:function(thumb,size=0x118)
 _ZN9cItemBase8vfunc_50Ev kind:function(arm,size=0x8) addr:0x02051c58
 _ZN17cCharacterManager14IgnoresDefenseEP10cCharacterS1_ kind:function(thumb,size=0xd4) addr:0x02051c60
 _ZN17cCharacterManager18AdjustElementRatesEP12ElementRatest kind:function(thumb,size=0x9a) addr:0x02051d34
-_ZN17cCharacterManager14GetElementRateEiP10cCharacterP14CharacterStatsib kind:function(thumb,size=0x1dc) addr:0x02051dd0
+_ZN17cCharacterManager14GetElementRateEiP10cCharacterP14CharacterStatsN19CharacterAppearance6UnitIdEb kind:function(thumb,size=0x1dc) addr:0x02051dd0
 _ZN17cCharacterManager14GetWeaponBonusEh kind:function(thumb,size=0x1f4) addr:0x02051fac
 _ZN17cCharacterManager14GetAttackBonusEhh kind:function(thumb,size=0xa0) addr:0x020521a0
 _ZN17cCharacterManager15GetDefenseBonusEhh kind:function(thumb,size=0x60) addr:0x02052240
@@ -5553,10 +5553,10 @@ sEffects kind:data(any) addr:0x020b56dc local
 @20395 kind:data(any) addr:0x020b579c local
 sMotionSets kind:data(any) addr:0x020b5b44 local
 sDeathMotion kind:data(any) addr:0x020b5fc4 local
-data_020b5fcc kind:data(any) addr:0x020b5fcc
-data_020b5fd5 kind:data(any) addr:0x020b5fd5
-data_020b5fe0 kind:data(any) addr:0x020b5fe0
-data_020b5fec kind:data(any) addr:0x020b5fec
+@21446 kind:data(any) addr:0x020b5fcc local
+@20073 kind:data(any) addr:0x020b5fd5 local
+@20507 kind:data(any) addr:0x020b5fe0 local
+@21472 kind:data(any) addr:0x020b5fec local
 sTextures268 kind:data(any) addr:0x020b6030 local
 sTextures107 kind:data(any) addr:0x020b6034 local
 sTextures168 kind:data(any) addr:0x020b6038 local
@@ -6371,7 +6371,7 @@ _ZTS10cCharacter kind:data(any) addr:0x020c27b0
 _ZTS16cCell3DCharacter kind:data(any) addr:0x020c27c0
 _ZTV10cCharacter kind:data(any) addr:0x020c27d4
 _ZTV16cCell3DCharacter kind:data(any) addr:0x020c28b4
-data_020c2994 kind:data(any) addr:0x020c2994
+@20529 kind:data(any) addr:0x020c2994 local
 _ZTI17cCharacterManager kind:data(any) addr:0x020c29a0
 _ZTS7cAction kind:data(any) addr:0x020c29a8
 _ZTI7cAction kind:data(any) addr:0x020c29b4

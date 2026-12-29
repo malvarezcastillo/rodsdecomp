@@ -14,8 +14,9 @@ public:
     CFlag(s32 count, s32 heap);
     virtual ~CFlag();
 
-    // Set is emitted in an earlier file.
-    virtual inline void Set(s32 bit);
+    virtual void Set(s32 bit) {
+        mWords[bit / 32] |= 1u << (bit % 32);
+    }
     virtual void Clear(s32 bit) {
         mWords[bit / 32] &= ~(1u << (bit % 32));
     }

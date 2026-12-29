@@ -91,7 +91,8 @@ public:
     void GetWeaponElements(int *right, int *left, u8 slot);
     bool IgnoresDefense(cCharacter *attacker, cCharacter *defender);
     void AdjustElementRates(ElementRates *rates, u16 unit);
-    int GetElementRate(int element, cCharacter *attacker, CharacterStats *target, int unit, bool equipped);
+    int GetElementRate(int element, cCharacter *attacker, CharacterStats *target, CharacterAppearance::UnitId unit,
+                       bool equipped);
     int GetWeaponBonus(u8 source);
     int GetAttackBonus(u8 source, u8 target);
     int GetDefenseBonus(u8 source, u8 target);

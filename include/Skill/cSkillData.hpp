@@ -50,16 +50,21 @@ public:
     cSkillData() {}
     virtual ~cSkillData() {}
 
-    // The inline virtuals declared without bodies are emitted in earlier files.
     virtual const char *GetName() {
         return mName;
     }
     virtual u8 GetTargetType() {
         return mTargetType;
     }
-    virtual inline u8 GetExecutionType();
-    virtual inline u8 vfunc_14();
-    virtual inline u8 vfunc_18();
+    virtual u8 GetExecutionType() {
+        return mExecutionType;
+    }
+    virtual u8 vfunc_14() {
+        return mUnk_CA;
+    }
+    virtual u8 vfunc_18() {
+        return mUnk_CB;
+    }
     virtual u16 GetInitialEffect() {
         return mInitialEffect;
     }
@@ -84,7 +89,9 @@ public:
     virtual u8 vfunc_38() {
         return mUnk_D9;
     }
-    virtual inline u8 vfunc_3C(s32 index);
+    virtual u8 vfunc_3C(s32 index) {
+        return mUnk_DA[index];
+    }
     virtual u8 vfunc_40() {
         return mUnk_E8;
     }
@@ -97,8 +104,12 @@ public:
     virtual u8 GetAttackInterval() {
         return mAttackInterval;
     }
-    virtual inline u8 GetCondition();
-    virtual inline u8 GetMaxLevel();
+    virtual u8 GetCondition() {
+        return mCondition;
+    }
+    virtual u8 GetMaxLevel() {
+        return mMaxLevel;
+    }
     virtual Level *GetLevel(s32 index) {
         return &mLevels[index];
     }

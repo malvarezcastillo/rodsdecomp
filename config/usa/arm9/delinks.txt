@@ -1335,9 +1335,10 @@ src/Main/Character/cCharacter.cpp:
     .data       start:0x020c2798 end:0x020c2994
 
 src/Main/Character/cCharacterManager.cpp:
+    complete
     .text       start:0x0204fd5c end:0x02057294
     .rodata     start:0x020b5fc4 end:0x020b6030
-    .data       start:0x020c29c0 end:0x020c2a0c
+    .data       start:0x020c2994 end:0x020c2a0c
     .bss        start:0x020ddb08 end:0x020ddb0c
 
 src/Main/Character/cPlayer.cpp:
@@ -1851,10 +1852,6 @@ libs/msl/src/MSL_C/locale.c:
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
-
-src/Main/Character/cActionRTTI.cpp:
-    complete
-    .data       start:0x020c29a8 end:0x020c29c0
 
 libs/msl/src/MSL_C/critical_regions_NITRO.c:
     complete

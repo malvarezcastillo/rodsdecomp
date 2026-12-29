@@ -104,7 +104,9 @@ public:
     virtual u32 GetJobMask() {
         return 0;
     }
-    virtual inline u8 vfunc_50();
+    virtual u8 vfunc_50() {
+        return 0;
+    }
     virtual u8 vfunc_54() {
         return 0;
     }

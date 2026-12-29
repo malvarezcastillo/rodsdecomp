@@ -508,13 +508,9 @@ static inline void SetPhysicalRates(CharacterStats::Values4 &values, const u16 (
     values.mValues[3] = physical[3];
 }
 
-// Not matching yet: 154 bytes differ. The original keeps the defender in r6, the skill in r7 and the damage in r5, the
-// compiler uses r5, r6 and r7. Two loads of the target's unit ID also use another stack slot.
-// It is the last open function of this file. To complete the file, also give the inline functions of cSkillData, cItemBase
-// and CFlag that are declared without a body their code, and move the .data of cActionRTTI.cpp here.
 bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 attack, u8 forceCritical, Damage *damage) {
     int amount;
-    int targetUnit;
+    CharacterAppearance::UnitId targetUnit;
     bool hit;
     bool critical;
     u8 roll;
@@ -537,24 +533,22 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     cChrParam *params;
     u8 guaranteedHitId;
     u8 normalHitId;
-    cSkillObject *conditionSkill;
-    int unit;
 
-    cCharacter *defender      = GetCharacter(target);
-    cCharacter *attacker      = GetCharacter(source);
-    CharacterStats *fromStats = &attacker->mStats;
-    CharacterStats *toStats   = &defender->mStats;
-    from                      = &fromStats->mConditions;
-    to                        = &toStats->mConditions;
-    abilities                 = &attacker->mAbilities;
-    unit                      = attacker->GetAppearance().mUnk_00;
-    targetUnit                = defender->GetAppearance().mUnk_00;
-    bool equipped             = unit >= 0 && unit <= 18 ? true : false;
-    bool targetEquipped       = targetUnit >= 0 && targetUnit <= 18 ? true : false;
-    skills                    = SkillManager::GetInstance();
-    database                  = cSkillDatabase::GetInstance();
-    inventory                 = Inventory::GetInstance();
-    params                    = cChrParam::GetInstance();
+    cCharacter *defender             = GetCharacter(target);
+    cCharacter *attacker             = GetCharacter(source);
+    CharacterStats *fromStats        = &attacker->mStats;
+    CharacterStats *toStats          = &defender->mStats;
+    from                             = &fromStats->mConditions;
+    to                               = &toStats->mConditions;
+    abilities                        = &attacker->mAbilities;
+    CharacterAppearance::UnitId unit = attacker->GetAppearance().mUnk_00;
+    targetUnit                       = defender->GetAppearance().mUnk_00;
+    bool equipped                    = unit >= 0 && unit <= 18 ? true : false;
+    bool targetEquipped              = targetUnit >= 0 && targetUnit <= 18 ? true : false;
+    skills                           = SkillManager::GetInstance();
+    database                         = cSkillDatabase::GetInstance();
+    inventory                        = Inventory::GetInstance();
+    params                           = cChrParam::GetInstance();
     if (attacker->GetAppearance().mUnk_00 == 19 && attacker->GetAppearance().mJob == 86) {
         damage->mType = 6;
         return false;
@@ -754,8 +748,8 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     }
     if (!damage->mFlags) {
         if (index != 0xff) {
-            conditionSkill = &skills->mSkills[index];
-            int condition  = database->GetSkill(skill)->GetCondition();
+            cSkillObject *conditionSkill = &skills->mSkills[index];
+            int condition                = database->GetSkill(skill)->GetCondition();
             if (skill == 58) {
                 switch ((u8) RandomRangeInclusive(0, 3)) {
                     case 0:
@@ -779,8 +773,8 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             }
         } else {
             if (from->IsActive(45)) {
-                int condition = 0;
                 applied       = false;
+                int condition = 0;
                 switch (from->GetValue(45)) {
                     case 5:
                         condition = 1;
@@ -881,26 +875,22 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     return true;
 }
 
-static inline int AppearanceId(const CharacterAppearance &info) {
-    return info.mUnk_00;
-}
-
 bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage *damage) {
     Inventory *inventory;
     SkillManager *skills;
     int amount;
-    cCharacter *defender     = GetCharacter(target);
-    cCharacter *attacker     = GetCharacter(source);
-    CharacterStats *stats    = &defender->mStats;
-    cCondition *conditions   = &stats->mConditions;
-    cChrAbility *abilities   = &attacker->mAbilities;
-    CharacterAppearance info = defender->GetAppearance();
-    int unit                 = AppearanceId(info);
-    bool equipped            = unit >= 0 && unit <= 18;
-    skills                   = SkillManager::GetInstance();
-    cSkillDatabase *database = cSkillDatabase::GetInstance();
-    inventory                = Inventory::GetInstance();
-    cChrParam *params        = cChrParam::GetInstance();
+    cCharacter *defender             = GetCharacter(target);
+    cCharacter *attacker             = GetCharacter(source);
+    CharacterStats *stats            = &defender->mStats;
+    cCondition *conditions           = &stats->mConditions;
+    cChrAbility *abilities           = &attacker->mAbilities;
+    CharacterAppearance info         = defender->GetAppearance();
+    CharacterAppearance::UnitId unit = info.mUnk_00;
+    bool equipped                    = unit >= 0 && unit <= 18;
+    skills                           = SkillManager::GetInstance();
+    cSkillDatabase *database         = cSkillDatabase::GetInstance();
+    inventory                        = Inventory::GetInstance();
+    cChrParam *params                = cChrParam::GetInstance();
     s16 skill;
     skill = GetSkillObject(skills, index)->mSkillId;
     if (equipped) {
@@ -1057,7 +1047,8 @@ static inline void CopyRates(ElementRates &dst, const ElementRates &src) {
     dst.mValues[9] = src.mValues[9];
 }
 
-int cCharacterManager::GetElementRate(int element, cCharacter *attacker, CharacterStats *target, int unit, bool equipped) {
+int cCharacterManager::GetElementRate(int element, cCharacter *attacker, CharacterStats *target,
+                                      CharacterAppearance::UnitId unit, bool equipped) {
     int source;
     cChrParam *params      = cChrParam::GetInstance();
     Inventory *inventory   = Inventory::GetInstance();
