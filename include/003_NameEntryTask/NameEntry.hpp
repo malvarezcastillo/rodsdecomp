@@ -9,9 +9,9 @@ public:
     /* 0044 */ MenuCells mCells;
     /* 005C */ MenuAnimations mAnimations;
     /* 0074 */ cG2DCellAnim mAnimation;
-    /* 00E0 */ cNtrBgScrVrmBlk mMainBg0;
-    /* 010C */ cNtrBgScrVrmBlk mMainBg1;
-    /* 0138 */ cNtrBgScrVrmBlk mMainBg2;
+    /* 00E0 */ cNtrBgScrVrmBlk mMainBg1;
+    /* 010C */ cNtrBgScrVrmBlk mMainBg2;
+    /* 0138 */ cNtrBgScrVrmBlk mMainBg3;
     /* 0164 */ cNtrBgChrVrmBlk mMainChars;
     /* 0188 */ cNtrPltRamBlk mMainPalette;
     /* 01A8 */ cMessage mMessage;
@@ -42,9 +42,29 @@ public:
     /* 65C3 */ u8 mUnk_65C3[17];
     /* 65D4 */
 
-    NameEntry(char *out, u8 capacity, const char *initial, u8 type);
+    NameEntry(char *out, u8 capacity, const char *initial, s32 type);
     ~NameEntry();
+    void Init();
+    void LoadMain();
+    void LoadSub();
     void Update(fx32 step);
+    void UpdateKeyboard();
+    bool IsDuplicate();
+    bool IsReserved();
+    void UpdateConfirmation();
+    void UpdateError();
+    void LoadDialog(u8 state);
     void Draw(fx32 step);
+    void DrawKeyboardText();
+    void DrawKeyboardObjects();
+    void DrawConfirmationText();
+    void DrawConfirmationObjects();
+    void DrawErrorText();
+    void DrawErrorObjects();
+    void DrawSub();
     void VBlank();
+    void Accept();
+    void Unload();
+    void UnloadMain();
+    void UnloadSub();
 };
