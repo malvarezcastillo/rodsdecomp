@@ -98,7 +98,7 @@ The reconstruction of NitroDWC has C source for `account` and most of `base`. Th
 | NitroSystem | Built from source. 532 of 539 functions identified. |
 | Metrowerks C library and runtime | Built from source, except `__pformatter` in `printf.c`, and `UnwindStack` and `HandleUnexpected` in `exceptionhandler.cpp`, whose files are still linked from the original code. 173 of 175 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
-| NitroDWC, without GameSpy | 605 of 1,624 functions built from source: everything except `test.c` in `ac`, which is still linked from the original code, and most of `util`, the program for the connection settings. 379 functions identified. Most of the others only have address labels in other projects. |
+| NitroDWC, without GameSpy | 1,197 of 1,624 functions built from source: everything except `test.c` in `ac`, which is still linked from the original code, and part of `util`, the program for the connection settings. 379 functions identified. Most of the others only have address labels in other projects. |
 | NitroWiFi, including CPS and SSL | Built from source, 367 functions. |
 | RC4 (`libcrypto`) | Built from source, 2 functions. The name of the library comes from pokeplatinum. |
 
@@ -113,7 +113,7 @@ The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer t
 | Names | Source |
 | --- | --- |
 | Classes, inheritance, vtables, type info | Verified. RTTI in the ROM. See [classes.md](classes.md). |
-| Destructors (`D0`, `D1`) | Verified. First entries of each vtable, checked by the call to `operator delete`. |
+| Destructors (`D0`, `D1`) | Verified. Usually the first entries of a vtable, checked by the call to `operator delete`. |
 | `Lua_*` | Verified. The name each function is registered with. See [scripts.md](scripts.md). |
 | Lua, dlmalloc and the GameSpy SDK | Verified. Compiled from source. |
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
