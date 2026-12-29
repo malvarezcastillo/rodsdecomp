@@ -800,12 +800,12 @@ func_ov062_0218407c kind:function(arm,size=0x18) addr:0x0218407c
 func_ov062_02184094 kind:function(arm,size=0x2c) addr:0x02184094
 func_ov062_021840c0 kind:function(arm,size=0xec) addr:0x021840c0
 func_ov062_021841ac kind:function(arm,size=0x20) addr:0x021841ac
-func_ov062_021841cc kind:function(arm,size=0x3c) addr:0x021841cc
+func_ov062_021841cc kind:function(arm,size=0x3c) addr:0x021841cc local
 func_ov062_02184208 kind:function(arm,size=0x1c) addr:0x02184208
 func_ov062_02184224 kind:function(arm,size=0x18) addr:0x02184224
 func_ov062_0218423c kind:function(arm,size=0xc) addr:0x0218423c
 func_ov062_02184248 kind:function(arm,size=0x18) addr:0x02184248
-func_ov062_02184260 kind:function(arm,size=0x2a0) addr:0x02184260
+func_ov062_02184260 kind:function(arm,size=0x2a0) addr:0x02184260 local
 func_ov062_02184500 kind:function(arm,size=0x6c) addr:0x02184500
 func_ov062_0218456c kind:function(arm,size=0x24) addr:0x0218456c
 func_ov062_02184590 kind:function(arm,size=0xbc) addr:0x02184590
@@ -3092,10 +3092,10 @@ data_ov062_021cb964 kind:data(any) addr:0x021cb964
 data_ov062_021cb9c8 kind:data(any) addr:0x021cb9c8
 data_ov062_021cba2c kind:data(any) addr:0x021cba2c
 @11062 kind:data(any) addr:0x021cba90 local
-data_ov062_021cbab0 kind:data(any) addr:0x021cbab0
-data_ov062_021cbac4 kind:data(any) addr:0x021cbac4
-data_ov062_021cbadc kind:data(any) addr:0x021cbadc
-data_ov062_021cbaf4 kind:data(any) addr:0x021cbaf4
+@10365 kind:data(any) addr:0x021cbab0 local
+@10367 kind:data(any) addr:0x021cbac4 local
+@10366 kind:data(any) addr:0x021cbadc local
+sConfig kind:data(any) addr:0x021cbaf4 local
 @10368 kind:data(any) addr:0x021cbb10 local
 @10363 kind:data(any) addr:0x021cbb20 local
 @10366 kind:data(any) addr:0x021cbb30 local
@@ -3834,7 +3834,7 @@ data_ov062_021d2544 kind:bss addr:0x021d2544
 data_ov062_021d2548 kind:bss addr:0x021d2548
 sMain kind:bss addr:0x021d254c local
 sMessages kind:bss addr:0x021d256c local
-data_ov062_021d2570 kind:bss addr:0x021d2570
+sMove kind:bss addr:0x021d2570 local
 data_ov062_021d2574 kind:bss addr:0x021d2574
 gUtilMessages kind:bss addr:0x021d2578
 data_ov062_021d257c kind:bss addr:0x021d257c

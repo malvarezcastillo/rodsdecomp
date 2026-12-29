@@ -103,6 +103,18 @@ typedef void (*UtilSceneFunc)(void);
 
 extern UtilMessage *gUtilMessages;
 
+typedef void (*UtilMoveCallback)(int event);
+
+typedef struct UtilMoveConfig {
+    const char *child;
+    const u16 *title;
+    const u16 *description;
+    const char *icon;
+    const char *palette;
+    u32 ggid;
+    u8 language;
+} UtilMoveConfig; // size: 0x1c
+
 // The first 0xf0 bytes of a backup page, including the editable WEP format.
 typedef struct UtilProfile {
     u8 unk_00[0x40];
@@ -211,6 +223,15 @@ UtilDeque *func_ov062_021988b4(int count, void *items, int itemSize);
 void func_ov062_021988f4(UtilDeque *deque);
 void func_ov062_02198910(UtilDeque *deque, void *item);
 void *func_ov062_02198968(UtilDeque *deque);
+
+// dwc_moveid.c
+void func_ov062_02196e94(void *work, const UtilMoveConfig *config);
+BOOL func_ov062_02196f84(void);
+BOOL func_ov062_021970e0(void);
+BOOL func_ov062_02197128(void);
+void func_ov062_0219715c(void);
+void func_ov062_021974e0(u8 *state, u8 *changed);
+const MBUserInfo *func_ov062_02197524(void);
 
 // effect.c
 void func_ov062_021989c0(void);
@@ -324,7 +345,12 @@ u16 *func_ov062_0218407c(UtilMessage *message, int id);
 u16 *func_ov062_02184094(UtilMessage *message, int id, int index, int digit);
 
 // move.c
+void func_ov062_021840c0(UtilMoveCallback callback);
+void func_ov062_021841ac(void);
 BOOL func_ov062_02184208(void);
+void func_ov062_02184224(UtilMoveCallback callback);
+void func_ov062_0218423c(void);
+const MBUserInfo *func_ov062_02184248(void);
 
 // obj.c
 void func_ov062_0219a2f0(void);

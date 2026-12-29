@@ -243,6 +243,12 @@ libs/NitroDWC/libraries/util/src/message.c:
     .text       start:0x02183fa8 end:0x021840c0
     .bss        start:0x021d256c end:0x021d2570
 
+libs/NitroDWC/libraries/util/src/move.c:
+    complete
+    .text       start:0x021840c0 end:0x02184500
+    .data       start:0x021cbab0 end:0x021cbb10
+    .bss        start:0x021d2570 end:0x021d2574
+
 libs/NitroDWC/libraries/util/src/sceneend.c:
     complete
     .text       start:0x021846ac end:0x0218475c
