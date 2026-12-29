@@ -2102,28 +2102,28 @@ _ZN16cResourceManager6UnloadEP9cResourcej kind:function(arm,size=0x18) addr:0x02
 _ZNK16cResourceManager9GetLoadedEj kind:function(arm,size=0x50) addr:0x0204341c
 _ZN16cResourceManager7AcquireEj kind:function(arm,size=0x80) addr:0x0204346c
 _ZN16cResourceManager7ReleaseEj kind:function(arm,size=0x70) addr:0x020434ec
-func_0204355c kind:function(arm,size=0x150) addr:0x0204355c
-func_020436ac kind:function(arm,size=0x194) addr:0x020436ac
-func_02043840 kind:function(arm,size=0x4c) addr:0x02043840
-func_0204388c kind:function(arm,size=0x40) addr:0x0204388c
+_Z10DrawShadowP22NNSG2dRendererInstanceP19NNSG2dRenderSurfacePK14NNSG2dCellDataPK7MtxFx32 kind:function(arm,size=0x150) addr:0x0204355c local
+_Z10DrawSpriteP22NNSG2dRendererInstanceP19NNSG2dRenderSurfacePK14NNSG2dCellDataPK7MtxFx32 kind:function(arm,size=0x194) addr:0x020436ac local
+_Z9CorrectUVPiS_S_S_ii kind:function(arm,size=0x4c) addr:0x02043840 local
+_ZN18cDisplayCellAnimExC2Ev kind:function(arm,size=0x40) addr:0x0204388c
 _ZN18cDisplayCellAnimExD1Ev kind:function(arm,size=0x28) addr:0x020438cc
 _ZN18cDisplayCellAnimExD0Ev kind:function(arm,size=0x30) addr:0x020438f4
-func_02043924 kind:function(arm,size=0x28) addr:0x02043924
-func_0204394c kind:function(arm,size=0x8) addr:0x0204394c
-func_02043954 kind:function(arm,size=0x8) addr:0x02043954
-func_0204395c kind:function(arm,size=0x74) addr:0x0204395c
-func_020439d0 kind:function(arm,size=0x10c) addr:0x020439d0
-func_02043adc kind:function(arm,size=0xa4) addr:0x02043adc
+_ZN18cDisplayCellAnimExD2Ev kind:function(arm,size=0x28) addr:0x02043924
+_ZN18cDisplayCellAnimEx11GetPositionEv kind:function(arm,size=0x8) addr:0x0204394c
+_ZNK18cDisplayCellAnimEx11GetPositionEv kind:function(arm,size=0x8) addr:0x02043954
+_ZN18cDisplayCellAnimEx9IsVisibleEP11DisplayList kind:function(arm,size=0x74) addr:0x0204395c
+_ZN18cDisplayCellAnimEx8DrawCellEP11DisplayList kind:function(arm,size=0x10c) addr:0x020439d0
+_ZN8RendererC1Ev kind:function(arm,size=0xa4) addr:0x02043adc
 _ZN8Renderer11GetInstanceEv kind:function(arm,size=0x4c) addr:0x02043b80
-func_02043bcc kind:function(arm,size=0x2c) addr:0x02043bcc
-func_02043bf8 kind:function(arm,size=0x64) addr:0x02043bf8
-func_02043c5c kind:function(arm,size=0x8) addr:0x02043c5c
-func_02043c64 kind:function(arm,size=0xc) addr:0x02043c64
-func_02043c70 kind:function(arm,size=0x80) addr:0x02043c70
+_ZN8Renderer15DestroyInstanceEv kind:function(arm,size=0x2c) addr:0x02043bcc
+_ZN8Renderer14SetFieldOfViewEt kind:function(arm,size=0x64) addr:0x02043bf8
+_ZN8Renderer11SetDistanceEi kind:function(arm,size=0x8) addr:0x02043c5c
+_ZN8Renderer8SetPitchEt kind:function(arm,size=0xc) addr:0x02043c64
+_ZNK8Renderer22GetSceneCameraPositionERK7VecFx32 kind:function(arm,size=0x80) addr:0x02043c70
 _ZN8Renderer13SetProjectionEv kind:function(arm,size=0x84) addr:0x02043cf0
 _ZN8Renderer11LookAtSceneERK7VecFx32 kind:function(arm,size=0xc8) addr:0x02043d74
 _ZN8Renderer6LookAtERK7VecFx32 kind:function(arm,size=0xc8) addr:0x02043e3c
-func_02043f04 kind:function(arm,size=0x80) addr:0x02043f04
+_ZNK8Renderer17GetCameraPositionERK7VecFx32 kind:function(arm,size=0x80) addr:0x02043f04
 func_02043f84 kind:function(arm,size=0x44) addr:0x02043f84
 _ZN14cDisplayObjectD1Ev kind:function(arm,size=0x18) addr:0x02043fc8
 _ZN14cDisplayObjectD0Ev kind:function(arm,size=0x20) addr:0x02043fe0
@@ -2139,19 +2139,19 @@ func_0204405c kind:function(arm,size=0x24) addr:0x0204405c
 _ZN14cDisplayDirectD1Ev kind:function(arm,size=0x14) addr:0x02044080
 _ZN14cDisplayDirectD0Ev kind:function(arm,size=0x1c) addr:0x02044094
 func_020440b0 kind:function(arm,size=0x14) addr:0x020440b0
-func_020440c4 kind:function(arm,size=0x7c) addr:0x020440c4
+_ZN16cDisplayCellAnimC2Ev kind:function(arm,size=0x7c) addr:0x020440c4
 _ZN16cDisplayCellAnimD1Ev kind:function(arm,size=0x28) addr:0x02044140
 _ZN16cDisplayCellAnimD0Ev kind:function(arm,size=0x30) addr:0x02044168
-func_02044198 kind:function(arm,size=0x28) addr:0x02044198
-func_020441c0 kind:function(arm,size=0x8) addr:0x020441c0
-func_020441c8 kind:function(arm,size=0x8) addr:0x020441c8
-func_020441d0 kind:function(arm,size=0x8) addr:0x020441d0
-func_020441d8 kind:function(arm,size=0x14) addr:0x020441d8
-func_020441ec kind:function(arm,size=0x14) addr:0x020441ec
-func_02044200 kind:function(arm,size=0x14) addr:0x02044200
-func_02044214 kind:function(arm,size=0x9c) addr:0x02044214
-func_020442b0 kind:function(arm,size=0x68) addr:0x020442b0
-func_02044318 kind:function(arm,size=0x6c) addr:0x02044318
+_ZN16cDisplayCellAnimD2Ev kind:function(arm,size=0x28) addr:0x02044198
+_ZN16cDisplayCellAnim8GetScaleEv kind:function(arm,size=0x8) addr:0x020441c0
+_ZNK16cDisplayCellAnim8GetScaleEv kind:function(arm,size=0x8) addr:0x020441c8
+_ZN16cDisplayCellAnim8vfunc_30Ev kind:function(arm,size=0x8) addr:0x020441d0
+_ZNK16cDisplayCellAnim13IsTranslucentEv kind:function(arm,size=0x14) addr:0x020441d8
+_ZN16cDisplayCellAnim14UpdateDistanceEv kind:function(arm,size=0x14) addr:0x020441ec
+_ZN16cDisplayCellAnim9IsVisibleEP11DisplayList kind:function(arm,size=0x14) addr:0x02044200
+_ZN16cDisplayCellAnim4DrawEP11DisplayList kind:function(arm,size=0x9c) addr:0x02044214
+_ZN16cDisplayCellAnim14SetPolygonAttrEP11DisplayList kind:function(arm,size=0x68) addr:0x020442b0
+_ZN16cDisplayCellAnim8DrawCellEP11DisplayList kind:function(arm,size=0x6c) addr:0x02044318
 func_02044384 kind:function(arm,size=0x1a4) addr:0x02044384
 func_02044528 kind:function(arm,size=0x5c) addr:0x02044528
 _ZN17cDisplayRenderObjD1Ev kind:function(arm,size=0x20) addr:0x02044584
@@ -5331,8 +5331,7 @@ data_020b3574 kind:data(any) addr:0x020b3574
 data_020b3580 kind:data(any) addr:0x020b3580
 data_020b3594 kind:data(any) addr:0x020b3594
 data_020b3598 kind:data(any) addr:0x020b3598
-data_020b39b0 kind:data(any) addr:0x020b39b0
-data_020b39bc kind:data(any) addr:0x020b39bc
+sCameraUp kind:data(any) addr:0x020b39b0 local
 sLights kind:data(any) addr:0x020b39e0 local
 data_020b39f0 kind:data(any) addr:0x020b39f0
 data_020b39f1 kind:data(any) addr:0x020b39f1
@@ -6318,7 +6317,7 @@ _ZTS9cResource kind:data(any) addr:0x020c1f10
 _ZTS16cResourceManager kind:data(any) addr:0x020c1f1c
 _ZTV9cResource kind:data(any) addr:0x020c1f30
 _ZTV16cResourceManager kind:data(any) addr:0x020c1f4c
-data_020c1f78 kind:data(any) addr:0x020c1f78
+sScale kind:data(any) addr:0x020c1f78 local
 _ZTV18cDisplayCellAnimEx kind:data(any) addr:0x020c1f84
 data_020c1fc0 kind:data(any) addr:0x020c1fc0
 _ZTI17cDisplayRenderObj kind:data(any) addr:0x020c1fc4
@@ -7593,7 +7592,11 @@ data_020dd902 kind:bss addr:0x020dd902
 data_020dd910 kind:bss addr:0x020dd910
 sRenderer kind:bss addr:0x020dd91c local
 data_020dd920 kind:bss addr:0x020dd920
-data_020dd924 kind:bss addr:0x020dd924
+sSlope kind:bss addr:0x020dd924 local
+sInstance kind:bss addr:0x020dd928 local
+sShadowSlope kind:bss addr:0x020dd92c local
+sPosition kind:bss addr:0x020dd930 local
+sOffset kind:bss addr:0x020dd93c local
 data_020dd948 kind:bss addr:0x020dd948
 data_020dd954 kind:bss addr:0x020dd954
 data_020dd994 kind:bss addr:0x020dd994

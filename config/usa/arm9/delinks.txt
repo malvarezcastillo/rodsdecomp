@@ -1157,6 +1157,13 @@ src/Main/System/cResource.cpp:
     .text       start:0x02043370 end:0x0204355c
     .data       start:0x020c1f00 end:0x020c1f78
 
+src/Main/Graphics/Renderer.cpp:
+    complete
+    .text       start:0x0204355c end:0x02043f84
+    .rodata     start:0x020b39b0 end:0x020b39e0
+    .data       start:0x020c1f78 end:0x020c1fc0
+    .bss        start:0x020dd924 end:0x020dd948
+
 src/Main/Graphics/DisplayList.cpp:
     complete
     .text       start:0x02044918 end:0x02044c9c
@@ -1421,6 +1428,10 @@ libs/msl/src/MSL_C/locale.c:
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
+
+src/Main/Graphics/cCell3DRTTI.cpp:
+    complete
+    .data       start:0x020c1bf0 end:0x020c1c68
 
 src/Main/Scene/cBase3DSceneRTTI.cpp:
     complete

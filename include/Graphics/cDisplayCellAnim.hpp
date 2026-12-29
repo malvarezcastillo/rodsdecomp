@@ -36,9 +36,9 @@ public:
 class cDisplayCellAnimEx : public cDisplayCellAnim {
 public:
     /* 5C */ cVecFx32 mWorldPosition;
-    /* 6C */ u32 mUnk_6C : 1;
-    /* 6C */ u32 mUnk_6C_1 : 1;
-    /* 70 */ cVecFx32 mUnk_70;
+    /* 6C */ u32 mDrawShadow : 1;
+    /* 6C */ u32 mDrawSprite : 1;
+    /* 70 */ cVecFx32 mOffset;
     /* 80 */
 
     cDisplayCellAnimEx();
