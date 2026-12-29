@@ -510,6 +510,8 @@ static inline void SetPhysicalRates(CharacterStats::Values4 &values, const u16 (
 
 // Not matching yet: 154 bytes differ. The original keeps the defender in r6, the skill in r7 and the damage in r5, the
 // compiler uses r5, r6 and r7. Two loads of the target's unit ID also use another stack slot.
+// It is the last open function of this file. To complete the file, also give the inline functions of cSkillData, cItemBase
+// and CFlag that are declared without a body their code, and move the .data of cActionRTTI.cpp here.
 bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 attack, u8 forceCritical, Damage *damage) {
     int amount;
     int targetUnit;

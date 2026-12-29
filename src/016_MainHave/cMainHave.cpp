@@ -1343,7 +1343,7 @@ void cMainHave::DrawConsumables() {
 }
 
 // Not matching yet: the original compares the number of card slots with 0 after copying it. The compiler uses the flags of
-// the copy instead.
+// the copy instead. A signed `slots > 0` gives the comparison, but then `ble` instead of `beq`.
 void cMainHave::DrawEquipment() {
     char text[64];
     sprintf(text, "%2d/%2d", mListPage + 1, mPageCount);
