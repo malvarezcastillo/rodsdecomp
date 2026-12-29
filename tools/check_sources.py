@@ -23,9 +23,15 @@ sources = [path for dir in ("src", "libs") for path in Path(dir).rglob("*") if p
 included = {name for path in sources for name in re.findall(r'^\s*#\s*include\s*"(?:.*/)?([^"/]+\.c)"', path.read_text("utf-8", "replace"), re.M)}
 unlinked = sorted(path.as_posix() for path in sources if path.as_posix() not in names and path.name not in included)
 
+# The linker script of the ARM7 program lists its source files
+arm7_objects = set(re.findall(r"(\w+)\.o\b", Path("arm7/arm7.lcf").read_text("utf-8")))
+arm7_unlinked = sorted(path.as_posix() for path in Path("arm7").rglob("*") if path.suffix in (".c", ".s") and path.stem not in arm7_objects)
+
 print(f"{len(names) - len(incomplete)} of {len(names)} source files are linked")
 for name in incomplete:
     print(f"The original code is linked, because the file is not marked complete: {name}")
 for name in unlinked:
     print(f"Not in any delinks.txt: {name}")
-exit(1 if unlinked or args.complete and incomplete else 0)
+for name in arm7_unlinked:
+    print(f"Not in arm7/arm7.lcf: {name}")
+exit(1 if unlinked or arm7_unlinked or args.complete and incomplete else 0)

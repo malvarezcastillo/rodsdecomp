@@ -101,8 +101,45 @@ AS_FLAGS = " ".join([
     "-gccinc",              # Search for include files in the directory of the source file
     "-msgstyle gcc",
 ])
+ARM7_AS_FLAGS = " ".join([
+    "-proc arm4T",
+    "-16",                  # Start in Thumb mode
+    "-gccinc",
+    "-msgstyle gcc",
+    "-i arm7/include",
+])
 # mwccarm 1.2 has neither -ipa nor C99
 CRYPTO_CC_FLAGS = NITRO_CC_FLAGS.replace("-ipa file ", "").replace("-lang=c99", "-lang=c")
+# The program of the ARM7, with its own copies of the files and headers of NitroSDK
+ARM7_CC_FLAGS = " ".join([
+    "-O4,s",                # Optimize maximally for size
+    "-enum int",
+    "-char signed",
+    "-proc arm7tdmi",
+    "-gccext,on",
+    "-fp soft",
+    "-inline on,noauto",
+    "-ipa file",
+    "-lang=c99",
+    "-Cpp_exceptions off",
+    "-interworking",
+    "-w off",
+    "-sym on",
+    "-gccinc",
+    "-nolink",
+    "-msgstyle gcc",
+    "-DSDK_TS",
+    "-DSDK_4M",
+    "-DSDK_ARM7",
+    "-DSDK_CW",
+    "-DSDK_CW_FORCE_EXPORT_SUPPORT",
+    "-DSDK_CODE_ARM",
+    "-DSDK_FINALROM",
+    "-DSDK_NOINIT",
+    "-DSDK_PATCH3",         # Corrects the microphone samples
+    "-DSP1P3_BUG_FOR_CONDITIONAL_ASM_INSTRUCTIONS", # The inline assembler of 2.0/sp1p2 needs branches instead
+    "-include nitro.h",
+])
 # Flags for source files under these directories, instead of CC_FLAGS
 DIR_CC_FLAGS = {
     "libs/lua": f"{CC_FLAGS} -str noreuse,nopool -lang=c",
@@ -114,6 +151,7 @@ DIR_CC_FLAGS = {
     "libs/msl": MSL_CC_FLAGS,
     "libs/msl/src/MSL_Runtime": MSL_RUNTIME_CC_FLAGS,
     "libs/libcrypto": CRYPTO_CC_FLAGS,
+    "arm7": ARM7_CC_FLAGS,
 }
 # Compiler version for source files under these directories, instead of MWCC_VERSION
 DIR_MWCC_VERSIONS = {
@@ -124,6 +162,7 @@ DIR_MWCC_VERSIONS = {
     "libs/NitroDWC/libraries/util": "2.0/sp1p5",
     "libs/gamespy": "2.0/sp2p3",
     "libs/libcrypto": "1.2/sp2p3",
+    "arm7": "2.0/sp1p2",
 }
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
@@ -152,6 +191,15 @@ ARM9_LD_FLAGS = " ".join([
     "-force_active Hash2Constants", # Keep code that is only used with fixed offsets
     "-m Entry",             # Set entry function
 ])
+ARM7_LD_FLAGS = " ".join([
+    "-proc arm7tdmi",
+    "-dead",
+    "-nostdlib",
+    "-interworking",
+    "-map closure,unused",
+    "-msgstyle gcc",
+    "-m _start",
+])
 DSD_OBJDIFF_ARGS = " ".join([
     "--scratch",                        # Metadata for creating decomp.me scratches
     "--custom-make ninja",              # Command for rebuilding files
@@ -169,6 +217,7 @@ config_path      = root_path / "config"
 build_path       = root_path / "build"
 src_path         = root_path / "src"
 libs_path        = root_path / "libs"
+arm7_path        = root_path / "arm7"
 extract_path     = root_path / "extract"
 tools_path       = root_path / "tools"
 mwcc_root        = args.compiler or tools_path / "mwccarm"
@@ -184,14 +233,19 @@ for root, dirs, _ in os.walk(libs_path):
     for dir in dirs:
         if dir == "include":
             includes.append(Path(root) / dir)
-CC_INCLUDES = " ".join(f"-i {include}" for include in includes)
+arm7_includes = [
+    arm7_path / "include",
+    arm7_path / "include" / "nitro_wl" / "ARM7",
+    *sorted((arm7_path / "libraries").glob("*/include")),
+    arm7_path / "libraries" / "wm" / "include" / "ARM7",
+    libs_path / "msl" / "include",
+]
 # For GCC and Clang, which preprocess the context for decomp.me and check the code in the editor
 GNU_FLAGS = [
     "-nostdinc",
     "-D__MWERKS__=0x4000",
     "-D__arm",
     "-D__option(x)=__option_##x", # 0 for all options except the ones below
-    *(f"-I{include}" for include in includes),
 ]
 CLANG_FLAGS = [
     "-target", "armv5te-none-eabi",
@@ -248,13 +302,17 @@ def compiler_flags(source_file: Path) -> str:
     return flags
 
 
+def compiler_includes(source_file: Path) -> list[Path]:
+    return arm7_includes if source_file.is_relative_to(arm7_path) else includes
+
+
 def gnu_flags(source_file: Path, game_version: str) -> list[str]:
     '''The macros and included files among the compiler flags, for GCC and Clang'''
     flags = shlex.split(compiler_flags(source_file))
     macros = [flag for flag in flags if flag.startswith("-D")]
     headers = [arg for flag, header in zip(flags, flags[1:]) if flag == "-include" for arg in (flag, header)]
     options = ["-D__option_wchar_type=1"] if "-lang=c++" in flags else []
-    return [*GNU_FLAGS, *options, f"-D{game_version}", *macros, *headers]
+    return [*GNU_FLAGS, *(f"-I{include}" for include in compiler_includes(source_file)), *options, f"-D{game_version}", *macros, *headers]
 
 
 class Project:
@@ -300,17 +358,23 @@ class Project:
         return self.game_build / "build" / "rom_config.yaml"
 
     def source_files(self) -> Generator[Path, None, None]:
-        yield from get_c_cpp_files([src_path, libs_path])
+        yield from get_c_cpp_files([src_path, libs_path, arm7_path])
 
     def source_object_files(self) -> list[str]:
         files: list[str] = []
-        for source_file in [*self.source_files(), *get_asm_files([src_path, libs_path])]:
+        for source_file in [*self.source_files(), *get_asm_files([src_path, libs_path, arm7_path])]:
             src_obj_path = self.game_build / source_file
             files.append(str(src_obj_path.with_suffix(".o")))
         return files
 
     def arm9_o(self) -> Path:
         return self.game_build / "arm9.o"
+
+    def arm7_o(self) -> Path:
+        return self.game_build / "arm7.o"
+
+    def arm7_bin(self) -> Path:
+        return self.game_build / "build" / "arm7.bin"
 
     def arm9_disassembly_dir(self) -> Path:
         return self.game_build / "asm"
@@ -415,7 +479,7 @@ def main():
         n.newline()
 
         # -MMD excludes all includes instead of just system includes for some reason, so use -MD instead.
-        mwcc_cmd = f'{WINE_COMMAND} {SJISWRAP} "$cc" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
+        mwcc_cmd = f'{WINE_COMMAND} {SJISWRAP} "$cc" $cc_flags $includes -d $game_version -MD -c $in -o $basedir'
         mwcc_implicit = [SJISWRAP]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
@@ -432,7 +496,7 @@ def main():
 
         n.rule(
             name="mwasm",
-            command=f'{WINE_COMMAND} "{AS}" {AS_FLAGS} -c $in -o $out'
+            command=f'{WINE_COMMAND} "{AS}" $as_flags -c $in -o $out'
         )
         n.newline()
 
@@ -456,8 +520,16 @@ def main():
         n.newline()
 
         n.rule(
+            name="mwld_arm7",
+            command=f'{WINE_COMMAND} "{LD}" {ARM7_LD_FLAGS} @$out.txt $lcf_file -o $out',
+            rspfile="$out.txt",
+            rspfile_content="$in_newline",
+        )
+        n.newline()
+
+        n.rule(
             name="rom_config",
-            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom config --elf $in --config $config_path"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom config --elf $in --config $config_path && {PYTHON} tools/rom_config_arm7.py $out $arm7_bin"
         )
         n.newline()
 
@@ -540,6 +612,7 @@ def main():
             add_disassemble_builds(n, project)
             add_mwcc_builds(n, project, mwcc_implicit)
             add_mwasm_builds(n, project)
+            add_arm7_builds(n, project)
             add_mwld_and_rom_builds(n, project)
             add_check_builds(n, project)
             add_objdiff_builds(n, project)
@@ -663,6 +736,37 @@ def add_extract_build(n: ninja_syntax.Writer, project: Project):
         n.newline()
 
 
+def add_arm7_builds(n: ninja_syntax.Writer, project: Project):
+    lcf_file = str(arm7_path / "arm7.lcf")
+    sources = [*get_c_cpp_files([arm7_path]), *get_asm_files([arm7_path])]
+    # The division routines are the same ones as in the ARM9 program
+    sources += [libs_path / "msl" / "src" / "Mathlib" / f"{name}.s" for name in ("_ll_div", "_s32_div_f", "_u32_div_f")]
+    # The linker places .wram sections in the order of the objects
+    order = re.findall(r"(\w+)\.o \(\.text\)", (arm7_path / "arm7.lcf").read_text())
+    sources.sort(key=lambda source: order.index(source.stem) if source.stem in order else len(order))
+    n.build(
+        inputs=[str((project.game_build / source).with_suffix(".o")) for source in sources],
+        implicit=[lcf_file, LD, *([WINE] if WINE == DEFAULT_WIBO_PATH else [])],
+        rule="mwld_arm7",
+        outputs=str(project.arm7_o()),
+        implicit_outputs=str(project.arm7_bin()),
+        variables={
+            "lcf_file": lcf_file,
+        }
+    )
+    n.newline()
+
+    n.build(
+        inputs=str(project.arm7_bin()),
+        rule="sha1",
+        outputs="arm7",
+        variables={
+            "sha1_file": str(project.game_config / "arm7" / "arm7.sha1"),
+        },
+    )
+    n.newline()
+
+
 def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.comment("Run linker")
     objects_to_link = [file['object_to_link'] for file in project.files() if not file['name'].startswith("_dsd_gap")]
@@ -693,10 +797,11 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     rom_config_file = str(project.build_rom_config())
     n.build(
         inputs=elf_file,
-        implicit=DSD,
+        implicit=[DSD, "tools/rom_config_arm7.py"],
         rule="rom_config",
         outputs=rom_config_file,
         variables={
+            "arm7_bin": project.arm7_bin().name,
             "config_path": str(project.arm9_config_yaml()),
         }
     )
@@ -705,7 +810,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     rom_file = project.build_rom()
     n.build(
         inputs=rom_config_file,
-        implicit=[DSD, BLOWFISH_KEY],
+        implicit=[DSD, BLOWFISH_KEY, str(project.arm7_bin())],
         rule="rom_build",
         outputs=rom_file,
     )
@@ -730,7 +835,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 
 
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
-    for source_file in get_c_cpp_files([src_path, libs_path]):
+    for source_file in project.source_files():
         src_obj_path = project.game_build / source_file
         cc = compiler_path(compiler_version(source_file))
         n.build(
@@ -742,6 +847,7 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
                 "cc": cc,
                 "game_version": project.game_version,
                 "cc_flags": compiler_flags(source_file),
+                "includes": " ".join(f"-i {include}" for include in compiler_includes(source_file)),
                 "basedir": os.path.dirname(src_obj_path),
                 "basefile": str(src_obj_path.with_suffix("")),
             },
@@ -766,13 +872,16 @@ def add_mwasm_builds(n: ninja_syntax.Writer, project: Project):
     implicit = [AS]
     if platform.system != "windows" and WINE == DEFAULT_WIBO_PATH:
         implicit.append(WINE)
-    implicit += map(str, sorted(libs_path.rglob("*.inc")))
-    for source_file in get_asm_files([src_path, libs_path]):
+    implicit += map(str, sorted([*libs_path.rglob("*.inc"), *arm7_path.rglob("*.inc")]))
+    for source_file in get_asm_files([src_path, libs_path, arm7_path]):
         n.build(
             inputs=str(source_file),
             implicit=implicit,
             rule="mwasm",
             outputs=str((project.game_build / source_file).with_suffix(".o")),
+            variables={
+                "as_flags": ARM7_AS_FLAGS if source_file.is_relative_to(arm7_path) else AS_FLAGS,
+            },
         )
         n.newline()
 
@@ -899,7 +1008,7 @@ def add_check_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     n.build(
-        inputs=["check_modules", "check_symbols", "check_sources"],
+        inputs=["check_modules", "check_symbols", "check_sources", "arm7"],
         rule="phony",
         outputs="check",
     )
@@ -953,6 +1062,7 @@ def add_configure_build(n: ninja_syntax.Writer, project: Project):
             # Require dsd to exist when rerunning configure.py
             DSD,
             *project.dsd_configs(),
+            str(arm7_path / "arm7.lcf"),
         ]
     )
 

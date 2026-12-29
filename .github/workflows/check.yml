@@ -21,5 +21,5 @@ jobs:
           .venv/bin/python -m pip install -r tools/requirements.txt
       - run: .venv/bin/pre-commit run --all-files --show-diff-on-failure
       - run: .venv/bin/python tools/configure.py usa
-      - run: ninja objects
+      - run: ninja objects arm7
       - run: .venv/bin/python tools/check_sources.py --config-path config/usa/arm9/config.yaml --complete

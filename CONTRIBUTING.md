@@ -12,6 +12,7 @@
         - `libs|src/`: Built C/C++ code
         - `arm9.o`: Linked ELF object
         - `arm9.o.xMAP`: Map file listing memory addresses for all symbols
+- `arm7/`: The program of the ARM7, the second processor
 - `config/`: [`dsd`](https://github.com/AetiasHax/ds-decomp) configuration files
 - `docs/`: Documentation
 - `extract/`: Game assets, extracted from your own ROM
@@ -38,7 +39,7 @@ See [docs/decompiling.md](docs/decompiling.md).
 
 A source file is only marked `complete` when the whole build passes with it. A function that matches in objdiff alone does not count.
 
-GitHub checks the format of each pull request, and that all files compile and are marked `complete`. It has no ROM, so it can't check whether they match. Run `ninja` for that.
+GitHub checks the format of each pull request, that all files compile and are marked `complete`, and that the ARM7 program matches. It has no ROM, so it can't check whether the rest matches. Run `ninja` for that.
 
 ## Names
 Classes, vtables, type info and destructors are named after the C++ type information in the ROM, and library functions after matching library code. Keep those names. Everything else is our own naming. See [docs/provenance.md](docs/provenance.md#names) for how each kind of name was obtained.

@@ -13,7 +13,7 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The build reproduces the whole ROM. All code of the ARM9, the main processor of the DS, is built from source, except for the BIOS calls and a few version strings. This includes the libraries:
+The build reproduces the whole ROM. The programs of both processors of the DS are built from source, except for the BIOS calls and a few version strings of the ARM9, the main one. This includes the libraries:
 
 - NitroSDK and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
@@ -23,12 +23,12 @@ The build reproduces the whole ROM. All code of the ARM9, the main processor of 
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
 - The game itself (`src`)
+- The program of the ARM7, the second processor (`arm7`). It is a standard component of NitroSDK, not code of the game.
 
 Some functions only match with a trick, and some functions and members don't have a real name yet. See [Fake matches](docs/decompiling.md#fake-matches) and [CONTRIBUTING.md](CONTRIBUTING.md#names).
 
 The build takes these parts from your ROM:
 
-- The program of the ARM7, the second processor. It is a standard component of NitroSDK, not code of the game.
 - The 2,020 compiled Lua scripts, which control maps, events, quests and shops. See [Scripts](docs/scripts.md).
 - Graphics, sound, texts and the other files of the game
 - The BIOS calls and the version strings of the libraries

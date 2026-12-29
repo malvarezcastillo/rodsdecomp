@@ -2,12 +2,12 @@
 
 `tools/configure.py` generates `build.ninja`, and `ninja` runs the steps below. The structure comes from [zeldaret/ph](https://github.com/zeldaret/ph).
 
-1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. The ARM7 program is not decompiled in this project. First, `tools/sha1.py` checks that your ROM is the supported one.
+1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. First, `tools/sha1.py` checks that your ROM is the supported one.
 2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects.
-3. **Compile.** `mwccarm` compiles the C and C++ files in `src/` and `libs/`, and `mwasmarm` assembles the `.s` files. `ninja objects` stops after this step and needs no ROM.
-4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and removes `.exceptix` from its `KEEP_SECTION` list, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
+3. **Compile.** `mwccarm` compiles the C and C++ files in `src/`, `libs/` and `arm7/`, and `mwasmarm` assembles the `.s` files. `ninja objects` stops after this step and needs no ROM.
+4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and removes `.exceptix` from its `KEEP_SECTION` list, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object. The ARM7 program has [its own link](#arm7-program).
 5. **Build the ROM.** `ds-rom` packs the linked modules and the extracted files into `rods_usa.nds`.
-6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build. `tools/check_sources.py` fails if a source file is in no `delinks.txt`, and lists the files that are not marked `complete`. Without that list, a ROM could be right only because it contains the original code.
+6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build. `tools/check_sources.py` fails if a source file is in no `delinks.txt` or missing from `arm7/arm7.lcf`, and lists the files that are not marked `complete`. Without that list, a ROM could be right only because it contains the original code.
 
 ## Modules
 
@@ -47,7 +47,19 @@ The files under `libs/Nitro*` keep the names and the layout of Nintendo's librar
 - `DGTi_hash2_arm4_small` in `sha1s-arm4cw.c` loads the constants in front of it with fixed offsets, so the linker sees no reference to them. `-force_active` in `ARM9_LD_FLAGS` keeps them.
 - The BIOS calls (`SVC_*`, `0x0200008c` to `0x020007a8`) stay in the original code. They are 18 stubs of two or three instructions with filler bytes between them that differ from game to game. Half of the stubs start at an address that isn't a multiple of 4, where the linker can't place compiled code.
 
-Source files that contain no code from the ROM were left out, but not all of the headers that only they need.
+Source files that contain no code from the ROM were left out, and so were the headers that only they need.
+
+## ARM7 program
+
+`ninja arm7` builds the program of the second processor, `build/usa/build/arm7.bin`, and compares its SHA-1 with `config/usa/arm7/arm7.sha1`. It needs no ROM. `tools/rom_config_arm7.py` then makes the ROM use this file instead of the extracted one.
+
+`dsd` has no part in it, because nothing is taken from the original program: all of it comes from the files in `arm7/`, and three division routines from `libs/msl`. The linker script `arm7/arm7.lcf` is therefore written by hand. It gives the order of the files, and these details matter:
+
+- `* (.wram)` has to be a wildcard. If the files are listed one by one, the linker adds empty stubs in front of calls to these functions.
+- The linker places the `.wram` sections in the order of the objects on the command line, so `tools/configure.py` sorts them like the linker script.
+- A few functions of the wireless driver are in the WRAM and the rest in the main memory, so the script names them with `OBJECT`.
+
+`arm7/` has its own copies of the NitroSDK files that both processors use, such as `os_thread.c`. Those in `libs/NitroSDK` only contain the ARM9 side.
 
 ## Secure area key
 

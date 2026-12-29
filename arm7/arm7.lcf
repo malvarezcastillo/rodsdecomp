@@ -1,0 +1,309 @@
+MEMORY {
+    STATIC : ORIGIN = 0x02380000 > build/arm7.bin
+    WRAM : ORIGIN = 0x037f8000 >> build/arm7.bin
+    MAIN : ORIGIN = 0x027e0000 >> build/arm7.bin
+    AUTOLOAD_INFO : ORIGIN = 0 >> build/arm7.bin
+}
+
+SECTIONS {
+    # Runs first, and copies the two autoload blocks to their addresses
+    .STATIC : {
+        ALIGNALL(4);
+        SDK_STATIC_START = .;
+        crt0.o (.text)
+        crt0.o (.rodata)
+        WRITEW 0; # End of the empty list of static initializers
+        SDK_STATIC_END = .;
+        SDK_STATIC_SIZE = SDK_STATIC_END - SDK_STATIC_START;
+    } > STATIC
+
+    .STATIC.bss : {
+        SDK_STATIC_BSS_START = .;
+        SDK_STATIC_BSS_END = .;
+    } >> STATIC
+
+    # Memory that only the ARM7 can use
+    .WRAM : {
+        ALIGNALL(4);
+        SDK_AUTOLOAD_WRAM_START = .;
+        main.o (.text)
+        OBJECT(MainTaskRoutine, TaskMan.o)
+        OBJECT(AddTask, TaskMan.o)
+        OBJECT(DeleteTask, TaskMan.o)
+        OBJECT(LowestIdleTask, TaskMan.o)
+        OBJECT(ExecuteMessage, TaskMan.o)
+        OBJECT(NewHeapBuf, BufMan.o)
+        OBJECT(DeleteHeapBuf, BufMan.o)
+        OBJECT(AllocateHeapBuf, BufMan.o)
+        OBJECT(ReleaseHeapBuf, BufMan.o)
+        OBJECT(MoveHeapBuf, BufMan.o)
+        OBJECT(AddHeapBuf, BufMan.o)
+        OBJECT(GetHeapBufNextAdrs, BufMan.o)
+        OBJECT(RequestCmdTask, WlCmdIf.o)
+        OBJECT(SendMessageToWmDirect, WlCmdIf.o)
+        OBJECT(WStart, WlNic.o)
+        OBJECT(WStop, WlNic.o)
+        OBJECT(WSetStaState, WlNic.o)
+        OBJECT(WlIntr, WlIntr.o)
+        OBJECT(WlIntrPreTbtt, WlIntr.o)
+        OBJECT(WlIntrTbtt, WlIntr.o)
+        OBJECT(WlIntrActEnd, WlIntr.o)
+        OBJECT(WlIntrCntOvf, WlIntr.o)
+        OBJECT(WlIntrTxErr, WlIntr.o)
+        OBJECT(WlIntrRxCntup, WlIntr.o)
+        OBJECT(WlIntrTxEnd, WlIntr.o)
+        OBJECT(WlIntrRxEnd, WlIntr.o)
+        OBJECT(WlIntrMpEnd, WlIntr.o)
+        OBJECT(WlIntrStartTx, WlIntr.o)
+        OBJECT(WlIntrStartRx, WlIntr.o)
+        OBJECT(SetParentTbttTxq, WlIntr.o)
+        OBJECT(MacBugTxMp, WlIntr.o)
+        OBJECT(AdjustRingPointer, WlIntr.o)
+        OBJECT(CheckKeyTxEnd, WlIntr.o)
+        OBJECT(WlIntrTxBeaconTask, WlIntrTask.o)
+        OBJECT(WlIntrTxEndTask, WlIntrTask.o)
+        OBJECT(WlIntrRxEndTask, WlIntrTask.o)
+        OBJECT(WlIntrMpEndTask, WlIntrTask.o)
+        OBJECT(SetParentTbttTxqTask, WlIntrTask.o)
+        OBJECT(TakeoutRxFrame, WlIntrTask.o)
+        OBJECT(InitTxCtrl, TxCtrl.o)
+        OBJECT(InitRxCtrl, RxCtrl.o)
+        OBJECT(WaitLoop_Rxpe, WaitLoop.o)
+        OBJECT(WaitLoop_Waitus, WaitLoop.o)
+        OBJECT(WaitLoop_ClrAid, WaitLoop.o)
+        OBJECT(WaitLoop_BbpAccess, WaitLoop.o)
+        OBJECT(WaitLoop_RfAccess, WaitLoop.o)
+        os_irqHandler.o (.text)
+        os_irqTable.o (.text)
+        os_interrupt.o (.text)
+        os_spinLock.o (.text)
+        os_thread.o (.text)
+        os_context.o (.text)
+        os_message.o (.text)
+        os_mutex.o (.text)
+        os_init.o (.text)
+        os_arena.o (.text)
+        os_alloc.o (.text)
+        os_timer.o (.text)
+        os_tick.o (.text)
+        os_alarm.o (.text)
+        os_valarm.o (.text)
+        os_system.o (.text)
+        os_reset.o (.text)
+        os_terminate.o (.text)
+        mi_dma.o (.text)
+        mi_memory.o (.text)
+        mi_swap.o (.text)
+        pxi_init.o (.text)
+        pxi_fifo.o (.text)
+        gpio.o (.text)
+        pad_xyButton.o (.text)
+        snd_global.o (.text)
+        snd_channel.o (.text)
+        snd_util.o (.text)
+        snd_main.o (.text)
+        snd_capture.o (.text)
+        snd_exchannel.o (.text)
+        snd_seq.o (.text)
+        snd_bank.o (.text)
+        snd_work.o (.text)
+        snd_alarm.o (.text)
+        snd_command.o (.text)
+        fs_file.o (.text)
+        card_common.o (.text)
+        card_spi.o (.text)
+        card_rom.o (.text)
+        card_request.o (.text)
+        card_pullOut.o (.text)
+        subpsyscall.o (.text)
+        math.o (.text)
+        spi.o (.text)
+        tp.o (.text)
+        tp_sampling.o (.text)
+        pm.o (.text)
+        pm_send.o (.text)
+        pm_pmic.o (.text)
+        pm_utility.o (.text)
+        pm_sleep.o (.text)
+        pm_selfBlink.o (.text)
+        wvr.o (.text)
+        mic.o (.text)
+        mic_sampling.o (.text)
+        mic_irq.o (.text)
+        ctrdg.o (.text)
+        ctrdg_sp.o (.text)
+        _ll_div.o (.text)
+        _s32_div_f.o (.text)
+        _u32_div_f.o (.text)
+        snd_util.o (.rodata)
+        snd_exchannel.o (.rodata)
+        card_spi.o (.rodata)
+        mic_irq.o (.rodata)
+        . = ALIGN(4);
+        * (.wram)
+        . = ALIGN(4);
+        os_irqTable.o (.data)
+        snd_channel.o (.data)
+        snd_util.o (.data)
+        card_rom.o (.data)
+        card_pullOut.o (.data)
+        pm_utility.o (.data)
+        pm_selfBlink.o (.data)
+        ctrdg_sp.o (.data)
+        . = ALIGN(4);
+        SDK_AUTOLOAD_WRAM_END = .;
+    } > WRAM
+
+    .WRAM.bss : {
+        ALIGNALL(4);
+        SDK_AUTOLOAD_WRAM_BSS_START = .;
+        os_irqHandler.o (.bss)
+        os_irqTable.o (.bss)
+        os_spinLock.o (.bss)
+        os_thread.o (.bss)
+        os_arena.o (.bss)
+        os_alloc.o (.bss)
+        os_timer.o (.bss)
+        os_tick.o (.bss)
+        os_alarm.o (.bss)
+        os_valarm.o (.bss)
+        os_reset.o (.bss)
+        pxi_fifo.o (.bss)
+        pad_xyButton.o (.bss)
+        snd_channel.o (.bss)
+        snd_main.o (.bss)
+        snd_exchannel.o (.bss)
+        snd_seq.o (.bss)
+        snd_work.o (.bss)
+        snd_command.o (.bss)
+        card_common.o (.bss)
+        card_spi.o (.bss)
+        card_rom.o (.bss)
+        card_pullOut.o (.bss)
+        spi.o (.bss)
+        tp.o (.bss)
+        tp_sampling.o (.bss)
+        pm.o (.bss)
+        pm_selfBlink.o (.bss)
+        wvr.o (.bss)
+        mic.o (.bss)
+        mic_sampling.o (.bss)
+        mic_irq.o (.bss)
+        ctrdg.o (.bss)
+        ctrdg_sp.o (.bss)
+        . = ALIGN(4);
+        * (.wram.bss)
+        . = ALIGN(4);
+        SDK_AUTOLOAD_WRAM_BSS_END = .;
+    } >> WRAM
+
+    # Main memory. Only the wireless, NVRAM and clock drivers are here
+    .MAIN : {
+        ALIGNALL(4);
+        SDK_AUTOLOAD_MAIN_START = .;
+        wmsp_system.o (.text)
+        wmsp_indicate.o (.text)
+        wmsp_request.o (.text)
+        wmsp_wl_control.o (.text)
+        req_Initialize.o (.text)
+        req_Reset.o (.text)
+        req_End.o (.text)
+        req_SetParentParam.o (.text)
+        req_StartParent.o (.text)
+        req_EndParent.o (.text)
+        req_StartScan.o (.text)
+        req_EndScan.o (.text)
+        req_StartConnect.o (.text)
+        req_Disconnect.o (.text)
+        req_StartMP.o (.text)
+        req_SetMPData.o (.text)
+        req_EndMP.o (.text)
+        req_StartDCF.o (.text)
+        req_SetDCFData.o (.text)
+        req_EndDCF.o (.text)
+        req_SetWEPKey.o (.text)
+        req_SetGameInfo.o (.text)
+        req_SetBeaconTxRxInd.o (.text)
+        req_StartTestMode.o (.text)
+        req_StopTestMode.o (.text)
+        req_SetLifeTime.o (.text)
+        req_MeasureChannel.o (.text)
+        req_InitWirelessCounter.o (.text)
+        req_GetWirelessCounter.o (.text)
+        wmsp_valarm.o (.text)
+        valarm_SetMPData.o (.text)
+        wmsp_port.o (.text)
+        req_SetEntry.o (.text)
+        req_AutoDeAuth.o (.text)
+        req_Enable.o (.text)
+        req_Disable.o (.text)
+        req_PowerOn.o (.text)
+        req_PowerOff.o (.text)
+        req_SetMPParameter.o (.text)
+        req_SetBeaconPeriod.o (.text)
+        req_AutoDisconnect.o (.text)
+        req_SetPowerSaveMode.o (.text)
+        req_StartTestRxMode.o (.text)
+        req_StopTestRxMode.o (.text)
+        WlSys.o (.text)
+        TaskMan.o (.text)
+        BufMan.o (.text)
+        WlNic.o (.text)
+        Diag.o (.text)
+        WlIntr.o (.text)
+        WlIntrTask.o (.text)
+        CAM.o (.text)
+        WaitLoop.o (.text)
+        WlCmdIf.o (.text)
+        MLME.o (.text)
+        ParamCmd.o (.text)
+        DevCmd.o (.text)
+        MA.o (.text)
+        TxCtrl.o (.text)
+        RxCtrl.o (.text)
+        ApList.o (.text)
+        Flash.o (.text)
+        nvram.o (.text)
+        nvram_instruction.o (.text)
+        control.o (.text)
+        instruction.o (.text)
+        rtc_gpio.o (.text)
+        wmsp_request.o (.rodata)
+        TaskMan.o (.rodata)
+        WlNic.o (.rodata)
+        Diag.o (.rodata)
+        WlCmdIf.o (.rodata)
+        DevCmd.o (.rodata)
+        TxCtrl.o (.rodata)
+        . = ALIGN(4);
+        . = ALIGN(4);
+        SDK_AUTOLOAD_MAIN_END = .;
+    } > MAIN
+
+    .MAIN.bss : {
+        ALIGNALL(4);
+        SDK_AUTOLOAD_MAIN_BSS_START = .;
+        wmsp_system.o (.bss)
+        nvram.o (.bss)
+        control.o (.bss)
+        . = ALIGN(4);
+        SDK_AUTOLOAD_MAIN_BSS_END = .;
+    } >> MAIN
+
+    .AUTOLOAD_INFO : {
+        WRITEW SDK_AUTOLOAD_WRAM_START;
+        WRITEW SDK_AUTOLOAD_WRAM_END - SDK_AUTOLOAD_WRAM_START;
+        WRITEW SDK_AUTOLOAD_WRAM_BSS_END - SDK_AUTOLOAD_WRAM_BSS_START;
+        WRITEW SDK_AUTOLOAD_MAIN_START;
+        WRITEW SDK_AUTOLOAD_MAIN_END - SDK_AUTOLOAD_MAIN_START;
+        WRITEW SDK_AUTOLOAD_MAIN_BSS_END - SDK_AUTOLOAD_MAIN_BSS_START;
+    } > AUTOLOAD_INFO
+
+    SDK_AUTOLOAD_START = SDK_STATIC_END;
+    SDK_AUTOLOAD_LIST = SDK_AUTOLOAD_START + (SDK_AUTOLOAD_WRAM_END - SDK_AUTOLOAD_WRAM_START) + (SDK_AUTOLOAD_MAIN_END - SDK_AUTOLOAD_MAIN_START);
+    SDK_AUTOLOAD_LIST_END = SDK_AUTOLOAD_LIST + SIZEOF(.AUTOLOAD_INFO);
+    SDK_WRAM_ARENA_LO = SDK_AUTOLOAD_WRAM_BSS_END;
+    SDK_SUBPRIV_ARENA_LO = SDK_AUTOLOAD_MAIN_BSS_END;
+    SDK_IRQ_STACKSIZE = 0x400;
+    SDK_SYS_STACKSIZE = 0x400;
+}

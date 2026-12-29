@@ -45,7 +45,7 @@ Verified from the version word in the ARM9 program (`0x04027539`) and the librar
 
 NitroSystem is linked too, but has no version tag.
 
-The ARM7 program is `ichneumon`, a standard component of NitroSDK. This rests on a comparison with the ntrtwl source: compiled with several versions of mwccarm 2.0, it matches functions with about 89% of the bytes of the ARM7 program.
+The ARM7 program is `ichneumon`, a standard component of NitroSDK. Verified: the ntrtwl source gives the same bytes, after changes to the power management (`pm`), `detect_main_memory_size`, `OS_ResetSystem` and `WMSP_Reset`. The changes follow the disassembly. The power management commands in it are the ones that `pm.c` of the ARM9 sends.
 
 ## Compiler
 
@@ -69,6 +69,8 @@ The flags are in `tools/configure.py`:
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
 The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6.
+
+The ARM7 program was compiled with 2.0/sp1p2 and `-O4,s`. Of the ten 2.0 versions tried, from the first one to sp2p4, only this one gives the same bytes.
 
 NitroWiFi only matches completely with 2.0/sp1 and sp1p2, and is built with sp1p2. `check_frag` in `network.c` differs from sp1p5 on and `CPS_Startup` also with sp2p2. With the first release of 2.0, four functions in `network.c`, two in `ssl.c` and `WcmCountBits` differ.
 
@@ -94,6 +96,7 @@ In the version of NitroDWC used here, the reconstruction has C source for `accou
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
 | NitroSDK | Built from source, except the BIOS calls (`syscall`). 912 of 914 functions identified. |
+| ARM7 program (`arm7`) | Built from source, including the BIOS calls. |
 | NitroSystem | Built from source. All 539 functions identified. |
 | Metrowerks C library and runtime | Built from source. 174 of 176 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
@@ -113,7 +116,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 
 | Library | Source | Licence |
 | --- | --- | --- |
-| NitroSDK, NitroSystem, NitroWiFi, NitroDWC | [ntrtwl](https://github.com/ntrtwl), changed for this game. The parts without source there were written here. | None given. Reconstructions of Nintendo's code. |
+| NitroSDK, NitroSystem, NitroWiFi, NitroDWC, ARM7 program | [ntrtwl](https://github.com/ntrtwl), changed for this game. The parts without source there were written here. | None given. Reconstructions of Nintendo's code. |
 | Metrowerks C library and runtime | Parts from [pret/pokeplatinum](https://github.com/pret/pokeplatinum) (`subprojects/msl` until August 2023). The rest was written here, with the PowerPC versions in other decompilation projects as a guide. | None given. Some mathematical functions have a notice of Sun Microsystems that allows copying. |
 | GameSpy SDK | [nitrocaster/GameSpy](https://github.com/nitrocaster/GameSpy), taken back to the version of the game | [libs/gamespy/license.txt](../libs/gamespy/license.txt). The MD5 code has a notice of RSA Data Security. |
 | Lua | [lua.org](https://www.lua.org/) | MIT, see [libs/lua/COPYRIGHT](../libs/lua/COPYRIGHT) |
@@ -137,7 +140,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 
 The names from pokeheartgold include some errors. Four were corrected here, and others may remain among names that come only from that project. The file shows the source of each name.
 
-Six names in the digest library of NitroSDK were chosen for this project, because no source for them is known: `IndexTable` and `SineTable` in `hash1.c`, `test_messages`, `test_repeats` and `test_digests` in `hash2.c`, and `Hash2Constants` in `sha1s-arm4cw.c`. The function `TestHash2` in `hash2.c` is also a reconstruction. It only exists to keep data that Nintendo's version had, and the linker drops it.
+Six names in the digest library of NitroSDK were chosen for this project, because no source for them is known: `IndexTable` and `SineTable` in `hash1.c`, `test_messages`, `test_repeats` and `test_digests` in `hash2.c`, and `Hash2Constants` in `sha1s-arm4cw.c`. `PMi_MakeResult`, `PMi_ReturnResult`, `PM_UTIL_SET_AMP_GAIN`, `PM_UTIL_GET_REGISTER`, `PM_UTIL_SET_REGISTER` and most `PM_UTIL_PARAM_*` constants in the ARM7 program were chosen too, from what the code does. The function `TestHash2` in `hash2.c` is also a reconstruction. It only exists to keep data that Nintendo's version had, and the linker drops it.
 
 In the SSL library of NitroWiFi, `session_count` and `no_certificate_alert` in `ssl.c` and `count_digits` in `biginteger.c` were chosen for this project, and so were the names of constants, structure members that no header had, parameters and local variables.
 
