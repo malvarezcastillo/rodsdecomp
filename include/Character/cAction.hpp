@@ -153,6 +153,18 @@ public:
     virtual s32 vfunc_E8() = 0;
     virtual bool vfunc_EC(fx32 elapsed);
 
+    void AdvanceMotion() {
+        if (++mUnk_1346 == mUnk_1347) {
+            vfunc_74();
+            s16 count = mUnk_13D2 - 1;
+            if (count >= 0) {
+                mUnk_13D2 = count;
+            }
+        } else {
+            vfunc_64();
+        }
+    }
+
     void func_020a8db4(u8 slot);
     void func_020a9080();
     void func_020a9110();
