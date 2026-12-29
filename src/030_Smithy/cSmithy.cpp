@@ -105,8 +105,7 @@ namespace Smithy {
         void FreeFaces();
 
         static s32 UnitId(cCharacter *character) {
-        // Fake match: the original reads the ID from the copy before the next manager lookup.
-            const volatile CharacterAppearance appearance = character->GetAppearance();
+            const CharacterAppearance &appearance = character->GetAppearance();
             return appearance.mUnk_00;
         }
 
@@ -403,7 +402,7 @@ namespace Smithy {
         MenuManager::GetInstance();
         MenuManager::GetInstance()->SetMenuMessage(361);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 10, 178, 0, 0);
-        s32 unit = this->GetCharacterId();
+        u32 unit = this->GetCharacterId();
         for (u8 i = 0; i < 8; ++i) {
             ItemType type = ITEM_CONSUMPTION;
             s32 id        = 0;
@@ -548,7 +547,7 @@ namespace Smithy {
         GX_SetVisiblePlane(GX_PLANEMASK_NONE);
     }
     void cSmithy::OpenDialog() {
-        s32 unit       = this->GetCharacterId();
+        u32 unit       = this->GetCharacterId();
         ItemType type  = ITEM_CONSUMPTION;
         s32 id         = 0;
         EquipSlot slot = (EquipSlot) MenuManager::GetInstance()->mEquipSlot;
@@ -621,7 +620,7 @@ namespace Smithy {
         StatModifiers bonuses;
         StatModifiers rates;
         s32 slot;
-        s32 unit;
+        u32 unit;
         MenuManager *menu;
         Inventory *inventory  = Inventory::GetInstance();
         menu                  = MenuManager::GetInstance();
@@ -670,7 +669,7 @@ namespace Smithy {
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
         ItemType type        = ITEM_CONSUMPTION;
         s32 id               = 0;
-        s32 unit             = this->GetCharacterId();
+        u32 unit             = this->GetCharacterId();
         s32 slot             = MenuManager::GetInstance()->mEquipSlot;
         Inventory *equipment = Inventory::GetInstance();
         equipment->GetEquippedItem(unit, (EquipSlot) slot, &type, &id);
@@ -695,7 +694,7 @@ namespace Smithy {
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 91, 0, 0);
             MenuManager::GetInstance()->SetMenuMessage(362);
             this->DrawMessage(mText, 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
-            s32 unit = this->GetCharacterId();
+            u32 unit = this->GetCharacterId();
             s32 slot = MenuManager::GetInstance()->mEquipSlot;
             sprintf(text, "%10dz", Inventory::GetInstance()->GetRefineCost(unit, slot));
             this->DrawString(mText, 32, 1, text, 92, 75, 0, 10);
@@ -729,7 +728,7 @@ namespace Smithy {
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 150 + x, y, 0, 0);
             MenuManager::GetInstance()->SetMenuMessage(363);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
-            s32 unit = this->GetCharacterId();
+            u32 unit = this->GetCharacterId();
             s32 slot = MenuManager::GetInstance()->mEquipSlot;
             sprintf(text, "%10dz", Inventory::GetInstance()->GetRefineCost(unit, slot));
             this->DrawString(mText, 32, 1, text, 92, 75, 0, 10);
@@ -793,12 +792,14 @@ namespace Smithy {
                 menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 144, y, tile, palette, 2, sequence, 0);
             }
         }
-        ItemType type    = ITEM_CONSUMPTION;
-        s32 id           = 0;
-        u8 member        = menu->GetCharacterSlot();
-        s32 unit         = UnitId(data_020ddb08->GetCharacter(member));
-        EquipSlot slot   = (EquipSlot) menu->mEquipSlot;
-        Inventory *items = Inventory::GetInstance();
+        ItemType type                         = ITEM_CONSUMPTION;
+        s32 id                                = 0;
+        u8 member                             = menu->GetCharacterSlot();
+        cCharacter *character                 = data_020ddb08->GetCharacter(member);
+        const CharacterAppearance &appearance = character->GetAppearance();
+        s32 unit                              = appearance.mUnk_00;
+        EquipSlot slot                        = (EquipSlot) menu->mEquipSlot;
+        Inventory *items                      = Inventory::GetInstance();
         items->GetEquippedItem(unit, slot, &type, &id);
         Inventory *inventory = Inventory::GetInstance();
         s32 slots            = inventory->GetCardSlotCount(type, id);
@@ -852,7 +853,7 @@ namespace Smithy {
         s32 slot  = MenuManager::GetInstance()->mEquipSlot;
         u8 member = MenuManager::GetInstance()->GetCharacterSlot();
         character = data_020ddb08->GetCharacter(member);
-        s32 unit  = UnitId(character);
+        u32 unit  = UnitId(character);
         Inventory::GetInstance()->BreakEquipment(unit, (EquipSlot) slot);
         if (slot != SLOT_RIGHT_HAND && slot != SLOT_LEFT_HAND) {
             return;
