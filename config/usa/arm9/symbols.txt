@@ -5127,46 +5127,46 @@ _ZN8cG2DFileI18NNSG2dAnimBankDataLm1312902738EED0Ev kind:function(thumb,size=0x1
 _ZN8cNtrPackC1Ev kind:function(thumb,size=0x2c) addr:0x020a6e64
 _ZN8cNtrPackD1Ev kind:function(thumb,size=0xe) addr:0x020a6e90
 _ZN8cNtrPackD0Ev kind:function(thumb,size=0x14) addr:0x020a6ea0
-func_020a6eb4 kind:function(thumb,size=0x98) addr:0x020a6eb4
-func_020a6f4c kind:function(thumb,size=0x2a) addr:0x020a6f4c
-func_020a6f78 kind:function(thumb,size=0x64) addr:0x020a6f78
-func_020a6fdc kind:function(thumb,size=0xfc) addr:0x020a6fdc
-func_020a70d8 kind:function(thumb,size=0xe) addr:0x020a70d8
-func_020a70e8 kind:function(thumb,size=0xe) addr:0x020a70e8
-func_020a70f8 kind:function(thumb,size=0xe) addr:0x020a70f8
-func_020a7108 kind:function(thumb,size=0xe) addr:0x020a7108
-func_020a7118 kind:function(thumb,size=0xe) addr:0x020a7118
-func_020a7128 kind:function(thumb,size=0xe) addr:0x020a7128
-func_020a7138 kind:function(thumb,size=0xe) addr:0x020a7138
-func_020a7148 kind:function(thumb,size=0xa) addr:0x020a7148
-func_020a7154 kind:function(thumb,size=0xa) addr:0x020a7154
-func_020a7160 kind:function(thumb,size=0xa) addr:0x020a7160
-func_020a716c kind:function(thumb,size=0xa) addr:0x020a716c
-func_020a7178 kind:function(thumb,size=0xa) addr:0x020a7178
-func_020a7184 kind:function(thumb,size=0xa) addr:0x020a7184
-func_020a7190 kind:function(thumb,size=0xa) addr:0x020a7190
-func_020a719c kind:function(thumb,size=0x8) addr:0x020a719c
-func_020a71a4 kind:function(thumb,size=0x8) addr:0x020a71a4
-func_020a71ac kind:function(thumb,size=0x8) addr:0x020a71ac
-func_020a71b4 kind:function(thumb,size=0x8) addr:0x020a71b4
-func_020a71bc kind:function(thumb,size=0x8) addr:0x020a71bc
-func_020a71c4 kind:function(thumb,size=0x8) addr:0x020a71c4
-func_020a71cc kind:function(thumb,size=0x8) addr:0x020a71cc
-func_020a71d4 kind:function(thumb,size=0x6) addr:0x020a71d4
-func_020a71dc kind:function(thumb,size=0x6) addr:0x020a71dc
-func_020a71e4 kind:function(thumb,size=0x6) addr:0x020a71e4
-func_020a71ec kind:function(thumb,size=0x6) addr:0x020a71ec
-func_020a71f4 kind:function(thumb,size=0x6) addr:0x020a71f4
-func_020a71fc kind:function(thumb,size=0x6) addr:0x020a71fc
-func_020a7204 kind:function(thumb,size=0x6) addr:0x020a7204
-func_020a720c kind:function(arm,size=0x28) addr:0x020a720c
-func_020a7234 kind:function(arm,size=0x28) addr:0x020a7234
-func_020a725c kind:function(arm,size=0x28) addr:0x020a725c
-func_020a7284 kind:function(arm,size=0x28) addr:0x020a7284
-func_020a72ac kind:function(arm,size=0x28) addr:0x020a72ac
-func_020a72d4 kind:function(arm,size=0x28) addr:0x020a72d4
-func_020a72fc kind:function(arm,size=0x28) addr:0x020a72fc
-func_020a7324 kind:function(arm,size=0x28) addr:0x020a7324
+_ZN8cNtrPack8LoadDataEPvj kind:function(thumb,size=0x98) addr:0x020a6eb4
+_ZN8cNtrPack4LoadEPKc kind:function(thumb,size=0x2a) addr:0x020a6f4c
+_ZN8cNtrPack4FreeEv kind:function(thumb,size=0x64) addr:0x020a6f78
+_ZN8cNtrPack11RemoveGroupEi kind:function(thumb,size=0xfc) addr:0x020a6fdc
+_ZN8cNtrPack14RemovePalettesEv kind:function(thumb,size=0xe) addr:0x020a70d8
+_ZN8cNtrPack16RemoveCharactersEv kind:function(thumb,size=0xe) addr:0x020a70e8
+_ZN8cNtrPack16RemoveAnimationsEv kind:function(thumb,size=0xe) addr:0x020a70f8
+_ZN8cNtrPack11RemoveCellsEv kind:function(thumb,size=0xe) addr:0x020a7108
+_ZN8cNtrPack8vfunc_70Ev kind:function(thumb,size=0xe) addr:0x020a7118
+_ZN8cNtrPack8vfunc_6CEv kind:function(thumb,size=0xe) addr:0x020a7128
+_ZN8cNtrPack8vfunc_68Ev kind:function(thumb,size=0xe) addr:0x020a7138
+_ZN8cNtrPack14GetPaletteSizeEi kind:function(thumb,size=0xa) addr:0x020a7148
+_ZN8cNtrPack16GetCharacterSizeEi kind:function(thumb,size=0xa) addr:0x020a7154
+_ZN8cNtrPack16GetAnimationSizeEi kind:function(thumb,size=0xa) addr:0x020a7160
+_ZN8cNtrPack11GetCellSizeEi kind:function(thumb,size=0xa) addr:0x020a716c
+_ZN8cNtrPack8vfunc_54Ei kind:function(thumb,size=0xa) addr:0x020a7178
+_ZN8cNtrPack8vfunc_50Ei kind:function(thumb,size=0xa) addr:0x020a7184
+_ZN8cNtrPack8vfunc_4CEi kind:function(thumb,size=0xa) addr:0x020a7190
+_ZN8cNtrPack10GetPaletteEi kind:function(thumb,size=0x8) addr:0x020a719c
+_ZN8cNtrPack13GetCharactersEi kind:function(thumb,size=0x8) addr:0x020a71a4
+_ZN8cNtrPack13GetAnimationsEi kind:function(thumb,size=0x8) addr:0x020a71ac
+_ZN8cNtrPack8GetCellsEi kind:function(thumb,size=0x8) addr:0x020a71b4
+_ZN8cNtrPack8vfunc_38Ei kind:function(thumb,size=0x8) addr:0x020a71bc
+_ZN8cNtrPack8vfunc_34Ei kind:function(thumb,size=0x8) addr:0x020a71c4
+_ZN8cNtrPack8vfunc_30Ei kind:function(thumb,size=0x8) addr:0x020a71cc
+_ZN8cNtrPack15GetPaletteCountEv kind:function(thumb,size=0x6) addr:0x020a71d4
+_ZN8cNtrPack17GetCharacterCountEv kind:function(thumb,size=0x6) addr:0x020a71dc
+_ZN8cNtrPack17GetAnimationCountEv kind:function(thumb,size=0x6) addr:0x020a71e4
+_ZN8cNtrPack12GetCellCountEv kind:function(thumb,size=0x6) addr:0x020a71ec
+_ZN8cNtrPack8vfunc_1CEv kind:function(thumb,size=0x6) addr:0x020a71f4
+_ZN8cNtrPack8vfunc_18Ev kind:function(thumb,size=0x6) addr:0x020a71fc
+_ZN8cNtrPack8vfunc_14Ev kind:function(thumb,size=0x6) addr:0x020a7204
+G2S_SetBG3Offset kind:function(arm,size=0x28) addr:0x020a720c local
+G2S_SetBG2Offset kind:function(arm,size=0x28) addr:0x020a7234 local
+G2S_SetBG1Offset kind:function(arm,size=0x28) addr:0x020a725c local
+G2S_SetBG0Offset kind:function(arm,size=0x28) addr:0x020a7284 local
+G2_SetBG3Offset kind:function(arm,size=0x28) addr:0x020a72ac local
+G2_SetBG2Offset kind:function(arm,size=0x28) addr:0x020a72d4 local
+G2_SetBG1Offset kind:function(arm,size=0x28) addr:0x020a72fc local
+G2_SetBG0Offset kind:function(arm,size=0x28) addr:0x020a7324 local
 func_020a734c kind:function(thumb,size=0x1c) addr:0x020a734c
 func_020a7368 kind:function(thumb,size=0x2) addr:0x020a7368
 func_020a736c kind:function(thumb,size=0x24) addr:0x020a736c
@@ -7108,7 +7108,7 @@ _ZTV9cCepkAnim kind:data(any) addr:0x020c98a0
 _ZTI8cNtrPack kind:data(any) addr:0x020c98e4
 _ZTS8cNtrPack kind:data(any) addr:0x020c98ec
 _ZTV8cNtrPack kind:data(any) addr:0x020c98f8
-data_020c9988 kind:data(any) addr:0x020c9988
+gSetBgOffset kind:data(any) addr:0x020c9988
 _ZTI8cG2DFileI17NNSG2dPaletteDataLm1313033298EE kind:data(any) addr:0x020c99a8
 _ZTV8cG2DFileI17NNSG2dPaletteDataLm1313033298EE kind:data(any) addr:0x020c99b4
 _ZTS8cG2DFileI17NNSG2dPaletteDataLm1313033298EE kind:data(any) addr:0x020c99d0

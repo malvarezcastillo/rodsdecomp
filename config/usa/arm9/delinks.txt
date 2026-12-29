@@ -1582,6 +1582,16 @@ src/Main/Graphics/cCepkAnim.cpp:
     .text       start:0x020a6858 end:0x020a6e64
     .data       start:0x020c9784 end:0x020c98e4
 
+src/Main/Graphics/cNtrPack.cpp:
+    complete
+    .text       start:0x020a6e64 end:0x020a720c
+    .data       start:0x020c98e4 end:0x020c9988
+
+src/Main/Graphics/BgOffsets.cpp:
+    complete
+    .text       start:0x020a720c end:0x020a734c
+    .data       start:0x020c9988 end:0x020c99a8
+
 libs/NitroSDK/libraries/fx/src/fx_sincos.c:
     complete
     .rodata     start:0x020ae27c end:0x020b227c
