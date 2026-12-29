@@ -107,10 +107,10 @@ sShortcutFrames kind:data(any) addr:0x02157a34 local
 sDigits kind:data(any) addr:0x02157a4c local
 sMessageLines kind:data(any) addr:0x02157a80 local
 sButtons kind:data(any) addr:0x02157ac4 local
-sGaugeAlpha kind:data(any) addr:0x02157b60 local
+sGaugeAlpha$19586 kind:data(any) addr:0x02157b60 local
 sSmithyCount kind:data(any) addr:0x02157b62 local
 sTreasureCount kind:data(any) addr:0x02157b64 local
-data_ov008_02157b68 kind:data(any) addr:0x02157b68 local
+sFullGauge$19585 kind:data(any) addr:0x02157b68 local
 sEmotion08 kind:data(any) addr:0x02157b6c local
 sEmotion36 kind:data(any) addr:0x02157b77 local
 sEmotion10 kind:data(any) addr:0x02157b82 local

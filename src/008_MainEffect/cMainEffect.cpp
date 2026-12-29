@@ -74,11 +74,9 @@ static const DamageDigits sDigits = {{{0, 24, 14, 34, 44},
                                       {8, 32, 22, 42, 52},
                                       {9, 33, 23, 43, 53}}};
 
-static fx32 data_ov008_02157b68 = FX32_CONST(100);
-static u8 sGaugeAlpha           = 31;
-static s16 sSmithyCount         = 2;
-static s16 sTreasureCount       = 2;
-static char sEmotion09[]        = "emo4009_money";
+static s16 sSmithyCount    = 2;
+static s16 sTreasureCount  = 2;
+static char sEmotion37[]   = "emo4025_uhihi";
 static char sTreasureJa0[] = "\n%s\xe3\x82\x92%d\xe5\x80\x8b\n\xe6\x89\x8b\xe3\x81\xab\xe5\x85\xa5\xe3\x82\x8c\xe3\x81\x9f";
 static char sTreasureJa1[] =
     "\n\xe3\x81\x93\xe3\x82\x8c\xe4\xbb\xa5\xe4\xb8\x8a\xe3\x82\x82\xe3\x81\xa6\xe3\x81\xaa\xe3\x81\x84";
@@ -93,57 +91,57 @@ static char sSmithyJa0[] =
 static char sSmithyJa1[] =
     "\n%s\xe3\x81\x8c\n\xe5\xa3\x8a\xe3\x82\x8c\xe3\x81\xa6\xe3\x81\x97\xe3\x81\xbe\xe3\x81\xa3\xe3\x81\x9f\xe3\x80\x82";
 static char sSmithyEn0[] = "\n%s became\n\xe3\x80\x8c\xef\xbc\x8b%d\xe3\x80\x8d!";
-static char sEmotion23[] = "emo4017_kyupin";
+static char sEmotion12[] = "emo400c_regret";
 static char sSmithyKo0[] =
     "\n%s\xe3\x81\x8c\n\xe3\x80\x8c\xef\xbc\x8b%d\xe3\x80\x8d\xe3\x81\xab\xe3\x81\xaa\xe3\x81\xa3\xe3\x81\x9f\xef\xbc\x81";
 static char sSmithyKo1[] =
     "\n%s\xe3\x81\x8c\n\xe5\xa3\x8a\xe3\x82\x8c\xe3\x81\xa6\xe3\x81\x97\xe3\x81\xbe\xe3\x81\xa3\xe3\x81\x9f\xe3\x80\x82";
-static char sEmotion17[]   = "emo4011_great";
-static char sEmotion15[]   = "emo400f_perspire";
-static char sEmotion20[]   = "emo4014_maru";
-static char sEmotion18[]   = "emo4012_kyoro";
-static char sEmotion04[]   = "emo4004_b_heart";
 static char sEmotion13[]   = "emo400d_blink";
-static char sEmotion19[]   = "emo4013_shock";
-static char sEmotion21[]   = "emo4015_batsu";
-static char sEmotion08[]   = "emo4008_go";
-static char sEmotion05[]   = "emo4005_sweat";
-static char sEmotion24[]   = "emo4018_cry";
-static char sEmotion11[]   = "emo400b_gakkuri";
-static char sEmotion35[]   = "emo4023_suisui";
-static s16 sBranchLabels[] = {134, 135, 334, 333, 137, 368, 369};
+static char sEmotion22[]   = "emo4016_karakara";
+static char sEmotion02[]   = "emo4002_glad";
+static char sEmotion17[]   = "emo4011_great";
+static char sEmotion04[]   = "emo4004_b_heart";
+static char sEmotion18[]   = "emo4012_kyoro";
 static char sEmotion03[]   = "emo4003_heart";
+static char sEmotion19[]   = "emo4013_shock";
+static char sEmotion08[]   = "emo4008_go";
+static char sEmotion21[]   = "emo4015_batsu";
+static char sEmotion10[]   = "emo400a_ten";
+static char sEmotion11[]   = "emo400b_gakkuri";
+static char sEmotion34[]   = "emo4022_iyaiya";
+static char sEmotion05[]   = "emo4005_sweat";
+static char sEmotion00[]   = "emo4000_excla";
 static char sEmotion33[]   = "emo4021_berobero";
-static char sEmotion28[]   = "emo401c_hun";
-static char sEmotion07[]   = "emo4007_anger";
+static char sEmotion16[]   = "emo4010_ano";
+static s16 sBranchLabels[] = {134, 135, 334, 333, 137, 368, 369};
 // Equal resource names share an entry. Each language keeps its own message strings.
 static char sEmotion32[] = "emo4020_dokin";
-static char sEmotion39[] = "emo4027_akubi";
-static char sEmotion29[] = "emo401d_unun";
-static char sEmotion37[] = "emo4025_uhihi";
-static char sEmotion41[] = "emo4029_guruguru";
-static char sEmotion27[] = "emo401b_chuchu";
-static char sEmotion16[] = "emo4010_ano";
-static char sEmotion22[] = "emo4016_karakara";
-static char sEmotion26[] = "emo401a_chu";
-static char sEmotion34[] = "emo4022_iyaiya";
-static char sEmotion10[] = "emo400a_ten";
-static char sEmotion02[] = "emo4002_glad";
-static char sEmotion30[] = "emo401e_okottazo";
-static char sEmotion31[] = "emo401f_jyururi";
 static char sEmotion06[] = "emo4006_ahaha";
-static char sEmotion01[] = "emo4001_question";
+static char sEmotion20[] = "emo4014_maru";
+static char sEmotion09[] = "emo4009_money";
+static char sEmotion41[] = "emo4029_guruguru";
 static char sEmotion38[] = "emo4026_comeon";
-static char sEmotion12[] = "emo400c_regret";
-static char sEmotion36[] = "emo4024_ha";
-static char sEmotion14[] = "emo400e_smile";
-static char sSmithyEn1[] = "\n%s\nshattered!";
-static char sEmotion00[] = "emo4000_excla";
+static char sEmotion26[] = "emo401a_chu";
+static char sEmotion15[] = "emo400f_perspire";
+static char sEmotion28[] = "emo401c_hun";
+static char sEmotion27[] = "emo401b_chuchu";
+static char sEmotion24[] = "emo4018_cry";
+static char sEmotion29[] = "emo401d_unun";
 static char sEmotion25[] = "emo4019_kusukusu";
+static char sEmotion31[] = "emo401f_jyururi";
+static char sEmotion07[] = "emo4007_anger";
+static char sEmotion01[] = "emo4001_question";
+static char sSmithyEn1[] = "\n%s\nshattered!";
+static char sEmotion35[] = "emo4023_suisui";
+static char sEmotion36[] = "emo4024_ha";
+static char sEmotion39[] = "emo4027_akubi";
+static char sEmotion23[] = "emo4017_kyupin";
+static char sEmotion14[] = "emo400e_smile";
+static char sEmotion30[] = "emo401e_okottazo";
 
-static const char *sSmithyNames[]   = {sSmithyJa0, sSmithyJa1, sSmithyEn0, sSmithyEn1, sSmithyKo0, sSmithyKo1, NULL};
 static const char *sTreasureNames[] = {sTreasureJa0, sTreasureJa1, sTreasureEn0, sTreasureEn1,
                                        sTreasureKo0, sTreasureKo1, NULL};
+static const char *sSmithyNames[]   = {sSmithyJa0, sSmithyJa1, sSmithyEn0, sSmithyEn1, sSmithyKo0, sSmithyKo1, NULL};
 static const char *sEmotionNames[]  = {sEmotion00, sEmotion01, sEmotion02, sEmotion03, sEmotion04, sEmotion05, sEmotion06,
                                        sEmotion07, sEmotion08, sEmotion09, sEmotion10, sEmotion11, sEmotion12, sEmotion13,
                                        sEmotion14, sEmotion15, sEmotion16, sEmotion17, sEmotion18, sEmotion19, sEmotion20,
@@ -1057,6 +1055,9 @@ void cMainEffect::DrawFaces() {
 }
 
 void cMainEffect::DrawGauges() {
+    static fx32 sFullGauge = FX32_CONST(100); // Present in the data but never read.
+    static u8 sGaugeAlpha  = 31;
+
     for (s32 i = 0; i < 32; i++) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (!character) {
@@ -1066,9 +1067,7 @@ void cMainEffect::DrawGauges() {
         if (character->mBits.mHidden || (i >= 3 && stats->mUnk_15C <= 0)) {
             continue;
         }
-        // Fake match: the unused initial gauge value drops out of .data without this initializer.
-        fx32 hp     = data_ov008_02157b68;
-        hp          = FX32_CONST(stats->GetHp() * 100 / stats->GetMaxHp());
+        fx32 hp     = FX32_CONST(stats->GetHp() * 100 / stats->GetMaxHp());
         fx32 sp     = FX32_CONST(stats->mBase.mSp * 100 / stats->mBase.mMaxSp);
         VecFx32 pos = character->GetPosition();
         int x = 0, y = 0;
@@ -1479,7 +1478,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
         if (!data_020ddb30->mFlags->Test(4011)) {
             bool targeting = false;
             if (data_020ddbbc->mMode == 1) {
-                s32 id;
+                s16 id;
                 s32 skill = menu->mUnk_EA8;
                 if (skill != -1) {
                     SkillManager *skills = SkillManager::GetInstance();
