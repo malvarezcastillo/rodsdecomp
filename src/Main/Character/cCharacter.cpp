@@ -24,14 +24,209 @@
 #pragma thumb on
 
 extern u8 gMapCategories[];
-extern const cCharacter::Size data_020b4cbc[6];
-extern const cCharacter::ShadowSize data_020b4888;
-extern const u8 data_020b488c[12];
-extern const AttackData *const data_020b4cec[12];
-extern const cCharacter::MotionCommand *const data_020b5b44[][24];
+
+struct MotionEffects {
+    /* 00 */ const cCharacter::MotionEffect *common;
+    /* 04 */ const cCharacter::MotionEffect *first;
+    /* 08 */ const cCharacter::MotionEffect *second;
+    /* 0C */ u8 commonCount;
+    /* 0D */ u8 firstCount;
+    /* 0E */ u8 secondCount;
+    /* 10 */
+};
+
+struct MotionSet {
+    /* 00 */ const cCharacter::MotionCommand *commands[19];
+    /* 4C */ u8 counts[19];
+    /* 60 */
+};
+
+// The two suffixes select directions 0 and 1, or 2 and 3.
+struct MotionSequences {
+    /* 00 */ u16 values[19];
+    /* 26 */
+};
+
+static const cCharacter::ShadowSize sShadowSize = {0xD80, 0xB40};
+
+static const u8 sAttackCounts[12] = {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
+
+// Each list is indexed by the motion set and the motion within that set.
+static const cCharacter::MotionCommand sCommands0_4[]  = {{4, 14}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands11_3[] = {{4, 14}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands5_3[]  = {{5}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands3_3[]  = {{4, 22}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands9_3[]  = {{4, 32}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands1_3[]  = {{4, 20}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands6_3[]  = {{4, 32}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands7_3[]  = {{4, 6}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands1_4[]  = {{4, 20}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands3_4[]  = {{4, 22}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands8_3[]  = {{4, 32}, {8}, {35, 0, {0x200}}, {0}};
+static const cCharacter::MotionCommand sCommands2_3[]  = {{4, 20}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands0_3[]  = {{4, 14}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands2_4[]  = {{4, 20}, {8}, {9}, {0}};
+static const cCharacter::MotionCommand sCommands10_3[] = {{4, 32}, {12}, {4, 52}, {8}, {0}};
+static const cCharacter::MotionCommand sCommands4_5[]  = {{6, 1},  {8, 1},        {12, 1}, {13, 1, {0x101}},
+                                                          {15, 1}, {9, 1, {0x1}}, {0}};
+static const cCharacter::MotionCommand sCommands4_4[]  = {{6, 1}, {8}, {12}, {13, 0, {0x100}}, {15}, {9, 0, {0x1}}, {0}};
+
+static const AttackData sAttack4 = {0, 0,  448, -89478485, 89478485, 256, {0, 384, 0}, {0, 0, 320}, 384, 0,
+                                    0, 20, 0,   0,         20,       0,   0x6,         0,           32,  -64};
+static const AttackData sAttack5 = {
+    0, 0, 1120, -14913082, 14913081, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x41, 0, 0, 0};
+static const AttackData sAttack6 = {
+    0, 0, 1600, -29826163, 29826162, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x41, 0, 0, 0};
+static const AttackData sAttack7 = {
+    0, 0, 960, -14913082, 14913081, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x41, 0, 0, 0};
+static const AttackData sAttack8  = {0, 1920, 2080, -22369623, 22369621, 960, {0, 384, -1920}, {0, 0, 80}, 0, 67108864,
+                                     0, 0,    0,    0,         30,       0,   0x20041,         0,          0, 16};
+static const AttackData sAttack9  = {0, 0, 2400, -67108865, 67108864, 448, {0, 192, 128}, {0, 0, 0}, 0, 89478485,
+                                     0, 0, 0,    0,         10,       0,   0x41,          0,         0, 0};
+static const AttackData sAttack10 = {0, 0, 1280, -133472074, 133472074, 960, {0, 0, 3200}, {0, 0, 0}, 0, 266944148,
+                                     0, 0, 0,    0,          30,        0,   0x41,         0,         0, 0};
+static const AttackData sAttack0  = {
+    0, 0, 1120, -14913081, 14913081, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x42, 0, 0, 0};
+static const AttackData sAttack11 = {
+    0, 0, 1920, -59652324, 59652324, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x41, 0, 0, 0};
+static const AttackData sAttack1 = {
+    0, 0, 1280, -14913081, 14913081, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x42, 0, 0, 0};
+static const AttackData sAttack2 = {
+    0, 0, 1280, -14913081, 14913081, 448, {-128, 192, 128}, {0, 0, 0}, 0, 89478485, 0, 0, 0, 0, 10, 0, 0x42, 0, 0, 0};
+static const AttackData sAttack3 = {0, 0,  448, -89478485, 89478485, 256, {0, 384, 0}, {0, 0, 320}, 384, 0,
+                                    0, 40, 0,   0,         10,       0,   0x2,         0,           32,  -64};
+
+static const cCharacter::MotionEffect sMotionEffects4[] = {
+    {{EffectParams::Particle, 0, 34, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 8}, {0, 640, 256}},
+    {{EffectParams::Particle, 0, 5, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects3[] = {
+    {{EffectParams::Particle, 0, 5, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 640, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects5[] = {
+    {{EffectParams::Particle, 0, 6, GX_RGB(31, 31, 31), 0xf555, 0xeaaa, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 0}, {128, -128, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects6[] = {
+    {{EffectParams::Cell3D, 62, 0, GX_RGB(31, 31, 31), 0xf555, 0xeaaa, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 0}, {128, -128, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects7[] = {
+    {{EffectParams::Particle, 0, 6, GX_RGB(31, 31, 31), 0xf555, 0xeaaa, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 0}, {128, -128, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects9[] = {
+    {{EffectParams::Particle, 0, 21, GX_RGB(31, 31, 31), 0, 0, 0, FX32_CONST(1.5), 0, FX32_ONE, 31, 0, 64}, {128, -128, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects10[] = {
+    {{EffectParams::Particle, 0, 22, GX_RGB(31, 31, 31), 0, 0, 0, FX32_CONST(1.7), 0, FX32_ONE, 31, 0, 64}, {0, 0, 3200}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 480, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects0[] = {
+    {{EffectParams::Particle, 0, 6, GX_RGB(31, 31, 31), 0xf555, 0xeaaa, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 0}, {128, -128, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 640, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects11[] = {
+    {{EffectParams::Particle, 0, 6, GX_RGB(31, 31, 31), 0xf555, 0xeaaa, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 0}, {128, -128, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 640, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects1[] = {
+    {{EffectParams::Particle, 0, 4, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 640, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects2[] = {
+    {{EffectParams::Particle, 0, 6, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, -1600}},
+    {{EffectParams::Particle, 0, 8, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 640, 0}},
+    {{EffectParams::Particle, 0, 7, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 640, FX32_ONE, 31, 0, 0}, {0, 0, 0}},
+};
+static const cCharacter::MotionEffect sMotionEffects8[] = {
+    {{EffectParams::Particle, 0, 20, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 64}, {0, 0, 0}},
+    {{EffectParams::Particle, 0, 20, GX_RGB(31, 31, 31), 0, 0x8000, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 64}, {0, 0, 0}},
+    {{EffectParams::Particle, 0, 19, GX_RGB(31, 31, 31), 0, 0, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 64}, {0, 0, 0}},
+    {{EffectParams::Particle, 0, 19, GX_RGB(31, 31, 31), 0, 0x8000, 0, FX32_ONE, 0, FX32_ONE, 31, 0, 64}, {0, 0, 0}},
+};
+
+static const cCharacter::Size sCharacterSizes[6] = {{448, 1472}, {384, 1472}, {448, 1472},
+                                                    {576, 1472}, {768, 1472}, {400, 1472}};
+static const AttackData *const sAttacks[12]      = {&sAttack0, &sAttack1, &sAttack2, &sAttack3, &sAttack4,  &sAttack5,
+                                                    &sAttack6, &sAttack7, &sAttack8, &sAttack9, &sAttack10, &sAttack11};
+
+static const MotionEffects sEffects[12] = {
+    {sMotionEffects0, NULL, NULL, 3, 0, 0}, {sMotionEffects1, NULL, NULL, 3, 0, 0},  {sMotionEffects2, NULL, NULL, 3, 0, 0},
+    {sMotionEffects3, NULL, NULL, 3, 0, 0}, {sMotionEffects4, NULL, NULL, 2, 0, 0},  {sMotionEffects5, NULL, NULL, 3, 0, 0},
+    {sMotionEffects6, NULL, NULL, 3, 0, 0}, {sMotionEffects7, NULL, NULL, 3, 0, 0},  {sMotionEffects8, NULL, NULL, 4, 0, 0},
+    {sMotionEffects9, NULL, NULL, 3, 0, 0}, {sMotionEffects10, NULL, NULL, 3, 0, 0}, {sMotionEffects11, NULL, NULL, 3, 0, 0},
+};
+
+static const MotionSet sMotionSets[12] = {
+    {{NULL, NULL, NULL, sCommands0_3, sCommands0_4}, {0, 0, 0, 4, 4}},
+    {{NULL, NULL, NULL, sCommands1_3, sCommands1_4}, {0, 0, 0, 4, 4}},
+    {{NULL, NULL, NULL, sCommands2_3, sCommands2_4}, {0, 0, 0, 4, 4}},
+    {{NULL, NULL, NULL, sCommands3_3, sCommands3_4}, {0, 0, 0, 4, 4}},
+    {{NULL, NULL, NULL, NULL, sCommands4_4, sCommands4_5}, {0, 0, 0, 0, 7, 7}},
+    {{NULL, NULL, NULL, sCommands5_3}, {0, 0, 0, 4}},
+    {{NULL, NULL, NULL, sCommands6_3}, {0, 0, 0, 4}},
+    {{NULL, NULL, NULL, sCommands7_3}, {0, 0, 0, 4}},
+    {{NULL, NULL, NULL, sCommands8_3}, {0, 0, 0, 4}},
+    {{NULL, NULL, NULL, sCommands9_3}, {0, 0, 0, 4}},
+    {{NULL, NULL, NULL, sCommands10_3}, {0, 0, 0, 5}},
+    {{NULL, NULL, NULL, sCommands11_3}, {0, 0, 0, 4}},
+};
+
+static const MotionSequences sEnemy83Seq23 = {{0xFFFF, 1, 3, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5, 7, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sPlayerSeq01  = {
+    {1, 0, 0, 1, 2, 0xFFFF, 3, 4, 5, 2, 12, 13, 14, 15, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemySeq01  = {{2, 0xFFFF, 0, 4, 0xFFFF, 0xFFFF, 0xFFFF, 6, 8, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+                                              0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sPlayerSeq23 = {
+    {4, 3, 6, 7, 8, 0xFFFF, 9, 10, 5, 5, 16, 17, 18, 19, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy36Seq23 = {{0xFFFF, 0xFFFF, 1, 3, 0xFFFF, 0xFFFF, 0xFFFF, 5, 7, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sNpc6Seq01    = {
+    {1, 0, 0xFFFF, 10, 11, 0xFFFF, 8, 0xFFFF, 6, 2, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 12, 13, 14, 15, 16}};
+static const MotionSequences sEnemy81Seq23 = {
+    {13, 12, 5, 6, 0xFFFF, 0xFFFF, 7, 8, 9, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy79Seq01 = {
+    {1, 0, 2, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 3, 4, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5, 6, 7, 0xFFFF, 0xFFFF}};
+static const MotionSequences sNpc6Seq23    = {{4, 3, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 9, 0xFFFF, 7, 5, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy80Seq23 = {
+    {10, 0xFFFF, 9, 11, 12, 0xFFFF, 13, 14, 15, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 16, 17, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy84Seq01 = {{4, 0xFFFF, 0, 1, 2, 0xFFFF, 3, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sPackSeq01    = {
+    {0xFFFF, 0xFFFF, 12, 13, 14, 0xFFFF, 15, 16, 17, 2, 24, 25, 26, 27, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy84Seq23 = {{9, 0xFFFF, 5, 6, 7, 0xFFFF, 8, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy80Seq01 = {
+    {1, 0xFFFF, 0, 2, 3, 0xFFFF, 4, 5, 6, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 7, 8, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy83Seq01 = {{0xFFFF, 0, 2, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 4, 6, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy36Seq01 = {{0xFFFF, 0xFFFF, 0, 2, 0xFFFF, 0xFFFF, 0xFFFF, 4, 6, 0xFFFF, 0xFFFF, 0xFFFF,
+                                               0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy81Seq01 = {
+    {11, 10, 0, 1, 0xFFFF, 0xFFFF, 2, 3, 4, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemySeq23 = {{3, 0xFFFF, 1, 5, 0xFFFF, 0xFFFF, 0xFFFF, 7, 9, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+                                             0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sPackSeq23  = {
+    {0xFFFF, 0xFFFF, 18, 19, 20, 0xFFFF, 21, 22, 17, 5, 28, 29, 30, 31, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF}};
+static const MotionSequences sEnemy79Seq23 = {
+    {9, 8, 10, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 11, 12, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5, 13, 14, 0xFFFF, 0xFFFF}};
 
 const cCharacter::Size *cCharacter::GetSize(CharacterAppearance appearance) {
-    return &data_020b4cbc[appearance.mUnk_1C];
+    return &sCharacterSizes[appearance.mUnk_1C];
 }
 
 const cCharacter::Size *cCharacter::GetSize() {
@@ -61,10 +256,16 @@ Cylinder cCharacter::GetCylinder() {
     fx32 offset = mUnk_3B8;
     fx32 height = vfunc_40();
     height += offset;
-    Cylinder cylinder  = {};
-    cylinder.mPosition = GetPosition();
-    cylinder.mRadius   = vfunc_34();
-    cylinder.mHeight   = height;
+    Cylinder cylinder = {};
+    // Fake match: direct VecFx32 assignment uses three individual word loads and stores.
+    struct Coordinates {
+        /* 00 */ fx32 values[3];
+        /* 0C */
+    };
+    const VecFx32 &position                             = GetPosition();
+    reinterpret_cast<Coordinates &>(cylinder.mPosition) = reinterpret_cast<const Coordinates &>(position);
+    cylinder.mRadius                                    = vfunc_34();
+    cylinder.mHeight                                    = height;
     return cylinder;
 }
 
@@ -334,11 +535,8 @@ bool cCharacter::vfunc_7C(s32 motion) {
 }
 
 bool cCharacter::func_0204c0f8(s32 index) {
-    bool set = true;
-    if (!(mUnk_1B1 & (1 << index))) {
-        set = false;
-    }
-    return set;
+    u8 flags = mUnk_1B1;
+    return (flags & (1 << index)) != 0;
 }
 
 void cCharacter::func_0204c110(s32 index, bool value) {
@@ -370,7 +568,7 @@ void cCharacter::SetDirection(u16 angle) {
 }
 
 const cCharacter::ShadowSize *cCharacter::vfunc_84() {
-    return &data_020b4888;
+    return &sShadowSize;
 }
 
 void cCharacter::DrawShadow() {
@@ -469,6 +667,8 @@ static inline void SetEffectSlot(cCharacter::EffectSlot *effects, const cCharact
 
 bool cCharacter::vfunc_B4(const MotionCommand *command) {
     bool advance = true;
+    const AttackData *primary;
+    const AttackData *secondary;
     switch (command->mCommand) {
         case 0:
             mCommands = NULL;
@@ -516,12 +716,13 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
             Restart();
             break;
         case 8: {
-            const AttackData *data = GetAttackData(command->mArg2);
-            cVecFx32 &offset       = static_cast<cCell3DCharacter *>(this)->GetCellOffset(0);
+            primary          = GetAttackData(command->mArg2);
+            cVecFx32 &offset = static_cast<cCell3DCharacter *>(this)->GetCellOffset(0);
             cVecFx32 position(offset + GetPosition());
-            position.y      = GetPosition().y;
-            u16 angle       = mDirection;
-            cAttack *attack = AttackManager::GetInstance()->CreateAttack(data, position, angle, vfunc_94(), 1);
+            position.y             = GetPosition().y;
+            u16 angle              = mDirection;
+            AttackManager *factory = AttackManager::GetInstance();
+            cAttack *attack        = factory->CreateAttack(primary, position, angle, vfunc_94(), 1);
             if (attack) {
                 attack->mSource = mId;
                 attack->mUnk_4C = mUnk_3A4;
@@ -550,9 +751,10 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
                 offset.x = -offset.x;
             }
             RotateY(offset, offset.x, offset.y, offset.z, mDirection);
-            EffectParams params = data->mParams;
-            u16 angle           = mDirection;
-            u8 id = EffectManager::GetInstance()->CreateEffect(&params, GetPosition() + offset, 0, angle, vfunc_94(), false);
+            EffectParams params    = data->mParams;
+            u16 angle              = mDirection;
+            EffectManager *factory = EffectManager::GetInstance();
+            u8 id                  = factory->CreateEffect(&params, GetPosition() + offset, 0, angle, vfunc_94(), false);
             SetEffectSlot(mEffects, command, id);
             break;
         }
@@ -586,7 +788,8 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
         case 17: {
             EffectSlot &slot = mEffects[command->mArg1];
             if (slot.mId != 0xff) {
-                cEffect *effect = EffectManager::GetInstance()->GetEffect(slot.mId);
+                EffectManager *manager = EffectManager::GetInstance();
+                cEffect *effect        = manager->GetEffect(slot.mId);
                 if (effect && effect->IsActive() && !effect->mRemove) {
                     return false;
                 }
@@ -596,7 +799,8 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
         case 11: {
             AttackSlot &slot = mAttacks[command->mArg1];
             if (slot.mId != 0xff) {
-                cAttack *attack = AttackManager::GetInstance()->GetAttack(slot.mId);
+                AttackManager *manager = AttackManager::GetInstance();
+                cAttack *attack        = manager->GetAttack(slot.mId);
                 if (attack && attack->IsActive() && !attack->mUnk_1A_2) {
                     return false;
                 }
@@ -605,13 +809,15 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
         }
         case 18:
         case 19: {
-            EffectSlot &slot    = mEffects[command->mArg3];
-            cEffect *effect     = EffectManager::GetInstance()->GetEffect(slot.mId);
-            EffectParams params = GetMotionEffect(command->mArg2)->mParams;
-            bool mirror         = effect->mMirror;
-            u16 y               = effect->mRotationY;
-            u16 x               = effect->mRotationX;
-            u8 id = EffectManager::GetInstance()->CreateEffect(&params, effect->GetPosition(), x, y, mirror, false);
+            EffectSlot &slot       = mEffects[command->mArg3];
+            EffectManager *manager = EffectManager::GetInstance();
+            cEffect *effect        = manager->GetEffect(slot.mId);
+            EffectParams params    = GetMotionEffect(command->mArg2)->mParams;
+            bool mirror            = effect->mMirror;
+            u16 y                  = effect->mRotationY;
+            u16 x                  = effect->mRotationX;
+            EffectManager *factory = EffectManager::GetInstance();
+            u8 id                  = factory->CreateEffect(&params, effect->GetPosition(), x, y, mirror, false);
             SetEffectSlot(mEffects, command, id);
             break;
         }
@@ -637,23 +843,27 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
                 offset.x = -offset.x;
             }
             RotateY(offset, offset.x, offset.y, offset.z, mDirection);
-            AttackSlot &slot    = mAttacks[command->mArg3];
-            cAttack *attack     = AttackManager::GetInstance()->GetAttack(slot.mId);
-            EffectParams params = data->mParams;
-            BOOL mirror         = attack->mMirror ? TRUE : FALSE;
-            u16 angle           = attack->mDirection;
-            u8 id = EffectManager::GetInstance()->CreateEffect(&params, attack->mOrigin + offset, 0, angle, mirror, false);
+            AttackSlot &slot       = mAttacks[command->mArg3];
+            AttackManager *manager = AttackManager::GetInstance();
+            cAttack *attack        = manager->GetAttack(slot.mId);
+            EffectParams params    = data->mParams;
+            bool mirror            = attack->mMirror ? true : false;
+            u16 angle              = attack->mDirection;
+            EffectManager *factory = EffectManager::GetInstance();
+            u8 id                  = factory->CreateEffect(&params, attack->mOrigin + offset, 0, angle, mirror, false);
             SetEffectSlot(mEffects, command, id);
             break;
         }
         case 23: {
             AttackSlot &source     = mAttacks[command->mArg3];
-            cAttack *first         = AttackManager::GetInstance()->GetAttack(source.mId);
-            const AttackData *data = GetAttackData(command->mArg2);
+            AttackManager *manager = AttackManager::GetInstance();
+            cAttack *first         = manager->GetAttack(source.mId);
+            secondary              = GetAttackData(command->mArg2);
             u8 kind                = first->mUnk_52;
-            BOOL mirror            = first->mMirror ? TRUE : FALSE;
+            bool mirror            = first->mMirror ? true : false;
             u16 angle              = first->mDirection;
-            cAttack *attack = AttackManager::GetInstance()->CreateAttack(data, first->GetPosition(), angle, mirror, kind);
+            AttackManager *factory = AttackManager::GetInstance();
+            cAttack *attack        = factory->CreateAttack(secondary, first->GetPosition(), angle, mirror, kind);
             if (attack) {
                 attack->mSource = mId;
                 attack->mUnk_4C = mUnk_3A4;
@@ -689,9 +899,10 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
                     mirror = vfunc_94();
                     break;
             }
-            EffectParams params = data->mParams;
-            u16 angle           = mDirection;
-            u8 id = EffectManager::GetInstance()->CreateEffect(&params, GetPosition() + offset, 0, angle, mirror, false);
+            EffectParams params    = data->mParams;
+            u16 angle              = mDirection;
+            EffectManager *factory = EffectManager::GetInstance();
+            u8 id                  = factory->CreateEffect(&params, GetPosition() + offset, 0, angle, mirror, false);
             SetEffectSlot(mEffects, command, id);
             break;
         }
@@ -701,31 +912,35 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
         case 26: {
             EffectSlot &slot = mEffects[command->mArg1];
             if (slot.mId != 0xff) {
-                EffectManager::GetInstance()->GetEffect(slot.mId)->SetLifetime(command->mArg2 << FX32_SHIFT);
+                EffectManager *manager = EffectManager::GetInstance();
+                manager->GetEffect(slot.mId)->SetLifetime(command->mArg2 << FX32_SHIFT);
                 slot.mAttack = 0xff;
                 slot.mFlags &= ~6;
             }
             break;
         }
         case 27: {
-            AttackSlot &slot = mAttacks[command->mArg1];
-            cAttack *attack  = AttackManager::GetInstance()->GetAttack(slot.mId);
+            AttackSlot &slot       = mAttacks[command->mArg1];
+            AttackManager *manager = AttackManager::GetInstance();
+            cAttack *attack        = manager->GetAttack(slot.mId);
             if (attack) {
                 attack->mUnk_6C = GetAttackData(command->mArg2);
             }
             break;
         }
         case 28: {
-            AttackSlot &slot = mAttacks[command->mArg1];
-            cAttack *attack  = AttackManager::GetInstance()->GetAttack(slot.mId);
+            AttackSlot &slot       = mAttacks[command->mArg1];
+            AttackManager *manager = AttackManager::GetInstance();
+            cAttack *attack        = manager->GetAttack(slot.mId);
             if (attack) {
                 attack->mUnk_5C = command->mValue;
             }
             break;
         }
         case 32: {
-            AttackSlot &slot = mAttacks[command->mArg1];
-            cAttack *attack  = AttackManager::GetInstance()->GetAttack(slot.mId);
+            AttackSlot &slot       = mAttacks[command->mArg1];
+            AttackManager *manager = AttackManager::GetInstance();
+            cAttack *attack        = manager->GetAttack(slot.mId);
             if (attack) {
                 attack->mUnk_58 = command->mValue;
             }
@@ -739,8 +954,8 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
 }
 
 const AttackData *cCharacter::GetAttackData(u32 index) {
-    if (index < data_020b488c[mAppearance.mUnk_24]) {
-        return &data_020b4cec[mAppearance.mUnk_24][index];
+    if (index < sAttackCounts[mAppearance.mUnk_24]) {
+        return &sAttacks[mAppearance.mUnk_24][index];
     }
     return NULL;
 }
@@ -951,15 +1166,20 @@ cCell3DCharacter::cCell3DCharacter(u8 slot, CharacterAppearance appearance) :
 
 cCell3DCharacter::~cCell3DCharacter() {}
 
-u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, u32 direction, bool pack) {
-    if (kind == 0xffff) {
-        return 0xffff;
+u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack) {
+    u16 result;
+    u32 direction;
+    u32 invalid = 0xffff;
+    if (kind == invalid) {
+        return invalid;
     }
+    u32 mask   = mUnk_438[part];
     u32 motion = mUnk_3A4;
-    if (!(mUnk_438[part] & (1 << motion))) {
-        return 0xffff;
+    if (!(mask & (1u << motion))) {
+        return invalid;
     }
-    u16 result = 0;
+    direction = static_cast<u32>(dir);
+    result    = 0;
     if (pack) {
         if (motion == 1) {
             if (direction <= 1) {
@@ -987,13 +1207,11 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, u32 direction, boo
             }
         } else {
             if (direction <= 1) {
-                u16 sequences[] = {0xFFFF, 0xFFFF, 12, 13, 14,     0xFFFF, 15,     16,     17,    2,
-                                   24,     25,     26, 27, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sPackSeq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {0xFFFF, 0xFFFF, 18, 19, 20,     0xFFFF, 21,     22,     17,    5,
-                                   28,     29,     30, 31, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sPackSeq23;
+                result                    = sequences.values[motion];
             }
         }
         return result;
@@ -1001,11 +1219,11 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, u32 direction, boo
     if (GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) {
         if (part <= 2) {
             if (direction <= 1) {
-                u16 sequences[] = {1, 0, 0, 1, 2, 0xFFFF, 3, 4, 5, 2, 12, 13, 14, 15, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sPlayerSeq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {4, 3, 6, 7, 8, 0xFFFF, 9, 10, 5, 5, 16, 17, 18, 19, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sPlayerSeq23;
+                result                    = sequences.values[motion];
             }
         } else if (part == 3) {
             result = 0xffff;
@@ -1050,73 +1268,59 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, u32 direction, boo
             }
         } else if (kind == 36) {
             if (direction <= 1) {
-                u16 sequences[] = {0xFFFF, 0xFFFF, 0,      2,      0xFFFF, 0xFFFF, 0xFFFF, 4,      6,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy36Seq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {0xFFFF, 0xFFFF, 1,      3,      0xFFFF, 0xFFFF, 0xFFFF, 5,      7,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy36Seq23;
+                result                    = sequences.values[motion];
             }
         } else if (kind == 81) {
             if (direction <= 1) {
-                u16 sequences[] = {11,     10,     0,      1,      0xFFFF, 0xFFFF, 2,      3,      4,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy81Seq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {13,     12,     5,      6,      0xFFFF, 0xFFFF, 7,      8,      9,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy81Seq23;
+                result                    = sequences.values[motion];
             }
         } else if (kind == 79) {
             if (direction <= 1) {
-                u16 sequences[] = {1,      0,      2,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 3,      4,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5,      6,      7,      0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy79Seq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {9,      8,      10,     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 11,     12,    0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5,      13,     14,     0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy79Seq23;
+                result                    = sequences.values[motion];
             }
         } else if (kind == 80 || (kind == 60 && id == 5)) {
             if (direction <= 1) {
-                u16 sequences[] = {1,      0xFFFF, 0,      2,      3, 0xFFFF, 4,      5,      6,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 7, 8,      0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy80Seq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {10,     0xFFFF, 9,      11,     12, 0xFFFF, 13,     14,     15,    0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 16, 17,     0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy80Seq23;
+                result                    = sequences.values[motion];
             }
         } else if (kind == 84 || kind == 85) {
             if (direction <= 1) {
-                u16 sequences[] = {4,      0xFFFF, 0,      1,      2,      0xFFFF, 3,      0xFFFF, 0xFFFF, 0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy84Seq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {9,      0xFFFF, 5,      6,      7,      0xFFFF, 8,      0xFFFF, 0xFFFF, 0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy84Seq23;
+                result                    = sequences.values[motion];
             }
         } else if (kind == 83) {
             if (direction <= 1) {
-                u16 sequences[] = {0xFFFF, 0,      2,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 4,      6,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy83Seq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {0xFFFF, 1,      3,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5,      7,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemy83Seq23;
+                result                    = sequences.values[motion];
             }
         } else {
             if (direction <= 1) {
-                u16 sequences[] = {2,      0xFFFF, 0,      4,      0xFFFF, 0xFFFF, 0xFFFF, 6,      8,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemySeq01;
+                result                    = sequences.values[motion];
             } else if (direction == 2 || direction == 3) {
-                u16 sequences[] = {3,      0xFFFF, 1,      5,      0xFFFF, 0xFFFF, 0xFFFF, 7,      9,     0xFFFF,
-                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                result          = sequences[motion];
+                MotionSequences sequences = sEnemySeq23;
+                result                    = sequences.values[motion];
             }
         }
     } else if (GetAppearance().mUnk_20 == 2) {
@@ -1223,13 +1427,11 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, u32 direction, boo
                 break;
             case 6:
                 if (direction <= 1) {
-                    u16 sequences[] = {1,      0,      0xFFFF, 10,     11, 0xFFFF, 8,  0xFFFF, 6, 2,
-                                       0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 12, 13,     14, 15,     16};
-                    result          = sequences[motion];
+                    MotionSequences sequences = sNpc6Seq01;
+                    result                    = sequences.values[motion];
                 } else if (direction == 2 || direction == 3) {
-                    u16 sequences[] = {4,      3,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 9,      0xFFFF, 7,     5,
-                                       0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
-                    result          = sequences[motion];
+                    MotionSequences sequences = sNpc6Seq23;
+                    result                    = sequences.values[motion];
                 }
                 break;
             case 7:
@@ -2090,26 +2292,33 @@ void cCell3DCharacter::UpdateCellOffsets() {
 }
 
 const cCharacter::MotionCommand *cCharacter::GetCommands(s32 motion) {
-    return data_020b5b44[mAppearance.mUnk_24][motion];
+    return sMotionSets[mAppearance.mUnk_24].commands[motion];
 }
 
 void cCharacter::CheckAttacks() {
     for (int i = 0; i < 4; i++) {
         AttackSlot &slot = mAttacks[i];
-        if (slot.mId != 0xff && !AttackManager::GetInstance()->GetAttack(slot.mId)) {
-            slot.mId = 0xff;
+        if (slot.mId != 0xff) {
+            AttackManager *attacks = AttackManager::GetInstance();
+            if (!attacks->GetAttack(slot.mId)) {
+                slot.mId = 0xff;
+            }
         }
     }
 }
 
-void cCharacter::UpdateEffects() {
+static inline void SetEffectPosition(cEffect *effect, const VecFx32 &target) {
+    effect->GetPosition().Set(target);
+}
 
+void cCharacter::UpdateEffects() {
     for (int i = 0; i < 4; ++i) {
         EffectSlot &slot = mEffects[i];
         if (slot.mId == 0xff) {
             continue;
         }
-        cEffect *effect = EffectManager::GetInstance()->GetEffect(slot.mId);
+        EffectManager *effects = EffectManager::GetInstance();
+        cEffect *effect        = effects->GetEffect(slot.mId);
         if (!effect) {
             slot.mId = 0xff;
             continue;
@@ -2118,7 +2327,8 @@ void cCharacter::UpdateEffects() {
         if (slot.mAttack != 0xff) {
             AttackSlot &source = mAttacks[slot.mAttack];
             if (source.mId != 0xff) {
-                cAttack *attack          = AttackManager::GetInstance()->GetAttack(source.mId);
+                AttackManager *attacks   = AttackManager::GetInstance();
+                cAttack *attack          = attacks->GetAttack(source.mId);
                 const AttackData *params = attack->mData;
                 if (slot.mFlags & 2) {
                     cVecFx32 offset(data->mOffset - params->mOffset);
@@ -2128,8 +2338,7 @@ void cCharacter::UpdateEffects() {
                     if (effect->mRotationY) {
                         RotateY(offset, offset.x, offset.y, offset.z, effect->mRotationY);
                     }
-                    const VecFx32 &target = attack->GetPosition() + offset;
-                    effect->GetPosition().Set(target);
+                    SetEffectPosition(effect, attack->GetPosition() + offset);
                 }
                 if ((slot.mFlags & 4) && params->mLifetime && !effect->mFading) {
                     fx32 remaining = (params->mLifetime << FX32_SHIFT) - attack->mAge;
@@ -2149,26 +2358,13 @@ void cCharacter::UpdateEffects() {
             if (effect->mRotationY) {
                 RotateY(offset, offset.x, offset.y, offset.z, effect->mRotationY);
             }
-            const VecFx32 &target = GetPosition() + offset;
-            effect->GetPosition().Set(target);
+            SetEffectPosition(effect, GetPosition() + offset);
         }
     }
 }
 
-struct MotionEffects {
-    /* 00 */ const cCharacter::MotionEffect *common;
-    /* 04 */ const cCharacter::MotionEffect *first;
-    /* 08 */ const cCharacter::MotionEffect *second;
-    /* 0C */ u8 commonCount;
-    /* 0D */ u8 firstCount;
-    /* 0E */ u8 secondCount;
-    /* 10 */
-};
-
-extern const MotionEffects data_020b56dc[12];
-
 const cCharacter::MotionEffect *cCharacter::GetMotionEffect(u8 index) {
-    const MotionEffects &data = data_020b56dc[mAppearance.mUnk_24];
+    const MotionEffects &data = sEffects[mAppearance.mUnk_24];
     if (index < data.commonCount) {
         return &data.common[index];
     }
@@ -2266,6 +2462,10 @@ u8 cCharacter::Direction8(u16 direction) {
     return 5;
 }
 
+static inline bool UsesSecondJobSet(const CharacterAppearance &appearance) {
+    return appearance.mJob >= 17;
+}
+
 void cCell3DCharacter::LoadParts(u16 id, s32 part) {
     if (mUnk_1340[part] == 1) {
         UnloadParts(part);
@@ -2289,6 +2489,7 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
             break;
     }
     CharacterAppearance appearance = GetAppearance();
+
     u32 file;
     if (appearance.mUnk_20 == 0 || appearance.mUnk_20 == 3) {
         switch (part) {
@@ -2311,18 +2512,27 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
     }
     SetAppearance(appearance);
     if (file != 0xffff) {
-        mCells[part].LoadPalette(GetAppearance().mUnk_20, file, part, appearance.mUnk_0C);
+        u32 variant;
+        u16 localId;
+        u32 palette;
+        const CharacterAppearance &parts = GetAppearance();
+        palette                          = appearance.mUnk_0C;
+        mCells[part].LoadPalette(parts.mUnk_20, file, part, palette);
         u32 requested = ~mUnk_438[part] & mask;
         u32 texture   = 0;
         if (requested) {
             requested = MotionMask(GetAppearance().mUnk_20, file, mJob, part, mUnk_39C, requested, &texture);
         }
         u32 newMask = (mUnk_438[part] & mask) | requested;
-        u32 variant = 0;
-        if (appearance.mJob >= 17) {
+        variant     = 0;
+        if (UsesSecondJobSet(appearance)) {
             variant = 1;
         }
-        if (mId == Multiplayer::GetLocalPlayerId() && (u32) part <= 2) {
+        localId = 0;
+        if (Multiplayer::GetInstance()) {
+            localId = Multiplayer::GetInstance()->GetLocalId();
+        }
+        if (mId == localId && (u32) part <= 2) {
             mCells[part].LoadPack(file, part, mJob, variant);
         } else if (part == 1 || part == 2) {
             if ((u32) mUnk_39C <= 2) {
@@ -2340,9 +2550,9 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
             }
         }
         if (mUnk_39C == 3) {
-            mCells[part].AllocateTexture(file, texture, appearance.mJob, appearance.mUnk_0C);
+            mCells[part].AllocateTexture(file, texture, appearance.mJob, palette);
         } else {
-            mCells[part].AllocateTexture(file, part, appearance.mJob, appearance.mUnk_0C);
+            mCells[part].AllocateTexture(file, part, appearance.mJob, palette);
         }
         mUnk_1340[part] = 1;
         mUnk_438[part]  = newMask;
@@ -2438,7 +2648,8 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
             bool cleared = GetGameData()->IsGimmickCleared();
             for (int i = 0; i < 5; ++i) {
                 if (job == GetGameData()->mEnemies[area][i]) {
-                    GetGameData()->mEnemies[area][i] = -1;
+                    GameData &game         = *GetGameData();
+                    game.mEnemies[area][i] = -1;
                     break;
                 }
             }

@@ -241,8 +241,10 @@ public:
     virtual GXRgb GetColor();
     virtual void SetAlpha(u8 alpha);
     virtual u8 GetAlpha();
-    virtual inline bool vfunc_C8();
-    virtual inline void vfunc_CC(fx32 elapsed);
+    virtual bool vfunc_C8() {
+        return true;
+    }
+    virtual void vfunc_CC(fx32 elapsed) {}
     virtual void vfunc_D0(const fx32 &delay, const s32 &motion);
     virtual void SetSpeed(fx32 speed);
 

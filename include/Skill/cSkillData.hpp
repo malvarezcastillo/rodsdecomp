@@ -99,7 +99,9 @@ public:
     }
     virtual inline u8 GetCondition();
     virtual inline u8 GetMaxLevel();
-    virtual inline Level *GetLevel(s32 index);
+    virtual Level *GetLevel(s32 index) {
+        return &mLevels[index];
+    }
 
     virtual void SetName(const char *value) {
         mName = value;

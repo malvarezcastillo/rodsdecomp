@@ -17,7 +17,9 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual void Translate(const cVecFx32 &delta);
-    virtual inline void vfunc_14(const cVecFx32 &position);
+    virtual void vfunc_14(const cVecFx32 &position) {
+        this->SetPosition(position);
+    }
     virtual void SetPosition(const cVecFx32 &position);
     virtual void SetScale(const cVecFx32 &scale);
     virtual cVecFx32 &GetScale();
@@ -47,7 +49,7 @@ public:
     virtual u8 GetAlpha();
     virtual void SetSpeed(fx32 speed);
 
-    u16 GetSequence(u32 kind, u32 id, u32 part, u32 direction, bool pack);
+    u16 GetSequence(u32 kind, u32 id, u32 part, s32 direction, bool pack);
     s32 GetBank(u32 kind, bool pack);
     u32 MotionMask(u32 kind, u32 id, u32 job, u32 part, s32 mode, u32 requested, u32 *texture);
     u32 func_0204f0cc();

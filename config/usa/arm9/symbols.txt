@@ -2425,7 +2425,7 @@ _ZN16cCell3DCharacterC2Eh19CharacterAppearance kind:function(thumb,size=0x84) ad
 _ZN16cCell3DCharacterD1Ev kind:function(thumb,size=0x28) addr:0x0204d3c0
 _ZN16cCell3DCharacterD0Ev kind:function(thumb,size=0x2c) addr:0x0204d3e8
 _ZN16cCell3DCharacterD2Ev kind:function(thumb,size=0x28) addr:0x0204d414
-_ZN16cCell3DCharacter11GetSequenceEjjjjb kind:function(thumb,size=0x680) addr:0x0204d43c
+_ZN16cCell3DCharacter11GetSequenceEjjjib kind:function(thumb,size=0x680) addr:0x0204d43c
 _ZN16cCell3DCharacter7GetBankEjb kind:function(thumb,size=0x80) addr:0x0204dabc
 _ZN16cCell3DCharacter8vfunc_44Ei kind:function(thumb,size=0x478) addr:0x0204db3c
 _ZN16cCell3DCharacter10MotionMaskEjjjjijPj kind:function(thumb,size=0x2cc) addr:0x0204dfb4
@@ -5484,74 +5484,75 @@ sModelTypes kind:data(any) addr:0x020b3ebc local
 data_020b4300 kind:data(any) addr:0x020b4300
 gMapModelTypes kind:data(any) addr:0x020b4306
 data_020b4580 kind:data(any) addr:0x020b4580
-data_020b4888 kind:data(any) addr:0x020b4888
-data_020b488c kind:data(any) addr:0x020b488c
-data_020b4898 kind:data(any) addr:0x020b4898
-data_020b48a8 kind:data(any) addr:0x020b48a8
-data_020b48b8 kind:data(any) addr:0x020b48b8
-data_020b48c8 kind:data(any) addr:0x020b48c8
-data_020b48d8 kind:data(any) addr:0x020b48d8
-data_020b48e8 kind:data(any) addr:0x020b48e8
-data_020b48f8 kind:data(any) addr:0x020b48f8
-data_020b4908 kind:data(any) addr:0x020b4908
-data_020b4918 kind:data(any) addr:0x020b4918
-data_020b4928 kind:data(any) addr:0x020b4928
-data_020b4938 kind:data(any) addr:0x020b4938
-data_020b4948 kind:data(any) addr:0x020b4948
-data_020b4958 kind:data(any) addr:0x020b4958
-data_020b4968 kind:data(any) addr:0x020b4968
-data_020b4978 kind:data(any) addr:0x020b4978
-data_020b498c kind:data(any) addr:0x020b498c
-data_020b49a8 kind:data(any) addr:0x020b49a8
-data_020b49c4 kind:data(any) addr:0x020b49c4
-data_020b49ea kind:data(any) addr:0x020b49ea
-data_020b4a10 kind:data(any) addr:0x020b4a10
-data_020b4a36 kind:data(any) addr:0x020b4a36
-data_020b4a5c kind:data(any) addr:0x020b4a5c
-data_020b4a82 kind:data(any) addr:0x020b4a82
-data_020b4aa8 kind:data(any) addr:0x020b4aa8
-data_020b4ace kind:data(any) addr:0x020b4ace
-data_020b4af4 kind:data(any) addr:0x020b4af4
-data_020b4b1a kind:data(any) addr:0x020b4b1a
-data_020b4b40 kind:data(any) addr:0x020b4b40
-data_020b4b66 kind:data(any) addr:0x020b4b66
-data_020b4b8c kind:data(any) addr:0x020b4b8c
-data_020b4bb2 kind:data(any) addr:0x020b4bb2
-data_020b4bd8 kind:data(any) addr:0x020b4bd8
-data_020b4bfe kind:data(any) addr:0x020b4bfe
-data_020b4c24 kind:data(any) addr:0x020b4c24
-data_020b4c4a kind:data(any) addr:0x020b4c4a
-data_020b4c70 kind:data(any) addr:0x020b4c70
-data_020b4c96 kind:data(any) addr:0x020b4c96
-data_020b4cbc kind:data(any) addr:0x020b4cbc
-data_020b4cec kind:data(any) addr:0x020b4cec
-data_020b4d1c kind:data(any) addr:0x020b4d1c
-data_020b4d6c kind:data(any) addr:0x020b4d6c
-data_020b4dc4 kind:data(any) addr:0x020b4dc4
-data_020b4e1c kind:data(any) addr:0x020b4e1c
-data_020b4e74 kind:data(any) addr:0x020b4e74
-data_020b4ecc kind:data(any) addr:0x020b4ecc
-data_020b4f24 kind:data(any) addr:0x020b4f24
-data_020b4f7c kind:data(any) addr:0x020b4f7c
-data_020b4fd4 kind:data(any) addr:0x020b4fd4
-data_020b502c kind:data(any) addr:0x020b502c
-data_020b5084 kind:data(any) addr:0x020b5084
-data_020b50dc kind:data(any) addr:0x020b50dc
-data_020b5134 kind:data(any) addr:0x020b5134
-data_020b518c kind:data(any) addr:0x020b518c
-data_020b5204 kind:data(any) addr:0x020b5204
-data_020b527c kind:data(any) addr:0x020b527c
-data_020b52f4 kind:data(any) addr:0x020b52f4
-data_020b536c kind:data(any) addr:0x020b536c
-data_020b53e4 kind:data(any) addr:0x020b53e4
-data_020b545c kind:data(any) addr:0x020b545c
-data_020b54d4 kind:data(any) addr:0x020b54d4
-data_020b554c kind:data(any) addr:0x020b554c
-data_020b55c4 kind:data(any) addr:0x020b55c4
-data_020b563c kind:data(any) addr:0x020b563c
-data_020b56dc kind:data(any) addr:0x020b56dc
-data_020b579c kind:data(any) addr:0x020b579c
-data_020b5b44 kind:data(any) addr:0x020b5b44
+sShadowSize kind:data(any) addr:0x020b4888 local
+sAttackCounts kind:data(any) addr:0x020b488c local
+sCommands5_3 kind:data(any) addr:0x020b4898 local
+sCommands1_4 kind:data(any) addr:0x020b48a8 local
+sCommands3_3 kind:data(any) addr:0x020b48b8 local
+sCommands3_4 kind:data(any) addr:0x020b48c8 local
+sCommands9_3 kind:data(any) addr:0x020b48d8 local
+sCommands2_4 kind:data(any) addr:0x020b48e8 local
+sCommands11_3 kind:data(any) addr:0x020b48f8 local
+sCommands6_3 kind:data(any) addr:0x020b4908 local
+sCommands8_3 kind:data(any) addr:0x020b4918 local
+sCommands1_3 kind:data(any) addr:0x020b4928 local
+sCommands2_3 kind:data(any) addr:0x020b4938 local
+sCommands0_3 kind:data(any) addr:0x020b4948 local
+sCommands7_3 kind:data(any) addr:0x020b4958 local
+sCommands0_4 kind:data(any) addr:0x020b4968 local
+sCommands10_3 kind:data(any) addr:0x020b4978 local
+sCommands4_5 kind:data(any) addr:0x020b498c local
+sCommands4_4 kind:data(any) addr:0x020b49a8 local
+sEnemy83Seq01 kind:data(any) addr:0x020b49c4 local
+sEnemy83Seq23 kind:data(any) addr:0x020b49ea local
+sPlayerSeq01 kind:data(any) addr:0x020b4a10 local
+sEnemySeq01 kind:data(any) addr:0x020b4a36 local
+sPlayerSeq23 kind:data(any) addr:0x020b4a5c local
+sEnemy36Seq01 kind:data(any) addr:0x020b4a82 local
+sEnemy36Seq23 kind:data(any) addr:0x020b4aa8 local
+sEnemySeq23 kind:data(any) addr:0x020b4ace local
+sNpc6Seq01 kind:data(any) addr:0x020b4af4 local
+sEnemy81Seq01 kind:data(any) addr:0x020b4b1a local
+sEnemy81Seq23 kind:data(any) addr:0x020b4b40 local
+sPackSeq23 kind:data(any) addr:0x020b4b66 local
+sEnemy79Seq01 kind:data(any) addr:0x020b4b8c local
+sNpc6Seq23 kind:data(any) addr:0x020b4bb2 local
+sEnemy79Seq23 kind:data(any) addr:0x020b4bd8 local
+sEnemy80Seq23 kind:data(any) addr:0x020b4bfe local
+sEnemy84Seq01 kind:data(any) addr:0x020b4c24 local
+sPackSeq01 kind:data(any) addr:0x020b4c4a local
+sEnemy84Seq23 kind:data(any) addr:0x020b4c70 local
+sEnemy80Seq01 kind:data(any) addr:0x020b4c96 local
+sCharacterSizes kind:data(any) addr:0x020b4cbc local
+sAttacks kind:data(any) addr:0x020b4cec local
+sMotionEffects4 kind:data(any) addr:0x020b4d1c local
+sAttack4 kind:data(any) addr:0x020b4d6c local
+sAttack5 kind:data(any) addr:0x020b4dc4 local
+sAttack6 kind:data(any) addr:0x020b4e1c local
+sAttack7 kind:data(any) addr:0x020b4e74 local
+sAttack8 kind:data(any) addr:0x020b4ecc local
+sAttack9 kind:data(any) addr:0x020b4f24 local
+sAttack10 kind:data(any) addr:0x020b4f7c local
+sAttack0 kind:data(any) addr:0x020b4fd4 local
+sAttack11 kind:data(any) addr:0x020b502c local
+sAttack1 kind:data(any) addr:0x020b5084 local
+sAttack2 kind:data(any) addr:0x020b50dc local
+sAttack3 kind:data(any) addr:0x020b5134 local
+sMotionEffects3 kind:data(any) addr:0x020b518c local
+sMotionEffects5 kind:data(any) addr:0x020b5204 local
+sMotionEffects6 kind:data(any) addr:0x020b527c local
+sMotionEffects7 kind:data(any) addr:0x020b52f4 local
+sMotionEffects9 kind:data(any) addr:0x020b536c local
+sMotionEffects10 kind:data(any) addr:0x020b53e4 local
+sMotionEffects0 kind:data(any) addr:0x020b545c local
+sMotionEffects11 kind:data(any) addr:0x020b54d4 local
+sMotionEffects1 kind:data(any) addr:0x020b554c local
+sMotionEffects2 kind:data(any) addr:0x020b55c4 local
+sMotionEffects8 kind:data(any) addr:0x020b563c local
+sEffects kind:data(any) addr:0x020b56dc local
+@20395 kind:data(any) addr:0x020b579c local
+sMotionSets kind:data(any) addr:0x020b5b44 local
+data_020b5fc4 kind:data(any) addr:0x020b5fc4
 data_020b5fc8 kind:data(any) addr:0x020b5fc8
 data_020b5fcc kind:data(any) addr:0x020b5fcc
 data_020b5fd5 kind:data(any) addr:0x020b5fd5
