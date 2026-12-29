@@ -2,11 +2,11 @@
 
 struct TextureHeader {
     /* 00 */ u32 format;
-    /* 04 */ u32 unk_04;
-    /* 08 */ u32 unk_08;
-    /* 0C */ u32 unk_0C;
-    /* 10 */ u16 unk_10;
-    /* 12 */ u16 unk_12;
+    /* 04 */ u32 sizeS;
+    /* 08 */ u32 sizeT;
+    /* 0C */ u32 paletteColor0;
+    /* 10 */ u16 width;
+    /* 12 */ u16 height;
     /* 14 */ u32 textureOffset;
     /* 18 */ u32 textureSize;
     /* 1C */ u32 unk_1C;
@@ -17,12 +17,12 @@ struct TextureHeader {
 };
 
 void cNitroTexture::Reset() {
-    mFormat = 0;
-    mUnk_1C = 0;
-    mUnk_20 = 0;
-    mUnk_24 = 0;
-    mUnk_28 = 0;
-    mUnk_2A = 0;
+    mFormat        = 0;
+    mSizeS         = 0;
+    mSizeT         = 0;
+    mPaletteColor0 = 0;
+    mWidth         = 0;
+    mHeight        = 0;
 }
 
 cNitroTexture::cNitroTexture() :
@@ -39,11 +39,11 @@ inline bool cNitroTexture::LoadBuffer() {
     DC_StoreRange(mBuffer.mData, mBuffer.mSize);
     const TextureHeader *header = (const TextureHeader *) mBuffer.mData;
     mFormat                     = header->format;
-    mUnk_1C                     = header->unk_04;
-    mUnk_20                     = header->unk_08;
-    mUnk_24                     = header->unk_0C;
-    mUnk_28                     = header->unk_10;
-    mUnk_2A                     = header->unk_12;
+    mSizeS                      = header->sizeS;
+    mSizeT                      = header->sizeT;
+    mPaletteColor0              = header->paletteColor0;
+    mWidth                      = header->width;
+    mHeight                     = header->height;
     return true;
 }
 

@@ -8,11 +8,11 @@ public:
     /* 04 */ FSFileID mFileID;
     /* 0C */ cBuffer mBuffer;
     /* 18 */ u32 mFormat;
-    /* 1C */ u32 mUnk_1C;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */ u32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2A */ u16 mUnk_2A;
+    /* 1C */ u32 mSizeS;
+    /* 20 */ u32 mSizeT;
+    /* 24 */ u32 mPaletteColor0;
+    /* 28 */ u16 mWidth;
+    /* 2A */ u16 mHeight;
     /* 2C */
 
     void Reset();

@@ -2615,55 +2615,55 @@ _ZN19cPtkResourceManager6UnloadEP9cResourcej kind:function(thumb,size=0x54) addr
 _ZNK19cPtkResourceManager8GetCountEv kind:function(thumb,size=0x4) addr:0x02057c34
 _ZNK19cPtkResourceManager11GetParticleEj kind:function(thumb,size=0x28) addr:0x02057c38
 _ZNK19cPtkResourceManager10GetTextureEjj kind:function(thumb,size=0x40) addr:0x02057c60
-func_02057ca0 kind:function(thumb,size=0x24) addr:0x02057ca0
-func_02057cc4 kind:function(thumb,size=0x24) addr:0x02057cc4
-func_02057ce8 kind:function(thumb,size=0x24) addr:0x02057ce8
-func_02057d0c kind:function(thumb,size=0x38) addr:0x02057d0c
-func_02057d44 kind:function(thumb,size=0x38) addr:0x02057d44
-func_02057d7c kind:function(thumb,size=0x38) addr:0x02057d7c
-func_02057db4 kind:function(thumb,size=0x24) addr:0x02057db4
-func_02057dd8 kind:function(thumb,size=0x16) addr:0x02057dd8
-func_02057df0 kind:function(thumb,size=0x38) addr:0x02057df0
+_Z12SetRotationXP7MtxFx43i kind:function(thumb,size=0x24) addr:0x02057ca0 local
+_Z12SetRotationYP7MtxFx43i kind:function(thumb,size=0x24) addr:0x02057cc4 local
+_Z12SetRotationZP7MtxFx43i kind:function(thumb,size=0x24) addr:0x02057ce8 local
+_Z7RotateXP7MtxFx43i kind:function(thumb,size=0x38) addr:0x02057d0c local
+_Z7RotateYP7MtxFx43i kind:function(thumb,size=0x38) addr:0x02057d44 local
+_Z7RotateZP7MtxFx43i kind:function(thumb,size=0x38) addr:0x02057d7c local
+_Z15SetRotationAxisP7MtxFx43PK7VecFx32i kind:function(thumb,size=0x24) addr:0x02057db4 local
+_Z15SetRotationAxisP7MtxFx43iiii kind:function(thumb,size=0x16) addr:0x02057dd8 local
+_Z10RotateAxisP7MtxFx43PK7VecFx32i kind:function(thumb,size=0x38) addr:0x02057df0 local
 _ZN9cPartikun15ParticleManager6CreateEt kind:function(thumb,size=0x34) addr:0x02057e28
 _ZN9cPartikun14UploadTexturesEb kind:function(thumb,size=0x18) addr:0x02057e5c
 _ZN9cPartikun12ClearPendingEb kind:function(thumb,size=0x18) addr:0x02057e74
 _ZN9cPartikun12GetResourcesEv kind:function(thumb,size=0xc) addr:0x02057e8c
-func_02057e98 kind:function(thumb,size=0x64) addr:0x02057e98
+_ZN9cPartikun15ParticleManagerC1Et kind:function(thumb,size=0x64) addr:0x02057e98
 _ZN9cPartikun15ParticleManagerD1Ev kind:function(thumb,size=0x2c) addr:0x02057efc
 _ZN9cPartikun15ParticleManagerD0Ev kind:function(thumb,size=0x34) addr:0x02057f28
-func_02057f5c kind:function(thumb,size=0x22) addr:0x02057f5c
-func_02057f80 kind:function(thumb,size=0x1c) addr:0x02057f80
+_ZN9cPartikun15ParticleManager8AllocateEv kind:function(thumb,size=0x22) addr:0x02057f5c
+_ZN9cPartikun15ParticleManager4FreeEPNS_8ParticleE kind:function(thumb,size=0x1c) addr:0x02057f80
 _ZN9cPartikunC1Ev kind:function(thumb,size=0x8c) addr:0x02057f9c
 _ZN9cPartikunD1Ev kind:function(thumb,size=0x1c) addr:0x02058028
 _ZN9cPartikunD0Ev kind:function(thumb,size=0x20) addr:0x02058044
 _ZN9cPartikun4LoadEj kind:function(thumb,size=0x10c) addr:0x02058064
 _ZN9cPartikun5ResetEv kind:function(thumb,size=0xa0) addr:0x02058170
-func_02058210 kind:function(thumb,size=0x34) addr:0x02058210
+_ZN9cPartikun14ClearParticlesEPNS_7EmitterE kind:function(thumb,size=0x34) addr:0x02058210
 _ZN9cPartikun7RestartEv kind:function(thumb,size=0x78) addr:0x02058244
 _ZN9cPartikun11SetRotationERK7MtxFx33 kind:function(thumb,size=0x10) addr:0x020582bc
 _ZN9cPartikun8SetColorEt kind:function(thumb,size=0x42) addr:0x020582cc
 _ZN9cPartikun8SetAlphaEh kind:function(thumb,size=0x12) addr:0x02058310
-func_02058324 kind:function(thumb,size=0x4a) addr:0x02058324
-func_02058370 kind:function(thumb,size=0x4a) addr:0x02058370
-func_020583bc kind:function(thumb,size=0x16) addr:0x020583bc
-func_020583d4 kind:function(thumb,size=0x384) addr:0x020583d4
+_ZN9cPartikun6RandomEjj kind:function(thumb,size=0x4a) addr:0x02058324
+_ZN9cPartikun6RandomEii kind:function(thumb,size=0x4a) addr:0x02058370
+_ZN9cPartikun4VaryEii kind:function(thumb,size=0x16) addr:0x020583bc
+_ZN9cPartikun11InterpolateEjiii kind:function(thumb,size=0x384) addr:0x020583d4
 _ZN9cPartikun6UpdateEi kind:function(thumb,size=0x78) addr:0x02058758
-func_020587d0 kind:function(thumb,size=0x170) addr:0x020587d0
-func_02058940 kind:function(thumb,size=0xb4) addr:0x02058940
-func_020589f4 kind:function(thumb,size=0x48) addr:0x020589f4
-func_02058a3c kind:function(thumb,size=0x10) addr:0x02058a3c
-func_02058a4c kind:function(thumb,size=0x3c4) addr:0x02058a4c
-func_02058e10 kind:function(thumb,size=0xd8) addr:0x02058e10
-func_02058ee8 kind:function(thumb,size=0x2b0) addr:0x02058ee8
-func_02059198 kind:function(thumb,size=0x432) addr:0x02059198
-func_020595cc kind:function(thumb,size=0x1b0) addr:0x020595cc
-func_0205977c kind:function(thumb,size=0x240) addr:0x0205977c
-func_020599bc kind:function(thumb,size=0x630) addr:0x020599bc
+_ZN9cPartikun14UpdateEmittersEv kind:function(thumb,size=0x170) addr:0x020587d0
+_ZN9cPartikun15UpdateParticlesEv kind:function(thumb,size=0xb4) addr:0x02058940
+_ZN9cPartikun3AgeEPNS_8ParticleEPNS_7EmitterEPKN12cPtkResource7EmitterE kind:function(thumb,size=0x48) addr:0x020589f4
+_ZN9cPartikun7AdvanceEPNS_8ParticleE kind:function(thumb,size=0x10) addr:0x02058a3c
+_ZN9cPartikun14UpdateParticleEPNS_8ParticleEPNS_7EmitterEPKN12cPtkResource7EmitterE kind:function(thumb,size=0x3c4) addr:0x02058a4c
+_ZN9cPartikun4EmitEv kind:function(thumb,size=0xd8) addr:0x02058e10
+_ZN9cPartikun12InitParticleEPNS_8ParticleEPNS_7EmitterEPKN12cPtkResource7EmitterE kind:function(thumb,size=0x2b0) addr:0x02058ee8
+_ZN9cPartikun10InitMotionEPNS_8ParticleEPNS_7EmitterEPKN12cPtkResource7EmitterE kind:function(thumb,size=0x432) addr:0x02059198
+_ZN9cPartikun18TransformBillboardEPNS_8ParticleE kind:function(thumb,size=0x1b0) addr:0x020595cc
+_ZN9cPartikun17TransformParticleEPNS_8ParticleE kind:function(thumb,size=0x240) addr:0x0205977c
+_ZN9cPartikun12DrawParticleEP11DisplayListPNS_8ParticleE kind:function(thumb,size=0x630) addr:0x020599bc
 _ZNK9cPartikun8IsActiveEv kind:function(thumb,size=0x64) addr:0x02059fec
-func_0205a050 kind:function(thumb,size=0x70) addr:0x0205a050
-func_0205a0c0 kind:function(thumb,size=0x4) addr:0x0205a0c0
-func_0205a0c4 kind:function(thumb,size=0xdc) addr:0x0205a0c4
-func_0205a1a0 kind:function(thumb,size=0x10c) addr:0x0205a1a0
+_ZN9cPartikun14UpdateDistanceEv kind:function(thumb,size=0x70) addr:0x0205a050
+_ZNK9cPartikun13IsTranslucentEv kind:function(thumb,size=0x4) addr:0x0205a0c0
+_ZN9cPartikun9IsVisibleEP11DisplayList kind:function(thumb,size=0xdc) addr:0x0205a0c4
+_ZN9cPartikun4DrawEP11DisplayList kind:function(thumb,size=0x10c) addr:0x0205a1a0
 _ZN13cEffectCell3DnwEmPv kind:function(thumb,size=0x4) addr:0x0205a2ac
 _ZN13cEffectCell3DdlEPv kind:function(thumb,size=0x2) addr:0x0205a2b0
 _ZN13cEffectCell3DC1Ev kind:function(thumb,size=0x20) addr:0x0205a2b4
@@ -5830,7 +5830,7 @@ sTextures157 kind:data(any) addr:0x020b6bb0 local
 sTextures219 kind:data(any) addr:0x020b6bd8 local
 sTextures158 kind:data(any) addr:0x020b6c08 local
 sPtkTextures kind:data(any) addr:0x020b6c3c local
-data_020b707c kind:data(any) addr:0x020b707c
+@12797 kind:data(any) addr:0x020b707c local
 sResourceIndices kind:data(any) addr:0x020b7088 local
 sModel23 kind:data(any) addr:0x020b74c8 local
 sModel62 kind:data(any) addr:0x020b74c9 local
@@ -7261,7 +7261,7 @@ sTypeNames kind:bss addr:0x020dd994 local
 sManagers kind:bss addr:0x020dd998 local
 sInstance kind:bss addr:0x020ddb04 local
 data_020ddb08 kind:bss addr:0x020ddb08
-data_020ddb0c kind:bss addr:0x020ddb0c
+sManager kind:bss addr:0x020ddb0c local
 sInstance kind:bss addr:0x020ddb10 local
 sInstance kind:bss addr:0x020ddb14 local
 sInstance kind:bss addr:0x020ddb18 local
