@@ -4,12 +4,13 @@
 #include "Graphics/cNtrVrm.hpp"
 #include "Item/cItemBase.hpp"
 #include "Menu/MenuOam.hpp"
+#include "System/cBuffer.hpp"
 #include "Text/cMessage.hpp"
 
 class cFieldMenuMode;
 struct SaveData;
 
-class MenuManager {
+class MenuData {
 public:
     struct Button {
         /* 00 */ u8 mEnabled;
@@ -30,18 +31,18 @@ public:
     /* 0768 */ cNtrPltRamMngr mSubObjPalette;
     /* 0794 */ MenuOam mSubOam;
     /* 0D9C */ cMessage mJobMessage;
-    /* 0DC4 */ u8 mUnk_DC4[0xC];
+    /* 0DC4 */ cBuffer mJobBuffer;
     /* 0DD0 */ cMessage mMenuMessage;
-    /* 0DF8 */ u8 mUnk_DF8[0xC];
+    /* 0DF8 */ cBuffer mMenuBuffer;
     /* 0E04 */ UnitStats mStats;
     /* 0E48 */ StatModifiers mBonuses;
-    /* 0E6C */ u8 mUnk_E6C[0x24];
+    /* 0E6C */ StatModifiers mRates;
     /* 0E90 */ bool mStatsChanged;
     /* 0E91 */ u8 mMainPage;
     /* 0E92 */ u8 mGuildPage;
     /* 0E93 */ u8 mCharacterSlot;
     /* 0E94 */ u16 mItemId;
-    /* 0E96 */ u8 mUnk_E96[2];
+    /* 0E96 */ u16 mUnk_E96;
     /* 0E98 */ u8 mShortcutPage;
     /* 0E99 */ u8 mShortcutSlot;
     /* 0E9A */ u8 mUnk_E9A[2];
@@ -91,23 +92,39 @@ public:
     /* 0EF5 */ u8 mUnk_EF5;
     /* 0EF6 */ u16 mUnk_EF6;
     /* 0EF8 */ u16 mUnk_EF8;
-    /* 0EFA */ u8 mUnk_EFA[0x28];
+    /* 0EFA */ u8 mUnk_EFA;
+    /* 0EFC */ OSTick mStartTick;
+    /* 0F04 */ char mLoginName[27];
+    /* 0F1F */ u8 mUnk_F1F;
+    /* 0F20 */ u8 mUnk_F20;
+    /* 0F21 */ u8 mUnk_F21;
     /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
     /* 1014 */ u8 mUnk_1014[4];
     /* 1018 */ u16 mUnk_1018;
-    /* 101A */ u8 mUnk_101A[6];
+    /* 101A */ u8 mUnk_101A[2];
+    /* 101C */
+
+    MenuData();
+};
+
+class MenuManager : public MenuData {
+public:
+    /* 101C */ bool mSubLoaded;
+    /* 101D */ bool mMainLoaded;
     /* 1020 */ s32 mPreviousSubMenuId;
     /* 1024 */ s32 mPreviousMainMenuId;
     /* 1028 */ s32 mPreviousMode;
     /* 102C */ s32 mMode;
     /* 1030 */ s32 mCharacterSource;
-    /* 1034 */ u8 mUnk_1034[4];
+    /* 1034 */ u8 mUnk_1034;
+    /* 1035 */ u8 mUnk_1035;
     /* 1038 */ cFieldMenuMode *mSubMenu;
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */
 
+    MenuManager();
     static MenuManager *GetInstance();
 
     cFieldMenuMode *GetMainMenu() {
@@ -160,19 +177,35 @@ public:
         mUnk_EE5        = arg;
     }
 
+    void func_020607a8(s32 arg, s32 arg2);
+    void func_020608a0();
+    void UnloadMenus();
+    void SetMenu(bool sub, cFieldMenuMode *menu);
+    void UnloadMenu(bool sub);
+    void InitMenu(bool sub);
     void func_02060a70();
     void ReleaseMenus(bool sub, bool main);
     void LoadMenu(bool sub, s32 id);
     void Draw();
     void Update(fx32 step);
     void func_02061684(s32 arg);
+    bool IsSubMenuState(s32 state);
+    void SetSubMenuState(s32 state);
+    bool IsMainMenuState(s32 state);
+    void SetMainMenuState(s32 state);
     void func_02061738();
+    void RedrawFieldMenu();
     void func_0206170c(s32 arg);
+    void func_020617c8(s32 arg);
+    void func_0206181c();
+    bool func_0206196c();
     void func_02061914(s32 menu, s32 arg);
     void func_020617a0(bool arg);
     s32 GetMode();
     s32 GetPreviousMode();
     void func_02061d60();
+    void LoadMessages();
+    void FreeMessages();
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void ReadBaseStats();
     void ReadBonuses();
@@ -190,6 +223,9 @@ public:
     void SetGuildPage(u8 value);
     u8 GetGuildPage();
     void ApplyStats();
+    void SetBaseStats(const UnitStats *stats);
+    void SetBonuses(const StatModifiers *bonuses);
+    void SetRates(const StatModifiers *rates);
     UnitStats *GetStats() {
         return &mStats;
     }
@@ -200,6 +236,9 @@ public:
     void PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 dex, u16 luk);
     void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
     void func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
+    void func_02062f60(const SaveData *save, StatModifiers *modifiers);
+    void func_02063458(const SaveData *save, StatModifiers *modifiers);
+    void func_02063508(ItemType type, s32 id);
     s32 GetStatColor(s32 change);
     s32 GetQuantityColor(s32 quantity, s32 limit);
     void ClearButtons();
@@ -226,6 +265,6 @@ public:
     void DrawTime(cMessage *message, void *text, u16 stride);
     void func_02062be8();
     void SetButtonState(u8 index, u8 enabled, u8 pressed);
+    u8 IsButtonEnabled(u8 index);
     s32 GetButtonState(u8 index);
-    void func_020617c8(s32 arg);
 };

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Character/cCondition.hpp"
 #include "Character/cUnit.hpp"
 #include "Graphics/CellFileCache.hpp"
 #include "Graphics/cVecFx32.hpp"
@@ -8,16 +9,25 @@
 #include <string.h>
 
 class CFlag;
+class cCharacter;
 struct SaveData;
 
 struct GameData {
+    struct SavedConditions {
+        /* 000 */ s32 mUnitId;
+        /* 004 */ u8 mCount;
+        /* 008 */ cCondition::SavedEntry mEntries[53];
+        /* 284 */
+    };
+
     /* 0000 */ CellFileCache mCellFiles;
     /* 0008 */ CellPackCache mCellPacks;
     /* 0010 */ s32 mMode;
     /* 0014 */ s32 mUnk_14;
     /* 0018 */ u8 mUnk_18;
     /* 0019 */ bool mChangingTask;
-    /* 001A */ u8 mUnk_1A[6];
+    /* 001A */ u8 mUnk_1A[2];
+    /* 001C */ s32 mUnk_1C;
     /* 0020 */ s32 mLanguage;
     /* 0024 */ s32 mOptions;
     /* 0028 */ s32 mTextSpeed;
@@ -38,17 +48,22 @@ struct GameData {
     /* 00F0 */ s8 mPartyIds[3];
     /* 00F3 */ u8 mUnk_F3[3];
     /* 00F6 */ u8 mMemo[16][28][8];
-    /* 0EF6 */ u8 mUnk_EF6[0x792];
+    /* 0EF8 */ SavedConditions mSavedConditions[3];
+    /* 1684 */ u32 mDay;
     /* 1688 */ s32 mUnk_1688;
     /* 168C */ u8 mUnk_168C[0x28];
-    /* 16B4 */ char mLoginName[32];
+    /* 16B4 */ char mLoginName[27];
+    /* 16CF */ u8 mUnk_16CF;
+    /* 16D0 */ u8 mUnk_16D0;
+    /* 16D1 */ u8 mUnk_16D1;
+    /* 16D2 */ u16 mUnk_16D2;
     /* 16D4 */ DWCUserData mWifiUser;
     /* 1714 */ bool mWifiSavePending;
     /* 1718 */ DWCFriendData mFriends[20];
     /* 1808 */ char mFriendNames[20][25];
     /* 19FC */ u8 mFriendCount;
     /* 19FD */ s8 mSaveSlot;
-    /* 19FE */ u8 mUnk_19FE[2];
+    /* 19FE */ u8 mUnk_19FE;
     /* 1A00 */ SaveData *mSaveData;
     /* 1A04 */ s8 mFloor;
     /* 1A05 */ s8 mDungeonType;
@@ -59,13 +74,20 @@ struct GameData {
     /* 1A0A */ s8 mAreas[9];
     /* 1A13 */ u8 mRoutes[9];
     /* 1A1C */ s16 mEnemies[9][5];
-    /* 1A76 */ u8 mUnk_1A76[0x1B];
+    /* 1A78 */ u32 mUnk_1A78[4];
+    /* 1A88 */ s8 mUnk_1A88;
+    /* 1A89 */ s8 mUnk_1A89;
+    /* 1A8C */ s32 mUnk_1A8C;
+    /* 1A90 */ u8 mUnk_1A90;
     /* 1A91 */ char mQuickMessages[12][36];
-    /* 1C41 */ u8 mUnk_1C41[0x2F];
+    /* 1C44 */ s32 mUnk_1C44;
+    /* 1C48 */ s32 mShopPoints[5];
+    /* 1C5C */ s32 mShopSpending[5];
     /* 1C70 */ u8 mUnk_1C70;
-    /* 1C71 */ u8 mUnk_1C71[0x27];
+    /* 1C74 */ VecFx32 mSavedPositions[3];
     /* 1C98 */ u8 mChangingDistance;
-    /* 1C99 */ u8 mUnk_1C99[0xB];
+    /* 1C9C */ fx32 mUnk_1C9C;
+    /* 1CA0 */ fx32 mBaseDistance;
     /* 1CA4 */ u16 mCameraDistance;
     /* 1CA6 */ u8 mUnk_1CA6[2];
     /* 1CA8 */ cVecFx32 mCameraTarget;
@@ -78,7 +100,13 @@ struct GameData {
     /* 1D04 */ u8 mContinueTown;
     /* 1D05 */ u8 mMessageButtons[4];
     /* 1D09 */ bool mLoadUnitExtra;
-    /* 1D0A ... */
+    /* 1D0C */ s32 mUnk_1D0C;
+    /* 1D10 */
+
+    static GameData *GetInstance();
+    GameData();
+    void Init();
+    void InitUnits();
 
     bool IsOptionEnabled(s32 mask) const {
         return (mOptions & mask) != 0;
@@ -101,14 +129,31 @@ struct GameData {
     void InitFlags();
     s32 func_02074208();
     s32 func_0207423c();
+    s32 func_02074278();
+    void UpdateDay();
+    bool func_020749a8();
+    void func_02074bfc(s8 value);
+    s8 func_02074c08();
+    void func_02074c14(s8 value);
+    s8 func_02074c20();
+    void func_02074c44();
+    s32 func_02074c54();
+    cCharacter *GetCameraCharacter();
+    void InitCamera(u16 distance, bool reset);
+    void UpdateCameraDistance();
     void func_02076038(s32 value, s32 arg);
     cUnit *GetUnit(u8 id) {
         return &mUnits[id];
     }
     bool IsInParty(u8 unit);
     void SavePartyPositions();
+    void SavePosition(s32 slot);
+    const char *GetDefaultMessage(s32 index);
     s32 GetLastFloorOption();
     void ResetMultiDungeon();
+    void InitSaveRegions();
+    void WriteSaveData(SaveData *save);
+    s32 ValidateSaveData(const SaveData *save);
     s32 LoadSaveData(const SaveData *save);
     void CopyPartyIds() {
         memcpy(mUnk_F3, mPartyIds, sizeof(mPartyIds));
@@ -116,11 +161,15 @@ struct GameData {
     void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
     void func_02074c2c(u8 value);
+    void InitWifiUser();
     DWCUserData *GetWifiUser();
     void SetWifiSavePending(bool pending);
     bool IsWifiSavePending();
     void CompactFriends();
+    DWCFriendData GetFriend(s32 index);
     DWCFriendData *GetFriends();
+    char *GetFriendName(u32 index);
+    u8 GetFriendCount();
     void ClearFriend(int index);
     u8 func_02074c38();
     u8 GetShopGoodwill(s8 town);
@@ -129,7 +178,12 @@ struct GameData {
     bool func_02075458();
     bool func_020754b4();
     void SetShopGoodwill2(u8 town, u8 level, s32 amount);
+    void AddShopPoints(s32 town, s32 amount);
     void AddShopSpending(s32 town, s32 amount);
+    void func_02075520();
+    void func_020762c8();
+    u16 GetContinueMap();
+    void UpdateContinueTown();
 };
 
 extern GameData *data_020ddb30;
