@@ -1,7 +1,7 @@
 Ragnarok DS
 =============
 
-A work-in-progress matching decompilation of ***Ragnarok DS*** (Nintendo DS, USA release). It recreates C and C++ source code that compiles to the same bytes as the original game. The repository contains no game assets or assembly code: you need your own copy of the game to build the ROM.
+A work-in-progress matching decompilation of ***Ragnarok DS*** (Nintendo DS, USA release). It recreates C and C++ source code that compiles to the same bytes as the original game. The repository contains no game assets: you need your own copy of the game to build the ROM.
 
 It builds this ROM:
 
@@ -22,7 +22,7 @@ The full build links every module and reproduces the ROM. Code that has not been
 - Most of the Metrowerks C library and C++ runtime (`libs/msl`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
-- `cOverlayManager`, the first game class (`src/Main/System`)
+- The first parts of the game itself: memory, files, resources, fonts, items, skills, quests, the base classes of scenes and menus, and some overlays (`src`)
 
 Run `ninja report` to get the current progress figures.
 
