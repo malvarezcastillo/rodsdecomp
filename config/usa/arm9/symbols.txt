@@ -4644,21 +4644,21 @@ _ZN14CharacterStats13func_02095ee4Et kind:function(thumb,size=0x1c) addr:0x02095
 _ZN14CharacterStats7RefreshEii kind:function(thumb,size=0xe4) addr:0x02095f00
 _ZN14CharacterStatsC1Ev kind:function(thumb,size=0x2a) addr:0x02095fe4
 _ZN14CharacterStatsD1Ev kind:function(thumb,size=0xe) addr:0x02096010
-func_02096020 kind:function(thumb,size=0x32) addr:0x02096020
-func_02096054 kind:function(thumb,size=0x20) addr:0x02096054
-func_02096074 kind:function(thumb,size=0xc) addr:0x02096074
-func_02096080 kind:function(thumb,size=0x30) addr:0x02096080
-func_020960b0 kind:function(thumb,size=0x4e) addr:0x020960b0
-func_02096100 kind:function(thumb,size=0x1e0) addr:0x02096100
-func_020962e0 kind:function(thumb,size=0x1f0) addr:0x020962e0
-func_020964d0 kind:function(thumb,size=0x1c0) addr:0x020964d0
-func_02096690 kind:function(thumb,size=0x13c) addr:0x02096690
-func_020967cc kind:function(thumb,size=0x138) addr:0x020967cc
-func_02096904 kind:function(thumb,size=0x14c) addr:0x02096904
-func_02096a50 kind:function(thumb,size=0xc2) addr:0x02096a50
-func_02096b14 kind:function(thumb,size=0x4c) addr:0x02096b14
-func_02096b60 kind:function(thumb,size=0x3a) addr:0x02096b60
-func_02096b9c kind:function(thumb,size=0x50) addr:0x02096b9c
+_ZN11SaveManagerC1Ev kind:function(thumb,size=0x32) addr:0x02096020
+_ZN11SaveManager6CreateEv kind:function(thumb,size=0x20) addr:0x02096054
+_ZN11SaveManager11GetInstanceEv kind:function(thumb,size=0xc) addr:0x02096074
+_ZN11SaveManager8IdentifyEv kind:function(thumb,size=0x30) addr:0x02096080
+_ZN11SaveManager6UpdateEv kind:function(thumb,size=0x4e) addr:0x020960b0
+_ZN11SaveManager5WriteEv kind:function(thumb,size=0x1e0) addr:0x02096100
+_ZN11SaveManager4ReadEv kind:function(thumb,size=0x1f0) addr:0x020962e0
+_ZN11SaveManager5CheckEv kind:function(thumb,size=0x1c0) addr:0x020964d0
+_ZN11SaveManager11ClearHeaderEv kind:function(thumb,size=0x13c) addr:0x02096690
+_ZN11SaveManager11ClearRegionEv kind:function(thumb,size=0x138) addr:0x020967cc
+_ZN11SaveManager12ClearHeadersEv kind:function(thumb,size=0x14c) addr:0x02096904
+_ZN11SaveManager5EraseEv kind:function(thumb,size=0xc2) addr:0x02096a50
+_ZN11SaveManager4PollEv kind:function(thumb,size=0x4c) addr:0x02096b14
+_ZN11SaveManager10SetRegionsEPKNS_6RegionEi kind:function(thumb,size=0x3a) addr:0x02096b60
+_ZN11SaveManager5StartEi kind:function(thumb,size=0x50) addr:0x02096b9c
 func_02096bec kind:function(thumb,size=0x14) addr:0x02096bec
 func_02096c00 kind:function(thumb,size=0x70) addr:0x02096c00
 _ZN12cSkillObjectD1Ev kind:function(thumb,size=0x40) addr:0x02096c70
@@ -7653,7 +7653,7 @@ data_0214b547 kind:bss addr:0x0214b547
 data_0214b628 kind:bss addr:0x0214b628
 data_0214ba50 kind:bss addr:0x0214ba50
 sInstance kind:bss addr:0x0214bb5c local
-data_0214bb60 kind:bss addr:0x0214bb60
+sInstance kind:bss addr:0x0214bb60 local
 data_0214bb64 kind:bss addr:0x0214bb64
 sInstance kind:bss addr:0x0214bb68 local
 sInstance kind:bss addr:0x0214bb6c local

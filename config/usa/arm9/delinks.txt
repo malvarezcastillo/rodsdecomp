@@ -1410,6 +1410,11 @@ src/Main/Character/CharacterStats.cpp:
     complete
     .text       start:0x02094eec end:0x02096020
 
+src/Main/System/SaveManager.cpp:
+    complete
+    .text       start:0x02096020 end:0x02096bec
+    .bss        start:0x0214bb60 end:0x0214bb64
+
 src/Main/Network/NetworkPackets.cpp:
     complete
     .text       start:0x020a1658 end:0x020a2b80

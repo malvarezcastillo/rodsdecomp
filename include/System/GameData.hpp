@@ -29,7 +29,9 @@ struct GameData {
     /* E8 */ u8 mUnk_E8[4];
     /* EC */ cUnit *mUnits;
     /* F0 */ s8 mPartyIds[3];
-    /* F3 */ u8 mUnk_F3[0x1B7D];
+    /* F3 */ u8 mUnk_F3[0x190A];
+    /* 19FD */ u8 mUnk_19FD;
+    /* 19FE */ u8 mUnk_19FE[0x272];
     /* 1C70 */ u8 mUnk_1C70;
     /* 1C71 */ u8 mUnk_1C71[0x37];
     /* 1CA8 */ cVecFx32 mCameraTarget;
