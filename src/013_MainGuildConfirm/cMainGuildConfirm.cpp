@@ -713,9 +713,7 @@ void cMainGuildConfirm::DrawText() {
             spacing = 0;
             x       = 8;
         }
-        // Fake match: without the two reassignments, both offsets are sign-extended after SetMenuMessage.
-        s16 offset = mPressed == 0 ? 1 : 0;
-        offset     = (s16) offset;
+        s16 offset = (s32) (mPressed == 0);
         MenuManager::GetInstance()->SetMenuMessage(134);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, 150 + offset, 0, spacing);
 
@@ -723,8 +721,7 @@ void cMainGuildConfirm::DrawText() {
         if (data_020ddb30->mLanguage == 1) {
             x = 12;
         }
-        offset = mPressed == 1 ? 1 : 0;
-        offset = (s16) offset;
+        offset = (s32) (mPressed == 1);
         MenuManager::GetInstance()->SetMenuMessage(135);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 150 + x, 150 + offset, 0, 0);
     }
