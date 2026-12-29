@@ -5,6 +5,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/ShopDialog.hpp"
 #include "Script/LuaScript.hpp"
 #include "Skill/cSkillDatabase.hpp"
 #include "Sound/SoundManager.hpp"
@@ -808,21 +809,12 @@ namespace ItemShop {
         mItemMessage.SetMessage(id);
         this->DrawMessage(mText, 32, 1, &mItemMessage, false, 29, 42, 0, 0);
         if (!mConfirmed) {
-            MenuManager::GetInstance()->SetMenuMessage(136);
-            s32 y = MenuManager::GetInstance()->GetButtonState(5) ? 151 : 150;
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70, y, 0, spacing);
-            MenuManager::GetInstance()->SetMenuMessage(137);
-            y = MenuManager::GetInstance()->GetButtonState(6) ? 151 : 150;
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 150, y, 0, 0);
-            MenuManager::GetInstance()->SetMenuMessage(343);
-            this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
-            sprintf(text, "%2d", (u16) Inventory::GetInstance()->GetQuantity(type, id, 1));
+            DrawShopPrompt(*this, mText, spacing, 5, 6, 343);
+            Inventory *inventory = Inventory::GetInstance();
+            u16 current          = inventory->GetQuantity(type, id, 1);
+            sprintf(text, "%2d", current);
             this->DrawString(mText, 32, 1, text, 215, 43, 0, 0);
-            text[1] = 0;
-            text[0] = '0' + mQuantity / 10;
-            this->DrawString(mText, 32, 0, text, 197, 91, 0, 0);
-            text[0] = '0' + mQuantity % 10;
-            this->DrawString(mText, 32, 0, text, 213, 91, 0, 0);
+            DrawShopQuantity(*this, mText, text, mQuantity);
         } else {
             s32 message = type == ITEM_CONSUMPTION ? 346 : 347;
             MenuManager::GetInstance()->SetMenuMessage(message);
