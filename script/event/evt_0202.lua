@@ -1,14 +1,14 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local3(arg3, arg4) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function GetMidpoint(unit1, unit2) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
@@ -339,8 +339,8 @@ do
   SetMes(24)
   WaitTime(0.5)
   WaitTime(0.5)
-  local1.x1, local1.y1, local1.z1 = local3(local1.HEROINE, local1.rusifi)
-  local1.x2, local1.y2, local1.z2 = local3(local1.UNITHERO, local1.rusifi)
+  local1.x1, local1.y1, local1.z1 = GetMidpoint(local1.HEROINE, local1.rusifi)
+  local1.x2, local1.y2, local1.z2 = GetMidpoint(local1.UNITHERO, local1.rusifi)
   SetUnitDir(local1.UNITHERO, 1)
   WaitTime(1)
   SetUnitDir(local1.HEROINE, 1)
@@ -399,7 +399,7 @@ do
   StartAutoEmotion(local1.HEROINE, 1, 1)
   PlaySe(54)
   WaitTime(2)
-  local2(local1.rusifi, 45)
+  MoveCameraToUnit(local1.rusifi, 45)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMesAsync(32)

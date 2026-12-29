@@ -3,7 +3,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1003-1059
+  local function PlacePartyNearHero() -- lines 1003-1059
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -50,7 +50,7 @@ do
 
   local local3, local4, local5
 
-  local function local6(arg1, arg2) -- lines 1065-1087
+  local function JumpUnit(unit, height) -- lines 1065-1087
     local1.t = {
       0.1,
       0.09,
@@ -76,10 +76,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -90,19 +90,19 @@ do
   PlayBgm(13)
   LoadMesData("s0020d.msg")
 
-  local function local7(arg3, arg4) -- lines 1103-1117
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function GetMidpoint(unit1, unit2) -- lines 1103-1117
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local8(arg5, arg6, arg7) -- lines 1121-1159
-    local1.BACK_X = arg6
-    local1.BACK_Z = arg7
-    local1.UNIT = arg5
+  local function PushBackUnit(unit, stepX, stepZ) -- lines 1121-1159
+    local1.BACK_X = stepX
+    local1.BACK_Z = stepZ
+    local1.UNIT = unit
     local1.COUNT = 0
     local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
     local1.cnt = 10
@@ -154,7 +154,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local3, local4, local5 = local7(local1.OTTARU, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(local1.OTTARU, local1.OTTARU)
   SetCameraPos(local3, local4, local5 + -0.25)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -211,18 +211,18 @@ do
   WaitTime(0.5)
   SetMes(5)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartAutoEmotion(local1.OTTARU, 15, 4)
-  local6(local1.OTTARU, 0.5)
-  local6(local1.OTTARU, 0.5)
+  JumpUnit(local1.OTTARU, 0.5)
+  JumpUnit(local1.OTTARU, 0.5)
   SetMes(6)
   WaitTime(0.5)
   SetMes(7)
   WaitTime(0.5)
   StartAutoEmotion(local1.OTTARU, 15, 2)
-  local6(local1.OTTARU, 0.5)
+  JumpUnit(local1.OTTARU, 0.5)
   SetMes(8)
   WaitTime(0.5)
   StartAutoEmotion(0, 0, 1)
@@ -261,11 +261,11 @@ do
   WaitTime(0.5)
   SetMes(13)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
-  local6(local1.OTTARU, 0.5)
-  local6(local1.OTTARU, 0.5)
+  JumpUnit(local1.OTTARU, 0.5)
+  JumpUnit(local1.OTTARU, 0.5)
   SetMes(14)
   WaitTime(0.5)
   local3, local4, local5 = GetUnitPos(local1.VISERUK)
@@ -273,7 +273,7 @@ do
   WaitMoveCamera()
   SetMes(15)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -287,7 +287,7 @@ do
   WaitTime(0.5)
   SetMes(17)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(0.3)
@@ -302,7 +302,7 @@ do
   WaitTime(0.3)
   SetMes(19)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartAutoEmotion(local1.OTTARU, 0, 1)
@@ -316,7 +316,7 @@ do
   WaitTime(0.5)
   SetMes(21)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -344,7 +344,7 @@ do
   WaitTime(0.5)
   SetMes(28)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -377,7 +377,7 @@ do
   WaitTime(0.5)
   SetMes(34)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartAutoEmotion(0, 15, 3)
@@ -398,7 +398,7 @@ do
   WaitTime(0.5)
   SetMes(37)
   WaitTime(0.5)
-  local6(local1.OTTARU, 0.5)
+  JumpUnit(local1.OTTARU, 0.5)
   SetMes(38)
   WaitTime(0.5)
   local3, local4, local5 = GetUnitPos(local1.VISERUK)
@@ -410,7 +410,7 @@ do
   SetUnitDir(local1.VISERUK, 2)
   SetMes(40)
   WaitTime(0.5)
-  local3, local4, local5 = local7(0, local1.OTTARU)
+  local3, local4, local5 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 + 0.1 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartAutoEmotion(0, 17, 1)
@@ -439,7 +439,7 @@ do
   SetUnitPos(0, local3, local4, local5)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   OffGameFlag(4000)
   ChangeCameraDist(local1.camera)
   WaitCameraDist()

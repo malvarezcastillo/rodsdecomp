@@ -2,21 +2,21 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 996-998
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 996-998
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1000-1006
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1000-1006
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6, arg7) -- lines 1008-1019
+  local function JumpUnit(unit, height) -- lines 1008-1019
     local1.t = {
       0.1,
       0.09,
@@ -42,10 +42,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg6)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg7
-      SetUnitOffset(arg6, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end

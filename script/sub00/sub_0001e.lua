@@ -6,9 +6,9 @@ do
   WaitFrame(60)
   PlayBgm(13)
 
-  local function local5(arg1, arg2) -- lines 1011-1025
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1011-1025
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -33,7 +33,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.MIRICA)
+  local2, local3, local4 = GetMidpoint(0, local1.MIRICA)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   local2, local3, local4 = GetUnitPos(local1.MIRICA)

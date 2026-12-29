@@ -5,9 +5,9 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1000-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1000-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2

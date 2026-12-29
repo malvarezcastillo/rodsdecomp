@@ -3,23 +3,23 @@ OnGameFlag(4000)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 998-1000
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 998-1000
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1002-1008
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1002-1008
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1010-1013
+  local function SetCameraToUnit(unit) -- lines 1010-1013
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -90,7 +90,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local4(local1.ALD)
+  SetCameraToUnit(local1.ALD)
   ClearTalkInfo()
   MoveCamera(60, 0.4, 0, 0.2, true)
   WaitFrame(30)

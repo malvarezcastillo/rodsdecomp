@@ -4,9 +4,9 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1000-1004
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1000-1004
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   LoadMesData("s0021g.msg")
@@ -40,11 +40,11 @@ do
   Fadein(true, false, 60)
   WaitFade()
   StartEmotion(0, 0, 96, true)
-  local5(local6, 30)
+  MoveCameraToUnit(local6, 30)
   WaitTime(1)
   EndEmotion(0)
   SetMes(0)
-  local5(0, 60)
+  MoveCameraToUnit(0, 60)
   WaitTime(0.5)
   WaitTime(0.3)
   StopBgm(60)

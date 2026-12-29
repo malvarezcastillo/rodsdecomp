@@ -4,7 +4,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2() -- lines 1017-1079
+  local function PlacePartyNearHero() -- lines 1017-1079
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -52,40 +52,40 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1089-1093
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1089-1093
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg3, arg4, arg5) -- lines 1097-1109
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1097-1109
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local5(arg6) -- lines 1113-1119
+  local function SetCameraToUnit(unit) -- lines 1113-1119
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg7, arg8, arg9, arg10) -- lines 1123-1161
-    SetUnitMotion(arg7, 0)
-    SetUnitFixMotionFlag(arg7, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg7)
-    local1.cnt = arg10
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1123-1161
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg8 / arg10
-      local1.c = local1.c + arg9 / arg10
-      SetUnitPos(arg7, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg7, 1)
-    SetUnitFixMotionFlag(arg7, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
   local1.bx, local1.by, local1.bz = 0
@@ -183,7 +183,7 @@ do
   WaitMoveCamera()
   WaitTime(0.5)
   StartAutoEmotion(0, 0, 0.7, 96, true)
-  local6(0, -0.05, 0.2, 10)
+  MoveUnitBy(0, -0.05, 0.2, 10)
   WaitTime(1)
   MoveCamera(60, local1.BOXx, local1.BOXy, local1.BOXz - 0.2)
   WaitMoveCamera()
@@ -194,13 +194,13 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitDir(0, 2)
   SetMes(1)
   WaitTime(0.5)
-  local4(0, local1.HEROINE, 20)
+  MoveCameraBetween(0, local1.HEROINE, 20)
   SetUnitDir(local1.HEROINE, 0)
   StartAutoEmotion(local1.HEROINE, 0, 1, 96, true)
   WaitTime(1.2)
@@ -291,8 +291,8 @@ do
   SetMes(9)
   WaitTime(0.5)
   WaitMoveUnit(local1.RUCIFY)
-  local5(local1.RUCIFY)
-  local4(local1.HEROINE, 0, 20)
+  SetCameraToUnit(local1.RUCIFY)
+  MoveCameraBetween(local1.HEROINE, 0, 20)
   WaitMoveCamera()
   StartEmotion(0, 0, 96, true)
   StartEmotion(local1.HEROINE, 0)
@@ -377,7 +377,7 @@ do
   MoveUnit(local1.boss, local1.x + 1, local1.y, local1.z - 0.6)
   PlayBgm(27)
   SetUnitDir(0, 4)
-  local4(0, local1.HEROINE, 20)
+  MoveCameraBetween(0, local1.HEROINE, 20)
   StartEmotion(0, 0, 96, true)
   StartEmotion(local1.HEROINE, 0)
   WaitTime(1)
@@ -386,7 +386,7 @@ do
   local1.x, local1.y, local1.z = GetUnitPos(local1.RUCIFY)
   SetEventMoveSpeedRate(0, 1.3)
   SetEventMoveSpeedRate(local1.HEROINE, 1.3)
-  local3(local1.RUCIFY, 30)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   MoveUnit(0, local1.x + 0.2, local1.y, local1.z + 0.1)
   MoveUnit(local1.HEROINE, local1.x - 0.25, local1.y, local1.z + 0.1)
   SetMesAsync(11)
@@ -474,7 +474,7 @@ do
   UnloadUnit(local1.RUCIFY)
   UnloadUnit(local1.HEROINE)
   PartyIn(1, 1)
-  local2()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera, 1)
   WaitCameraDist()
   PartyIn(0, 0)

@@ -16,7 +16,7 @@ if CheckGameFlag(1548) == true and CheckGameFlag(1549) == true and CheckGameFlag
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1045-1107
+  local function PlacePartyNearHero() -- lines 1045-1107
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -69,9 +69,9 @@ if CheckGameFlag(1548) == true and CheckGameFlag(1549) == true and CheckGameFlag
   PlayBgm(13)
   LoadMesData("s0074h.msg")
 
-  local function local6(arg1, arg2) -- lines 1125-1139
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1125-1139
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -93,8 +93,8 @@ if CheckGameFlag(1548) == true and CheckGameFlag(1549) == true and CheckGameFlag
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local7(arg3) -- lines 1191-1203
-    local1.NUM = arg3 - 1
+  local function ShowPersonMessage(number) -- lines 1191-1203
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -128,13 +128,13 @@ if CheckGameFlag(1548) == true and CheckGameFlag(1549) == true and CheckGameFlag
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
-  local2, local3, local4 = local6(0, local1.PARTNER)
+  local2, local3, local4 = GetMidpoint(0, local1.PARTNER)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   Fadein(true, false, 60)
   WaitFade()
   SetMes(0)
   WaitTime(0.5)
-  local7(1)
+  ShowPersonMessage(1)
   SetMes(15)
   WaitTime(0.5)
   Fadeout(true, false, 0, 60)
@@ -165,7 +165,7 @@ if CheckGameFlag(1548) == true and CheckGameFlag(1549) == true and CheckGameFlag
   WaitCameraDist()
   CharCameraMode(0)
   OnGameFlag(1530)
-  local5()
+  PlacePartyNearHero()
 end
 Fadein(true, true, 60)
 WaitFade()

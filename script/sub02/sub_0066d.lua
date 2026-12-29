@@ -6,7 +6,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1011-1073
+  local function PlacePartyNearHero() -- lines 1011-1073
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -54,39 +54,39 @@ do
     end
   end
 
-  local function local6(arg1, arg2) -- lines 1079-1083
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1079-1083
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local7(arg3, arg4, arg5) -- lines 1087-1099
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1087-1099
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local8(arg6) -- lines 1103-1109
+  local function SetCameraToUnit(unit) -- lines 1103-1109
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local9(arg7, arg8) -- lines 1113-1143
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg7)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg8)
+  local function TurnToUnit(unit, target) -- lines 1113-1143
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg7, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg7, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg7, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg7, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -102,7 +102,7 @@ do
   SetUnitPos(local1.DAN, local1.x, local1.y, local1.z)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
   RegistTalkInfoL("ダン ", "Dan　", "Dan　", local1.DAN, 70)
-  local9(local1.DAN, 0)
+  TurnToUnit(local1.DAN, 0)
   SetUnitDir(0, 2)
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)
@@ -119,14 +119,14 @@ do
   WaitTime(1)
   MoveUnit(0, local1.x + 0.2, local1.y, local1.z - 0.2)
   WaitMoveUnit(0)
-  local9(0, local1.DAN)
+  TurnToUnit(0, local1.DAN)
   SetMes(16)
   WaitTime(0.5)
-  local8(0)
+  SetCameraToUnit(0)
   ClearTalkInfo("ダン")
   RegistTalkInfoL("ダン ", "Dan　", "Dan　", local1.DAN)
   WaitTime(0.2)
-  local7(0, local1.DAN, 30)
+  MoveCameraBetween(0, local1.DAN, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitMotion(local1.DAN, 1)
@@ -160,7 +160,7 @@ do
   OffGameFlag(4007)
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera, 1)
   WaitCameraDist()
   CharCameraMode(0)

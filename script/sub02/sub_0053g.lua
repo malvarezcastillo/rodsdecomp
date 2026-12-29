@@ -8,9 +8,9 @@ do
   LoadMesData("s0053g.msg")
   DispExtraCharacter(false)
 
-  local function local5(arg1, arg2) -- lines 1027-1041
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1027-1041
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -27,7 +27,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(120, 1)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local2, local3, local4 - 0.2)
   Fadein(true, false, 60)
   WaitFade()
@@ -81,7 +81,7 @@ do
   SetUnitDir(local1.NP2, 0)
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(local1.MOFF, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(local1.MOFF, local1.VISERUK)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -172,7 +172,7 @@ do
   WaitTime(0.5)
   SetMes(41)
   WaitTime(0.5)
-  local2, local3, local4 = local5(local1.MOFF, local1.NP2)
+  local2, local3, local4 = GetMidpoint(local1.MOFF, local1.NP2)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitTime(0.2)
   SetMes(42)
@@ -277,7 +277,7 @@ do
   SetUnitDir(local1.VISERUK, 0)
   ChangeCameraDist(120)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)

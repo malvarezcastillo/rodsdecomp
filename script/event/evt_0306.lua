@@ -1,18 +1,18 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 993-995
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 993-995
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 997-1003
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 997-1003
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   local1.camera = GetCameraDist()
@@ -88,7 +88,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   ChangeCameraDist(130, 30)
-  local2(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)
@@ -113,7 +113,7 @@ do
   SetMes(5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(local1.TOUZOKU, 20)
+  MoveCameraToUnit(local1.TOUZOKU, 20)
   WaitMoveCamera()
   StartEmotion(local1.TOUZOKU, 15, 70, false)
   WaitTime(0.5)
@@ -206,7 +206,7 @@ do
   SetUnitPos(local1.OTTAL, -4.6, 0.0078, 4.4)
   SetUnitPos(local1.RUGERU, -5, 0.0078, 4.6)
   StartEmotion(local1.RUGERU, 10, 96, false)
-  local2(local1.RUGERU, 100)
+  MoveCameraToUnit(local1.RUGERU, 100)
   WaitTime(0.5)
   SetBgmVolume(50, 30)
   WaitMoveCamera()
@@ -250,7 +250,7 @@ do
   SetUnitFixMotionFlag(local1.HEROINE, false)
   SetUnitMotion(0, 1)
   SetUnitFixMotionFlag(0, false)
-  local3(local1.rusifi, 0, 30)
+  MoveCameraBetween(local1.rusifi, 0, 30)
   WaitMoveCamera()
   WaitTime(0.2)
   UnloadUnit(local1.OTTAL)

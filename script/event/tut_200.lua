@@ -1,28 +1,28 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1009
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 997-1009
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1011-1041
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg3)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg4)
+  local function TurnToUnit(unit, target) -- lines 1011-1041
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg3, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg3, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg3, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg3, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -57,19 +57,19 @@ do
   RegistTalkInfoL("ルシフィ ", "Lucifi　", "Lucifi　", local6)
   SetEventMoveSpeedRate(local5, 0.4)
   EventCameraMode()
-  local local7, local8, local9 = local2(0, local6)
+  local local7, local8, local9 = GetMidpoint(0, local6)
   SetCameraPos(local7, local8, local9 + -0.25)
   Fadein(true, false, 60)
   WaitFade()
   WaitTime(1)
-  local3(local6, 0)
+  TurnToUnit(local6, 0)
   WaitTime(0.5)
-  local7, local8, local9 = local2(0, local6)
+  local7, local8, local9 = GetMidpoint(0, local6)
   MoveCamera(60, local7, local8, local9 + -0.25)
   WaitTime(0.5)
   SetMes(0)
   WaitMoveCamera()
-  local3(0, local6)
+  TurnToUnit(0, local6)
   WaitTime(0.5)
   StartAutoEmotion(0, 1, 1)
   PlaySe(54)
@@ -87,25 +87,25 @@ do
   WaitTime(0.5)
   SetMes(5)
   WaitTime(0.5)
-  local3(local6, local5)
+  TurnToUnit(local6, local5)
   WaitTime(0.2)
-  local7, local8, local9 = local2(local6, local5)
+  local7, local8, local9 = GetMidpoint(local6, local5)
   MoveCamera(60, local7, local8, local9 + -0.25)
   WaitTime(0.5)
   SetMes(6)
   WaitMoveCamera()
   WaitTime(0.5)
-  local3(0, local5)
+  TurnToUnit(0, local5)
   MoveUnit(local5, 0.39, 0, 0, true)
   StartAutoEmotion(local5, 2, 1, 30)
   PlaySe(39)
   WaitTime(1)
   SetMes(7)
   WaitTime(0.5)
-  local3(local6, 0)
+  TurnToUnit(local6, 0)
   WaitMoveUnit(local5)
   WaitTime(0.2)
-  local7, local8, local9 = local2(local6, 0)
+  local7, local8, local9 = GetMidpoint(local6, 0)
   MoveCamera(60, local7, local8, local9 + -0.25)
   WaitTime(0.5)
   SetUnitMotion(local6, 1)
@@ -113,7 +113,7 @@ do
   WaitTime(0.5)
   SetMes(8)
   WaitTime(0.5)
-  local3(0, local6)
+  TurnToUnit(0, local6)
   WaitTime(0.5)
   SetMes(9)
   WaitTime(0.5)

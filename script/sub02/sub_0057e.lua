@@ -4,7 +4,7 @@ DeleteAllEnemy()
 do
   local local1 = {}
 
-  local function local2() -- lines 1001-1063
+  local function PlacePartyNearHero() -- lines 1001-1063
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -54,9 +54,9 @@ do
 
   local local3, local4, local5
 
-  local function local6(arg1, arg2) -- lines 1071-1085
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1071-1085
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -71,7 +71,7 @@ do
   RegistTalkInfoL("ヴィセルク ", "Viselc　", "Viselc　", local1.VISERUK)
   RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
   SetUnitPos(0, 7.2178, 0.0078, -4.0654)
-  local3, local4, local5 = local6(0, 0)
+  local3, local4, local5 = GetMidpoint(0, 0)
   SetUnitPos(local1.VISERUK, local3 + 0.2, local4, local5 - 0.2)
   SetUnitPos(local1.LICIRU, local3 - 0.2, local4, local5 - 0.3)
   SetUnitDir(0, 0)
@@ -153,7 +153,7 @@ do
   UnloadUnit(local1.VISERUK)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   SetUnitMotion(0, 1)
   SetUnitFixMotionFlag(0, false)
   ChangeCameraDist(local1.camera)

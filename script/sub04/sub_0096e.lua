@@ -6,43 +6,43 @@ PlayBgm(13)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 1015-1019
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1015-1019
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1023-1035
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1023-1035
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1039-1045
+  local function SetCameraToUnit(unit) -- lines 1039-1045
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5(arg7, arg8) -- lines 1049-1079
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg7)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg8)
+  local function TurnToUnit(unit, target) -- lines 1049-1079
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg7, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg7, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg7, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg7, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
-  local function local6(arg9, arg10) -- lines 1083-1105
+  local function JumpUnit(unit, height) -- lines 1083-1105
     local1.t = {
       0.1,
       0.09,
@@ -68,10 +68,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg9)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg10
-      SetUnitOffset(arg9, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -214,23 +214,23 @@ do
   WaitTime(0.5)
   SetMes(19)
   WaitTime(0.5)
-  local5(local1.RUCIFY, 0)
-  local5(0, local1.RUCIFY)
+  TurnToUnit(local1.RUCIFY, 0)
+  TurnToUnit(0, local1.RUCIFY)
   SetMes(20)
   WaitTime(0.5)
   SetMes(21)
   WaitTime(0.5)
   SetMes(22)
   WaitTime(0.5)
-  local5(local1.RUCIFY, local1.SOL)
+  TurnToUnit(local1.RUCIFY, local1.SOL)
   SetMes(23)
   WaitTime(0.5)
   SetBranch(0)
-  local5(0, local1.SOL)
+  TurnToUnit(0, local1.SOL)
   SetMes(24)
   WaitTime(0.5)
   if GetBranchResult() == 0 then
-    local5(0, local1.RUCIFY)
+    TurnToUnit(0, local1.RUCIFY)
     SetMes(25)
     WaitTime(0.5)
     StartAutoEmotion(local1.SOL, 0, 1)
@@ -238,11 +238,11 @@ do
     WaitTime(1)
     SetMes(26)
     WaitTime(0.5)
-    local5(local1.RUCIFY, 0)
+    TurnToUnit(local1.RUCIFY, 0)
     SetMes(27)
     WaitTime(0.5)
-    local5(local1.RUCIFY, local1.SOL)
-    local5(0, local1.SOL)
+    TurnToUnit(local1.RUCIFY, local1.SOL)
+    TurnToUnit(0, local1.SOL)
     SetMes(28)
     WaitTime(0.5)
     SetMes(29)
@@ -256,7 +256,7 @@ do
     WaitTime(0.5)
     StartAutoEmotion(local1.SOL, 0, 1)
     PlaySe(41)
-    local6(local1.SOL, 0.4)
+    JumpUnit(local1.SOL, 0.4)
     WaitTime(1)
     SetMes(32)
     WaitTime(0.5)
@@ -274,13 +274,13 @@ do
     WaitTime(0.5)
     SetMes(36)
     WaitTime(0.5)
-    local5(0, local1.RUCIFY)
+    TurnToUnit(0, local1.RUCIFY)
     SetMes(37)
     WaitTime(0.5)
-    local5(local1.RUCIFY, local1.HEROINE)
+    TurnToUnit(local1.RUCIFY, local1.HEROINE)
     SetMes(38)
     WaitTime(0.5)
-    local5(local1.HEROINE, local1.RUCIFY)
+    TurnToUnit(local1.HEROINE, local1.RUCIFY)
     StartAutoEmotion(local1.HEROINE, 1, 1)
     PlaySe(54)
     WaitTime(1)
@@ -290,9 +290,9 @@ do
     WaitTime(0.5)
     SetMes(41)
     WaitTime(0.5)
-    local5(0, local1.HEROINE)
+    TurnToUnit(0, local1.HEROINE)
     WaitTime(1)
-    local5(0, local1.RUCIFY)
+    TurnToUnit(0, local1.RUCIFY)
     WaitTime(1)
     SetMes(42)
     WaitTime(0.5)
@@ -307,7 +307,7 @@ do
     WaitTime(0.5)
     SetMes(44)
     WaitTime(0.5)
-    local5(local1.RUCIFY, 0)
+    TurnToUnit(local1.RUCIFY, 0)
     SetMes(45)
     WaitTime(0.5)
     OnGameFlag(1645)

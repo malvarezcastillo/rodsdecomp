@@ -1,9 +1,9 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 995-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -62,7 +62,7 @@ do
   SetUnitDir(local1.LBOSS, 2)
   WaitMoveUnit(local1.NPC)
   WaitTime(0.5)
-  local3, local4, local5 = local2(local1.LBOSS, local1.NPC)
+  local3, local4, local5 = GetMidpoint(local1.LBOSS, local1.NPC)
   MoveCamera(40, local3, local4, local5 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -86,7 +86,7 @@ do
   SetMes(6)
   WaitTime(0.5)
   WaitTime(0.2)
-  local3, local4, local5 = local2(local1.LBOSS, local1.NPC)
+  local3, local4, local5 = GetMidpoint(local1.LBOSS, local1.NPC)
   MoveCamera(30, local3, local4, local5 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)

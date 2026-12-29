@@ -5,7 +5,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1003-1065
+  local function PlacePartyNearHero() -- lines 1003-1065
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -103,7 +103,7 @@ do
   DispExtraCharacter(true)
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)

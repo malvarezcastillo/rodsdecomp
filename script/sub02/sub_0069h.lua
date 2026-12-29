@@ -5,9 +5,9 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1007-1021
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1007-1021
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -32,7 +32,7 @@ do
   SetUnitFixMotionFlag(local1.RUCIFY, false)
   local1.BOSSa = LoadUnit(19, 52)
   RegistTalkInfoL("アイシラ ", "Isilla　", "Isilla　", local1.BOSSa)
-  local2, local3, local4 = local5(0, local1.RUCIFY)
+  local2, local3, local4 = GetMidpoint(0, local1.RUCIFY)
   SetUnitPos(local1.BOSSa, local2 - 0.1, local3, local4 - 0.8)
   SetUnitScriptFile(local1.BOSSa, "/script/sub01/sub_0069h.lbn")
   SetEventMoveSpeedRate(local1.BOSSa, 0.6)
@@ -52,7 +52,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.RUCIFY)
+  local2, local3, local4 = GetMidpoint(0, local1.RUCIFY)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -77,7 +77,7 @@ do
   Pass()
   SetBgmVolume(127, 120)
   WaitTime(1)
-  local2, local3, local4 = local5(0, local1.RUCIFY)
+  local2, local3, local4 = GetMidpoint(0, local1.RUCIFY)
   MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)

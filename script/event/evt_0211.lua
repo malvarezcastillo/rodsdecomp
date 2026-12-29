@@ -7,7 +7,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 1006-1017
+  local function JumpUnit(unit, height) -- lines 1006-1017
     local1.t = {
       0.1,
       0.09,
@@ -33,30 +33,30 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1019-1021
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1019-1021
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local4(arg5, arg6, arg7) -- lines 1023-1029
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1023-1029
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg7, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1034-1065
+  local function PlacePartyNearHero() -- lines 1034-1065
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -176,7 +176,7 @@ do
   SetUnitDir(local1.colm, 0)
   WaitTime(0.5)
   StartAutoEmotion(local1.colm, 0, 0.7, 96, true)
-  local2(local1.colm, 0.5)
+  JumpUnit(local1.colm, 0.5)
   WaitTime(0.6)
   PlayBgm(27)
   SetFieldBgmNo(27)
@@ -238,16 +238,16 @@ do
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
-  local4(local1.WILOW, local1.colm, 30)
+  MoveCameraBetween(local1.WILOW, local1.colm, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
   EndEmotion(local1.colm)
-  local2(local1.WILOW, 0.5)
+  JumpUnit(local1.WILOW, 0.5)
   local1.se = PlaySe(105)
   ShakeCamera(30, 0.5)
   StartAutoEmotion(local1.colm, 0, 0.7, 96, false)
-  local2(local1.colm, 1)
+  JumpUnit(local1.colm, 1)
   WaitTime(0.5)
   WaitTime(0.5)
   SetUnitMotion(0, 2)
@@ -304,7 +304,7 @@ do
   WaitCameraDist()
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   if SearchUnitID(20, 58) ~= -1 then
     SetUnitDisp(SearchUnitID(20, 58), true)
   end

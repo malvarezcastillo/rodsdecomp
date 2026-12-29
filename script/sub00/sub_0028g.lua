@@ -5,7 +5,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1002-1064
+  local function PlacePartyNearHero() -- lines 1002-1064
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -53,9 +53,9 @@ do
     end
   end
 
-  local function local6(arg1, arg2) -- lines 1069-1073
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1069-1073
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
   LoadMesData("s0028g.msg")
@@ -67,7 +67,7 @@ do
   HideParty(2, true)
   local1.camera = GetCameraDist()
   ChangeCameraDist(110)
-  local6(0, 1)
+  MoveCameraToUnit(0, 1)
   CharCameraMode(0)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -131,7 +131,7 @@ do
   WaitFade()
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   UnloadMesData()
   ChangeCameraDist(local1.camera)
   WaitCameraDist()

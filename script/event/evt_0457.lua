@@ -8,27 +8,27 @@ OnGameFlag(4007)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 1010-1012
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1010-1012
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1014-1020
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1014-1020
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1022-1025
+  local function SetCameraToUnit(unit) -- lines 1022-1025
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1028-1059
+  local function PlacePartyNearHero() -- lines 1028-1059
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -182,7 +182,7 @@ do
   WaitTime(0.5)
   local1.T = 60
   ChangeCameraDist(130, local1.T)
-  local2(0, local1.T)
+  MoveCameraToUnit(0, local1.T)
   WaitMoveCamera()
   StartEmotion(0, 5)
   StartEmotion(local1.HEROINE, 5)
@@ -249,7 +249,7 @@ do
   WaitTime(0.5)
   Fadeout(true, false, 0, 15)
   WaitFade()
-  local3(0, local1.LICIRU, 1)
+  MoveCameraBetween(0, local1.LICIRU, 1)
   WaitMoveCamera()
   Fadein(true, false, 15)
   WaitFade()
@@ -260,19 +260,19 @@ do
   RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
   SetMes(5)
   WaitTime(0.5)
-  local2(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
   SetMes(6)
   WaitTime(0.5)
-  local2(local1.HEROINE, 30)
+  MoveCameraToUnit(local1.HEROINE, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(7)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(local1.BOSS, 30)
+  MoveCameraToUnit(local1.BOSS, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   CharCameraMode(local1.BOSS)
@@ -304,8 +304,8 @@ do
   CreateEffect(local1.x + 0.4, local1.y + 0.5, local1.z, 2, 149)
   PlaySe(183)
   ShakeCamera(10, 0.6)
-  local4(local1.BOSS)
-  local2(0, 30)
+  SetCameraToUnit(local1.BOSS)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.2)
   StartEmotion(local1.LICIRU, 19)
@@ -346,7 +346,7 @@ do
   PartyIn(0, 0)
   CharCameraMode(0)
   SetUnitDir(0, 2)
-  local5()
+  PlacePartyNearHero()
   DispExtraCharacter(true)
   Fadein(true, true, 60)
   WaitFade()

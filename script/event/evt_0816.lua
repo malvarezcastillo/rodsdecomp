@@ -9,10 +9,10 @@ do
     MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + 0.15 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5, arg6) -- lines 1003-1080
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
-    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(arg5)
+  local function MoveCameraBetween3(unit1, unit2, unit3, duration) -- lines 1003-1080
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
+    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(unit3)
     if local1.a > local1.aa then
       if local1.a > local1.aaa then
         local1.ax1 = local1.a
@@ -82,16 +82,16 @@ do
     local1.ra = (local1.ax1 + local1.ax2) / 2
     local1.rb = (local1.by1 + local1.by2) / 2
     local1.rc = (local1.cz1 + local1.cz2) / 2
-    MoveCamera(arg6, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg7) -- lines 1082-1085
+  local function SetCameraToUnit(unit) -- lines 1082-1085
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg7)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1087-1118
+  local function PlacePartyNearHero() -- lines 1087-1118
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -151,7 +151,7 @@ do
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
   RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
   RegistTalkInfoL("ヴィセルク ", "Viselc　", "Viselc　", local1.VISERUK)
-  local4(0)
+  SetCameraToUnit(0)
   SetCameraPos(0, 0.0078, 0)
   OnGameFlag(4000)
   LoadMesData("d0816.msg")
@@ -176,7 +176,7 @@ do
   MoveCamera(30, 0, 0.0078, 1.4)
   WaitMoveCamera()
   WaitTime(1)
-  local3(0, local1.LICIRU, local1.VISERUK, 50)
+  MoveCameraBetween3(0, local1.LICIRU, local1.VISERUK, 50)
   WaitMoveCamera()
   StartEmotion(local1.LICIRU, 22)
   SetUnitDir(local1.LICIRU, 3)
@@ -202,7 +202,7 @@ do
   ClearTalkInfo()
   UnloadUnit(local1.VISERUK)
   UnloadUnit(local1.LICIRU)
-  local5()
+  PlacePartyNearHero()
   OffGameFlag(4000)
   HideParty(1, false)
   HideParty(2, false)

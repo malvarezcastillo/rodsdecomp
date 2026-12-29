@@ -6,13 +6,13 @@ do
   local local5 = 0
   local local6 = 0
 
-  local function local7(arg1, arg2, arg3) -- lines 1011-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1011-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg3, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   DispExtraCharacter(false)
@@ -49,7 +49,7 @@ do
   SetMes(0)
   WaitTime(0.5)
   if GetBranchResult() == 0 then
-    local7(local1.LOW, 0, 30)
+    MoveCameraBetween(local1.LOW, 0, 30)
     SetMes(2)
     WaitTime(0.5)
     SetMes(3)
@@ -69,7 +69,7 @@ do
     WaitTime(0.5)
     SetMes(7)
     WaitTime(0.5)
-    local7(local1.LOW, 0, 30)
+    MoveCameraBetween(local1.LOW, 0, 30)
     WaitTime(0.5)
     StartAutoEmotion(0, 1, 2)
     SetMes(8)

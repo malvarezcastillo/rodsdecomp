@@ -8,9 +8,9 @@ do
   PlayBgm(13)
   LoadMesData("s0070e.msg")
 
-  local function local5(arg1, arg2) -- lines 1003-1010
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1003-1010
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -54,7 +54,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.CLIFF)
+  local2, local3, local4 = GetMidpoint(0, local1.CLIFF)
   SetCameraPos(local2, local3, local4 - 0.25)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -82,7 +82,7 @@ do
   SetMes(7)
   WaitTime(0.5)
   WaitTime(0.4)
-  local2, local3, local4 = local5(0, local1.CLIFF)
+  local2, local3, local4 = GetMidpoint(0, local1.CLIFF)
   MoveCamera(30, local2, local3, local4 - 0.25)
   WaitMoveCamera()
   WaitTime(0.4)
@@ -101,7 +101,7 @@ do
   SetMes(12)
   WaitTime(0.5)
   WaitTime(0.4)
-  local2, local3, local4 = local5(0, local1.PARTNER)
+  local2, local3, local4 = GetMidpoint(0, local1.PARTNER)
   MoveCamera(30, local2, local3, local4 - 0.25)
   WaitMoveCamera()
   WaitTime(0.7)
@@ -112,7 +112,7 @@ do
   SetUnitDir(local1.PARTNER, 0)
   local6(14)
   WaitTime(0.4)
-  local2, local3, local4 = local5(local1.CLIFF, local1.PARTNER)
+  local2, local3, local4 = GetMidpoint(local1.CLIFF, local1.PARTNER)
   MoveCamera(30, local2, local3, local4 - 0.25)
   WaitMoveCamera()
   WaitTime(0.4)

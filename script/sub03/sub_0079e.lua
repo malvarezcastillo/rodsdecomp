@@ -6,27 +6,27 @@ do
   PlayBgm(13)
   LoadMesData("s0079e.msg")
 
-  local function local2(arg1, arg2) -- lines 1019-1023
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1019-1023
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1027-1039
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1027-1039
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1043-1049
+  local function SetCameraToUnit(unit) -- lines 1043-1049
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5(arg7, arg8) -- lines 1053-1075
+  local function JumpUnit(unit, height) -- lines 1053-1075
     local1.t = {
       0.1,
       0.09,
@@ -52,10 +52,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg7)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg8
-      SetUnitOffset(arg7, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -70,15 +70,15 @@ do
   SetUnitPos(0, local1.x + 0.3, local1.y, local1.z + 0.2)
   SetUnitDir(0, 3)
   SetUnitDir(local1.OTTAR, 1)
-  local3(0, local1.OTTAR, 1)
+  MoveCameraBetween(0, local1.OTTAR, 1)
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
   Fadein(true, false, 60)
   WaitFade()
   StartEmotion(local1.OTTAR, 22)
-  local5(local1.OTTAR, 0.4)
-  local5(local1.OTTAR, 0.4)
+  JumpUnit(local1.OTTAR, 0.4)
+  JumpUnit(local1.OTTAR, 0.4)
   SetMes(0)
   WaitTime(0.5)
   EndEmotion(local1.OTTAR)

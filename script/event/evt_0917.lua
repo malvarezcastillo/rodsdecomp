@@ -4,40 +4,40 @@ OffGameFlag(4020)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-999
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 997-999
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1001-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1001-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1009-1012
+  local function SetCameraToUnit(unit) -- lines 1009-1012
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5(arg7, arg8, arg9, arg10) -- lines 1014-1033
-    SetUnitMotion(arg7, 0)
-    SetUnitFixMotionFlag(arg7, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg7)
-    local1.cnt = arg10
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1014-1033
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg8 / arg10
-      local1.c = local1.c + arg9 / arg10
-      SetUnitPos(arg7, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg7, 1)
-    SetUnitFixMotionFlag(arg7, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
   EventCameraMode()
@@ -128,7 +128,7 @@ do
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", local1.UHERO)
   RegistTalkInfoL("ダークナイト ", "Dark Knight　", "Dark Knight　", local1.DK)
   CharCameraMode(local1.DK)
-  local2(local1.DK, 1)
+  MoveCameraToUnit(local1.DK, 1)
   WaitFrame(1)
   Set2DEffect(true, 0)
   SetUnitMotion(local1.UHERO, 2)
@@ -156,25 +156,25 @@ do
   StartEmotion(local1.DK, 0, 106, true)
   WaitTime(1)
   EndEmotion(local1.DK)
-  local4(local1.DK)
+  SetCameraToUnit(local1.DK)
   ChangeCameraDist(120, 30)
-  local2(local1.HEROINE, 30)
+  MoveCameraToUnit(local1.HEROINE, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   StartEmotion(local1.HEROINE, 15)
   WaitTime(0.5)
   WaitTime(0.2)
-  local5(local1.HEROINE, 0.1, -0.15, 60)
+  MoveUnitBy(local1.HEROINE, 0.1, -0.15, 60)
   WaitTime(0.5)
   WaitTime(0.5)
   ChangeCameraDist(130, 15)
-  local2(local1.DK, 15)
+  MoveCameraToUnit(local1.DK, 15)
   WaitMoveCamera()
   WaitTime(0.5)
   EndEmotion(local1.HEROINE)
   SetMes(40)
   WaitTime(0.5)
-  local2(local1.UHERO, 10)
+  MoveCameraToUnit(local1.UHERO, 10)
   SetMes(41)
   WaitTime(0.5)
   Fadeout(true, false, 1, 30)

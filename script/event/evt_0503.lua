@@ -33,7 +33,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 1073-1095
+  local function JumpUnit(unit, height) -- lines 1073-1095
     local1.t = {
       0.1,
       0.09,
@@ -59,18 +59,18 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1099-1103
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1099-1103
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   local function local4(arg5, arg6, arg7) -- lines 1107-1119
@@ -158,9 +158,9 @@ do
     MoveCamera(arg11, local1.a, local1.b, local1.c - 0.05 + -0.25)
   end
 
-  local function local6(arg12) -- lines 1279-1285
+  local function SetCameraToUnit(unit) -- lines 1279-1285
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg12)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -198,9 +198,9 @@ do
   MoveUnit(local1.RUCIFY, -0.4, 0, -0.5, true)
   WaitMoveUnit(0)
   WaitMoveUnit(local1.RUCIFY)
-  local6(local1.HEROINE)
+  SetCameraToUnit(local1.HEROINE)
   WaitTime(0.5)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   WaitMoveCamera()
   SetMes(0)
   WaitMoveCamera()
@@ -217,7 +217,7 @@ do
   StartAutoEmotion(local1.RUCIFY, 1, 1)
   PlaySe(54)
   WaitTime(1)
-  local3(local1.NPC, 50)
+  MoveCameraToUnit(local1.NPC, 50)
   MoveUnit(local1.HEROINE, -0.2, 0, -0.65, true)
   MoveUnit(0, -0.1, 0, -0.65, true)
   MoveUnit(local1.RUCIFY, -0.2, 0, -0.65, true)
@@ -236,7 +236,7 @@ do
   SetUnitDir(0, 0)
   StartAutoEmotion(0, 5, 1)
   WaitTime(1)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   WaitMoveCamera()
   SetMes(3)
   WaitTime(0.5)
@@ -252,7 +252,7 @@ do
   WaitTime(0.3)
   StartAutoEmotion(local1.RUCIFY, 5, 1)
   WaitTime(1)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   SetUnitDir(0, 3)
   WaitMoveCamera()
   SetMes(6)
@@ -267,7 +267,7 @@ do
   StartAutoEmotion(0, 5, 1)
   StartAutoEmotion(local1.RUCIFY, 5, 1)
   WaitTime(1.5)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   SetUnitDir(0, 3)
   WaitMoveCamera()
   SetMes(9)
@@ -286,7 +286,7 @@ do
   WaitTime(0.5)
   SetMes(15)
   WaitTime(0.5)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   WaitMoveCamera()
   SetMes(16)
   WaitTime(0.5)
@@ -358,7 +358,7 @@ do
   StartEmotion(0, 15)
   StartEmotion(local1.RUCIFY, 15)
   PlayBgm(15)
-  local3(local1.NPC, 50)
+  MoveCameraToUnit(local1.NPC, 50)
   SetUnitDir(local1.NPC, 1)
   MoveUnit(local1.HEROINE, -0.4, 0, -0.6, true)
   MoveUnit(0, -0.4, 0, -0.5, true)
@@ -384,7 +384,7 @@ do
   WaitMoveCamera()
   SetMes(31)
   WaitTime(0.5)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   WaitMoveCamera()
   SetMes(32)
   WaitTime(0.5)
@@ -409,7 +409,7 @@ do
   WaitTime(0.5)
   SetMes(35)
   WaitTime(0.5)
-  local3(local1.NPC, 30)
+  MoveCameraToUnit(local1.NPC, 30)
   WaitMoveCamera()
   local1.x, local1.y, local1.z = GetUnitPos(local1.NPC)
   local1.eff = CreateEffect(local1.x - 0.03, local1.y + 0.25, local1.z + 0.12, 2, 236)
@@ -531,7 +531,7 @@ do
   SetMes(55)
   WaitTime(0.5)
   EndEmotion(local1.HEROINE)
-  local3(local1.HEROINE, 30)
+  MoveCameraToUnit(local1.HEROINE, 30)
   SetUnitDir(local1.HEROINE, 1)
   WaitMoveCamera()
   SetMes(56)

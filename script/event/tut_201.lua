@@ -1,9 +1,9 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1009
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 997-1009
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -19,19 +19,19 @@ do
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local4(arg5, arg6) -- lines 1025-1055
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg5)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg6)
+  local function TurnToUnit(unit, target) -- lines 1025-1055
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg5, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg5, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg5, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg5, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -95,7 +95,7 @@ do
   WaitTime(0.2)
   SetMes(12)
   WaitTime(0.5)
-  local4(0, local6)
+  TurnToUnit(0, local6)
   WaitTime(0.5)
   SetMes(13)
   WaitTime(0.5)
@@ -119,7 +119,7 @@ do
   WaitTime(0.5)
   SetMes(18)
   WaitTime(0.5)
-  local4(local6, 0)
+  TurnToUnit(local6, 0)
   WaitTime(0.5)
   OpenTacticsWindow(1)
   SetMes(19)
@@ -197,7 +197,7 @@ do
   WaitTime(0.5)
   SetMes(37)
   WaitTime(0.5)
-  x, y, z = local2(local6, 0)
+  x, y, z = GetMidpoint(local6, 0)
   MoveCamera(60, x, y, z + -0.25)
   WaitTime(0.5)
   SetMes(38)
@@ -207,7 +207,7 @@ do
   SetMes(39)
   WaitTime(0.5)
   EndEmotion(local6)
-  x, y, z = local2(local6, local5)
+  x, y, z = GetMidpoint(local6, local5)
   MoveCamera(60, x, y, z + -0.25)
   WaitTime(0.5)
   SetMes(40)

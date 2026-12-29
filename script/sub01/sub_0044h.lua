@@ -5,7 +5,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1005-1061
+  local function PlacePartyNearHero() -- lines 1005-1061
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -55,19 +55,19 @@ do
   HideParty(1, true)
   HideParty(2, true)
 
-  local function local6(arg1, arg2) -- lines 1079-1093
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1079-1093
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local7(arg3, arg4, arg5) -- lines 1097-1135
-    local1.BACK_X = arg4
-    local1.BACK_Z = arg5
-    local1.UNIT = arg3
+  local function PushBackUnit(unit, stepX, stepZ) -- lines 1097-1135
+    local1.BACK_X = stepX
+    local1.BACK_Z = stepZ
+    local1.UNIT = unit
     local1.COUNT = 0
     local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
     local1.cnt = 10
@@ -115,7 +115,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local1.x, local1.y, local1.z = local6(0, local1.HEROINE)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.HEROINE)
   MoveCamera(60, local1.x, local1.y, local1.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -135,7 +135,7 @@ do
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)
-  local2()
+  PlacePartyNearHero()
   HideParty(1, false)
   HideParty(2, false)
   Fadein(true, true, 60)

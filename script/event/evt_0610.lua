@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 997-1053
+  local function PlacePartyNearHero() -- lines 997-1053
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -46,34 +46,34 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1059-1063
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1059-1063
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local4(arg3, arg4, arg5) -- lines 1067-1079
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1067-1079
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5(arg6, arg7, arg8, arg9) -- lines 1083-1119
-    SetUnitMotion(arg6, 0)
-    SetUnitFixMotionFlag(arg6, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.cnt = arg9
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1083-1119
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg7 / arg9
-      local1.c = local1.c + arg8 / arg9
-      SetUnitPos(arg6, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg6, 1)
-    SetUnitFixMotionFlag(arg6, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
   ChangeMap(4, 1, 0)
@@ -125,7 +125,7 @@ do
   WaitTime(0.5)
   SetMes(1)
   WaitTime(0.5)
-  local4(0, local1.NPC, 20)
+  MoveCameraBetween(0, local1.NPC, 20)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(2)
@@ -141,7 +141,7 @@ do
   WaitTime(0.5)
   StartAutoEmotion(local1.NPC, 0, 1)
   PlaySe(41)
-  local3(local1.NPC, 10)
+  MoveCameraToUnit(local1.NPC, 10)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(5)
@@ -152,7 +152,7 @@ do
   WaitMoveCamera()
   WaitTime(0.1)
   SetEventMoveSpeedRate(local1.NPC, 0)
-  local5(local1.NPC, 0.1, -0.1, 30)
+  MoveUnitBy(local1.NPC, 0.1, -0.1, 30)
   SetMes(6)
   WaitTime(0.5)
   SetEventMoveSpeedRate(0, 0.6)
@@ -255,7 +255,7 @@ do
   CharCameraMode(0)
   ChangeCameraDist(local1.camera, 1)
   WaitCameraDist()
-  local2()
+  PlacePartyNearHero()
   OnGameFlag(21)
   DispExtraCharacter(true)
   Fadein(true, true, 60)

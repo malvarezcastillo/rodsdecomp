@@ -2,9 +2,9 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 997-1001
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 997-1001
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   StopBgm(120)
@@ -12,9 +12,9 @@ do
   PlayBgm(13)
   LoadMesData("s0006c.msg")
 
-  local function local6(arg3, arg4) -- lines 1021-1035
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function GetMidpoint(unit1, unit2) -- lines 1021-1035
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -37,7 +37,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(110)
   EventCameraMode()
-  local2, local3, local4 = local6(0, local1.SHIBA)
+  local2, local3, local4 = GetMidpoint(0, local1.SHIBA)
   SetCameraPos(local2, local3, local4 - 0.25)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -68,7 +68,7 @@ do
   WaitTime(0.5)
   MoveUnit(local1.SHIBA, 0.7, 0, 0, true)
   WaitMoveUnit(local1.SHIBA)
-  local5(0, 45)
+  MoveCameraToUnit(0, 45)
   WaitTime(0.5)
   StartAutoEmotion(0, 5, 1)
   SetMes(4)

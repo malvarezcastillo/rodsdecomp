@@ -4,19 +4,19 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1005-1035
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg1)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg2)
+  local function TurnToUnit(unit, target) -- lines 1005-1035
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg1, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg1, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg1, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg1, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -25,9 +25,9 @@ do
   PlayBgm(13)
   LoadMesData("s0083c.msg")
 
-  local function local6(arg3, arg4) -- lines 1049-1063
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function GetMidpoint(unit1, unit2) -- lines 1049-1063
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -49,8 +49,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local7(arg5) -- lines 1115-1127
-    local1.NUM = arg5 - 1
+  local function ShowPersonMessage(number) -- lines 1115-1127
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -76,7 +76,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local6(0, local1.BLITZ)
+  local2, local3, local4 = GetMidpoint(0, local1.BLITZ)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -89,16 +89,16 @@ do
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
-  local5(0, local1.PARTNER)
+  TurnToUnit(0, local1.PARTNER)
   SetMes(4)
   WaitTime(0.5)
-  local5(local1.PARTNER, 0)
-  local7(5)
+  TurnToUnit(local1.PARTNER, 0)
+  ShowPersonMessage(5)
   WaitTime(0.5)
   SetMes(19)
   WaitTime(0.5)
-  local5(0, local1.BLITZ)
-  local5(local1.PARTNER, local1.BLITZ)
+  TurnToUnit(0, local1.BLITZ)
+  TurnToUnit(local1.PARTNER, local1.BLITZ)
   SetMes(20)
   WaitTime(0.5)
   SetMes(21)
@@ -134,17 +134,17 @@ do
   WaitTime(0.5)
   SetMes(33)
   WaitTime(0.5)
-  local5(0, local1.PARTNER)
+  TurnToUnit(0, local1.PARTNER)
   SetMes(34)
   WaitTime(0.5)
-  local5(local1.PARTNER, 0)
-  local7(35)
+  TurnToUnit(local1.PARTNER, 0)
+  ShowPersonMessage(35)
   SetMes(49)
   WaitTime(0.5)
   StartAutoEmotion(0, 2, 1)
   WaitTime(1.5)
-  local5(0, local1.BLITZ)
-  local5(local1.PARTNER, local1.BLITZ)
+  TurnToUnit(0, local1.BLITZ)
+  TurnToUnit(local1.PARTNER, local1.BLITZ)
   SetMes(50)
   WaitTime(0.5)
   SetMes(51)

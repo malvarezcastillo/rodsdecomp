@@ -13,49 +13,49 @@ else
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1035-1039
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1035-1039
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1043-1055
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1043-1055
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local7(arg6, arg7, arg8, arg9) -- lines 1059-1097
-    SetUnitMotion(arg6, 0)
-    SetUnitFixMotionFlag(arg6, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.cnt = arg9
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1059-1097
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg7 / arg9
-      local1.c = local1.c + arg8 / arg9
-      SetUnitPos(arg6, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg6, 1)
-    SetUnitFixMotionFlag(arg6, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
-  local function local8(arg10, arg11) -- lines 1101-1131
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg10)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg11)
+  local function TurnToUnit(unit, target) -- lines 1101-1131
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg10, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg10, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg10, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg10, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -67,9 +67,9 @@ else
   SetUnitPos(0, local1.x - 0.2, local1.y, local1.z + 0.2)
   SetUnitPos(local1.NINA, local1.x, local1.y, local1.z)
   SetUnitPos(local1.ENM, local1.x - 1, local1.y, local1.z + 1)
-  local8(0, local1.NINA)
-  local8(local1.NINA, 0)
-  local8(local1.ENM, local1.NINA)
+  TurnToUnit(0, local1.NINA)
+  TurnToUnit(local1.NINA, 0)
+  TurnToUnit(local1.ENM, local1.NINA)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
   RegistTalkInfoL("ニーナ ", "Nina　", "Nina　", local1.NINA)
   RegistTalkInfoL("チンピラ ", "Hoodlum　", "Hoodlum　", local1.ENM)
@@ -79,7 +79,7 @@ else
   local1.camera = GetCameraDist()
   EventCameraMode()
   ChangeCameraDist(130, 1)
-  local6(0, local1.NINA, 1)
+  MoveCameraBetween(0, local1.NINA, 1)
   LoadMesData("s0089a.msg")
   Fadein(true, false, 60)
   WaitFade()
@@ -111,7 +111,7 @@ else
   MoveUnit(local1.NINA, -0.11, 0, 0.11, true)
   SetMes(7)
   WaitTime(0.5)
-  local8(0, local1.NINA)
+  TurnToUnit(0, local1.NINA)
   StartAutoEmotion(0, 10, 1.5)
   WaitTime(1.5)
   WaitTime(0.5)
@@ -120,7 +120,7 @@ else
   WaitTime(0.5)
   SetMes(9)
   WaitTime(0.5)
-  local8(0, local1.NINA)
+  TurnToUnit(0, local1.NINA)
   SetMes(10)
   WaitTime(0.5)
   StartEmotion(local1.NINA, 22)
@@ -135,16 +135,16 @@ else
   StartAutoEmotion(local1.NINA, 0, 1)
   StartAutoEmotion(0, 0, 1)
   PlaySe(41)
-  local8(local1.NINA, local1.ENM)
-  local8(0, local1.ENM)
+  TurnToUnit(local1.NINA, local1.ENM)
+  TurnToUnit(0, local1.ENM)
   WaitMes()
   WaitTime(0.5)
-  local5(local1.ENM, 20)
+  MoveCameraToUnit(local1.ENM, 20)
   WaitMoveCamera()
   WaitTime(0.1)
   PlayBgm(27)
   WaitTime(1.5)
-  local6(local1.NINA, 0, 30)
+  MoveCameraBetween(local1.NINA, 0, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   StartAutoEmotion(local1.NINA, 5, 0.8)
@@ -173,7 +173,7 @@ else
   PlaySe(17)
   SetUnitDir(local1.NINA, 1)
   StartEmotion(local1.NINA, 15)
-  local7(local1.NINA, 0.1, 0.5, 10)
+  MoveUnitBy(local1.NINA, 0.1, 0.5, 10)
   SetUnitDir(local1.NINA, 3)
   SetUnitDir(0, 0)
   WaitUnitMotion(local1.ENM)
@@ -182,7 +182,7 @@ else
   SetUnitDir(local1.ENM, 1)
   SetMes(18)
   WaitTime(0.5)
-  local5(local1.NINA, 10)
+  MoveCameraToUnit(local1.NINA, 10)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(19)
@@ -200,7 +200,7 @@ else
   WaitTime(0.5)
   WaitTime(0.2)
   StopBgm(120)
-  local5(0, 90)
+  MoveCameraToUnit(0, 90)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)

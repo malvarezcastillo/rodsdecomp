@@ -4,9 +4,9 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 1003-1017
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1003-1017
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -15,12 +15,12 @@ do
 
   local local3, local4, local5
 
-  local function local6(arg3, arg4) -- lines 1023-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1023-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local7() -- lines 1033-1095
+  local function PlacePartyNearHero() -- lines 1033-1095
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -154,7 +154,7 @@ do
   WaitTime(2)
   SetMes(16)
   WaitTime(0.5)
-  local3, local4, local5 = local2(0, local1.VISERUK)
+  local3, local4, local5 = GetMidpoint(0, local1.VISERUK)
   MoveCamera(30, local3, local4, local5 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -217,7 +217,7 @@ do
   MoveUnit(local1.HEROINE, 1.3, 0, 1.3, true)
   WaitMoveUnit(local1.HERO)
   WaitMoveUnit(local1.HEROINE)
-  local6(local1.VISERUK, 30)
+  MoveCameraToUnit(local1.VISERUK, 30)
   SetUnitDir(local1.VISERUK, 1)
   StartAutoEmotion(local1.VISERUK, 10, 2)
   SetMes(25)
@@ -251,7 +251,7 @@ do
   OffGameFlag(4007)
   OnGameFlag(1971)
   UnloadMesData()
-  local7()
+  PlacePartyNearHero()
   ChangeScript("/script/sub02/sub_0060i.lbn")
   return
 end

@@ -9,10 +9,10 @@ do
     MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + 0.1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5, arg6) -- lines 1002-1079
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
-    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(arg5)
+  local function MoveCameraBetween3(unit1, unit2, unit3, duration) -- lines 1002-1079
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
+    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(unit3)
     if local1.a > local1.aa then
       if local1.a > local1.aaa then
         local1.ax1 = local1.a
@@ -82,16 +82,16 @@ do
     local1.ra = (local1.ax1 + local1.ax2) / 2
     local1.rb = (local1.by1 + local1.by2) / 2
     local1.rc = (local1.cz1 + local1.cz2) / 2
-    MoveCamera(arg6, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg7) -- lines 1081-1084
+  local function SetCameraToUnit(unit) -- lines 1081-1084
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg7)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1086-1117
+  local function PlacePartyNearHero() -- lines 1086-1117
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -151,7 +151,7 @@ do
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
   RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
   RegistTalkInfoL("ヴィセルク ", "Viselc　", "Viselc　", local1.VISERUK)
-  local4(0)
+  SetCameraToUnit(0)
   SetCameraPos(0, 0.0078, 1.4)
   OnGameFlag(4000)
   LoadMesData("d0815.msg")
@@ -182,7 +182,7 @@ do
   WaitMoveUnit(0)
   WaitMoveUnit(local1.LICIRU)
   SetUnitDir(0, 0)
-  local3(0, local1.LICIRU, local1.VISERUK, 30)
+  MoveCameraBetween3(0, local1.LICIRU, local1.VISERUK, 30)
   WaitMoveCamera()
   StartEmotion(0, 1)
   WaitTime(1)
@@ -202,7 +202,7 @@ do
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
-  local3(0, local1.LICIRU, local1.VISERUK, 30)
+  MoveCameraBetween3(0, local1.LICIRU, local1.VISERUK, 30)
   WaitMoveCamera()
   SetUnitDir(local1.VISERUK, 3)
   WaitTime(0.5)
@@ -219,7 +219,7 @@ do
   UnloadUnit(local1.VISERUK)
   UnloadUnit(local1.LICIRU)
   OffGameFlag(4000)
-  local5()
+  PlacePartyNearHero()
   OnGameFlag(69)
   HideParty(1, false)
   HideParty(2, false)

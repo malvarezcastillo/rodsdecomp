@@ -2,34 +2,34 @@ OnGameFlag(1949)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6, arg7, arg8, arg9) -- lines 1007-1025
-    SetUnitMotion(arg6, 0)
-    SetUnitFixMotionFlag(arg6, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.cnt = arg9
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1007-1025
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg7 / arg9
-      local1.c = local1.c + arg8 / arg9
-      SetUnitPos(arg6, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg6, 1)
-    SetUnitFixMotionFlag(arg6, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
   ChangeMap(63, 0, 0)
@@ -49,25 +49,25 @@ do
   Set2DEffect(true, 0)
   EventCameraMode()
   LoadMesData("s0045g.msg")
-  local3(local1.OBAQa, local1.OBAQb, 1)
+  MoveCameraBetween(local1.OBAQa, local1.OBAQb, 1)
   WaitMoveCamera()
   StartEmotion(local1.RUCIFY, 15)
   Fadein(true, false, 30)
   WaitFade()
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(local1.RUCIFY, 45)
+  MoveCameraToUnit(local1.RUCIFY, 45)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
   SetEventMoveSpeedRate(local1.RUCIFY, 0)
-  local4(local1.RUCIFY, -0.05, 0.05, 40)
+  MoveUnitBy(local1.RUCIFY, -0.05, 0.05, 40)
   SetEventMoveSpeedRate(local1.RUCIFY, 1)
   WaitTime(0.5)
   WaitTime(0.5)
   Fadeout(true, false, 1, 1)
   WaitFade()
-  local2(local1.OBAQa, 1)
+  MoveCameraToUnit(local1.OBAQa, 1)
   ChangeCameraDist(100, 1)
   ShakeCamera(30, 0.5)
   PlaySe(105)
@@ -77,7 +77,7 @@ do
   WaitTime(0.3)
   Fadeout(true, false, 1, 1)
   WaitFade()
-  local2(local1.OBAQb, 1)
+  MoveCameraToUnit(local1.OBAQb, 1)
   ChangeCameraDist(100, 1)
   ShakeCamera(30, 0.5)
   PlaySe(105)
@@ -87,7 +87,7 @@ do
   WaitTime(0.3)
   Fadeout(true, false, 1, 1)
   WaitFade()
-  local2(local1.RUCIFY, 1)
+  MoveCameraToUnit(local1.RUCIFY, 1)
   ChangeCameraDist(100, 1)
   ShakeCamera(30, 0.5)
   PlaySe(105)

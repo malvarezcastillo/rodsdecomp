@@ -5,9 +5,9 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1005-1009
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1005-1009
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
   LoadMesData("s0027j.msg")
@@ -21,7 +21,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   CharCameraMode(0)
-  local5(0)
+  MoveCameraToUnit(0)
   WaitTime(0.5)
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)

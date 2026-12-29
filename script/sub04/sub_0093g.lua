@@ -5,21 +5,21 @@ do
   WaitFade()
   DeleteAllEnemy()
 
-  local function local5(arg1, arg2) -- lines 1007-1011
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1007-1011
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1015-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1015-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local7() -- lines 1033-1095
+  local function PlacePartyNearHero() -- lines 1033-1095
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -70,9 +70,9 @@ do
   OnGameFlag(4000)
   LoadMesData("s0093g.msg")
 
-  local function local8(arg6, arg7) -- lines 1109-1123
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg7)
+  local function GetMidpoint(unit1, unit2) -- lines 1109-1123
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -95,7 +95,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
-  local2, local3, local4 = local8(0, local1.SHA)
+  local2, local3, local4 = GetMidpoint(0, local1.SHA)
   SetCameraPos(local1.x + 0.9, local1.y, local1.z - 0.25 + 1.2)
   WaitTime(0.5)
   PlayBgm(1)
@@ -107,12 +107,12 @@ do
   StartAutoEmotion(0, 0, 1, 96, true)
   WaitTime(1)
   WaitTime(0.5)
-  local5(local1.SHA, 60)
+  MoveCameraToUnit(local1.SHA, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local5(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(58)
@@ -241,7 +241,7 @@ do
   SetMes(49)
   WaitTime(0.5)
   local1.eff = CreateEffect(local1.x, local1.y, local1.z, 2, 170, true, 1.5)
-  local6(0, local1.SHA, 90)
+  MoveCameraBetween(0, local1.SHA, 90)
   WaitTime(0.5)
   SetMes(51)
   WaitTime(0.5)
@@ -264,7 +264,7 @@ do
   SetMes(54)
   WaitTime(0.5)
   WaitTime(0.5)
-  local5(0, 90)
+  MoveCameraToUnit(0, 90)
   WaitTime(0.5)
   SetMes(56)
   WaitTime(0.5)
@@ -284,7 +284,7 @@ do
   DispExtraCharacter(true)
   HideParty(1, false)
   HideParty(2, false)
-  local7()
+  PlacePartyNearHero()
   WaitTime(0.5)
   PlayBgm(4)
   Fadein(true, true, 60)

@@ -5,13 +5,13 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2, arg3) -- lines 1007-1019
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1007-1019
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg3, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   StopBgm(60)
@@ -49,7 +49,7 @@ do
   WaitTime(0.5)
   Fadeout(true, false, 0, 60)
   WaitFade()
-  local5(local1.MAGICMAN, 0, 60)
+  MoveCameraBetween(local1.MAGICMAN, 0, 60)
   WaitTime(1)
   Fadein(true, false, 60)
   WaitTime(0.5)

@@ -2,7 +2,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 994-1005
+  local function JumpUnit(unit, height) -- lines 994-1005
     local1.t = {
       0.1,
       0.09,
@@ -28,23 +28,23 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1007-1009
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1007-1009
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg5) -- lines 1011-1014
+  local function SetCameraToUnit(unit) -- lines 1011-1014
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -91,7 +91,7 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local2(local1.LICIRU, 0.5)
+  JumpUnit(local1.LICIRU, 0.5)
   StartEmotion(local1.LICIRU, 15)
   MoveUnit(local1.LICIRU, -0.13, 0, 0.13, true)
   WaitMoveUnit(local1.LICIRU)
@@ -107,7 +107,7 @@ do
   EndEmotion(local1.LICIRU)
   SetMes(1)
   WaitTime(0.5)
-  local3(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   SetUnitDir(local1.LICIRU, 3)
   StartEmotion(0, 10)
@@ -128,7 +128,7 @@ do
   StartEmotion(0, 10)
   WaitTime(1.5)
   EndEmotion(0)
-  local3(local1.VISERUK, 40)
+  MoveCameraToUnit(local1.VISERUK, 40)
   WaitTime(0.2)
   MoveUnit(local1.VISERUK, 0.1, 0, -0.1, true)
   WaitTime(0.2)
@@ -138,12 +138,12 @@ do
   WaitTime(0.5)
   SetMes(6)
   WaitTime(0.5)
-  local3(local1.LICIRU, 30)
+  MoveCameraToUnit(local1.LICIRU, 30)
   StartEmotion(local1.LICIRU, 2)
   WaitTime(0.25)
-  local2(local1.LICIRU, 0.05)
+  JumpUnit(local1.LICIRU, 0.05)
   WaitTime(0.1)
-  local2(local1.LICIRU, 0.05)
+  JumpUnit(local1.LICIRU, 0.05)
   WaitTime(0.5)
   EndEmotion(local1.LICIRU)
   WaitTime(0.5)
@@ -152,11 +152,11 @@ do
   SetMes(7)
   WaitTime(0.5)
   EndEmotion(local1.LICIRU)
-  local3(local1.VISERUK, 30)
+  MoveCameraToUnit(local1.VISERUK, 30)
   WaitMoveCamera()
   SetMes(8)
   WaitTime(0.5)
-  local3(local1.RUCIFY, 30)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   WaitMoveCamera()
   StartEmotion(local1.RUCIFY, 10)
   WaitTime(1.5)
@@ -171,11 +171,11 @@ do
   SetUnitDir(local1.VISERUK, 1)
   SetMes(9)
   WaitTime(0.5)
-  local3(local1.VISERUK, 30)
+  MoveCameraToUnit(local1.VISERUK, 30)
   SetUnitDir(local1.VISERUK, 2)
   WaitMoveCamera()
   SetMes(11)
-  local3(0, 60)
+  MoveCameraToUnit(0, 60)
   SetUnitDir(0, 1)
   SetUnitDir(local1.LICIRU, 3)
   StartEmotion(0, 10)

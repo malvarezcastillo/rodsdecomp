@@ -6,7 +6,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1002-1064
+  local function PlacePartyNearHero() -- lines 1002-1064
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -54,33 +54,33 @@ do
     end
   end
 
-  local function local6(arg1, arg2) -- lines 1069-1073
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1069-1073
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local7(arg3, arg4) -- lines 1078-1085
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function GetMidpoint(unit1, unit2) -- lines 1078-1085
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local8(arg5, arg6) -- lines 1087-1102
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg5)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg6)
+  local function TurnToUnit(unit, target) -- lines 1087-1102
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg5, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg5, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg5, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg5, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -95,7 +95,7 @@ do
   local1.camera = GetCameraDist()
   EventCameraMode()
   ChangeCameraDist(130)
-  local6(0, 1)
+  MoveCameraToUnit(0, 1)
   WaitTime(0.2)
   Fadein(true, false, 60)
   WaitFade()
@@ -120,7 +120,7 @@ do
   DispExtraCharacter(true)
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)

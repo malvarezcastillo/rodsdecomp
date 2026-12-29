@@ -9,48 +9,48 @@ do
   PlayBgm(13)
   LoadMesData("s0046e.msg")
 
-  local function local5(arg1, arg2) -- lines 1023-1037
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1023-1037
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4) -- lines 1041-1045
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1041-1045
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local7(arg5, arg6, arg7) -- lines 1049-1061
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1049-1061
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg7, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local8(arg8) -- lines 1063-1069
+  local function SetCameraToUnit(unit) -- lines 1063-1069
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg8)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local9(arg9, arg10) -- lines 1071-1101
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg9)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg10)
+  local function TurnToUnit(unit, target) -- lines 1071-1101
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg9, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg9, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg9, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg9, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -88,7 +88,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.NIGHTINFO)
+  local2, local3, local4 = GetMidpoint(0, local1.NIGHTINFO)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)

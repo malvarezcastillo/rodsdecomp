@@ -6,16 +6,16 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1000-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1000-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1009-1040
+  local function PlacePartyNearHero() -- lines 1009-1040
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -63,9 +63,9 @@ do
     end
   end
 
-  local function local7(arg3, arg4) -- lines 1042-1044
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1042-1044
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   LoadMesData("s0110g.msg")
@@ -113,10 +113,10 @@ do
   SetFieldBgmNo(27)
   SetMes(0)
   WaitTime(0.5)
-  local7(local1.BOSSa, 30)
+  MoveCameraToUnit(local1.BOSSa, 30)
   WaitMoveCamera()
   WaitTime(1.5)
-  local7(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   SetMes(1)
   WaitTime(0.5)
@@ -131,7 +131,7 @@ do
   DispExtraCharacter(true)
   HideParty(1, false)
   HideParty(2, false)
-  local6()
+  PlacePartyNearHero()
   SetUnitMotion(0, 1)
   SetUnitFixMotionFlag(0, false)
   ChangeCameraDist(local1.camera)

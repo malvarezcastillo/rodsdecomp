@@ -4,16 +4,16 @@ DeleteAllEnemy()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1004
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 997-1004
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3() -- lines 1006-1037
+  local function PlacePartyNearHero() -- lines 1006-1037
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -90,7 +90,7 @@ do
   RegistTalkInfoL("ライラック ", "Lilac　", "Lilac　", local1.LAI)
   RegistTalkInfoL("謎の男", "Mysterious Man　", "Mysterious Man　", local1.NAZO)
   EventCameraMode()
-  local4, local5, local6 = local2(0, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local4, local5, local6 + -0.25)
   LoadMesData("s0061.msg")
   Fadein(true, false, 60)
@@ -101,7 +101,7 @@ do
   WaitTime(0.5)
   SetMes(20)
   WaitTime(0.5)
-  local4, local5, local6 = local2(local1.NAZO, local1.LAI)
+  local4, local5, local6 = GetMidpoint(local1.NAZO, local1.LAI)
   MoveCamera(60, local4, local5, local6 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -143,7 +143,7 @@ do
   WaitTime(0.5)
   SetMes(36)
   WaitTime(0.5)
-  local4, local5, local6 = local2(local1.VISERUK, 0)
+  local4, local5, local6 = GetMidpoint(local1.VISERUK, 0)
   MoveCamera(30, local4, local5, local6 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -213,7 +213,7 @@ do
   UnloadUnit(local1.LAI)
   HideParty(1, false)
   HideParty(2, false)
-  local3()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(local1.camera, 1)
   Fadein(true, true, 60)

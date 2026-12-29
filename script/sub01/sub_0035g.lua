@@ -7,16 +7,16 @@ do
   local local2, local3, local4
   LoadMesData("s0035g.msg")
 
-  local function local5(arg1, arg2) -- lines 1010-1017
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1010-1017
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1023-1085
+  local function PlacePartyNearHero() -- lines 1023-1085
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -80,7 +80,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.HELPMAN)
+  local2, local3, local4 = GetMidpoint(0, local1.HELPMAN)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   OffGameFlag(4001)
@@ -162,7 +162,7 @@ do
   CharCameraMode(0)
   HideParty(1, false)
   HideParty(2, false)
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
 end

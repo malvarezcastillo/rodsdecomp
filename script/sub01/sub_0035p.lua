@@ -7,9 +7,9 @@ do
   local local2, local3, local4
   LoadMesData("s0035p.msg")
 
-  local function local5(arg1, arg2) -- lines 1001-1008
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1001-1008
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -30,7 +30,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.DADD)
+  local2, local3, local4 = GetMidpoint(0, local1.DADD)
   SetCameraPos(local2, local3, local4 - 0.4)
   WaitTime(0.5)
   PlayBgm(13)

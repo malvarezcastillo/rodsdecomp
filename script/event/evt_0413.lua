@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 995-1051
+  local function PlacePartyNearHero() -- lines 995-1051
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -46,16 +46,16 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1055-1067
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1055-1067
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local4(arg3, arg4) -- lines 1071-1093
+  local function JumpUnit(unit, height) -- lines 1071-1093
     local1.t = {
       0.1,
       0.09,
@@ -81,17 +81,17 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local5(arg5) -- lines 1095-1135
-    local1.dir = GetUnitDir(arg5)
+  local function SpinUnit(unit) -- lines 1095-1135
+    local1.dir = GetUnitDir(unit)
     local1.dir2 = local1.dir + 1
     local1.dir3 = local1.dir2 + 1
     local1.dir4 = local1.dir3 + 1
@@ -104,13 +104,13 @@ do
     if local1.dir2 > 3 then
       local1.dir2 = local1.dir2 - 4
     end
-    SetUnitDir(arg5, local1.dir4)
+    SetUnitDir(unit, local1.dir4)
     WaitFrame(6)
-    SetUnitDir(arg5, local1.dir3)
+    SetUnitDir(unit, local1.dir3)
     WaitFrame(6)
-    SetUnitDir(arg5, local1.dir2)
+    SetUnitDir(unit, local1.dir2)
     WaitFrame(6)
-    SetUnitDir(arg5, local1.dir)
+    SetUnitDir(unit, local1.dir)
   end
 
   HideParty(1, true)
@@ -189,7 +189,7 @@ do
   EventCameraMode()
   local12, local13, local14 = GetUnitPos(local8)
   SetCameraPos(local12, local13, local14 + -0.25)
-  local12, local13, local14 = local3(0, local8)
+  local12, local13, local14 = GetMidpoint(0, local8)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -265,7 +265,7 @@ do
   WaitTime(0.5)
   SetMes(13)
   WaitTime(0.5)
-  local12, local13, local14 = local3(local10, local9)
+  local12, local13, local14 = GetMidpoint(local10, local9)
   MoveCamera(20, local12 + 0.1, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -276,14 +276,14 @@ do
   MoveCamera(30, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
-  local4(local8, 0.5)
+  JumpUnit(local8, 0.5)
   CharCameraMode(local8)
   MoveUnit(local8, 0.275, 0, 0, true)
   WaitMoveUnit(local8)
   EventCameraMode()
   local12, local13, local14 = GetUnitPos(local8)
   SetCameraPos(local12, local13, local14 + -0.25)
-  local12, local13, local14 = local3(local8, local9)
+  local12, local13, local14 = GetMidpoint(local8, local9)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   SetMes(16)
@@ -304,7 +304,7 @@ do
   WaitMoveUnit(local7)
   SetUnitDir(local7, 3)
   WaitTime(0.5)
-  local12, local13, local14 = local3(0, local7)
+  local12, local13, local14 = GetMidpoint(0, local7)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -327,7 +327,7 @@ do
   SetUnitDir(local9, 3)
   SetUnitDir(local10, 3)
   WaitTime(0.5)
-  local12, local13, local14 = local3(0, local10)
+  local12, local13, local14 = GetMidpoint(0, local10)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -344,7 +344,7 @@ do
   WaitTime(1)
   SetUnitDir(local8, 1)
   WaitTime(0.5)
-  local12, local13, local14 = local3(0, local8)
+  local12, local13, local14 = GetMidpoint(0, local8)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -360,7 +360,7 @@ do
   SetUnitDir(local7, 1)
   SetUnitDir(local8, 1)
   WaitTime(0.5)
-  local12, local13, local14 = local3(0, local9)
+  local12, local13, local14 = GetMidpoint(0, local9)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -368,7 +368,7 @@ do
   WaitTime(0.5)
   SetMes(28)
   WaitTime(0.5)
-  local12, local13, local14 = local3(0, local8)
+  local12, local13, local14 = GetMidpoint(0, local8)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -391,7 +391,7 @@ do
   MoveUnit(local11, 0.47, 0, 0, true)
   WaitMoveUnit(0)
   MoveUnit(0, 0.2, 0, -0.25, true)
-  local12, local13, local14 = local3(0, local9)
+  local12, local13, local14 = GetMidpoint(0, local9)
   WaitMoveUnit(0)
   SetUnitDir(0, 0)
   MoveCamera(20, local12, local13, local14 + -0.25)
@@ -402,7 +402,7 @@ do
   WaitTime(0.5)
   StartAutoEmotion(local10, 22, 1.5)
   WaitTime(0.5)
-  local5(local10)
+  SpinUnit(local10)
   WaitTime(1.5)
   StartAutoEmotion(local11, 3, 1, 50)
   WaitTime(1.5)
@@ -425,7 +425,7 @@ do
   WaitTime(1)
   MoveUnit(local11, 1.05, 0, 1.5, true)
   WaitTime(3)
-  local12, local13, local14 = local3(0, local8)
+  local12, local13, local14 = GetMidpoint(0, local8)
   MoveCamera(20, local12, local13, local14 + -0.25 + 0.1)
   WaitTime(1)
   SetUnitDir(0, 3)
@@ -482,7 +482,7 @@ do
   WaitTime(0.5)
   SetMes(39)
   WaitTime(0.5)
-  local12, local13, local14 = local3(local7, local8)
+  local12, local13, local14 = GetMidpoint(local7, local8)
   MoveCamera(20, local12, local13, local14 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -504,7 +504,7 @@ do
   local1.dir = GetUnitDir(0)
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
-  local2()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(local6)
   OffGameFlag(4001)

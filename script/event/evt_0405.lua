@@ -1,16 +1,16 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 995-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1011-1033
+  local function JumpUnit(unit, height) -- lines 1011-1033
     local1.t = {
       0.1,
       0.09,
@@ -36,33 +36,33 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jLC.x, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jLC.x, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jLC.x, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jLC.x, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local4(arg5, arg6) -- lines 1037-1041
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg5)
-    MoveCamera(arg6, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1037-1041
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local5(arg7, arg8) -- lines 1045-1075
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg7)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg8)
+  local function TurnToUnit(unit, target) -- lines 1045-1075
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg7, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg7, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg7, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg7, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -106,7 +106,7 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local1.x, local1.y, local1.z = local2(0, local1.HEROINE)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.HEROINE)
   MoveCamera(20, local1.x, local1.y, local1.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -140,7 +140,7 @@ do
   WaitTime(0.5)
   SetMes(6)
   WaitTime(0.5)
-  local1.x, local1.y, local1.z = local2(0, local1.VISERUK)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.VISERUK)
   MoveCamera(20, local1.x, local1.y, local1.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -156,7 +156,7 @@ do
   MoveUnit(local1.VISERUK, -0.2, 0, 0.1, true)
   MoveCamera(30, -0.1, 0, 0.05, true)
   WaitTime(0.5)
-  local5(local1.HEROINE, local1.VISERUK)
+  TurnToUnit(local1.HEROINE, local1.VISERUK)
   WaitMoveUnit(local1.VISERUK)
   WaitTime(0.5)
   SetMes(10)
@@ -166,7 +166,7 @@ do
   WaitTime(0.5)
   SetMes(11)
   WaitTime(0.5)
-  local5(local1.VISERUK, 0)
+  TurnToUnit(local1.VISERUK, 0)
   WaitTime(0.5)
   SetMes(12)
   WaitTime(0.5)
@@ -180,15 +180,15 @@ do
   WaitTime(2)
   SetMes(14)
   WaitTime(0.5)
-  local5(local1.VISERUK, local1.HEROINE)
+  TurnToUnit(local1.VISERUK, local1.HEROINE)
   WaitTime(0.5)
   SetMes(15)
   WaitTime(0.5)
-  local5(local1.VISERUK, 0)
+  TurnToUnit(local1.VISERUK, 0)
   WaitTime(0.5)
   SetMes(16)
   WaitTime(0.5)
-  local1.x, local1.y, local1.z = local2(0, local1.VISERUK)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.VISERUK)
   MoveCamera(20, local1.x, local1.y, local1.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -197,7 +197,7 @@ do
   MoveCamera(30, -0.06, 0, 0.04, true)
   WaitMoveUnit(0)
   WaitTime(0.5)
-  local5(0, local1.VISERUK)
+  TurnToUnit(0, local1.VISERUK)
   WaitTime(0.5)
   SetMes(20)
   WaitTime(0.5)
@@ -213,11 +213,11 @@ do
   WaitTime(0.2)
   SetMes(22)
   WaitTime(0.25)
-  local5(local1.VISERUK, local1.HEROINE)
+  TurnToUnit(local1.VISERUK, local1.HEROINE)
   WaitTime(0.25)
   SetMes(23)
   WaitTime(0.5)
-  local5(local1.VISERUK, 0)
+  TurnToUnit(local1.VISERUK, 0)
   WaitTime(0.5)
   SetMes(24)
   WaitTime(0.5)
@@ -230,7 +230,7 @@ do
   WaitTime(0.5)
   SetMes(25)
   WaitTime(0.5)
-  local1.x, local1.y, local1.z = local2(0, local1.VISERUK)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.VISERUK)
   MoveCamera(20, local1.x, local1.y, local1.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -263,7 +263,7 @@ do
   WaitTime(0.5)
   SetMes(33)
   WaitTime(0.5)
-  local5(0, local1.VISERUK)
+  TurnToUnit(0, local1.VISERUK)
   WaitTime(0.5)
   SetMes(34)
   WaitTime(0.5)
@@ -275,7 +275,7 @@ do
   MoveUnit(0, 0.1, 0, 0.1, true)
   MoveCamera(30, 0.05, 0, 0.05, true)
   WaitMoveUnit(0)
-  local5(0, local1.VISERUK)
+  TurnToUnit(0, local1.VISERUK)
   StartAutoEmotion(0, 0, 1)
   WaitTime(0.5)
   SetMes(36)
@@ -294,13 +294,13 @@ do
   WaitTime(0.5)
   SetMes(40)
   WaitTime(0.5)
-  local4(local1.HEROINE, 30)
+  MoveCameraToUnit(local1.HEROINE, 30)
   WaitTime(0.5)
   SetUnitMotion(local1.HEROINE, 6)
   SetUnitFixMotionFlag(local1.HEROINE, false)
   SetMes(41)
   WaitTime(0.5)
-  local1.x, local1.y, local1.z = local2(0, local1.HEROINE)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.HEROINE)
   MoveCamera(30, local1.x, local1.y, local1.z + -0.25)
   WaitTime(0.8)
   SetMes(42)
@@ -323,7 +323,7 @@ do
   PlaySe(53)
   WaitTime(1)
   EndEmotion(0)
-  local1.x, local1.y, local1.z = local2(0, local1.HEROINE)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.HEROINE)
   MoveCamera(30, local1.x, local1.y, local1.z + -0.25)
   WaitTime(0.5)
   SetUnitDir(local1.HEROINE, 0)
@@ -332,7 +332,7 @@ do
   SetMes(49)
   WaitTime(0.3)
   SetUnitFixMotionFlag(local1.HEROINE, false)
-  local1.x, local1.y, local1.z = local2(0, local1.HEROINE)
+  local1.x, local1.y, local1.z = GetMidpoint(0, local1.HEROINE)
   MoveCamera(30, local1.x, local1.y, local1.z + -0.25)
   WaitTime(0.5)
   SetUnitDir(0, 2)

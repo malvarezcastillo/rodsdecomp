@@ -3,7 +3,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1003-1065
+  local function PlacePartyNearHero() -- lines 1003-1065
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -113,7 +113,7 @@ do
   OffGameFlag(4000)
   OffGameFlag(4006)
   OffGameFlag(4007)
-  local2()
+  PlacePartyNearHero()
   OnGameFlag(1341)
   UnloadMesData()
   Fadein(true, true, 60)

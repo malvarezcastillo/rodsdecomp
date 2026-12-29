@@ -6,29 +6,29 @@ do
   local local3 = {}
   local local4, local5, local6
 
-  local function local7(arg1, arg2, arg3) -- lines 1009-1021
-    local3.a, local3.b, local3.c = GetUnitPos(arg1)
-    local3.aa, local3.bb, local3.cc = GetUnitPos(arg2)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1009-1021
+    local3.a, local3.b, local3.c = GetUnitPos(unit1)
+    local3.aa, local3.bb, local3.cc = GetUnitPos(unit2)
     local3.a = (local3.a + local3.aa) / 2
     local3.b = (local3.b + local3.bb) / 2
     local3.c = (local3.c + local3.cc) / 2
-    MoveCamera(arg3, local3.a, local3.b, local3.c + -0.25)
+    MoveCamera(duration, local3.a, local3.b, local3.c + -0.25)
   end
 
-  local function local8(arg4, arg5, arg6, arg7) -- lines 1025-1061
-    SetUnitMotion(arg4, 0)
-    SetUnitFixMotionFlag(arg4, false)
-    local3.a, local3.b, local3.c = GetUnitPos(arg4)
-    local3.cnt = arg7
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1025-1061
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local3.a, local3.b, local3.c = GetUnitPos(unit)
+    local3.cnt = frames
     while local3.cnt > 0 do
-      local3.a = local3.a + arg5 / arg7
-      local3.c = local3.c + arg6 / arg7
-      SetUnitPos(arg4, local3.a, local3.b, local3.c)
+      local3.a = local3.a + distanceX / frames
+      local3.c = local3.c + distanceZ / frames
+      SetUnitPos(unit, local3.a, local3.b, local3.c)
       WaitFrame(1)
       local3.cnt = local3.cnt - 1
     end
-    SetUnitMotion(arg4, 1)
-    SetUnitFixMotionFlag(arg4, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
   DispExtraCharacter(false)
@@ -67,7 +67,7 @@ do
   WaitTime(0.5)
   if GetBranchResult() == 0 then
     if 0 >= GetInviteLimitNum() then
-      local7(local3.JURI, 0, 30)
+      MoveCameraBetween(local3.JURI, 0, 30)
       StartAutoEmotion(0, 17, 1)
       PlaySe(41)
       SetMes(60)
@@ -77,7 +77,7 @@ do
       WaitTime(0.5)
       OnGameFlag(783)
     else
-      local7(local3.JURI, 0, 30)
+      MoveCameraBetween(local3.JURI, 0, 30)
       StartAutoEmotion(0, 17, 1)
       PlaySe(41)
       SetMes(62)

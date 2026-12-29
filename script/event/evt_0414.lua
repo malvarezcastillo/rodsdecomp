@@ -1,9 +1,9 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1009
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 997-1009
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -38,7 +38,7 @@ do
   WaitTime(1)
   MoveUnit(local5, -0.1, 0, -0.1, true)
   WaitMoveUnit(local5)
-  local local7, local8, local9 = local2(0, local5)
+  local local7, local8, local9 = GetMidpoint(0, local5)
   MoveCamera(20, local7, local8, local9 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -57,7 +57,7 @@ do
   SetMes(3)
   WaitTime(1)
   SetUnitDir(0, 0)
-  local7, local8, local9 = local2(0, local4)
+  local7, local8, local9 = GetMidpoint(0, local4)
   MoveCamera(20, local7, local8, local9 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -78,7 +78,7 @@ do
   SetUnitDir(0, 1)
   SetUnitDir(local4, 1)
   WaitTime(0.5)
-  local7, local8, local9 = local2(0, local5)
+  local7, local8, local9 = GetMidpoint(0, local5)
   MoveCamera(20, local7, local8, local9 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)

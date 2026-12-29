@@ -4,7 +4,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2() -- lines 1007-1043
+  local function PlacePartyNearHero() -- lines 1007-1043
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -136,7 +136,7 @@ do
   OnGameFlag(36)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   UnloadUnit(local1.HEROINE)
   UnloadUnit(local1.rusifi)
   UnloadUnit(local1.colm)

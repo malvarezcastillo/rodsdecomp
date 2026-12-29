@@ -4,16 +4,16 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1001-1015
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1001-1015
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1021-1083
+  local function PlacePartyNearHero() -- lines 1021-1083
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -144,7 +144,7 @@ do
   SetUnitDir(local1.LICIRU, 2)
   RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
-  local2, local3, local4 = local5(local1.OBAKE, local1.LICIRU)
+  local2, local3, local4 = GetMidpoint(local1.OBAKE, local1.LICIRU)
   local2, local3, local4 = GetUnitPos(local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
@@ -202,12 +202,12 @@ do
   SetUnitFixMotionFlag(local1.RUCIFY, false)
   WaitTime(0.2)
   SetUnitAlpha(local1.OBAKE, 0, 0.5)
-  local2, local3, local4 = local5(local1.LICIRU, local1.RUCIFY)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, local1.RUCIFY)
   MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   SetMes(7)
   WaitTime(0.5)
-  local2, local3, local4 = local5(local1.LICIRU, local1.RUCIFY)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, local1.RUCIFY)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   SetMes(8)
@@ -238,7 +238,7 @@ do
   SetUnitDir(local1.LICIRU, 1)
   SetMes(15)
   WaitTime(0.5)
-  local2, local3, local4 = local5(local1.LICIRU, 0)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, 0)
   MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
   MoveUnit(0, -0.05, 0, -0.5, true)
   WaitMoveUnit(0)
@@ -246,7 +246,7 @@ do
   WaitMoveCamera()
   SetMes(16)
   WaitTime(0.5)
-  local2, local3, local4 = local5(local1.LICIRU, 0)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, 0)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   SetMes(17)
@@ -269,7 +269,7 @@ do
   SetUnitDir(0, 0)
   WaitTime(local1.WAIT_SHORT)
   EndEmotion(0)
-  local2, local3, local4 = local5(0, local1.BOSSa)
+  local2, local3, local4 = GetMidpoint(0, local1.BOSSa)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -308,7 +308,7 @@ do
   HideParty(2, true)
   HideParty(1, false)
   HideParty(2, false)
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

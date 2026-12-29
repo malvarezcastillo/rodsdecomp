@@ -1,28 +1,28 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 991-997
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 991-997
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 998-1013
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg3)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg4)
+  local function TurnToUnit(unit, target) -- lines 998-1013
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg3, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg3, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg3, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg3, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -66,7 +66,7 @@ do
   EventCameraMode()
   local6, local7, local8 = GetUnitPos(0)
   SetCameraPos(local6, local7, local8 + -0.25)
-  local6, local7, local8 = local2(0, local4)
+  local6, local7, local8 = GetMidpoint(0, local4)
   MoveCamera(20, local6, local7, local8 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -80,11 +80,11 @@ do
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
-  local3(0, local5)
+  TurnToUnit(0, local5)
   WaitTime(0.5)
   SetMes(4)
   WaitTime(0.5)
-  local3(0, local4)
+  TurnToUnit(0, local4)
   WaitTime(0.5)
   SetMes(5)
   WaitTime(0.5)
@@ -129,14 +129,14 @@ do
   WaitTime(0.5)
   SetMes(12)
   WaitTime(0.5)
-  local3(0, local4)
+  TurnToUnit(0, local4)
   SetShortcutSlotNo(0, 0)
   WaitTime(0.5)
   SetMes(13)
   WaitTime(0.5)
   SetMes(14)
   WaitTime(0.5)
-  local3(0, local5)
+  TurnToUnit(0, local5)
   WaitTime(0.5)
   SetMes(15)
   WaitTime(0.5)

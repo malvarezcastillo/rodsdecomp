@@ -5,9 +5,9 @@ do
   local local2, local3, local4
   LoadMesData("s0068g.msg")
 
-  local function local5(arg1, arg2) -- lines 1017-1031
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1017-1031
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -43,7 +43,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -54,7 +54,7 @@ do
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -101,7 +101,7 @@ do
   SetMes(6)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(local1.BUYER, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(local1.BUYER, local1.VISERUK)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -139,7 +139,7 @@ do
   SetMes(12)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(local1.BUYER, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(local1.BUYER, local1.VISERUK)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -213,7 +213,7 @@ do
   SetMes(25)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(local1.BUYER, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(local1.BUYER, local1.VISERUK)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -247,7 +247,7 @@ do
   SetMes(31)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(local1.BUYER, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(local1.BUYER, local1.VISERUK)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)

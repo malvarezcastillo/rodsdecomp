@@ -4,7 +4,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2() -- lines 1013-1075
+  local function PlacePartyNearHero() -- lines 1013-1075
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -250,7 +250,7 @@ do
   HideParty(1, false)
   HideParty(2, false)
   SetUnitPos(0, 7.3, 0.0078, -10.5)
-  local2()
+  PlacePartyNearHero()
   UnloadUnit(local1.rusifi)
   UnloadUnit(local1.HEROINE)
   WaitCameraDist()

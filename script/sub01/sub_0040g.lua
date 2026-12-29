@@ -4,21 +4,21 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1003-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1003-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1011-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1011-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local7() -- lines 1029-1091
+  local function PlacePartyNearHero() -- lines 1029-1091
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -97,7 +97,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   ChangeCameraDist(130, 90)
-  local6(0, local1.BOSS, 90)
+  MoveCameraBetween(0, local1.BOSS, 90)
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
@@ -113,7 +113,7 @@ do
   WaitFrame(90)
   PlayBgm(27)
   SetFieldBgmNo(27)
-  local5(local1.BOSS, 90)
+  MoveCameraToUnit(local1.BOSS, 90)
   WaitTime(0.5)
   SetMes(5)
   WaitTime(0.5)
@@ -121,7 +121,7 @@ do
   WaitTime(0.5)
   SetMes(7)
   WaitTime(0.5)
-  local5(0, 15)
+  MoveCameraToUnit(0, 15)
   WaitMoveCamera()
   WaitTime(0.1)
   SetUnitMotion(0, 2)
@@ -139,7 +139,7 @@ do
   WaitCameraDist()
   CharCameraMode(0)
   UnloadMesData()
-  local7()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

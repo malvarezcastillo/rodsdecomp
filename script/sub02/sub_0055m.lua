@@ -2,18 +2,18 @@ OnGameFlag(1949)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   ChangeCameraDist(200, 1)
@@ -50,7 +50,7 @@ do
   WaitTime(0.5)
   SetMes(48)
   WaitTime(0.5)
-  local2(local1.GAILS, 30)
+  MoveCameraToUnit(local1.GAILS, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   StartEmotion(local1.GAILS, 15)
@@ -67,7 +67,7 @@ do
   EndEmotion(local1.HEROINE)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(local1.HEROINE, 180)
+  MoveCameraToUnit(local1.HEROINE, 180)
   ChangeCameraDist(100, 180)
   WaitTime(0.5)
   WaitTime(0.5)

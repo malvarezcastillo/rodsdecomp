@@ -4,23 +4,23 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 1007-1011
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1007-1011
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1015-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1015-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1031-1037
+  local function SetCameraToUnit(unit) -- lines 1031-1037
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -68,7 +68,7 @@ do
   StartEmotion(local1.VISERUK, 0, 96, true)
   WaitTime(1)
   EndEmotion(local1.VISERUK)
-  local3(local1.INC, local1.SUC, 60)
+  MoveCameraBetween(local1.INC, local1.SUC, 60)
   WaitMoveCamera()
   WaitTime(0.1)
   PlayBgm(14)
@@ -125,7 +125,7 @@ do
   WaitCameraDist()
   ChangeCameraDist(130, 1)
   PlaySe(92)
-  local2(local1.VISERUK, 1)
+  MoveCameraToUnit(local1.VISERUK, 1)
   local1.x, local1.y, local1.z = GetUnitPos(local1.VISERUK)
   local1.eff00 = CreateEffect(local1.x, local1.y, local1.z + 0.1, 2, 120, true, 1.5)
   Fadein(true, false, 30)

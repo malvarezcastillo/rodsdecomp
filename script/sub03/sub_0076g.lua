@@ -4,37 +4,37 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1003-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1003-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1011-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1011-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local7(arg6, arg7, arg8, arg9) -- lines 1027-1065
-    SetUnitMotion(arg6, 0)
-    SetUnitFixMotionFlag(arg6, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.cnt = arg9
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 1027-1065
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg7 / arg9
-      local1.c = local1.c + arg8 / arg9
-      SetUnitPos(arg6, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg6, 1)
-    SetUnitFixMotionFlag(arg6, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
-  local function local8() -- lines 1073-1135
+  local function PlacePartyNearHero() -- lines 1073-1135
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -99,8 +99,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local9(arg10) -- lines 1199-1211
-    local1.NUM = arg10 - 1
+  local function ShowPersonMessage(number) -- lines 1199-1211
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -145,7 +145,7 @@ do
   WaitTime(0.4)
   ShakeCamera(30, 0.5)
   PlaySe(80)
-  local7(local1.MAR, -0.1, 0.1, 45)
+  MoveUnitBy(local1.MAR, -0.1, 0.1, 45)
   MoveUnit(local1.MAR, -1, 0, 1, true)
   WaitUnitMotion(local1.BOSSa)
   StartEmotion(local1.BOSSa, 22, 130)
@@ -185,7 +185,7 @@ do
   SetMes(3)
   WaitTime(0.5)
   StopBgm(90)
-  local6(0, local1.PARTNER, 60)
+  MoveCameraBetween(0, local1.PARTNER, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitMotion(0, 2)
@@ -196,7 +196,7 @@ do
   SetFieldBgmNo(27)
   SetMes(4)
   WaitTime(0.5)
-  local9(5)
+  ShowPersonMessage(5)
   local1.x, local1.y, local1.z = GetUnitPos(local1.BOSSa)
   MoveCamera(15, local1.x, local1.y, local1.z - 0.25 - 0.2)
   WaitMoveCamera()
@@ -229,7 +229,7 @@ do
   WaitCameraDist()
   CharCameraMode(0)
   UnloadMesData()
-  local8()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

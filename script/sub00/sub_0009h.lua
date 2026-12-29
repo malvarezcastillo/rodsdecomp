@@ -11,18 +11,18 @@ else
   WaitFrame(60)
   PlayBgm(13)
 
-  local function local5(arg1, arg2) -- lines 1035-1049
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1035-1049
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4) -- lines 1053-1057
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1053-1057
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   local1.CLIANT_UNITID = 40
@@ -41,7 +41,7 @@ else
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.JORUND)
+  local2, local3, local4 = GetMidpoint(0, local1.JORUND)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -88,7 +88,7 @@ else
   Fadein(true, false, 60)
   WaitFade()
   SetUnitDir(0, 1)
-  local6(0, 60)
+  MoveCameraToUnit(0, 60)
   WaitTime(1)
   StartEmotion(0, 0, 96, true)
   WaitTime(1)

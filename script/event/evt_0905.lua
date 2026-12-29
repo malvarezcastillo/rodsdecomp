@@ -1,27 +1,27 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1001
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 997-1001
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1005-1017
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1005-1017
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1021-1027
+  local function SetCameraToUnit(unit) -- lines 1021-1027
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1033-1095
+  local function PlacePartyNearHero() -- lines 1033-1095
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -95,7 +95,7 @@ do
   SetUnitDir(local1.LICIRU, 3)
   PlayBgm(28)
   EventCameraMode()
-  local3(0, local1.DK, 1)
+  MoveCameraBetween(0, local1.DK, 1)
   WaitMoveCamera()
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)
@@ -202,7 +202,7 @@ do
   WaitTime(0.5)
   SetMes(2)
   WaitTime(0.5)
-  local2(0, 5)
+  MoveCameraToUnit(0, 5)
   WaitMoveCamera()
   WaitTime(0.1)
   StartAutoEmotion(0, 0, 1, 96, true)
@@ -242,7 +242,7 @@ do
   WaitTime(0.5)
   SetMes(10)
   WaitTime(0.5)
-  local2(0, 10)
+  MoveCameraToUnit(0, 10)
   WaitMoveCamera()
   WaitTime(0.1)
   StartAutoEmotion(0, 0, 1, 96, true)
@@ -271,7 +271,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(0, 100)
+  MoveCameraToUnit(0, 100)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
@@ -317,7 +317,7 @@ do
   WaitFrame(1)
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   AddGuildFame(350)
   OffGameFlag(4004)
   OffGameFlag(4001)

@@ -3,18 +3,18 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 1001-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1001-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1009-1021
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1009-1021
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   OnGameFlag(4000)
@@ -22,7 +22,7 @@ do
   ChangeMap(18, 1, 0)
   DeleteAllEnemy()
 
-  local function local4() -- lines 1045-1107
+  local function PlacePartyNearHero() -- lines 1045-1107
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -117,7 +117,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   SetUnitDir(local1.HEROINE, 1)
-  local2(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitMoveUnit(0)
   WaitTime(0.5)
@@ -132,13 +132,13 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local2(local1.rusifi, 30)
+  MoveCameraToUnit(local1.rusifi, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(1)
   WaitTime(0.5)
   SetUnitDir(0, 2)
-  local3(0, local1.rusifi, 30)
+  MoveCameraBetween(0, local1.rusifi, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   StartEmotion(0, 1)
@@ -240,7 +240,7 @@ do
   UnloadUnit(local1.HEROINE)
   ChangeCameraDist(local1.camera, 1)
   OnGameFlag(32)
-  local4()
+  PlacePartyNearHero()
   DispExtraCharacter(true)
   Fadein(true, true, 60)
   WaitFade()

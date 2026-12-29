@@ -4,16 +4,16 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1009-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1009-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1031-1093
+  local function PlacePartyNearHero() -- lines 1031-1093
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -144,7 +144,7 @@ do
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
   SetUnitDir(local1.ROUBA, 2)
-  local2, local3, local4 = local5(0, local1.ROUBA)
+  local2, local3, local4 = GetMidpoint(0, local1.ROUBA)
   MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -221,7 +221,7 @@ do
   CharCameraMode(0)
   OnGameFlag(1906)
   SetMainQuestID(78)
-  local6()
+  PlacePartyNearHero()
   UnloadMesData()
   Fadein(true, true, 60)
   WaitFade()

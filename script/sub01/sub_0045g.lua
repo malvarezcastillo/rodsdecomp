@@ -3,7 +3,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1003-1059
+  local function PlacePartyNearHero() -- lines 1003-1059
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -50,9 +50,9 @@ do
 
   LoadMesData("s0045g.msg")
 
-  local function local3(arg1, arg2) -- lines 1075-1089
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1075-1089
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -82,7 +82,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  x, y, z = local3(0, local1.RUCIFY)
+  x, y, z = GetMidpoint(0, local1.RUCIFY)
   SetCameraPos(x, y, z - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -298,7 +298,7 @@ do
   SetUnitDir(local1.RUCIFY, 1)
   ChangeCameraDist(130)
   EventCameraMode()
-  x, y, z = local3(0, local1.RUCIFY)
+  x, y, z = GetMidpoint(0, local1.RUCIFY)
   SetCameraPos(x, y, z - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 30)
@@ -314,7 +314,7 @@ do
   SetMes(25)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  x, y, z = local3(local1.RUCIFY, 0)
+  x, y, z = GetMidpoint(local1.RUCIFY, 0)
   MoveCamera(local1.FLAME_CAMERA_FAST, x, y, z - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartEmotion(local1.RUCIFY, 0, local1.EMOON_NORMAL)
@@ -359,7 +359,7 @@ do
   SetMes(32)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  x, y, z = local3(local1.RUCIFY, 0)
+  x, y, z = GetMidpoint(local1.RUCIFY, 0)
   MoveCamera(local1.FLAME_CAMERA_LATE, x, y, z - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -378,7 +378,7 @@ do
   CharCameraMode(0)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   UnloadMesData()
   Fadein(true, true, 60)
   WaitFade()

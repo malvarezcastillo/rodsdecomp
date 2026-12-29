@@ -2,18 +2,18 @@ OnGameFlag(1949)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   ChangeMap(13, 0, 0)
@@ -94,7 +94,7 @@ do
   WaitFade()
   WaitMoveUnit(0)
   WaitTime(0.5)
-  local2(0, 15)
+  MoveCameraToUnit(0, 15)
   local1.x, local1.y, local1.z = GetUnitPos(0)
   CreateEffect(local1.x, local1.y, local1.z, 2, 128, false, 1.5)
   PlaySe(4)
@@ -105,7 +105,7 @@ do
   SetMes(30)
   WaitTime(0.5)
   SetUnitDir(local1.HEROINE, 3)
-  local2(local1.LICIRU, 30)
+  MoveCameraToUnit(local1.LICIRU, 30)
   WaitTime(0.1)
   local1.x, local1.y, local1.z = GetUnitPos(local1.RUCIFY)
   CreateEffect(local1.x, local1.y, local1.z, 2, 128, false, 1.5)
@@ -125,13 +125,13 @@ do
   WaitTime(0.5)
   SetMes(32)
   WaitTime(0.5)
-  local2(local1.SUC, 90)
+  MoveCameraToUnit(local1.SUC, 90)
   WaitFrame(45)
   SetMes(33)
   WaitTime(0.5)
   WaitCameraDist()
   EndEmotion(0)
-  local2(local1.RUCIFY, 30)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   WaitMoveCamera()
   WaitTime(0.2)
   SetMes(37)

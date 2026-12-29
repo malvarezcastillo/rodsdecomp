@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 999-1061
+  local function PlacePartyNearHero() -- lines 999-1061
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -135,7 +135,7 @@ do
   local1.dir = GetUnitDir(0)
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
-  local2()
+  PlacePartyNearHero()
   OnGameFlag(12)
   OffGameFlag(4001)
   Fadein(true, true, 60)

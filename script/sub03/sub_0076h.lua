@@ -4,21 +4,21 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1003-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1003-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1011-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1011-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local7() -- lines 1029-1091
+  local function PlacePartyNearHero() -- lines 1029-1091
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -86,8 +86,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local8(arg6) -- lines 1165-1177
-    local1.NUM = arg6 - 1
+  local function ShowPersonMessage(number) -- lines 1165-1177
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -141,7 +141,7 @@ do
   SetMes(7)
   WaitTime(0.5)
   WaitTime(0.5)
-  local6(0, local1.PARTNER, 30)
+  MoveCameraBetween(0, local1.PARTNER, 30)
   WaitMoveCamera()
   WaitTime(0.7)
   SetUnitDir(0, 2)
@@ -149,7 +149,7 @@ do
   WaitTime(0.5)
   SetMes(8)
   WaitTime(0.5)
-  local8(9)
+  ShowPersonMessage(9)
   SetMes(23)
   WaitTime(0.5)
   Fadeout(true, false, 0, 60)
@@ -180,7 +180,7 @@ do
   OffGameFlag(4007)
   OnGameFlag(1584)
   UnloadMesData()
-  local7()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
 end

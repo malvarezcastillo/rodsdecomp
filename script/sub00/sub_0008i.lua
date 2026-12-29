@@ -4,7 +4,7 @@ ChangeMap(9, 3, 0)
 do
   local local1 = {}
 
-  local function local2() -- lines 1009-1065
+  local function PlacePartyNearHero() -- lines 1009-1065
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -114,7 +114,7 @@ do
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)
-  local2()
+  PlacePartyNearHero()
   OnGameFlag(1910)
   SetMainQuestID(79)
   UnloadMesData()

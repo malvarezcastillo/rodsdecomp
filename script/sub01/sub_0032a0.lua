@@ -4,18 +4,18 @@ do
   Fadeout(true, true, 0, 60)
   WaitFade()
 
-  local function local5(arg1, arg2) -- lines 999-1001
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 999-1001
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1003-1009
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1003-1009
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   SetWorkValue(0, GetCameraDist())
@@ -59,7 +59,7 @@ do
   WaitTime(0.5)
   EndEmotion(local1.NEWS)
   WaitTime(0.5)
-  local5(local1.LOOCH, 45)
+  MoveCameraToUnit(local1.LOOCH, 45)
   WaitMoveCamera()
   WaitTime(1)
   SetUnitMotion(local1.LOOCH, 2)
@@ -93,7 +93,7 @@ do
   Fadein(true, false, 30)
   WaitFade()
   WaitTime(1.5)
-  local6(0, local1.LOOCH, 60)
+  MoveCameraBetween(0, local1.LOOCH, 60)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(29)

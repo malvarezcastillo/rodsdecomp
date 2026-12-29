@@ -1,16 +1,16 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1009
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 997-1009
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1013-1035
+  local function JumpUnit(unit, height) -- lines 1013-1035
     local1.t = {
       0.1,
       0.09,
@@ -36,10 +36,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -68,7 +68,7 @@ do
   Fadein(true, false, 60)
   WaitFade()
   WaitTime(0.5)
-  local5, local6, local7 = local2(local9, 0)
+  local5, local6, local7 = GetMidpoint(local9, 0)
   MoveCamera(15, local5, local6, local7 + -0.25)
   WaitTime(0.5)
   SetMes(0)
@@ -106,7 +106,7 @@ do
   EventCameraMode()
   local5, local6, local7 = GetUnitPos(local9)
   MoveCamera(15, local5, local6, local7 + -0.25)
-  local5, local6, local7 = local2(local9, 0)
+  local5, local6, local7 = GetMidpoint(local9, 0)
   MoveCamera(15, local5, local6, local7 + -0.25)
   WaitTime(0.5)
   StartAutoEmotion(0, 1, 1)
@@ -133,7 +133,7 @@ do
   StartAutoEmotion(0, 0, 1)
   StartAutoEmotion(local8, 0, 1)
   WaitTime(1.5)
-  local3(local9, 0.4)
+  JumpUnit(local9, 0.4)
   SetMes(9)
   WaitTime(0.5)
   SetMes(10)
@@ -150,7 +150,7 @@ do
   EventCameraMode()
   local5, local6, local7 = GetUnitPos(0)
   SetCameraPos(local5, local6, local7 + -0.25)
-  local5, local6, local7 = local2(local9, 0)
+  local5, local6, local7 = GetMidpoint(local9, 0)
   MoveCamera(15, local5, local6, local7 + -0.25)
   WaitTime(0.5)
   StartAutoEmotion(0, 17, 1)

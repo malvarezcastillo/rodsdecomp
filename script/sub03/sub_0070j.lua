@@ -8,9 +8,9 @@ do
   PlayBgm(13)
   LoadMesData("s0070e.msg")
 
-  local function local5(arg1, arg2) -- lines 1004-1011
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1004-1011
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -32,8 +32,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local6(arg3) -- lines 1036-1042
-    local1.NUM = arg3 - 1
+  local function ShowPersonMessage(number) -- lines 1036-1042
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -65,7 +65,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.CLIFF)
+  local2, local3, local4 = GetMidpoint(0, local1.CLIFF)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -87,7 +87,7 @@ do
   SetMes(7)
   WaitTime(0.5)
   WaitTime(0.4)
-  local2, local3, local4 = local5(0, local1.CLIFF)
+  local2, local3, local4 = GetMidpoint(0, local1.CLIFF)
   MoveCamera(30, local2, local3, local4 - 0.25)
   WaitMoveCamera()
   WaitTime(0.4)
@@ -106,7 +106,7 @@ do
   SetMes(12)
   WaitTime(0.5)
   WaitTime(0.4)
-  local2, local3, local4 = local5(0, local1.PARTNER)
+  local2, local3, local4 = GetMidpoint(0, local1.PARTNER)
   MoveCamera(30, local2, local3, local4 - 0.25)
   WaitMoveCamera()
   WaitTime(0.7)
@@ -115,9 +115,9 @@ do
   SetMes(13)
   WaitTime(0.5)
   SetUnitDir(local1.PARTNER, 0)
-  local6(14)
+  ShowPersonMessage(14)
   WaitTime(0.4)
-  local2, local3, local4 = local5(local1.CLIFF, local1.PARTNER)
+  local2, local3, local4 = GetMidpoint(local1.CLIFF, local1.PARTNER)
   MoveCamera(30, local2, local3, local4 - 0.25)
   WaitMoveCamera()
   WaitTime(0.4)
@@ -159,7 +159,7 @@ do
     WaitTime(0.4)
     SetUnitDir(local1.PARTNER, 0)
     WaitTime(0.7)
-    local6(37)
+    ShowPersonMessage(37)
     WaitTime(0.4)
     SetUnitDir(local1.PARTNER, 3)
     SetUnitDir(0, 3)

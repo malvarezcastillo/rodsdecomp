@@ -2,25 +2,25 @@ StopBgm()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 994-996
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 994-996
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5, arg6) -- lines 998-1016
-    SetUnitMotion(arg3, 0)
-    SetUnitFixMotionFlag(arg3, false)
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.cnt = arg6
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames) -- lines 998-1016
+    SetUnitMotion(unit, 0)
+    SetUnitFixMotionFlag(unit, false)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg4 / arg6
-      local1.c = local1.c + arg5 / arg6
-      SetUnitPos(arg3, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    SetUnitMotion(arg3, 1)
-    SetUnitFixMotionFlag(arg3, false)
+    SetUnitMotion(unit, 1)
+    SetUnitFixMotionFlag(unit, false)
   end
 
   ChangeMap(62, 0, 0)
@@ -86,7 +86,7 @@ do
   WaitTime(0.5)
   SetUnitDir(0, 6)
   SetEventMoveSpeedRate(0, 0.8)
-  local3(0, 0.07, -0.03, 5)
+  MoveUnitBy(0, 0.07, -0.03, 5)
   SetMes(13)
   WaitTime(0.5)
   WaitTime(1)
@@ -107,7 +107,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   local1.x, local1.y, local1.z = GetCameraPos()
-  local2(0, 60)
+  MoveCameraToUnit(0, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)

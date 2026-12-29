@@ -6,33 +6,33 @@ do
   local local3 = {}
   local local4, local5, local6
 
-  local function local7(arg1, arg2) -- lines 999-1001
-    local3.a1, local3.b1, local3.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local3.a1, local3.b1, local3.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 999-1001
+    local3.a1, local3.b1, local3.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local3.a1, local3.b1, local3.c1 + -0.25)
   end
 
-  local function local8(arg3, arg4, arg5) -- lines 1003-1009
-    local3.a, local3.b, local3.c = GetUnitPos(arg3)
-    local3.aa, local3.bb, local3.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1003-1009
+    local3.a, local3.b, local3.c = GetUnitPos(unit1)
+    local3.aa, local3.bb, local3.cc = GetUnitPos(unit2)
     local3.ra = (local3.a + local3.aa) / 2
     local3.rb = (local3.b + local3.bb) / 2
     local3.rc = (local3.c + local3.cc) / 2
-    MoveCamera(arg5, local3.ra, local3.rb, local3.rc + -0.25)
+    MoveCamera(duration, local3.ra, local3.rb, local3.rc + -0.25)
   end
 
-  local function local9(arg6, arg7) -- lines 1011-1026
-    local3.x1, local3.y1, local3.z1 = GetUnitPos(arg6)
-    local3.x2, local3.y2, local3.z2 = GetUnitPos(arg7)
+  local function TurnToUnit(unit, target) -- lines 1011-1026
+    local3.x1, local3.y1, local3.z1 = GetUnitPos(unit)
+    local3.x2, local3.y2, local3.z2 = GetUnitPos(target)
     if local3.z1 <= local3.z2 then
       if local3.x1 <= local3.x2 then
-        SetUnitDir(arg6, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg6, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local3.x1 <= local3.x2 then
-      SetUnitDir(arg6, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg6, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -41,14 +41,14 @@ do
   local3.x, local3.y, local3.z = 0.17, 0.0078, 1.25
   SetUnitPos(0, local3.x - 0.2, local3.y, local3.z + 0.2)
   SetUnitPos(local3.NINA, local3.x, local3.y, local3.z)
-  local9(0, local3.NINA)
-  local9(local3.NINA, 0)
+  TurnToUnit(0, local3.NINA)
+  TurnToUnit(local3.NINA, 0)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
   RegistTalkInfoL("ニーナ ", "Nina　", "Nina　", local3.NINA)
   local3.camera = GetCameraDist()
   EventCameraMode()
   ChangeCameraDist(130, 1)
-  local8(0, local3.NINA, 1)
+  MoveCameraBetween(0, local3.NINA, 1)
   LoadMesData("s0089d.msg")
   Fadein(true, false, 60)
   WaitFade()

@@ -4,39 +4,39 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 1005-1035
-    local1.x1, local1.y, local1.z1 = GetUnitPos(arg1)
-    local1.x2, local1.y, local1.z2 = GetUnitPos(arg2)
+  local function TurnToUnit(unit, target) -- lines 1005-1035
+    local1.x1, local1.y, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg1, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg1, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg1, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg1, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1041-1045
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1041-1045
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local4(arg5, arg6, arg7) -- lines 1049-1061
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1049-1061
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg7, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local5(arg8) -- lines 1065-1071
+  local function SetCameraToUnit(unit) -- lines 1065-1071
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg8)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -75,7 +75,7 @@ do
   SetUnitPos(local1.VISERUK, -0.04, 0.0078, 0.3)
   SetCameraPos(-0.04, 0.0078, -1.5)
   Fadein(true, false, 30)
-  local4(0, local1.VISERUK, 150)
+  MoveCameraBetween(0, local1.VISERUK, 150)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(11)

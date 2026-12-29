@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 999-1061
+  local function PlacePartyNearHero() -- lines 999-1061
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -57,9 +57,9 @@ do
   HideParty(1, true)
   HideParty(2, true)
 
-  local function local6(arg1, arg2) -- lines 1085-1099
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1085-1099
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -96,7 +96,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(120)
   EventCameraMode()
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   SetCameraPos(local3, local4, local5 - 0.2)
   WaitTime(0.5)
   local3, local4, local5 = GetUnitPos(local1.TRE_BOX, local3, local4, local5)
@@ -105,7 +105,7 @@ do
   WaitMoveUnit(0)
   WaitMoveUnit(local1.LICIRU)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 - local1.DEMOCAMERA_Z - 0.1)
   WaitMoveCamera()
   WaitTime(local1.WAIT_SHORT)
@@ -169,7 +169,7 @@ do
   SetMes(9)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_SHORT)
@@ -247,7 +247,7 @@ do
   WaitTime(local1.WAIT_TENGO)
   SetMes(26)
   WaitTime(0.5)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(30, local3, local4, local5 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -273,7 +273,7 @@ do
   SetMes(35)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_FAST, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartEmotion(0, EMO_EXTRA, local1.EMOON_LICIRU, true)
@@ -301,7 +301,7 @@ do
   SetMes(39)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_FAST, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -336,7 +336,7 @@ do
   SetMes(44)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_FAST, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartEmotion(0, 10, local1.EMOON_LICIRU)
@@ -361,7 +361,7 @@ do
   SetMes(47)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(0, local1.LICIRU)
+  local3, local4, local5 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -420,7 +420,7 @@ do
   UnloadUnit(local1.LICIRU)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)

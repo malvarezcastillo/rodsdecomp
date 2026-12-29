@@ -7,13 +7,13 @@ do
   PlayBgm(13)
   LoadMesData("s0105d.msg")
 
-  local function local5(arg1, arg2, arg3) -- lines 1017-1029
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1017-1029
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg3, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   local1.UNITID = 27
@@ -32,7 +32,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
-  local5(0, local1.BUKIYA, 1)
+  MoveCameraBetween(0, local1.BUKIYA, 1)
   Fadein(true, false, 60)
   WaitFade()
   SetMes(0)
@@ -51,7 +51,7 @@ do
   WaitMes()
   Fadeout(true, false, 0, 20)
   WaitFade()
-  local5(0, local1.BUKIYA, 1)
+  MoveCameraBetween(0, local1.BUKIYA, 1)
   Fadein(true, false, 20)
   WaitFade()
   WaitTime(0.2)

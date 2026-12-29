@@ -6,24 +6,24 @@ do
   PlayBgm(13)
   LoadMesData("s0033e.msg")
 
-  local function local5(arg1, arg2) -- lines 1015-1029
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1015-1029
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4) -- lines 1033-1057
+  local function SpinUnit(unit, direction) -- lines 1033-1057
     local local10 = 0
     while local10 < 4 do
-      arg4 = arg4 + 1
+      direction = direction + 1
       local10 = local10 + 1
-      if arg4 > 3 then
-        arg4 = 0
+      if direction > 3 then
+        direction = 0
       end
-      SetUnitDir(arg3, arg4)
+      SetUnitDir(unit, direction)
       WaitFrame(5)
     end
   end
@@ -66,7 +66,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.SONIA)
+  local2, local3, local4 = GetMidpoint(0, local1.SONIA)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -131,46 +131,46 @@ do
   WaitTime(0.5)
   local1.x, local1.y, local1.z = GetUnitPos(local1.PAPA)
   local1.ef = CreateEffect(local1.x, local1.y, local1.z, 2, 36, true)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   WaitTime(0.5)
   SetMes(18)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(19)
   WaitTime(0.5)
   SetMes(20)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(21)
   WaitTime(0.5)
   SetMes(22)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(23)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(24)
   WaitTime(0.5)
   SetUnitDir(local1.SONIA, 0)
   SetMes(25)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(26)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(27)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(28)
   WaitTime(0.5)
   SetMes(29)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(30)
   WaitTime(0.5)
   SetMes(31)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   SetMes(32)
   WaitTime(0.5)
   SetMes(33)
@@ -186,14 +186,14 @@ do
     WaitTime(0.5)
     SetMes(37)
     WaitTime(0.5)
-    local6(local1.PAPA, 1)
+    SpinUnit(local1.PAPA, 1)
     SetMes(38)
     WaitTime(0.5)
     SetMes(39)
     WaitTime(0.5)
     SetMes(40)
     WaitTime(0.5)
-    local6(local1.PAPA, 1)
+    SpinUnit(local1.PAPA, 1)
     SetMes(41)
     WaitTime(0.5)
     SetMes(42)
@@ -202,7 +202,7 @@ do
     WaitTime(0.5)
     SetMes(44)
     WaitTime(0.5)
-    local6(local1.PAPA, 1)
+    SpinUnit(local1.PAPA, 1)
     SetMes(45)
     WaitTime(0.5)
     SetMes(46)
@@ -219,7 +219,7 @@ do
     PlaySe(55)
     WaitTime(0.5)
     PlayBgm(13)
-    local9, local3, local4 = local5(local1.SONIA, 0)
+    local9, local3, local4 = GetMidpoint(local1.SONIA, 0)
     MoveCamera(30, local9, local3, local4 + -0.25)
     WaitTime(0.2)
     SetMes(47)

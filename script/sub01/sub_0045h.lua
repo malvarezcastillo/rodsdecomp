@@ -3,7 +3,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1001-1057
+  local function PlacePartyNearHero() -- lines 1001-1057
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -50,19 +50,19 @@ do
 
   local local3, local4, local5
 
-  local function local6(arg1, arg2) -- lines 1065-1079
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1065-1079
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local7(arg3, arg4, arg5) -- lines 1083-1121
-    local1.BACK_X = arg4
-    local1.BACK_Z = arg5
-    local1.UNIT = arg3
+  local function PushBackUnit(unit, stepX, stepZ) -- lines 1083-1121
+    local1.BACK_X = stepX
+    local1.BACK_Z = stepZ
+    local1.UNIT = unit
     local1.COUNT = 0
     local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
     local1.cnt = 10
@@ -133,7 +133,7 @@ do
   WaitMoveCamera()
   WaitTime(local1.WAIT_NORMAL)
   WaitTime(local1.WAIT_TENGO)
-  local3, local4, local5 = local6(local1.RUCIFY, 0)
+  local3, local4, local5 = GetMidpoint(local1.RUCIFY, 0)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local3, local4, local5 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -142,11 +142,11 @@ do
   WaitTime(local1.WAIT_TENGO)
   StartEmotion(local1.RUCIFY, 15, local1.EMOON_NORMAL)
   WaitTime(local1.WAIT_NORMAL)
-  local7(local1.RUCIFY, 0.002, 0.002)
+  PushBackUnit(local1.RUCIFY, 0.002, 0.002)
   WaitTime(local1.WAIT_TENNI)
   StartEmotion(local1.RUCIFY, 15, local1.EMOON_NORMAL)
   WaitTime(local1.WAIT_NORMAL)
-  local7(local1.RUCIFY, 0.003, 0.003)
+  PushBackUnit(local1.RUCIFY, 0.003, 0.003)
   WaitTime(local1.WAIT_TENNI)
   EndEmotion(local1.RUCIFY)
   WaitTime(local1.WAIT_TENGO)
@@ -198,7 +198,7 @@ do
   UnitStatusDying(1)
   HideParty(1, true)
   HideParty(1, false)
-  local2()
+  PlacePartyNearHero()
   SetUnitMotion(0, 1)
   SetUnitFixMotionFlag(0, false)
   ChangeCameraDist(local1.camera)

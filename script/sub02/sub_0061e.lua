@@ -6,16 +6,16 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 998-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 998-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3() -- lines 1007-1038
+  local function PlacePartyNearHero() -- lines 1007-1038
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -98,7 +98,7 @@ do
   RegistTalkInfoL("ライラック ", "Lilac　", "Lilac　", local1.LAI)
   RegistTalkInfoL("ラークス ", "Larks　", "Larks　", local1.LARK)
   EventCameraMode()
-  local4, local5, local6 = local2(local1.LAI, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(local1.LAI, local1.VISERUK)
   SetCameraPos(local4, local5, local6 + 0.1 + -0.25)
   LoadMesData("s0061.msg")
   Fadein(true, false, 60)
@@ -116,7 +116,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   SetUnitDir(local1.VISERUK, 1)
-  local4, local5, local6 = local2(0, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(0, local1.VISERUK)
   MoveCamera(45, local4, local5, local6 - 0.25)
   WaitMoveCamera()
   WaitTime(0.1)
@@ -147,7 +147,7 @@ do
   WaitTime(0.5)
   SetUnitDir(0, 2)
   SetUnitDir(local1.VISERUK, 2)
-  local4, local5, local6 = local2(local1.AKARI, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(local1.AKARI, local1.VISERUK)
   MoveCamera(30, local4, local5, local6 - 0.25)
   WaitMoveCamera()
   SetMes(54)
@@ -170,7 +170,7 @@ do
   SetBgmVolume(0, 120)
   SetMes(58)
   WaitTime(0.5)
-  local4, local5, local6 = local2(local1.AKARI, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(local1.AKARI, local1.VISERUK)
   MoveCamera(10, local4, local5, local6 - 0.25)
   SetMes(59)
   WaitTime(0.5)
@@ -201,7 +201,7 @@ do
   SetUnitPos(local1.VISERUK2, local4 + 1, local5, local6)
   SetUnitPos(local1.LARK, local4 + 0.75, local5, local6 - 0.25)
   SetUnitDir(local1.VISERUK2, 3)
-  local4, local5, local6 = local2(local1.VISERUK2, local1.LARK)
+  local4, local5, local6 = GetMidpoint(local1.VISERUK2, local1.LARK)
   SetCameraPos(local4, local5, local6 + -0.25)
   WaitTime(1)
   Fadein(true, false, 60)
@@ -227,7 +227,7 @@ do
   SetUnitPos(local1.VISERUK2, local4 - 2.45, local5, local6)
   local4, local5, local6 = GetUnitPos(local1.LAI)
   SetUnitPos(local1.LAI, local4 - 1.2, local5, local6)
-  local4, local5, local6 = local2(local1.LAI, local1.VISERUK2)
+  local4, local5, local6 = GetMidpoint(local1.LAI, local1.VISERUK2)
   SetCameraPos(local4, local5, local6 + -0.25)
   WaitTime(1)
   Fadein(true, false, 60)
@@ -279,7 +279,7 @@ do
   SetUnitPos(local1.VISERUK2, local4 - 1.45, local5, local6)
   local4, local5, local6 = GetUnitPos(local1.LAI)
   SetUnitPos(local1.LAI, local4 - 1.2, local5, local6)
-  local4, local5, local6 = local2(local1.LAI, local1.VISERUK2)
+  local4, local5, local6 = GetMidpoint(local1.LAI, local1.VISERUK2)
   SetCameraPos(local4, local5, local6 + -0.25)
   WaitTime(1)
   Fadein(true, false, 60)
@@ -349,7 +349,7 @@ do
   WaitTime(1)
   SetMes(84)
   WaitTime(1.5)
-  local4, local5, local6 = local2(local1.LAI, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(local1.LAI, local1.VISERUK)
   MoveCamera(90, local4, local5, local6 - 0.25)
   WaitFrame(45)
   SetEventMoveSpeedRate(local1.VISERUK, 0.5)
@@ -400,7 +400,7 @@ do
   SetUnitDir(local1.VISERUK, 3)
   local4, local5, local6 = GetUnitPos(0)
   SetUnitPos(local1.VISERUK, local4 + 0.3, local5, local6 + 0.3)
-  local4, local5, local6 = local2(0, local1.VISERUK)
+  local4, local5, local6 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local4, local5, local6 + -0.25)
   WaitTime(1)
   Fadein(true, false, 60)

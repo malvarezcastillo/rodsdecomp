@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 997-1053
+  local function PlacePartyNearHero() -- lines 997-1053
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -46,16 +46,16 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1057-1069
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1057-1069
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local4(arg3, arg4) -- lines 1073-1095
+  local function JumpUnit(unit, height) -- lines 1073-1095
     local1.t = {
       0.1,
       0.09,
@@ -81,17 +81,17 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local5(arg5) -- lines 1097-1137
-    local1.dir = GetUnitDir(arg5)
+  local function SpinUnit(unit) -- lines 1097-1137
+    local1.dir = GetUnitDir(unit)
     local1.dir2 = local1.dir + 1
     local1.dir3 = local1.dir2 + 1
     local1.dir4 = local1.dir3 + 1
@@ -104,28 +104,28 @@ do
     if local1.dir2 > 3 then
       local1.dir2 = local1.dir2 - 4
     end
-    SetUnitDir(arg5, local1.dir4)
+    SetUnitDir(unit, local1.dir4)
     WaitFrame(6)
-    SetUnitDir(arg5, local1.dir3)
+    SetUnitDir(unit, local1.dir3)
     WaitFrame(6)
-    SetUnitDir(arg5, local1.dir2)
+    SetUnitDir(unit, local1.dir2)
     WaitFrame(6)
-    SetUnitDir(arg5, local1.dir)
+    SetUnitDir(unit, local1.dir)
   end
 
-  local function local6(arg6, arg7) -- lines 1139-1169
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg6)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg7)
+  local function TurnToUnit(unit, target) -- lines 1139-1169
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg6, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg6, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg6, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg6, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -182,13 +182,13 @@ do
   StartAutoEmotion(local1.OUGONTYUU, 5, 1, 50)
   PlaySe(55)
   WaitTime(1)
-  local4(local1.OUGONTYUU, 0.5)
-  local4(local1.OUGONTYUU, 0.5)
+  JumpUnit(local1.OUGONTYUU, 0.5)
+  JumpUnit(local1.OUGONTYUU, 0.5)
   local1.x, local1.y, local1.z = GetUnitPos(local1.OUGONTYUU)
   local1.magicA = CreateEffect(local1.x, local1.y + 0.01, local1.z, 2, 23)
   PlaySe(514)
   WaitTime(0.5)
-  local5(local1.OUGONTYUU)
+  SpinUnit(local1.OUGONTYUU)
   local1.se = PlaySe(131)
   local1.fw1 = CreateEffect(0.25, 0.2373, 0.3, 2, 2)
   local1.fw2 = CreateEffect(0.15, 0.2373, 0, 2, 2)
@@ -233,7 +233,7 @@ do
   StopSe(local1.se)
   SetBgmVolume(0, 120)
   WaitTime(1)
-  local6(local1.RUCIFY, 0)
+  TurnToUnit(local1.RUCIFY, 0)
   WaitTime(0.5)
   PlayBgm(4)
   SetMes(1)
@@ -256,7 +256,7 @@ do
   SetUnitDir(0, local1.dir)
   CharCameraMode(0)
   ChangeCameraDist(local1.camera)
-  local2()
+  PlacePartyNearHero()
   SetFieldBgmNo(4)
   OnGameFlag(328)
   Fadein(true, true, 60)

@@ -4,7 +4,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2() -- lines 1007-1069
+  local function PlacePartyNearHero() -- lines 1007-1069
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -52,23 +52,23 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1081-1085
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1081-1085
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg3, arg4, arg5) -- lines 1089-1101
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1089-1101
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local5(arg6) -- lines 1107-1113
+  local function SetCameraToUnit(unit) -- lines 1107-1113
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -110,7 +110,7 @@ do
   SetMes(0)
   WaitTime(0.5)
   SetUnitDir(local1.rusifi, 3)
-  local3(local1.rusifi, 10)
+  MoveCameraToUnit(local1.rusifi, 10)
   WaitMoveCamera()
   WaitTime(0.2)
   StartEmotion(local1.rusifi, 0, 96, true)
@@ -180,7 +180,7 @@ do
   DispExtraCharacter(true)
   SetUnitPos(0, local1.x, local1.y, local1.z)
   SetUnitDir(0, 3)
-  local2()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

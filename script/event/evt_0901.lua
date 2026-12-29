@@ -3,21 +3,21 @@ DeleteAllEnemy()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 1001-1005
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1001-1005
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1009-1021
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1009-1021
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4() -- lines 1027-1089
+  local function PlacePartyNearHero() -- lines 1027-1089
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -102,7 +102,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(local1.LICIRU, 30)
+  MoveCameraToUnit(local1.LICIRU, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
@@ -154,7 +154,7 @@ do
   SetEventMoveSpeedRate(local1.rusifi, 0.7)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(0, 10)
+  MoveCameraToUnit(0, 10)
   WaitMoveCamera()
   MoveUnit(0, -0.1, 0, -0.15, true)
   SetMesAsync(1)
@@ -167,7 +167,7 @@ do
   SetUnitDir(local1.rusifi, 3)
   WaitMes()
   WaitTime(0.5)
-  local3(local1.rusifi, 0, 30)
+  MoveCameraBetween(local1.rusifi, 0, 30)
   MoveUnit(local1.rusifi, -0.1, 0, -0.15, true)
   SetMes(2)
   WaitTime(0.5)
@@ -181,7 +181,7 @@ do
   SetMes(3)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(0, 60)
+  MoveCameraToUnit(0, 60)
   WaitTime(0.5)
   StartEmotion(0, 10)
   WaitTime(1.5)
@@ -191,7 +191,7 @@ do
   WaitTime(0.5)
   SetMes(4)
   WaitTime(0.5)
-  local3(local1.LICIRU, local1.rusifi, 30)
+  MoveCameraBetween(local1.LICIRU, local1.rusifi, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(5)
@@ -208,7 +208,7 @@ do
   UnloadUnit(local1.LICIRU)
   HideParty(1, false)
   HideParty(2, false)
-  local4()
+  PlacePartyNearHero()
   ClearTalkInfo()
   UnloadMesData()
   OnGameFlag(26)

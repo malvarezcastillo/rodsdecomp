@@ -2,36 +2,36 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 994-1000
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 994-1000
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3) -- lines 1002-1003
-    local1.x, local1.y, local1.z = GetUnitPos(arg3)
+  local function ReadUnitPos(unit) -- lines 1002-1003
+    local1.x, local1.y, local1.z = GetUnitPos(unit)
   end
 
-  local function local4(arg4, arg5) -- lines 1005-1007
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg4)
-    MoveCamera(arg5, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1005-1007
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local5(arg6, arg7, arg8) -- lines 1009-1015
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg7)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1009-1015
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg8, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local6(arg9) -- lines 1017-1020
+  local function SetCameraToUnit(unit) -- lines 1017-1020
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg9)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -81,7 +81,7 @@ do
   SetUnitPos(local1.HEROINE, -7.23, 1.0078, 6.22)
   SetUnitDir(local1.UNITHERO, 2)
   SetUnitDir(local1.HEROINE, 1)
-  local local7, local8, local9 = local2(local1.UNITHERO, local1.HEROINE)
+  local local7, local8, local9 = GetMidpoint(local1.UNITHERO, local1.HEROINE)
   SetCameraPos(local7, local8, local9 + -0.25)
   RegistTalkInfoL("<HEROINE>", "<HEROINE>", "<HEROINE>", local1.HEROINE)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", local1.UNITHERO)

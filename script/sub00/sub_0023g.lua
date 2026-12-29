@@ -5,18 +5,18 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1007-1011
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1007-1011
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1015-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1015-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   LoadMesData("s0023g.msg")
@@ -64,7 +64,7 @@ do
   SetMes(0)
   WaitTime(0.5)
   WaitTime(0.5)
-  local5(local1.BOSS, 15)
+  MoveCameraToUnit(local1.BOSS, 15)
   WaitMoveCamera()
   WaitTime(0.3)
   SetUnitMotion(local1.BOSS, 3)
@@ -84,7 +84,7 @@ do
   PlayBgm(27)
   SetFieldBgmNo(27)
   SetUnitDir(0, 3)
-  local5(0, 10)
+  MoveCameraToUnit(0, 10)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(1)
@@ -93,7 +93,7 @@ do
   SetUnitFixMotionFlag(0, false)
   SetMes(2)
   WaitTime(0.5)
-  local5(local1.BOSS, 90)
+  MoveCameraToUnit(local1.BOSS, 90)
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)

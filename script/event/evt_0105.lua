@@ -4,7 +4,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2() -- lines 1007-1069
+  local function PlacePartyNearHero() -- lines 1007-1069
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -52,48 +52,48 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1077-1089
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1077-1089
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local4(arg3, arg4) -- lines 1095-1125
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg3)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg4)
+  local function TurnToUnit(unit, target) -- lines 1095-1125
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg3, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg3, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg3, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg3, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
-  local function local5(arg5, arg6) -- lines 1131-1135
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg5)
-    MoveCamera(arg6, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1131-1135
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local6(arg7, arg8, arg9) -- lines 1139-1151
-    local1.a, local1.b, local1.c = GetUnitPos(arg7)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg8)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1139-1151
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg9, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local7(arg10) -- lines 1155-1161
+  local function SetCameraToUnit(unit) -- lines 1155-1161
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg10)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -128,7 +128,7 @@ do
   WaitFade()
   WaitTime(0.5)
   WaitTime(0.5)
-  local5(local1.UNITHERO, 60)
+  MoveCameraToUnit(local1.UNITHERO, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   CharCameraMode(local1.UNITHERO)
@@ -153,7 +153,7 @@ do
   PlayBgm(4, 0)
   SetBgmVolume(127, 120)
   WaitTime(1)
-  local7(local1.UNITHERO)
+  SetCameraToUnit(local1.UNITHERO)
   StartAutoEmotion(local1.UNITHERO, 36, 1, 70)
   PlaySe(55)
   SetMes(0)
@@ -181,7 +181,7 @@ do
   WaitTime(0.5)
   SetMes(1)
   WaitTime(0.5)
-  local5(local1.UNITHERO, 60)
+  MoveCameraToUnit(local1.UNITHERO, 60)
   WaitFrame(30)
   SetUnitDir(local1.UNITHERO, 0)
   WaitFrame(60)
@@ -198,7 +198,7 @@ do
   WaitTime(0.5)
   SetUnitDir(local1.UNITHERO, 1)
   WaitTime(0.5)
-  local6(local1.UNITHERO, local1.HEROINE, 30)
+  MoveCameraBetween(local1.UNITHERO, local1.HEROINE, 30)
   StartEmotion(local1.UNITHERO, 22)
   SetMes(3)
   WaitTime(0.5)
@@ -234,10 +234,10 @@ do
   MoveUnit(local1.UNITHERO, -0.15, 0, 0.6, true)
   MoveCamera(60, -0.08, 0, 0.3, true)
   WaitTime(0.7)
-  local4(local1.HEROINE, local1.UNITHERO)
+  TurnToUnit(local1.HEROINE, local1.UNITHERO)
   WaitMoveUnit(local1.UNITHERO)
   WaitTime(0.3)
-  local4(local1.UNITHERO, local1.HEROINE)
+  TurnToUnit(local1.UNITHERO, local1.HEROINE)
   WaitTime(0.5)
   SetMes(10)
   WaitTime(0.5)
@@ -268,7 +268,7 @@ do
   HideParty(2, false)
   local1.x, local1.y, local1.z = GetUnitPos(local1.UNITHERO)
   SetUnitPos(0, local1.x, local1.y, local1.z)
-  local2()
+  PlacePartyNearHero()
   SetUnitDir(0, 1)
   UnloadUnit(local1.HEROINE)
   UnloadUnit(local1.UNITHERO)

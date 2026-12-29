@@ -6,16 +6,16 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1009-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1009-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1027-1089
+  local function PlacePartyNearHero() -- lines 1027-1089
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -79,8 +79,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local7(arg3) -- lines 1145-1157
-    local1.NUM = arg3 - 1
+  local function ShowPersonMessage(number) -- lines 1145-1157
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -128,7 +128,7 @@ do
   SetMes(2)
   WaitTime(0.5)
   WaitTime(0.5)
-  local7(3)
+  ShowPersonMessage(3)
   StartAutoEmotion(0, 0, 1, 96, true)
   WaitTime(0.5)
   SetMesAsync(17)
@@ -192,7 +192,7 @@ do
   SetUnitFixMotionFlag(local1.PARTNER, false)
   SetMes(22)
   WaitTime(0.5)
-  local7(23)
+  ShowPersonMessage(23)
   Fadeout(true, false, 0, 60)
   WaitFade()
   SetUnitMotion(0, 1)
@@ -217,7 +217,7 @@ do
   OnGameFlag(4006)
   OnGameFlag(4007)
   UnloadMesData()
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

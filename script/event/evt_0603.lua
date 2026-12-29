@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 997-1019
+  local function JumpUnit(unit, height) -- lines 997-1019
     local1.t = {
       0.1,
       0.09,
@@ -27,27 +27,27 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1023-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1023-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local4(arg5, arg6, arg7) -- lines 1031-1043
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1031-1043
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg7, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   DispExtraCharacter(false)
@@ -108,7 +108,7 @@ do
   SetMes(27)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(28)
@@ -125,7 +125,7 @@ do
   SetMes(0)
   WaitTime(0.5)
   SetUnitDir(local1.SKOLL, 1)
-  local3(local1.SKOLL, 30)
+  MoveCameraToUnit(local1.SKOLL, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   StartAutoEmotion(local1.SKOLL, 1, 1)
@@ -133,17 +133,17 @@ do
   WaitTime(0.5)
   SetMes(26)
   WaitTime(0.5)
-  local3(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(1)
   WaitTime(0.5)
-  local3(local1.SKOLL, 20)
+  MoveCameraToUnit(local1.SKOLL, 20)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(2)
   WaitTime(0.5)
-  local4(0, local1.SKOLL, 60)
+  MoveCameraBetween(0, local1.SKOLL, 60)
   SetMes(3)
   WaitTime(0.5)
   SetMes(4)
@@ -154,7 +154,7 @@ do
   WaitTime(0.5)
   StartEmotion(local1.SKOLL, 10)
   SetUnitDir(local1.SKOLL, 2)
-  local3(local1.SKOLL, 90)
+  MoveCameraToUnit(local1.SKOLL, 90)
   WaitTime(0.5)
   SetMes(30)
   WaitTime(0.5)
@@ -168,21 +168,21 @@ do
   SetUnitDir(local1.SKOLL, 1)
   SetMes(6)
   WaitTime(0.5)
-  local4(0, local1.SKOLL, 30)
+  MoveCameraBetween(0, local1.SKOLL, 30)
   SetMes(7)
   WaitTime(0.5)
   WaitTime(0.2)
   SetMes(8)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(local1.SKOLL, 45)
+  MoveCameraToUnit(local1.SKOLL, 45)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitDir(local1.SKOLL, 3)
   SetMes(25)
   WaitTime(0.5)
   StartEmotion(local1.SKOLL, 10)
-  local4(0, local1.SKOLL, 60)
+  MoveCameraBetween(0, local1.SKOLL, 60)
   SetMes(9)
   WaitTime(0.5)
   StartEmotion(0, 5)
@@ -194,7 +194,7 @@ do
   WaitTime(0.5)
   EndEmotion(local1.SKOLL)
   SetUnitDir(local1.SKOLL, 1)
-  local3(local1.SKOLL, 30)
+  MoveCameraToUnit(local1.SKOLL, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   StartAutoEmotion(local1.SKOLL, 1, 1)
@@ -202,12 +202,12 @@ do
   SetMes(11)
   WaitTime(0.5)
   StartEmotion(local1.LICIRU, 22)
-  local3(local1.LICIRU, 20)
+  MoveCameraToUnit(local1.LICIRU, 20)
   SetEventMoveSpeedRate(local1.LICIRU, 0.3)
   SetMes(12)
   WaitTime(0.5)
   EndEmotion(local1.LICIRU)
-  local4(local1.SKOLL, 0, 45)
+  MoveCameraBetween(local1.SKOLL, 0, 45)
   WaitMoveCamera()
   WaitTime(0.1)
   StartEmotion(local1.SKOLL, 10)
@@ -222,13 +222,13 @@ do
   SetMes(14)
   WaitTime(0.5)
   EndEmotion(local1.RUCIFY)
-  local3(local1.SKOLL, 20)
+  MoveCameraToUnit(local1.SKOLL, 20)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitDir(local1.SKOLL, 1)
   SetMes(15)
   WaitTime(0.5)
-  local3(0, 60)
+  MoveCameraToUnit(0, 60)
   StartAutoEmotion(local1.RUCIFY, 5, 1.5)
   StartAutoEmotion(local1.LICIRU, 5, 1.5)
   PlaySe(55)
@@ -237,7 +237,7 @@ do
   WaitTime(0.5)
   SetMes(16)
   WaitTime(0.5)
-  local3(local1.SKOLL, 30)
+  MoveCameraToUnit(local1.SKOLL, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.2)
@@ -248,7 +248,7 @@ do
   SetUnitDir(local1.SKOLL, 1)
   SetMes(18)
   WaitTime(0.5)
-  local4(0, local1.SKOLL, 45)
+  MoveCameraBetween(0, local1.SKOLL, 45)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.2)
@@ -257,24 +257,24 @@ do
   WaitTime(0.2)
   SetMes(20)
   WaitTime(0.5)
-  local3(local1.LICIRU, 20)
+  MoveCameraToUnit(local1.LICIRU, 20)
   WaitMoveCamera()
   WaitTime(0.1)
   StartEmotion(local1.LICIRU, 5)
   SetMes(21)
   WaitTime(0.5)
   EndEmotion(local1.LICIRU)
-  local3(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(22)
   WaitTime(0.5)
-  local3(local1.SKOLL, 30)
+  MoveCameraToUnit(local1.SKOLL, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(23)
   WaitTime(0.5)
-  local4(0, local1.SKOLL, 60)
+  MoveCameraBetween(0, local1.SKOLL, 60)
   StartEmotion(local1.RUCIFY, 5)
   PlaySe(55)
   SetMes(24)

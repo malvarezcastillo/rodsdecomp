@@ -11,43 +11,43 @@ do
   PlayBgm(13)
   LoadMesData("s0098b.msg")
 
-  local function local5(arg1, arg2) -- lines 1023-1037
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1023-1037
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4) -- lines 1041-1071
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg3)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg4)
+  local function TurnToUnit(unit, target) -- lines 1041-1071
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg3, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg3, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg3, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg3, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
-  local function local7(arg5, arg6) -- lines 1075-1079
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg5)
-    MoveCamera(arg6, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1075-1079
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local8(arg7, arg8, arg9) -- lines 1083-1095
-    local1.a, local1.b, local1.c = GetUnitPos(arg7)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg8)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1083-1095
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg9, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   HideParty(1, true)
@@ -84,9 +84,9 @@ do
   RegistTalkInfoL("ヴィセルク ", "Viselc　", "Viselc　", local1.VISERUK)
   RegistTalkInfoL("<HEROINE>", "<HEROINE>", "<HEROINE>", local1.HEROINE)
   RegistTalkInfoL("青年", "Young Man　", "Young Man　", local1.BOY)
-  local6(0, local1.HEROINE)
+  TurnToUnit(0, local1.HEROINE)
   SetUnitDir(local1.VISERUK, 3)
-  local6(local1.HEROINE, 0)
+  TurnToUnit(local1.HEROINE, 0)
   SetUnitDir(local1.BOY, 3)
   StartEmotion(0, 22)
   StartEmotion(local1.HEROINE, 22)
@@ -104,7 +104,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(120, 1)
   EventCameraMode()
-  local8(0, local1.HEROINE, 1)
+  MoveCameraBetween(0, local1.HEROINE, 1)
   WaitTime(0.5)
   Fadein(true, false, 60)
   WaitFade()
@@ -114,7 +114,7 @@ do
   EndEmotion(0)
   EndEmotion(local1.HEROINE)
   WaitTime(0.8)
-  local6(0, local1.BOY)
+  TurnToUnit(0, local1.BOY)
   StartAutoEmotion(0, 1, 1)
   StartAutoEmotion(local1.HEROINE, 1, 1)
   PlaySe(54)
@@ -124,7 +124,7 @@ do
   ChangeCameraDist(130)
   SetUnitDir(local1.BOY, 0)
   SetUnitPos(local1.BOY, local2 + 0.25, local3, local4)
-  local8(0, local1.BOY, 2)
+  MoveCameraBetween(0, local1.BOY, 2)
   WaitMoveCamera()
   SetUnitDir(0, 6)
   WaitTime(1.5)
@@ -145,7 +145,7 @@ do
   WaitTime(0.5)
   SetMes(3)
   WaitTime(1)
-  local2, local3, local4 = local5(local1.VISERUK, local1.BOY)
+  local2, local3, local4 = GetMidpoint(local1.VISERUK, local1.BOY)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -168,7 +168,7 @@ do
   WaitTime(0.5)
   SetMes(11)
   WaitTime(0.5)
-  local2, local3, local4 = local5(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -189,13 +189,13 @@ do
   WaitTime(0.5)
   SetMes(17)
   WaitTime(0.5)
-  local6(0, local1.HEROINE)
+  TurnToUnit(0, local1.HEROINE)
   SetMes(18)
   WaitTime(0.5)
   OnGameFlag(1340)
   SetQuestID(98)
   SetQuestTown(5)
-  local6(0, local1.VISERUK)
+  TurnToUnit(0, local1.VISERUK)
   SetMes(19)
   WaitTime(0.5)
   SetMes(20)

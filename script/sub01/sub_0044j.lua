@@ -7,19 +7,19 @@ do
   local local2, local3, local4
   LoadMesData("s0044j.msg")
 
-  local function local5(arg1, arg2) -- lines 1013-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1013-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1031-1069
-    local1.BACK_X = arg4
-    local1.BACK_Z = arg5
-    local1.UNIT = arg3
+  local function PushBackUnit(unit, stepX, stepZ) -- lines 1031-1069
+    local1.BACK_X = stepX
+    local1.BACK_Z = stepZ
+    local1.UNIT = unit
     local1.COUNT = 0
     local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
     local1.cnt = 10
@@ -32,7 +32,7 @@ do
     end
   end
 
-  local function local7() -- lines 1073-1129
+  local function PlacePartyNearHero() -- lines 1073-1129
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -117,7 +117,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.HEROINE)
+  local2, local3, local4 = GetMidpoint(0, local1.HEROINE)
   SetCameraPos(local2, local3, local4 + -0.25)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -132,7 +132,7 @@ do
   WaitTime(0.5)
   SetMes(2)
   WaitTime(0.5)
-  local2, local3, local4 = local5(0, local1.HEROINE)
+  local2, local3, local4 = GetMidpoint(0, local1.HEROINE)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -151,7 +151,7 @@ do
   StartAutoEmotion(local1.HEROINE, 0, 1)
   PlaySe(41)
   WaitTime(0.2)
-  local2, local3, local4 = local5(local1.LICIRU, local1.BOSSa)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, local1.BOSSa)
   MoveCamera(20, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -159,7 +159,7 @@ do
   SetFieldBgmNo(27)
   SetMes(5)
   WaitTime(0.5)
-  local2, local3, local4 = local5(0, local1.HEROINE)
+  local2, local3, local4 = GetMidpoint(0, local1.HEROINE)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -181,7 +181,7 @@ do
   UnloadMesData()
   HideParty(1, false)
   HideParty(2, false)
-  local7()
+  PlacePartyNearHero()
   SetUnitMotion(0, 1)
   SetUnitFixMotionFlag(0, false)
   OffGameFlag(4000)

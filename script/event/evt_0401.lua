@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 1001-1057
+  local function PlacePartyNearHero() -- lines 1001-1057
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -46,25 +46,25 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1063-1093
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg1)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg2)
+  local function TurnToUnit(unit, target) -- lines 1063-1093
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg1, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg1, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg1, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg1, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
-  local function local4(arg3, arg4) -- lines 1097-1109
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function GetMidpoint(unit1, unit2) -- lines 1097-1109
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -254,7 +254,7 @@ do
   MoveUnit(0, -0.1, 0, 0.1, true)
   WaitMoveUnit(0)
   WaitTime(0.5)
-  local3(0, local1.RUCIFY)
+  TurnToUnit(0, local1.RUCIFY)
   WaitTime(0.5)
   StartAutoEmotion(0, 23, 1)
   PlaySe(53)
@@ -268,7 +268,7 @@ do
   SetMes(2)
   WaitMoveUnit(0)
   WaitTime(0.5)
-  local3(0, local1.RUCIFY)
+  TurnToUnit(0, local1.RUCIFY)
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
@@ -302,7 +302,7 @@ do
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
   CharCameraMode(0)
-  local2()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(local1.camera)
   WaitCameraDist()

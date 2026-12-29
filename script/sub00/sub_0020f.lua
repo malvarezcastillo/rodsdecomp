@@ -8,16 +8,16 @@ do
   PlayBgm(13)
   LoadMesData("s0020f.msg")
 
-  local function local5(arg1, arg2) -- lines 1019-1033
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1019-1033
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1039-1101
+  local function PlacePartyNearHero() -- lines 1039-1101
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -65,9 +65,9 @@ do
     end
   end
 
-  local function local7(arg3) -- lines 1107-1115
+  local function SetCameraToUnit(unit) -- lines 1107-1115
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -110,12 +110,12 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.OTTARU)
+  local2, local3, local4 = GetMidpoint(0, local1.OTTARU)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
   WaitFade()
-  local2, local3, local4 = local5(0, local1.OTTARU)
+  local2, local3, local4 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   StartAutoEmotion(local1.OTTARU, 0, 1)
@@ -138,8 +138,8 @@ do
   SetUnitDir(local1.VISERUK, 2)
   SetMes(2)
   WaitTime(0.5)
-  local7(local1.VISERUK)
-  local2, local3, local4 = local5(0, local1.OTTARU)
+  SetCameraToUnit(local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.OTTARU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   SetMes(3)
@@ -214,7 +214,7 @@ do
     Pass()
   end
   WaitTime(0.5)
-  local7(local1.VISERUK)
+  SetCameraToUnit(local1.VISERUK)
   local2, local3, local4 = GetUnitPos(0)
   MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
@@ -265,7 +265,7 @@ do
   CharCameraMode(0)
   ChangeMap(14, 5, 0)
   SetUnitPos(0, 8.993408, 0.0078, -0.108936)
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   ChangeScript("/script/event/fieldmap_in.lbn")

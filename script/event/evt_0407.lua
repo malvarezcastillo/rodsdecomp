@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 999-1055
+  local function PlacePartyNearHero() -- lines 999-1055
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -46,16 +46,16 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1059-1071
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1059-1071
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local4(arg3, arg4) -- lines 1075-1097
+  local function JumpUnit(unit, height) -- lines 1075-1097
     local1.t = {
       0.1,
       0.09,
@@ -81,10 +81,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -271,9 +271,9 @@ do
   WaitTime(1)
   StartEmotion(local1.LICIRU, 41, 60, false, -20)
   WaitTime(0.5)
-  local4(local1.SANDMAN2, 0.2)
+  JumpUnit(local1.SANDMAN2, 0.2)
   WaitTime(0.5)
-  local4(local1.SANDMAN2, 0.2)
+  JumpUnit(local1.SANDMAN2, 0.2)
   WaitTime(0.5)
   local1.x, local1.y, local1.z = GetUnitPos(local1.UNITHERO)
   MoveCamera(30, local1.x, local1.y, local1.z + -0.25 - 0.1)
@@ -317,7 +317,7 @@ do
   local1.dir = GetUnitDir(0)
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
-  local2()
+  PlacePartyNearHero()
   SetFieldBgmNo(27)
   CharCameraMode(0)
   ChangeCameraDist(local1.camera)

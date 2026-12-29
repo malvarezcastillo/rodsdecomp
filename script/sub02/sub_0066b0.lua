@@ -4,39 +4,39 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1003-1007
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1003-1007
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1011-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1011-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local7(arg6) -- lines 1027-1033
+  local function SetCameraToUnit(unit) -- lines 1027-1033
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local8(arg7, arg8) -- lines 1037-1067
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg7)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg8)
+  local function TurnToUnit(unit, target) -- lines 1037-1067
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg7, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg7, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg7, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg7, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -45,15 +45,15 @@ do
   local1.x, local1.y, local1.z = 0.8600000000000001, 0.0078, -0.32
   SetUnitPos(0, local1.x - 0.3, local1.y, local1.z + 0.3)
   SetUnitPos(local1.SOGUARD, local1.x, local1.y, local1.z)
-  local8(0, local1.SOGUARD)
-  local8(local1.SOGUARD, 0)
+  TurnToUnit(0, local1.SOGUARD)
+  TurnToUnit(local1.SOGUARD, 0)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
   RegistTalkInfoL("ソガード ", "Sogard　", "Sogard　", local1.SOGUARD)
   LoadMesData("s0066.msg")
   local1.camera = GetCameraDist()
   EventCameraMode()
   ChangeCameraDist(130)
-  local6(0, local1.SOGUARD, 1)
+  MoveCameraBetween(0, local1.SOGUARD, 1)
   Fadein(true, false, 60)
   WaitFade()
   if GetQuestID() ~= -1 and GetQuestID() ~= 66 then

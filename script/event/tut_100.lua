@@ -4,28 +4,28 @@ PartyOut(1)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 994-1000
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 994-1000
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1001-1016
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg3)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg4)
+  local function TurnToUnit(unit, target) -- lines 1001-1016
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg3, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg3, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg3, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg3, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -55,7 +55,7 @@ do
   HideParty(1, true)
   HideParty(2, true)
   EventCameraMode()
-  local local6, local7, local8 = local2(0, local4)
+  local local6, local7, local8 = GetMidpoint(0, local4)
   SetCameraPos(local6, local7, local8 + -0.25)
   Fadein(true, false, 60)
   WaitFade()
@@ -66,9 +66,9 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local3(0, local4)
+  TurnToUnit(0, local4)
   WaitTime(0.25)
-  local6, local7, local8 = local2(0, local4)
+  local6, local7, local8 = GetMidpoint(0, local4)
   MoveCamera(30, local6, local7, local8 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -82,12 +82,12 @@ do
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitAlpha(local5, 1, 1)
-  local3(0, local5)
+  TurnToUnit(0, local5)
   WaitTime(2)
   SetCursor(115, 100)
   WaitTime(2)
   SetCursor(-1)
-  local6, local7, local8 = local2(local5, 0)
+  local6, local7, local8 = GetMidpoint(local5, 0)
   MoveCamera(30, local6, local7, local8 + -0.25)
   ChangeCameraDist(136, 30)
   WaitMoveCamera()
@@ -97,9 +97,9 @@ do
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
-  local3(0, local4)
+  TurnToUnit(0, local4)
   WaitTime(0.25)
-  local6, local7, local8 = local2(0, local4)
+  local6, local7, local8 = GetMidpoint(0, local4)
   MoveCamera(20, local6, local7, local8 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -109,7 +109,7 @@ do
   MoveCamera(20, local6, local7, local8 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
-  local3(0, local5)
+  TurnToUnit(0, local5)
   WaitTime(0.5)
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)

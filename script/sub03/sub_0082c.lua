@@ -8,22 +8,22 @@ do
   PlayBgm(13)
   LoadMesData("s0082c.msg")
 
-  local function local5(arg1, arg2) -- lines 1017-1031
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1017-1031
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1035-1047
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1035-1047
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   DispExtraCharacter(false)
@@ -41,8 +41,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local7(arg6) -- lines 1099-1111
-    local1.NUM = arg6 - 1
+  local function ShowPersonMessage(number) -- lines 1099-1111
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -71,7 +71,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.MALONE)
+  local2, local3, local4 = GetMidpoint(0, local1.MALONE)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -112,20 +112,20 @@ do
   EndEmotion(0)
   SetMes(15)
   WaitTime(0.5)
-  local7(16)
+  ShowPersonMessage(16)
   SetMes(30)
   WaitTime(0.5)
   WaitTime(0.3)
   SetUnitDir(local1.MALONE, 2)
   SetMes(31)
   WaitTime(0.5)
-  local6(local1.MALONE, local1.G_MAS, 30)
+  MoveCameraBetween(local1.MALONE, local1.G_MAS, 30)
   WaitTime(0.3)
   SetMes(32)
   WaitTime(0.5)
   SetMes(33)
   WaitTime(0.5)
-  local6(local1.MALONE, 0, 30)
+  MoveCameraBetween(local1.MALONE, 0, 30)
   WaitTime(0.3)
   SetMes(34)
   WaitTime(0.5)
@@ -154,7 +154,7 @@ do
   WaitTime(0.5)
   SetMes(40)
   WaitTime(0.5)
-  local7(41)
+  ShowPersonMessage(41)
   SetMes(55)
   WaitTime(0.5)
   SetMes(56)
@@ -165,7 +165,7 @@ do
   WaitTime(0.5)
   SetMes(59)
   WaitTime(0.5)
-  local7(60)
+  ShowPersonMessage(60)
   if GetTrustLv(local1.PTR_NUM) ~= 4 then
     SetTrustLv(local1.PTR_NUM, 4)
     PlaySe(59, 127)

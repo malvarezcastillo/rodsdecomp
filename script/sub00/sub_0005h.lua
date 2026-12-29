@@ -9,21 +9,21 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1021-1025
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1021-1025
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1029-1041
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1029-1041
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local7() -- lines 1049-1111
+  local function PlacePartyNearHero() -- lines 1049-1111
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -108,7 +108,7 @@ do
   SetMes(0)
   WaitTime(0.5)
   WaitTime(0.5)
-  local6(0, local1.OYAKATA, 60)
+  MoveCameraBetween(0, local1.OYAKATA, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
@@ -139,13 +139,13 @@ do
   WaitFade()
   PlaySe(105)
   ChangeCameraDist(110, 1)
-  local5(local1.OYAKATA, 1)
+  MoveCameraToUnit(local1.OYAKATA, 1)
   ShakeCamera(30, 0.5)
   Fadein(true, false, 10)
   SetMes(5)
   WaitTime(0.5)
   ChangeCameraDist(130, 30)
-  local6(0, local1.OYAKATA, 30)
+  MoveCameraBetween(0, local1.OYAKATA, 30)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(6)
@@ -154,13 +154,13 @@ do
   WaitFade()
   PlaySe(105)
   ChangeCameraDist(110, 1)
-  local5(local1.OYAKATA, 1)
+  MoveCameraToUnit(local1.OYAKATA, 1)
   ShakeCamera(30, 0.5)
   Fadein(true, false, 10)
   SetMes(7)
   WaitTime(0.5)
   ChangeCameraDist(130, 45)
-  local6(0, local1.OYAKATA, 45)
+  MoveCameraBetween(0, local1.OYAKATA, 45)
   WaitMoveCamera()
   StartEmotion(0, 5)
   PlaySe(55)
@@ -173,16 +173,16 @@ do
   WaitTime(0.5)
   EndEmotion(local1.OYAKATA)
   EndEmotion(0)
-  local5(local1.OYAKATA, 20)
+  MoveCameraToUnit(local1.OYAKATA, 20)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(10)
   WaitTime(0.5)
-  local5(0, 15)
+  MoveCameraToUnit(0, 15)
   StartAutoEmotion(0, 0, 1, 96, true)
   SetMes(11)
   WaitTime(0.5)
-  local6(0, local1.OYAKATA, 60)
+  MoveCameraBetween(0, local1.OYAKATA, 60)
   StartEmotion(local1.OYAKATA, 22)
   SetMes(12)
   WaitTime(0.5)
@@ -214,7 +214,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local5(0, 60)
+  MoveCameraToUnit(0, 60)
   WaitMoveCamera()
   StartEmotion(local1.RUCIFY, 22)
   WaitTime(0.5)
@@ -244,7 +244,7 @@ do
   ChangeCameraDist(local1.camera, 1)
   WaitCameraDist()
   CharCameraMode(0)
-  local7()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

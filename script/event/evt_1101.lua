@@ -2,24 +2,24 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local4(arg6, arg7, arg8, arg9) -- lines 1007-1084
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg7)
-    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(arg8)
+  local function MoveCameraBetween3(unit1, unit2, unit3, duration) -- lines 1007-1084
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
+    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(unit3)
     if local1.a > local1.aa then
       if local1.a > local1.aaa then
         local1.ax1 = local1.a
@@ -89,16 +89,16 @@ do
     local1.a = (local1.ax1 + local1.ax2) / 2
     local1.b = (local1.by1 + local1.by2) / 2
     local1.c = (local1.cz1 + local1.cz2) / 2
-    MoveCamera(arg9, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5(arg10) -- lines 1085-1088
+  local function SetCameraToUnit(unit) -- lines 1085-1088
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg10)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6() -- lines 1090-1121
+  local function PlacePartyNearHero() -- lines 1090-1121
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -173,8 +173,8 @@ do
   SetUnitDir(local1.RUCIFY, 1)
   SetUnitDir(local1.LICIRU, 0)
   WaitMoveUnit(local1.VISERUK)
-  local5(local1.VISERUK)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
+  SetCameraToUnit(local1.VISERUK)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
   WaitMoveCamera()
   StartEmotion(local1.UNITHERO, 0, 96, true)
   StartEmotion(local1.RUCIFY, 0)
@@ -190,7 +190,7 @@ do
   WaitTime(0.5)
   SetMes(1)
   EndEmotion(local1.LICIRU)
-  local4(local1.RUCIFY, local1.LICIRU, local1.VISERUK, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.VISERUK, 30)
   WaitMoveCamera()
   SetUnitDir(local1.VISERUK, 3)
   WaitTime(0.3)
@@ -204,11 +204,11 @@ do
   EndEmotion(local1.VISERUK)
   WaitTime(0.5)
   SetMes(3)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(4)
-  local4(local1.RUCIFY, local1.LICIRU, local1.VISERUK, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.VISERUK, 30)
   StartEmotion(local1.VISERUK, 10)
   WaitTime(0.5)
   EndEmotion(local1.VISERUK)
@@ -224,7 +224,7 @@ do
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(5)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
   StartEmotion(local1.UNITHERO, 0, 96, true)
   StartEmotion(local1.RUCIFY, 0)
   StartEmotion(local1.LICIRU, 0)
@@ -243,11 +243,11 @@ do
   WaitTime(1.5)
   EndEmotion(local1.SUKIKYO)
   WaitTime(1)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(9)
-  local4(local1.RUCIFY, local1.LICIRU, local1.VISERUK, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.VISERUK, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(10)
@@ -267,7 +267,7 @@ do
   SetMes(14)
   WaitTime(0.5)
   SetMes(15)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
   StartEmotion(local1.RUCIFY, 10)
   WaitTime(1.5)
   EndEmotion(local1.RUCIFY)
@@ -289,7 +289,7 @@ do
   SetMes(49)
   EndEmotion(local1.SUKIKYO)
   WaitTime(0.5)
-  local4(local1.VISERUK, local1.LICIRU, local1.RUCIFY, 30)
+  MoveCameraBetween3(local1.VISERUK, local1.LICIRU, local1.RUCIFY, 30)
   SetUnitDir(local1.UNITHERO, 3)
   SetUnitDir(local1.RUCIFY, 2)
   SetUnitDir(local1.LICIRU, 3)
@@ -317,14 +317,14 @@ do
   SetMes(23)
   WaitTime(0.5)
   SetMes(24)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 30)
   WaitMoveCamera()
   StartEmotion(local1.UNITHERO, 10)
   WaitTime(1.5)
   EndEmotion(local1.UNITHERO)
   WaitTime(0.5)
   SetMes(25)
-  local2(local1.SUKIKYO, 30)
+  MoveCameraToUnit(local1.SUKIKYO, 30)
   WaitMoveCamera()
   WaitTime(1)
   CharCameraMode(local1.SUKIKYO)
@@ -344,14 +344,14 @@ do
   StopBgm(120)
   WaitTime(0.5)
   SetMes(28)
-  local5(local1.SUKIKYO)
-  local2(local1.UNITHERO, 30)
+  SetCameraToUnit(local1.SUKIKYO)
+  MoveCameraToUnit(local1.UNITHERO, 30)
   WaitMoveCamera()
   CharCameraMode(local1.UNITHERO)
   MoveUnit(local1.UNITHERO, 0.05, 0, -0.25, true)
   WaitMoveUnit(local1.UNITHERO)
-  local5(local1.UNITHERO)
-  local3(local1.UNITHERO, local1.SUKIKYO, 30)
+  SetCameraToUnit(local1.UNITHERO)
+  MoveCameraBetween(local1.UNITHERO, local1.SUKIKYO, 30)
   WaitMoveCamera()
   PlayBgm(21, 0)
   SetBgmVolume(127, 180)
@@ -374,7 +374,7 @@ do
   SetMes(36)
   MoveUnit(local1.SUKIKYO, -0.05, 0, 0.15, true)
   WaitMoveUnit(local1.SUKIKYO)
-  local3(local1.UNITHERO, local1.SUKIKYO, 30)
+  MoveCameraBetween(local1.UNITHERO, local1.SUKIKYO, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(37)
@@ -411,7 +411,7 @@ do
   SetUnitMotion(local1.UNITHERO, 1)
   SetUnitFixMotionFlag(local1.UNITHERO, false)
   WaitTime(0.2)
-  local4(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 20)
+  MoveCameraBetween3(local1.RUCIFY, local1.LICIRU, local1.UNITHERO, 20)
   WaitMoveCamera()
   StartEmotion(local1.UNITHERO, 10)
   WaitTime(1.5)
@@ -473,7 +473,7 @@ do
   SetUnitPos(0, local1.x - 0.7, local1.y, local1.z + 0.7)
   SetUnitDir(0, 2)
   OnGameFlag(335)
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

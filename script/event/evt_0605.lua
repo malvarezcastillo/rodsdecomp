@@ -2,7 +2,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1003-1059
+  local function PlacePartyNearHero() -- lines 1003-1059
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -47,16 +47,16 @@ do
     end
   end
 
-  local function local6(arg1, arg2) -- lines 1065-1077
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1065-1077
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
     return local1.a, local1.b, local1.c
   end
 
-  local function local7(arg3, arg4) -- lines 1081-1103
+  local function JumpUnit(unit, height) -- lines 1081-1103
     local1.t = {
       0.1,
       0.09,
@@ -82,10 +82,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.x, local1.y, local1.z = GetUnitOffset(arg3)
+    local1.x, local1.y, local1.z = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.x, local1.y + local1.py, local1.z)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.x, local1.y + local1.py, local1.z)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -175,15 +175,15 @@ do
   PlayBgm(15)
   StartAutoEmotion(local1.PEKO, 15, 5)
   WaitTime(0.5)
-  local7(local1.ZAKO1, 0.5)
+  JumpUnit(local1.ZAKO1, 0.5)
   PlaySe(89)
   local8(local1.PEKO, local1.ZAKO1)
   WaitTime(0.5)
-  local7(local1.ZAKO2, 0.5)
+  JumpUnit(local1.ZAKO2, 0.5)
   PlaySe(89)
   local8(local1.PEKO, local1.ZAKO2)
   WaitTime(0.5)
-  local7(local1.ZAKO4, 0.5)
+  JumpUnit(local1.ZAKO4, 0.5)
   PlaySe(89)
   local8(local1.PEKO, local1.ZAKO4)
   WaitTime(2)
@@ -265,13 +265,13 @@ do
   WaitTime(0.5)
   StartAutoEmotion(local1.ZAKO1, 7, 1, 110)
   PlaySe(41)
-  local7(local1.ZAKO1, 0.5)
+  JumpUnit(local1.ZAKO1, 0.5)
   StartAutoEmotion(local1.ZAKO2, 7, 1, 110)
   PlaySe(41)
-  local7(local1.ZAKO2, 0.5)
+  JumpUnit(local1.ZAKO2, 0.5)
   StartAutoEmotion(local1.ZAKO4, 7, 1, 110)
   PlaySe(41)
-  local7(local1.ZAKO4, 0.5)
+  JumpUnit(local1.ZAKO4, 0.5)
   WaitTime(1.5)
   local2, local3, local4 = GetUnitPos(local1.ZAKO3)
   MoveCamera(20, local2, local3, local4 + -0.25)
@@ -289,7 +289,7 @@ do
   SetMes(1)
   WaitTime(0.5)
   EndEmotion(local1.LICIRU)
-  local2, local3, local4 = local6(0, local1.RUCIFY)
+  local2, local3, local4 = GetMidpoint(0, local1.RUCIFY)
   MoveCamera(20, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -313,7 +313,7 @@ do
   UnloadMesData()
   SetFieldBgmNo(15)
   SetUnitDir(0, 4)
-  local5()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(local1.camera, 1)
   WaitCameraDist()

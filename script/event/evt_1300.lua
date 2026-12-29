@@ -1,23 +1,23 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 993-995
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 993-995
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 997-1003
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 997-1003
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1005-1008
+  local function SetCameraToUnit(unit) -- lines 1005-1008
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -46,7 +46,7 @@ do
   RegistTalkInfoL("研究員", "Researcher　", "Researcher　", local1.GAILS)
   RegistTalkInfoL("ゲイルズ", "Gales　", "Gales　", local1.GAILS)
   SetUnitAlpha(local1.UNITHERO, 0.5, 0.016666666666666666)
-  local3(local1.FA, local1.GAILS, 1)
+  MoveCameraBetween(local1.FA, local1.GAILS, 1)
   WaitMoveCamera()
   Fadein(true, false, 60)
   WaitFade()
@@ -76,14 +76,14 @@ do
   WaitTime(0.5)
   SetMes(16)
   WaitTime(0.5)
-  local2(local1.UNITHERO, 60)
+  MoveCameraToUnit(local1.UNITHERO, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
   SetMes(17)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(local1.FA, local1.GAILS, 100)
+  MoveCameraBetween(local1.FA, local1.GAILS, 100)
   WaitFrame(50)
   SetMes(18)
   WaitTime(0.5)
@@ -104,7 +104,7 @@ do
   MoveUnit(local1.GAILS, -0.15, 0, 0.15, true)
   SetMes(21)
   WaitTime(0.5)
-  local3(local1.FA, local1.GAILS, 30)
+  MoveCameraBetween(local1.FA, local1.GAILS, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(22)
@@ -113,12 +113,12 @@ do
   WaitTime(0.5)
   SetMes(23)
   WaitTime(0.5)
-  local2(local1.FA, 20)
+  MoveCameraToUnit(local1.FA, 20)
   WaitMoveCamera()
   WaitTime(0.2)
   SetMes(24)
   WaitTime(0.5)
-  local2(local1.GAILS, 50)
+  MoveCameraToUnit(local1.GAILS, 50)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
@@ -127,7 +127,7 @@ do
   SetMes(25)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(local1.FA, local1.GAILS, 100)
+  MoveCameraBetween(local1.FA, local1.GAILS, 100)
   WaitFrame(50)
   SetMes(26)
   WaitTime(0.5)
@@ -136,7 +136,7 @@ do
   SetMes(27)
   WaitTime(0.5)
   WaitTime(0.5)
-  local2(local1.UNITHERO, 60)
+  MoveCameraToUnit(local1.UNITHERO, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(28)
@@ -221,7 +221,7 @@ do
     WaitFrame(1)
     local1.cnt = local1.cnt - 1
   end
-  local4(local1.HEROINE)
+  SetCameraToUnit(local1.HEROINE)
   ChangeCameraDist(130, 200)
   local1.cnt = 200
   while local1.cnt > 0 do
@@ -302,7 +302,7 @@ do
   SetMes(36)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(local1.rusifi, local1.LICIRU, 60)
+  MoveCameraBetween(local1.rusifi, local1.LICIRU, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
@@ -318,7 +318,7 @@ do
   WaitTime(0.5)
   EndEmotion(local1.LICIRU)
   WaitTime(0.5)
-  local3(local1.UNITHERO, local1.HEROINE, 120)
+  MoveCameraBetween(local1.UNITHERO, local1.HEROINE, 120)
   WaitFrame(60)
   local1.x, local1.y, local1.z = GetUnitPos(local1.HEROINE)
   SetEventMoveSpeedRate(local1.rusifi, 0.5)

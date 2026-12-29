@@ -5,7 +5,7 @@ DeleteAllEnemy()
 do
   local local1 = {}
 
-  local function local2() -- lines 1005-1067
+  local function PlacePartyNearHero() -- lines 1005-1067
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -130,7 +130,7 @@ do
   UnloadUnit(local1.VISERUK)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)

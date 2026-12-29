@@ -2,37 +2,37 @@ OnGameFlag(1949)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6, arg7, arg8, arg9, arg10) -- lines 1007-1029
-    if arg10 == true then
-      SetUnitMotion(arg6, 0)
-      SetUnitFixMotionFlag(arg6, false)
+  local function MoveUnitBy(unit, distanceX, distanceZ, frames, changeMotion) -- lines 1007-1029
+    if changeMotion == true then
+      SetUnitMotion(unit, 0)
+      SetUnitFixMotionFlag(unit, false)
     end
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
-    local1.cnt = arg9
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    local1.cnt = frames
     while local1.cnt > 0 do
-      local1.a = local1.a + arg7 / arg9
-      local1.c = local1.c + arg8 / arg9
-      SetUnitPos(arg6, local1.a, local1.b, local1.c)
+      local1.a = local1.a + distanceX / frames
+      local1.c = local1.c + distanceZ / frames
+      SetUnitPos(unit, local1.a, local1.b, local1.c)
       WaitFrame(1)
       local1.cnt = local1.cnt - 1
     end
-    if arg10 == true then
-      SetUnitMotion(arg6, 1)
-      SetUnitFixMotionFlag(arg6, false)
+    if changeMotion == true then
+      SetUnitMotion(unit, 1)
+      SetUnitFixMotionFlag(unit, false)
     end
   end
 
@@ -95,12 +95,12 @@ do
   MoveCamera(90, local1.x + 0.15, local1.y, local1.z + -0.25 + 0.2)
   ChangeCameraDist(130, 90)
   SetEventMoveSpeedRate(local1.HEROINE, 0)
-  local4(local1.HEROINE, 0.07, 0.07, 45, true)
+  MoveUnitBy(local1.HEROINE, 0.07, 0.07, 45, true)
   SetMes(46)
   WaitTime(0.5)
   WaitCameraDist()
   WaitTime(0.5)
-  local2(local1.SUC, 60)
+  MoveCameraToUnit(local1.SUC, 60)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitMotion(local1.SUC, 7)
@@ -120,7 +120,7 @@ do
   local1.HEROINE = LoadUnit(1, 22, 1)
   SetUnitPos(local1.HEROINE, local1.x, local1.y, local1.z)
   SetUnitDir(local1.HEROINE, 2)
-  local2(local1.HEROINE, 1)
+  MoveCameraToUnit(local1.HEROINE, 1)
   CreateEffect(local1.x, local1.y, local1.z, 2, 128, false, 1.5)
   PlaySe(4)
   ChangeCameraDist(115, 1)

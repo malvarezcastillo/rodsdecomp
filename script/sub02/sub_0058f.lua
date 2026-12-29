@@ -2,7 +2,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1001-1057
+  local function PlacePartyNearHero() -- lines 1001-1057
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -47,19 +47,19 @@ do
     end
   end
 
-  local function local6(arg1, arg2) -- lines 1063-1093
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg1)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg2)
+  local function TurnToUnit(unit, target) -- lines 1063-1093
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg1, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg1, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg1, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg1, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -176,7 +176,7 @@ do
   local1.dir = GetUnitDir(0)
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
-  local5()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(camera)
   Fadein(true, true, 60)

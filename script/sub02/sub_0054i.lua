@@ -2,7 +2,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1001-1063
+  local function PlacePartyNearHero() -- lines 1001-1063
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -72,9 +72,9 @@ do
   SetUnitDir(local1.VISERUK, 0)
   RegistTalkInfoL("ヴィセルク ", "Viselc　", "Viselc　", local1.VISERUK)
 
-  local function local6(arg1, arg2) -- lines 1125-1139
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1125-1139
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -84,7 +84,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(110)
   EventCameraMode()
-  local2, local3, local4 = local6(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -162,7 +162,7 @@ do
   if SearchUnitID(20, 58) ~= -1 then
     SetUnitDisp(SearchUnitID(20, 58), true)
   end
-  local5()
+  PlacePartyNearHero()
   UnloadUnit(local1.VISERUK)
   UnloadMesData()
   Fadein(true, true, 60)

@@ -3,7 +3,7 @@ DeleteAllEnemy()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-1006
+  local function JumpUnit(unit, height) -- lines 995-1006
     local1.t = {
       0.1,
       0.09,
@@ -29,30 +29,30 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1008-1010
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1008-1010
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local4(arg5, arg6, arg7) -- lines 1012-1018
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1012-1018
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg7, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1021-1052
+  local function PlacePartyNearHero() -- lines 1021-1052
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -184,12 +184,12 @@ do
   SetMes(1)
   WaitTime(0.5)
   StartAutoEmotion(0, 0, 1, 96, true)
-  local3(0, 20)
+  MoveCameraToUnit(0, 20)
   WaitMoveCamera()
   WaitTime(0.1)
   SetMes(2)
   WaitTime(0.5)
-  local4(0, local1.RUGERU, 30)
+  MoveCameraBetween(0, local1.RUGERU, 30)
   MoveUnit(local1.RUGERU, -0.11, 0, 0.11, true)
   WaitMoveUnit(local1.RUGERU)
   local1.x, local1.y, local1.z = GetUnitPos(local1.RUGERU)
@@ -197,7 +197,7 @@ do
   SetMes(3)
   WaitTime(0.5)
   WaitTime(0.5)
-  local3(0, 100)
+  MoveCameraToUnit(0, 100)
   StartEmotion(0, 10, 96, false)
   StartEmotion(local1.rusifi, 10, 96, false)
   StartEmotion(local1.NPC2, 10, 96, false)
@@ -212,17 +212,17 @@ do
   WaitTime(0.5)
   SetMes(4)
   WaitTime(0.5)
-  local3(local1.RUGERU, 20)
+  MoveCameraToUnit(local1.RUGERU, 20)
   WaitMoveCamera()
   WaitTime(0.1)
   StartEmotion(local1.OTTAL, 15, 96, false)
   StartEmotion(local1.RUGERU, 7, 96, true)
   WaitTime(0.5)
-  local2(local1.RUGERU, 0.5)
+  JumpUnit(local1.RUGERU, 0.5)
   SetMes(6)
   WaitTime(0.5)
   SetMesAsync(7)
-  local2(local1.OTTAL, 0.5)
+  JumpUnit(local1.OTTAL, 0.5)
   WaitMes()
   WaitTime(0.5)
   EndEmotion(local1.RUGERU)
@@ -235,7 +235,7 @@ do
   SetUnitDir(local1.HEROINE, 1)
   SetUnitDir(local1.rusifi, 3)
   WaitTime(0.5)
-  local4(local1.HEROINE, local1.rusifi, 100)
+  MoveCameraBetween(local1.HEROINE, local1.rusifi, 100)
   SetEventMoveSpeedRate(local1.VISERUK, 0.4)
   SetEventMoveSpeedRate(local1.NPC1, 0.4)
   SetEventMoveSpeedRate(local1.NPC2, 0.4)
@@ -278,7 +278,7 @@ do
   UnloadUnit(local1.RUGERU)
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   PartyIn(0, 0)
   CharCameraMode(0)
   SetMainQuestID(17)

@@ -4,16 +4,16 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1003-1017
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1003-1017
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1021-1083
+  local function PlacePartyNearHero() -- lines 1021-1083
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -61,9 +61,9 @@ do
     end
   end
 
-  local function local7(arg3, arg4) -- lines 1087-1091
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1087-1091
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   LoadMesData("s0084l.msg")
@@ -82,8 +82,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local8(arg5) -- lines 1147-1159
-    local1.NUM = arg5 - 1
+  local function ShowPersonMessage(number) -- lines 1147-1159
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -129,7 +129,7 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local8(1)
+  ShowPersonMessage(1)
   SetMes(15)
   WaitTime(0.5)
   StartAutoEmotion(0, 0, 1, 96, true)
@@ -137,13 +137,13 @@ do
   SetMes(16)
   WaitTime(0.5)
   WaitTime(0.2)
-  local7(local1.BOSSa, 30)
+  MoveCameraToUnit(local1.BOSSa, 30)
   WaitTime(0.5)
   PlayBgm(27)
   SetFieldBgmNo(27)
   SetMes(17)
   WaitTime(0.5)
-  local7(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitTime(0.5)
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)
@@ -152,15 +152,15 @@ do
   WaitTime(0.5)
   SetUnitMotion(local1.PARTNER, 2)
   SetUnitFixMotionFlag(local1.PARTNER, false)
-  local8(19)
+  ShowPersonMessage(19)
   WaitTime(0.5)
-  local7(local1.BOSSa, 30)
+  MoveCameraToUnit(local1.BOSSa, 30)
   WaitTime(0.5)
   StartAutoEmotion(local1.BOSSa, 0, 1, 96, true)
   SetMes(33)
   WaitTime(0.5)
   WaitTime(0.5)
-  local7(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitTime(0.5)
   MoveUnit(local1.BOSSa, -0.4, 0, 0.4, true)
   SetMes(34)
@@ -188,7 +188,7 @@ do
   WaitCameraDist()
   CharCameraMode(0)
   UnloadMesData()
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

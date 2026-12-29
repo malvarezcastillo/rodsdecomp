@@ -2,23 +2,23 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 1001-1005
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1001-1005
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1009-1021
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1009-1021
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local7(arg6) -- lines 1025-1031
+  local function SetCameraToUnit(unit) -- lines 1025-1031
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -69,7 +69,7 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local6(0, local1.NOMISUKE, 30)
+  MoveCameraBetween(0, local1.NOMISUKE, 30)
   SetMes(1)
   WaitTime(0.5)
   StartAutoEmotion(0, 0, 1, 96, true)
@@ -95,7 +95,7 @@ do
   WaitTime(0.5)
   SetUnitDir(0, 2)
   SetUnitDir(local1.RUCIFY, 0)
-  local6(0, local1.RUCIFY, 40)
+  MoveCameraBetween(0, local1.RUCIFY, 40)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(7)

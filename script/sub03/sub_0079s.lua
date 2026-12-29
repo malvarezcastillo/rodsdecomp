@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 999-1061
+  local function PlacePartyNearHero() -- lines 999-1061
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -51,23 +51,23 @@ do
 
   LoadMesData("s0079s.msg")
 
-  local function local3(arg1, arg2) -- lines 1075-1079
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1075-1079
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg3, arg4, arg5) -- lines 1083-1095
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1083-1095
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local5(arg6) -- lines 1099-1105
+  local function SetCameraToUnit(unit) -- lines 1099-1105
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -82,7 +82,7 @@ do
   SetUnitPos(local1.OTTAR, local1.x - 0.3, local1.y, local1.z + 0.3)
   SetUnitDir(0, 0)
   SetUnitDir(local1.OTTAR, 2)
-  local4(0, local1.OTTAR, 1)
+  MoveCameraBetween(0, local1.OTTAR, 1)
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
@@ -149,7 +149,7 @@ do
   CharCameraMode(0)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4000)

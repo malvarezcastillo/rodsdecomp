@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 997-1053
+  local function PlacePartyNearHero() -- lines 997-1053
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -46,7 +46,7 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1057-1079
+  local function JumpUnit(unit, height) -- lines 1057-1079
     local1.t = {
       0.1,
       0.09,
@@ -72,10 +72,10 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
@@ -140,7 +140,7 @@ do
   WaitMoveCamera()
   WaitTime(0.5)
   StartEmotion(local6, 0)
-  local3(local6, 0.4)
+  JumpUnit(local6, 0.4)
   WaitTime(0.3)
   EndEmotion(local6)
   SetMes(3)
@@ -208,7 +208,7 @@ do
   WaitMoveCamera()
   WaitTime(0.5)
   StartAutoEmotion(local6, 28, 1)
-  local3(local6, 0.3)
+  JumpUnit(local6, 0.3)
   WaitTime(0.5)
   SetMes(9)
   WaitTime(1.5)
@@ -225,7 +225,7 @@ do
   local1.dir = GetUnitDir(0)
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
-  local2()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(local4)
   OnGameFlag(14)

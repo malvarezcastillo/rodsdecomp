@@ -3,27 +3,27 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 996-998
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 996-998
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1000-1006
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1000-1006
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1008-1011
+  local function SetCameraToUnit(unit) -- lines 1008-1011
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local5() -- lines 1014-1045
+  local function PlacePartyNearHero() -- lines 1014-1045
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -99,7 +99,7 @@ do
   WaitUnitMotion(local1.BOSS)
   SetUnitFixMotionFlag(local1.BOSS, false)
   SetCameraPos(8, 0.0078, 2.05)
-  local2(local1.BOSS, 1)
+  MoveCameraToUnit(local1.BOSS, 1)
   WaitMoveCamera()
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)
@@ -129,7 +129,7 @@ do
   StartAutoEmotion(0, 0, 1)
   StartAutoEmotion(local1.rusifi, 0, 1)
   StartAutoEmotion(local1.LICIRU, 0, 1)
-  local2(0, 45)
+  MoveCameraToUnit(0, 45)
   WaitMoveCamera()
   WaitTime(0.5)
   WaitTime(0.5)
@@ -194,7 +194,7 @@ do
   OffGameFlag(4000)
   OffGameFlag(4006)
   OffGameFlag(4007)
-  local5()
+  PlacePartyNearHero()
   CharCameraMode(0)
   Fadein(true, true, 60)
   WaitFade()

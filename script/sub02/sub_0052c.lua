@@ -9,16 +9,16 @@ do
   CharCameraMode(0)
   LoadMesData("s0052c.msg")
 
-  local function local3(arg1, arg2) -- lines 1015-1029
-    local2.a, local2.b, local2.c = GetUnitPos(arg1)
-    local2.aa, local2.bb, local2.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1015-1029
+    local2.a, local2.b, local2.c = GetUnitPos(unit1)
+    local2.aa, local2.bb, local2.cc = GetUnitPos(unit2)
     local2.ra = (local2.a + local2.aa) / 2
     local2.rb = (local2.b + local2.bb) / 2
     local2.rc = (local2.c + local2.cc) / 2
     return local2.ra, local2.rb, local2.rc
   end
 
-  local function local4(arg3, arg4) -- lines 1031-1053
+  local function JumpUnit(unit, height) -- lines 1031-1053
     local2.t = {
       0.1,
       0.09,
@@ -44,10 +44,10 @@ do
     }
     local2.cnt = 1
     local2.py = 0
-    local2.jx, local2.jy, local2.jz = GetUnitOffset(arg3)
+    local2.jx, local2.jy, local2.jz = GetUnitOffset(unit)
     while local2.cnt < 22 do
-      local2.py = local2.py + local2.t[local2.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local2.jx, local2.jy + local2.py, local2.jz)
+      local2.py = local2.py + local2.t[local2.cnt] * 0.5 * height
+      SetUnitOffset(unit, local2.jx, local2.jy + local2.py, local2.jz)
       local2.cnt = local2.cnt + 1
       WaitFrame(1)
     end
@@ -75,7 +75,7 @@ do
   local2.camera = GetCameraDist()
   ChangeCameraDist(120)
   EventCameraMode()
-  x, y, z = local3(0, local2.MASTER)
+  x, y, z = GetMidpoint(0, local2.MASTER)
   SetCameraPos(x, y, z - 0.2)
   WaitTime(0.5)
   PlayBgm(5)
@@ -99,8 +99,8 @@ do
   SetUnitFixMotionFlag(local2.LICIRU, false)
   WaitTime(1)
   StartAutoEmotion(local2.LICIRU, 2, 2)
-  local4(local2.LICIRU, 0.5)
-  local4(local2.LICIRU, 0.5)
+  JumpUnit(local2.LICIRU, 0.5)
+  JumpUnit(local2.LICIRU, 0.5)
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)

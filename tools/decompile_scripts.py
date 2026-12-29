@@ -5,9 +5,9 @@ import sys
 import tempfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from functools import partial
+from functools import cache, partial
 from pathlib import Path
-from typing import NamedTuple
+from typing import Callable, NamedTuple
 
 from build_scripts import Function, compile_script, compress, read_chunk, write_chunk
 
@@ -441,6 +441,56 @@ def constants_right(source: bytes) -> bytes:
     return b"".join([*out, source[pos:]])
 
 
+def find_functions(lines: list[str]) -> list[tuple[int, int, str, list[str]]]:
+    """First line, line of the end, name and arguments of each function"""
+    result = []
+    for start, line in enumerate(lines):
+        if match := re.match(r"( *)(?:local )?function ([\w.]+)\((.*?)\)", line):
+            end = lines.index(f"{match[1]}end", start)
+            result.append((start, end, match[2], match[3].split(", ") if match[3] else []))
+    return result
+
+
+def normalize_function(lines: list[str], is_local: Callable[[str], bool]) -> str:
+    """Text of a function with its local names replaced by numbers"""
+    indent = len(lines[0]) - len(lines[0].lstrip())
+    header = re.sub(r"^(local )?|( -- lines .*)?$", "", lines[0][indent:])
+    names: dict[str, str] = {}
+    return re.sub(r"(?<![\w.])[A-Za-z_]\w*", lambda match: names.setdefault(match[0], f"<{len(names)}>") if is_local(match[0]) else match[0],
+                  "\n".join([header, *(line[indent:] for line in lines[1:])]))
+
+
+@cache
+def load_helpers() -> dict[str, tuple[str, list[str]]]:
+    lines = Path(__file__).with_name("script_helpers.lua").read_text("utf-8").split("\n")
+    helpers = {}
+    for start, end, name, args in find_functions(lines):
+        function = lines[start:end + 1]
+        local_names = {"vars", name, *args, *re.findall(r"\blocal (\w+)", "\n".join(function))}
+        helpers[normalize_function(function, local_names.__contains__)] = name, args
+    return helpers
+
+
+def name_helpers(source: bytes) -> bytes:
+    """Gives names to the helper functions that many scripts have a copy of, and to their arguments"""
+    text = source.decode("latin-1") # Keeps all bytes
+    lines = text.split("\n")
+    functions = find_functions(lines)
+    names = {}
+    used = Counter()
+    for start, end, name, args in functions:
+        helper = load_helpers().get(normalize_function(lines[start:end + 1], re.compile(r"(local|arg)\d+").fullmatch))
+        if not helper:
+            continue
+        # Only functions inside the same one need different names
+        parent = max((other for other, other_end, _, _ in functions if other < start and end < other_end), default=None)
+        used[parent, helper[0]] += 1
+        number = used[parent, helper[0]]
+        names[name] = helper[0] + (str(number) if number > 1 else "")
+        names |= zip(args, helper[1])
+    return re.sub(r"\b(local|arg)\d+\b", lambda match: names.get(match[0], match[0]), text).encode("latin-1")
+
+
 def add_lines(source: bytes, original: Function) -> bytes:
     """Writes the original lines of each function behind its header"""
     from build_scripts import lua_compiler
@@ -476,7 +526,7 @@ def decompile(unluac: Path, script_dir: Path, output_dir: Path, path: Path) -> s
 
         matches = False
         for candidate in (constants_right(source), source):
-            result = add_lines(candidate, read_chunk(data))
+            result = add_lines(name_helpers(candidate), read_chunk(data))
             if compress(compile_script(result)) == compressed:
                 matches = True
                 break

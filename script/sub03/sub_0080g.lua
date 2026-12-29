@@ -4,7 +4,7 @@ DeleteAllEnemy()
 do
   local local1 = {}
 
-  local function local2() -- lines 998-1029
+  local function PlacePartyNearHero() -- lines 998-1029
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -52,9 +52,9 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1031-1038
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1031-1038
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -83,7 +83,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(120)
   EventCameraMode()
-  local4, local5, local6 = local3(0, local1.BOSS)
+  local4, local5, local6 = GetMidpoint(0, local1.BOSS)
   SetCameraPos(local4, local5, local6 + -0.25)
   SetUnitAlpha(local1.BOSS, 0, 1)
   Fadein(true, false, 60)
@@ -120,7 +120,7 @@ do
   DispExtraCharacter(true)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera)
   WaitCameraDist()
   CharCameraMode(0)

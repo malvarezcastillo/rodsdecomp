@@ -1,7 +1,7 @@
 do
   local local1 = {}
 
-  local function local2() -- lines 996-1058
+  local function PlacePartyNearHero() -- lines 996-1058
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -109,7 +109,7 @@ do
   ClearTalkInfo()
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   ChangeCameraDist(local1.camera, 1)
   WaitCameraDist()
   CharCameraMode(0)

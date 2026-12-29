@@ -6,24 +6,24 @@ do
   PlayBgm(13)
   LoadMesData("s0033c.msg")
 
-  local function local5(arg1, arg2) -- lines 1013-1027
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1013-1027
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4) -- lines 1031-1055
+  local function SpinUnit(unit, direction) -- lines 1031-1055
     local local7 = 0
     while local7 < 4 do
-      arg4 = arg4 + 1
+      direction = direction + 1
       local7 = local7 + 1
-      if arg4 > 3 then
-        arg4 = 0
+      if direction > 3 then
+        direction = 0
       end
-      SetUnitDir(arg3, arg4)
+      SetUnitDir(unit, direction)
       WaitFrame(5)
     end
   end
@@ -49,7 +49,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.SONIA)
+  local2, local3, local4 = GetMidpoint(0, local1.SONIA)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -81,7 +81,7 @@ do
   WaitTime(0.5)
   SetMes(8)
   WaitTime(0.5)
-  local6(local1.PAPA, 1)
+  SpinUnit(local1.PAPA, 1)
   StartAutoEmotion(local1.PAPA, 17, 1)
   PlaySe(53)
   WaitTime(1)

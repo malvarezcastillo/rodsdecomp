@@ -5,21 +5,21 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2, arg3) -- lines 1009-1021
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1009-1021
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg3, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   LoadMesData("s0008c.msg")
 
-  local function local6(arg4, arg5, arg6) -- lines 1031-1069
-    local1.BACK_X = arg5
-    local1.BACK_Z = arg6
-    local1.UNIT = arg4
+  local function PushBackUnit(unit, stepX, stepZ) -- lines 1031-1069
+    local1.BACK_X = stepX
+    local1.BACK_Z = stepZ
+    local1.UNIT = unit
     local1.COUNT = 0
     local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
     local1.cnt = 10
@@ -54,7 +54,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local5(0, local1.LICIRU, 1)
+  MoveCameraBetween(0, local1.LICIRU, 1)
   WaitTime(0.5)
   Fadein(true, false, eFADEIN_BRACK, 60)
   PlayBgm(eBGM_ABANDONED_MINE)

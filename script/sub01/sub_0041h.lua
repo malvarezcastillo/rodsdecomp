@@ -6,7 +6,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1009-1071
+  local function PlacePartyNearHero() -- lines 1009-1071
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -90,7 +90,7 @@ do
   OnGameFlag(804)
   UnloadMesData()
   SetFieldBgmNo(5)
-  local5()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
   OffGameFlag(4004)

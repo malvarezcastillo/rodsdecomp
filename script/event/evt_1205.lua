@@ -13,9 +13,9 @@ do
   end
   DispExtraCharacter(false)
 
-  local function local2(arg1, arg2) -- lines 1012-1018
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1012-1018
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -68,7 +68,7 @@ do
   RegistTalkInfoL("<HEROINE>", "<HEROINE>", "<HEROINE>", local1.HEROINE)
   RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", local1.UNITHERO)
   EventCameraMode()
-  local local3, local4, local5 = local2(local1.UNITHERO, local1.HEROINE)
+  local local3, local4, local5 = GetMidpoint(local1.UNITHERO, local1.HEROINE)
   SetCameraPos(local3, local4, local5 + -0.25)
   SetEventMoveSpeedRate(local1.UNITHERO, 0.4)
   Set2DEffect(true, 0)

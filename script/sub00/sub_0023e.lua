@@ -8,22 +8,22 @@ do
   PlayBgm(13)
   LoadMesData("s0023e.msg")
 
-  local function local5(arg1, arg2) -- lines 1019-1033
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1019-1033
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1037-1049
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1037-1049
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.a = (local1.a + local1.aa) / 2
     local1.b = (local1.b + local1.bb) / 2
     local1.c = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.a, local1.b, local1.c + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   local1.UNITID = 87
@@ -43,7 +43,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.JIRO)
+  local2, local3, local4 = GetMidpoint(0, local1.JIRO)
   SetCameraPos(local2, local3, local4 - 0.4)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -68,7 +68,7 @@ do
   SetMes(5)
   WaitTime(0.5)
   WaitMoveUnit(0)
-  local6(0, local1.JIRO, 30)
+  MoveCameraBetween(0, local1.JIRO, 30)
   SetMes(6)
   WaitTime(0.5)
   SetMes(7)

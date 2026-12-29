@@ -1,16 +1,16 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 995-1007
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 995-1007
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1011-1033
+  local function JumpUnit(unit, height) -- lines 1011-1033
     local1.t = {
       0.1,
       0.09,
@@ -36,28 +36,28 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local4(arg5, arg6) -- lines 1035-1065
-    local1.x1, local1.y1, local1.z1 = GetUnitPos(arg5)
-    local1.x2, local1.y2, local1.z2 = GetUnitPos(arg6)
+  local function TurnToUnit(unit, target) -- lines 1035-1065
+    local1.x1, local1.y1, local1.z1 = GetUnitPos(unit)
+    local1.x2, local1.y2, local1.z2 = GetUnitPos(target)
     if local1.z1 <= local1.z2 then
       if local1.x1 <= local1.x2 then
-        SetUnitDir(arg5, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg5, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local1.x1 <= local1.x2 then
-      SetUnitDir(arg5, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg5, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -200,19 +200,19 @@ do
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
-  local local5, local6, local7 = local2(local1.UNITHERO, local1.HIROINE)
+  local local5, local6, local7 = GetMidpoint(local1.UNITHERO, local1.HIROINE)
   MoveCamera(20, local5, local6, local7 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(1)
   WaitTime(0.5)
-  local5, local6, local7 = local2(local1.NPC, local1.LICIRU)
+  local5, local6, local7 = GetMidpoint(local1.NPC, local1.LICIRU)
   MoveCamera(20, local5, local6, local7 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(2)
   WaitTime(0.5)
-  local5, local6, local7 = local2(local1.UNITHERO, local1.NPC)
+  local5, local6, local7 = GetMidpoint(local1.UNITHERO, local1.NPC)
   MoveCamera(20, local5, local6, local7 + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -287,11 +287,11 @@ do
   SetEventMoveSpeedRate(local1.RUCIFY, 0.5)
   MoveUnit(local1.UNITHERO, 0.4, 0, 0.6, true)
   WaitTime(0.5)
-  local4(local1.LICIRU, local1.UNITHERO)
-  local4(local1.RUCIFY, local1.UNITHERO)
+  TurnToUnit(local1.LICIRU, local1.UNITHERO)
+  TurnToUnit(local1.RUCIFY, local1.UNITHERO)
   WaitTime(0.5)
-  local4(local1.LICIRU, local1.UNITHERO)
-  local4(local1.RUCIFY, local1.UNITHERO)
+  TurnToUnit(local1.LICIRU, local1.UNITHERO)
+  TurnToUnit(local1.RUCIFY, local1.UNITHERO)
   WaitMoveUnit(local1.UNITHERO)
   ClearMes()
   SetUnitAlpha(local1.UNITHERO, 0, 0.5)
@@ -308,7 +308,7 @@ do
   WaitTime(0.5)
   SetUnitPos(local1.LICIRU, 10.07, 0.0078, 0.81)
   WaitTime(0.5)
-  local4(local1.RUCIFY, local1.HIROINE)
+  TurnToUnit(local1.RUCIFY, local1.HIROINE)
   WaitTime(1)
   MoveUnit(local1.RUCIFY, 0.3, 0, 0.3, true)
   WaitMoveUnit(local1.RUCIFY)

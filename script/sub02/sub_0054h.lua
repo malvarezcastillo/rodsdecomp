@@ -5,7 +5,7 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5() -- lines 1011-1073
+  local function PlacePartyNearHero() -- lines 1011-1073
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -53,22 +53,22 @@ do
     end
   end
 
-  local function local6(arg1, arg2) -- lines 1079-1093
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1079-1093
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local7(arg3, arg4, arg5) -- lines 1097-1109
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1097-1109
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   LoadMesData("s0054h.msg")
@@ -109,7 +109,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(110)
   EventCameraMode()
-  local2, local3, local4 = local6(0, local1.VISERUK)
+  local2, local3, local4 = GetMidpoint(0, local1.VISERUK)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 30)
@@ -159,7 +159,7 @@ do
   SetMes(8)
   WaitTime(0.5)
   SetMes(9)
-  local7(local9, 0, 40)
+  MoveCameraBetween(local9, 0, 40)
   SetBgmVolume(0, 120)
   WaitTime(0.5)
   SetUnitDisp(local8, true)
@@ -191,7 +191,7 @@ do
   end
   HideParty(1, false)
   HideParty(2, false)
-  local5()
+  PlacePartyNearHero()
   UnloadMesData()
   Fadein(true, true, 30)
   WaitFade()

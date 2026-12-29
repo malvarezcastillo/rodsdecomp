@@ -5,7 +5,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1005-1061
+  local function PlacePartyNearHero() -- lines 1005-1061
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -52,9 +52,9 @@ do
 
   local local3, local4, local5
 
-  local function local6(arg1, arg2) -- lines 1071-1085
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1071-1085
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -100,7 +100,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(110)
   EventCameraMode()
-  local3, local4, local5 = local6(0, local1.RUCIFY)
+  local3, local4, local5 = GetMidpoint(0, local1.RUCIFY)
   SetCameraPos(local3, local4, local5 + -0.25)
   Fadein(true, false, 60)
   WaitFade()
@@ -138,7 +138,7 @@ do
   UnloadUnit(local1.RUCIFY)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   OffGameFlag(4000)
   ChangeCameraDist(local1.camera)
   WaitCameraDist()

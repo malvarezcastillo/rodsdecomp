@@ -2,32 +2,32 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 997-1009
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 997-1009
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1013-1017
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1013-1017
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg5, arg6, arg7) -- lines 1021-1033
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1021-1033
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg7, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local5(arg8) -- lines 1037-1043
+  local function SetCameraToUnit(unit) -- lines 1037-1043
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg8)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -72,9 +72,9 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   WaitTime(0.5)
-  local5(0)
+  SetCameraToUnit(0)
   ChangeCameraDist(130, 80)
-  local4(0, local6.HEROINE, 80)
+  MoveCameraBetween(0, local6.HEROINE, 80)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(0)
@@ -255,7 +255,7 @@ do
   SetMes(22)
   WaitTime(0.5)
   PlayBgm(3)
-  local4(0, local6.rusifi, 1)
+  MoveCameraBetween(0, local6.rusifi, 1)
   ChangeCameraDist(110, 1)
   Fadeout(true, false, 1, 1)
   WaitFade()
@@ -465,7 +465,7 @@ do
   SetMes(39)
   WaitTime(0.5)
   SetUnitDir(local6.HEROINE, 0)
-  local3(0, 30)
+  MoveCameraToUnit(0, 30)
   WaitMoveCamera()
   CharCameraMode(0)
   WaitTime(0.5)
@@ -473,7 +473,7 @@ do
   StartEmotion(0, 7)
   SetMes(40)
   WaitTime(0.5)
-  local5(0)
+  SetCameraToUnit(0)
   StartEmotion(local6.rusifi, 22)
   MoveCamera(30, 0, 0, -0.2, true)
   MoveUnit(local6.rusifi, 0.02, 0, 0.2, true)
@@ -497,8 +497,8 @@ do
   WaitTime(0.5)
   SetMes(42)
   WaitTime(0.5)
-  local5(0)
-  local4(0, local6.HEROINE, 30)
+  SetCameraToUnit(0)
+  MoveCameraBetween(0, local6.HEROINE, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetUnitMotion(local6.HEROINE, 6)

@@ -4,9 +4,9 @@ ChangeMap(1, 1, 0)
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 1009-1023
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1009-1023
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -29,7 +29,7 @@ do
   EventCameraMode()
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
-  local3, local4, local5 = local2(local1.VISERUK, local1.SHONIN)
+  local3, local4, local5 = GetMidpoint(local1.VISERUK, local1.SHONIN)
   SetCameraPos(local3 - 0.3, local4, local5 + -0.25 + 0.5)
   MoveCamera(120, local3, local4, local5 + -0.25)
   SetUnitDir(0, 2)
@@ -65,7 +65,7 @@ do
   SetUnitDir(local1.VISERUK, 1)
   WaitTime(0.5)
   WaitTime(2)
-  local3, local4, local5 = local2(0, local1.VISERUK)
+  local3, local4, local5 = GetMidpoint(0, local1.VISERUK)
   MoveCamera(90, local3, local4, local5 + -0.25)
   WaitTime(0.5)
   SetMes(100)

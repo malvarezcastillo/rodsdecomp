@@ -5,16 +5,16 @@ do
   local local1 = {}
   local local2, local3, local4
 
-  local function local5(arg1, arg2) -- lines 998-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 998-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6() -- lines 1007-1038
+  local function PlacePartyNearHero() -- lines 1007-1038
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -78,8 +78,8 @@ do
   local1.PERSON = GetPerson(local1.PTR_NUM) + 1
   local1.SEX = GetChrSex(local1.PTR_NUM)
 
-  local function local7(arg3) -- lines 1069-1075
-    local1.NUM = arg3 - 1
+  local function ShowPersonMessage(number) -- lines 1069-1075
+    local1.NUM = number - 1
     local1.PERSON_MES = local1.NUM + local1.PERSON + local1.SEX * 7
     SetMes(local1.PERSON_MES)
     WaitTime(0.5)
@@ -97,7 +97,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130, 1)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.PARTNER)
+  local2, local3, local4 = GetMidpoint(0, local1.PARTNER)
   SetCameraPos(local2, local3, local4 - 0.25)
   PlayBgm(5)
   SetFieldBgmNo(5)
@@ -133,7 +133,7 @@ do
   SetMes(1)
   WaitTime(0.5)
   SetUnitDir(local1.PARTNER, 3)
-  local7(2)
+  ShowPersonMessage(2)
   SetMes(16)
   WaitTime(0.5)
   WaitTime(0.2)
@@ -164,7 +164,7 @@ do
   OffGameFlag(4007)
   OnGameFlag(1785)
   UnloadMesData()
-  local6()
+  PlacePartyNearHero()
   Fadein(true, true, 60)
   WaitFade()
 end

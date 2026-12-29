@@ -2,12 +2,12 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 994-996
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 994-996
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4) -- lines 998-1009
+  local function JumpUnit(unit, height) -- lines 998-1009
     local1.t = {
       0.1,
       0.09,
@@ -33,19 +33,19 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg3)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local4(arg5, arg6, arg7, arg8) -- lines 1011-1088
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg6)
-    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(arg7)
+  local function MoveCameraBetween3(unit1, unit2, unit3, duration) -- lines 1011-1088
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
+    local1.aaa, local1.bbb, local1.ccc = GetUnitPos(unit3)
     if local1.a > local1.aa then
       if local1.a > local1.aaa then
         local1.ax1 = local1.a
@@ -115,16 +115,16 @@ do
     local1.a = (local1.ax1 + local1.ax2) / 2
     local1.b = (local1.by1 + local1.by2) / 2
     local1.c = (local1.cz1 + local1.cz2) / 2
-    MoveCamera(arg8, local1.a, local1.b, local1.c - 0.1 + -0.25)
+    MoveCamera(duration, local1.a, local1.b, local1.c - 0.1 + -0.25)
   end
 
-  local function local5(arg9) -- lines 1090-1093
+  local function SetCameraToUnit(unit) -- lines 1090-1093
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg9)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6() -- lines 1095-1126
+  local function PlacePartyNearHero() -- lines 1095-1126
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -198,7 +198,7 @@ do
   SetUnitDir(local1.LICIRU, 2)
   SetUnitDir(local1.LABOZAKO1, 0)
   LoadMesData("d0813.msg")
-  local5(local1.LABOZAKO1)
+  SetCameraToUnit(local1.LABOZAKO1)
   SetCameraPos(-9.2, 0.0078, -6)
   WaitTime(1)
   Fadein(true, false, 60)
@@ -210,11 +210,11 @@ do
   SetUnitMotion(local1.LABOZAKO1, 3)
   SetUnitFixMotionFlag(local1.LABOZAKO1, false)
   WaitTime(0.5)
-  local2(local1.LICIRU, 30)
+  MoveCameraToUnit(local1.LICIRU, 30)
   WaitMoveCamera()
   StartEmotion(local1.LICIRU, 0)
   WaitTime(0.5)
-  local3(local1.LICIRU, 0.5)
+  JumpUnit(local1.LICIRU, 0.5)
   EndEmotion(local1.LICIRU)
   WaitTime(0.2)
   SetMesAsync(0)
@@ -236,8 +236,8 @@ do
   WaitTime(0.2)
   WaitMes()
   EndEmotion(local1.LICIRU)
-  local5(local1.LICIRU)
-  local4(0, local1.VISERUK, local1.LICIRU, 30)
+  SetCameraToUnit(local1.LICIRU)
+  MoveCameraBetween3(0, local1.VISERUK, local1.LICIRU, 30)
   WaitMoveCamera()
   SetUnitMotion(0, 2)
   SetUnitFixMotionFlag(0, false)
@@ -258,7 +258,7 @@ do
   UnloadUnit(local1.LICIRU)
   HideParty(1, false)
   HideParty(2, false)
-  local6()
+  PlacePartyNearHero()
   CharCameraMode(0)
   DispExtraCharacter(true)
   ChangeCameraDist(GetWorkValue(0), 1)

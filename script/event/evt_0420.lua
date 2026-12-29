@@ -4,16 +4,16 @@ do
   StopBgm(120)
   local local2 = {}
 
-  local function local3(arg1, arg2) -- lines 1003-1015
-    local2.a, local2.b, local2.c = GetUnitPos(arg1)
-    local2.aa, local2.bb, local2.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1003-1015
+    local2.a, local2.b, local2.c = GetUnitPos(unit1)
+    local2.aa, local2.bb, local2.cc = GetUnitPos(unit2)
     local2.ra = (local2.a + local2.aa) / 2
     local2.rb = (local2.b + local2.bb) / 2
     local2.rc = (local2.c + local2.cc) / 2
     return local2.ra, local2.rb, local2.rc
   end
 
-  local function local4(arg3, arg4) -- lines 1019-1041
+  local function JumpUnit(unit, height) -- lines 1019-1041
     local2.t = {
       0.1,
       0.09,
@@ -39,28 +39,28 @@ do
     }
     local2.cnt = 1
     local2.py = 0
-    local2.jx, local2.jy, local2.jz = GetUnitOffset(arg3)
+    local2.jx, local2.jy, local2.jz = GetUnitOffset(unit)
     while local2.cnt < 22 do
-      local2.py = local2.py + local2.t[local2.cnt] * 0.5 * arg4
-      SetUnitOffset(arg3, local2.jx, local2.jy + local2.py, local2.jz)
+      local2.py = local2.py + local2.t[local2.cnt] * 0.5 * height
+      SetUnitOffset(unit, local2.jx, local2.jy + local2.py, local2.jz)
       local2.cnt = local2.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local5(arg5, arg6) -- lines 1043-1073
-    local2.x1, local2.y1, local2.z1 = GetUnitPos(arg5)
-    local2.x2, local2.y2, local2.z2 = GetUnitPos(arg6)
+  local function TurnToUnit(unit, target) -- lines 1043-1073
+    local2.x1, local2.y1, local2.z1 = GetUnitPos(unit)
+    local2.x2, local2.y2, local2.z2 = GetUnitPos(target)
     if local2.z1 <= local2.z2 then
       if local2.x1 <= local2.x2 then
-        SetUnitDir(arg5, 1)
+        SetUnitDir(unit, 1)
       else
-        SetUnitDir(arg5, 0)
+        SetUnitDir(unit, 0)
       end
     elseif local2.x1 <= local2.x2 then
-      SetUnitDir(arg5, 2)
+      SetUnitDir(unit, 2)
     else
-      SetUnitDir(arg5, 3)
+      SetUnitDir(unit, 3)
     end
   end
 
@@ -108,7 +108,7 @@ do
   StartAutoEmotion(0, 10, 1.5)
   PlaySe(55)
   WaitTime(2)
-  local5(0, local2.RUCIFY)
+  TurnToUnit(0, local2.RUCIFY)
   WaitTime(0.5)
   SetMes(0)
   WaitTime(0.5)
@@ -144,11 +144,11 @@ do
   WaitTime(0.2)
   MoveUnit(local2.RUCIFY, local2.x + 0.15, local2.y, local2.z - 0.15)
   WaitMoveUnit(local2.RUCIFY)
-  local5(local2.RUCIFY, local2.NPC)
+  TurnToUnit(local2.RUCIFY, local2.NPC)
   WaitTime(0.5)
   SetMes(3)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(local2.NPC, local2.RUCIFY)
+  local2.x, local2.y, local2.z = GetMidpoint(local2.NPC, local2.RUCIFY)
   MoveCamera(20, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -157,27 +157,27 @@ do
   MoveUnit(0, local2.x + 0.55, local2.y, local2.z - 0.1)
   MoveUnit(local2.HEROINE, local2.x + 0.55, local2.y, local2.z + 0.1)
   WaitTime(0.5)
-  local5(local2.NPC, local2.RUCIFY)
+  TurnToUnit(local2.NPC, local2.RUCIFY)
   WaitTime(0.5)
   StartAutoEmotion(local2.NPC, 0, 1)
   PlaySe(41)
-  local4(local2.NPC, 0.5)
+  JumpUnit(local2.NPC, 0.5)
   WaitTime(0.25)
   SetMes(5)
   local2.x, local2.y, local2.z = GetUnitPos(local2.RUCIFY)
   MoveUnit(0, local2.x + 0.17, local2.y, local2.z - 0.1)
   MoveUnit(local2.HEROINE, local2.x + 0.25, local2.y, local2.z + 0.15)
   WaitMoveUnit(0)
-  local5(0, local2.NPC)
+  TurnToUnit(0, local2.NPC)
   WaitTime(0.5)
   StartAutoEmotion(local2.NPC, 1, 1)
   PlaySe(54)
   WaitTime(0.5)
   SetMes(6)
   WaitTime(0.5)
-  local5(local2.RUCIFY, 0)
+  TurnToUnit(local2.RUCIFY, 0)
   WaitTime(0.5)
-  local5(local2.RUCIFY, local2.NPC)
+  TurnToUnit(local2.RUCIFY, local2.NPC)
   WaitTime(0.5)
   StartAutoEmotion(local2.RUCIFY, 29, 1)
   WaitTime(1.5)
@@ -185,23 +185,23 @@ do
   WaitTime(0.5)
   SetMes(8)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(0, local2.NPC)
+  local2.x, local2.y, local2.z = GetMidpoint(0, local2.NPC)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
   SetMes(9)
   WaitTime(0.5)
-  local5(0, local2.HEROINE)
+  TurnToUnit(0, local2.HEROINE)
   WaitTime(0.5)
   SetMes(10)
   WaitTime(0.5)
-  local5(0, local2.NPC)
+  TurnToUnit(0, local2.NPC)
   WaitTime(0.5)
   SetMes(11)
   WaitTime(0.5)
   SetMes(12)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(local2.RUCIFY, local2.NPC)
+  local2.x, local2.y, local2.z = GetMidpoint(local2.RUCIFY, local2.NPC)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -240,7 +240,7 @@ do
   WaitTime(0.5)
   SetMes(23)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(local2.RUCIFY, local2.NPC)
+  local2.x, local2.y, local2.z = GetMidpoint(local2.RUCIFY, local2.NPC)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -251,7 +251,7 @@ do
   WaitTime(0.5)
   SetMes(25)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(0, local2.NPC)
+  local2.x, local2.y, local2.z = GetMidpoint(0, local2.NPC)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -264,15 +264,15 @@ do
   WaitTime(0.5)
   SetMes(27)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(local2.RUCIFY, 0)
+  local2.x, local2.y, local2.z = GetMidpoint(local2.RUCIFY, 0)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
-  local5(local2.RUCIFY, 0)
+  TurnToUnit(local2.RUCIFY, 0)
   WaitTime(0.5)
   SetMes(28)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(0, 0)
+  local2.x, local2.y, local2.z = GetMidpoint(0, 0)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -280,16 +280,16 @@ do
   WaitTime(0.5)
   SetMes(29)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(0, local2.NPC)
+  local2.x, local2.y, local2.z = GetMidpoint(0, local2.NPC)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
-  local5(0, local2.NPC)
+  TurnToUnit(0, local2.NPC)
   WaitTime(0.5)
   SetMes(30)
   WaitTime(0.5)
-  local5(local2.NPC, 0)
-  local5(local2.RUCIFY, local2.NPC)
+  TurnToUnit(local2.NPC, 0)
+  TurnToUnit(local2.RUCIFY, local2.NPC)
   WaitTime(0.5)
   SetMes(31)
   WaitTime(0.5)
@@ -307,13 +307,13 @@ do
   WaitTime(0.5)
   SetMes(35)
   WaitTime(0.5)
-  local5(local2.RUCIFY, 0)
+  TurnToUnit(local2.RUCIFY, 0)
   WaitTime(0.5)
   StartAutoEmotion(local2.RUCIFY, 22, 2)
   WaitTime(0.5)
   SetMes(36)
   WaitTime(0.5)
-  local5(local2.RUCIFY, local2.NPC)
+  TurnToUnit(local2.RUCIFY, local2.NPC)
   local2.x, local2.y, local2.z = GetUnitPos(local2.NPC)
   MoveCamera(30, local2.x + 0.1, local2.y, local2.z + -0.25)
   WaitMoveCamera()
@@ -322,7 +322,7 @@ do
   WaitTime(0.5)
   SetMes(38)
   WaitTime(0.5)
-  local2.x, local2.y, local2.z = local3(local2.NPC, 0)
+  local2.x, local2.y, local2.z = GetMidpoint(local2.NPC, 0)
   MoveCamera(30, local2.x, local2.y, local2.z + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -339,7 +339,7 @@ do
   WaitTime(0.5)
   SetMes(42)
   WaitTime(0.5)
-  local5(local2.NPC, RUCIFY)
+  TurnToUnit(local2.NPC, RUCIFY)
   WaitTime(0.5)
   SetMes(43)
   WaitTime(1)

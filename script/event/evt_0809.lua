@@ -2,23 +2,23 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 995-997
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 995-997
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 999-1005
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local4(arg6) -- lines 1008-1011
+  local function SetCameraToUnit(unit) -- lines 1008-1011
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -50,7 +50,7 @@ do
   local1.EFF5 = CreateEffect(local5 - 0.6, local6, local7 - 0.4, 2, 2, false, 1)
   EventCameraMode()
   SetCameraPos(0.77, 0.5081, -10.4)
-  local3(local1.HIROINE, local1.ARUMA, 10)
+  MoveCameraBetween(local1.HIROINE, local1.ARUMA, 10)
   WaitMoveCamera()
   Fadein(true, false, 60)
   WaitFade()
@@ -73,7 +73,7 @@ do
   WaitTime(0.2)
   MoveUnit(local1.HIROINE, 2, 0, 0.9, true)
   WaitTime(0.5)
-  local2(local1.HIROINE, 30)
+  MoveCameraToUnit(local1.HIROINE, 30)
   WaitMoveCamera()
   WaitTime(1)
   PlaySe(42)

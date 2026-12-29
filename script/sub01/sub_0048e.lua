@@ -8,19 +8,19 @@ do
   PlayBgm(13)
   LoadMesData("s0048e.msg")
 
-  local function local5(arg1, arg2) -- lines 1017-1031
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1017-1031
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local6(arg3, arg4, arg5) -- lines 1035-1073
-    local1.BACK_X = arg4
-    local1.BACK_Z = arg5
-    local1.UNIT = arg3
+  local function PushBackUnit(unit, stepX, stepZ) -- lines 1035-1073
+    local1.BACK_X = stepX
+    local1.BACK_Z = stepZ
+    local1.UNIT = unit
     local1.COUNT = 0
     local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
     local1.cnt = 10
@@ -60,7 +60,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(0, local1.BAGELE)
+  local2, local3, local4 = GetMidpoint(0, local1.BAGELE)
   SetCameraPos(local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -109,12 +109,12 @@ do
   WaitTime(local1.WAIT_NORMAL)
   SetMes(5)
   WaitTime(0.5)
-  local6(local1.BAGELE, -0.003, 0.002)
+  PushBackUnit(local1.BAGELE, -0.003, 0.002)
   WaitTime(local1.WAIT_LONG)
   SetMes(6)
   WaitTime(0.5)
   WaitTime(WAIT_LONG)
-  local2, local3, local4 = local5(0, local1.BAGELE)
+  local2, local3, local4 = GetMidpoint(0, local1.BAGELE)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(WAIT_LONG)
@@ -192,7 +192,7 @@ do
     SetMes(18)
     WaitTime(0.5)
     WaitTime(local1.WAIT_TENGO)
-    local2, local3, local4 = local5(0, local1.BAGELE)
+    local2, local3, local4 = GetMidpoint(0, local1.BAGELE)
     MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
     WaitMoveCamera()
     WaitTime(local1.WAIT_TENGO)
@@ -212,7 +212,7 @@ do
     PlayBgm(13)
     WaitTime(0.5)
     WaitTime(local1.WAIT_TENGO)
-    local6(0, -0.003, 0.003)
+    PushBackUnit(0, -0.003, 0.003)
     WaitTime(0.2)
     SetMes(21)
     WaitTime(0.5)
@@ -224,14 +224,14 @@ do
     SetMes(22)
     WaitTime(0.5)
     WaitTime(local1.WAIT_TENGO)
-    local6(local1.BAGELE, -0.003, 0.003)
+    PushBackUnit(local1.BAGELE, -0.003, 0.003)
     WaitTime(local1.WAIT_TENGO)
     SetMes(23)
     WaitTime(0.5)
     WaitTime(local1.WAIT_TENGO)
-    local6(0, -0.002, 0.002)
+    PushBackUnit(0, -0.002, 0.002)
     WaitTime(0.2)
-    local6(0, -0.001, 0.01)
+    PushBackUnit(0, -0.001, 0.01)
     WaitTime(local1.WAIT_TENGO)
     StartEmotion(0, 15, local1.EMOON_NORMAL, true)
     WaitTime(local1.WAIT_LONG)
@@ -254,8 +254,8 @@ do
     WaitTime(local1.WAIT_LONG)
     SetUnitDir(local1.BAGELE, 2)
     WaitTime(local1.WAIT_LONG)
-    local6(local1.BAGELE, 0.002, -0.002)
-    local6(local1.BAGELE, 0.002, -0.002)
+    PushBackUnit(local1.BAGELE, 0.002, -0.002)
+    PushBackUnit(local1.BAGELE, 0.002, -0.002)
     WaitTime(0.2)
     StartEmotion(local1.BAGELE, 0, local1.EMOON_BAGELE, true)
     WaitTime(local1.WAIT_SHORT)

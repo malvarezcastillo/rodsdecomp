@@ -6,9 +6,9 @@ do
   local local2, local3, local4
   LoadMesData("s0067c.msg")
 
-  local function local5(arg1, arg2) -- lines 1019-1033
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 1019-1033
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
@@ -46,7 +46,7 @@ do
   local1.camera = GetCameraDist()
   ChangeCameraDist(130)
   EventCameraMode()
-  local2, local3, local4 = local5(local1.LICIRU, local1.G_MAS)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, local1.G_MAS)
   SetCameraPos(local2, local3, local4 - 0.2)
   WaitTime(0.5)
   Fadein(true, false, 60)
@@ -59,7 +59,7 @@ do
   SetMes(1)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(0, local1.LICIRU)
+  local2, local3, local4 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_SHORT)
@@ -69,7 +69,7 @@ do
   EndEmotion(local1.LICIRU)
   EndEmotion(0)
   WaitTime(1)
-  local2, local3, local4 = local5(local1.LICIRU, local1.G_MAS)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, local1.G_MAS)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)
@@ -81,7 +81,7 @@ do
   SetMes(2)
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
-  local2, local3, local4 = local5(0, local1.G_MAS)
+  local2, local3, local4 = GetMidpoint(0, local1.G_MAS)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_TENGO)
@@ -257,7 +257,7 @@ do
   WaitTime(0.5)
   WaitTime(local1.WAIT_TENGO)
   SetUnitDir(local1.LICIRU, 0)
-  local2, local3, local4 = local5(0, local1.LICIRU)
+  local2, local3, local4 = GetMidpoint(0, local1.LICIRU)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
   WaitTime(local1.WAIT_SHORT)
@@ -297,7 +297,7 @@ do
   SetMes(44)
   WaitTime(0.5)
   SetUnitDir(local1.LICIRU, 3)
-  local2, local3, local4 = local5(local1.LICIRU, local1.G_MAS)
+  local2, local3, local4 = GetMidpoint(local1.LICIRU, local1.G_MAS)
   MoveCamera(30, local2, local3, local4 + -0.25)
   WaitMoveCamera()
   WaitTime(0.2)

@@ -2,7 +2,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 1001-1023
+  local function JumpUnit(unit, height) -- lines 1001-1023
     local1.t = {
       0.1,
       0.09,
@@ -28,18 +28,18 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1027-1031
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a, local1.b, local1.c + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1027-1031
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
+    MoveCamera(duration, local1.a, local1.b, local1.c + -0.25)
   end
 
   local function local4(arg5, arg6, arg7) -- lines 1035-1047
@@ -127,13 +127,13 @@ do
     MoveCamera(arg11, local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local6(arg12) -- lines 1207-1213
+  local function SetCameraToUnit(unit) -- lines 1207-1213
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg12)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
-  local function local7() -- lines 1217-1279
+  local function PlacePartyNearHero() -- lines 1217-1279
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -232,7 +232,7 @@ do
   WaitMoveUnit(local1.LICIRU)
   WaitTime(0.5)
   SetMes(0)
-  local6(0)
+  SetCameraToUnit(0)
   local4(local1.HIROINE, local1.NPC, 30)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -533,7 +533,7 @@ do
   WaitTime(0.2)
   MoveUnit(local1.HIROINE, 2, 0, 0.9, true)
   WaitTime(0.5)
-  local3(local1.HIROINE, 30)
+  MoveCameraToUnit(local1.HIROINE, 30)
   WaitMoveCamera()
   DeleteEffect(local1.EFF2)
   DeleteEffect(local1.EFF3)
@@ -542,7 +542,7 @@ do
   WaitTime(1)
   UnloadUnit(local1.HIROINE)
   UnloadUnit(local1.NPC_BUKA1)
-  local3(local1.ARUMA, 30)
+  MoveCameraToUnit(local1.ARUMA, 30)
   WaitMoveCamera()
   SetUnitDir(local1.ARUMA, 0)
   WaitTime(0.5)
@@ -640,7 +640,7 @@ do
   local1.dir = GetUnitDir(0)
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
-  local7()
+  PlacePartyNearHero()
   CharCameraMode(0)
   ChangeCameraDist(local1.camera)
   Fadein(true, true, 60)

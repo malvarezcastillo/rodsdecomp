@@ -1,18 +1,18 @@
 do
   local local1 = {}
 
-  local function local2(arg1, arg2) -- lines 999-1011
-    local1.a, local1.b, local1.c = GetUnitPos(arg1)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+  local function GetMidpoint(unit1, unit2) -- lines 999-1011
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
     return local1.ra, local1.rb, local1.rc
   end
 
-  local function local3(arg3, arg4) -- lines 1015-1019
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1015-1019
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
   DispExtraCharacter(false)
@@ -67,7 +67,7 @@ do
   WaitTime(0.5)
   SetMes(62)
   WaitTime(0.5)
-  x, y, z = local2(0, local1.VISERUK)
+  x, y, z = GetMidpoint(0, local1.VISERUK)
   MoveCamera(30, x, y, z + -0.25)
   WaitMoveCamera()
   SetMes(63)
@@ -89,7 +89,7 @@ do
   WaitTime(1)
   SetMes(66)
   WaitTime(0.5)
-  x, y, z = local2(0, local1.SHONIN)
+  x, y, z = GetMidpoint(0, local1.SHONIN)
   MoveCamera(20, x, y, z + -0.25)
   WaitMoveCamera()
   WaitTime(0.5)
@@ -116,7 +116,7 @@ do
   WaitFade()
   PlaySe(105)
   ChangeCameraDist(110, 1)
-  local3(local1.OYAKATA, 1)
+  MoveCameraToUnit(local1.OYAKATA, 1)
   ShakeCamera(30, 0.5)
   Fadein(true, false, 10)
   SetMes(69)
@@ -133,7 +133,7 @@ do
   x, y, z = GetUnitPos(local1.OYAKATA)
   SetCameraPos(x, y, z + -0.25)
   EventCameraMode()
-  x, y, x = local2(local1.OYAKATA, 0)
+  x, y, x = GetMidpoint(local1.OYAKATA, 0)
   MoveCamera(30, x, y, z + -0.25, false)
   WaitMoveCamera()
   SetMes(71)
@@ -163,7 +163,7 @@ do
   WaitTime(1.5)
   SetMes(78)
   WaitTime(0.5)
-  x, y, z = local2(0, local1.SHONIN)
+  x, y, z = GetMidpoint(0, local1.SHONIN)
   MoveCamera(20, x, y + 0.04, z + -0.25)
   WaitMoveCamera()
   SetMes(79)

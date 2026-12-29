@@ -4,7 +4,7 @@ WaitFade()
 do
   local local1 = {}
 
-  local function local2() -- lines 1007-1069
+  local function PlacePartyNearHero() -- lines 1007-1069
     Pass()
     local1.PT1 = GetChrType(1)
     local1.PT2 = GetChrType(2)
@@ -52,23 +52,23 @@ do
     end
   end
 
-  local function local3(arg1, arg2) -- lines 1077-1081
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
-    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1077-1081
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg3, arg4, arg5) -- lines 1085-1097
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1085-1097
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
-  local function local5(arg6) -- lines 1101-1107
+  local function SetCameraToUnit(unit) -- lines 1101-1107
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -92,7 +92,7 @@ do
   SetUnitDir(local1.GIRL, 0)
   EventCameraMode()
   LoadMesData("s0062i.msg")
-  local4(0, local1.RUCIFY, 1)
+  MoveCameraBetween(0, local1.RUCIFY, 1)
   SetUnitMotion(0, 2)
   SetUnitMotion(local1.RUCIFY, 2)
   SetUnitFixMotionFlag(0, false)
@@ -115,7 +115,7 @@ do
   WaitTime(0.5)
   SetMes(1)
   WaitTime(0.5)
-  local4(0, local1.RUCIFY, 30)
+  MoveCameraBetween(0, local1.RUCIFY, 30)
   WaitMoveCamera()
   WaitTime(0.2)
   SetMes(2)
@@ -139,7 +139,7 @@ do
   WaitMoveUnit(0)
   SetUnitDir(0, 6)
   WaitTime(0.5)
-  local4(local1.GIRL, local1.RUCIFY, 30)
+  MoveCameraBetween(local1.GIRL, local1.RUCIFY, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(6)
@@ -174,7 +174,7 @@ do
   CharCameraMode(0)
   HideParty(1, false)
   HideParty(2, false)
-  local2()
+  PlacePartyNearHero()
   OffGameFlag(4004)
   OffGameFlag(4001)
   OffGameFlag(4000)

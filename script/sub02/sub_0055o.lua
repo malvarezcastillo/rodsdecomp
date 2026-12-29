@@ -12,13 +12,13 @@ do
     end
   end
 
-  local function local3(arg3, arg4, arg5) -- lines 1004-1010
-    local1.a, local1.b, local1.c = GetUnitPos(arg3)
-    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+  local function MoveCameraBetween(unit1, unit2, duration) -- lines 1004-1010
+    local1.a, local1.b, local1.c = GetUnitPos(unit1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(unit2)
     local1.ra = (local1.a + local1.aa) / 2
     local1.rb = (local1.b + local1.bb) / 2
     local1.rc = (local1.c + local1.cc) / 2
-    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+    MoveCamera(duration, local1.ra, local1.rb, local1.rc + -0.25)
   end
 
   ChangeCameraDist(110, 1)
@@ -55,7 +55,7 @@ do
   WaitTime(0.5)
   WaitTime(0.5)
   ChangeCameraDist(125, 110)
-  local3(local1.FA, local1.GAILS, 110)
+  MoveCameraBetween(local1.FA, local1.GAILS, 110)
   EndEmotion(local1.FA)
   WaitFrame(55)
   SetUnitDir(local1.FA, 2)
@@ -71,7 +71,7 @@ do
   SetMes(54)
   WaitTime(0.5)
   ChangeCameraDist(125, 30)
-  local3(local1.FA, local1.HEROINE, 30)
+  MoveCameraBetween(local1.FA, local1.HEROINE, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(55)

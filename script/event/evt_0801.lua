@@ -2,7 +2,7 @@ do
   local local1 = {}
   local1.x, local1.y, local1.z = 0
 
-  local function local2(arg1, arg2) -- lines 994-1005
+  local function JumpUnit(unit, height) -- lines 994-1005
     local1.t = {
       0.1,
       0.09,
@@ -28,23 +28,23 @@ do
     }
     local1.cnt = 1
     local1.py = 0
-    local1.jx, local1.jy, local1.jz = GetUnitOffset(arg1)
+    local1.jx, local1.jy, local1.jz = GetUnitOffset(unit)
     while local1.cnt < 22 do
-      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * arg2
-      SetUnitOffset(arg1, local1.jx, local1.jy + local1.py, local1.jz)
+      local1.py = local1.py + local1.t[local1.cnt] * 0.5 * height
+      SetUnitOffset(unit, local1.jx, local1.jy + local1.py, local1.jz)
       local1.cnt = local1.cnt + 1
       WaitFrame(1)
     end
   end
 
-  local function local3(arg3, arg4) -- lines 1007-1009
-    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg3)
-    MoveCamera(arg4, local1.a1, local1.b1, local1.c1 + -0.25)
+  local function MoveCameraToUnit(unit, duration) -- lines 1007-1009
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(unit)
+    MoveCamera(duration, local1.a1, local1.b1, local1.c1 + -0.25)
   end
 
-  local function local4(arg5) -- lines 1012-1015
+  local function SetCameraToUnit(unit) -- lines 1012-1015
     EventCameraMode()
-    local1.a, local1.b, local1.c = GetUnitPos(arg5)
+    local1.a, local1.b, local1.c = GetUnitPos(unit)
     SetCameraPos(local1.a, local1.b, local1.c + -0.25)
   end
 
@@ -65,24 +65,24 @@ do
   Fadein(true, false, 60)
   MoveUnit(local1.RUCIFY, 0, 0, -0.6, true)
   WaitFade()
-  local4(local1.RUCIFY)
+  SetCameraToUnit(local1.RUCIFY)
   WaitTime(0.2)
-  local3(local1.HEI1, 30)
+  MoveCameraToUnit(local1.HEI1, 30)
   WaitMoveCamera()
   StartAutoEmotion(local1.HEI1, 0, 1, 96, true)
   WaitTime(0.2)
   MoveUnit(local1.HEI1, -0.1, 0, 0.3, true)
   WaitTime(0.5)
   SetMes(0)
-  local3(local1.RUCIFY, 30)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(1)
-  local3(local1.HEI1, 30)
+  MoveCameraToUnit(local1.HEI1, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(2)
-  local3(local1.RUCIFY, 30)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   WaitMoveCamera()
   CharCameraMode(local1.RUCIFY)
   WaitTime(0.2)
@@ -98,10 +98,10 @@ do
   SetUnitMotion(local1.RUCIFY, 2)
   SetUnitFixMotionFlag(local1.RUCIFY, false)
   WaitTime(0.5)
-  local4(local1.RUCIFY)
+  SetCameraToUnit(local1.RUCIFY)
   WaitTime(0.5)
   SetMes(3)
-  local3(local1.HEI1, 30)
+  MoveCameraToUnit(local1.HEI1, 30)
   WaitMoveCamera()
   CharCameraMode(local1.HEI1)
   StartEmotion(local1.HEI1, 15)
@@ -123,12 +123,12 @@ do
   EndEmotion(local1.HEI1)
   WaitTime(0.5)
   SetMes(4)
-  local4(local1.HEI1)
-  local3(local1.RUCIFY, 30)
+  SetCameraToUnit(local1.HEI1)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   WaitMoveCamera()
   WaitTime(0.5)
   SetMes(5)
-  local3(local1.HEI1, 30)
+  MoveCameraToUnit(local1.HEI1, 30)
   WaitMoveCamera()
   CharCameraMode(local1.HEI1)
   StartAutoEmotion(local1.HEI1, 1, 1, 96, true)
@@ -142,7 +142,7 @@ do
   WaitTime(0.5)
   SetMes(7)
   Fadeout(true, false, 0, 10)
-  local4(local1.HEI1)
+  SetCameraToUnit(local1.HEI1)
   local1.HEI2 = LoadUnit(20, 48)
   local1.HEI3 = LoadUnit(20, 48)
   local1.HEI4 = LoadUnit(20, 48)
@@ -160,7 +160,7 @@ do
   WaitTime(0.3)
   SetUnitMotion(local1.RUCIFY, 1)
   SetUnitFixMotionFlag(local1.RUCIFY, false)
-  local4(local1.HEI2)
+  SetCameraToUnit(local1.HEI2)
   WaitTime(0.3)
   MoveCamera(30, -8, 0.3579, -4.5)
   WaitMoveCamera()
@@ -171,7 +171,7 @@ do
   WaitFade()
   MoveUnit(local1.HEI1, 0, 0, 0.25, true)
   WaitTime(1)
-  local3(local1.RUCIFY, 30)
+  MoveCameraToUnit(local1.RUCIFY, 30)
   WaitMoveCamera()
   CharCameraMode(local1.RUCIFY)
   WaitTime(0.5)
