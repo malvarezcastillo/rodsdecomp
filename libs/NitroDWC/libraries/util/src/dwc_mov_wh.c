@@ -584,11 +584,7 @@ static s16 func_ov062_021968a8(u16 mask) {
     return 0;
 }
 
-// Fake match: the original has the two conditional moves in this order.
-#pragma push
-#pragma opt_rebuildconditionals off
-
-BOOL func_ov062_02196990(void) {
+int func_ov062_02196990(void) {
     sWh->receiveSize = 0;
     sWh->sendSize = 0;
     sWh->unk_48 = 0;
@@ -598,13 +594,8 @@ BOOL func_ov062_02196990(void) {
     sWh->parent.userGameInfo = NULL;
     sWh->parent.userGameInfoLength = 0;
     sWh->accept = NULL;
-    if (!func_ov062_02196a28()) {
-        return FALSE;
-    }
-    return TRUE;
+    return !func_ov062_02196a28() ? DWCi_MOV_WH_SYSSTATE_STOP : DWCi_MOV_WH_SYSSTATE_IDLE;
 }
-
-#pragma pop
 
 static void func_ov062_02196a08(void *arg) {
     WMIndCallback *result = arg;

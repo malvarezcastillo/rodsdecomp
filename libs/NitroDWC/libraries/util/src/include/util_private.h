@@ -466,7 +466,7 @@ u16 func_ov062_0219659c(void);
 int func_ov062_021965b0(void);
 BOOL func_ov062_021965c4(void);
 u16 func_ov062_02196830(void);
-BOOL func_ov062_02196990(void);
+int func_ov062_02196990(void);
 BOOL func_ov062_02196ac4(int mode, u16 tgid, u16 channel);
 void func_ov062_02196c3c(UtilMoveAccept accept);
 u16 *func_ov062_02196c50(u16 aid);

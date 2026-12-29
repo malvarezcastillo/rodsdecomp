@@ -925,10 +925,6 @@ static BOOL func_ov062_0217c700(const Scan *current, const Scan *previous, int *
     return success;
 }
 
-// Fake match: the original keeps separate counters for wireless descriptors and copied entries.
-#pragma push
-#pragma opt_dead_assignments off
-
 static int func_ov062_0217c8cc(void) {
     int result = -1;
     int index = 0, tries, i, j, event, count, total;
@@ -1016,17 +1012,13 @@ static int func_ov062_0217c8cc(void) {
             result = -6;
             goto done;
         }
-        i = 0;
-        station = sList;
-        if (count > 0) {
-            for (; i < count; i++, station++) {
-                memcpy(current->aps[j].ssid, station->ssid, 32);
-                current->aps[j].length = station->ssidLength;
-                current->aps[j].ssid[station->ssidLength] = 0;
-                current->aps[j].privacy = (station->capaInfo & 0x10) ? 1 : 0;
-                memcpy(current->aps[j].bssid, station->bssid, 6);
-                j++;
-            }
+        for (i = 0, station = sList; i < count; i++, station++) {
+            memcpy(current->aps[j].ssid, station->ssid, 32);
+            current->aps[j].length = station->ssidLength;
+            current->aps[j].ssid[station->ssidLength] = 0;
+            current->aps[j].privacy = (station->capaInfo & 0x10) ? 1 : 0;
+            memcpy(current->aps[j].bssid, station->bssid, 6);
+            j++;
         }
         current->count = count;
         if (sStatus != 1 && func_ov062_0217c700(current, previous, &index)) {
@@ -1059,8 +1051,6 @@ done:
     }
     return result;
 }
-
-#pragma pop
 
 static int func_ov062_0217cb60(int socket, const SOCSockAddrIn *to, const u8 *local, const void *packet, int length) {
     int result = SOC_SendTo(socket, packet, length, 0, to);
@@ -1117,10 +1107,6 @@ static u8 *func_ov062_0217cc80(u8 *payload, int *type, int *length) {
     return func_ov062_0217cc30(&pos, pos + SOC_NtoHs(*(u16 *)payload), type, length);
 }
 
-// Fake match: the original keeps the packet start and the cursor for the final checksum separate.
-#pragma push
-#pragma opt_propagation off
-
 static int func_ov062_0217ccb4(u8 *packet, int command, u8 *payload, int length, const u8 *key) {
     u8 *end = packet, *p;
     int sum = 0;
@@ -1144,8 +1130,6 @@ static int func_ov062_0217ccb4(u8 *packet, int command, u8 *payload, int length,
     return end + 2 - packet;
 }
 
-#pragma pop
-
 static u8 *func_ov062_0217cd78(u8 *out, int type, const void *data, int length) {
     int padded;
     memset(out, 0, 4);
@@ -1167,14 +1151,9 @@ static int func_ov062_0217cdd8(u8 *payload, int type, const void *data, int leng
     return size;
 }
 
-// Fake match: the original reads the packet size before it advances to the first field.
-#pragma push
-#pragma opt_dead_assignments off
-
 static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac) {
     int command, size, type, length;
-    u8 *pos = func_ov062_0217cbc0(packet, &command, &size), *data = pos, *field;
-    int dataSize;
+    u8 *pos = func_ov062_0217cbc0(packet, &command, &size), *data = pos, *field, *end;
     int first = 0, second = 0, extra = 0;
     if (!data) {
         return FALSE;
@@ -1182,9 +1161,9 @@ static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac) {
     if (command != 1) {
         return FALSE;
     }
-    dataSize = size;
+    end = data + size;
     pos += 8;
-    while ((field = func_ov062_0217cc30(&pos, data + dataSize, &type, &length)) != NULL) {
+    while ((field = func_ov062_0217cc30(&pos, end, &type, &length)) != NULL) {
         switch (type) {
             case 1:
                 first = SOC_NtoHs(*(u16 *)field);
@@ -1207,8 +1186,6 @@ static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac) {
     }
     return TRUE;
 }
-
-#pragma pop
 
 static int func_ov062_0217ced4(u8 *packet, int expected, u8 *payload, const u8 *key) {
     int command, length;
@@ -1629,10 +1606,6 @@ static void func_ov062_0217d8bc(void *arg) {
     func_ov062_0217f4d8();
 }
 
-// Fake match: the original computes the 64-bit block counter by multiplication in both loops.
-#pragma push
-#pragma opt_strength_reduction off
-
 static BOOL func_ov062_0217d8f4(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize) {
     u32 rk[80];
     u8 block[16];
@@ -1650,11 +1623,11 @@ static BOOL func_ov062_0217d8f4(u8 *out, const u8 *in, u32 size, const u8 *key, 
     memcpy(block, &iv, 8);
     for (j = 0; j < 6; j++) {
         for (i = 1; i <= n; i++) {
-            memcpy(block + 8, out + (i << 3), 8);
+            memcpy(block + 8, out + i * sizeof(u64), 8);
             func_ov062_0217e0f4(rk, rounds, block, block);
-            counter = SwapCounter((s64)n * (s64)j + i);
+            counter = SwapCounter((u64)n * (u64)j + (u64)i);
             func_ov062_0217dc64(block, (u8 *)&counter, block);
-            memcpy(out + (i << 3), block + 8, 8);
+            memcpy(out + i * sizeof(u64), block + 8, 8);
         }
     }
     memcpy(out, block, 8);
@@ -1681,11 +1654,11 @@ static BOOL func_ov062_0217daac(u8 *out, const u8 *in, u32 size, const u8 *key, 
     memcpy(out, in + 8, size - 1);
     for (j = 5; j >= 0; j--) {
         for (i = n; i > 0; i--) {
-            counter = SwapCounter((s64)n * (s64)j + i);
+            counter = SwapCounter((u64)n * (u64)j + (u64)i);
             func_ov062_0217dc64(block, (u8 *)&counter, block);
-            memcpy(block + 8, out + (i - 1) * 8, 8);
+            memcpy(block + 8, out + (i - 1) * sizeof(u64), 8);
             func_ov062_0217e4b0(rk, rounds, block, block);
-            memcpy(out + (i - 1) * 8, block + 8, 8);
+            memcpy(out + (i - 1) * sizeof(u64), block + 8, 8);
         }
     }
     if (memcmp(&iv, block, 8)) {
@@ -1693,8 +1666,6 @@ static BOOL func_ov062_0217daac(u8 *out, const u8 *in, u32 size, const u8 *key, 
     }
     return ok;
 }
-
-#pragma pop
 
 static void func_ov062_0217dc64(const u8 *a, const u8 *b, u8 *out) {
     out[0] = a[0] ^ b[0];
