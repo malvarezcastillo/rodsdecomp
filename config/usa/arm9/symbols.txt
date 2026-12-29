@@ -2791,9 +2791,9 @@ func_0205cac4 kind:function(thumb,size=0x110) addr:0x0205cac4
 _ZN9cChrParam13func_0205cbd4EP9UnitStatsP13StatModifiersS3_hbi kind:function(thumb,size=0x108) addr:0x0205cbd4
 _ZN9cChrParam13func_0205ccdcEP9UnitStatsP13StatModifiersS3_iiibb kind:function(thumb,size=0x9a) addr:0x0205ccdc
 _ZN9cChrParam13func_0205cd78EP9UnitStatsP13StatModifiersS3_i kind:function(thumb,size=0x40) addr:0x0205cd78
-_ZN9cChrParam13func_0205cdb8EP13StatModifiershibbb kind:function(thumb,size=0x244) addr:0x0205cdb8
+_ZN9cChrParam13func_0205cdb8EP13StatModifiersiibbb kind:function(thumb,size=0x244) addr:0x0205cdb8
 _ZN9cChrParam13func_0205cffcEP13StatModifiersia kind:function(thumb,size=0x1a0) addr:0x0205cffc
-func_0205d19c kind:function(thumb,size=0x18c) addr:0x0205d19c
+_ZN9cChrParam13func_0205d19cEiP13StatModifiersP11cChrAbility kind:function(thumb,size=0x18c) addr:0x0205d19c
 _ZN9cChrParam13func_0205d328EP13StatModifiersii kind:function(thumb,size=0x5ec) addr:0x0205d328
 _ZN11cWeaponItem9GetAttackEv kind:function(arm,size=0x8) addr:0x0205d914
 _ZN11cWeaponItem8vfunc_54Ev kind:function(arm,size=0x8) addr:0x0205d91c
@@ -2805,7 +2805,7 @@ _ZN9cItemBase8vfunc_40Ev kind:function(arm,size=0x8) addr:0x0205d944
 _ZN9cItemBase8vfunc_44Ev kind:function(arm,size=0x8) addr:0x0205d94c
 _ZN9cChrParam13func_0205d954EP13StatModifiersji kind:function(thumb,size=0xd2) addr:0x0205d954
 _ZN9cChrParam13func_0205da28EP13StatModifiersiib kind:function(thumb,size=0xb8) addr:0x0205da28
-func_0205dae0 kind:function(thumb,size=0x1b6) addr:0x0205dae0
+_ZN9cChrParam13func_0205dae0EP9UnitStatsP13StatModifiersS3_S3_ kind:function(thumb,size=0x1b6) addr:0x0205dae0
 _ZN9cChrParam13func_0205dc98EP9UnitStatsS1_ih kind:function(thumb,size=0x346) addr:0x0205dc98
 _ZN9cChrParam13GetTrustLevelEt kind:function(thumb,size=0x3a) addr:0x0205dfe0
 _ZN6cEnemyC2Eh19CharacterAppearance kind:function(thumb,size=0x44) addr:0x0205e01c
@@ -2958,7 +2958,7 @@ _ZN11MenuManager17IsFieldMenuFadingEv kind:function(thumb,size=0x64) addr:0x0206
 _ZN8MenuDataC2Ev kind:function(thumb,size=0x218) addr:0x020619d0
 _ZN11MenuManager12LoadMessagesEv kind:function(thumb,size=0xb0) addr:0x02061be8
 _ZN11MenuManager12FreeMessagesEv kind:function(thumb,size=0x20) addr:0x02061c98
-_ZN11MenuManager8InitVramEjjjj kind:function(thumb,size=0x3c) addr:0x02061cb8
+_ZN8MenuData8InitVramEjjjj kind:function(thumb,size=0x3c) addr:0x02061cb8
 _ZN11MenuManager11SetMainPageEh kind:function(thumb,size=0xc) addr:0x02061cf4
 _ZN11MenuManager11GetMainPageEv kind:function(thumb,size=0xc) addr:0x02061d00
 _ZN11MenuManager12SetGuildPageEh kind:function(thumb,size=0xc) addr:0x02061d0c
@@ -2970,20 +2970,20 @@ _ZN11MenuManager14SetMenuMessageEi kind:function(thumb,size=0x10) addr:0x02061d5
 _ZN11MenuManager13func_02061d60Ev kind:function(thumb,size=0x15c) addr:0x02061d60
 _ZN11MenuManager13ReadBaseStatsEv kind:function(thumb,size=0x34) addr:0x02061ebc
 _ZN11MenuManager11ReadBonusesEv kind:function(thumb,size=0x34) addr:0x02061ef0
-_ZN11MenuManager13func_02061f24Ei kind:function(thumb,size=0xac) addr:0x02061f24
+_ZN11MenuManager13func_02061f24Eb kind:function(thumb,size=0xac) addr:0x02061f24
 _ZN11MenuManager13func_02061fd0Eiib kind:function(thumb,size=0xfc) addr:0x02061fd0
 _ZN11MenuManager10ApplyStatsEv kind:function(thumb,size=0x34) addr:0x020620cc
-func_02062100 kind:function(thumb,size=0x208) addr:0x02062100
-func_02062308 kind:function(thumb,size=0xe8) addr:0x02062308
-func_020623f0 kind:function(thumb,size=0xb4) addr:0x020623f0
-func_020624a4 kind:function(thumb,size=0xb4) addr:0x020624a4
+_ZN11MenuManager16RecalculateStatsEb kind:function(thumb,size=0x208) addr:0x02062100
+_ZN11MenuManager12SetBaseStatsEPK9UnitStats kind:function(thumb,size=0xe8) addr:0x02062308
+_ZN11MenuManager10SetBonusesEPK13StatModifiers kind:function(thumb,size=0xb4) addr:0x020623f0
+_ZN11MenuManager8SetRatesEPK13StatModifiers kind:function(thumb,size=0xb4) addr:0x020624a4
 _ZN11MenuManager12PreviewStatsEtttttt kind:function(thumb,size=0x178) addr:0x02062558
 _ZN11MenuManager13func_020626d0EPK9UnitStatsPK13StatModifiers kind:function(thumb,size=0x198) addr:0x020626d0
 _ZN11MenuManager12GetStatColorEi kind:function(thumb,size=0x40) addr:0x02062868
 _ZN11MenuManager16GetQuantityColorEii kind:function(thumb,size=0xc) addr:0x020628a8
 _ZN11MenuManager12ClearButtonsEv kind:function(thumb,size=0x38) addr:0x020628b4
 _ZN11MenuManager14SetButtonStateEhhh kind:function(thumb,size=0x18) addr:0x020628ec
-func_02062904 kind:function(thumb,size=0x10) addr:0x02062904
+_ZN11MenuManager15IsButtonEnabledEh kind:function(thumb,size=0x10) addr:0x02062904
 _ZN11MenuManager14GetButtonStateEh kind:function(thumb,size=0x10) addr:0x02062914
 _ZN11MenuManager12SlideButtonsEi kind:function(thumb,size=0x70) addr:0x02062924
 _ZN11MenuManager13func_02062994Ev kind:function(thumb,size=0x58) addr:0x02062994
@@ -2991,9 +2991,9 @@ _ZN11MenuManager13func_020629ecEv kind:function(thumb,size=0x170) addr:0x020629e
 _ZN11MenuManager8DrawTimeEP8cMessagePvt kind:function(thumb,size=0x8c) addr:0x02062b5c
 _ZN11MenuManager13func_02062be8Ev kind:function(thumb,size=0x50) addr:0x02062be8
 _ZN11MenuManager13func_02062c38EPK8SaveDataP9UnitStatsP13StatModifiers kind:function(thumb,size=0x328) addr:0x02062c38
-func_02062f60 kind:function(thumb,size=0x4f8) addr:0x02062f60
-func_02063458 kind:function(thumb,size=0xb0) addr:0x02063458
-func_02063508 kind:function(thumb,size=0xd8) addr:0x02063508
+_ZN11MenuManager13func_02062f60EPK8SaveDataP13StatModifiers kind:function(thumb,size=0x4f8) addr:0x02062f60
+_ZN11MenuManager13func_02063458EPK8SaveDataP13StatModifiers kind:function(thumb,size=0xb0) addr:0x02063458
+_ZN11MenuManager13func_02063508E8ItemTypei kind:function(thumb,size=0xd8) addr:0x02063508
 _ZN11MenuManager12GetTownIndexEi kind:function(thumb,size=0xe8) addr:0x020635e0
 _ZN10CMapScriptC1Ev kind:function(thumb,size=0x10c) addr:0x020636c8
 _ZN10CMapScriptD1Ev kind:function(thumb,size=0x30) addr:0x020637d4
@@ -5926,7 +5926,7 @@ sModel78 kind:data(any) addr:0x020b76a0 local
 sModelEffects kind:data(any) addr:0x020b76bc local
 data_020b7994 kind:data(any) addr:0x020b7994
 sTextColors kind:data(any) addr:0x020b79a4 local
-data_020b79c0 kind:data(any) addr:0x020b79c0
+sRefinements kind:data(any) addr:0x020b79c0 local
 luaX_tokens kind:data(any) addr:0x020b79d0
 luaO_nilobject_ kind:data(any) addr:0x020b7a50
 log_2$445 kind:data(any) addr:0x020b7a5c local
@@ -6456,9 +6456,7 @@ _ZTI13cFieldDetails kind:data(any) addr:0x020c33cc
 _ZTI10cFieldMenu kind:data(any) addr:0x020c33d8
 _ZTS10cFieldMenu kind:data(any) addr:0x020c33e4
 _ZTS13cFieldDetails kind:data(any) addr:0x020c33f4
-data_020c3404 kind:data(any) addr:0x020c3404
-data_020c3410 kind:data(any) addr:0x020c3410
-data_020c341d kind:data(any) addr:0x020c341d
+@stringBase0 kind:data(any) addr:0x020c3404 local
 _ZTI10CMapScript kind:data(any) addr:0x020c3428
 _ZTS10CMapScript kind:data(any) addr:0x020c3430
 _ZTV10CMapScript kind:data(any) addr:0x020c3440

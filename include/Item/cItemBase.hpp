@@ -403,7 +403,8 @@ public:
 class cProtectorItem : public cItemBase {
 public:
     /* 0C */ u32 mJobMask;
-    /* 10 */ u8 mUnk_10[4];
+    /* 10 */ s16 mDefense;
+    /* 12 */ s16 mUnk_12;
     /* 14 */ s8 mUnk_14;
     /* 15 */ s8 mUnk_15;
     /* 16 */ s8 mUnk_16;

@@ -1256,6 +1256,11 @@ src/Main/Menu/MenuManager.cpp:
     .data       start:0x020c33cc end:0x020c3404
     .bss        start:0x020ddb1c end:0x020ddb20
 
+src/Main/Menu/MenuData.cpp:
+    .text       start:0x020619d0 end:0x020636c8
+    .rodata     start:0x020b79c0 end:0x020b79d0
+    .data       start:0x020c3404 end:0x020c3428
+
 libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540

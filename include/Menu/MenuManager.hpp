@@ -107,6 +107,7 @@ public:
     /* 101C */
 
     MenuData();
+    void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
 };
 
 class MenuManager : public MenuData {
@@ -206,7 +207,6 @@ public:
     void func_02061d60();
     void LoadMessages();
     void FreeMessages();
-    void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void ReadBaseStats();
     void ReadBonuses();
     void SetSmithyResult(u8 result, u8 type, u8 id, u8 refine) {
@@ -215,7 +215,7 @@ public:
         mSmithyItemId   = id;
         mSmithyRefine   = refine;
     }
-    void func_02061f24(s32 arg);
+    void func_02061f24(bool useParty);
     void func_02061fd0(s32 slot, s32 unit, bool inParty);
     s32 GetTownIndex(s32 mapType);
     void SetMainPage(u8 value);
@@ -223,6 +223,7 @@ public:
     void SetGuildPage(u8 value);
     u8 GetGuildPage();
     void ApplyStats();
+    void RecalculateStats(bool useParty);
     void SetBaseStats(const UnitStats *stats);
     void SetBonuses(const StatModifiers *bonuses);
     void SetRates(const StatModifiers *rates);

@@ -8,13 +8,6 @@ class cCharacter;
 
 class FieldController {
 public:
-    /* 000 */ u8 mUnk_00[0xF40];
-    /* F40 */ u8 mUnk_F40;
-    /* F44 */ VectorInterpolation mUnk_F44;
-    /* F7C */ s32 mMode;
-    /* F80 */ s8 mCharacter;
-    /* F81 */ u8 mUnk_F81[0xB];
-    /* F8C */ cVecFx32 mUnk_F8C;
     /* 000 */ NNSGfdVramTransferTask mVramTasks[64];
     /* 400 */ NNSG2dCellTransferState mTransfers[60];
     /* F40 */ u8 mUnitSlot;
@@ -23,6 +16,7 @@ public:
     /* F80 */ s8 mCharacter;
     /* F81 */ u8 mUnk_F81;
     /* F82 */ u8 mUnk_F82;
+    /* F83 */ u8 mUnk_F83[1];
     /* F84 */ s16 mUnk_F84;
     /* F86 */ u8 mUnk_F86;
     /* F87 */ u8 mUnk_F87[5];
