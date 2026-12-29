@@ -4,18 +4,42 @@
 #include "System/cResourceManager.hpp"
 #include "Text/cStrTbl.hpp"
 
-class cMotionResource : public cResource {
-public:
-    /* 08 */ cBuffer mAnimations[5];
-    /* 44 */
+class cMotionResource;
+class cMotionResourceManager;
+class cModelResource;
 
-    cMotionResource();
-    virtual ~cMotionResource();
-    virtual bool Load(const char *name, const void *params);
-    virtual bool vfunc_0C(const void *params) {
-        return false;
-    }
-    virtual void Unload();
+class cModelResourceManager : public cResourceManager {
+public:
+    /* 04 */ u32 mIndex;
+    /* 08 */ cStrTbl mNames;
+    /* 18 */ cMotionResourceManager *mMotionManager;
+    /* 1C */ cModelResource *mResources;
+    /* 20 */ cModelResource *mPending;
+    /* 24 */
+
+    static cStrTbl *GetTypeNames();
+    static cModelResourceManager *Create(u32 index);
+    static void Delete(u32 index);
+    static cModelResourceManager *Get(u32 index);
+
+    explicit cModelResourceManager(u32 index);
+    virtual ~cModelResourceManager();
+    void QueueUpload(cModelResource *resource);
+    virtual void Init();
+    virtual void Destroy();
+    virtual cResource *GetResource(u32 index);
+    virtual const cResource *GetResource(u32 index) const;
+    virtual u32 GetCount() const;
+    virtual bool Load(cResource *resource, u32 index);
+    virtual void Unload(cResource *resource, u32 index);
+    const cModelResource *GetModel(u32 index) const;
+    const cMotionResource *GetMotion(u32 index) const;
+    const cMotionResource *GetMotion(u32 model, u8 motion) const;
+    void UploadTextures(bool beginEnd);
+    static void UploadAllTextures(bool beginEnd);
+    void ClearPending(bool freeTextures);
+    static void ClearAllPending(bool freeTextures);
+    u32 CountLoaded() const;
 };
 
 class cMotionResourceManager : public cResourceManager {
@@ -37,40 +61,31 @@ public:
 
 class cModelResource : public cResource {
 public:
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ cModelResource *mNext;
     /* 0C */ cNsbmd mModel;
     /* 20 */ cNsbtx mTexture;
-    /* 54 */ u8 mUnk_54;
-    /* 55 */ u8 mUnk_55;
+    /* 54 */ bool mTextureAlpha;
+    /* 55 */ bool mMaterialAlpha;
     /* 58 */ u32 mVramSize;
     /* 5C */
 
     cModelResource();
     virtual ~cModelResource();
     virtual bool Load(const char *name, const void *params);
-    virtual bool vfunc_0C(const void *params) {
-        return false;
-    }
+    virtual bool vfunc_0C(const void *params);
     virtual void Unload();
     void UpdateVramSize();
 };
 
-class cModelResourceManager : public cResourceManager {
+class cMotionResource : public cResource {
 public:
-    /* 04 */ u32 mIndex;
-    /* 08 */ cStrTbl mNames;
-    /* 18 */ cMotionResourceManager *mMotionManager;
-    /* 1C */ cModelResource *mResources;
-    /* 20 */ u32 mUnk_20;
-    /* 24 */
+    /* 08 */ cBuffer mAnimations[5];
+    /* 44 */
 
-    explicit cModelResourceManager(u32 index);
-    virtual ~cModelResourceManager();
-    virtual void Init();
-    virtual void Destroy();
-    virtual cResource *GetResource(u32 index);
-    virtual const cResource *GetResource(u32 index) const;
-    virtual u32 GetCount() const;
-    virtual bool Load(cResource *resource, u32 index);
-    virtual void Unload(cResource *resource, u32 index);
+    cMotionResource();
+    virtual ~cMotionResource();
+    virtual bool Load(const char *name, const void *params);
+    virtual bool vfunc_0C(const void *params);
+    virtual void Unload();
+    void *GetAnimation(int type, u32 index) const;
 };

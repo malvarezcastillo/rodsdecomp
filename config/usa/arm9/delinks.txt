@@ -1200,7 +1200,7 @@ src/Main/Graphics/Renderer.cpp:
 
 src/Main/Graphics/cDisplayObject.cpp:
     .text       start:0x02043f84 end:0x02044918
-    .data       start:0x020c1fc0 end:0x020c20b8
+    .data       start:0x020c2004 end:0x020c20b8
     .bss        start:0x020dd948 end:0x020dd994
 
 src/Main/Graphics/DisplayList.cpp:
@@ -1221,6 +1221,13 @@ src/Main/Graphics/cBase3DObject.cpp:
     complete
     .text       start:0x0204520c end:0x02045258
     .data       start:0x020c215c end:0x020c21b0
+
+src/Main/Graphics/cModel.cpp:
+    complete
+    .text       start:0x02045258 end:0x0204698c
+    .rodata     start:0x020b39f0 end:0x020b4300
+    .data       start:0x020c21b0 end:0x020c23a8
+    .bss        start:0x020dd994 end:0x020ddb04
 
 libs/lua/src/lauxlib.c:
     complete
@@ -1495,6 +1502,10 @@ libs/msl/src/MSL_C/locale.c:
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
+
+src/Main/Graphics/cDisplayObjectRTTI.cpp:
+    complete
+    .data       start:0x020c1fc4 end:0x020c2004
 
 src/Main/Scene/cBase3DSceneRTTI.cpp:
     complete
