@@ -1,12 +1,21 @@
 #pragma once
 
 #include "Character/CharacterStats.hpp"
+#include "System/cBuffer.hpp"
 #include "types.h"
 
 struct EquipmentSet;
 
 class cChrParam {
 public:
+    struct Job {
+        /* 00 */ fx32 mHpPerLevel;
+        /* 04 */ fx32 mHpGrowth;
+        /* 08 */ fx32 mSpPerLevel;
+        /* 0C */ fx32 mAttackSpeed[13];
+        /* 40 */
+    };
+
     /* 000 (vtable) */
     /* 004 */ u8 mBaseExpCount;
     /* 005 */ u8 mNoviceExpCount;
@@ -17,45 +26,67 @@ public:
     /* 010 */ u32 *mFirstJobExp;
     /* 014 */ u32 *mSecondJobExp;
     /* 018 */ u8 *mStatusPoints;
-    /* 01C */ u8 mUnk_1C[8];
+    /* 01C */ u32 mUnitCount;
+    /* 020 */ u32 mAppearanceCount;
     /* 024 */ UnitStats *mStats;
     /* 028 */ CharacterAppearance *mAppearances;
-    /* 02C */ u8 mUnk_2C[4];
+    /* 02C */ CharacterAppearance *mExtraAppearances;
     /* 030 */ AbilityData *mAbilities;
     /* 034 */ u8 *mUnk_34;
     /* 038 */ s32 *mGrowthIndices;
-    /* 03C */ u8 mUnk_3C[4];
-    /* 040 */ s16 mUnk_40;
-    /* 042 */ u8 mUnk_42[10];
+    /* 03C */ Job *mJobs;
+    /* 040 */ s16 mTrustChanges[6];
     /* 04C */ u16 mTrustThresholds[5];
-    /* 056 */ u8 mUnk_56[10];
+    /* 056 */ u16 mUnk_56[5];
     /* 060 */ s16 mFameThresholds[17];
-    /* 082 */ u8 mUnk_82[0x56];
+    /* 082 */ s16 mUnk_82[42];
     /* 0D8 */ u32 mHpDrainInterval;
     /* 0DC */ u32 mHpDrainPercent;
     /* 0E0 */ u32 mHpDrainLimit;
-    /* 0E4 */ u8 mUnk_E4[0xC];
+    /* 0E4 */ u32 mUnk_E4;
+    /* 0E8 */ u32 mUnk_E8;
+    /* 0EC */ u32 mUnk_EC;
     /* 0F0 */ u32 mUnk_F0;
-    /* 0F4 */ u8 mUnk_F4[0x40];
+    /* 0F4 */ u32 mUnk_F4;
+    /* 0F8 */ u32 mUnk_F8;
+    /* 0FC */ u32 mUnk_FC;
+    /* 100 */ u32 mUnk_100;
+    /* 104 */ u32 mUnk_104;
+    /* 108 */ u32 mUnk_108[11];
     /* 134 */ s16 mJobLevelCaps[6];
-    /* 140 ... */
+    /* 140 */ s32 mUnk_140[21];
+    /* 194 */ cBuffer mBuffer;
+    /* 1A0 */
 
     cChrParam();
     virtual ~cChrParam();
     static cChrParam *GetInstance();
+    void Load();
+    void Free();
     s16 func_0205c310(s32 index, ElementRates values);
-    void func_0205cbd4(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, u8 slot, bool arg5, s32 arg6);
+    s16 func_0205c364(s32 index, CharacterStats::Values4 values);
+    void CalcAttack(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, bool ranged);
+    void CalcMagicAttack(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
+    void CalcHit(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
+    void CalcFlee(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
+    void CalcPerfectDodge(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
+    void CalcCritical(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
+    void CalcAttackSpeed(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right);
+    void CalcMaxHp(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, bool refill);
+    void CalcMaxSp(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, bool refill);
+    void func_0205cbd4(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 slot, bool ranged, bool refill);
     void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
-    void func_0205cdb8(StatModifiers *bonuses, s32 slot, EquipmentSet *equipment, bool arg4, bool arg5, bool arg6);
-    void func_0205d954(StatModifiers *rates, u32 id, s32 arg3);
+    void func_0205cdb8(StatModifiers *bonuses, s32 slot, EquipmentSet *equipment, bool useParty, bool skipConditions,
+                       bool includeEquipment);
+    void func_0205d954(StatModifiers *rates, u32 id, EquipmentSet *equipment);
     void func_0205da28(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty);
     void func_0205dae0(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out);
-    void func_0205dc98(UnitStats *stats, UnitStats *base, s32 arg3, u8 slot);
-    void func_0205cffc(StatModifiers *mods, s32 job, s8 jobLevel);
+    void func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out, s32 slot);
+    void func_0205cffc(StatModifiers *mods, s32 job, s32 jobLevel);
     void func_0205d19c(s32 job, StatModifiers *mods, cChrAbility *abilities);
-    void func_0205d328(StatModifiers *mods, s32 unit, s32 arg);
-    void func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right, bool special,
-                       bool arg);
+    void func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equipment);
+    void func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right, bool ranged,
+                       bool refill);
     s32 GetTrustLevel(u16 trust);
 
     u8 GetMaxBaseLevel() {

@@ -2771,30 +2771,30 @@ _ZN13EffectManager18RemoveSkillEffectsEht kind:function(thumb,size=0x3a) addr:0x
 _ZN13EffectManager18RemoveSkillEffectsEv kind:function(thumb,size=0x2a) addr:0x0205bcb8
 _ZN12EffectParams4InitEv kind:function(thumb,size=0x2c) addr:0x0205bce4
 _ZN13EffectManager14UploadTexturesEb kind:function(thumb,size=0x24) addr:0x0205bd10
-func_0205bd34 kind:function(thumb,size=0x104) addr:0x0205bd34
+_ZN9cChrParamC1Ev kind:function(thumb,size=0x104) addr:0x0205bd34
 _ZN9cChrParamD1Ev kind:function(thumb,size=0x20) addr:0x0205be38
 _ZN9cChrParamD0Ev kind:function(thumb,size=0x24) addr:0x0205be58
 _ZN9cChrParam11GetInstanceEv kind:function(thumb,size=0x30) addr:0x0205be7c
-func_0205beac kind:function(thumb,size=0x368) addr:0x0205beac
-func_0205c214 kind:function(thumb,size=0xfc) addr:0x0205c214
+_ZN9cChrParam4LoadEv kind:function(thumb,size=0x368) addr:0x0205beac
+_ZN9cChrParam4FreeEv kind:function(thumb,size=0xfc) addr:0x0205c214
 _ZN9cChrParam13func_0205c310Ei12ElementRates kind:function(thumb,size=0x54) addr:0x0205c310
-func_0205c364 kind:function(thumb,size=0x4e) addr:0x0205c364
-func_0205c3b4 kind:function(thumb,size=0x100) addr:0x0205c3b4
-func_0205c4b4 kind:function(thumb,size=0x8c) addr:0x0205c4b4
-func_0205c540 kind:function(thumb,size=0x40) addr:0x0205c540
-func_0205c580 kind:function(thumb,size=0x40) addr:0x0205c580
-func_0205c5c0 kind:function(thumb,size=0x48) addr:0x0205c5c0
-func_0205c608 kind:function(thumb,size=0x88) addr:0x0205c608
-func_0205c690 kind:function(thumb,size=0x2a0) addr:0x0205c690
-func_0205c930 kind:function(thumb,size=0x194) addr:0x0205c930
-func_0205cac4 kind:function(thumb,size=0x110) addr:0x0205cac4
-_ZN9cChrParam13func_0205cbd4EP9UnitStatsP13StatModifiersS3_hbi kind:function(thumb,size=0x108) addr:0x0205cbd4
+_ZN9cChrParam13func_0205c364EiN14CharacterStats7Values4E kind:function(thumb,size=0x4e) addr:0x0205c364
+_ZN9cChrParam10CalcAttackEP9UnitStatsP13StatModifiersS3_b kind:function(thumb,size=0x100) addr:0x0205c3b4
+_ZN9cChrParam15CalcMagicAttackEP9UnitStatsP13StatModifiersS3_ kind:function(thumb,size=0x8c) addr:0x0205c4b4
+_ZN9cChrParam7CalcHitEP9UnitStatsP13StatModifiersS3_ kind:function(thumb,size=0x40) addr:0x0205c540
+_ZN9cChrParam8CalcFleeEP9UnitStatsP13StatModifiersS3_ kind:function(thumb,size=0x40) addr:0x0205c580
+_ZN9cChrParam16CalcPerfectDodgeEP9UnitStatsP13StatModifiersS3_ kind:function(thumb,size=0x48) addr:0x0205c5c0
+_ZN9cChrParam12CalcCriticalEP9UnitStatsP13StatModifiersS3_ kind:function(thumb,size=0x88) addr:0x0205c608
+_ZN9cChrParam15CalcAttackSpeedEP9UnitStatsP13StatModifiersS3_iii kind:function(thumb,size=0x2a0) addr:0x0205c690
+_ZN9cChrParam9CalcMaxHpEP9UnitStatsP13StatModifiersS3_ib kind:function(thumb,size=0x194) addr:0x0205c930
+_ZN9cChrParam9CalcMaxSpEP9UnitStatsP13StatModifiersS3_ib kind:function(thumb,size=0x110) addr:0x0205cac4
+_ZN9cChrParam13func_0205cbd4EP9UnitStatsP13StatModifiersS3_ibb kind:function(thumb,size=0x108) addr:0x0205cbd4
 _ZN9cChrParam13func_0205ccdcEP9UnitStatsP13StatModifiersS3_iiibb kind:function(thumb,size=0x9a) addr:0x0205ccdc
 _ZN9cChrParam13func_0205cd78EP9UnitStatsP13StatModifiersS3_i kind:function(thumb,size=0x40) addr:0x0205cd78
 _ZN9cChrParam13func_0205cdb8EP13StatModifiersiP12EquipmentSetbbb kind:function(thumb,size=0x244) addr:0x0205cdb8
-_ZN9cChrParam13func_0205cffcEP13StatModifiersia kind:function(thumb,size=0x1a0) addr:0x0205cffc
+_ZN9cChrParam13func_0205cffcEP13StatModifiersii kind:function(thumb,size=0x1a0) addr:0x0205cffc
 _ZN9cChrParam13func_0205d19cEiP13StatModifiersP11cChrAbility kind:function(thumb,size=0x18c) addr:0x0205d19c
-_ZN9cChrParam13func_0205d328EP13StatModifiersii kind:function(thumb,size=0x5ec) addr:0x0205d328
+_ZN9cChrParam13func_0205d328EP13StatModifiersiP12EquipmentSet kind:function(thumb,size=0x5ec) addr:0x0205d328
 _ZN11cWeaponItem9GetAttackEv kind:function(arm,size=0x8) addr:0x0205d914
 _ZN11cWeaponItem8vfunc_54Ev kind:function(arm,size=0x8) addr:0x0205d91c
 _ZN9cItemBase8vfunc_30Ev kind:function(arm,size=0x8) addr:0x0205d924
@@ -2803,10 +2803,10 @@ _ZN9cItemBase8vfunc_38Ev kind:function(arm,size=0x8) addr:0x0205d934
 _ZN9cItemBase8vfunc_34Ev kind:function(arm,size=0x8) addr:0x0205d93c
 _ZN9cItemBase8vfunc_40Ev kind:function(arm,size=0x8) addr:0x0205d944
 _ZN9cItemBase8vfunc_44Ev kind:function(arm,size=0x8) addr:0x0205d94c
-_ZN9cChrParam13func_0205d954EP13StatModifiersji kind:function(thumb,size=0xd2) addr:0x0205d954
+_ZN9cChrParam13func_0205d954EP13StatModifiersjP12EquipmentSet kind:function(thumb,size=0xd2) addr:0x0205d954
 _ZN9cChrParam13func_0205da28EP13StatModifiersiP12EquipmentSetb kind:function(thumb,size=0xb8) addr:0x0205da28
 _ZN9cChrParam13func_0205dae0EP9UnitStatsP13StatModifiersS3_S3_ kind:function(thumb,size=0x1b6) addr:0x0205dae0
-_ZN9cChrParam13func_0205dc98EP9UnitStatsS1_ih kind:function(thumb,size=0x346) addr:0x0205dc98
+_ZN9cChrParam13func_0205dc98EP9UnitStatsS1_S1_i kind:function(thumb,size=0x346) addr:0x0205dc98
 _ZN9cChrParam13GetTrustLevelEt kind:function(thumb,size=0x3a) addr:0x0205dfe0
 _ZN6cEnemyC2Eh19CharacterAppearance kind:function(thumb,size=0x44) addr:0x0205e01c
 _ZN6cEnemyD1Ev kind:function(thumb,size=0xc) addr:0x0205e060
@@ -6427,7 +6427,7 @@ _ZTV7cEffect kind:data(any) addr:0x020c2ed8
 _ZTI9cChrParam kind:data(any) addr:0x020c2f3c
 _ZTS9cChrParam kind:data(any) addr:0x020c2f44
 _ZTV9cChrParam kind:data(any) addr:0x020c2f50
-data_020c2f60 kind:data(any) addr:0x020c2f60
+@stringBase0 kind:data(any) addr:0x020c2f60 local
 _ZTS6cEnemy kind:data(any) addr:0x020c2f78
 _ZTI6cEnemy kind:data(any) addr:0x020c2f80
 _ZTV6cEnemy kind:data(any) addr:0x020c2f8c
@@ -7281,7 +7281,7 @@ sInstance kind:bss addr:0x020ddb04 local
 data_020ddb08 kind:bss addr:0x020ddb08
 data_020ddb0c kind:bss addr:0x020ddb0c
 sInstance kind:bss addr:0x020ddb10 local
-data_020ddb14 kind:bss addr:0x020ddb14
+sInstance kind:bss addr:0x020ddb14 local
 data_020ddb18 kind:bss addr:0x020ddb18
 sInstance kind:bss addr:0x020ddb1c local
 sInstance kind:bss addr:0x020ddb20 local

@@ -1333,6 +1333,12 @@ src/Main/Effect/EffectManager.cpp:
     .rodata     start:0x020b74c8 end:0x020b7994
     .bss        start:0x020ddb10 end:0x020ddb14
 
+src/Main/Character/cChrParam.cpp:
+    .text       start:0x0205bd34 end:0x0205e01c
+    .rodata     start:0x020b7994 end:0x020b79a4
+    .data       start:0x020c2f3c end:0x020c2f78
+    .bss        start:0x020ddb14 end:0x020ddb18
+
 src/Main/Character/cEnemy.cpp:
     complete
     .text       start:0x0205e01c end:0x0205e1ac

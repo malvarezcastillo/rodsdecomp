@@ -2424,7 +2424,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
                     }
                     if (i != 0) {
                         CharacterStats *stats = &character->mStats;
-                        stats->func_02095e60(stats->mSettings.mTrust + cChrParam::GetInstance()->mUnk_40);
+                        stats->func_02095e60(stats->mSettings.mTrust + cChrParam::GetInstance()->mTrustChanges[0]);
                     }
                 }
             }
