@@ -434,8 +434,10 @@ s32 cMainEffect::vfunc_30() {
     return 0;
 }
 
-// Not matching yet: the original converts the effect ID 25 to u16 before the loop and keeps it on the stack. The compiler
-// loads the constant where it is needed.
+enum DamageEffectId {
+    DAMAGE_EFFECT_CRITICAL = 25
+};
+
 void cMainEffect::DrawDamageNumbers() {
     for (s32 i = 0; i < 32; i++) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
@@ -493,10 +495,11 @@ void cMainEffect::DrawDamageNumbers() {
                 }
                 if ((character->mDamageNumbers[j].mType == 4 || character->mDamageNumbers[j].mType == 5) &&
                     character->mDamageNumbers[j].mEffectId == 0xff) {
+                    DamageEffectId effect = DAMAGE_EFFECT_CRITICAL;
                     EffectParams params;
                     params.Init();
                     params.mType   = EffectParams::Particle;
-                    params.mId     = 25;
+                    params.mId     = effect;
                     params.mUnk_10 = FX32_CONST(0.6);
                     character->mDamageNumbers[j].mEffectId =
                         EffectManager::GetInstance()->CreateEffect(&params, character->mDamageNumbers[j].mPosition, false);
@@ -1849,8 +1852,10 @@ void cMainEffect::ShowTreasure(ItemType type, s32 id, s32 quantity) {
     mUnk_1F      = 1;
 }
 
-// Not matching yet: the original compares the slot with SLOT_HELMET after it has the character, the compiler before. It
-// matches with the optimization `opt_rebuildconditionals` off.
+enum CharacterPart {
+    PART_HELMET = 2
+};
+
 void cMainEffect::SetSmithyMes() {
     MenuManager *menu = MenuManager::GetInstance();
     ItemType type     = (ItemType) menu->mSmithyItemType;
@@ -1883,7 +1888,8 @@ void cMainEffect::SetSmithyMes() {
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
         if (slot == SLOT_HELMET) {
-            character->LoadParts(0xffff, 2);
+            CharacterPart part = PART_HELMET;
+            character->LoadParts(0xffff, part);
         }
     }
 }
