@@ -49,6 +49,9 @@ public:
     void func_0207c958();
     void UpdateSequence(u32 peers);
     u32 FindPacket(u32 sender, u32 type, u32 *index);
+    u32 FindPacket(u32 sender, u32 type) {
+        return this->FindPacket(sender, type, NULL);
+    }
     bool func_0207cd3c(u32 sender, u32 *offset, u32 *type, bool *flag);
     void SetLocalId(u16 id);
     u32 GetSendSize();

@@ -1516,6 +1516,7 @@ src/Main/Map/FieldCursor.cpp:
     .bss        start:0x020ddbb8 end:0x020ddbbc
 
 src/Main/Map/FieldController.cpp:
+    complete
     .text       start:0x02076b14 end:0x0207b0e4
     .rodata     start:0x020b7ca8 end:0x020b7ccc
     .data       start:0x020c4760 end:0x020c47e8

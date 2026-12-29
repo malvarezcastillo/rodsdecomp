@@ -175,9 +175,9 @@ void FieldController::ScreenToWorld(s32 x, s32 y, cVecFx32 *position, u16 scale)
     cVecFx32 offset;
     VecFx32 nearPoint;
     NNS_G3dScrPosToWorldLine(x, y, &nearPoint, NULL);
-    VecFx32 eye    = *NNS_G3dGlbGetCameraPos() - nearPoint;
+    VecFx32 focus  = *NNS_G3dGlbGetCameraTarget() - nearPoint;
     VecFx32 target = *position - nearPoint;
-    fx32 ratio     = FX_Div(eye.y, target.y);
+    fx32 ratio     = FX_Div(focus.y, target.y);
     offset.x       = FX_MulInline(ratio, (x - 128) << 4);
     offset.y       = 0;
     offset.z       = FX_MulInline(ratio, (y - 96) << 4);
@@ -255,7 +255,8 @@ static inline cFieldMenuMap *MapMenu() {
 }
 
 static inline void FinishGimmick(cCharacter *unit, u32 count) {
-    if (GetGameData()->mGimmickData[1] == count - 1) {
+    // The first comparison is redundant but the original has it.
+    if (GetGameData()->mGimmickData[1] >= count - 1 && GetGameData()->mGimmickData[1] == count - 1) {
         GetGameData()->mGimmickData[1] = count;
         unit->func_0204be30(14, FX32_ONE);
         unit->SetFlag(1 << 14);
@@ -267,113 +268,43 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
     }
 }
 
-static inline void HandleGimmick(cCharacter *unit, u32 member) {
-    switch (unit->mInteraction.mType) {
-        case 0:
-            if (!GetGameData()->mFlags->Test(member + 97)) {
-                s32 flags = 0, members = 0;
-                GetGameData()->mFlags->Set(member + 97);
-                for (s32 i = 0; i < 3; ++i) {
-                    if (GetGameData()->mFlags->Test(97 + i)) {
-                        ++flags;
-                    }
-                    if (GetGameData()->mPartyIds[(u8) i] != -1) {
-                        ++members;
-                    }
-                }
-                if (flags == members) {
-                    unit->func_0204be30(14, FX32_ONE);
-                    unit->SetFlag(1 << 14);
-                    MapMenu()->ShowMessage(22, NULL, 0);
-                    data_020ddbd8->PlaySound(58, -1);
-                }
-            }
-            break;
-        case 1: {
-            u32 flags = 0;
-            if (!GetGameData()->IsGimmickCleared()) {
-                for (u32 j = 0; j < GetGameData()->mGimmickData[0]; ++j) {
-                    if (GetGameData()->mGimmickData[j + 1] == GetGameData()->mDungeonNo &&
-                        !GetGameData()->mFlags->Test(97 + j)) {
-                        GetGameData()->mFlags->Set(97 + j);
-                        unit->func_0204be30(14, FX32_ONE);
-                        unit->SetFlag(1 << 14);
-                        data_020ddbd8->PlaySound(57, -1);
-                    }
-                    if (GetGameData()->mFlags->Test(97 + j)) {
-                        ++flags;
-                    }
-                }
-                if (flags == GetGameData()->mGimmickData[0] && GetGameData()->IsGimmickCleared()) {
-                    MapMenu()->ShowMessage(22, NULL, 0);
-                }
-            }
-            break;
-        }
+// Fake match: a plain GetGameData() gives the pointer another place on the stack in func_02077238. The constant local
+// variable has no other purpose.
+static inline GameData *GetGame() {
+    GameData *const game = data_020ddb30;
+    return game;
+}
+
+static inline Multiplayer *GetMultiplayer() {
+    return Multiplayer::GetInstance();
+}
+
+static inline void ClearConditions(cCharacter *unit) {
+    CharacterStats *stats = &unit->mStats;
+    for (s32 i = 0; i < 53; ++i) {
+        stats->mConditions.RequestRemoval(i);
     }
 }
 
-struct AttackIntervals {
-    /* 00 */ fx32 mDuration[4];
-    /* 10 */
-};
-
-static inline void UpdateAttackInterval(cAction *unit, AttackIntervals normal, AttackIntervals heavy) {
-    if (unit->mUnk_3F0 > 0) {
-        if (unit->mUnk_3F4 < 4) {
-            ++unit->mUnk_3F4;
-        }
-    } else {
-        unit->mUnk_3F4 = 0;
-    }
-    fx32 duration  = 0;
-    s32 id         = unit->GetAppearance().mUnk_00;
-    Equipment item = *Inventory::GetInstance()->GetEquippedData(id, 0);
-    switch (item.mType) {
-        case ITEM_KNIFE:
-        case ITEM_1H_SWORD:
-        case ITEM_1H_SPEAR:
-        case ITEM_1H_AX:
-        case ITEM_CLUB:
-        case ITEM_ROD:
-        case ITEM_KATAR:
-        case ITEM_BOOK:
-        case ITEM_TYPE_COUNT:
-            duration = normal.mDuration[unit->mUnk_3F4 - 1];
-            break;
-        case ITEM_2H_SWORD:
-        case ITEM_2H_SPEAR:
-        case ITEM_2H_AX:
-        case ITEM_BOW:
-            duration = heavy.mDuration[unit->mUnk_3F4 - 1];
-            break;
-    }
-    unit->mUnk_3F0 = duration;
-}
-
-// Not matching yet: stack slots, registers and some branches differ in the whole function.
 void FieldController::func_02077238() {
-    const u32 firstPeerUnit = 16;
-    cCharacterManager::Node *node;
-    GameData *game;
-    Multiplayer *multi;
-    cCharacterManager *manager = data_020ddb08;
-    node                       = manager->BuildList();
+    const u32 firstPeerUnit       = 16;
+    cCharacterManager *manager    = data_020ddb08;
+    cCharacterManager::Node *node = manager->BuildList();
     cVecFx32 position;
-    Network *network = Network::GetInstance();
-    game             = GetGameData();
-    multi            = Multiplayer::GetInstance();
+    Network *network   = Network::GetInstance();
+    GameData *game     = GetGame();
+    Multiplayer *multi = GetMultiplayer();
     if (game->GetDungeonSyncPhase()) {
         return;
     }
     if (Multiplayer::IsActive()) {
-        MenuManager *menu = MenuManager::GetInstance();
-        u16 connected     = game->mUnk_16D2;
+        MenuManager::GetInstance();
+        u16 connected = game->mUnk_16D2;
         for (u32 peer = 0; peer < 3; ++peer) {
             if (multi->IsConnected(peer) && peer != multi->GetLocalId()) {
-                s32 room = game->mDungeonNo;
+                s8 room = game->GetDungeonNo();
                 s8 remote;
-                u32 packet = network->FindPacket(peer, 17, NULL);
+                u32 packet = network->FindPacket(peer, 17);
                 if (packet) {
                     u16 slot;
                     u32 hp, sp;
@@ -387,12 +318,9 @@ void FieldController::func_02077238() {
                                     unit->vfunc_D0(0, 8);
                                     unit->mUnk_450 = FX32_CONST(10);
                                     unit->SetFlag(1 << 14);
-                                    for (s32 id = 0; id < 53; ++id) {
-                                        unit->mStats.mConditions.RequestRemoval(id);
-                                    }
+                                    ClearConditions(unit);
                                     if (unit->GetAppearance().mUnk_20 == 1) {
-                                        CharacterAppearance appearance = unit->GetAppearance();
-                                        cEnemyData::GetInstance()->PlaySound(1, (u8) appearance.mJob);
+                                        cEnemyData::GetInstance()->PlaySound(1, (u8) unit->GetAppearance().mJob);
                                     }
                                 }
                             } else {
@@ -421,14 +349,12 @@ void FieldController::func_02077238() {
                                 unit->vfunc_D0(0, 8);
                                 unit->mUnk_450 = FX32_CONST(10);
                                 unit->SetFlag(1 << 14);
-                                for (s32 id = 0; id < 53; ++id) {
-                                    unit->mStats.mConditions.RequestRemoval(id);
-                                }
+                                ClearConditions(unit);
                             }
                         }
                     }
                 }
-                packet = network->FindPacket(peer, 18, NULL);
+                packet = network->FindPacket(peer, 18);
                 if (packet) {
                     u16 slot;
                     cVecFx32 pos;
@@ -438,7 +364,7 @@ void FieldController::func_02077238() {
                         unit->vfunc_14(pos);
                     }
                 }
-                packet = network->FindPacket(peer, 21, NULL);
+                packet = network->FindPacket(peer, 21);
                 if (packet) {
                     u16 current = game->func_02074c54();
                     u16 sequence;
@@ -450,7 +376,7 @@ void FieldController::func_02077238() {
                         this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], point, 0);
                     }
                 }
-                packet = network->FindPacket(peer, 22, NULL);
+                packet = network->FindPacket(peer, 22);
                 if (packet) {
                     u16 sequence = network->func_0207d410(packet, Multiplayer::GetLocalPlayerId());
                     if (sequence < multi->GetCounter(Multiplayer::GetLocalPlayerId()) ||
@@ -462,7 +388,7 @@ void FieldController::func_02077238() {
                         sender->func_0207eba0(local, false, count, multi->GetMessage());
                     }
                 }
-                packet = network->FindPacket(peer, 19, NULL);
+                packet = network->FindPacket(peer, 19);
                 if (packet) {
                     u16 bits;
                     u32 limit = 0;
@@ -488,12 +414,54 @@ void FieldController::func_02077238() {
                     for (u32 j = 0; j < limit; ++j) {
                         cCharacter *unit = manager->GetCharacter(j + 3);
                         if (unit && unit->mInteraction.mTag == 0xFDFD00) {
-                            HandleGimmick(unit, member);
+                            switch (unit->mInteraction.mType) {
+                                case 0:
+                                    if (!GetGameData()->mFlags->Test(member + 97)) {
+                                        s32 flags = 0, members = 0;
+                                        GetGameData()->mFlags->Set(member + 97);
+                                        for (s32 i = 0; i < 3; ++i) {
+                                            if (GetGameData()->mFlags->Test(97 + i)) {
+                                                ++flags;
+                                            }
+                                            if (GetGameData()->mPartyIds[(u8) i] != -1) {
+                                                ++members;
+                                            }
+                                        }
+                                        if (flags == members) {
+                                            unit->func_0204be30(14, FX32_ONE);
+                                            unit->SetFlag(1 << 14);
+                                            MapMenu()->ShowMessage(22, NULL, 0);
+                                            data_020ddbd8->PlaySound(58, -1);
+                                        }
+                                    }
+                                    break;
+                                case 1: {
+                                    u32 flags = 0;
+                                    if (!GetGameData()->IsGimmickCleared()) {
+                                        for (s32 j = 0; j < GetGameData()->mGimmickData[0]; ++j) {
+                                            if (GetGameData()->mGimmickData[j + 1] == GetGameData()->mDungeonNo &&
+                                                !GetGameData()->mFlags->Test(97 + j)) {
+                                                GetGameData()->mFlags->Set(97 + j);
+                                                unit->func_0204be30(14, FX32_ONE);
+                                                unit->SetFlag(1 << 14);
+                                                data_020ddbd8->PlaySound(57, -1);
+                                            }
+                                            if (GetGameData()->mFlags->Test(97 + j)) {
+                                                ++flags;
+                                            }
+                                        }
+                                        if (flags == GetGameData()->mGimmickData[0] && GetGameData()->IsGimmickCleared()) {
+                                            MapMenu()->ShowMessage(22, NULL, 0);
+                                        }
+                                    }
+                                    break;
+                                }
+                            }
                             break;
                         }
                     }
                 }
-                packet = network->FindPacket(peer, 20, NULL);
+                packet = network->FindPacket(peer, 20);
                 if (packet) {
                     u16 index;
                     u32 value;
@@ -537,156 +505,182 @@ void FieldController::func_02077238() {
             }
         }
     }
-    if (node) {
-        AttackIntervals normal = {{FX32_CONST(30), FX32_CONST(24), FX32_CONST(24), FX32_CONST(24)}};
-        AttackIntervals heavy  = {{FX32_CONST(48), FX32_CONST(36), FX32_CONST(24), FX32_CONST(24)}};
-        for (; node; node = node->mNext) {
-            cAction *unit = static_cast<cAction *>(node->mCharacter);
-            u32 id        = unit->GetId();
-            u32 index     = 0;
-            u32 packet;
-            do {
-                packet = network->FindPacket(id, 30, &index);
-                if (!packet) {
-                    break;
+    for (; node; node = node->mNext) {
+        cAction *unit = static_cast<cAction *>(node->mCharacter);
+        u16 id        = unit->GetId();
+        u32 index     = 0;
+        u32 packet;
+        do {
+            packet = network->FindPacket(id, 30, &index);
+            if (!packet) {
+                break;
+            }
+            u8 sequence = network->func_0207d998(packet);
+            if (Multiplayer::IsActive() && !Multiplayer::GetInstance()->RecordEvent(id, sequence)) {
+                continue;
+            }
+            u16 target    = network->func_0207d9d4(packet);
+            u16 type      = network->func_0207da0c(packet);
+            s16 amount    = network->func_0207da7c(packet);
+            s16 a         = network->func_0207db24(packet);
+            s16 b         = network->func_0207db5c(packet);
+            s16 condition = network->func_0207db94(packet);
+            s16 duration  = network->func_0207dbcc(packet);
+            u16 flags     = network->func_0207da44(packet);
+            manager->func_020535b4(id, target, type, flags, amount, a, b, condition, duration);
+            u16 knockback = network->func_0207daec(packet);
+            if (knockback) {
+                cCharacter *hit = manager->GetCharacter(target);
+                if (hit && hit->mUnk_3A4 == 7) {
+                    cVecFx32 delta(0, 0, 0);
+                    delta.z   = ((knockback << FX32_SHIFT) / 1000) / 256;
+                    u16 angle = network->func_0207dab4(packet) - hit->mDirection;
+                    RotateY(hit->mKnockback, delta.x, delta.y, delta.z, angle);
+                    hit->ClearFlag(16);
+                    hit->ClearFlag(32);
+                    hit->ClearFlag(64);
+                    hit->SetFlag(1 << 19);
                 }
-                u8 sequence = network->func_0207d998(packet);
-                if (Multiplayer::IsActive() && !Multiplayer::GetInstance()->RecordEvent(id, sequence)) {
-                    continue;
-                }
-                u16 target    = network->func_0207d9d4(packet);
-                u16 type      = network->func_0207da0c(packet);
-                s16 amount    = network->func_0207da7c(packet);
-                s16 a         = network->func_0207db24(packet);
-                s16 b         = network->func_0207db5c(packet);
-                s16 condition = network->func_0207db94(packet);
-                s16 duration  = network->func_0207dbcc(packet);
-                u16 flags     = network->func_0207da44(packet);
-                manager->func_020535b4(id, target, type, flags, amount, a, b, condition, duration);
-                u16 knockback = network->func_0207daec(packet);
-                if (knockback) {
-                    cCharacter *hit = manager->GetCharacter(target);
-                    if (hit && hit->mUnk_3A4 == 7) {
-                        cVecFx32 delta(0, 0, 0);
-                        delta.z   = ((knockback << FX32_SHIFT) / 1000) / 256;
-                        u16 angle = network->func_0207dab4(packet) - hit->mDirection;
-                        RotateY(hit->mKnockback, delta.x, delta.y, delta.z, angle);
-                        hit->ClearFlag(16);
-                        hit->ClearFlag(32);
-                        hit->ClearFlag(64);
-                        hit->SetFlag(1 << 19);
-                    }
-                }
-            } while (index < 32);
+            }
+        } while (index < 32);
 
-            packet = network->FindPacket(id, 43, NULL);
-            if (packet) {
-                bool immediate = false;
-                u16 sequence   = 0;
-                char message[36], text[60];
-                network->func_0207ebf8(packet, &immediate, &sequence, message);
-                bool display = false;
-                if (id == Multiplayer::GetLocalPlayerId()) {
-                    if (immediate) {
-                        display = true;
-                    }
-                } else if (sequence != multi->GetCounter(id)) {
-                    multi->SetCounter(id, sequence);
+        packet = network->FindPacket(id, 43);
+        if (packet) {
+            bool display   = false;
+            bool immediate = false;
+            u16 sequence   = 0;
+            char text[60], message[36];
+            network->func_0207ebf8(packet, &immediate, &sequence, message);
+            if (id == Multiplayer::GetLocalPlayerId()) {
+                if (immediate) {
                     display = true;
                 }
-                if (display) {
-                    sprintf(text, "%s:%s", GetGameData()->GetUnit(id + firstPeerUnit)->mName, message);
-                    MapMenu()->ShowMessage(1, text, 0);
-                }
+            } else if (sequence != multi->GetCounter(id)) {
+                display = true;
+                multi->SetCounter(id, sequence);
             }
+            if (display) {
+                sprintf(text, "%s:%s", GetGameData()->GetUnit(id + firstPeerUnit)->mName, message);
+                MapMenu()->ShowMessage(1, text, 0);
+            }
+        }
 
-            if ((CAdvManager::GetInstance()->mScript->IsRunning() ||
-                 (unit->mUnk_3B0 == 1 && !FadeManager::GetInstance()->mFading)) &&
-                unit->IsDead() == false && !mUnk_FB5) {
-                packet = network->FindPacket(id, 24, NULL);
-                if (packet && unit->mEventMoveState != 8) {
-                    unit->vfunc_58(1);
-                    if (unit->mUnk_3B0 == 1) {
-                        unit->SetManualAction(0);
-                    }
-                    if (unit->mStats.mConditions.IsActive(5)) {
-                        unit->Retreat(network->ReadMove(packet), 10);
-                    } else {
-                        unit->Move(network->ReadMove(packet), FX32_CONST(10), true, true, false);
-                    }
-                    unit->ClearFlag(1 << 11);
-                    unit->mUnk_3AC        = 0;
-                    unit->mEventMoveState = 1;
+        if ((CAdvManager::GetInstance()->mScript->IsRunning() ||
+             (unit->mUnk_3B0 == 1 && !FadeManager::GetInstance()->mFading)) &&
+            unit->IsDead() == false && !mUnk_FB5) {
+            packet = network->FindPacket(id, 24);
+            if (packet && unit->mEventMoveState != 8) {
+                unit->vfunc_58(1);
+                if (unit->mUnk_3B0 == 1) {
+                    unit->SetManualAction(0);
+                }
+                if (unit->mStats.mConditions.IsActive(5)) {
+                    unit->Retreat(network->ReadMove(packet), 10);
+                } else {
+                    unit->Move(network->ReadMove(packet), FX32_CONST(10), true, true, false);
+                }
+                unit->ClearFlag(1 << 11);
+                unit->mUnk_3AC        = 0;
+                unit->mEventMoveState = 1;
+            }
+        }
+        if (id < 3) {
+            packet = network->FindPacket(id, 31);
+            if (packet) {
+                s32 hp = network->func_0207dc58(packet);
+                if (hp > 0) {
+                    s32 current = unit->mStats.GetHp();
+                    unit->mStats.SetHp(current + hp);
+                    MenuManager::GetInstance()->RedrawFieldMenu();
+                }
+                s32 sp = network->func_0207dca0(packet);
+                if (sp > 0) {
+                    unit->mStats.SetSp(unit->mStats.mBase.mSp + sp);
+                    MenuManager::GetInstance()->RedrawFieldMenu();
                 }
             }
-            if (id < 3) {
-                packet = network->FindPacket(id, 31, NULL);
-                if (packet) {
-                    s32 hp = network->func_0207dc58(packet);
-                    if (hp > 0) {
-                        unit->mStats.SetHp(unit->mStats.GetHp() + hp);
-                        MenuManager::GetInstance()->RedrawFieldMenu();
-                    }
-                    s32 sp = network->func_0207dca0(packet);
-                    if (sp > 0) {
-                        unit->mStats.SetSp(unit->mStats.mBase.mSp + sp);
-                        MenuManager::GetInstance()->RedrawFieldMenu();
-                    }
-                }
+        }
+        if (unit->mUnk_3B0 == 1) {
+            if (unit->IsDead() != false || CAdvManager::GetInstance()->mScript->IsRunning()) {
+                continue;
             }
-            if (unit->mUnk_3B0 == 1) {
-                if (unit->IsDead() || CAdvManager::GetInstance()->mScript->IsRunning()) {
-                    continue;
-                }
-                packet = network->FindPacket(id, 29, NULL);
-                if (packet) {
-                    s32 unitId = unit->GetAppearance().mUnk_00;
-                    if (Inventory::GetInstance()->HasArrows(unitId)) {
-                        if (unit->mEventMoveState == 2 || unit->mEventMoveState == 0) {
-                            UpdateAttackInterval(unit, normal, heavy);
+            packet = network->FindPacket(id, 29);
+            if (packet) {
+                if (Inventory::GetInstance()->HasArrows(unit->GetAppearance().mUnk_00)) {
+                    if (unit->mEventMoveState == 2 || unit->mEventMoveState == 0) {
+                        if (unit->mUnk_3F0 > 0) {
+                            if (unit->mUnk_3F4 < 4) {
+                                ++unit->mUnk_3F4;
+                            }
+                        } else {
+                            unit->mUnk_3F4 = 0;
                         }
-                        unit->vfunc_58(1);
-                        fx32 speed = manager->func_020566b0(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
-                        fx32 other = manager->func_020567c4(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
-                        unit->SetManualAction(2);
-                        unit->MoveToTarget(network->func_0207d8a4(packet), speed, other, false);
-                        unit->mEventMoveState = 2;
-                    } else {
-                        unit->ClearFlag(1 << 11);
+                        fx32 normal[4] = {FX32_CONST(30), FX32_CONST(24), FX32_CONST(24), FX32_CONST(24)};
+                        fx32 heavy[4]  = {FX32_CONST(48), FX32_CONST(36), FX32_CONST(24), FX32_CONST(24)};
+                        fx32 duration  = 0;
+                        Equipment item = *Inventory::GetInstance()->GetEquippedData(unit->GetAppearance().mUnk_00, 0);
+                        switch (item.mType) {
+                            case ITEM_KNIFE:
+                            case ITEM_1H_SWORD:
+                            case ITEM_1H_SPEAR:
+                            case ITEM_1H_AX:
+                            case ITEM_CLUB:
+                            case ITEM_ROD:
+                            case ITEM_KATAR:
+                            case ITEM_BOOK:
+                            case ITEM_TYPE_COUNT:
+                                duration = normal[unit->mUnk_3F4 - 1];
+                                break;
+                            case ITEM_2H_SWORD:
+                            case ITEM_2H_SPEAR:
+                            case ITEM_2H_AX:
+                            case ITEM_BOW:
+                                duration = heavy[unit->mUnk_3F4 - 1];
+                                break;
+                        }
+                        unit->mUnk_3F0 = duration;
                     }
-                }
-                packet = network->FindPacket(id, 28, NULL);
-                if (packet) {
                     unit->vfunc_58(1);
-                    unit->SetManualAction(1);
-                    Multiplayer::GetLocalPlayerId();
-                    unit->MoveToTarget(network->func_0207d82c(packet), FX32_CONST(110), false);
+                    fx32 speed = manager->func_020566b0(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
+                    fx32 other = manager->func_020567c4(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
+                    unit->SetManualAction(2);
+                    unit->MoveToTarget(network->func_0207d8a4(packet), speed, other, false);
+                    unit->mEventMoveState = 2;
+                } else {
+                    unit->ClearFlag(1 << 11);
                 }
-                this->func_02078610(unit);
-                this->func_0207886c(unit);
-            } else if (unit->mUnk_3B0 == 0) {
-                packet = network->FindPacket(id, 34, NULL);
-                if (packet) {
-                    u16 type   = network->func_0207dee0(packet);
-                    u16 target = network->func_0207df18(packet);
-                    u16 arg    = network->func_0207df50(packet);
-                    u16 flag   = network->func_0207df88(packet);
-                    fx32 value = network->func_0207dfc0(packet);
-                    unit->QueueCommand(type, (u8) target, arg, flag, value);
-                }
-                packet = network->FindPacket(id, 23, NULL);
-                if (packet) {
-                    fx32 value            = network->func_0207d494(packet);
-                    unit->mEventMoveState = 0;
-                    unit->QueueMove(0, 0, value);
-                }
-                packet = network->FindPacket(id, 25, NULL);
-                if (packet) {
-                    u16 arg               = network->func_0207d624(packet);
-                    fx32 value            = network->func_0207d65c(packet);
-                    unit->mEventMoveState = 1;
-                    unit->QueueMove(11, arg, value);
-                }
+            }
+            packet = network->FindPacket(id, 28);
+            if (packet) {
+                unit->vfunc_58(1);
+                unit->SetManualAction(1);
+                Multiplayer::GetLocalPlayerId();
+                unit->MoveToTarget(network->func_0207d82c(packet), FX32_CONST(110), false);
+            }
+            this->func_02078610(unit);
+            this->func_0207886c(unit);
+        } else if (unit->mUnk_3B0 == 0) {
+            packet = network->FindPacket(id, 34);
+            if (packet) {
+                u16 type   = network->func_0207dee0(packet);
+                u16 target = network->func_0207df18(packet);
+                u16 arg    = network->func_0207df50(packet);
+                u16 flag   = network->func_0207df88(packet);
+                fx32 value = network->func_0207dfc0(packet);
+                unit->QueueCommand(type, (u8) target, arg, flag, value);
+            }
+            packet = network->FindPacket(id, 23);
+            if (packet) {
+                fx32 value            = network->func_0207d494(packet);
+                unit->mEventMoveState = 0;
+                unit->QueueMove(0, 0, value);
+            }
+            packet = network->FindPacket(id, 25);
+            if (packet) {
+                u16 arg               = network->func_0207d624(packet);
+                fx32 value            = network->func_0207d65c(packet);
+                unit->mEventMoveState = 1;
+                unit->QueueMove(11, arg, value);
             }
         }
     }
