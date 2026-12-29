@@ -10,7 +10,13 @@ public:
     /* 28 */ cVecFx32 mScale;
     /* 38 */ MtxFx33 mRotation;
     /* 5C */ u8 mAlpha;
-    /* 5D */ u8 mFlags;
+    /* 5D */ union {
+        /* 5D */ u8 mFlags;
+        struct {
+            /* 5D */ u8 mTranslucent : 1;
+            /* 5D */ u8 mSkipBoxTest : 1;
+        };
+    };
     /* 5E */ GXRgb mColor;
     /* 60 */
 

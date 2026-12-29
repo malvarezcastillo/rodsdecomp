@@ -1179,6 +1179,11 @@ src/Main/Graphics/Renderer.cpp:
     .data       start:0x020c1f78 end:0x020c1fc0
     .bss        start:0x020dd924 end:0x020dd948
 
+src/Main/Graphics/cDisplayObject.cpp:
+    .text       start:0x02043f84 end:0x02044918
+    .data       start:0x020c1fc0 end:0x020c20b8
+    .bss        start:0x020dd948 end:0x020dd994
+
 src/Main/Graphics/DisplayList.cpp:
     complete
     .text       start:0x02044918 end:0x02044c9c

@@ -9,14 +9,14 @@ public:
     /* 24 */ NNSG2dCellAnimation *mAnimation;
     /* 28 */ u32 mFlipH : 1;
     /* 28 */ u32 mFlipV : 1;
-    /* 28 */ u32 mTranslucentDepthUpdate : 1;
+    /* 28 */ u32 mFog : 1;
     /* 2C */ NNSG2dImageProxy *mImage;
     /* 30 */ NNSG2dImagePaletteProxy *mPalette;
     /* 34 */ cVecFx32 mScale;
     /* 44 */ cVecFx32 mUnk_44;
     /* 54 */ GXRgb mColor;
     /* 56 */ u8 mAlpha;
-    /* 57 */ u8 mUnk_57;
+    /* 57 */ u8 mPaletteOffset;
     /* 58 */ u32 mUnk_58;
     /* 5C */
 

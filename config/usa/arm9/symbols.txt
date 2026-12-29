@@ -2124,21 +2124,21 @@ _ZN8Renderer13SetProjectionEv kind:function(arm,size=0x84) addr:0x02043cf0
 _ZN8Renderer11LookAtSceneERK7VecFx32 kind:function(arm,size=0xc8) addr:0x02043d74
 _ZN8Renderer6LookAtERK7VecFx32 kind:function(arm,size=0xc8) addr:0x02043e3c
 _ZNK8Renderer17GetCameraPositionERK7VecFx32 kind:function(arm,size=0x80) addr:0x02043f04
-func_02043f84 kind:function(arm,size=0x44) addr:0x02043f84
+_ZN14cDisplayObjectC2Ei kind:function(arm,size=0x44) addr:0x02043f84
 _ZN14cDisplayObjectD1Ev kind:function(arm,size=0x18) addr:0x02043fc8
 _ZN14cDisplayObjectD0Ev kind:function(arm,size=0x20) addr:0x02043fe0
-func_02044000 kind:function(arm,size=0x18) addr:0x02044000
-func_02044018 kind:function(arm,size=0x8) addr:0x02044018
-func_02044020 kind:function(arm,size=0x8) addr:0x02044020
-func_02044028 kind:function(arm,size=0x1c) addr:0x02044028
-func_02044044 kind:function(arm,size=0x4) addr:0x02044044
-func_02044048 kind:function(arm,size=0x8) addr:0x02044048
-func_02044050 kind:function(arm,size=0x8) addr:0x02044050
-func_02044058 kind:function(arm,size=0x4) addr:0x02044058
-func_0204405c kind:function(arm,size=0x24) addr:0x0204405c
+_ZN14cDisplayObjectD2Ev kind:function(arm,size=0x18) addr:0x02044000
+_ZN14cDisplayObject11GetPositionEv kind:function(arm,size=0x8) addr:0x02044018
+_ZNK14cDisplayObject11GetPositionEv kind:function(arm,size=0x8) addr:0x02044020
+_ZN14cDisplayObject11SetPositionERK8cVecFx32 kind:function(arm,size=0x1c) addr:0x02044028
+_ZN14cDisplayObject14UpdateDistanceEv kind:function(arm,size=0x4) addr:0x02044044
+_ZNK14cDisplayObject13IsTranslucentEv kind:function(arm,size=0x8) addr:0x02044048
+_ZN14cDisplayObject9IsVisibleEP11DisplayList kind:function(arm,size=0x8) addr:0x02044050
+_ZN14cDisplayObject4DrawEP11DisplayList kind:function(arm,size=0x4) addr:0x02044058
+_ZN14cDisplayDirectC2Ev kind:function(arm,size=0x24) addr:0x0204405c
 _ZN14cDisplayDirectD1Ev kind:function(arm,size=0x14) addr:0x02044080
 _ZN14cDisplayDirectD0Ev kind:function(arm,size=0x1c) addr:0x02044094
-func_020440b0 kind:function(arm,size=0x14) addr:0x020440b0
+_ZN14cDisplayDirectD2Ev kind:function(arm,size=0x14) addr:0x020440b0
 _ZN16cDisplayCellAnimC2Ev kind:function(arm,size=0x7c) addr:0x020440c4
 _ZN16cDisplayCellAnimD1Ev kind:function(arm,size=0x28) addr:0x02044140
 _ZN16cDisplayCellAnimD0Ev kind:function(arm,size=0x30) addr:0x02044168
@@ -2152,15 +2152,15 @@ _ZN16cDisplayCellAnim9IsVisibleEP11DisplayList kind:function(arm,size=0x14) addr
 _ZN16cDisplayCellAnim4DrawEP11DisplayList kind:function(arm,size=0x9c) addr:0x02044214
 _ZN16cDisplayCellAnim14SetPolygonAttrEP11DisplayList kind:function(arm,size=0x68) addr:0x020442b0
 _ZN16cDisplayCellAnim8DrawCellEP11DisplayList kind:function(arm,size=0x6c) addr:0x02044318
-func_02044384 kind:function(arm,size=0x1a4) addr:0x02044384
-func_02044528 kind:function(arm,size=0x5c) addr:0x02044528
+_Z13ApplyMaterialP9NNSG3dRS_ kind:function(arm,size=0x1a4) addr:0x02044384 local
+_ZN17cDisplayRenderObjC2Ev kind:function(arm,size=0x5c) addr:0x02044528
 _ZN17cDisplayRenderObjD1Ev kind:function(arm,size=0x20) addr:0x02044584
 _ZN17cDisplayRenderObjD0Ev kind:function(arm,size=0x28) addr:0x020445a4
-func_020445cc kind:function(arm,size=0x20) addr:0x020445cc
-func_020445ec kind:function(arm,size=0x2c) addr:0x020445ec
-func_02044618 kind:function(arm,size=0x58) addr:0x02044618
-func_02044670 kind:function(arm,size=0x164) addr:0x02044670
-func_020447d4 kind:function(arm,size=0x144) addr:0x020447d4
+_ZN17cDisplayRenderObjD2Ev kind:function(arm,size=0x20) addr:0x020445cc
+_ZNK17cDisplayRenderObj13IsTranslucentEv kind:function(arm,size=0x2c) addr:0x020445ec
+_ZN17cDisplayRenderObj14UpdateDistanceEv kind:function(arm,size=0x58) addr:0x02044618
+_ZN17cDisplayRenderObj9IsVisibleEP11DisplayList kind:function(arm,size=0x164) addr:0x02044670
+_ZN17cDisplayRenderObj4DrawEP11DisplayList kind:function(arm,size=0x144) addr:0x020447d4
 _ZN11DisplayListC2Ev kind:function(arm,size=0x78) addr:0x02044918
 _ZN11DisplayList15SetPolygonRangeEii kind:function(arm,size=0xc) addr:0x02044990
 _ZN11DisplayList11NextPolygonEv kind:function(arm,size=0x38) addr:0x0204499c
@@ -6319,7 +6319,7 @@ _ZTV9cResource kind:data(any) addr:0x020c1f30
 _ZTV16cResourceManager kind:data(any) addr:0x020c1f4c
 sScale kind:data(any) addr:0x020c1f78 local
 _ZTV18cDisplayCellAnimEx kind:data(any) addr:0x020c1f84
-data_020c1fc0 kind:data(any) addr:0x020c1fc0
+sObject kind:data(any) addr:0x020c1fc0 local
 _ZTI17cDisplayRenderObj kind:data(any) addr:0x020c1fc4
 _ZTI14cDisplayDirect kind:data(any) addr:0x020c1fd0
 _ZTS14cDisplayDirect kind:data(any) addr:0x020c1fdc
@@ -7597,8 +7597,9 @@ sInstance kind:bss addr:0x020dd928 local
 sShadowSlope kind:bss addr:0x020dd92c local
 sPosition kind:bss addr:0x020dd930 local
 sOffset kind:bss addr:0x020dd93c local
-data_020dd948 kind:bss addr:0x020dd948
-data_020dd954 kind:bss addr:0x020dd954
+sDisplayList kind:bss addr:0x020dd948 local
+sUsedPolygons kind:bss addr:0x020dd94c local
+sPolygonMap kind:bss addr:0x020dd954 local
 data_020dd994 kind:bss addr:0x020dd994
 data_020dd998 kind:bss addr:0x020dd998
 data_020ddb04 kind:bss addr:0x020ddb04
