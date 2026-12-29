@@ -70,8 +70,7 @@ main	0x0200b458	0x0200b84c	NitroSDK/snd	snd_bank
 main	0x0200b84c	0x0200b858	NitroSDK/pxi	pxi_init
 main	0x0200b858	0x0200bb68	NitroSDK/pxi	pxi_fifo
 main	0x0200bb68	0x0200bd54	NitroSDK/fs	fs_command
-main	0x0200bd54	0x0200c6ec	NitroSDK/fs	fs_command_default
-main	0x0200c6ec	0x0200c6f4	NitroSDK/fs	?
+main	0x0200bd54	0x0200c6f4	NitroSDK/fs	fs_command_default
 main	0x0200c6f4	0x0200d264	NitroSDK/fs	fs_archive
 main	0x0200d264	0x0200d7dc	NitroSDK/fs	fs_file
 main	0x0200d7dc	0x0200da34	NitroSDK/fs	fs_rom
@@ -184,15 +183,14 @@ main	0x02028908	0x02028eb0	NitroSystem/fnd	expheap
 main	0x02028eb0	0x02029130	NitroSystem/fnd	frameheap
 main	0x02029130	0x020292ec	NitroSystem/g2d	load_g2d_NAN_load
 main	0x020292ec	0x0202941c	NitroSystem/g2d	load_g2d_NOB_load
-main	0x0202941c	0x02029468	NitroSystem/g2d	?
+main	0x0202941c	0x02029468	NitroSystem/g2d	load_g2d_NCG_load
 main	0x02029468	0x02029500	NitroSystem/g2d	load_g2d_NCL_load
 main	0x02029500	0x02029590	NitroSystem/g2d	load_g2d_Load
 main	0x02029590	0x020299a8	NitroSystem/g2d	g2d_Animation
 main	0x020299a8	0x020299b4	NitroSystem/g2d	g2d_PaletteTable
 main	0x020299b4	0x02029c4c	NitroSystem/g2d	g2d_Image
 main	0x02029c4c	0x02029ce8	NitroSystem/g2d	g2d_SRTControl
-main	0x02029ce8	0x02029f4c	NitroSystem/g2d	g2d_CellAnimation
-main	0x02029f4c	0x02029f54	NitroSystem/g2d	?
+main	0x02029ce8	0x02029f54	NitroSystem/g2d	g2d_CellAnimation
 main	0x02029f54	0x0202b3a4	NitroSystem/g2d	g2d_Renderer
 main	0x0202b3a4	0x0202b4c8	NitroSystem/g2d	internal_g2di_Mtx32
 main	0x0202b4c8	0x0202b7d4	NitroSystem/g2d	g2d_CellTransferManager
@@ -222,7 +220,8 @@ main	0x02035668	0x02035e60	NitroSystem/g3d	cgtool_maya
 main	0x02035e60	0x02036374	NitroSystem/g3d	cgtool_si3d
 main	0x02036374	0x020369b8	NitroSystem/g3d	cgtool_3dsmax
 main	0x020369b8	0x02037020	NitroSystem/g3d	cgtool_xsi
-main	0x02037020	0x02037040	NitroSystem	?
+main	0x02037020	0x02037030	NitroSystem/gfd	gfd_TexVramMan
+main	0x02037030	0x02037040	NitroSystem/gfd	gfd_PlttVramMan
 main	0x02037040	0x020374f8	NitroSystem/gfd	gfd_VramTransferManager
 main	0x020374f8	0x02037648	NitroSystem/snd	main_nnssnd
 main	0x02037648	0x02037760	NitroSystem/snd	resource_mgr

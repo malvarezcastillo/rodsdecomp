@@ -2,16 +2,16 @@
 
 `tools/configure.py` generates `build.ninja`, and `ninja` runs the steps below. The structure comes from [zeldaret/ph](https://github.com/zeldaret/ph).
 
-1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. The ARM7 program is not decompiled in this project.
+1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. The ARM7 program is not decompiled in this project. First, `tools/sha1.py` checks that your ROM is the supported one.
 2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects.
-3. **Compile.** `mwccarm` compiles every file in `src/` and `libs/`.
+3. **Compile.** `mwccarm` compiles the C and C++ files in `src/` and `libs/`, and `mwasmarm` assembles the `.s` files. `ninja objects` stops after this step and needs no ROM.
 4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and removes `.exceptix` from its `KEEP_SECTION` list, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
 5. **Build the ROM.** `ds-rom` packs the linked modules and the extracted files into `rods_usa.nds`.
-6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build.
+6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build. `tools/check_sources.py` fails if a source file is in no `delinks.txt`, and lists the files that are not marked `complete`. Without that list, a ROM could be right only because it contains the original code.
 
 ## Modules
 
-The original DS has 4 MB of RAM for code, variables and loaded files. The main module takes 1.36 MB of it, including its uninitialized variables. The overlays add up to 1.34 MB, so the game only loads the ones it needs. See [overlays.md](overlays.md).
+The original DS has 4 MB of RAM for code, variables and loaded files. The main module takes 1.36 MB of it, including its uninitialized variables. The overlays add up to 1.34 MB, or 1.91 MB with their uninitialized variables, so the game only loads the ones it needs. See [overlays.md](overlays.md).
 
 A module has these sections:
 
@@ -47,7 +47,7 @@ The files under `libs/Nitro*` keep the names and the layout of Nintendo's librar
 - `DGTi_hash2_arm4_small` in `sha1s-arm4cw.c` loads the constants in front of it with fixed offsets, so the linker sees no reference to them. `-force_active` in `ARM9_LD_FLAGS` keeps them.
 - The BIOS calls (`SVC_*`, `0x0200008c` to `0x020007a8`) stay in the original code. They are 18 stubs of two or three instructions with filler bytes between them that differ from game to game. Half of the stubs start at an address that isn't a multiple of 4, where the linker can't place compiled code.
 
-Files that contain no code from the ROM were left out.
+Source files that contain no code from the ROM were left out, but not all of the headers that only they need.
 
 ## Secure area key
 

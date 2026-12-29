@@ -4,6 +4,7 @@
 - [Match its functions](#match-its-functions)
 - [Mark it as complete](#mark-it-as-complete)
 - [Fake matches](#fake-matches)
+- [Bugs of the original game](#bugs-of-the-original-game)
 - [ARM and Thumb](#arm-and-thumb)
 - [Classes](#classes)
 - [Static initializers](#static-initializers)
@@ -41,11 +42,13 @@ If a function almost matches, these changes often help:
 - Use an early `return` instead of a nested `if`, or another kind of loop.
 - Move a small getter into the class, so that the compiler inlines it.
 
-If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me/) with the right compiler and flags (`mwcc_30_137`).
+If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me/) with the right compiler and flags. It needs GCC to collect the headers.
 
 ## Mark it as complete
 
 When every function and all of the data match, add `complete` below the file's name in `delinks.txt` and run `ninja`. The build now links your code instead of the original, and checks the whole ROM.
+
+A table of bytes can look like a list of addresses, and `dsd` then writes relocations for it to `relocs.txt`. The ROM still matches, but the table changes as soon as code moves. Remove such relocations, and the `data_` symbols that they created.
 
 If only symbol names differ, `ninja apply` copies the names from your code to `symbols.txt`. It can't choose between a static variable and its section when both have the same address. In that case, rename the symbol by hand and add `local` at the end of its line.
 
@@ -58,6 +61,14 @@ git grep -n 'Fake match:' -- src include libs
 ```
 
 Only add one when nothing natural works, and say in the comment what the original does. Finding the real source of one is a welcome contribution.
+
+## Bugs of the original game
+
+The source has to keep the bugs of the original game. A comment that starts with `Original bug:` marks those that were found, and says what goes wrong. This command lists them:
+
+```shell
+git grep -n 'Original bug:' -- src
+```
 
 ## ARM and Thumb
 
@@ -73,7 +84,7 @@ It has to come after the headers, because their inline functions are ARM even in
 
 ## Classes
 
-See [classes.md](classes.md) for the class hierarchy. `tools/vtable_sym.py` is not needed here, because all vtables are already named.
+See [classes.md](classes.md) for the class hierarchy.
 
 `-ipa file` lets the compiler see the whole file before it generates code, so the contents and order of a file affect the result. If a function won't match alone, add the rest of its file, including the static variables.
 
@@ -105,7 +116,7 @@ The compiler chooses registers and stack slots from the form of the source. Thes
 - `start += count` and a new variable `tailStart = start + count` lead to different registers in the whole function, from its first instruction on. `CFlag::SetRange` has an example.
 - `*dst++ = ch;` and `*dst = ch; ++dst;` give the same instructions with other registers. So do `x = (a ? b : c) - d;` and an `if` with two complete assignments. `cMessage.cpp` has examples of both.
 - The operands of a multiplication change places if a factor gets its own variable or the calculation moves into an inline function, as in `cApfBin::IntersectWalls`.
-- An inline function that returns a global variable gives other registers than the variable itself. `cMultiStart::vfunc_5C` only matches with `GetGameData()`, not with `gGameData`.
+- An inline function that returns a global variable gives other registers than the variable itself. `cMultiStart::HandleTouch` only matches with `GetGameData()`, not with `gGameData`.
 - The type of a local variable matters even when its value stays the same. In `LotinDraw.hpp`, `s32 sequence` instead of `u16 sequence` moves another load. An enum type instead of `s32` can change where a value is loaded, as with `CharacterAppearance::UnitId` in `cMainEquipSelect::CompareEquipment`.
 - `a ? 0 : 1` and the same expression with two enumerators give `movne` and `moveq` in the opposite order. `cMultiCharMake::SetPage` has an example.
 - `Equipment item; item = *source;` copies member by member and leaves out the members that nothing uses. `Equipment item = *source;` copies the whole structure. `cMainCard::DrawDialogText` has an example.
@@ -139,7 +150,9 @@ A few more rules decide which data exists and where:
 | Command | Purpose |
 | --- | --- |
 | `ninja` | Build and check everything |
+| `ninja objects` | Compile all source files, without a ROM |
+| `ninja rom` | Build the ROM without the checks, for example to try a change |
 | `ninja dis` | Write the disassembly to `build/usa/asm/` |
 | `ninja apply` | Copy symbol names from the build to `config/` |
-| `ninja report` | Generate the progress report |
-| `python tools/mangle.py <file>` | Show the mangled names in a source file |
+| `ninja report` | Write the progress report to `build/usa/report.json` |
+| `python tools/mangle.py <file>` | Compile a source file and show the mangled names that it defines |

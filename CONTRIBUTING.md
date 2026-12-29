@@ -23,11 +23,13 @@
     - `lua/`: Lua 5.1.3
     - `msl/`: Metrowerks C library and C++ runtime
     - `NitroDWC/`, `NitroSDK/`, `NitroSystem/`, `NitroWiFi/`: Nintendo's libraries, in their original layout
+- `openspec/`: Settings and templates of [OpenSpec](https://github.com/Fission-AI/OpenSpec), for proposals that change more than the code, such as support for another version of the game. Matching and naming don't need one.
 - `src/`: Source files for the game
 - `tools/`: Tools for this project
     - `mwccarm/`: Compiler toolchain
     - `configure.py`: Generates `build.ninja`
-    - `mangle.py`: Shows mangled symbol names in a given C/C++ file
+    - `mangle.py`: Compiles a C/C++ file and shows the mangled names that it defines
+    - `check_sources.py`: Finds source files that the ROM is not built from
     - `requirements.txt`: Python libraries
 - `*.sha1`: SHA-1 digests of the supported ROMs
 
@@ -36,6 +38,8 @@ See [docs/decompiling.md](docs/decompiling.md).
 
 A source file is only marked `complete` when the whole build passes with it. A function that matches in objdiff alone does not count.
 
+GitHub checks the format of each pull request, and that all files compile and are marked `complete`. It has no ROM, so it can't check whether they match. Run `ninja` for that.
+
 ## Names
 Classes, vtables, type info and destructors are named after the C++ type information in the ROM, and library functions after matching library code. Keep those names. Everything else is our own naming. See [docs/provenance.md](docs/provenance.md#names) for how each kind of name was obtained.
 
@@ -43,4 +47,4 @@ Classes, vtables, type info and destructors are named after the C++ type informa
 - The `c` or `C` at the start of a class name comes from the type info. Classes without type info get a name without it, such as `GameData`.
 
 ## Code style
-This project has a `.clang-format` file, and all C/C++ files in `include/` and `src/` should follow it. Libraries keep their original formatting.
+This project has a `.clang-format` file, and all C/C++ files in `include/` and `src/` should follow it. The hooks leave the libraries alone. Most of the Nitro libraries have the formatting of the ntrtwl repositories, and the other libraries have that of their original source.

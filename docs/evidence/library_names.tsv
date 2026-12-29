@@ -604,7 +604,6 @@ main	0x0200f814	function	TP_GetCalibratedPoint	NitroSDK/spi:tp	high	unique maske
 main	0x0200f938	function	TP_WaitBusy	NitroSDK/spi:tp	high	unique masked match of 20 fixed bytes; 3 matched caller(s); donor: pmd-sky, pokeheartgold, pokeplatinum C
 main	0x0200f950	function	TP_CheckError	NitroSDK/spi:tp	high	unique masked match of 16 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokeplatinum C; alt name: TP_CheckBusy (hg)
 main	0x0200f964	function	PMi_Lock	NitroSDK/spi:pm	medium	position and structure match pm.c in khdays-decomp and pokeheartgold (reviewed disassembly): takes the work lock, IRQ masking moved to the callers
-main	0x0200f984	function	PMi_WaitBusy	NitroSDK/spi:pm	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.88; donor: pokeheartgold
 main	0x0200fa70	function	PMi_DummyCallback	NitroSDK/spi:pm	medium	position and structure match pm.c in khdays-decomp and pokeheartgold (reviewed disassembly): callback passed by PMi_SetLED and PM_SetBackLight; NULL check added; local
 main	0x0200fa7c	function	PMi_CallCallbackAndUnlock	NitroSDK/spi:pm	medium	position and structure match pm.c in khdays-decomp and pokeheartgold (reviewed disassembly): clears lock and callback, then calls it
 main	0x0200faac	function	PM_Init	NitroSDK/spi:pm	medium	code differs from donor: 1 matched caller(s), 1 aligned caller(s), sim 0.68; donor: pokeheartgold
@@ -616,7 +615,7 @@ main	0x0200fe50	function	PMi_SetLED	NitroSDK/spi:pm	medium	position and structur
 main	0x0200fe84	function	PM_SetBackLightAsync	NitroSDK/spi:pm	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.95; donor: pokeheartgold
 main	0x0200ff0c	function	PM_SetBackLight	NitroSDK/spi:pm	medium	position and structure match pm.c in khdays-decomp and pokeheartgold (reviewed disassembly): synchronous wrapper calling PM_SetBackLightAsync
 main	0x0200ff40	function	PM_ForceToPowerOffAsync	NitroSDK/spi:pm	medium	position and structure match pm.c in khdays-decomp and pokeheartgold (reviewed disassembly): sends utility command 0xe; called through the wrapper of PM_ForceToPowerOff
-main	0x0200ffe0	function	PM_ForceToPowerOff	NitroSDK/spi:pm	medium	code differs from donor: 3 matched caller(s), 1 aligned caller(s), sim 0.40; donor: pokeheartgold
+main	0x0200ffe0	function	PMi_ForceToPowerOff	NitroSDK/spi:pm	medium	compiled source matches; the comparison with the donor gave PM_ForceToPowerOff: code differs from donor: 3 matched caller(s), 1 aligned caller(s), sim 0.40; donor: pokeheartgold
 main	0x0201001c	function	PMi_SetAmp	NitroSDK/spi:pm	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.96; donor: pokeheartgold
 main	0x0201004c	function	PM_GetBackLight	NitroSDK/spi:pm	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.98; donor: pokeheartgold
 main	0x020100ac	function	PMi_SendPxiData	NitroSDK/spi:pm	high	unique masked match of 40 fixed bytes; donor: pmd-sky, pokeheartgold, pokeplatinum C
@@ -691,7 +690,7 @@ main	0x02012554	function	CARDi_TaskThread	NitroSDK/card:card_request	high	unique
 main	0x020125a4	function	CARDi_Request	NitroSDK/card:card_request	high	unique masked match of 296 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold, pokeplatinum C
 main	0x020126f8	function	CARD_InitPulledOutCallback	NitroSDK/card	high	unique masked match of 28 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02012724	function	CARDi_PulledOutCallback	NitroSDK/card	high	unique masked match of 72 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold; local
-main	0x02012778	function	Card_SetPulledOutCallback	NitroSDK/card	medium	masked match (own-relocs) of 12 fixed bytes; donor: pmd-sky; name known only from pmd-sky
+main	0x02012778	function	CARD_SetPulledOutCallback	NitroSDK/card	medium	compiled source matches; the comparison with the donor gave Card_SetPulledOutCallback: masked match (own-relocs) of 12 fixed bytes; donor: pmd-sky; name known only from pmd-sky
 main	0x02012788	function	CARD_IsPulledOut	NitroSDK/card	high	masked match (reloc) of 12 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
 main	0x02012798	function	CARD_TerminateForPulledOut	NitroSDK/card	high	unique masked match of 104 fixed bytes; 1 matched caller(s); donor: pmd-sky, pokeheartgold
 main	0x02012824	function	CARDi_CheckPulledOutCore	NitroSDK/card	high	unique masked match of 84 fixed bytes; 2 matched caller(s); donor: pmd-sky, pokediamond C, pokeheartgold
@@ -950,11 +949,11 @@ main	0x0201f520	function	strcspn	MSL:MSL_Common_string	high	unique masked match 
 main	0x0201f5e0	function	strstr	MSL:MSL_Common_string	high	unique masked match of 108 fixed bytes; 9 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x0201f64c	function	__strtold	MSL:MSL_Common_strtold	high	unique masked match of 4612 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02020898	function	strtod	MSL:MSL_Common_strtold	medium	unique masked match of 196 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold; alt name: strtold (pokeheartgold label, the Lua build in the project references it as strtod)
-main	0x02020978	function	atod	MSL:MSL_Common_strtold	high	masked match (reloc) of 12 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
+main	0x02020978	function	atof	MSL:MSL_Common_strtold	high	compiled source matches; the comparison with the donor gave atod: masked match (reloc) of 12 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02020988	function	__strtoul	MSL:MSL_Common_strtoul	high	unique masked match of 984 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02020d70	function	strtoul	MSL:MSL_Common_strtoul	high	unique masked match of 140 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02020e08	function	strtol	MSL:MSL_Common_strtoul	high	unique masked match of 188 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold
-main	0x02020ed0	function	atol	MSL:MSL_Common_strtoul	high	unique masked match of 16 fixed bytes; 10 matched caller(s); donor: pokediamond asm, pokeheartgold
+main	0x02020ed0	function	atoi	MSL:MSL_Common_strtoul	high	compiled source matches; the comparison with the donor gave atol: unique masked match of 16 fixed bytes; 10 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02020ee4	function	wcslen	MSL:MSL_Common_wstring	high	unique masked match of 28 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02020f00	function	__ieee754_pow	MSL:MSL_DPMath_e_pow	high	unique masked match of 3940 fixed bytes; 1 matched caller(s); donor: pokediamond asm, pokeheartgold
 main	0x02022088	function	copysign	MSL:MSL_DPMath_s_copysign	high	unique masked match of 40 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold
@@ -1052,7 +1051,7 @@ main	0x0202822c	function	_ZSt9terminatev	MSL/runtime	high	unique masked match of
 main	0x02028264	function	__throw_catch_compare	MSL/runtime	high	unique masked match of 432 fixed bytes; 2 matched caller(s); donor: pokeheartgold
 main	0x02028414	function	_Z15__PopStackFrameP12ThrowContextP13ExceptionInfo	MSL/runtime	high	unique masked match of 92 fixed bytes; 2 matched caller(s); donor: pokeheartgold
 main	0x02028470	function	_Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo	MSL/runtime	high	unique masked match of 152 fixed bytes; 3 matched caller(s); donor: pokeheartgold
-main	0x02028510	function	_Z20__FindExceptionTableP13ExceptionInfoPc	MSL/runtime	high	unique masked match of 24 fixed bytes; 1 matched caller(s); donor: pokeheartgold
+main	0x02028510	function	__FindExceptionTable	MSL/runtime	high	compiled source matches; the comparison with the donor gave _Z20__FindExceptionTableP13ExceptionInfoPc: unique masked match of 24 fixed bytes; 1 matched caller(s); donor: pokeheartgold
 main	0x02028530	function	_Z16__SkipUnwindInfoPc	MSL/runtime	high	unique masked match of 40 fixed bytes; 1 matched caller(s); donor: pokeheartgold
 main	0x02028560	function	_Z17__TransferControlP12ThrowContextP13ExceptionInfoPc	MSL/runtime	high	unique masked match of 48 fixed bytes; 2 matched caller(s); donor: pokeheartgold
 main	0x02028590	function	__rethrow	MSL/runtime	high	unique masked match of 72 fixed bytes; donor: pokeheartgold
@@ -1698,7 +1697,7 @@ main	0x020c9b04	bss	gGXState	NitroSDK/gx	high	referenced by 41 matched function(
 main	0x020c9b20	bss	sSubBGExtPltt	NitroSDK/gx	high	referenced by 10 matched function(s)
 main	0x020c9b3c	bss	sClrImg	NitroSDK/gx	high	referenced by 10 matched function(s)
 main	0x020c9b5c	bss	OSi_IrqCallbackInfo	NitroSDK/os	high	referenced by 5 matched function(s)
-main	0x020c9bc0	bss	THREAD_INFO_STRUCT	NitroSDK/os	high	referenced by 18 matched function(s); alt name: OSi_SystemCallbackInSwitchThread, OSi_StackForDestructor
+main	0x020c9bc0	bss	OSi_SystemCallbackInSwitchThread	NitroSDK/os	high	compiled source matches; the comparison with the donor gave THREAD_INFO_STRUCT: referenced by 18 matched function(s); alt name: OSi_SystemCallbackInSwitchThread, OSi_StackForDestructor
 main	0x020c9bcc	bss	OSi_IsThreadInitialized	NitroSDK/os	medium	referenced by 1 matched function(s)
 main	0x020c9be4	bss	OSi_ThreadInfo	NitroWiFi/cps	high	referenced by 45 matched function(s) and 4 aligned
 main	0x020c9bf4	bss	OSi_IdleThread	NitroSDK/os	medium	referenced by 1 matched function(s)
@@ -1836,7 +1835,6 @@ ov062	0x02164f1c	function	DWCi_Acc_SetGsProfileId	NitroDWC/account:dwc_account	h
 ov062	0x02164f24	function	DWCi_Acc_GetFlags	NitroDWC/account:dwc_account	high	unique masked match of 20 fixed bytes; 4 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C; local
 ov062	0x02164f38	function	DWCi_Acc_GetFlag_DataType	NitroDWC/account:dwc_account	high	unique masked match of 12 fixed bytes; 9 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
 ov062	0x02164f48	function	DWC_IsBuddyFriendData	NitroDWC/account:dwc_account	high	name from the ntrtwl NitroDWC source; compiled source matches
-ov062	0x02164f78	function	DWC_IsBuddyFriendData	NitroDWC/account:dwc_account	high	unique masked match of 48 fixed bytes; donor: pokediamond asm, pokeheartgold, pokeplatinum C
 ov062	0x02164fe8	function	DWC_GetFriendDataType	NitroDWC/account:dwc_account	medium	masked match (order/reloc) of 8 fixed bytes; donor: pokediamond asm, pokeheartgold, pokeplatinum C
 ov062	0x02164ff4	function	DWCi_Acc_SetFlags	NitroDWC/account:dwc_account	high	unique masked match of 20 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C; local
 ov062	0x0216500c	function	DWCi_Acc_SetFlag_DataType	NitroDWC/account:dwc_account	high	unique masked match of 28 fixed bytes; 5 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
@@ -3183,7 +3181,7 @@ ov062	0x021cf6a8	bss	stpDwcCnt	NitroDWC/base	high	referenced by 17 matched funct
 ov062	0x021cf6b0	bss	stGt2ConnectionList	NitroDWC/base	high	referenced by 5 matched function(s) and 1 aligned
 ov062	0x021cf730	bss	stConnectionInfoList	NitroDWC/base	high	referenced by 2 matched function(s)
 ov062	0x021cf830	bss	pStRemoteAuthParam	NitroDWC/base	high	referenced by 13 matched function(s)
-ov062	0x021cf83c	bss	s_bInPersistThink	NitroDWC/base	medium	referenced by 0 matched function(s) and 13 aligned
+ov062	0x021cf83c	bss	s_bNeedCloseStatsConnection	NitroDWC/base	medium	compiled source matches; the comparison with the donor gave s_bInPersistThink: referenced by 0 matched function(s) and 13 aligned
 ov062	0x021cf850	bss	stpOptMinComp	NitroDWC/base	high	referenced by 16 matched function(s) and 2 aligned
 ov062	0x021cf870	bss	validAidList	NitroDWC/base	medium	referenced by 1 matched function(s)
 ov062	0x021cf890	bss	stGameMatchKeys	NitroDWC/base	high	referenced by 4 matched function(s)
@@ -3193,9 +3191,9 @@ ov062	0x021d26cc	bss	aliases	NitroDWC/gamespy/common	high	referenced by 2 matche
 ov062	0x021d2744	bss	__GSIACResult	NitroDWC/gamespy/serverbrowsing	high	referenced by 3 matched function(s) and 2 aligned
 ov062	0x021d2748	bss	__GSIACGamename	NitroDWC/gamespy/natneg	high	referenced by 2 matched function(s) and 1 aligned
 ov062	0x021d2820	bss	aUdpObject	NitroDWC/gamespy/common	medium	referenced by 1 matched function(s)
-ov062	0x021d285c	bss	j	NitroDWC/gamespy/gstats	medium	referenced by 1 matched function(s)
+ov062	0x021d285c	bss	g_buckets	NitroDWC/gamespy/gstats	medium	compiled source matches; the comparison with the donor gave j: referenced by 1 matched function(s)
 ov062	0x021d2864	bss	g	NitroDWC/gamespy/gstats	medium	referenced by 1 matched function(s)
-ov062	0x021d286c	bss	serverreqs	NitroDWC/gamespy/gstats	medium	referenced by 1 matched function(s); alt name: rcvlen
+ov062	0x021d286c	bss	gameport	NitroDWC/gamespy/gstats	medium	compiled source matches; the comparison with the donor gave serverreqs: referenced by 1 matched function(s); alt name: rcvlen
 ov062	0x021d2a9c	bss	value	NitroDWC/gamespy/gstats	medium	referenced by 1 matched function(s)
 ov062	0x021d2ca0	bss	nIndex	NitroDWC/gamespy/gt2	medium	referenced by 1 matched function(s)
 ov062	0x021d2ca4	bss	strAddressArray	NitroDWC/gamespy/gt2	medium	referenced by 1 matched function(s)
@@ -3205,7 +3203,7 @@ ov062	0x021d3220	bss	num_local_ips	NitroDWC/gamespy/qr2	medium	referenced by 1 m
 ov062	0x021d3224	bss	local_ip_list	NitroDWC/gamespy/qr2	medium	referenced by 1 matched function(s)
 ov062	0x021d3378	bss	thestr	NitroDWC/gamespy/serverbrowsing	medium	referenced by 1 matched function(s)
 ov062	0x021d3380	bss	SBNullServer	NitroDWC/gamespy/serverbrowsing	medium	referenced by 1 matched function(s) and 1 aligned
-ov062	0x021d3384	bss	g_sortserverlist	NitroDWC/gamespy/serverbrowsing	medium	referenced by 0 matched function(s) and 6 aligned
+ov062	0x021d3384	bss	SBOverrideMasterServer	NitroDWC/gamespy/serverbrowsing	medium	compiled source matches; the comparison with the donor gave g_sortserverlist: referenced by 0 matched function(s) and 6 aligned
 ov062	0x021d33a8	bss	CPSNetMask	NitroWiFi/soc	medium	referenced by 1 matched function(s)
 ov062	0x021d33b8	bss	CPSGatewayIp	NitroWiFi/soc	medium	referenced by 1 matched function(s)
 ov062	0x021d33dc	bss	CPSMyIp	NitroWiFi/soc	high	referenced by 6 matched function(s)

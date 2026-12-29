@@ -7,9 +7,9 @@ Contents:
 
 ## Prerequisites
 
-The build is verified on x86-64 Linux. The tools also support Windows, but this project has not been tested there.
+The build is verified on x86-64 Linux. The tools also support Windows, but this project has not been tested there. macOS is not supported.
 
-1. Install Python 3.11 or later and Ninja.
+1. Install Python 3.11 or later and Ninja. To send functions to decomp.me, install GCC too.
 2. Create a virtual environment and install the Python dependencies:
 ```shell
 python3 -m venv .venv
@@ -34,3 +34,5 @@ A successful build ends with `rods_usa.nds: OK`, which means that the ROM is ide
 
 > [!NOTE]
 > On Linux, wibo runs the compiler. To use Wine instead, run `configure.py` with `-w <path/to/wine>`.
+
+If the download of the compiler fails, get `mwccarm.zip` from another place and unpack it into `tools/mwccarm/`, so that `tools/mwccarm/2.0/sp2p2/mwccarm.exe` exists. To keep it elsewhere, pass that directory to `configure.py` with `--compiler`. The SHA-256 of the archive is in `tools/download_tool.py`.

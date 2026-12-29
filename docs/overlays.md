@@ -83,5 +83,5 @@ Each overlay is identified by the classes whose vtables it contains.
 | 59 | 59 | 2 | `0x0215a840` | `0x20e0` | `0x0` | 17 | ARM | `FieldText::cFieldText` |
 | 60 | 60 | 2 | `0x0215a840` | `0x14a0` | `0x0` | 17 | ARM | `TownMenu::cTownMenuSub` |
 | 61 | 61 | 2 | `0x0215a840` | `0x10c0` | `0x0` | 16 | ARM | `cFieldButterfly` |
-| 62 | 62 | 3 | `0x02161380` | `0x6e220` | `0x5a00` | 2614 | ARM, 158 Thumb |  |
+| 62 | 62 | 3 | `0x02161380` | `0x6e220` | `0x5a00` | 2612 | ARM, 158 Thumb |  |
 | 63 | 63 | 3 | `0x02161380` | `0x20` | `0x84800` | 2 | ARM |  |

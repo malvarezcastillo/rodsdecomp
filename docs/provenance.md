@@ -45,30 +45,32 @@ Verified from the version word in the ARM9 program (`0x04027539`) and the librar
 
 NitroSystem is linked too, but has no version tag.
 
+The ARM7 program is `ichneumon`, a standard component of NitroSDK. This rests on a comparison with the ntrtwl source: compiled with several versions of mwccarm 2.0, it matches functions with about 89% of the bytes of the ARM7 program.
+
 ## Compiler
 
 **The game was compiled with mwccarm 2.0/sp2p2 (build 137).** It is the only version that reproduces the whole game:
 
 | Code | Functions | Match with sp1p7 and sp2 | Match with sp2p2 | Match with sp2p3 and sp2p4 |
 | --- | --- | --- | --- | --- |
-| Game | 5,261 | 5,186 | 5,257 | 5,244 |
+| Game | 5,261 | 5,186 | 5,261 | 5,248 |
 | Lua | 338 | 337 | 338 | 338 |
 | dlmalloc | 22 | 22 | 22 | 20 |
 
-These are the figures of objdiff, which reports four functions as different although the ROM built with sp2p2 is identical. No function matches with another version but not with sp2p2. The source of the game was written with sp2p2, so some of its differences may only reflect that. Lua and dlmalloc don't have this problem, because their source is the original. `luaV_execute` rules out the versions before sp2p2. `dlmalloc` and `init_mparams` rule out those after it, if the allocator was compiled with the same version as the game. The first version for the DSi, `dsi/1.1`, rejects 16 of the source files.
+The source of the game was written with sp2p2, so some of its differences may only reflect that. Lua and dlmalloc don't have this problem, because their source is the original. `luaV_execute` rules out the versions before sp2p2. `dlmalloc` and `init_mparams` rule out those after it, if the allocator was compiled with the same version as the game. The first version for the DSi, `dsi/1.1`, rejects 16 of the source files.
 
 To repeat the comparison, change `MWCC_VERSION` in `tools/configure.py`, run `ninja report` and compare the number of matching functions.
 
 The flags are in `tools/configure.py`:
 
 - Verified by changing one at a time: `-O4,p`, `-ipa file`, `-inline noauto`, `-char signed`, `-interworking`, `-enum int` and `-str reuse,pool`. Lua uses `-str noreuse,nopool`.
-- RTTI is on, since the vtables point to type info. Exceptions are off, since the `.exceptix` section is empty.
+- RTTI is on, since the vtables point to type info. Exceptions are off, since the `.exceptix` section is empty. With exceptions on, only 4,968 functions of the game match.
 - Each source file is either ARM or Thumb, except that inline functions from headers are ARM in both. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both. Single ARM functions in the middle of Thumb code are nearly always virtual functions of a class, and `cSkillDatabase.cpp` and `cItemDatabase.cpp` match with such functions in them.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
 The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6.
 
-NitroWiFi only matches completely with 2.0/sp1 and sp1p2, and is built with sp1p2. `check_frag` in `network.c` differs from sp1p5 on and `CPS_Startup` also with sp2p2. With the first release of 2.0, four functions in `network.c` and two in `ssl.c` differ.
+NitroWiFi only matches completely with 2.0/sp1 and sp1p2, and is built with sp1p2. `check_frag` in `network.c` differs from sp1p5 on and `CPS_Startup` also with sp2p2. With the first release of 2.0, four functions in `network.c`, two in `ssl.c` and `WcmCountBits` differ.
 
 The RC4 library after it (`libs/libcrypto`) was built with an older compiler: `CRYPTO_RC4Init` matches with 1.2/base, sp2 and sp2p3, but not with 1.2/sp3, 1.2/sp4 or any 2.0 version tried. `CRYPTO_RC4Encrypt` was written in assembly, according to pokeplatinum and the name of its object, `rc4s-arm4cw`.
 
@@ -83,7 +85,7 @@ The Metrowerks standard library was prebuilt too, with 2.0/sp2p3 or later: those
 
 The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ. The reconstruction of NitroWiFi has no SSL library, so `libs/NitroWiFi/libraries/ssl` was written from the disassembly. Three functions in `ssl.c` for the server side (`CPSi_SslListen`, `ssl_listen_try` and `send_server_hello`) are not in the ROM, because the linker removes unused functions. They follow the older version in pokediamond, and are there because one of them has a static variable that still takes up space.
 
-The reconstruction of NitroDWC has C source for `account` and most of `base`. The rest is only disassembly there, so `dwc_common.c` and the libraries `ac`, `auth`, `bm` and `util` were written from the disassembly of the game.
+In the version of NitroDWC used here, the reconstruction has C source for `account` and `base`, and only disassembly for `bm`. It includes `ac`, `auth` and `util` as compiled archives. These four libraries and `dwc_common.c` were therefore written from the disassembly of the game. Newer versions have C source for `bm` too.
 
 ## Libraries
 
@@ -92,18 +94,33 @@ The reconstruction of NitroDWC has C source for `account` and most of `base`. Th
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
 | NitroSDK | Built from source, except the BIOS calls (`syscall`). 912 of 914 functions identified. |
-| NitroSystem | Built from source. 532 of 539 functions identified. |
+| NitroSystem | Built from source. All 539 functions identified. |
 | Metrowerks C library and runtime | Built from source. 174 of 176 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
 | NitroDWC, without GameSpy | Built from source, 1,624 functions. 379 functions identified. Most of the others only have address labels in other projects. |
 | NitroWiFi, including CPS and SSL | Built from source, 367 functions. |
 | RC4 (`libcrypto`) | Built from source, 2 functions. The name of the library comes from pokeplatinum. |
 
-[evidence/library_ranges.tsv](evidence/library_ranges.tsv) lists the address range of each library object. An object called `?` is unknown.
+[evidence/library_ranges.tsv](evidence/library_ranges.tsv) lists the address range of each library object. The three objects called `?` in NitroDWC are unknown.
 
 Some parts differ from the versions in other projects: power management (`pm.c`) was mostly rewritten, and there is a streaming decompression block (`mi_uncomp_stream.c`) that the Pokémon games don't have.
 
 The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer than the version in the game. Its changelogs date the difference: the game has the CD key registration that GP gained in July 2007, but not the uniquenick search over several namespaces (September 2007), the blocked list (October 2007) or the changes to server browsing and NAT negotiation from November 2007. The source in `libs/gamespy` leaves these out. The packet structures of `natneg` use byte arrays for unaligned fields, because mwccarm ignores the `#pragma pack` of the original.
+
+### Sources and licences
+
+The licence of this repository (CC0) only covers the project's own work. The libraries belong to their authors:
+
+| Library | Source | Licence |
+| --- | --- | --- |
+| NitroSDK, NitroSystem, NitroWiFi, NitroDWC | [ntrtwl](https://github.com/ntrtwl), changed for this game. The parts without source there were written here. | None given. Reconstructions of Nintendo's code. |
+| Metrowerks C library and runtime | Parts from [pret/pokeplatinum](https://github.com/pret/pokeplatinum) (`subprojects/msl` until August 2023). The rest was written here, with the PowerPC versions in other decompilation projects as a guide. | None given. Some mathematical functions have a notice of Sun Microsystems that allows copying. |
+| GameSpy SDK | [nitrocaster/GameSpy](https://github.com/nitrocaster/GameSpy), taken back to the version of the game | [libs/gamespy/license.txt](../libs/gamespy/license.txt). The MD5 code has a notice of RSA Data Security. |
+| Lua | [lua.org](https://www.lua.org/) | MIT, see [libs/lua/COPYRIGHT](../libs/lua/COPYRIGHT) |
+| dlmalloc | Doug Lea | Public domain |
+| RC4 (`libcrypto`) | Follows `lib/crypto` in [pret/pokeplatinum](https://github.com/pret/pokeplatinum) | None given |
+
+`tools/ninja_syntax.py` comes from Ninja and has the Apache License 2.0.
 
 ## Names
 
@@ -116,7 +133,7 @@ The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer t
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
 | Everything else, such as the methods of `cOverlayManager` | Chosen for this project, from what the code does. Some are [guesses](#guesses). |
 
-[evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for each library name. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. Names with low certainty, which only rest on similarity to code that has changed, are not used in `symbols.txt` until the source confirms them.
+[evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for the library names, except for 67 functions whose names come directly from the matching source. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. Names with low certainty, which only rest on similarity to code that has changed, are not used in `symbols.txt` until the source confirms them.
 
 The names from pokeheartgold include some errors. Four were corrected here, and others may remain among names that come only from that project. The file shows the source of each name.
 

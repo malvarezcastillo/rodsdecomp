@@ -13,9 +13,9 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The full build links every module and reproduces the ROM. All of the game's code is built from source, and so are its libraries:
+The build reproduces the whole ROM. All code of the ARM9, the main processor of the DS, is built from source, except for the BIOS calls and a few version strings. This includes the libraries:
 
-- NitroSDK (except the BIOS calls) and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
+- NitroSDK and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
 - The GameSpy SDK, used for online play (`libs/gamespy`)
 - NitroDWC, Nintendo Wi-Fi Connection (`libs/NitroDWC`)
@@ -26,9 +26,15 @@ The full build links every module and reproduces the ROM. All of the game's code
 
 Some functions only match with a trick, and some functions and members don't have a real name yet. See [Fake matches](docs/decompiling.md#fake-matches) and [CONTRIBUTING.md](CONTRIBUTING.md#names).
 
-The build takes the BIOS calls, a few version strings and some data from your ROM: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service.
+The build takes these parts from your ROM:
 
-Run `ninja report` to get the current progress figures.
+- The program of the ARM7, the second processor. It is a standard component of NitroSDK, not code of the game.
+- The 2,020 compiled Lua scripts, which control maps, events, quests and shops. See [Scripts](docs/scripts.md).
+- Graphics, sound, texts and the other files of the game
+- The BIOS calls and the version strings of the libraries
+- Some data of the ARM9 program: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service
+
+Run `ninja report` to write the current progress figures to `build/usa/report.json`. They only cover the ARM9 program.
 
 ## How to install
 See [INSTALL.md](INSTALL.md).
@@ -47,4 +53,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/decompiling.md](docs/decompilin
 ## Credits
 The project structure and build tools come from [zeldaret/ph](https://github.com/zeldaret/ph) (CC0), which is built on [ds-decomp](https://github.com/AetiasHax/ds-decomp), [ds-rom](https://github.com/AetiasHax/ds-rom), [objdiff](https://github.com/encounter/objdiff) and [wibo](https://github.com/decompals/wibo).
 
-The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) repositories, which pokeplatinum uses.
+The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) repositories, and parts of the Metrowerks library from [pret/pokeplatinum](https://github.com/pret/pokeplatinum). The GameSpy SDK comes from [nitrocaster/GameSpy](https://github.com/nitrocaster/GameSpy). Many library names come from the projects of [pret](https://github.com/pret). See [Sources and licences](docs/provenance.md#sources-and-licences).
