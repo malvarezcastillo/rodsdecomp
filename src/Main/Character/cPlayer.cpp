@@ -22,7 +22,7 @@ u8 cPlayer::GetStandMotion() {
             return MOTION_STAND;
         case 1:
         case 2:
-            if (mBits.mUnk_11) {
+            if (mBits.mBattleStance) {
                 return MOTION_BATTLE_STAND;
             }
             return MOTION_STAND;

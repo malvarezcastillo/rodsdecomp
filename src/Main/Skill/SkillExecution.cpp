@@ -400,7 +400,7 @@ void SkillExecution::ApplyCondition() {
     switch (condition) {
         case 48:
             caster->PlayMotion(cCharacter::MOTION_BATTLE_STAND, FX32_ONE);
-            caster->SetFlag(0x2000);
+            caster->SetFlag(cCharacter::FLAG_INPUT_LOCKED);
             break;
         case 36:
             caster->PlayMotion(12, FX32_ONE);
@@ -1274,7 +1274,7 @@ void SkillExecution::ChargeAttack() {
             attack->SetRadiusScale(caster->vfunc_34());
         } else {
             attack->SetRadiusScale(caster->vfunc_34());
-            caster->SetFlag(8);
+            caster->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
         }
         attack->mFollowedCharacter = mCaster;
         cVecFx32 delta(0, 0, 0);
@@ -1440,7 +1440,7 @@ void SkillExecution::StealItem() {
     if ((u16) RandomRangeInclusive(1, 100) <= chance) {
         s32 job = target->GetAppearance().mJob;
         cEnemyData::GetInstance()->StealItem((u8) job);
-        target->SetFlag(0x20000);
+        target->SetFlag(cCharacter::FLAG_STOLEN);
     } else {
         static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->ShowMessage(17, NULL, 0);
     }

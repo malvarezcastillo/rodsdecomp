@@ -504,7 +504,7 @@ void SkillImpact::RevealHidden(s16 target, s16 attack, bool flag) {
             return;
         }
     }
-    if (!level->mValue && !character->mBits.mUnk_16) {
+    if (!level->mValue && !character->mBits.mHiding) {
         return;
     }
     character->mStats.mConditions.RequestRemoval(31);
@@ -563,10 +563,10 @@ void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {
     delta.z = 96;
     delta.z = FX_MulInline(delta.z, scale);
     RotateY(character->mKnockback, delta.x, delta.y, delta.z, direction);
-    character->ClearFlag(16);
-    character->ClearFlag(32);
-    character->ClearFlag(64);
-    character->SetFlag(0x80000);
+    character->ClearFlag(cCharacter::FLAG_NO_WALL_COLLISION);
+    character->ClearFlag(cCharacter::FLAG_NO_FLOOR);
+    character->ClearFlag(cCharacter::FLAG_NO_GRAVITY);
+    character->SetFlag(cCharacter::FLAG_KNOCKED_BACK);
 }
 
 void SkillImpact::HitReaction(cCharacter *character) {

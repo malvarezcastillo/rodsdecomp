@@ -164,7 +164,7 @@ void cSkillObject::UpdateTargeting() {
         mState                = 2;
         MenuManager::GetInstance()->CancelShortcutSkill(0);
         character->mSkillId = mSkillId;
-        character->SetFlag(0x2000);
+        character->SetFlag(cCharacter::FLAG_INPUT_LOCKED);
     } else {
         Stop();
         MenuManager::GetInstance()->CancelShortcutSkill(1);
@@ -340,7 +340,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
         MoveCaster(mTarget, mPositions[0]);
     } else {
         character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
-        character->SetFlag(0x40000);
+        character->SetFlag(cCharacter::FLAG_CAST_PENDING);
     }
     mState = 3;
 }
@@ -421,7 +421,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
         MoveCaster(mTarget, mPositions[0]);
     } else {
         character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
-        character->SetFlag(0x40000);
+        character->SetFlag(cCharacter::FLAG_CAST_PENDING);
     }
     mState = 3;
 }
@@ -526,12 +526,12 @@ bool cSkillObject::WaitForMovement() {
     if (character->mEventMoveState == 7) {
         return true;
     }
-    BOOL ready = character->mBits.mUnk_18 ? TRUE : FALSE;
+    BOOL ready = character->mBits.mCastPending ? TRUE : FALSE;
     if (!ready) {
         Stop();
         return true;
     }
-    character->ClearFlag(0x40000);
+    character->ClearFlag(cCharacter::FLAG_CAST_PENDING);
     cCondition *conditions = &character->mStats.mConditions;
     if (mSkillId == 93 && conditions->IsActive(31)) {
         conditions->RequestRemoval(31);
@@ -677,8 +677,8 @@ bool cSkillObject::StartCast() {
     u16 duration       = data->GetLevel(mLevel)->mCastTime;
     u32 job            = character->GetAppearance().mJob;
     if (job != 84 && job != 85) {
-        character->SetFlag(4);
-        character->SetFlag(0x2000);
+        character->SetFlag(cCharacter::FLAG_IMMOVABLE);
+        character->SetFlag(cCharacter::FLAG_INPUT_LOCKED);
         character->Stand();
     }
     if (!duration) {
@@ -853,7 +853,7 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
     }
     character->mUnk_3F8        = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
     character->mEventMoveState = 7;
-    character->SetFlag(0x40000);
+    character->SetFlag(cCharacter::FLAG_CAST_PENDING);
     if (mSource != 1) {
         character->vfunc_58(1);
         character->SetManualAction(8);
@@ -912,7 +912,7 @@ bool cSkillObject::UpdateMovement() {
             CreateFinalAttack();
         }
         if (mSkillId != 126 && mSkillId != 133) {
-            character->ClearFlag(8);
+            character->ClearFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
         }
         if (mSkillId == 129) {
             character->SetDirection(mDirection);

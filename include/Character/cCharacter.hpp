@@ -24,6 +24,27 @@ public:
         MOTION_NONE         = 0xff
     };
 
+    enum Flag {
+        FLAG_HIDDEN                 = 1 << 0,
+        FLAG_SHADOW_HIDDEN          = 1 << 1,
+        FLAG_IMMOVABLE              = 1 << 2,
+        FLAG_NO_CHARACTER_COLLISION = 1 << 3,
+        FLAG_NO_WALL_COLLISION      = 1 << 4,
+        FLAG_NO_FLOOR               = 1 << 5,
+        FLAG_NO_GRAVITY             = 1 << 6,
+        FLAG_NOT_SELECTABLE         = 1 << 7,
+        FLAG_CUSTOM_SHADOW          = 1 << 9,
+        FLAG_OWN_COLOR              = 1 << 10,
+        FLAG_BATTLE_STANCE          = 1 << 11,
+        FLAG_INPUT_LOCKED           = 1 << 13,
+        FLAG_FIX_MOTION             = 1 << 14,
+        FLAG_NO_COMMANDS            = 1 << 15,
+        FLAG_HIDING                 = 1 << 16,
+        FLAG_STOLEN                 = 1 << 17,
+        FLAG_CAST_PENDING           = 1 << 18,
+        FLAG_KNOCKED_BACK           = 1 << 19
+    };
+
     struct Size {
         /* 00 */ fx32 mRadius;
         /* 04 */ fx32 mHeight;
@@ -151,21 +172,21 @@ public:
             u32 mImmovable : 1;
             u32 mNoCharacterCollision : 1;
             u32 mNoWallCollision : 1;
-            u32 mUnk_05 : 1;
+            u32 mNoFloor : 1;
             u32 mNoGravity : 1;
-            u32 mUnk_07 : 1;
+            u32 mNotSelectable : 1;
             u32 mUnk_08 : 1;
             u32 mCustomShadow : 1;
-            u32 mUnk_10 : 1;
-            u32 mUnk_11 : 1;
+            u32 mOwnColor : 1;
+            u32 mBattleStance : 1;
             u32 mUnk_12 : 1;
-            u32 mUnk_13 : 1;
+            u32 mInputLocked : 1;
             u32 mFixMotion : 1;
-            u32 mUnk_15 : 1;
-            u32 mUnk_16 : 1;
+            u32 mNoCommands : 1;
+            u32 mHiding : 1;
             u32 mStolen : 1;
-            u32 mUnk_18 : 1;
-            u32 mUnk_19 : 1;
+            u32 mCastPending : 1;
+            u32 mKnockedBack : 1;
         } mBits;
     };
     /* 410 */ cCharacter *mTarget;

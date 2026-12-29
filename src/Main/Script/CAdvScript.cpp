@@ -851,13 +851,13 @@ int Lua_DispExtraCharacter(lua_State *state) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character) {
             if (show) {
-                character->ClearFlag(1);
+                character->ClearFlag(cCharacter::FLAG_HIDDEN);
                 if (!(character->mStats.mSettings.mEnemyFlags & 0x20)) {
-                    character->ClearFlag(2);
+                    character->ClearFlag(cCharacter::FLAG_SHADOW_HIDDEN);
                 }
             } else {
                 character->mFlags = (character->mFlags & ~1) | 1;
-                character->SetFlag(2);
+                character->SetFlag(cCharacter::FLAG_SHADOW_HIDDEN);
             }
         }
     }
@@ -1262,7 +1262,7 @@ int Lua_SetUnitFloor(lua_State *state) {
     LuaScript lua(state);
     s32 slot                                            = lua.GetInt(1);
     bool enabled                                        = lua.GetBool(2);
-    data_020ddb08->GetCharacter(slot)->mBits.mUnk_05    = !enabled;
+    data_020ddb08->GetCharacter(slot)->mBits.mNoFloor   = !enabled;
     data_020ddb08->GetCharacter(slot)->mBits.mNoGravity = !enabled;
     return 0;
 }
@@ -1470,9 +1470,9 @@ int Lua_SetUnitMotion(lua_State *state) {
             }
         }
     }
-    data_020ddb08->GetCharacter(lua.GetInt(1))->ClearFlag(0x4000);
+    data_020ddb08->GetCharacter(lua.GetInt(1))->ClearFlag(cCharacter::FLAG_FIX_MOTION);
     data_020ddb08->GetCharacter(lua.GetInt(1))->PlayMotion(motion, FX32_ONE);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->SetFlag(0x4000);
+    data_020ddb08->GetCharacter(lua.GetInt(1))->SetFlag(cCharacter::FLAG_FIX_MOTION);
     return 0;
 }
 

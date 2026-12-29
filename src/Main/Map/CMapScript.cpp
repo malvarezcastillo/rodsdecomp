@@ -580,7 +580,7 @@ void CMapScript::LoadNpcs() {
         } else {
             strcpy(character->mScriptFile, npc->mScriptName);
         }
-        character->SetFlag(4);
+        character->SetFlag(cCharacter::FLAG_IMMOVABLE);
         u16 angle = 0;
         switch (npc->mRotation) {
             case 0:
@@ -615,7 +615,7 @@ void CMapScript::LoadNpcs() {
                 case 4:
                     if (npc->mId == 70 && game->IsGimmickCleared()) {
                         character->PlayMotion(14, FX32_ONE);
-                        character->SetFlag(1 << 14);
+                        character->SetFlag(cCharacter::FLAG_FIX_MOTION);
                     }
                     break;
                 case 6:
@@ -625,7 +625,7 @@ void CMapScript::LoadNpcs() {
                             if (area == game->mDungeonNo) {
                                 if (game->mFlags->Test(97 + j)) {
                                     character->PlayMotion(15, FX32_ONE);
-                                    character->SetFlag(1 << 14);
+                                    character->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                 }
                                 break;
                             }
@@ -635,7 +635,7 @@ void CMapScript::LoadNpcs() {
                 case 7:
                     if (npc->mId >= 72 && npc->mId <= 74 && game->mGimmickData[1] > npc->mId - 72) {
                         character->PlayMotion(15, FX32_ONE);
-                        character->SetFlag(1 << 14);
+                        character->SetFlag(cCharacter::FLAG_FIX_MOTION);
                     }
                     break;
             }
@@ -734,7 +734,7 @@ void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
         pos.z = mSpawnPositions[position].z;
         character->SetPosition(pos);
         character->SetAlpha(0);
-        character->SetFlag(8);
+        character->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
         character->mStats.mSettings.mBits.mUnk_00 = 1;
         manager.ActivateEnemy(slot);
     }
@@ -751,7 +751,7 @@ void CMapScript::SpawnSummon(u8 position, u8 enemy) {
         pos.z = mSummonPositions[position].z;
         character->SetPosition(pos);
         character->SetAlpha(0);
-        character->SetFlag(8);
+        character->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
         character->mStats.mSettings.mBits.mUnk_00 = 1;
         character->mStats.mSettings.mBits.mUnk_01 = 1;
         manager.ActivateEnemy(slot);

@@ -573,14 +573,14 @@ void GameData::SaveConditions(u8 id) {
         conditions->RequestRemoval(i);
         conditions->Remove(i);
         if (i == 31) {
-            character->ClearFlag(1 << 16);
-            character->ClearFlag(1);
+            character->ClearFlag(cCharacter::FLAG_HIDING);
+            character->ClearFlag(cCharacter::FLAG_HIDDEN);
             if (!(character->mStats.mSettings.mEnemyFlags & 32)) {
-                character->ClearFlag(2);
+                character->ClearFlag(cCharacter::FLAG_SHADOW_HIDDEN);
             }
-            character->ClearFlag(8);
+            character->ClearFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
         } else if (i == 48) {
-            character->ClearFlag(1 << 13);
+            character->ClearFlag(cCharacter::FLAG_INPUT_LOCKED);
             if (character->mId == Multiplayer::GetLocalPlayerId()) {
                 SkillManager::GetInstance()->HideGauge();
             }

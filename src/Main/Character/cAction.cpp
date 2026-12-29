@@ -290,14 +290,14 @@ void cAction::UpdateThink(fx32 elapsed) {
 bool cAction::UpdateFollowing(fx32 &elapsed) {
     const s32 kFollowTurn  = 0x2000;
     const fx32 kFollowStop = 0x300;
-    this->ClearFlag(0x800);
+    this->ClearFlag(FLAG_BATTLE_STANCE);
     bool stopped       = false;
     cCharacter *leader = data_020ddb08->GetCharacter(0);
     if (!leader) {
         this->SetFollowState(0);
         return true;
     }
-    if (mBits.mUnk_19) {
+    if (mBits.mKnockedBack) {
         mOffscreenTime = 0;
         return true;
     }
@@ -536,9 +536,9 @@ bool cAction::vfunc_A8(fx32 elapsed) {
 
 void cAction::EndCast() {
     if (!(mStats.mSettings.mEnemyFlags & 0x80) && this->GetAppearance().mJob != 36) {
-        this->ClearFlag(4);
+        this->ClearFlag(FLAG_IMMOVABLE);
     }
-    this->ClearFlag(0x2000);
+    this->ClearFlag(FLAG_INPUT_LOCKED);
     if (mManualAction != 20) {
         this->SetManualAction(0);
         this->vfunc_58(0);
@@ -552,9 +552,9 @@ void cAction::EndCast() {
 
 void cAction::CancelAction() {
     if (!(mStats.mSettings.mEnemyFlags & 0x80) && this->GetAppearance().mJob != 36) {
-        this->ClearFlag(4);
+        this->ClearFlag(FLAG_IMMOVABLE);
     }
-    this->ClearFlag(0x2000);
+    this->ClearFlag(FLAG_INPUT_LOCKED);
     if (mManualAction != 20) {
         this->SetManualAction(0);
         mEventMoveState = 0;
@@ -581,10 +581,10 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
     switch (action) {
         case 8:
             if (mMotionCount > 0) {
-                this->SetFlag(0x800);
-                this->SetFlag(0x8000);
+                this->SetFlag(FLAG_BATTLE_STANCE);
+                this->SetFlag(FLAG_NO_COMMANDS);
                 AttackMotion(this, motion);
-                this->ClearFlag(0x8000);
+                this->ClearFlag(FLAG_NO_COMMANDS);
             } else {
                 mUnk_139C |= 1;
                 this->ResetCurrentAction();
@@ -614,7 +614,7 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
                 }
                 return;
             }
-            this->SetFlag(0x800);
+            this->SetFlag(FLAG_BATTLE_STANCE);
             s32 delay = mUnk_3EC;
             s32 timer = mUnk_3E8;
             if (this->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
@@ -711,7 +711,7 @@ static inline void ReleaseCursor(cAction *unit) {
 
 static inline void OpenGimmick(cCharacter *target) {
     target->PlayMotion(14, FX32_ONE);
-    target->SetFlag(0x4000);
+    target->SetFlag(cCharacter::FLAG_FIX_MOTION);
 }
 
 static inline void AdvanceGimmick(cCharacter *target, u32 step) {
@@ -743,13 +743,13 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                 if (mId >= 3) {
                     this->SetThreat(mTargetId, 0);
                 }
-                this->ClearFlag(0x800);
+                this->ClearFlag(FLAG_BATTLE_STANCE);
                 bool reset = false;
                 if (mManualAction != 20 && mManualAction == 2) {
                     this->SetManualAction(0);
                     this->vfunc_58(0);
                     mEventMoveState = 0;
-                    this->ClearFlag(0x800);
+                    this->ClearFlag(FLAG_BATTLE_STANCE);
                     FieldCursor::GetInstance()->Reset();
                     reset = true;
                 }
@@ -783,14 +783,14 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
             } else {
                 if (mUnk_3F8 > 0) {
                     mCommandTarget = -1;
-                    this->ClearFlag(0x800);
+                    this->ClearFlag(FLAG_BATTLE_STANCE);
                 }
-                this->ClearFlag(0x800);
+                this->ClearFlag(FLAG_BATTLE_STANCE);
                 if (mManualAction != 20 && mManualAction == 2) {
                     this->SetManualAction(0);
                     this->vfunc_58(0);
                     mEventMoveState = 0;
-                    this->ClearFlag(0x800);
+                    this->ClearFlag(FLAG_BATTLE_STANCE);
                     FieldCursor::GetInstance()->Reset();
                 }
             }
@@ -949,7 +949,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                             } else if (data_020ddb30->mMode != 6 && target->mScriptFile[0]) {
                                 cCharacter *player = data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId());
                                 if (player) {
-                                    target->ClearFlag(0x800);
+                                    target->ClearFlag(FLAG_BATTLE_STANCE);
                                     FieldCursor::GetInstance()->ClearTouch();
                                     player->mEventMoveState = 8;
                                 }
@@ -1024,7 +1024,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                     this->CancelAction();
                     mCancelMove = 0;
                     if (mEventMoveState == 7) {
-                        this->ClearFlag(0x40000);
+                        this->ClearFlag(FLAG_CAST_PENDING);
                     }
                     break;
                 }
@@ -1086,7 +1086,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                     this->StopMoving();
                     this->UseCharacterCollision();
                     if (mEventMoveState == 7) {
-                        this->ClearFlag(0x40000);
+                        this->ClearFlag(FLAG_CAST_PENDING);
                     }
                     if (mManualAction != 20) {
                         this->SetManualAction(0);
@@ -2818,19 +2818,19 @@ void cAction::UpdateConditions(fx32 elapsed) {
 
 void cAction::UseWallCollision() {
     if (mThink != THINK_PART && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
-        this->SetFlag(8);
+        this->SetFlag(FLAG_NO_CHARACTER_COLLISION);
     }
-    this->ClearFlag(16);
+    this->ClearFlag(FLAG_NO_WALL_COLLISION);
 }
 
 void cAction::UseCharacterCollision() {
     if (mThink != THINK_PART && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
-        this->ClearFlag(8);
+        this->ClearFlag(FLAG_NO_CHARACTER_COLLISION);
     }
     if (mOverlapping) {
-        this->ClearFlag(16);
+        this->ClearFlag(FLAG_NO_WALL_COLLISION);
     } else {
-        this->SetFlag(16);
+        this->SetFlag(FLAG_NO_WALL_COLLISION);
     }
 }
 
@@ -2846,9 +2846,9 @@ void cAction::InitPart() {
     }
     mPart.mAngle = 0;
     this->SetThink(THINK_PART);
-    this->SetFlag(8);
-    this->ClearFlag(0x40);
-    this->SetFlag(0x80);
+    this->SetFlag(FLAG_NO_CHARACTER_COLLISION);
+    this->ClearFlag(FLAG_NO_GRAVITY);
+    this->SetFlag(FLAG_NOT_SELECTABLE);
     mPart.mState  = 0;
     mPart.mStep   = 0;
     mPart.mTimer  = 0;

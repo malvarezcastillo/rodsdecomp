@@ -600,7 +600,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                         }
                     }
                 }
-                character->SetFlag(0x400);
+                character->SetFlag(cCharacter::FLAG_OWN_COLOR);
                 entry->mState = 1;
                 if (local) {
                     RefreshStats();
@@ -694,14 +694,14 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
             case 0:
                 switch (entry->mId) {
                     case 31:
-                        character->SetFlag(0x10000);
+                        character->SetFlag(cCharacter::FLAG_HIDING);
                         // The original clears and resets bit zero in one assignment.
                         character->mFlags = (character->mFlags & ~1) | 1;
-                        character->SetFlag(2);
-                        character->SetFlag(8);
+                        character->SetFlag(cCharacter::FLAG_SHADOW_HIDDEN);
+                        character->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
                         break;
                     case 48: {
-                        character->SetFlag(0x2000);
+                        character->SetFlag(cCharacter::FLAG_INPUT_LOCKED);
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
                         if (slot == player) {
@@ -775,17 +775,17 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                 s32 effectId;
                 switch (entry->mId) {
                     case 31:
-                        character->ClearFlag(0x10000);
-                        character->ClearFlag(1);
+                        character->ClearFlag(cCharacter::FLAG_HIDING);
+                        character->ClearFlag(cCharacter::FLAG_HIDDEN);
                         if (!(character->mStats.mSettings.mEnemyFlags & 0x20)) {
-                            character->ClearFlag(2);
+                            character->ClearFlag(cCharacter::FLAG_SHADOW_HIDDEN);
                         }
-                        character->ClearFlag(8);
+                        character->ClearFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
                         effectId = 113;
                         create   = true;
                         break;
                     case 48: {
-                        character->ClearFlag(0x2000);
+                        character->ClearFlag(cCharacter::FLAG_INPUT_LOCKED);
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
                         if (slot == player) {

@@ -238,7 +238,7 @@ s32 cCharacter::vfunc_38() {
 }
 
 s32 cCharacter::vfunc_34() {
-    if (mBits.mUnk_19 && mAppearance.mSize != 3 && mAppearance.mSize != 4) {
+    if (mBits.mKnockedBack && mAppearance.mSize != 3 && mAppearance.mSize != 4) {
         return 0x240;
     }
     return GetSize()->mRadius;
@@ -447,13 +447,13 @@ void cCharacter::vfunc_64() {
     switch (mMotion) {
         case MOTION_WALK:
             if (GetAppearance().mKind == CharacterAppearance::KIND_NPC) {
-                ClearFlag(64);
+                ClearFlag(FLAG_NO_GRAVITY);
             }
             offset.z = 0x4D;
             break;
         case MOTION_HIT:
             offset.y = 0;
-            if (!mBits.mUnk_19) {
+            if (!mBits.mKnockedBack) {
                 offset.x = 0;
                 offset.y = 0;
                 offset.z = 0;
@@ -464,7 +464,7 @@ void cCharacter::vfunc_64() {
             break;
         default:
             if (GetAppearance().mKind == CharacterAppearance::KIND_NPC) {
-                SetFlag(64);
+                SetFlag(FLAG_NO_GRAVITY);
             }
             offset.x = 0;
             offset.y = 0;
@@ -614,7 +614,7 @@ void cCharacter::SetSpeed(fx32 speed) {}
 
 void cCharacter::vfunc_AC(s32 motion) {
     mCommands = NULL;
-    if (!mBits.mUnk_15 && mSkillId == 0xff) {
+    if (!mBits.mNoCommands && mSkillId == 0xff) {
         if (motion == MOTION_ATTACK_2 && (mAppearance.mJob == 20 || mAppearance.mJob == 3)) {
             if (HasMotionFlag(0)) {
                 mCommands = GetCommands(5);
@@ -979,15 +979,15 @@ bool cCharacter::Revive(s32 hp, bool stand) {
     stats->SetDead(false);
     stats->SetHp(hp);
     if (stand == true) {
-        ClearFlag(0x4000);
+        ClearFlag(FLAG_FIX_MOTION);
         Stand();
     }
     int category = gMapCategories[(u8) GetGameData()->mMapType];
     if (category == GameData::CATEGORY_FIELD || (u32) category == GameData::CATEGORY_DUNGEON) {
-        ClearFlag(1);
-        ClearFlag(8);
+        ClearFlag(FLAG_HIDDEN);
+        ClearFlag(FLAG_NO_CHARACTER_COLLISION);
         if (!(mStats.mSettings.mEnemyFlags & 0x20)) {
-            ClearFlag(2);
+            ClearFlag(FLAG_SHADOW_HIDDEN);
         }
     }
     mEventMoveState = 0;
@@ -1121,11 +1121,11 @@ bool cCharacter::Update(fx32 elapsed) {
             speed = 0;
         }
     }
-    if (mBits.mUnk_19) {
+    if (mBits.mKnockedBack) {
         if (speed && mMotion == MOTION_HIT) {
             speed = FX32_ONE;
         } else {
-            ClearFlag(0x80000);
+            ClearFlag(FLAG_KNOCKED_BACK);
         }
     }
     mSpeed = speed;
@@ -2087,7 +2087,7 @@ void cCell3DCharacter::Draw() {
     }
     if (mMotion != MOTION_NONE) {
         cBase3DScene *scene = cBase3DScene::GetCurrent();
-        if (!mBits.mUnk_10) {
+        if (!mBits.mOwnColor) {
             GXRgb light = scene->GetLightColor(0);
             u8 red      = (light & 31) + 15;
             if (red > 31) {
@@ -2609,7 +2609,7 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
                 memset(GetGameData()->mEnemyAnnihilationScript, 0, sizeof(GetGameData()->mEnemyAnnihilationScript));
                 cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId()));
                 if (player) {
-                    player->ClearFlag(0x800);
+                    player->ClearFlag(FLAG_BATTLE_STANCE);
                     player->mActionState = 0;
                     FieldCursor::GetInstance()->ClearTouch();
                     data_020ddbbc->mIgnoreMoves = true;
@@ -2658,7 +2658,7 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
         static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(8, mName, 0);
         mStats.mConditions.RefreshStats();
     }
-    SetFlag(8);
+    SetFlag(FLAG_NO_CHARACTER_COLLISION);
     mKnockback.x = 0;
     mKnockback.y = 0;
     mKnockback.z = 0;

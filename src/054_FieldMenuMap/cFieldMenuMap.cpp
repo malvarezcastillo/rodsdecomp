@@ -995,7 +995,7 @@ void cFieldMenuMap::DrawSkill() {
         if (id == 136) {
             icon = 10;
             mMap.Format(SkillInput(12));
-        } else if (id == 93 && character->mBits.mUnk_16) {
+        } else if (id == 93 && character->mBits.mHiding) {
             icon = 12;
             mMap.Format(SkillInput(18));
         } else {

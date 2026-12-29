@@ -274,8 +274,8 @@ void cCharacterManager::ResolveMapCollision(Node *list) {
             bool hit      = map->ResolveMovement(&delta, area, delta);
             movement.y    = y;
             if (hit) {
-                if (character->mBits.mUnk_19) {
-                    character->mBits.mUnk_19 = 0;
+                if (character->mBits.mKnockedBack) {
+                    character->mBits.mKnockedBack = 0;
                 }
                 if (character->mSkillId != 0xff) {
                     character->Stand();
@@ -289,7 +289,7 @@ void cCharacterManager::ResolveMapCollision(Node *list) {
             }
         }
         cylinder.mPosition = cylinder.mPosition + movement;
-        if (!character->mBits.mUnk_05 && map->GetGround(&ground, cylinder)) {
+        if (!character->mBits.mNoFloor && map->GetGround(&ground, cylinder)) {
             cylinder.mPosition.y     = ground.mHeight + 32;
             character->mKnockback.y  = -96;
             character->mGroundHeight = ground.mHeight;
@@ -1937,10 +1937,10 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
         u16 local = Multiplayer::GetLocalPlayerId();
         if (defender->mId == local && stats->mConditions.IsActive(48)) {
             SkillManager::GetInstance()->HideGauge();
-            defender->mBits.mUnk_13 = 0;
+            defender->mBits.mInputLocked = 0;
         }
         if (stats->mConditions.IsActive(31)) {
-            defender->mBits.mUnk_16 = 0;
+            defender->mBits.mHiding = 0;
             defender->mBits.mHidden = 0;
             if (!(stats->mSettings.mEnemyFlags & 32)) {
                 defender->mBits.mShadowHidden = 0;
@@ -2044,8 +2044,8 @@ static inline void StopFieldMovement() {
     u8 slot         = Multiplayer::GetLocalPlayerId();
     cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
     if (player) {
-        player->mBits.mUnk_11 = 0;
-        player->mActionState  = 0;
+        player->mBits.mBattleStance = 0;
+        player->mActionState        = 0;
         FieldCursor::GetInstance()->ClearTouch();
         data_020ddbbc->mIgnoreMoves = true;
     }

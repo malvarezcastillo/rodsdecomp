@@ -118,7 +118,7 @@ cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden)
     if (!character) {
         return NULL;
     }
-    if (character->mBits.mUnk_07) {
+    if (character->mBits.mNotSelectable) {
         return NULL;
     }
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && character->mBits.mHidden) {
@@ -259,7 +259,7 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
     if (GetGameData()->mGimmickData[1] >= count - 1 && GetGameData()->mGimmickData[1] == count - 1) {
         GetGameData()->mGimmickData[1] = count;
         unit->PlayMotion(14, FX32_ONE);
-        unit->SetFlag(1 << 14);
+        unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
         data_020ddbd8->PlaySound(57, -1);
         if (GetGameData()->mGimmickData[0] == count) {
             GetGameData()->mFlags->Set(97);
@@ -317,7 +317,7 @@ void FieldController::ReceivePackets() {
                                     unit->mStats.SetHp(0);
                                     unit->Die(0, cCharacter::MOTION_DEAD);
                                     unit->mHitCooldown = FX32_CONST(10);
-                                    unit->SetFlag(1 << 14);
+                                    unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                     ClearConditions(unit);
                                     if (unit->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                                         cEnemyData::GetInstance()->PlaySound(1, (u8) unit->GetAppearance().mJob);
@@ -348,7 +348,7 @@ void FieldController::ReceivePackets() {
                             if (unit->mStats.GetHp() == 0 && unit->IsDead() == false) {
                                 unit->Die(0, cCharacter::MOTION_DEAD);
                                 unit->mHitCooldown = FX32_CONST(10);
-                                unit->SetFlag(1 << 14);
+                                unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                 ClearConditions(unit);
                             }
                         }
@@ -429,7 +429,7 @@ void FieldController::ReceivePackets() {
                                         }
                                         if (flags == members) {
                                             unit->PlayMotion(14, FX32_ONE);
-                                            unit->SetFlag(1 << 14);
+                                            unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                             MapMenu()->ShowMessage(22, NULL, 0);
                                             data_020ddbd8->PlaySound(58, -1);
                                         }
@@ -443,7 +443,7 @@ void FieldController::ReceivePackets() {
                                                 !GetGameData()->mFlags->Test(97 + j)) {
                                                 GetGameData()->mFlags->Set(97 + j);
                                                 unit->PlayMotion(14, FX32_ONE);
-                                                unit->SetFlag(1 << 14);
+                                                unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                                 data_020ddbd8->PlaySound(57, -1);
                                             }
                                             if (GetGameData()->mFlags->Test(97 + j)) {
@@ -536,10 +536,10 @@ void FieldController::ReceivePackets() {
                     delta.z   = ((distance << FX32_SHIFT) / 1000) / 256;
                     u16 angle = network->ReadEventDirection(packet) - hit->mDirection;
                     RotateY(hit->mKnockback, delta.x, delta.y, delta.z, angle);
-                    hit->ClearFlag(16);
-                    hit->ClearFlag(32);
-                    hit->ClearFlag(64);
-                    hit->SetFlag(1 << 19);
+                    hit->ClearFlag(cCharacter::FLAG_NO_WALL_COLLISION);
+                    hit->ClearFlag(cCharacter::FLAG_NO_FLOOR);
+                    hit->ClearFlag(cCharacter::FLAG_NO_GRAVITY);
+                    hit->SetFlag(cCharacter::FLAG_KNOCKED_BACK);
                 }
             }
         } while (index < 32);
@@ -579,7 +579,7 @@ void FieldController::ReceivePackets() {
                 } else {
                     unit->Move(network->ReadMove(packet), FX32_CONST(10), true, true, false);
                 }
-                unit->ClearFlag(1 << 11);
+                unit->ClearFlag(cCharacter::FLAG_BATTLE_STANCE);
                 unit->mUnk_3AC        = 0;
                 unit->mEventMoveState = 1;
             }
@@ -647,7 +647,7 @@ void FieldController::ReceivePackets() {
                     unit->MoveToTarget(network->ReadAttackTarget(packet), speed, other, false);
                     unit->mEventMoveState = 2;
                 } else {
-                    unit->ClearFlag(1 << 11);
+                    unit->ClearFlag(cCharacter::FLAG_BATTLE_STANCE);
                 }
             }
             packet = network->FindPacket(id, Network::PACKET_INTERACT);
@@ -986,7 +986,7 @@ void FieldController::HandlePadInput(cCharacter *character, s32) {
             (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
             MapMenu()->ToggleMessages();
         }
-        if (game->mChangingTask || character->mBits.mUnk_13 || GetGameData()->mFlags->Test(4017)) {
+        if (game->mChangingTask || character->mBits.mInputLocked || GetGameData()->mFlags->Test(4017)) {
             return;
         }
         bool moving  = false;
@@ -1083,7 +1083,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
     }
     if (FieldCursor::GetInstance()->mEnabled && !(gPadHeld & PAD_PLUS_KEY_MASK) &&
         ((touch->flags & MenuTouch::Down) || FieldCursor::GetInstance()->mTouchActive)) {
-        if (!character || character->mBits.mUnk_13) {
+        if (!character || character->mBits.mInputLocked) {
             return;
         }
         cCharacter *target = NULL;
@@ -1439,7 +1439,7 @@ void FieldController::CheckAreas() {
                 }
                 cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
                 if (unit) {
-                    unit->ClearFlag(1 << 11);
+                    unit->ClearFlag(cCharacter::FLAG_BATTLE_STANCE);
                     unit->mActionState = 4;
                     unit->SetManualAction(0);
                     unit->Stand();
@@ -1645,7 +1645,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         }
     }
     character->vfunc_58(0);
-    character->ClearFlag(1 << 13);
+    character->ClearFlag(cCharacter::FLAG_INPUT_LOCKED);
     if (!character->mStats.mSettings.mBits.mDead) {
         character->Stand();
     }
@@ -1657,10 +1657,10 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
                 unit->mActionState = 4;
             } else if (unit->mStats.mSettings.mBits.mDead) {
                 unit->mBits.mHidden = 1;
-                unit->SetFlag(8);
-                unit->SetFlag(2);
+                unit->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
+                unit->SetFlag(cCharacter::FLAG_SHADOW_HIDDEN);
             }
-            unit->ClearFlag(1 << 11);
+            unit->ClearFlag(cCharacter::FLAG_BATTLE_STANCE);
         }
     }
 }

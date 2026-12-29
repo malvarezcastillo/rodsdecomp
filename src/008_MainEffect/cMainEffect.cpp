@@ -2603,13 +2603,13 @@ void cMainEffect::UpdateWarp() {
             EffectManager *effects = EffectManager::GetInstance();
             effects->AttachEffect(&params, unit, offset, false);
             character->vfunc_58(0);
-            character->mBits.mUnk_13 = 0;
+            character->mBits.mInputLocked = 0;
             character->Stand();
             FieldCursor::GetInstance()->ClearTouch();
             for (s32 i = 0; i < 3; i++) {
                 cCharacter *member = data_020ddb08->GetCharacter(i);
                 if (member) {
-                    member->mBits.mUnk_11 = 0;
+                    member->mBits.mBattleStance = 0;
                 }
             }
             field->mPaused = 1;
