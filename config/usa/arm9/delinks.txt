@@ -1419,6 +1419,11 @@ src/Main/Character/cThinkData.cpp:
     .data       start:0x020c4a08 end:0x020c4a44
     .bss        start:0x0214b51c end:0x0214b520
 
+src/Main/Character/JobData.cpp:
+    .text       start:0x02084c90 end:0x02085160
+    .data       start:0x020c4a44 end:0x020c547c
+    .bss        start:0x0214b520 end:0x0214b524
+
 src/Main/Character/cChrAbility.cpp:
     complete
     .text       start:0x02085160 end:0x02085f80

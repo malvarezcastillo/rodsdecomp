@@ -725,7 +725,7 @@ from:0x02155b8c kind:arm_call_thumb to:0x02091c20 module:main
 from:0x02155b98 kind:arm_call_thumb to:0x020943c0 module:main
 from:0x02155bc8 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02155c04 kind:arm_call_thumb to:0x0205e2b8 module:main
-from:0x02155c10 kind:load to:0x020c4cb6 module:main
+from:0x02155c10 kind:load to:0x020c4c98 add:0x1e module:main
 from:0x02155c30 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02155c48 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02155c60 kind:arm_call to:0x02154bd0 module:overlay(29)

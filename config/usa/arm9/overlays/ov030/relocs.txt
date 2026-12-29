@@ -596,7 +596,7 @@ from:0x021542d8 kind:arm_call_thumb to:0x02091c20 module:main
 from:0x021542e4 kind:arm_call_thumb to:0x02093eb8 module:main
 from:0x02154344 kind:arm_call_thumb to:0x0205e2b8 module:main
 from:0x02154350 kind:load to:0x020ddb08 module:main
-from:0x02154354 kind:load to:0x020c4cb6 module:main
+from:0x02154354 kind:load to:0x020c4c98 add:0x1e module:main
 from:0x0215435c kind:arm_call_thumb to:0x02060778 module:main
 from:0x02154370 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02154388 kind:arm_call_thumb to:0x02060778 module:main

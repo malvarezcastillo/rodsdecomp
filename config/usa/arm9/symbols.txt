@@ -3882,12 +3882,12 @@ _ZN10cThinkData13func_02084b84Eib kind:function(thumb,size=0x5a) addr:0x02084b84
 _ZN10cThinkData13func_02084be0Eib kind:function(thumb,size=0x5a) addr:0x02084be0
 _ZN10cThinkData13func_02084c3cEi kind:function(thumb,size=0x52) addr:0x02084c3c
 _ZN7JobData19SetWeaponAppearanceEi8ItemTypeiS0_P19CharacterAppearance kind:function(thumb,size=0x200) addr:0x02084c90
-func_02084e90 kind:function(thumb,size=0x10) addr:0x02084e90
-func_02084ea0 kind:function(thumb,size=0x9c) addr:0x02084ea0
+_ZN7JobData13func_02084e90Ei kind:function(thumb,size=0x10) addr:0x02084e90
+_ZN7JobData10GetSkillIdEii kind:function(thumb,size=0x9c) addr:0x02084ea0
 _ZN7JobData13GetSkillCountEi kind:function(thumb,size=0x7a) addr:0x02084f3c
 _ZN7JobData13GetSkillIndexEii kind:function(thumb,size=0x198) addr:0x02084fb8
-func_02085150 kind:function(thumb,size=0x6) addr:0x02085150
-func_02085158 kind:function(thumb,size=0x6) addr:0x02085158
+_ZN7JobData13func_02085150Ei kind:function(thumb,size=0x6) addr:0x02085150
+_ZN7JobData13func_02085158Ei kind:function(thumb,size=0x6) addr:0x02085158
 _ZN11cChrAbilityC1Ev kind:function(thumb,size=0x14) addr:0x02085160
 _ZN11cChrAbilityD1Ev kind:function(thumb,size=0x14) addr:0x02085174
 _ZN11cChrAbilityD0Ev kind:function(thumb,size=0x1c) addr:0x02085188
@@ -6867,61 +6867,51 @@ _ZTI10cThinkData kind:data(any) addr:0x020c4a08
 _ZTS10cThinkData kind:data(any) addr:0x020c4a10
 _ZTV10cThinkData kind:data(any) addr:0x020c4a20
 @stringBase0 kind:data(any) addr:0x020c4a30 local
-data_020c4a44 kind:data(any) addr:0x020c4a44
-data_020c4a46 kind:data(any) addr:0x020c4a46
-data_020c4a55 kind:data(any) addr:0x020c4a55
-data_020c4a64 kind:data(any) addr:0x020c4a64
-data_020c4a75 kind:data(any) addr:0x020c4a75
-data_020c4a87 kind:data(any) addr:0x020c4a87
-data_020c4a9b kind:data(any) addr:0x020c4a9b
-data_020c4aaf kind:data(any) addr:0x020c4aaf
-data_020c4ac3 kind:data(any) addr:0x020c4ac3
-data_020c4ad7 kind:data(any) addr:0x020c4ad7
-data_020c4aeb kind:data(any) addr:0x020c4aeb
-data_020c4aff kind:data(any) addr:0x020c4aff
-data_020c4b13 kind:data(any) addr:0x020c4b13
-data_020c4b28 kind:data(any) addr:0x020c4b28
-data_020c4b3d kind:data(any) addr:0x020c4b3d
-data_020c4b52 kind:data(any) addr:0x020c4b52
-data_020c4b67 kind:data(any) addr:0x020c4b67
-data_020c4b7c kind:data(any) addr:0x020c4b7c
-data_020c4b91 kind:data(any) addr:0x020c4b91
-data_020c4ba7 kind:data(any) addr:0x020c4ba7
-data_020c4bbd kind:data(any) addr:0x020c4bbd
-data_020c4bd3 kind:data(any) addr:0x020c4bd3
-data_020c4be9 kind:data(any) addr:0x020c4be9
-data_020c4bff kind:data(any) addr:0x020c4bff
-data_020c4c15 kind:data(any) addr:0x020c4c15
-data_020c4c2b kind:data(any) addr:0x020c4c2b
-data_020c4c41 kind:data(any) addr:0x020c4c41
-data_020c4c58 kind:data(any) addr:0x020c4c58
-data_020c4c72 kind:data(any) addr:0x020c4c72
-data_020c4cb6 kind:data(any) addr:0x020c4cb6
+sNoviceSkills kind:data(any) addr:0x020c4a44 local
+sDarkKnightSkills kind:data(any) addr:0x020c4a46 local
+sShamanSkills kind:data(any) addr:0x020c4a55 local
+sThiefSkills kind:data(any) addr:0x020c4a64 local
+sMerchantSkills kind:data(any) addr:0x020c4a75 local
+sFemalePinkPalette kind:data(any) addr:0x020c4a87 local
+sMalePinkPalette kind:data(any) addr:0x020c4a9b local
+sMaleBluePalette kind:data(any) addr:0x020c4aaf local
+sFemaleBluePalette kind:data(any) addr:0x020c4ac3 local
+sMaleGrayPalette kind:data(any) addr:0x020c4ad7 local
+sFemaleGrayPalette kind:data(any) addr:0x020c4aeb local
+sSwordsmanSkills kind:data(any) addr:0x020c4aff local
+sMaleBrownPalette kind:data(any) addr:0x020c4b13 local
+sMaleGreenPalette kind:data(any) addr:0x020c4b28 local
+sFemaleWhitePalette kind:data(any) addr:0x020c4b3d local
+sFemaleGreenPalette kind:data(any) addr:0x020c4b52 local
+sMaleWhitePalette kind:data(any) addr:0x020c4b67 local
+sFemaleBrownPalette kind:data(any) addr:0x020c4b7c local
+sFemalePurplePalette kind:data(any) addr:0x020c4b91 local
+sMaleOrangePalette kind:data(any) addr:0x020c4ba7 local
+sFemaleYellowPalette kind:data(any) addr:0x020c4bbd local
+sMageSkills kind:data(any) addr:0x020c4bd3 local
+sFemaleOrangePalette kind:data(any) addr:0x020c4be9 local
+sArcherSkills kind:data(any) addr:0x020c4bff local
+sMaleYellowPalette kind:data(any) addr:0x020c4c15 local
+sMalePurplePalette kind:data(any) addr:0x020c4c2b local
+sTaekwonSkills kind:data(any) addr:0x020c4c41 local
+sAcolyteSkills kind:data(any) addr:0x020c4c58 local
+gEquipmentIcons kind:data(any) addr:0x020c4c72
+data_020c4c98 kind:data(any) addr:0x020c4c98
 data_020c4cc0 kind:data(any) addr:0x020c4cc0
 data_020c4ce8 kind:data(any) addr:0x020c4ce8
-data_020c4d14 kind:data(any) addr:0x020c4d14
+sUnk_020c4d14 kind:data(any) addr:0x020c4d14 local
 data_020c4d54 kind:data(any) addr:0x020c4d54
-data_020c4d9c kind:data(any) addr:0x020c4d9c
-data_020c4dea kind:data(any) addr:0x020c4dea
-data_020c4e4a kind:data(any) addr:0x020c4e4a
-data_020c4ece kind:data(any) addr:0x020c4ece
-data_020c4f5e kind:data(any) addr:0x020c4f5e
-data_020c4ff4 kind:data(any) addr:0x020c4ff4
+gSundriesIcons kind:data(any) addr:0x020c4d9c
+gMapCategories kind:data(any) addr:0x020c4dea
+gCardArtIds kind:data(any) addr:0x020c4e4a
+sDualWield kind:data(any) addr:0x020c4ece local
+gEventItemIcons kind:data(any) addr:0x020c4f5e
+sShields kind:data(any) addr:0x020c4ff4 local
 data_020c509e kind:data(any) addr:0x020c509e
 data_020c515c kind:data(any) addr:0x020c515c
-data_020c52e4 kind:data(any) addr:0x020c52e4
-data_020c5476 kind:data(any) addr:0x020c5476
-data_020c5477 kind:data(any) addr:0x020c5477
-data_020c5478 kind:data(any) addr:0x020c5478
-data_020c5479 kind:data(any) addr:0x020c5479
-data_020c547a kind:data(any) addr:0x020c547a
-data_020c547b kind:data(any) addr:0x020c547b
-data_020c5caa kind:data(any) addr:0x020c5caa
-data_020c5cab kind:data(any) addr:0x020c5cab
-data_020c5cac kind:data(any) addr:0x020c5cac
-data_020c5cad kind:data(any) addr:0x020c5cad
-data_020c5cae kind:data(any) addr:0x020c5cae
-data_020c5caf kind:data(any) addr:0x020c5caf
+sWeapons kind:data(any) addr:0x020c52e4 local
+gFirstJobGrowth kind:data(any) addr:0x020c547c
+gSecondJobGrowth kind:data(any) addr:0x020c5cb0
 _ZTI11cChrAbility kind:data(any) addr:0x020c7194
 _ZTS11cChrAbility kind:data(any) addr:0x020c719c
 _ZTV11cChrAbility kind:data(any) addr:0x020c71ac

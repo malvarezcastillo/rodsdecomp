@@ -521,7 +521,7 @@ from:0x02153a5c kind:arm_call_thumb to:0x02093cec module:main
 from:0x02153a90 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02153acc kind:arm_call_thumb to:0x0205e2b8 module:main
 from:0x02153ad8 kind:load to:0x020ddb08 module:main
-from:0x02153adc kind:load to:0x020c4cb6 module:main
+from:0x02153adc kind:load to:0x020c4c98 add:0x1e module:main
 from:0x02153af4 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02153b70 kind:arm_call_thumb to:0x02060778 module:main
 from:0x02153b78 kind:arm_call_thumb to:0x02061d50 module:main
