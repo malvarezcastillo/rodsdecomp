@@ -411,13 +411,13 @@ namespace MultiMenu {
             case 0:
                 mMotion.MoveY(4, -16, 6, 0, 0, true);
                 mMotion.MoveY(4, -48, 6, 0, 1, true);
-                MenuManager::GetInstance()->mUnk_ECE = 5;
+                MenuManager::GetInstance()->mFieldTextId = 5;
                 break;
             case 1:
                 mMotion.MoveY(4, 0, 6, 0, 0, true);
                 mMotion.MoveY(4, -32, 6, 0, 1, true);
                 mMotion.MoveY(4, -64, 6, 0, 2, true);
-                MenuManager::GetInstance()->mUnk_ECE = 6;
+                MenuManager::GetInstance()->mFieldTextId = 6;
                 break;
             case 5:
                 ReturnToFieldMenu();

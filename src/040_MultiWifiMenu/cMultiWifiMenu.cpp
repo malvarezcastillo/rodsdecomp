@@ -89,7 +89,7 @@ namespace MultiMenu {
         GXS_DispOn();
         mState = 6;
         this->SetPage(0);
-        MenuManager::GetInstance()->mUnk_ECF = true;
+        MenuManager::GetInstance()->mShowLinkLevel = true;
     }
 
     void cMultiWifiMenu::InitGraphics() {
@@ -189,7 +189,7 @@ namespace MultiMenu {
             return 0;
         }
         if (mPage == 0 && this->CheckButton(touch, 0, &result)) {
-            MenuManager::GetInstance()->mUnk_ECF = false;
+            MenuManager::GetInstance()->mShowLinkLevel = false;
             ReturnToFieldMenu();
             data_020ddbd8->PlaySound(1);
             data_020ddb30->mUnk_14 = 0;
@@ -324,7 +324,7 @@ namespace MultiMenu {
                 mMotion.MoveY(4, 0, 6, 0, 0, true);
                 mMotion.MoveY(4, -32, 6, 0, 1, true);
                 mMotion.MoveY(4, -64, 6, 0, 2, true);
-                MenuManager::GetInstance()->mUnk_ECE = 18;
+                MenuManager::GetInstance()->mFieldTextId = 18;
                 break;
             case 1:
                 break;

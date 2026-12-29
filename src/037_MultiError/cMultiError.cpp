@@ -75,9 +75,9 @@ namespace MultiMenu {
         this->vfunc_0C();
         this->vfunc_10();
         mState                                            = 6;
-        MenuManager::GetInstance()->mUnk_ECF              = true;
+        MenuManager::GetInstance()->mShowLinkLevel        = true;
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-        MenuManager::GetInstance()->mUnk_ECE              = 16;
+        MenuManager::GetInstance()->mFieldTextId          = 16;
         MenuManager::GetInstance()->mUnk_EB9              = false;
         G2S_SetBG2Offset(0, 0);
 

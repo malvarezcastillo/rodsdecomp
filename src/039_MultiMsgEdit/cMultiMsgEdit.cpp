@@ -417,7 +417,7 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         switch (mView) {
             case 0:
-                MenuManager::GetInstance()->mUnk_ECE = 29;
+                MenuManager::GetInstance()->mFieldTextId = 29;
                 break;
             case 1:
                 break;

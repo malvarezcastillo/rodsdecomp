@@ -180,14 +180,14 @@ void cMainPassword::vfunc_10() {
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
         }
-        MenuManager::GetInstance()->mUnk_ECE = 39;
-        mStep                                = 0;
+        MenuManager::GetInstance()->mFieldTextId = 39;
+        mStep                                    = 0;
     } else {
         buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1535_pas1_bg1_nsc.bin"));
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
-        MenuManager::GetInstance()->mUnk_ECE = 40;
-        mStep                                = 16;
+        MenuManager::GetInstance()->mFieldTextId = 40;
+        mStep                                    = 16;
     }
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_password.msg", 0));
@@ -406,8 +406,8 @@ u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
             buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1535_pas1_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
-            MenuManager::GetInstance()->mUnk_ECE = 40;
-            mPressed                             = -1;
+            MenuManager::GetInstance()->mFieldTextId = 40;
+            mPressed                                 = -1;
             FadeManager::GetInstance()->FadeIn(true, false, 15);
             ++mStep;
             break;

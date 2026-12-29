@@ -1,39 +1,29 @@
-func_ov059_0215a840 kind:function(arm,size=0xdc) addr:0x0215a840
+_ZN9FieldText10cFieldTextC1Ev kind:function(arm,size=0xdc) addr:0x0215a840
 _ZN9FieldText10cFieldTextD1Ev kind:function(arm,size=0xbc) addr:0x0215a91c
 _ZN9FieldText10cFieldTextD0Ev kind:function(arm,size=0xc4) addr:0x0215a9d8
-func_ov059_0215aa9c kind:function(arm,size=0x78) addr:0x0215aa9c
-func_ov059_0215ab14 kind:function(arm,size=0xbc) addr:0x0215ab14
-func_ov059_0215abd0 kind:function(arm,size=0x98) addr:0x0215abd0
-func_ov059_0215ac68 kind:function(arm,size=0x4a8) addr:0x0215ac68
-func_ov059_0215b110 kind:function(arm,size=0x6c) addr:0x0215b110
-func_ov059_0215b17c kind:function(arm,size=0x20) addr:0x0215b17c
-func_ov059_0215b19c kind:function(arm,size=0x90) addr:0x0215b19c
-func_ov059_0215b22c kind:function(arm,size=0x104c) addr:0x0215b22c
-func_ov059_0215c278 kind:function(arm,size=0x110) addr:0x0215c278
-func_ov059_0215c388 kind:function(arm,size=0x5c) addr:0x0215c388
-func_ov059_0215c3e4 kind:function(arm,size=0x14) addr:0x0215c3e4
-func_ov059_0215c3f8 kind:function(arm,size=0x15c) addr:0x0215c3f8
-func_ov059_0215c554 kind:function(arm,size=0x18) addr:0x0215c554
-func_ov059_0215c56c kind:function(arm,size=0x94) addr:0x0215c56c
-data_ov059_0215c620 kind:data(any) addr:0x0215c620
-data_ov059_0215c622 kind:data(any) addr:0x0215c622
-data_ov059_0215c635 kind:data(any) addr:0x0215c635
-data_ov059_0215c64a kind:data(any) addr:0x0215c64a
-data_ov059_0215c660 kind:data(any) addr:0x0215c660
-data_ov059_0215c664 kind:data(any) addr:0x0215c664
-data_ov059_0215c67c kind:data(any) addr:0x0215c67c
-data_ov059_0215c6a4 kind:data(any) addr:0x0215c6a4
-data_ov059_0215c6ea kind:data(any) addr:0x0215c6ea
+_ZN9FieldText10cFieldText8vfunc_08Ev kind:function(arm,size=0x78) addr:0x0215aa9c
+_ZN9FieldText10cFieldText12InitGraphicsEv kind:function(arm,size=0xbc) addr:0x0215ab14
+_ZN9FieldText10cFieldText8vfunc_0CEv kind:function(arm,size=0x98) addr:0x0215abd0
+_ZN9FieldText10cFieldText8vfunc_10Ev kind:function(arm,size=0x4a8) addr:0x0215ac68
+_ZN9FieldText10cFieldText8vfunc_2CEi kind:function(arm,size=0x6c) addr:0x0215b110
+_ZN9FieldText10cFieldText8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x20) addr:0x0215b17c
+_ZN9FieldText10cFieldText8vfunc_30Ev kind:function(arm,size=0x90) addr:0x0215b19c
+_ZN9FieldText10cFieldText8DrawTextEv kind:function(arm,size=0x104c) addr:0x0215b22c
+_ZN9FieldText10cFieldText11DrawButtonsEv kind:function(arm,size=0x110) addr:0x0215c278
+_ZN9FieldText10cFieldText8vfunc_20Ei kind:function(arm,size=0x5c) addr:0x0215c388
+_ZN9FieldText10cFieldText8vfunc_1CEv kind:function(arm,size=0x14) addr:0x0215c3e4
+_ZN9FieldText10cFieldText8vfunc_18Ev kind:function(arm,size=0x15c) addr:0x0215c3f8
+_ZN9FieldText10cFieldText9ClearTextEv kind:function(arm,size=0x18) addr:0x0215c554
+_ZN9FieldText10cFieldText11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x94) addr:0x0215c56c
+_ZN9FieldText12sFloorStrideE kind:data(any) addr:0x0215c620 local
+_ZN9FieldText10sClearedEnE kind:data(any) addr:0x0215c622 local
+_ZN9FieldText10sClearedKoE kind:data(any) addr:0x0215c635 local
+_ZN9FieldText10sClearedJaE kind:data(any) addr:0x0215c64a local
+_ZN9FieldText14sFloorMessagesE kind:data(any) addr:0x0215c660 local
+_ZN9FieldText11sUnlockedEnE kind:data(any) addr:0x0215c67c local
+_ZN9FieldText11sUnlockedJaE kind:data(any) addr:0x0215c6a4 local
+_ZN9FieldText11sUnlockedKoE kind:data(any) addr:0x0215c6ea local
 _ZTIN9FieldText10cFieldTextE kind:data(any) addr:0x0215c730
 _ZTSN9FieldText10cFieldTextE kind:data(any) addr:0x0215c73c
 _ZTVN9FieldText10cFieldTextE kind:data(any) addr:0x0215c758
-data_ov059_0215c7d0 kind:data(any) addr:0x0215c7d0
-data_ov059_0215c7f1 kind:data(any) addr:0x0215c7f1
-data_ov059_0215c812 kind:data(any) addr:0x0215c812
-data_ov059_0215c833 kind:data(any) addr:0x0215c833
-data_ov059_0215c854 kind:data(any) addr:0x0215c854
-data_ov059_0215c878 kind:data(any) addr:0x0215c878
-data_ov059_0215c89c kind:data(any) addr:0x0215c89c
-data_ov059_0215c8c0 kind:data(any) addr:0x0215c8c0
-data_ov059_0215c8e5 kind:data(any) addr:0x0215c8e5
-data_ov059_0215c8ef kind:data(any) addr:0x0215c8ef
+@stringBase0 kind:data(any) addr:0x0215c7d0 local

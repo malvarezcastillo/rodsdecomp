@@ -121,15 +121,15 @@ from:0x0215b0c0 kind:arm_call to:0x0203d0ec module:main
 from:0x0215b0d0 kind:arm_call to:0x0203fe30 module:main
 from:0x0215b0e4 kind:load to:0x020ddb30 module:main
 from:0x0215b0e8 kind:load to:0x0215c7d0 module:overlay(59)
-from:0x0215b0ec kind:load to:0x0215c7f1 module:overlay(59)
-from:0x0215b0f0 kind:load to:0x0215c812 module:overlay(59)
-from:0x0215b0f4 kind:load to:0x0215c833 module:overlay(59)
-from:0x0215b0f8 kind:load to:0x0215c854 module:overlay(59)
-from:0x0215b0fc kind:load to:0x0215c878 module:overlay(59)
-from:0x0215b100 kind:load to:0x0215c89c module:overlay(59)
-from:0x0215b104 kind:load to:0x0215c8c0 module:overlay(59)
-from:0x0215b108 kind:load to:0x0215c8e5 module:overlay(59)
-from:0x0215b10c kind:load to:0x0215c8ef module:overlay(59)
+from:0x0215b0ec kind:load to:0x0215c7d0 add:0x21 module:overlay(59)
+from:0x0215b0f0 kind:load to:0x0215c7d0 add:0x42 module:overlay(59)
+from:0x0215b0f4 kind:load to:0x0215c7d0 add:0x63 module:overlay(59)
+from:0x0215b0f8 kind:load to:0x0215c7d0 add:0x84 module:overlay(59)
+from:0x0215b0fc kind:load to:0x0215c7d0 add:0xa8 module:overlay(59)
+from:0x0215b100 kind:load to:0x0215c7d0 add:0xcc module:overlay(59)
+from:0x0215b104 kind:load to:0x0215c7d0 add:0xf0 module:overlay(59)
+from:0x0215b108 kind:load to:0x0215c7d0 add:0x115 module:overlay(59)
+from:0x0215b10c kind:load to:0x0215c7d0 add:0x11f module:overlay(59)
 from:0x0215b184 kind:arm_call_thumb to:0x0207bc7c module:main
 from:0x0215b1f4 kind:arm_call to:0x02029eec module:main
 from:0x0215b208 kind:arm_call to:0x0215c554 module:overlay(59)
@@ -238,7 +238,7 @@ from:0x0215c25c kind:arm_call_thumb to:0x0205e5c0 module:main
 from:0x0215c268 kind:load to:0x020ddb30 module:main
 from:0x0215c26c kind:load to:0x0215c620 module:overlay(59)
 from:0x0215c270 kind:load to:0x0215c660 module:overlay(59)
-from:0x0215c274 kind:load to:0x0215c664 module:overlay(59)
+from:0x0215c274 kind:load to:0x0215c660 add:0x4 module:overlay(59)
 from:0x0215c284 kind:arm_call_thumb to:0x02060778 module:main
 from:0x0215c2b0 kind:arm_call to:0x02080448 module:main
 from:0x0215c2bc kind:arm_call to:0x02080448 module:main

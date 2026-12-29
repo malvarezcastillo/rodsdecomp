@@ -167,7 +167,7 @@ void cFieldShortcut::LoadPalette(cNtrPltRamBlk *block, const char *path) {
 }
 
 void cFieldShortcut::DrawSprites() {
-    if (MenuManager::GetInstance()->mUnk_ECF) {
+    if (MenuManager::GetInstance()->mShowLinkLevel) {
         u8 sequence = 17;
         s32 level   = 0;
         if (data_020ddb30->mUnk_14 == 2) {

@@ -66,8 +66,8 @@ public:
     /* 0ECA */ bool mUnk_ECA;
     /* 0ECB */ bool mUnk_ECB;
     /* 0ECC */ s16 mQuestView;
-    /* 0ECE */ u8 mUnk_ECE;
-    /* 0ECF */ bool mUnk_ECF;
+    /* 0ECE */ u8 mFieldTextId;
+    /* 0ECF */ bool mShowLinkLevel;
     /* 0ED0 */ u8 mEditMessage;
     /* 0ED1 */ u8 mUnk_ED1[3];
     /* 0ED4 */ s32 mUnk_ED4;

@@ -125,7 +125,7 @@ namespace MultiMenu {
         this->vfunc_10();
         mState = 6;
         this->SetStep(mStep);
-        MenuManager::GetInstance()->mUnk_ECF = true;
+        MenuManager::GetInstance()->mShowLinkLevel = true;
     }
 
     void cMultiWifiLink::InitGraphics() {

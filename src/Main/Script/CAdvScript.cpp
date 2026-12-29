@@ -980,17 +980,17 @@ int Lua_MultiStart(lua_State *state) {
             } else if (result == SaveManager::EMPTY) {
                 MenuManager::GetInstance()->func_0206170c(29);
             } else {
-                MenuManager::GetInstance()->mUnk_ED4 = 51;
-                MenuManager::GetInstance()->mUnk_ECE = 17;
+                MenuManager::GetInstance()->mUnk_ED4     = 51;
+                MenuManager::GetInstance()->mFieldTextId = 17;
                 if (buffer) {
                     delete[] buffer;
                 }
                 MenuManager::GetInstance()->func_02061914(28, 7);
                 break;
             }
-            MenuManager::GetInstance()->mItemId  = slot;
-            MenuManager::GetInstance()->mUnk_ED4 = 51;
-            MenuManager::GetInstance()->mUnk_ECE = 17;
+            MenuManager::GetInstance()->mItemId      = slot;
+            MenuManager::GetInstance()->mUnk_ED4     = 51;
+            MenuManager::GetInstance()->mFieldTextId = 17;
             if (buffer) {
                 delete[] buffer;
             }
@@ -1047,7 +1047,7 @@ int Lua_ExitChatMultiDungeon(lua_State *state) {
     data_020ddb08->func_020558bc(id);
     MenuManager::GetInstance()->func_02061738();
     Multiplayer::GetInstance()->func_02080d78();
-    MenuManager::GetInstance()->mUnk_ECE = 18;
+    MenuManager::GetInstance()->mFieldTextId = 18;
     MenuManager::GetInstance()->func_02061914(56, 7);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MULTI_START;
     return lua.Yield();
