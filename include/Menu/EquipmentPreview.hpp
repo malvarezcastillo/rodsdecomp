@@ -10,7 +10,7 @@
 // These menus each link their own copy. The menu type keeps the symbols distinct across overlays.
 template <class Menu> class EquipmentPreview {
 public:
-    static bool CanEquip(u8 slot, ItemType type, u8 id);
+    static bool CanEquip(u8 slot, ItemType type, s32 id);
     static void Preview(u8 slot, EquipSlot index, Equipment item, const EquipmentSet *current);
     static void Compare(u8 slot, EquipSlot index, Equipment item, bool *up, bool *down);
     static bool IsEquipped(u8 slot, ItemType type, u8 id);
@@ -19,7 +19,7 @@ public:
     static u16 PreviewAttack(u8 slot, EquipSlot hand, Equipment item);
 };
 
-template <class Menu> bool EquipmentPreview<Menu>::CanEquip(u8 slot, ItemType type, u8 id) {
+template <class Menu> bool EquipmentPreview<Menu>::CanEquip(u8 slot, ItemType type, s32 id) {
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     if (type == ITEM_TYPE_COUNT || !character) {
         return false;

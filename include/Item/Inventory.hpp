@@ -120,6 +120,9 @@ public:
     /* E26 */ u8 mRefineIndex;
     /* E28 */
 
+    s32 Capacity(s32 carried) const {
+        return carried ? 100 : 200;
+    }
     bool IsFull(s32 carried) const {
         return carried ? ItemCount() >= 100 : StorageCount() >= 200;
     }

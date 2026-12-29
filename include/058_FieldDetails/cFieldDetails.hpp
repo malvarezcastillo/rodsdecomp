@@ -18,6 +18,7 @@ public:
     void ShowCard(u8 id);
     void func_ov058_0215eabc(bool item);
     void func_ov058_0215ec0c(s32 arg);
+    void func_ov058_0215ecec(s32 category);
     void func_ov058_0215f29c();
     void func_ov058_0215f318(s32 arg);
     bool func_ov058_0215f418();

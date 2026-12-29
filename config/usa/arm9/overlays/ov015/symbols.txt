@@ -1,4 +1,4 @@
-_ZN16EquipmentPreviewI10cMainEquipE8CanEquipEh8ItemTypeh kind:function(arm,size=0xcc) addr:0x021510c0
+_ZN16EquipmentPreviewI10cMainEquipE8CanEquipEh8ItemTypei kind:function(arm,size=0xcc) addr:0x021510c0
 _ZN16EquipmentPreviewI10cMainEquipE7CompareEh9EquipSlot9EquipmentPbS4_ kind:function(arm,size=0x7b4) addr:0x0215118c
 _ZN16EquipmentPreviewI10cMainEquipE10IsEquippedEh8ItemTypeh kind:function(arm,size=0xd8) addr:0x02151940
 _ZN16EquipmentPreviewI10cMainEquipE10ChooseSlotEh8ItemType kind:function(arm,size=0x348) addr:0x02151a18

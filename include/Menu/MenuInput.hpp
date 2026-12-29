@@ -21,6 +21,11 @@ inline void ChangeMainMenu(s32 id) {
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
 }
 
+inline void EnableMenuButton(u8 index) {
+    MenuManager *menu = MenuManager::GetInstance();
+    menu->SetButtonState(index, 1, 0);
+}
+
 inline bool CheckMenuButton(cFieldMenuMode &menu, MenuTouch *touch, u8 index, u8 *result) {
     if (menu.vfunc_60(touch, index)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
