@@ -1146,7 +1146,7 @@ void cMainSkill::LearnSkill() {
     s32 person        = character->mPerson;
     MenuManager *menu = MenuManager::GetInstance();
     character->mAbilities.AddSkill(id, level + 1, (u8) menu->mItemId, person, job, uses);
-    data_020ddb08->func_020559c8(character->mId);
+    data_020ddb08->SaveUnit(character->mId);
     this->FindUnlocks(id, level + 1);
     character->mStats.AddSkillPoints(-1);
     this->UpdateSkillStates();

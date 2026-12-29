@@ -41,31 +41,31 @@ void cUnit::SetAbilities(const Ability *abilities, u8 count) {
 }
 
 void cUnit::InitSettings(s32 growthIndex) {
-    mSettings.mElement     = UnitSettings::ELEMENT_NEUTRAL;
-    mSettings.mUnk_04      = 5;
-    mSettings.mUnk_08      = 0;
-    mSettings.mUnk_0C[0]   = 100;
-    mSettings.mUnk_0C[1]   = 100;
-    mSettings.mUnk_0C[2]   = 100;
-    mSettings.mUnk_14[0]   = 100;
-    mSettings.mUnk_14[1]   = 100;
-    mSettings.mUnk_14[2]   = 100;
-    mSettings.mUnk_14[3]   = 100;
-    mSettings.mUnk_14[4]   = 100;
-    mSettings.mUnk_14[5]   = 100;
-    mSettings.mUnk_14[6]   = 100;
-    mSettings.mUnk_14[7]   = 100;
-    mSettings.mUnk_14[8]   = 100;
-    mSettings.mUnk_14[9]   = 100;
-    mSettings.mUnk_28      = 0;
-    mSettings.mFlags       = 0;
-    mSettings.mTrust       = 0;
-    mSettings.mUnk_2C      = 0;
-    mSettings.mUnk_2E      = 48;
-    mSettings.mUnk_34      = 0;
-    mSettings.mGrowthIndex = 0;
-    mSettings.mTrust       = 300;
-    mSettings.mGrowthIndex = growthIndex;
+    mSettings.mElement             = UnitSettings::ELEMENT_NEUTRAL;
+    mSettings.mRace                = 5;
+    mSettings.mCelestialType       = 0;
+    mSettings.mPhysicalRates[0]    = 100;
+    mSettings.mPhysicalRates[1]    = 100;
+    mSettings.mPhysicalRates[2]    = 100;
+    mSettings.mUnk_14[0]           = 100;
+    mSettings.mUnk_14[1]           = 100;
+    mSettings.mUnk_14[2]           = 100;
+    mSettings.mUnk_14[3]           = 100;
+    mSettings.mUnk_14[4]           = 100;
+    mSettings.mUnk_14[5]           = 100;
+    mSettings.mUnk_14[6]           = 100;
+    mSettings.mUnk_14[7]           = 100;
+    mSettings.mUnk_14[8]           = 100;
+    mSettings.mUnk_14[9]           = 100;
+    mSettings.mEnemyFlags          = 0;
+    mSettings.mFlags               = 0;
+    mSettings.mTrust               = 0;
+    mSettings.mRebirthCount        = 0;
+    mSettings.mInitialStatusPoints = 48;
+    mSettings.mUnk_34              = 0;
+    mSettings.mGrowthIndex         = 0;
+    mSettings.mTrust               = 300;
+    mSettings.mGrowthIndex         = growthIndex;
 }
 
 void cUnit::SetHpSp(s32 hp, s32 sp) {

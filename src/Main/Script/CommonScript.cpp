@@ -437,7 +437,7 @@ int Lua_PartyIn(lua_State *state) {
     LuaScript script(state);
     s32 slot = script.GetInt(1);
     s32 id   = script.GetInt(2);
-    data_020ddb08->func_02054b28(id, (u8) slot, true);
+    data_020ddb08->AddPartyMember(id, (u8) slot, true);
     MenuManager::GetInstance()->func_02061738();
     return 0;
 }
@@ -466,7 +466,7 @@ int Lua_GuildPartyIn(lua_State *state) {
                 continue;
             }
             CharacterAppearance appearance = cChrParam::GetInstance()->mAppearances[index];
-            appearance.mUnk_00             = static_cast<CharacterAppearance::UnitId>(i);
+            appearance.mUnitId             = static_cast<CharacterAppearance::UnitId>(i);
             UnitStats stats                = cChrParam::GetInstance()->mStats[index];
             const AbilityData *abilities   = cChrParam::GetInstance()->mAbilities;
             AbilityData skills             = abilities[index];
@@ -483,14 +483,14 @@ int Lua_GuildPartyIn(lua_State *state) {
             s32 job           = appearance.mJob;
             job %= 17;
             u16 jobLevel = stats.mJobLevel;
-            params->func_0205cffc(&mods, job, jobLevel);
-            cChrParam::GetInstance()->func_0205d328(&mods, i, NULL);
+            params->SetJobBonuses(&mods, job, jobLevel);
+            cChrParam::GetInstance()->AddEquipmentBonuses(&mods, i, NULL);
             Inventory::GetInstance()->GetEquippedItem(i, SLOT_LEFT_HAND, &left, NULL);
             Inventory::GetInstance()->GetEquippedItem(i, SLOT_RIGHT_HAND, &right, NULL);
-            cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, NULL, job, left, right, appearance.mUnk_24 == 4, true);
+            cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, left, right, appearance.mWeaponType == 4, true);
             unit->mAppearance = appearance;
-            unit->mUnk_208    = arg;
-            unit->mUnk_20C    = 6;
+            unit->mPerson     = arg;
+            unit->mTactics    = 6;
             unit->InitSettings(growth);
             unit->mStats = stats;
             unit->SetAbilities(skills);
@@ -516,7 +516,7 @@ int Lua_GuildPartyOut(lua_State *state) {
     unit->mFlags |= 2;
     for (s32 i = 0; i < 3; i++) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
-        if (character && id == character->GetAppearance().mUnk_00) {
+        if (character && id == character->GetAppearance().mUnitId) {
             data_020ddb08->RemovePartyMember(i);
             MenuManager::GetInstance()->func_02061738();
             break;
@@ -537,9 +537,9 @@ int Lua_HideParty(lua_State *state) {
     s32 slot  = script.GetInt(1);
     bool hide = script.GetBool(2);
     if (!hide) {
-        data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[(u8) slot], (u8) slot, true);
+        data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[(u8) slot], (u8) slot, true);
     } else {
-        data_020ddb08->func_020559a4(slot);
+        data_020ddb08->StorePartyMember(slot);
     }
     if (count == 2) {
         MenuManager::GetInstance()->func_02061738();
@@ -726,7 +726,7 @@ int Lua_GetChrType(lua_State *state) {
     cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
     s16 type              = -1;
     if (character) {
-        type = character->GetAppearance().mUnk_00;
+        type = character->GetAppearance().mUnitId;
     }
     script.PushInt(type);
     return 1;
@@ -749,7 +749,7 @@ int Lua_IsBestOfFreind(lua_State *state) {
     u8 index              = script.GetInt(2);
     bool result           = false;
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnk_00);
+        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
         if (index == 0) {
             result = unit->mFlags & 8;
         } else if (index == 1) {
@@ -766,7 +766,7 @@ int Lua_SetBestOfFreind(lua_State *state) {
     // The original reads the second argument again after looking up the unit.
     script.GetInt(2);
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnk_00);
+        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
         u8 index    = script.GetInt(2);
         bool enable = script.GetBool(3);
         if (index == 0) {
@@ -791,7 +791,7 @@ int Lua_IsNoClassChange(lua_State *state) {
     cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
     bool result           = false;
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnk_00);
+        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
         result      = unit->mFlags & 32;
     }
     script.PushBool(result);
@@ -803,7 +803,7 @@ int Lua_SetNoClassChange(lua_State *state) {
     cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
     bool enable           = script.GetBool(2);
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnk_00);
+        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
         if (enable) {
             unit->mFlags |= 32;
         } else {
@@ -956,7 +956,7 @@ int Lua_UnitStatusDying(lua_State *state) {
     LuaScript script(state);
     s32 slot              = script.GetInt(1);
     cCharacter *character = data_020ddb08->GetCharacter(slot);
-    if (character && character->mStats.mSettings.mBits.mUnk_02) {
+    if (character && character->mStats.mSettings.mBits.mDead) {
         character->mStats.Refresh(1, character->mStats.mBase.mSp);
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
     }

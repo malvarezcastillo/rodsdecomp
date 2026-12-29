@@ -997,7 +997,7 @@ void cMainEffect::DrawShortcutInfo() {
         if (!character) {
             return;
         }
-        if (character->GetAppearance().mUnk_00 == 20 || character->GetAppearance().mUnk_20 == 3) {
+        if (character->GetAppearance().mUnitId == 20 || character->GetAppearance().mKind == 3) {
             return;
         }
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 32, 176, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2, 22,
@@ -1005,9 +1005,9 @@ void cMainEffect::DrawShortcutInfo() {
 
         mMessage.Format(character->mName);
         this->DrawMessage(mMessageText, 32, 0, &mMessage, false, 36, 51, 0, 0);
-        if (character->mStats.mSettings.mBits.mUnk_03) {
+        if (character->mStats.mSettings.mBits.mAnalyzed) {
             if (mShowTargetMessage) {
-                s32 id                = character->mStats.mSettings.mUnk_08;
+                s32 id                = character->mStats.mSettings.mCelestialType;
                 MenuManager *messages = MenuManager::GetInstance();
                 messages->mMenuMessage.SetMessage(id + 370);
                 messages = MenuManager::GetInstance();
@@ -1357,7 +1357,7 @@ void cMainEffect::vfunc_58() {
 
     if (mUnk_26) {
         cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
-        s32 index             = this->GetTacticsIndex(character->mJob, character->mUnk_3B4);
+        s32 index             = this->GetTacticsIndex(character->mJob, character->mTactics);
         menu->SetButtonState(14 + index, 1, 1);
         menu->mPressedButton = menu->GetCharacterSlot() + 9;
     } else {
@@ -1422,7 +1422,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
         u8 local                 = Multiplayer::GetLocalPlayerId();
         cCharacterManager *chars = data_020ddb08;
         cCharacter *character    = chars->GetCharacter(local);
-        if (character->mStats.GetHp() > 0 && !character->mStats.mSettings.mBits.mUnk_02) {
+        if (character->mStats.GetHp() > 0 && !character->mStats.mSettings.mBits.mDead) {
             if (character->mStats.mConditions.mActive[3]) {
                 data_020ddbd8->PlaySound(2);
             } else {
@@ -1456,7 +1456,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
     u8 local                 = Multiplayer::GetLocalPlayerId();
     cCharacterManager *chars = data_020ddb08;
     cCharacter *character    = chars->GetCharacter(local);
-    if (character->mStats.GetHp() > 0 && !character->mStats.mSettings.mBits.mUnk_02) {
+    if (character->mStats.GetHp() > 0 && !character->mStats.mSettings.mBits.mDead) {
         if (this->TouchButton(touch, 6, &result, true)) {
             ShortcutManager::GetInstance()->NextPage();
             this->func_ov008_02155488();
@@ -1527,7 +1527,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
                             continue;
                         }
                         cCharacter *member = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
-                        u16 index          = this->GetTacticsIndex(member->mJob, member->mUnk_3B4);
+                        u16 index          = this->GetTacticsIndex(member->mJob, member->mTactics);
                         if ((touch->flags & 1) && !(touch->flags & 2)) {
                             menu->SetButtonState(14 + index, 1, 0);
                             menu->SetButtonState(i + 14, 1, 1);
@@ -1536,7 +1536,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
                         }
                         if ((touch->flags & 4) && i + 14 == menu->mPressedButton) {
                             menu->SetButtonState(i + 14, 1, 0);
-                            member->mUnk_3B4 = this->GetTactics(member->mJob, i);
+                            member->mTactics = this->GetTactics(member->mJob, i);
                             this->func_ov008_02155974();
                             data_020ddbd8->PlaySound(0);
                         }
@@ -1911,7 +1911,7 @@ void cMainEffect::OpenTacticsWindow(u8 id) {
     MenuManager *menu = MenuManager::GetInstance();
     menu->SetCharacterSlot(id + 1);
     cCharacter *character = data_020ddb08->GetCharacter(id + 1);
-    u16 index             = this->GetTacticsIndex(character->mJob, character->mUnk_3B4);
+    u16 index             = this->GetTacticsIndex(character->mJob, character->mTactics);
     MenuManager::GetInstance()->SetButtonState(14 + index, 1, 1);
     this->ClearText();
     for (s32 i = 0; i < 4; i++) {
@@ -2493,9 +2493,9 @@ void cMainEffect::LoadFaces() {
             continue;
         }
         CharacterAppearance appearance = character->GetAppearance();
-        u8 sex                         = appearance.mUnk_08 / 23;
-        u8 color                       = appearance.mUnk_0C % 8;
-        u8 faceIndex                   = appearance.mUnk_08 % 23;
+        u8 sex                         = appearance.mHead / 23;
+        u8 color                       = appearance.mPalette % 8;
+        u8 faceIndex                   = appearance.mHead % 23;
         u16 face                       = 0x1600 + sex * 128 + faceIndex;
         sprintf(path, "sis%4x_%d_%c.NCGR", face, faceIndex + 1, sex == 0 ? 'm' : 'f');
         MenuCharacters chars;
@@ -2601,7 +2601,7 @@ void cMainEffect::UpdateWarp() {
             effects->AttachEffect(&params, unit, offset, false);
             character->vfunc_58(0);
             character->mBits.mUnk_13 = 0;
-            character->vfunc_74();
+            character->Stand();
             FieldCursor::GetInstance()->ClearTouch();
             for (s32 i = 0; i < 3; i++) {
                 cCharacter *member = data_020ddb08->GetCharacter(i);
@@ -2729,7 +2729,7 @@ void cMainEffect::DrawEmotions() {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character && character->mUnk_325 && character->mEffectId != 0xff) {
             VecFx32 pos = character->GetPosition();
-            if (character->mUnk_3A4 == 8) {
+            if (character->mMotion == 8) {
                 if (character->mDirection == 0 || character->mDirection == 3) {
                     pos.x -= FX32_CONST(0.2);
                 } else {

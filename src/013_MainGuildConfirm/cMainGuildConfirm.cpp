@@ -96,9 +96,9 @@ void cMainGuildConfirm::vfunc_08() {
             stats                  = *base;
             job                    = appearance.mJob % 17;
             memset(&mods, 0, sizeof(mods));
-            cChrParam::GetInstance()->func_0205cffc(&mods, job, stats.mJobLevel);
-            cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, NULL, job, ITEM_TYPE_COUNT, ITEM_TYPE_COUNT,
-                                                    appearance.mUnk_20 == 4, false);
+            cChrParam::GetInstance()->SetJobBonuses(&mods, job, stats.mJobLevel);
+            cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, ITEM_TYPE_COUNT, ITEM_TYPE_COUNT,
+                                                appearance.mKind == 4, false);
 
             mMaxHp     = stats.mMaxHp;
             mMaxSp     = stats.mMaxSp;
@@ -126,15 +126,15 @@ void cMainGuildConfirm::vfunc_08() {
             MenuManager *menu = MenuManager::GetInstance();
             Inventory *inv    = Inventory::GetInstance();
             inv->func_02094860(menu->GetCharacterSlot(), NULL);
-            cChrParam::GetInstance()->func_0205cffc(&mods, job, stats.mJobLevel);
+            cChrParam::GetInstance()->SetJobBonuses(&mods, job, stats.mJobLevel);
             menu              = MenuManager::GetInstance();
             cChrParam *params = cChrParam::GetInstance();
-            params->func_0205d328(&mods, menu->GetCharacterSlot(), 0);
+            params->AddEquipmentBonuses(&mods, menu->GetCharacterSlot(), 0);
             menu   = MenuManager::GetInstance();
             params = cChrParam::GetInstance();
-            params->func_0205d954(&rates, menu->GetCharacterSlot(), 0);
-            cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, &rates, job, set.mItems[1].mType, set.mItems[0].mType,
-                                                    appearance.mUnk_20 == 4, false);
+            params->AddEquipmentRates(&rates, menu->GetCharacterSlot(), 0);
+            cChrParam::GetInstance()->CalcStats(&stats, &mods, &rates, job, set.mItems[1].mType, set.mItems[0].mType,
+                                                appearance.mKind == 4, false);
 
             mMaxHp     = stats.mMaxHp;
             mMaxSp     = stats.mMaxSp;
@@ -151,8 +151,8 @@ void cMainGuildConfirm::vfunc_08() {
                 MenuManager *menu = MenuManager::GetInstance();
                 menu->CalculateSavedStats(mSaves[slot], &saved, &bonuses);
                 memcpy(&mUnit, mSaves[slot]->GetUnit(0), sizeof(cUnit));
-                mUnit.mStats  = saved;
-                mUnit.mUnk_84 = bonuses;
+                mUnit.mStats   = saved;
+                mUnit.mBonuses = bonuses;
             }
             const UnitStats *base = &mUnit.mStats;
             stats                 = *base;
@@ -820,9 +820,9 @@ void cMainGuildConfirm::LoadFaces() {
             default:
                 return;
         }
-        u8 gender = appearance.mUnk_08 / 23;
-        u8 face   = appearance.mUnk_08 % 23;
-        u8 color  = appearance.mUnk_0C % 8 + gender * 8;
+        u8 gender = appearance.mHead / 23;
+        u8 face   = appearance.mHead % 23;
+        u8 color  = appearance.mPalette % 8 + gender * 8;
         u16 id    = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);

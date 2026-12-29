@@ -77,36 +77,36 @@ void cEnemyData::Apply(u8 slot, u8 id) {
     switch (appearance.mJob) {
         case 84:
         case 85:
-            appearance.mUnk_24 = 11;
+            appearance.mWeaponType = 11;
             break;
         case 36:
-            appearance.mUnk_24 = 6;
+            appearance.mWeaponType = 6;
             break;
         case 62:
         case 82:
         case 119:
-            appearance.mUnk_24 = 8;
+            appearance.mWeaponType = 8;
             break;
         case 68:
         case 100:
-            appearance.mUnk_24 = 9;
+            appearance.mWeaponType = 9;
             break;
         case 75:
         case 87:
         case 125:
-            appearance.mUnk_24 = 10;
+            appearance.mWeaponType = 10;
             break;
         default:
-            appearance.mUnk_24 = 5;
+            appearance.mWeaponType = 5;
             break;
     }
-    appearance.mUnk_1C = enemy->mUnk_F4;
+    appearance.mSize = enemy->mSize;
     character->SetAppearance(appearance);
     strcpy(character->mName, enemy->mName);
     character->mStats.SetBaseLevel(enemy->mLevel);
     s32 hp = enemy->mHp;
     hp     = FX_MulInline(FX32_CONST(hp), hpRate);
-    character->mStats.SetMaxHp(hp >> FX32_SHIFT, character->GetAppearance().mUnk_20 == 1);
+    character->mStats.SetMaxHp(hp >> FX32_SHIFT, character->GetAppearance().mKind == 1);
     character->mStats.SetHp(hp >> FX32_SHIFT);
     character->mStats.SetSp(10000);
     character->mStats.SetMaxSp(10000);
@@ -116,18 +116,18 @@ void cEnemyData::Apply(u8 slot, u8 id) {
     character->mStats.SetDex(enemy->mDex);
     character->mStats.SetAgi(enemy->mAgi);
     character->mStats.SetLuk(enemy->mLuk);
-    character->mStats.func_02095994(FX_MulInline(FX32_CONST(enemy->mUnk_32), statRate) >> 12);
-    character->mStats.func_02095980(FX_MulInline(FX32_CONST(enemy->mUnk_2C), statRate) >> 12);
-    character->mStats.func_020959a8(enemy->mUnk_30);
-    character->mStats.func_020959e0(enemy->mUnk_36);
-    character->mStats.func_02095a3c(enemy->mUnk_A2);
+    character->mStats.SetMaxAttack(FX_MulInline(FX32_CONST(enemy->mMaxAttack), statRate) >> 12);
+    character->mStats.SetMinAttack(FX_MulInline(FX32_CONST(enemy->mMinAttack), statRate) >> 12);
+    character->mStats.SetDefense(enemy->mDefense);
+    character->mStats.SetMagicDefense(enemy->mMagicDefense);
+    character->mStats.SetAttackSpeed(enemy->mAttackSpeed);
     character->mStats.SetBaseExp(enemy->mBaseExp);
     character->mStats.SetJobExp(enemy->mJobExp);
-    character->mStats.func_02095db8(enemy->mUnk_44);
-    character->mStats.func_02095dbc(enemy->mUnk_48);
-    character->mStats.func_02095dc0(enemy->mUnk_4C);
-    character->mStats.func_02095dc4(enemy->mUnk_50);
-    character->mStats.func_02095dec(enemy->mElements);
+    character->mStats.SetElement(enemy->mElement);
+    character->mStats.SetRace(enemy->mRace);
+    character->mStats.SetCelestialType(enemy->mCelestialType);
+    character->mStats.SetPhysicalRates(enemy->mPhysicalRates);
+    character->mStats.SetElementRates(enemy->mElementRates);
     for (s32 i = 0; i < 17; i++) {
         u8 skill = enemy->mSkills[i];
         u8 level = enemy->mLevels[i];
@@ -135,20 +135,20 @@ void cEnemyData::Apply(u8 slot, u8 id) {
             character->mAbilities.AddSkill(skill, level, i, 7, 17, 0);
         }
     }
-    character->mIdleDuration = enemy->mUnk_D8;
-    character->mWalkDuration = enemy->mUnk_DC;
-    character->mAggroRange   = enemy->mUnk_E0;
-    character->mUnk_3B8      = enemy->mUnk_E8;
+    character->mIdleDuration = enemy->mIdleDuration;
+    character->mWalkDuration = enemy->mWalkDuration;
+    character->mAggroRange   = enemy->mAggroRange;
+    character->mFloatHeight  = enemy->mFloatHeight;
     cVecFx32 scale;
     scale.Set(enemy->mScale, enemy->mScale, FX32_ONE);
-    character->mScale   = scale;
-    character->mUnk_300 = enemy->mUnk_E4;
+    character->mScale     = scale;
+    character->mMoveSpeed = enemy->mUnk_E4;
     StatModifiers bonuses;
     character->mStats.GetBase(&stats);
     character->mStats.GetBonuses(&bonuses);
-    cChrParam::GetInstance()->func_0205cd78(&stats, &bonuses, 0, 0);
+    cChrParam::GetInstance()->CalcEnemyStats(&stats, &bonuses, 0, 0);
     character->mStats.SetBase(&stats);
-    character->mStats.func_02095e58(flags);
+    character->mStats.SetEnemyFlags(flags);
     character->mUnk_310 = enemy->mUnk_F8;
 }
 

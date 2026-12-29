@@ -607,13 +607,13 @@ void CMapScript::LoadNpcs() {
                             tier = 9;
                         }
                         u16 hp = sGimmickHp[tier];
-                        character->mStats.SetMaxHp(hp, character->GetAppearance().mUnk_20 == 1);
+                        character->mStats.SetMaxHp(hp, character->GetAppearance().mKind == 1);
                         character->mStats.SetHp(hp);
                     }
                     break;
                 case 4:
                     if (npc->mId == 70 && game->IsGimmickCleared()) {
-                        character->func_0204be30(14, FX32_ONE);
+                        character->PlayMotion(14, FX32_ONE);
                         character->SetFlag(1 << 14);
                     }
                     break;
@@ -623,7 +623,7 @@ void CMapScript::LoadNpcs() {
                             u32 area = game->mGimmickData[j + 1];
                             if (area == game->mDungeonNo) {
                                 if (game->mFlags->Test(97 + j)) {
-                                    character->func_0204be30(15, FX32_ONE);
+                                    character->PlayMotion(15, FX32_ONE);
                                     character->SetFlag(1 << 14);
                                 }
                                 break;
@@ -633,7 +633,7 @@ void CMapScript::LoadNpcs() {
                     break;
                 case 7:
                     if (npc->mId >= 72 && npc->mId <= 74 && game->mGimmickData[1] > npc->mId - 72) {
-                        character->func_0204be30(15, FX32_ONE);
+                        character->PlayMotion(15, FX32_ONE);
                         character->SetFlag(1 << 14);
                     }
                     break;
@@ -735,7 +735,7 @@ void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
         character->SetAlpha(0);
         character->SetFlag(8);
         character->mStats.mSettings.mBits.mUnk_00 = 1;
-        manager.func_02055fa0(slot);
+        manager.ActivateEnemy(slot);
     }
 }
 
@@ -753,7 +753,7 @@ void CMapScript::SpawnSummon(u8 position, u8 enemy) {
         character->SetFlag(8);
         character->mStats.mSettings.mBits.mUnk_00 = 1;
         character->mStats.mSettings.mBits.mUnk_01 = 1;
-        manager.func_02055fa0(slot);
+        manager.ActivateEnemy(slot);
         EffectParams params;
         params.Init();
         cVecFx32 offset(0, 0, 0);

@@ -194,14 +194,14 @@ void MenuManager::func_02061f24(bool useParty) {
     character->mStats.GetBase(&mStats);
     u8 slot           = character->GetId();
     cChrParam *params = cChrParam::GetInstance();
-    params->func_0205cdb8(&mBonuses, slot, NULL, useParty, false, true);
+    params->CalcBonuses(&mBonuses, slot, NULL, useParty, false, true);
     slot   = character->GetId();
     params = cChrParam::GetInstance();
-    params->func_0205da28(&mRates, slot, 0, useParty);
-    bool special = character->IsType4();
+    params->CalcRates(&mRates, slot, 0, useParty);
+    bool special = character->UsesBow();
     slot         = character->GetId();
     params       = cChrParam::GetInstance();
-    params->func_0205cbd4(&mStats, &mBonuses, &mRates, slot, special, 0);
+    params->CalcCharacterStats(&mStats, &mBonuses, &mRates, slot, special, 0);
 }
 
 void MenuManager::func_02061fd0(s32 slot, s32 unit, bool inParty) {
@@ -216,13 +216,13 @@ void MenuManager::func_02061fd0(s32 slot, s32 unit, bool inParty) {
     }
     character->mStats.GetBase(&mStats);
     cChrParam *params = cChrParam::GetInstance();
-    params->func_0205cdb8(&mBonuses, slot, NULL, inParty, false, true);
+    params->CalcBonuses(&mBonuses, slot, NULL, inParty, false, true);
     params = cChrParam::GetInstance();
-    params->func_0205da28(&mRates, slot, 0, inParty);
-    bool special = character->IsType4();
+    params->CalcRates(&mRates, slot, 0, inParty);
+    bool special = character->UsesBow();
     s32 job      = character->mJob;
     params       = cChrParam::GetInstance();
-    params->func_0205ccdc(&mStats, &mBonuses, &mRates, job, left, right, special, false);
+    params->CalcStats(&mStats, &mBonuses, &mRates, job, left, right, special, false);
 }
 
 void MenuManager::ApplyStats() {
@@ -235,14 +235,14 @@ void MenuManager::RecalculateStats(bool useParty) {
     CharacterStats &stats = character->mStats;
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
-    params->func_0205cdb8(&bonuses, slot, NULL, useParty, false, true);
+    params->CalcBonuses(&bonuses, slot, NULL, useParty, false, true);
     slot   = character->GetId();
     params = cChrParam::GetInstance();
-    params->func_0205da28(&rates, slot, 0, useParty);
-    bool special = character->IsType4();
+    params->CalcRates(&rates, slot, 0, useParty);
+    bool special = character->UsesBow();
     slot         = character->GetId();
     params       = cChrParam::GetInstance();
-    params->func_0205cbd4(&mStats, &bonuses, &rates, slot, special, 0);
+    params->CalcCharacterStats(&mStats, &bonuses, &rates, slot, special, 0);
     stats.SetBase(&mStats);
     stats.SetBonuses(&bonuses);
     stats.SetRates(&rates);
@@ -273,15 +273,15 @@ void MenuManager::PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 
     cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
-    params->func_0205cdb8(&bonuses, slot, NULL, false, true, true);
+    params->CalcBonuses(&bonuses, slot, NULL, false, true, true);
     MI_CpuFill16(&rates, 100, sizeof(rates));
     CharacterAppearance appearance = character->GetAppearance();
     params                         = cChrParam::GetInstance();
-    params->func_0205d954(&rates, appearance.mUnk_00, 0);
-    bool special = character->IsType4();
+    params->AddEquipmentRates(&rates, appearance.mUnitId, 0);
+    bool special = character->UsesBow();
     slot         = character->GetId();
     params       = cChrParam::GetInstance();
-    params->func_0205cbd4(&mStats, &bonuses, &rates, slot, special, 0);
+    params->CalcCharacterStats(&mStats, &bonuses, &rates, slot, special, 0);
     mBonuses = bonuses;
 }
 
@@ -422,38 +422,38 @@ void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, St
     for (s32 i = 0; i < count; ++i) {
         s32 order = gJobData.GetSkillIndex(job, ability[i].mSkillId);
         if (order != 255) {
-            abilities.AddSkill(ability[i].mSkillId, ability[i].mLevel, order, unit->mUnk_208, job, ability[i].mUses);
+            abilities.AddSkill(ability[i].mSkillId, ability[i].mLevel, order, unit->mPerson, job, ability[i].mUses);
         }
     }
     Inventory *inventory = (Inventory *) save->mInventory;
     inventory->func_02094860(0, NULL);
-    cChrParam::GetInstance()->func_0205cffc(&bonuses, job, base.mJobLevel);
-    cChrParam::GetInstance()->func_0205d19c(job, &bonuses, &abilities);
+    cChrParam::GetInstance()->SetJobBonuses(&bonuses, job, base.mJobLevel);
+    cChrParam::GetInstance()->AddSkillBonuses(job, &bonuses, &abilities);
     this->AddSavedEquipmentBonuses(save, &bonuses);
     this->AddSavedEquipmentRates(save, &rates);
     inventory->GetEquippedItem(0, SLOT_LEFT_HAND, &left, NULL);
     inventory->GetEquippedItem(0, SLOT_RIGHT_HAND, &right, NULL);
     cChrParam *params = cChrParam::GetInstance();
-    params->func_0205ccdc(&base, &bonuses, &rates, job, left, right, IsBow(right), false);
-    cChrParam::GetInstance()->func_0205dae0(&base, &bonuses, &rates, &extra);
-    bonuses.mUnk_00 += extra.mUnk_00;
-    bonuses.mUnk_02 += extra.mUnk_02;
-    bonuses.mUnk_04 += extra.mUnk_04;
+    params->CalcStats(&base, &bonuses, &rates, job, left, right, IsBow(right), false);
+    cChrParam::GetInstance()->CalcRateBonuses(&base, &bonuses, &rates, &extra);
+    bonuses.mMaxHp += extra.mMaxHp;
+    bonuses.mMaxSp += extra.mMaxSp;
+    bonuses.mStr += extra.mStr;
     bonuses.mAgi += extra.mAgi;
     bonuses.mVit += extra.mVit;
     bonuses.mInt += extra.mInt;
     bonuses.mDex += extra.mDex;
     bonuses.mLuk += extra.mLuk;
-    bonuses.mUnk_10 += extra.mUnk_10;
-    bonuses.mUnk_12 += extra.mUnk_12;
-    bonuses.mUnk_14 += extra.mUnk_14;
-    bonuses.mUnk_16 += extra.mUnk_16;
-    bonuses.mUnk_18 += extra.mUnk_18;
-    bonuses.mUnk_1A += extra.mUnk_1A;
-    bonuses.mUnk_1C += extra.mUnk_1C;
-    bonuses.mUnk_1E += extra.mUnk_1E;
-    bonuses.mUnk_20 += extra.mUnk_20;
-    bonuses.mUnk_22 += extra.mUnk_22;
+    bonuses.mAttack += extra.mAttack;
+    bonuses.mDefense += extra.mDefense;
+    bonuses.mMagicAttack += extra.mMagicAttack;
+    bonuses.mMaxMagicAttack += extra.mMaxMagicAttack;
+    bonuses.mMagicDefense += extra.mMagicDefense;
+    bonuses.mHit += extra.mHit;
+    bonuses.mFlee += extra.mFlee;
+    bonuses.mPerfectDodge += extra.mPerfectDodge;
+    bonuses.mCritical += extra.mCritical;
+    bonuses.mAttackSpeed += extra.mAttackSpeed;
     *stats     = base;
     *modifiers = bonuses;
 }
@@ -501,18 +501,18 @@ void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *
                     attack = attack * leftRate / 100;
                 }
             }
-            modifiers->mUnk_10 += attack;
+            modifiers->mAttack += attack;
             if (level != 0) {
-                modifiers->mUnk_10 += refineBonus.mAttack[level - 1][refine];
+                modifiers->mAttack += refineBonus.mAttack[level - 1][refine];
             }
         } else if (type >= ITEM_SHIELD && type <= ITEM_ACCESSORY) {
             cProtectorItem *item = static_cast<cProtectorItem *>(cItemDatabase::GetInstance()->GetItem(type, id));
-            modifiers->mUnk_12 += item->mDefense;
-            modifiers->mUnk_12 += refine;
-            modifiers->mUnk_18 += item->mUnk_12;
+            modifiers->mDefense += item->mDefense;
+            modifiers->mDefense += refine;
+            modifiers->mMagicDefense += item->mUnk_12;
         }
         if (type >= ITEM_KNIFE && type <= ITEM_ACCESSORY) {
-            modifiers->mUnk_04 += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_30();
+            modifiers->mStr += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_30();
             modifiers->mInt += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_3C();
             modifiers->mVit += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_38();
             modifiers->mAgi += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_34();
@@ -520,40 +520,40 @@ void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *
             modifiers->mLuk += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_44();
         }
     }
-    modifiers->mUnk_04 += inventory->GetEquipmentBonus(0, 70, false);
+    modifiers->mStr += inventory->GetEquipmentBonus(0, 70, false);
     modifiers->mInt += inventory->GetEquipmentBonus(0, 73, false);
     modifiers->mVit += inventory->GetEquipmentBonus(0, 72, false);
     modifiers->mAgi += inventory->GetEquipmentBonus(0, 71, false);
     modifiers->mDex += inventory->GetEquipmentBonus(0, 74, false);
     modifiers->mLuk += inventory->GetEquipmentBonus(0, 75, false);
-    modifiers->mUnk_00 += inventory->GetEquipmentBonus(0, 76, false);
-    modifiers->mUnk_02 += inventory->GetEquipmentBonus(0, 78, false);
-    modifiers->mUnk_10 += inventory->GetEquipmentBonus(0, 80, false);
-    modifiers->mUnk_14 += inventory->GetEquipmentBonus(0, 81, false);
-    modifiers->mUnk_12 += inventory->GetEquipmentBonus(0, 83, false);
-    modifiers->mUnk_18 += inventory->GetEquipmentBonus(0, 85, false);
-    modifiers->mUnk_1A += inventory->GetEquipmentBonus(0, 86, false);
-    modifiers->mUnk_20 += inventory->GetEquipmentBonus(0, 87, false);
-    modifiers->mUnk_1C += inventory->GetEquipmentBonus(0, 89, false);
-    modifiers->mUnk_1E += inventory->GetEquipmentBonus(0, 91, false);
-    modifiers->mUnk_22 += inventory->GetEquipmentBonus(0, 92, false);
+    modifiers->mMaxHp += inventory->GetEquipmentBonus(0, 76, false);
+    modifiers->mMaxSp += inventory->GetEquipmentBonus(0, 78, false);
+    modifiers->mAttack += inventory->GetEquipmentBonus(0, 80, false);
+    modifiers->mMagicAttack += inventory->GetEquipmentBonus(0, 81, false);
+    modifiers->mDefense += inventory->GetEquipmentBonus(0, 83, false);
+    modifiers->mMagicDefense += inventory->GetEquipmentBonus(0, 85, false);
+    modifiers->mHit += inventory->GetEquipmentBonus(0, 86, false);
+    modifiers->mCritical += inventory->GetEquipmentBonus(0, 87, false);
+    modifiers->mFlee += inventory->GetEquipmentBonus(0, 89, false);
+    modifiers->mPerfectDodge += inventory->GetEquipmentBonus(0, 91, false);
+    modifiers->mAttackSpeed += inventory->GetEquipmentBonus(0, 92, false);
     if (inventory->GetEquipmentBonus(0, 127, false) > 0) {
-        modifiers->mUnk_00 += jobLevel * 3;
-        modifiers->mUnk_02 += jobLevel * 2;
+        modifiers->mMaxHp += jobLevel * 3;
+        modifiers->mMaxSp += jobLevel * 2;
     }
 }
 
 void MenuManager::AddSavedEquipmentRates(const SaveData *save, StatModifiers *modifiers) {
     Inventory *inventory = (Inventory *) save->mInventory;
-    modifiers->mUnk_00 += inventory->GetEquipmentBonus(0, 77, false);
-    modifiers->mUnk_02 += inventory->GetEquipmentBonus(0, 79, false);
-    modifiers->mUnk_14 += inventory->GetEquipmentBonus(0, 82, false);
-    modifiers->mUnk_12 += inventory->GetEquipmentBonus(0, 84, false);
-    modifiers->mUnk_20 += inventory->GetEquipmentBonus(0, 88, false);
-    modifiers->mUnk_1C += inventory->GetEquipmentBonus(0, 90, false);
-    modifiers->mUnk_22 += inventory->GetEquipmentBonus(0, 93, false);
+    modifiers->mMaxHp += inventory->GetEquipmentBonus(0, 77, false);
+    modifiers->mMaxSp += inventory->GetEquipmentBonus(0, 79, false);
+    modifiers->mMagicAttack += inventory->GetEquipmentBonus(0, 82, false);
+    modifiers->mDefense += inventory->GetEquipmentBonus(0, 84, false);
+    modifiers->mCritical += inventory->GetEquipmentBonus(0, 88, false);
+    modifiers->mFlee += inventory->GetEquipmentBonus(0, 90, false);
+    modifiers->mAttackSpeed += inventory->GetEquipmentBonus(0, 93, false);
     if (inventory->GetEquippedData(0, SLOT_RIGHT_HAND)->mType == ITEM_KATAR) {
-        modifiers->mUnk_20 *= 2;
+        modifiers->mCritical *= 2;
     }
 }
 
@@ -574,12 +574,12 @@ void MenuManager::UpdateEquipEligibility(u8 type, u8 id) {
         mPartyEnabled[i]      = 0;
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character) {
-            bool special                   = character->IsType4();
+            bool special                   = character->UsesBow();
             s32 job                        = character->mJob;
             Inventory *inventory           = Inventory::GetInstance();
             bool canEquip                  = inventory->CanEquipType(SLOT_ARROW, job, (ItemType) type, id, special);
             CharacterAppearance appearance = character->GetAppearance();
-            if (appearance.mUnk_00 == 1 && type == ITEM_HELMET && GetGameData()->mProgress < 1400) {
+            if (appearance.mUnitId == 1 && type == ITEM_HELMET && GetGameData()->mProgress < 1400) {
                 canEquip = false;
             }
             mPartyEnabled[i] = canEquip;

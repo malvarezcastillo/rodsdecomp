@@ -165,14 +165,14 @@ void cMainGuild::Face::Load(s32 mode, s32 index) {
     char path[512];
     CharacterAppearance appearance =
         mode == 20 ? this->GetRecruitAppearance(index) : data_020ddb30->GetUnit(index)->mAppearance;
-    s32 gender = appearance.mUnk_08 / 23;
+    s32 gender = appearance.mHead / 23;
     char sex   = gender == 0 ? 'm' : 'f';
-    s32 face   = appearance.mUnk_08 % 23;
+    s32 face   = appearance.mHead % 23;
     s32 id     = 0x1600 + gender * 0x80 + face;
 
     sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, sex);
     mChars.Load(path);
-    u8 color = appearance.mUnk_0C % 8 + gender * 8;
+    u8 color = appearance.mPalette % 8 + gender * 8;
     strcpy(path, data_020c4d54[color]);
     mPalette.Load(path);
     sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, sex);
@@ -563,8 +563,8 @@ s32 cMainGuild::vfunc_2C(fx32 step) {
                         Swap(mParty[1], mParty[2]);
                     }
 
-                    characters->func_02054b28(mParty[1], 1, true);
-                    characters->func_02054b28(mParty[2], 2, true);
+                    characters->AddPartyMember(mParty[1], 1, true);
+                    characters->AddPartyMember(mParty[2], 2, true);
 
                     for (s32 i = 0; i <= 15; i++) {
                         cUnit *unit = data_020ddb30->GetUnit(i);
@@ -1332,7 +1332,7 @@ bool cMainGuild::ChangeJob(bool check) {
                 success = true;
                 if (!check) {
                     cFieldMenuMode *main = MenuManager::GetInstance()->GetMainMenu();
-                    if (Inventory::GetInstance()->CanUnequipAll(unit->mAppearance.mUnk_00)) {
+                    if (Inventory::GetInstance()->CanUnequipAll(unit->mAppearance.mUnitId)) {
                         menu->mUnk_E9C    = 8;
                         main->mNextMenuId = 25;
                         main->vfunc_48();

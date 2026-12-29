@@ -871,10 +871,10 @@ void cFieldMenuMap::DrawIcons() {
             }
         }
         if (mBlink) {
-            if (character->mStats.mUnk_158) {
+            if (character->mStats.mStatsRaised) {
                 DrawSubCell(&mFieldCells, &mFieldAnimations, 108, 32 + i * 40, mFieldChars, mFieldPalette, 1, 3, 0);
             }
-            if (character->mStats.mUnk_159) {
+            if (character->mStats.mStatsLowered) {
                 DrawSubCell(&mFieldCells, &mFieldAnimations, 108, 44 + i * 40, mFieldChars, mFieldPalette, 1, 4, 0);
             }
             if (i == Multiplayer::GetLocalPlayerId() && Inventory::GetInstance()->IsFull(1)) {
@@ -1495,9 +1495,9 @@ void cFieldMenuMap::LoadFaces() {
             continue;
         }
         CharacterAppearance appearance = character->mAppearance;
-        u8 gender                      = appearance.mUnk_08 / 23;
-        u8 color                       = appearance.mUnk_0C % 8;
-        u8 face                        = appearance.mUnk_08 % 23;
+        u8 gender                      = appearance.mHead / 23;
+        u8 color                       = appearance.mPalette % 8;
+        u8 face                        = appearance.mHead % 23;
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, data_020ddb30->Get2DPath("/up_menu/face/sis%4x_%d_%c.NCGR"), id, face + 1, gender == 0 ? 'm' : 'f');
         MenuCharacters chars;

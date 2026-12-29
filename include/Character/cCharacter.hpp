@@ -84,7 +84,7 @@ public:
     /* 1A8 */ s32 mJob;
     /* 1AC */ s32 mPerson;
     /* 1B0 */ u8 mId;
-    /* 1B1 */ u8 mUnk_1B1;
+    /* 1B1 */ u8 mMotionFlags;
     /* 1B2 */ u16 mDirection;
     /* 1B4 */ cVecFx32 mKnockback;
     /* 1C4 */ cVecFx32 mOffset;
@@ -92,9 +92,9 @@ public:
     /* 1E4 */ cModel mShadow;
     /* 2EC */ fx32 mGroundHeight;
     /* 2F0 */ cVecFx32 mMovement;
-    /* 300 */ fx32 mUnk_300;
+    /* 300 */ fx32 mMoveSpeed;
     /* 304 */ fx32 mSpeed;
-    /* 308 */ fx32 mUnk_308;
+    /* 308 */ fx32 mMotionSpeed;
     /* 30C */ fx32 mEventMoveSpeedRate;
     /* 310 */ s32 mUnk_310;
     /* 314 */ u8 mEffectId;
@@ -108,14 +108,14 @@ public:
     /* 328 */ cG2DCellAnim mCellAnim;
     /* 394 */ fx32 mEffectOffsetY;
     /* 398 */ fx32 mEffectOffsetX;
-    /* 39C */ s32 mUnk_39C;
+    /* 39C */ s32 mMotionSet;
     /* 3A0 */ s32 mUnk_3A0;
-    /* 3A4 */ s32 mUnk_3A4;
+    /* 3A4 */ s32 mMotion;
     /* 3A8 */ s32 mEventMoveState;
     /* 3AC */ s32 mUnk_3AC;
     /* 3B0 */ s32 mUnk_3B0;
-    /* 3B4 */ s32 mUnk_3B4;
-    /* 3B8 */ fx32 mUnk_3B8;
+    /* 3B4 */ s32 mTactics;
+    /* 3B8 */ fx32 mFloatHeight;
     /* 3BC */ cVecFx32 mScale;
     /* 3CC */ u8 mTargetAlpha;
     /* 3CD */ u8 mStartAlpha;
@@ -127,7 +127,7 @@ public:
     /* 3F0 */ s32 mUnk_3F0;
     /* 3F4 */ u8 mUnk_3F4;
     /* 3F8 */ fx32 mUnk_3F8;
-    /* 3FC */ s32 mUnk_3FC;
+    /* 3FC */ s32 mNpcMotionTime;
     /* 400 */ s32 mSpRegenTime;
     /* 404 */ s32 mHpRegenTime;
     /* 408 */ u8 mRegenMoving;
@@ -136,11 +136,11 @@ public:
         struct {
             u32 mHidden : 1;
             u32 mShadowHidden : 1;
-            u32 mUnk_02 : 1;
+            u32 mImmovable : 1;
             u32 mNoCharacterCollision : 1;
             u32 mNoWallCollision : 1;
             u32 mUnk_05 : 1;
-            u32 mUnk_06 : 1;
+            u32 mNoGravity : 1;
             u32 mUnk_07 : 1;
             u32 mUnk_08 : 1;
             u32 mCustomShadow : 1;
@@ -157,7 +157,7 @@ public:
         } mBits;
     };
     /* 410 */ cCharacter *mTarget;
-    /* 414 */ s32 mUnk_414;
+    /* 414 */ s32 mOverlapping;
     /* 418 */ s32 mUnk_418;
     /* 41C */ s32 mUnk_41C;
     /* 420 */ const MotionCommand *mCommands;
@@ -171,9 +171,9 @@ public:
     };
     /* 42E */ u16 mRepeatCount;
     /* 430 */ s32 mRepeatStart;
-    /* 434 */ fx32 mUnk_434;
-    /* 438 */ s32 mUnk_438[6];
-    /* 450 */ fx32 mUnk_450;
+    /* 434 */ fx32 mDeathDelay;
+    /* 438 */ s32 mLoadedMotions[6];
+    /* 450 */ fx32 mHitCooldown;
     /* 454 */ u8 mUnk_454[4];
     /* 458 */ ShadowSize mShadowSize;
     /* 45C */ union {
@@ -220,16 +220,16 @@ public:
     virtual bool vfunc_5C(s32 arg);
     virtual void vfunc_60(s32 motion);
     virtual void vfunc_64();
-    virtual u8 vfunc_68();
-    virtual u8 vfunc_6C();
+    virtual u8 GetStandMotion();
+    virtual u8 GetWalkMotion();
     virtual u8 vfunc_70();
-    virtual bool vfunc_74();
-    virtual bool vfunc_78();
+    virtual bool Stand();
+    virtual bool Walk();
     virtual bool vfunc_7C(s32 motion);
     virtual void SetDirection(u16 angle);
     virtual const ShadowSize *vfunc_84();
     virtual bool vfunc_88(fx32 elapsed);
-    virtual void vfunc_8C(fx32 elapsed);
+    virtual void UpdateThink(fx32 elapsed);
     virtual u8 vfunc_90();
     virtual bool vfunc_94();
     virtual bool vfunc_98();
@@ -239,7 +239,7 @@ public:
     virtual bool vfunc_A8(fx32 elapsed);
     virtual void vfunc_AC(s32 motion);
     virtual void vfunc_B0(fx32 elapsed);
-    virtual bool vfunc_B4(const MotionCommand *command);
+    virtual bool RunMotionCommand(const MotionCommand *command);
     virtual void SetColor(GXRgb color);
     virtual GXRgb GetColor();
     virtual void SetAlpha(u8 alpha);
@@ -247,8 +247,8 @@ public:
     virtual bool vfunc_C8() {
         return true;
     }
-    virtual void vfunc_CC(fx32 elapsed) {}
-    virtual void vfunc_D0(const fx32 &delay, const s32 &motion);
+    virtual void UpdateConditions(fx32 elapsed) {}
+    virtual void Die(const fx32 &delay, const s32 &motion);
     virtual void SetSpeed(fx32 speed);
 
     CharacterAppearance GetAppearance() {
@@ -262,13 +262,13 @@ public:
         return mId;
     }
     bool IsDead() const {
-        if (mStats.mSettings.mBits.mUnk_02) {
+        if (mStats.mSettings.mBits.mDead) {
             return true;
         }
         return false;
     }
-    bool IsType4() {
-        return mAppearance.mUnk_24 == 4;
+    bool UsesBow() {
+        return mAppearance.mWeaponType == 4;
     }
     void SetTreasure(s32 type, s32 id, s32 count, s32 flag) {
         mInteraction.mTag    = 0xFCFC00;
@@ -290,14 +290,14 @@ public:
     static const Size *GetSize(CharacterAppearance appearance);
     const Size *GetSize();
     Cylinder GetCylinder();
-    bool func_0204c040();
-    bool func_0204c058();
+    bool IsStanding();
+    bool IsWalking();
     bool func_0204c074();
-    bool func_0204c0f8(s32 index);
-    void func_0204c110(s32 index, bool value);
-    bool func_0204c13c();
-    bool func_0204c154();
-    void func_0204c16c(s32 index, bool value);
+    bool HasMotionFlag(s32 index);
+    void SetMotionFlag(s32 index, bool value);
+    bool HasNoGravity();
+    bool IsImmovable();
+    void SetOverlapping(s32 index, bool value);
     void DrawShadow();
     const AttackData *GetAttackData(u32 index);
     void RemoveAttack(u32 slot);
@@ -310,10 +310,10 @@ public:
     const MotionEffect *GetMotionEffect(u8 index);
     void UpdateEffect(const fx32 &elapsed);
     void ClearEffect();
-    void func_0204f040(s32 amount, s32 type, s32 arg);
-    bool func_0204ccd0(s32 hp, bool arg);
+    void AddDamageNumber(s32 amount, s32 type, s32 delay);
+    bool Revive(s32 hp, bool stand);
     static u8 Direction4(u16 angle);
     static u8 Direction8(u16 angle);
-    bool func_0204bee4(s32 motion, s32 arg);
-    bool func_0204be30(s32 arg, fx32 rate);
+    bool IsMotionLoaded(s32 motion, s32 part);
+    bool PlayMotion(s32 motion, fx32 rate);
 };

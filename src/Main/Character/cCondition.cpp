@@ -161,7 +161,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
         if (character) {
             character->ClearEffect();
         }
-        Remove(func_0208d640());
+        Remove(GetReplacedAilment());
     }
     if (id == 3 && LocalId() == mOwner) {
         data_020ddb30->ChangeCameraDistance(100, 0);
@@ -235,7 +235,7 @@ bool cCondition::Remove(s32 id) {
                 }
             }
             mEffectActive = false;
-            character->vfunc_74();
+            character->Stand();
             return true;
         }
         Entry *next;
@@ -255,7 +255,7 @@ bool cCondition::Remove(s32 id) {
                     }
                 }
                 mEffectActive = false;
-                character->vfunc_74();
+                character->Stand();
                 return true;
             }
             entry = next;
@@ -359,7 +359,7 @@ s32 cCondition::LastAilment() {
     return id;
 }
 
-s32 cCondition::func_0208d640() {
+s32 cCondition::GetReplacedAilment() {
     Entry *entry = mAilments;
     if (!entry) {
         return 0;
@@ -383,7 +383,7 @@ void cCondition::RefreshStats() {
     StatModifiers rates;
     StatModifiers initial;
     cCharacter *character = data_020ddb08->GetCharacter(mOwner);
-    u32 id                = character->GetAppearance().mUnk_00;
+    u32 id                = character->GetAppearance().mUnitId;
     character->mStats.GetBase(&stats);
     character->mStats.GetBonuses(&bonuses);
     character->mStats.GetRates(&rates);
@@ -393,13 +393,13 @@ void cCondition::RefreshStats() {
         {
             u8 slot           = character->GetId();
             cChrParam *params = cChrParam::GetInstance();
-            params->func_0205cdb8(&initial, slot, NULL, false, true, true);
+            params->CalcBonuses(&initial, slot, NULL, false, true, true);
         }
         {
-            bool special      = character->IsType4();
+            bool special      = character->UsesBow();
             u8 slot           = character->GetId();
             cChrParam *params = cChrParam::GetInstance();
-            params->func_0205cbd4(&base, &initial, NULL, slot, special, 0);
+            params->CalcCharacterStats(&base, &initial, NULL, slot, special, 0);
         }
     }
     for (Entry *entry = mAilments; entry; entry = entry->mNext) {
@@ -412,49 +412,49 @@ void cCondition::RefreshStats() {
         switch (entry->mId) {
             case 14:
             case 15:
-                rates.mUnk_22 += entry->mValue;
+                rates.mAttackSpeed += entry->mValue;
                 break;
             case 17:
-                rates.mUnk_12 -= entry->mValue;
-                rates.mUnk_10 += entry->mValue2;
+                rates.mDefense -= entry->mValue;
+                rates.mAttack += entry->mValue2;
                 break;
             case 24:
                 rates.mAgi -= entry->mValue;
                 rates.mDex -= entry->mValue;
                 break;
             case 25:
-                rates.mUnk_12 += entry->mValue;
+                rates.mDefense += entry->mValue;
                 break;
             case 22:
-                rates.mUnk_04 -= 50;
+                rates.mStr -= 50;
                 rates.mInt -= 50;
                 rates.mDex -= 50;
                 break;
             case 27:
             case 28:
-                rates.mUnk_22 += entry->mValue;
+                rates.mAttackSpeed += entry->mValue;
                 break;
             case 29:
-                rates.mUnk_10 += entry->mValue;
+                rates.mAttack += entry->mValue;
                 break;
             case 38:
-                rates.mUnk_12 += entry->mValue;
+                rates.mDefense += entry->mValue;
                 break;
             case 40:
-                rates.mUnk_22 += entry->mValue;
+                rates.mAttackSpeed += entry->mValue;
                 break;
             case 42:
-                rates.mUnk_22 += entry->mValue;
+                rates.mAttackSpeed += entry->mValue;
                 break;
             case 49:
-                rates.mUnk_22 += entry->mValue;
+                rates.mAttackSpeed += entry->mValue;
                 break;
             case 51:
-                bonuses.mUnk_10 += entry->mValue;
+                bonuses.mAttack += entry->mValue;
                 character->mStats.SetBonuses(&bonuses);
                 break;
             case 52:
-                bonuses.mUnk_14 += entry->mValue;
+                bonuses.mMagicAttack += entry->mValue;
                 character->mStats.SetBonuses(&bonuses);
                 break;
         }
@@ -462,30 +462,30 @@ void cCondition::RefreshStats() {
     {
         u8 slot           = character->GetId();
         cChrParam *params = cChrParam::GetInstance();
-        params->func_0205cdb8(&bonuses, slot, NULL, true, false, true);
+        params->CalcBonuses(&bonuses, slot, NULL, true, false, true);
     }
     if (id <= 18) {
         character->mStats.GetBase(&modified);
         {
-            bool special      = character->IsType4();
+            bool special      = character->UsesBow();
             u8 slot           = character->GetId();
             cChrParam *params = cChrParam::GetInstance();
-            params->func_0205cbd4(&modified, &bonuses, &rates, slot, special, 0);
+            params->CalcCharacterStats(&modified, &bonuses, &rates, slot, special, 0);
         }
         character->mStats.SetRates(&rates);
         u8 slot           = character->GetId();
         cChrParam *params = cChrParam::GetInstance();
-        params->func_0205dc98(&modified, &base, 0, slot);
-        cChrParam::GetInstance()->func_0205d954(&rates, id, 0);
+        params->UpdateStatChange(&modified, &base, 0, slot);
+        cChrParam::GetInstance()->AddEquipmentRates(&rates, id, 0);
     }
     character->mStats.SetRates(&rates);
     if (id <= 18) {
-        bool special      = character->IsType4();
+        bool special      = character->UsesBow();
         u8 slot           = character->GetId();
         cChrParam *params = cChrParam::GetInstance();
-        params->func_0205cbd4(&stats, &bonuses, &rates, slot, special, 0);
+        params->CalcCharacterStats(&stats, &bonuses, &rates, slot, special, 0);
     } else {
-        cChrParam::GetInstance()->func_0205cd78(&stats, &bonuses, &rates, 0);
+        cChrParam::GetInstance()->CalcEnemyStats(&stats, &bonuses, &rates, 0);
     }
     character->mStats.SetBase(&stats);
     character->mStats.SetBonuses(&bonuses);
@@ -568,7 +568,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                     u16 effect     = 0xff;
                     if (animate) {
                         character->ClearEffect();
-                        effect        = character->func_0204f8c0(animation, 0, 0, 0, 0, 0);
+                        effect        = character->StartEmotion(animation, 0, 0, 0, 0, 0);
                         mEffectActive = true;
                         if (!local && effect != 0xff) {
                             EffectManager::GetInstance()->GetEffect(effect)->mAlpha = 0;
@@ -672,7 +672,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
             }
             case 3:
                 if (entry->mId == 2 || entry->mId == 5) {
-                    character->func_0204fab8();
+                    character->EndEmotion();
                 }
                 Remove(entry->mId);
                 if (local) {
@@ -777,7 +777,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                     case 31:
                         character->ClearFlag(0x10000);
                         character->ClearFlag(1);
-                        if (!(character->mStats.mSettings.mUnk_28 & 0x20)) {
+                        if (!(character->mStats.mSettings.mEnemyFlags & 0x20)) {
                             character->ClearFlag(2);
                         }
                         character->ClearFlag(8);
@@ -808,7 +808,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                 break;
             }
             case 3:
-                character->func_0204fab8();
+                character->EndEmotion();
                 if (GetEffect(mPending) != 0xff) {
                     EffectManager *manager = EffectManager::GetInstance();
                     manager->RemoveEffect(GetEffect(mPending));

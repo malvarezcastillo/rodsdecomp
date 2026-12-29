@@ -198,14 +198,14 @@ void cMainGuildMemberData::vfunc_10() {
             ItemType type;
             s32 itemId;
             if (Inventory::GetInstance()->GetEquippedItem(unit, SLOT_HELMET, &type, &itemId)) {
-                appearance.mUnk_18 = gJobData.func_02084e90(itemId);
+                appearance.mHeadgear = gJobData.GetHeadgear(itemId);
             }
             for (s32 i = 0; i < 8; ++i) {
                 equipment.mItems[i] = *Inventory::GetInstance()->GetEquippedData(unit, i);
             }
             if (inParty) {
                 for (s32 i = 0; i < 3; ++i) {
-                    if (unit == data_020ddb08->GetCharacter(i)->GetAppearance().mUnk_00) {
+                    if (unit == data_020ddb08->GetCharacter(i)->GetAppearance().mUnitId) {
                         slot = i;
                         break;
                     }
@@ -232,7 +232,7 @@ void cMainGuildMemberData::vfunc_10() {
             position.z += 4;
         }
         preview->SetPosition(position);
-        preview->func_0204be30(0, FX32_ONE);
+        preview->PlayMotion(0, FX32_ONE);
     }
     // The game assumes preview creation succeeded here.
     preview->mStats.SetBase(&stats);
@@ -456,7 +456,7 @@ void cMainGuildMemberData::DrawText() {
     if (IsSavedUnit(mUnitId)) {
         cUnit *unit = data_020ddb30->GetUnit(mUnitId);
         settings    = unit->mSettings;
-        index       = unit->mUnk_208;
+        index       = unit->mPerson;
         if (mUnitId >= 1 && mUnitId <= 4) {
             index = mUnitId + 6;
         }

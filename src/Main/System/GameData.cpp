@@ -366,17 +366,17 @@ void GameData::InitUnits() {
         s32 job           = appearance.mJob;
         job %= 17;
         s32 jobLevel = stats.mJobLevel;
-        params->func_0205cffc(&mods, job, jobLevel);
-        cChrParam::GetInstance()->func_0205d328(&mods, i, 0);
+        params->SetJobBonuses(&mods, job, jobLevel);
+        cChrParam::GetInstance()->AddEquipmentBonuses(&mods, i, 0);
         Inventory::GetInstance()->GetEquippedItem(i, SLOT_LEFT_HAND, &left, NULL);
         Inventory::GetInstance()->GetEquippedItem(i, SLOT_RIGHT_HAND, &right, NULL);
-        cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, NULL, job, left, right, appearance.mUnk_24 == 4, true);
+        cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, left, right, appearance.mWeaponType == 4, true);
         unit->mAppearance = appearance;
-        unit->mUnk_208    = arg;
-        unit->mUnk_20C    = 6;
+        unit->mPerson     = arg;
+        unit->mTactics    = 6;
         unit->InitSettings(growth);
-        unit->mStats  = stats;
-        unit->mUnk_84 = mods;
+        unit->mStats   = stats;
+        unit->mBonuses = mods;
         unit->SetAbilities(skills);
         strcpy(unit->mName, gCharacterNames[i + mLanguage * sNameCount]);
         Inventory::GetInstance()->func_020947bc(i);
@@ -473,7 +473,7 @@ s32 GameData::AddRecruit(s32 index) {
     unit                           = this->GetUnit(id);
     cGuildManager *guild           = cGuildManager::GetInstance();
     CharacterAppearance appearance = guild->mRecruits[guild->mOrder[index]].mAppearance;
-    appearance.mUnk_00             = static_cast<CharacterAppearance::UnitId>(id);
+    appearance.mUnitId             = static_cast<CharacterAppearance::UnitId>(id);
     guild                          = cGuildManager::GetInstance();
     UnitStats stats                = guild->mRecruits[guild->mOrder[index]].mStats;
     Inventory::GetInstance()->func_02094860(id, NULL);
@@ -482,19 +482,19 @@ s32 GameData::AddRecruit(s32 index) {
     memset(&mods, 0, sizeof(mods));
     cChrParam *params = cChrParam::GetInstance();
     s32 job           = appearance.mJob % 17;
-    params->func_0205cffc(&mods, job, stats.mJobLevel);
-    cChrParam::GetInstance()->func_0205d328(&mods, id, 0);
+    params->SetJobBonuses(&mods, job, stats.mJobLevel);
+    cChrParam::GetInstance()->AddEquipmentBonuses(&mods, id, 0);
     Inventory::GetInstance()->GetEquippedItem(id, SLOT_LEFT_HAND, &left, NULL);
     Inventory::GetInstance()->GetEquippedItem(id, SLOT_RIGHT_HAND, &right, NULL);
-    cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, NULL, job, left, right, appearance.mUnk_24 == 4, true);
+    cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, left, right, appearance.mWeaponType == 4, true);
     unit->mAppearance = appearance;
     guild             = cGuildManager::GetInstance();
-    unit->mUnk_208    = guild->mRecruits[guild->mOrder[index]].mUnk_1FC;
-    unit->mUnk_20C    = 6;
+    unit->mPerson     = guild->mRecruits[guild->mOrder[index]].mUnk_1FC;
+    unit->mTactics    = 6;
     guild             = cGuildManager::GetInstance();
     unit->mSettings   = guild->mRecruits[guild->mOrder[index]].mSettings;
     unit->mStats      = stats;
-    unit->mUnk_84     = mods;
+    unit->mBonuses    = mods;
     guild             = cGuildManager::GetInstance();
     unit->SetAbilities(&guild->mRecruits[guild->mOrder[index]].mAbilities);
     const char *name = "";
@@ -533,7 +533,7 @@ void GameData::RemoveRecruit(s32 unit) {
             break;
         }
         memcpy(&mUnits[i], &mUnits[i + 1], sizeof(cUnit));
-        mUnits[i].mAppearance.mUnk_00 = static_cast<CharacterAppearance::UnitId>(i);
+        mUnits[i].mAppearance.mUnitId = static_cast<CharacterAppearance::UnitId>(i);
         cUnit *next                   = &mUnits[i + 1];
         next->mFlags &= ~1;
         mUnits[i + 1].mFlags = 0;
@@ -552,7 +552,7 @@ void GameData::RemoveRecruit(s32 unit) {
     }
     for (s32 i = 1; i < 3; ++i) {
         if (party[i] >= 0) {
-            characters->func_02054b28(party[i], (u8) i, true);
+            characters->AddPartyMember(party[i], (u8) i, true);
         }
     }
 }
@@ -564,7 +564,7 @@ void GameData::SaveConditions(u8 id) {
     }
     cCondition *conditions         = &character->mStats.mConditions;
     CharacterAppearance appearance = character->GetAppearance();
-    mSavedConditions[id].mUnitId   = appearance.mUnk_00;
+    mSavedConditions[id].mUnitId   = appearance.mUnitId;
     mSavedConditions[id].mCount    = conditions->CopyTo(mSavedConditions[id].mEntries, 53);
     for (u8 i = 1; i < 53; ++i) {
         if (!conditions->IsActive(i)) {
@@ -575,7 +575,7 @@ void GameData::SaveConditions(u8 id) {
         if (i == 31) {
             character->ClearFlag(1 << 16);
             character->ClearFlag(1);
-            if (!(character->mStats.mSettings.mUnk_28 & 32)) {
+            if (!(character->mStats.mSettings.mEnemyFlags & 32)) {
                 character->ClearFlag(2);
             }
             character->ClearFlag(8);
@@ -595,7 +595,7 @@ void GameData::RestoreConditions(u8 id) {
     }
     cCondition *conditions         = &character->mStats.mConditions;
     CharacterAppearance appearance = character->GetAppearance();
-    if (appearance.mUnk_00 != mSavedConditions[(s32) id].mUnitId) {
+    if (appearance.mUnitId != mSavedConditions[(s32) id].mUnitId) {
         return;
     }
     u8 i = 0;

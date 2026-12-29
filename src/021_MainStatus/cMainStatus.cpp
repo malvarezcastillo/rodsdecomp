@@ -396,7 +396,7 @@ s32 cMainStatus::vfunc_2C(fx32 step) {
                 MenuManager *manager                 = MenuManager::GetInstance();
                 cCharacterManager *chars             = data_020ddb08;
                 u8 slot                              = manager->GetCharacterSlot();
-                chars->func_020559c8(slot);
+                chars->SaveUnit(slot);
                 mTransition = 0x1000;
             }
             break;

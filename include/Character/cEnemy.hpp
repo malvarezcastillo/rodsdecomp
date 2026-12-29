@@ -9,8 +9,8 @@ public:
 
     cEnemy(u8 slot, CharacterAppearance appearance);
     virtual ~cEnemy();
-    virtual u8 vfunc_68();
-    virtual u8 vfunc_6C();
+    virtual u8 GetStandMotion();
+    virtual u8 GetWalkMotion();
     virtual u8 vfunc_70();
     virtual s32 vfunc_DC();
     virtual s32 vfunc_E0();

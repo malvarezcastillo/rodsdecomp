@@ -7,8 +7,8 @@
 #pragma thumb on
 
 void CharacterStats::ResetModifiers() {
-    mUnk_158 = 0;
-    mUnk_159 = 0;
+    mStatsRaised  = 0;
+    mStatsLowered = 0;
     memset(&mBonuses, 0, sizeof(mBonuses));
     MI_CpuFill16(&mRates, 100, sizeof(mRates));
     mUnk_15C = 0;
@@ -31,19 +31,19 @@ void CharacterStats::Init() {
     SetInt(99);
     SetDex(99);
     SetLuk(99);
-    func_02095980(999);
-    func_02095994(999);
-    func_020959a8(999);
-    func_020959b8(999);
-    func_020959cc(999);
-    func_020959e0(999);
-    func_020959f4(999);
-    func_02095a08(999);
-    func_02095a1c(100);
-    func_02095a2c(100);
-    func_02095a3c(200);
+    SetMinAttack(999);
+    SetMaxAttack(999);
+    SetDefense(999);
+    SetMinMagicAttack(999);
+    SetMaxMagicAttack(999);
+    SetMagicDefense(999);
+    SetHit(999);
+    SetFlee(999);
+    SetPerfectDodge(100);
+    SetCritical(100);
+    SetAttackSpeed(200);
     mSettings.mFlags = 0;
-    func_02095ee4(0);
+    SetRebirthCount(0);
 }
 
 void CharacterStats::GetBase(UnitStats *out) {
@@ -252,7 +252,7 @@ void CharacterStats::SetJobExp(u32 value) {
 
 bool CharacterStats::AddJobExp(s32 job, u32 amount) {
     bool gained = false;
-    u8 limit    = cChrParam::GetInstance()->GetMaxJobLevel(job, (s16) mSettings.mUnk_2C);
+    u8 limit    = cChrParam::GetInstance()->GetMaxJobLevel(job, (s16) mSettings.mRebirthCount);
     if (GetJobLevel() >= limit) {
         mBase.mJobExp = 0;
     } else {
@@ -352,80 +352,80 @@ void CharacterStats::SetLuk(s16 value) {
     }
 }
 
-void CharacterStats::func_02095980(s16 value) {
-    mBase.mUnk_2C = value;
-    if (mBase.mUnk_2C > 999) {
-        mBase.mUnk_2C = 999;
+void CharacterStats::SetMinAttack(s16 value) {
+    mBase.mMinAttack = value;
+    if (mBase.mMinAttack > 999) {
+        mBase.mMinAttack = 999;
     }
 }
 
-void CharacterStats::func_02095994(s16 value) {
-    mBase.mUnk_2E = value;
-    if (mBase.mUnk_2E > 999) {
-        mBase.mUnk_2E = 999;
+void CharacterStats::SetMaxAttack(s16 value) {
+    mBase.mMaxAttack = value;
+    if (mBase.mMaxAttack > 999) {
+        mBase.mMaxAttack = 999;
     }
 }
 
-void CharacterStats::func_020959a8(s16 value) {
-    mBase.mUnk_30 = value;
-    if (mBase.mUnk_30 > 99) {
-        mBase.mUnk_30 = 99;
+void CharacterStats::SetDefense(s16 value) {
+    mBase.mDefense = value;
+    if (mBase.mDefense > 99) {
+        mBase.mDefense = 99;
     }
 }
 
-void CharacterStats::func_020959b8(u16 value) {
-    mBase.mUnk_32 = value;
-    if (mBase.mUnk_32 > 999) {
-        mBase.mUnk_32 = 999;
+void CharacterStats::SetMinMagicAttack(u16 value) {
+    mBase.mMinMagicAttack = value;
+    if (mBase.mMinMagicAttack > 999) {
+        mBase.mMinMagicAttack = 999;
     }
 }
 
-void CharacterStats::func_020959cc(u16 value) {
-    mBase.mUnk_34 = value;
-    if (mBase.mUnk_34 > 999) {
-        mBase.mUnk_34 = 999;
+void CharacterStats::SetMaxMagicAttack(u16 value) {
+    mBase.mMaxMagicAttack = value;
+    if (mBase.mMaxMagicAttack > 999) {
+        mBase.mMaxMagicAttack = 999;
     }
 }
 
-void CharacterStats::func_020959e0(s16 value) {
-    mBase.mUnk_36 = value;
-    if (mBase.mUnk_36 > 999) {
-        mBase.mUnk_36 = 999;
+void CharacterStats::SetMagicDefense(s16 value) {
+    mBase.mMagicDefense = value;
+    if (mBase.mMagicDefense > 999) {
+        mBase.mMagicDefense = 999;
     }
 }
 
-void CharacterStats::func_020959f4(u16 value) {
-    mBase.mUnk_38 = value;
-    if (mBase.mUnk_38 > 999) {
-        mBase.mUnk_38 = 999;
+void CharacterStats::SetHit(u16 value) {
+    mBase.mHit = value;
+    if (mBase.mHit > 999) {
+        mBase.mHit = 999;
     }
 }
 
-void CharacterStats::func_02095a08(u16 value) {
-    mBase.mUnk_3A = value;
-    if (mBase.mUnk_3A > 999) {
-        mBase.mUnk_3A = 999;
+void CharacterStats::SetFlee(u16 value) {
+    mBase.mFlee = value;
+    if (mBase.mFlee > 999) {
+        mBase.mFlee = 999;
     }
 }
 
-void CharacterStats::func_02095a1c(u16 value) {
-    mBase.mUnk_3C = value;
-    if (mBase.mUnk_3C > 100) {
-        mBase.mUnk_3C = 100;
+void CharacterStats::SetPerfectDodge(u16 value) {
+    mBase.mPerfectDodge = value;
+    if (mBase.mPerfectDodge > 100) {
+        mBase.mPerfectDodge = 100;
     }
 }
 
-void CharacterStats::func_02095a2c(u16 value) {
-    mBase.mUnk_3E = value;
-    if (mBase.mUnk_3E > 100) {
-        mBase.mUnk_3E = 100;
+void CharacterStats::SetCritical(u16 value) {
+    mBase.mCritical = value;
+    if (mBase.mCritical > 100) {
+        mBase.mCritical = 100;
     }
 }
 
-void CharacterStats::func_02095a3c(u16 value) {
-    mBase.mUnk_40 = value;
-    if (mBase.mUnk_40 > 200) {
-        mBase.mUnk_40 = 200;
+void CharacterStats::SetAttackSpeed(u16 value) {
+    mBase.mAttackSpeed = value;
+    if (mBase.mAttackSpeed > 200) {
+        mBase.mAttackSpeed = 200;
     }
 }
 
@@ -455,8 +455,8 @@ void CharacterStats::UpdateConditions(fx32 elapsed) {
     mConditions.Update(elapsed);
 }
 
-void CharacterStats::func_02095aa8(bool enabled) {
-    mSettings.mBits.mUnk_02 = enabled;
+void CharacterStats::SetDead(bool enabled) {
+    mSettings.mBits.mDead = enabled;
 }
 
 static inline u16 ApplyModifier(s32 base, s32 bonus, s32 rate, s32 minimum, s32 maximum) {
@@ -489,70 +489,70 @@ u16 CharacterStats::GetLuk() {
     return ApplyModifier(mBase.mLuk, mBonuses.mLuk, mRates.mLuk, 1, 299);
 }
 
-u16 CharacterStats::func_02095bb0() {
-    return ApplyModifier(mBase.mUnk_38, mBonuses.mUnk_1A, mRates.mUnk_1A, 0, 999);
+u16 CharacterStats::GetHit() {
+    return ApplyModifier(mBase.mHit, mBonuses.mHit, mRates.mHit, 0, 999);
 }
 
-u16 CharacterStats::func_02095be0() {
-    return ApplyModifier(mBase.mUnk_3A, mBonuses.mUnk_1C, mRates.mUnk_1C, 0, 999);
+u16 CharacterStats::GetFlee() {
+    return ApplyModifier(mBase.mFlee, mBonuses.mFlee, mRates.mFlee, 0, 999);
 }
 
-u16 CharacterStats::func_02095c10() {
-    return ApplyModifier(mBase.mUnk_3C, mBonuses.mUnk_1E, mRates.mUnk_1E, 0, 100);
+u16 CharacterStats::GetPerfectDodge() {
+    return ApplyModifier(mBase.mPerfectDodge, mBonuses.mPerfectDodge, mRates.mPerfectDodge, 0, 100);
 }
 
-u16 CharacterStats::func_02095c3c() {
-    return ApplyModifier(mBase.mUnk_3E, mBonuses.mUnk_20, mRates.mUnk_20, 0, 100);
+u16 CharacterStats::GetCritical() {
+    return ApplyModifier(mBase.mCritical, mBonuses.mCritical, mRates.mCritical, 0, 100);
 }
 
-u16 CharacterStats::func_02095c68() {
-    return ApplyModifier(mBase.mUnk_40, mBonuses.mUnk_22, mRates.mUnk_22, 0, 200);
+u16 CharacterStats::GetAttackSpeed() {
+    return ApplyModifier(mBase.mAttackSpeed, mBonuses.mAttackSpeed, mRates.mAttackSpeed, 0, 200);
 }
 
-u16 CharacterStats::func_02095c98() {
-    return ApplyModifier(mBase.mUnk_2E, mBonuses.mUnk_10, mRates.mUnk_10, 0, 999);
+u16 CharacterStats::GetMaxAttack() {
+    return ApplyModifier(mBase.mMaxAttack, mBonuses.mAttack, mRates.mAttack, 0, 999);
 }
 
-u16 CharacterStats::func_02095cc8() {
-    return ApplyModifier(mBase.mUnk_2C, mBonuses.mUnk_10, mRates.mUnk_10, 0, 999);
+u16 CharacterStats::GetMinAttack() {
+    return ApplyModifier(mBase.mMinAttack, mBonuses.mAttack, mRates.mAttack, 0, 999);
 }
 
-u16 CharacterStats::func_02095cf8() {
-    return ApplyModifier(mBase.mUnk_30, mBonuses.mUnk_12, mRates.mUnk_12, 0, 999);
+u16 CharacterStats::GetDefense() {
+    return ApplyModifier(mBase.mDefense, mBonuses.mDefense, mRates.mDefense, 0, 999);
 }
 
-u16 CharacterStats::func_02095d28() {
-    return ApplyModifier(mBase.mUnk_34, mBonuses.mUnk_14, mRates.mUnk_14, 0, 999);
+u16 CharacterStats::GetMaxMagicAttack() {
+    return ApplyModifier(mBase.mMaxMagicAttack, mBonuses.mMagicAttack, mRates.mMagicAttack, 0, 999);
 }
 
-u16 CharacterStats::func_02095d58() {
-    return ApplyModifier(mBase.mUnk_32, mBonuses.mUnk_14, mRates.mUnk_14, 0, 999);
+u16 CharacterStats::GetMinMagicAttack() {
+    return ApplyModifier(mBase.mMinMagicAttack, mBonuses.mMagicAttack, mRates.mMagicAttack, 0, 999);
 }
 
-u16 CharacterStats::func_02095d88() {
-    return ApplyModifier(mBase.mUnk_36, mBonuses.mUnk_18, mRates.mUnk_18, 0, 999);
+u16 CharacterStats::GetMagicDefense() {
+    return ApplyModifier(mBase.mMagicDefense, mBonuses.mMagicDefense, mRates.mMagicDefense, 0, 999);
 }
 
-void CharacterStats::func_02095db8(s32 value) {
+void CharacterStats::SetElement(s32 value) {
     mSettings.mElement = (UnitSettings::Element) value;
 }
 
-void CharacterStats::func_02095dbc(s32 value) {
-    mSettings.mUnk_04 = value;
+void CharacterStats::SetRace(s32 value) {
+    mSettings.mRace = value;
 }
 
-void CharacterStats::func_02095dc0(s32 value) {
-    mSettings.mUnk_08 = value;
+void CharacterStats::SetCelestialType(s32 value) {
+    mSettings.mCelestialType = value;
 }
 
-void CharacterStats::func_02095dc4(Values4 values) {
-    mSettings.mUnk_0C[0] = values.mValues[0];
-    mSettings.mUnk_0C[1] = values.mValues[1];
-    mSettings.mUnk_0C[2] = values.mValues[2];
-    mSettings.mUnk_0C[3] = values.mValues[3];
+void CharacterStats::SetPhysicalRates(Values4 values) {
+    mSettings.mPhysicalRates[0] = values.mValues[0];
+    mSettings.mPhysicalRates[1] = values.mValues[1];
+    mSettings.mPhysicalRates[2] = values.mValues[2];
+    mSettings.mPhysicalRates[3] = values.mValues[3];
 }
 
-void CharacterStats::func_02095dec(ElementRates values) {
+void CharacterStats::SetElementRates(ElementRates values) {
     mSettings.mUnk_14[0] = values.mValues[0];
     mSettings.mUnk_14[1] = values.mValues[1];
     mSettings.mUnk_14[2] = values.mValues[2];
@@ -565,11 +565,11 @@ void CharacterStats::func_02095dec(ElementRates values) {
     mSettings.mUnk_14[9] = values.mValues[9];
 }
 
-void CharacterStats::func_02095e58(u8 value) {
-    mSettings.mUnk_28 = value;
+void CharacterStats::SetEnemyFlags(u8 value) {
+    mSettings.mEnemyFlags = value;
 }
 
-void CharacterStats::func_02095e60(s16 trust) {
+void CharacterStats::UpdateTrust(s16 trust) {
     if (cChrParam::GetInstance()->GetTrustLevel(trust) == 4) {
         return;
     }
@@ -594,17 +594,17 @@ void CharacterStats::SetTrustLevel(s32 level) {
     mSettings.mTrust = cChrParam::GetInstance()->mTrustThresholds[(u16) level];
 }
 
-void CharacterStats::func_02095ee4(u16 value) {
-    mSettings.mUnk_2C = value;
-    if (mSettings.mUnk_2C > 999) {
-        mSettings.mUnk_2C = 999;
+void CharacterStats::SetRebirthCount(u16 value) {
+    mSettings.mRebirthCount = value;
+    if (mSettings.mRebirthCount > 999) {
+        mSettings.mRebirthCount = 999;
     }
 }
 
 void CharacterStats::Refresh(s32 hp, s32 sp) {
     SetHp(hp);
     SetSp(sp);
-    func_02095aa8(false);
+    SetDead(false);
     mConditions.RequestRemoval(1);
     mConditions.RequestRemoval(2);
     mConditions.RequestRemoval(3);

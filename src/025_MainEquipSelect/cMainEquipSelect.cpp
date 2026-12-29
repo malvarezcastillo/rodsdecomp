@@ -129,7 +129,7 @@ public:
     }
     void CountEquipment(cCharacter *character) {
         s32 slot;
-        bool arrow     = character->IsType4();
+        bool arrow     = character->UsesBow();
         s32 job        = character->mJob;
         slot           = MenuManager::GetInstance()->mEquipSlot;
         Inventory *inv = Inventory::GetInstance();
@@ -275,7 +275,7 @@ void cMainEquipSelect::vfunc_08() {
     MenuManager::GetInstance()->ResetTime();
     mState                           = 6;
     u8 member                        = MenuManager::GetInstance()->GetCharacterSlot();
-    CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
+    CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
     EquipSlot slot                   = (EquipSlot) MenuManager::GetInstance()->mEquipSlot;
     Inventory *inv                   = Inventory::GetInstance();
     mHasEquipment                    = inv->GetEquippedItem(unit, slot, &mType, &mId);
@@ -396,7 +396,7 @@ void cMainEquipSelect::DrawText() {
 
             u32 slots = Inventory::GetInstance()->GetCardSlotCount(mType, mId);
             u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-            s32 unit  = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
+            s32 unit  = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
             if (slots) {
                 s32 slot     = MenuManager::GetInstance()->mEquipSlot;
                 inventory    = Inventory::GetInstance();
@@ -420,7 +420,7 @@ void cMainEquipSelect::DrawText() {
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
         s32 job               = character->mJob;
-        WeaponType kind       = (WeaponType) character->GetAppearance().mUnk_24;
+        WeaponType kind       = (WeaponType) character->GetAppearance().mWeaponType;
         s32 color;
         MenuManager *menu;
         Inventory *names;
@@ -801,7 +801,7 @@ void cMainEquipSelect::CheckEquipment() {
     if (mHasEquipment && !mIndex) {
         menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
         mCanEquip                                     = 1;
-        s32 unit = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnk_00;
+        s32 unit = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
         if (inv->GetEquippedCard(unit, menu->mEquipSlot, 0) != 66) {
             mHasCard = true;
         }
@@ -824,11 +824,11 @@ void cMainEquipSelect::CheckEquipment() {
     member          = menu->GetCharacterSlot();
     character       = data_020ddb08->GetCharacter(member);
     Job job         = (Job) character->mJob;
-    WeaponType kind = (WeaponType) character->GetAppearance().mUnk_24;
+    WeaponType kind = (WeaponType) character->GetAppearance().mWeaponType;
     index           = inv->FindEquipment(1, menu->mEquipSlot, mIndex - equipped, job == DUAL_WIELD, kind == BOW);
     inv->GetEquipment(1, index, &type, &id);
     s32 canEquip = Preview::CanEquip(menu->GetCharacterSlot(), type, id);
-    if (character->GetAppearance().mUnk_00 == 1 && type == ITEM_HELMET && data_020ddb30->mProgress < 1400) {
+    if (character->GetAppearance().mUnitId == 1 && type == ITEM_HELMET && data_020ddb30->mProgress < 1400) {
         canEquip = 0;
     }
     mCanEquip = canEquip;
@@ -908,10 +908,10 @@ void cMainEquipSelect::Confirm() {
         if (mIndex - equipped >= 0) {
             u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
             cCharacter *character = data_020ddb08->GetCharacter(member);
-            s32 unit              = character->GetAppearance().mUnk_00;
+            s32 unit              = character->GetAppearance().mUnitId;
 
             s32 job         = character->mJob;
-            WeaponType kind = (WeaponType) character->GetAppearance().mUnk_24;
+            WeaponType kind = (WeaponType) character->GetAppearance().mWeaponType;
             s32 slot        = MenuManager::GetInstance()->mEquipSlot;
             Inventory *inv  = Inventory::GetInstance();
             s32 index       = inv->FindEquipment(1, slot, mIndex - equipped, job == DUAL_WIELD, kind == BOW);
@@ -953,7 +953,7 @@ void cMainEquipSelect::ApplyEquipment() {
 
     u8 member                        = MenuManager::GetInstance()->GetCharacterSlot();
     cCharacter *character            = data_020ddb08->GetCharacter(member);
-    CharacterAppearance::UnitId unit = character->GetAppearance().mUnk_00;
+    CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
 
     slot          = (EquipSlot) MenuManager::GetInstance()->mEquipSlot;
     Equipment old = *Inventory::GetInstance()->GetEquippedData(unit, 0);
@@ -965,7 +965,7 @@ void cMainEquipSelect::ApplyEquipment() {
         removing = true;
     }
     if (!removing) {
-        bool arrow    = character->IsType4();
+        bool arrow    = character->UsesBow();
         Job job       = (Job) character->mJob;
         u16 selection = MenuManager::GetInstance()->mItemId;
         s32 index     = Inventory::GetInstance()->FindEquipment(1, slot, selection, job == DUAL_WIELD, arrow);
@@ -1000,19 +1000,19 @@ void cMainEquipSelect::ApplyEquipment() {
             Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &left, &leftId);
             gJobData.SetWeaponAppearance(appearance.mJob, left, leftId, right, &appearance);
             character->SetAppearance(appearance);
-            character->LoadParts(appearance.mUnk_10, 4);
-            character->LoadParts(appearance.mUnk_14, 3);
+            character->LoadParts(appearance.mWeapon, 4);
+            character->LoadParts(appearance.mShield, 3);
             break;
         }
         case SLOT_HELMET: {
             CharacterAppearance appearance = character->GetAppearance();
-            appearance.mUnk_18             = 65535;
+            appearance.mHeadgear           = 65535;
             ItemType type;
             s32 id;
             if (!removing && Inventory::GetInstance()->GetEquippedItem(unit, SLOT_HELMET, &type, &id)) {
-                appearance.mUnk_18 = gJobData.func_02084e90(id);
+                appearance.mHeadgear = gJobData.GetHeadgear(id);
             }
-            character->LoadParts(appearance.mUnk_18, 2);
+            character->LoadParts(appearance.mHeadgear, 2);
             break;
         }
     }
@@ -1020,7 +1020,7 @@ void cMainEquipSelect::ApplyEquipment() {
     this->RefreshCharacter(true, false);
     MenuManager *menu        = MenuManager::GetInstance();
     cCharacterManager *chars = data_020ddb08;
-    chars->func_020559c8(menu->GetCharacterSlot());
+    chars->SaveUnit(menu->GetCharacterSlot());
     s32 notice = 46;
     if (removing) {
         notice = 47;
@@ -1102,7 +1102,7 @@ void cMainEquipSelect::ReadEquipment() {
 
     u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
     cCharacter *character = data_020ddb08->GetCharacter(member);
-    s32 unit              = character->GetAppearance().mUnk_00;
+    s32 unit              = character->GetAppearance().mUnitId;
 
     for (i = 0; i < 8; i++) {
         Equipment item       = *Inventory::GetInstance()->GetEquippedData(unit, i);
@@ -1115,7 +1115,7 @@ void cMainEquipSelect::RefreshCharacter(bool party, bool skipStats) {
     cCharacter *character = data_020ddb08->GetCharacter(member);
 
     if (!skipStats) {
-        s32 unit = character->GetAppearance().mUnk_00;
+        s32 unit = character->GetAppearance().mUnitId;
         Inventory::GetInstance()->func_02094860(unit, NULL);
         MenuManager::GetInstance()->RecalculateStats(party);
         character->mStats.mConditions.RefreshStats();
@@ -1129,13 +1129,13 @@ void cMainEquipSelect::PreviewEquipment() {
 
     u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
     cCharacter *character = data_020ddb08->GetCharacter(member);
-    s32 unit              = character->GetAppearance().mUnk_00;
+    s32 unit              = character->GetAppearance().mUnitId;
 
     Equipment item;
     if (MenuManager::GetInstance()->mEquipped || !mCanEquip) {
         item = *Inventory::GetInstance()->GetEquippedData(unit, slot);
     } else {
-        bool arrow    = character->IsType4();
+        bool arrow    = character->UsesBow();
         s32 job       = character->mJob;
         u16 selection = MenuManager::GetInstance()->mItemId;
         s32 index     = Inventory::GetInstance()->FindEquipment(1, slot, selection, job == DUAL_WIELD, arrow);
@@ -1166,10 +1166,10 @@ void cMainEquipSelect::CompareEquipment() {
 
     Equipment item;
     if (menu->mEquipped) {
-        CharacterAppearance::UnitId unit = character->GetAppearance().mUnk_00;
+        CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
         item                             = *Inventory::GetInstance()->GetEquippedData(unit, slot);
     } else {
-        bool arrow     = character->IsType4();
+        bool arrow     = character->UsesBow();
         Job job        = (Job) character->mJob;
         u16 selection  = menu->mItemId;
         Inventory *inv = Inventory::GetInstance();
@@ -1200,7 +1200,7 @@ void cMainEquipSelect::UpdateConditions() {
         return;
     }
     ItemType type = ITEM_CONSUMPTION;
-    s32 unit      = character->GetAppearance().mUnk_00;
+    s32 unit      = character->GetAppearance().mUnitId;
     Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &type, NULL);
     if (character->mStats.mConditions.IsActive(14) && type != ITEM_1H_SWORD) {
         character->mStats.mConditions.Remove(14);

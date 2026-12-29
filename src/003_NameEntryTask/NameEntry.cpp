@@ -239,13 +239,13 @@ void NameEntry::LoadSub() {
             style = 1;
             hair  = 1;
         } else if (mType == 1) {
-            style = data_020ddb30->mUnits[1].mAppearance.mUnk_08;
-            hair  = data_020ddb30->mUnits[1].mAppearance.mUnk_0C;
+            style = data_020ddb30->mUnits[1].mAppearance.mHead;
+            hair  = data_020ddb30->mUnits[1].mAppearance.mPalette;
         } else {
             u8 id       = data_020ddb30->mNameEntryType + 1;
             cUnit *unit = data_020ddb30->GetUnit(id);
-            style       = unit->mAppearance.mUnk_08;
-            hair        = unit->mAppearance.mUnk_0C;
+            style       = unit->mAppearance.mHead;
+            hair        = unit->mAppearance.mPalette;
         }
         cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
         char path[256] = {0};

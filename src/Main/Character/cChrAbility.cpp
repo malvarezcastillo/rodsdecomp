@@ -178,12 +178,12 @@ void cChrAbility::IncrementUses(s32 skillId) {
     }
 }
 
-s32 cChrAbility::func_02085478(s32 skillId) {
+s32 cChrAbility::GetSkillTier(s32 skillId) {
     s32 result         = 4;
     cAbilityList *node = GetList(skillId);
     while (node) {
         if (skillId == node->mSkillId) {
-            result = node->func_02086020();
+            result = node->GetTier();
             break;
         }
         node = node->mNext;
@@ -244,7 +244,7 @@ inline void cChrAbility::Select(const cAbilityList *node) {
     mSelectedWeight = node->mWeight;
 }
 
-bool cChrAbility::func_02085564() {
+bool cChrAbility::SelectAttackSkill() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -269,7 +269,7 @@ bool cChrAbility::func_02085564() {
     return found;
 }
 
-bool cChrAbility::func_020855cc() {
+bool cChrAbility::SelectElementalSkill() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -299,7 +299,7 @@ bool cChrAbility::func_020855cc() {
     return found;
 }
 
-bool cChrAbility::func_02085654() {
+bool cChrAbility::SelectSupportSkill() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -324,7 +324,7 @@ bool cChrAbility::func_02085654() {
     return found;
 }
 
-bool cChrAbility::func_020856bc() {
+bool cChrAbility::SelectTrap() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -349,7 +349,7 @@ bool cChrAbility::func_020856bc() {
     return found;
 }
 
-bool cChrAbility::func_02085724() {
+bool cChrAbility::SelectBarrier() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -374,7 +374,7 @@ bool cChrAbility::func_02085724() {
     return found;
 }
 
-bool cChrAbility::func_0208578c() {
+bool cChrAbility::SelectHighestPriority() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -418,7 +418,7 @@ bool cChrAbility::func_0208578c() {
     return found;
 }
 
-bool cChrAbility::func_02085864(s32 element) {
+bool cChrAbility::SelectElement(s32 element) {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -464,7 +464,7 @@ bool cChrAbility::func_02085864(s32 element) {
     return found;
 }
 
-bool cChrAbility::func_02085954(ElementRates rates) {
+bool cChrAbility::SelectEffectiveElement(ElementRates rates) {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -478,7 +478,7 @@ bool cChrAbility::func_02085954(ElementRates rates) {
         if (element == 10) {
             element = 0;
         }
-        s32 rate = cChrParam::GetInstance()->func_0205c310(element, rates);
+        s32 rate = cChrParam::GetInstance()->GetElementRate(element, rates);
         if (rate > highest) {
             highest = rate;
             best    = element;
@@ -518,7 +518,7 @@ bool cChrAbility::func_02085954(ElementRates rates) {
     return found;
 }
 
-bool cChrAbility::func_02085a70(ElementRates rates) {
+bool cChrAbility::SelectStrongestEffective(ElementRates rates) {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -538,7 +538,7 @@ bool cChrAbility::func_02085a70(ElementRates rates) {
         }
         s32 power;
         cChrParam *param = cChrParam::GetInstance();
-        s16 rate         = param->func_0205c310(element, rates);
+        s16 rate         = param->GetElementRate(element, rates);
         if (rate >= highest) {
             highest   = rate;
             u8 level  = node->mLevel - 1;
@@ -556,7 +556,7 @@ bool cChrAbility::func_02085a70(ElementRates rates) {
     return found;
 }
 
-bool cChrAbility::func_02085b60(ElementRates rates, s32 element) {
+bool cChrAbility::SelectStrongestOfElement(ElementRates rates, s32 element) {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -618,7 +618,7 @@ bool cChrAbility::SelectHighestWeight() {
     return found;
 }
 
-bool cChrAbility::func_02085ca0() {
+bool cChrAbility::SelectHighestSpCost() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -635,7 +635,7 @@ bool cChrAbility::func_02085ca0() {
         s32 id                = node->mSkillId;
         u8 level              = node->mLevel;
         SkillManager *manager = SkillManager::GetInstance();
-        u16 value             = manager->GetSpCost(id, level - 1, node->func_02086020());
+        u16 value             = manager->GetSpCost(id, level - 1, node->GetTier());
         selected              = false;
         if (value > best) {
             ties     = 0;
@@ -656,7 +656,7 @@ bool cChrAbility::func_02085ca0() {
     return found;
 }
 
-bool cChrAbility::func_02085d54() {
+bool cChrAbility::SelectLowestSpCost() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -673,7 +673,7 @@ bool cChrAbility::func_02085d54() {
         s32 id                = node->mSkillId;
         u8 level              = node->mLevel;
         SkillManager *manager = SkillManager::GetInstance();
-        u16 value             = manager->GetSpCost(id, level - 1, node->func_02086020());
+        u16 value             = manager->GetSpCost(id, level - 1, node->GetTier());
         selected              = false;
         if (value < best) {
             ties     = 0;
@@ -694,7 +694,7 @@ bool cChrAbility::func_02085d54() {
     return found;
 }
 
-bool cChrAbility::func_02085e08() {
+bool cChrAbility::SelectUltimateSkill() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -719,7 +719,7 @@ bool cChrAbility::func_02085e08() {
     return found;
 }
 
-bool cChrAbility::func_02085e74() {
+bool cChrAbility::SelectHighestPower() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
@@ -753,7 +753,7 @@ bool cChrAbility::func_02085e74() {
     return found;
 }
 
-bool cChrAbility::func_02085f10() {
+bool cChrAbility::SelectFreeAttackSkill() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];

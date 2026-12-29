@@ -10,8 +10,8 @@ cEnemy::cEnemy(u8 slot, CharacterAppearance appearance) :
 
 cEnemy::~cEnemy() {}
 
-u8 cEnemy::vfunc_68() {
-    switch (mUnk_39C) {
+u8 cEnemy::GetStandMotion() {
+    switch (mMotionSet) {
         case 1:
             return 2;
         default:
@@ -19,8 +19,8 @@ u8 cEnemy::vfunc_68() {
     }
 }
 
-u8 cEnemy::vfunc_6C() {
-    switch (mUnk_39C) {
+u8 cEnemy::GetWalkMotion() {
+    switch (mMotionSet) {
         case 1:
             return 0;
         default:

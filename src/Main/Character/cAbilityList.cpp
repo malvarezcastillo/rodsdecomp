@@ -48,11 +48,11 @@ void cAbilityList::InsertAfter(cAbilityList *node) {
     mNext       = node;
 }
 
-s32 cAbilityList::func_02086020() {
-    return func_02086030(mSkillId, mUses);
+s32 cAbilityList::GetTier() {
+    return CalcTier(mSkillId, mUses);
 }
 
-s32 cAbilityList::func_02086030(s32 skillId, s32 uses) {
+s32 cAbilityList::CalcTier(s32 skillId, s32 uses) {
     cSkillData *skill = &cSkillDatabase::GetInstance()->mSkills[skillId];
     switch (skill->vfunc_14()) {
         case 12:

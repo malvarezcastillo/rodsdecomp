@@ -20,7 +20,7 @@ public:
     void Unlink();
     void InsertBefore(cAbilityList *node);
     void InsertAfter(cAbilityList *node);
-    s32 func_02086020();
-    static s32 func_02086030(s32 skillId, s32 uses);
+    s32 GetTier();
+    static s32 CalcTier(s32 skillId, s32 uses);
     void IncrementUses();
 };

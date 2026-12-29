@@ -162,7 +162,7 @@ public:
     }
 
     BOOL IsDead(cCharacter *character) {
-        return character->mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+        return character->mStats.mSettings.mBits.mDead ? TRUE : FALSE;
     }
 };
 
@@ -337,7 +337,7 @@ void cMainMenu::vfunc_08() {
             preview->mUnk_1D4.y = offset.y;
             preview->mUnk_1D4.z = offset.z;
             if (i == MenuManager::GetInstance()->GetCharacterSlot() && !this->IsDead(character)) {
-                preview->func_0204be30(0, FX32_ONE);
+                preview->PlayMotion(0, FX32_ONE);
             }
             data_020ddb08->CopyConditions(i, i + 29);
         }
@@ -752,18 +752,18 @@ void cMainMenu::UpdateLevelEffect(u8 slot) {
         return;
     }
     if (slot != Multiplayer::GetLocalPlayerId()) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->func_0204fab8();
+        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->EndEmotion();
         return;
     }
     if (character->mStats.mBaseLevelsGained || character->mStats.mJobLevelsGained) {
         cCell3DCharacter *preview = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29));
         preview->ClearEffect();
-        u8 id = preview->func_0204f8c0(0, 0, 0, 0, 0, 0);
+        u8 id = preview->StartEmotion(0, 0, 0, 0, 0, 0);
         if (id != 0xFF) {
             EffectManager::GetInstance()->GetEffect(id)->mAlpha = 0;
         }
     } else {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->func_0204fab8();
+        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->EndEmotion();
     }
 }
 
@@ -804,7 +804,7 @@ void cMainMenu::vfunc_18() {
     menu->GetMainBg()->FreeScreen(&mBg2);
     menu->GetMainBg()->FreeScreen(&mBg3);
     mPalette.Free();
-    data_020ddb08->func_02057260(1);
+    data_020ddb08->UploadTextures(1);
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
@@ -1185,7 +1185,7 @@ void cMainMenu::SelectCharacter(u8 slot) {
     u8 old              = menu->GetCharacterSlot() + 29;
     cCharacter *preview = data_020ddb08->GetCharacter(old);
     if (preview) {
-        preview->func_0204be30(1, FX32_ONE);
+        preview->PlayMotion(1, FX32_ONE);
     }
     menu->SetCharacterSlot(slot);
     u8 current = menu->GetCharacterSlot() + 29;
@@ -1193,7 +1193,7 @@ void cMainMenu::SelectCharacter(u8 slot) {
     if (preview) {
         u8 id = menu->GetCharacterSlot();
         if (!this->IsDead(data_020ddb08->GetCharacter(id))) {
-            preview->func_0204be30(0, FX32_ONE);
+            preview->PlayMotion(0, FX32_ONE);
         }
     }
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;

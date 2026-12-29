@@ -98,10 +98,10 @@ namespace MultiMenu {
         GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
         MenuManager::GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_OBJ_16_I);
 
-        data_020ddb08->func_02054b28(0, 0, true);
-        data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[1], 1, true);
-        data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[2], 2, true);
-        data_020ddb08->func_0204ff1c();
+        data_020ddb08->AddPartyMember(0, 0, true);
+        data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[1], 1, true);
+        data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[2], 2, true);
+        data_020ddb08->DeleteNpcs();
         CMapScript::GetInstance()->LoadNpcs();
 
         MenuManager::GetInstance()->mUnk_E9C                   = 0;

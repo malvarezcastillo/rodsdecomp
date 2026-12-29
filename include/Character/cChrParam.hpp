@@ -14,9 +14,9 @@ public:
         /* 1C */
     };
 
-    struct ActionTiming {
+    struct AttackRanges {
         /* 00 */ fx32 mBase[4];
-        /* 10 */ fx32 mAdjustment[7];
+        /* 10 */ fx32 mPersonReduction[7];
         /* 2C */
     };
     struct Job {
@@ -63,9 +63,9 @@ public:
     /* 0FC */ u32 mUnk_FC;
     /* 100 */ u32 mUnk_100;
     /* 104 */ u32 mUnk_104;
-    /* 108 */ ActionTiming mTiming;
+    /* 108 */ AttackRanges mAttackRanges;
     /* 134 */ s16 mJobLevelCaps[6];
-    /* 140 */ s32 mUnk_140[21];
+    /* 140 */ s32 mRebirthStatusPoints[21];
     /* 194 */ cBuffer mBuffer;
     /* 1A0 */
 
@@ -74,8 +74,8 @@ public:
     static cChrParam *GetInstance();
     void Load();
     void Free();
-    s16 func_0205c310(s32 index, ElementRates values);
-    s16 func_0205c364(s32 index, CharacterStats::Values4 values);
+    s16 GetElementRate(s32 index, ElementRates values);
+    s16 GetPhysicalRate(s32 index, CharacterStats::Values4 values);
     void CalcAttack(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, bool ranged);
     void CalcMagicAttack(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
     void CalcHit(UnitStats *stats, StatModifiers *mods, StatModifiers *rates);
@@ -85,19 +85,20 @@ public:
     void CalcAttackSpeed(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right);
     void CalcMaxHp(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, bool refill);
     void CalcMaxSp(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, bool refill);
-    void func_0205cbd4(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 slot, bool ranged, bool refill);
-    void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
-    void func_0205cdb8(StatModifiers *bonuses, s32 slot, EquipmentSet *equipment, bool useParty, bool skipConditions,
-                       bool includeEquipment);
-    void func_0205d954(StatModifiers *rates, u32 id, EquipmentSet *equipment);
-    void func_0205da28(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty);
-    void func_0205dae0(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out);
-    void func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out, s32 slot);
-    void func_0205cffc(StatModifiers *mods, s32 job, s32 jobLevel);
-    void func_0205d19c(s32 job, StatModifiers *mods, cChrAbility *abilities);
-    void func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equipment);
-    void func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right, bool ranged,
-                       bool refill);
+    void CalcCharacterStats(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 slot, bool ranged,
+                            bool refill);
+    void CalcEnemyStats(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
+    void CalcBonuses(StatModifiers *bonuses, s32 slot, EquipmentSet *equipment, bool useParty, bool skipConditions,
+                     bool includeEquipment);
+    void AddEquipmentRates(StatModifiers *rates, u32 id, EquipmentSet *equipment);
+    void CalcRates(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty);
+    void CalcRateBonuses(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out);
+    void UpdateStatChange(UnitStats *stats, UnitStats *base, UnitStats *out, s32 slot);
+    void SetJobBonuses(StatModifiers *mods, s32 job, s32 jobLevel);
+    void AddSkillBonuses(s32 job, StatModifiers *mods, cChrAbility *abilities);
+    void AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet *equipment);
+    void CalcStats(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right, bool ranged,
+                   bool refill);
     s32 GetTrustLevel(u16 trust);
 
     u8 GetMaxBaseLevel() {

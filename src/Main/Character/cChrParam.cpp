@@ -35,7 +35,7 @@ cChrParam::cChrParam() {
         mJobLevelCaps[i] = 0;
     }
     for (int i = 0; i < 21; i++) {
-        mUnk_140[i] = 0;
+        mRebirthStatusPoints[i] = 0;
     }
     for (int i = 0; i < 5; i++) {
         mFameThresholds[i] = 0;
@@ -127,8 +127,8 @@ void cChrParam::Load() {
     ptr += sizeof(mUnk_56);
     memcpy(mTrustChanges, ptr, sizeof(mTrustChanges));
     ptr += sizeof(mTrustChanges);
-    memcpy(mJobLevelCaps, ptr, sizeof(mJobLevelCaps) + sizeof(mUnk_140));
-    ptr += sizeof(mJobLevelCaps) + sizeof(mUnk_140);
+    memcpy(mJobLevelCaps, ptr, sizeof(mJobLevelCaps) + sizeof(mRebirthStatusPoints));
+    ptr += sizeof(mJobLevelCaps) + sizeof(mRebirthStatusPoints);
     memcpy(mFameThresholds, ptr, 5 * sizeof(s16));
     ptr += 5 * sizeof(s16);
     memcpy(mFameThresholds + 5, ptr, 4 * sizeof(s16));
@@ -161,7 +161,7 @@ void cChrParam::Load() {
     ptr += sizeof(u32);
     memcpy(&mUnk_104, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mTiming, ptr, sizeof(mTiming));
+    memcpy(&mAttackRanges, ptr, sizeof(mAttackRanges));
 }
 
 void cChrParam::Free() {
@@ -209,7 +209,7 @@ void cChrParam::Free() {
         mJobLevelCaps[i] = 0;
     }
     for (int i = 0; i < 21; i++) {
-        mUnk_140[i] = 0;
+        mRebirthStatusPoints[i] = 0;
     }
     for (int i = 0; i < 5; i++) {
         mFameThresholds[i] = 0;
@@ -222,13 +222,13 @@ void cChrParam::Free() {
     }
 }
 
-s16 cChrParam::func_0205c310(s32 index, ElementRates values) {
+s16 cChrParam::GetElementRate(s32 index, ElementRates values) {
     s16 rates[10] = {values.mValues[0], values.mValues[2], values.mValues[4], values.mValues[1], values.mValues[3],
                      values.mValues[5], values.mValues[6], values.mValues[7], values.mValues[8], values.mValues[9]};
     return rates[index];
 }
 
-s16 cChrParam::func_0205c364(s32 index, CharacterStats::Values4 values) {
+s16 cChrParam::GetPhysicalRate(s32 index, CharacterStats::Values4 values) {
     switch (index) {
         case 0:
         case 2:
@@ -259,11 +259,11 @@ static inline s16 ClampStat(s16 value) {
 }
 
 void cChrParam::CalcAttack(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, bool ranged) {
-    s16 str = ClampStat(stats->mStr + mods->mUnk_04);
+    s16 str = ClampStat(stats->mStr + mods->mStr);
     s16 dex = ClampStat(stats->mDex + mods->mDex);
     s16 luk = ClampStat(stats->mLuk + mods->mLuk);
     if (rates) {
-        str = str * rates->mUnk_04 / 100u;
+        str = str * rates->mStr / 100u;
         dex = dex * rates->mDex / 100u;
         luk = luk * rates->mLuk / 100u;
     }
@@ -275,8 +275,8 @@ void cChrParam::CalcAttack(UnitStats *stats, StatModifiers *mods, StatModifiers 
         int base = dex / 10;
         attack   = dex + (luk / 5 + (str / 5 + base * base));
     }
-    stats->mUnk_2C = attack;
-    stats->mUnk_2E = attack;
+    stats->mMinAttack = attack;
+    stats->mMaxAttack = attack;
 }
 
 void cChrParam::CalcMagicAttack(UnitStats *stats, StatModifiers *mods, StatModifiers *rates) {
@@ -286,10 +286,10 @@ void cChrParam::CalcMagicAttack(UnitStats *stats, StatModifiers *mods, StatModif
         intelligence = intelligence * rates->mInt / 100;
         luk          = luk * rates->mLuk / 100;
     }
-    int high       = intelligence / 4;
-    stats->mUnk_34 = luk + intelligence + high * high;
-    int low        = intelligence / 7;
-    stats->mUnk_32 = luk + intelligence + low * low;
+    int high               = intelligence / 4;
+    stats->mMaxMagicAttack = luk + intelligence + high * high;
+    int low                = intelligence / 7;
+    stats->mMinMagicAttack = luk + intelligence + low * low;
 }
 
 void cChrParam::CalcHit(UnitStats *stats, StatModifiers *mods, StatModifiers *rates) {
@@ -303,7 +303,7 @@ void cChrParam::CalcHit(UnitStats *stats, StatModifiers *mods, StatModifiers *ra
     if (rates) {
         dex = dex * rates->mDex / 100;
     }
-    stats->mUnk_38 = dex + level;
+    stats->mHit = dex + level;
 }
 
 void cChrParam::CalcFlee(UnitStats *stats, StatModifiers *mods, StatModifiers *rates) {
@@ -317,7 +317,7 @@ void cChrParam::CalcFlee(UnitStats *stats, StatModifiers *mods, StatModifiers *r
     if (rates) {
         agi = agi * rates->mAgi / 100;
     }
-    stats->mUnk_3A = agi + level;
+    stats->mFlee = agi + level;
 }
 
 void cChrParam::CalcPerfectDodge(UnitStats *stats, StatModifiers *mods, StatModifiers *rates) {
@@ -325,7 +325,7 @@ void cChrParam::CalcPerfectDodge(UnitStats *stats, StatModifiers *mods, StatModi
     if (rates) {
         luk = luk * rates->mLuk / 100;
     }
-    stats->mUnk_3C = luk / 10 + 1;
+    stats->mPerfectDodge = luk / 10 + 1;
 }
 
 void cChrParam::CalcCritical(UnitStats *stats, StatModifiers *mods, StatModifiers *rates) {
@@ -333,7 +333,7 @@ void cChrParam::CalcCritical(UnitStats *stats, StatModifiers *mods, StatModifier
     if (rates) {
         luk = luk * rates->mLuk / 100;
     }
-    stats->mUnk_3E = (FX_MulInline(FX32_CONST(luk), FX32_CONST(0.3)) + FX32_ONE) >> FX32_SHIFT;
+    stats->mCritical = (FX_MulInline(FX32_CONST(luk), FX32_CONST(0.3)) + FX32_ONE) >> FX32_SHIFT;
 }
 
 void cChrParam::CalcAttackSpeed(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right) {
@@ -354,19 +354,19 @@ void cChrParam::CalcAttackSpeed(UnitStats *stats, StatModifiers *mods, StatModif
     fx32 agility   = FX32_CONST(agi);
     fx32 dexterity = FX32_CONST(dex);
     if (!leftIndex || (!rightIndex && leftIndex)) {
-        fx32 rate      = FX_Div(FX32_CONST(250) - agility - FX_Div(dexterity, FX32_CONST(4)), FX32_CONST(250));
-        fx32 delay     = leftIndex == 0 ? FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[rightIndex])
-                                        : FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[leftIndex]);
-        stats->mUnk_40 = (FX32_CONST(200) - delay) >> FX32_SHIFT;
+        fx32 rate           = FX_Div(FX32_CONST(250) - agility - FX_Div(dexterity, FX32_CONST(4)), FX32_CONST(250));
+        fx32 delay          = leftIndex == 0 ? FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[rightIndex])
+                                             : FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[leftIndex]);
+        stats->mAttackSpeed = (FX32_CONST(200) - delay) >> FX32_SHIFT;
     } else {
-        fx32 rate      = FX_Div(FX32_CONST(250) - agility - FX_Div(dexterity, FX32_CONST(4)), FX32_CONST(250));
-        fx32 speed     = FX32_CONST(200) - FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[rightIndex]);
-        u16 a          = speed >> FX32_SHIFT;
-        rate           = FX_Div(FX32_CONST(250) - agility - FX_Div(dexterity, FX32_CONST(4)), FX32_CONST(250));
-        speed          = FX32_CONST(200) - FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[leftIndex]);
-        u16 b          = speed >> FX32_SHIFT;
-        fx32 delay     = FX_Div((FX32_CONST(200) - FX32_CONST(a)) + (FX32_CONST(200) - FX32_CONST(b)), FX32_CONST(2));
-        stats->mUnk_40 = (FX32_CONST(200) - FX_MulInline(delay, FX32_CONST(1.4))) >> FX32_SHIFT;
+        fx32 rate           = FX_Div(FX32_CONST(250) - agility - FX_Div(dexterity, FX32_CONST(4)), FX32_CONST(250));
+        fx32 speed          = FX32_CONST(200) - FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[rightIndex]);
+        u16 a               = speed >> FX32_SHIFT;
+        rate                = FX_Div(FX32_CONST(250) - agility - FX_Div(dexterity, FX32_CONST(4)), FX32_CONST(250));
+        speed               = FX32_CONST(200) - FX_MulInline(rate, FX32_CONST(200) - mJobs[job].mAttackSpeed[leftIndex]);
+        u16 b               = speed >> FX32_SHIFT;
+        fx32 delay          = FX_Div((FX32_CONST(200) - FX32_CONST(a)) + (FX32_CONST(200) - FX32_CONST(b)), FX32_CONST(2));
+        stats->mAttackSpeed = (FX32_CONST(200) - FX_MulInline(delay, FX32_CONST(1.4))) >> FX32_SHIFT;
     }
 }
 
@@ -392,9 +392,9 @@ void cChrParam::CalcMaxHp(UnitStats *stats, StatModifiers *mods, StatModifiers *
     hp      = FX_MulInline(growth + (hp + FX32_CONST(35)), FX_Div(vit, FX32_CONST(100)) + FX32_ONE);
     hp += vit;
     hp >>= FX32_SHIFT;
-    stats->mMaxHp = hp + mods->mUnk_00;
+    stats->mMaxHp = hp + mods->mMaxHp;
     if (rates) {
-        stats->mMaxHp = stats->mMaxHp * rates->mUnk_00 / 100;
+        stats->mMaxHp = stats->mMaxHp * rates->mMaxHp / 100;
     }
     if (stats->mMaxHp < 0) {
         stats->mMaxHp = 0;
@@ -422,9 +422,9 @@ void cChrParam::CalcMaxSp(UnitStats *stats, StatModifiers *mods, StatModifiers *
     sp                = FX_MulInline(sp + FX32_CONST(10), FX_Div(intelligence, FX32_CONST(100)) + FX32_ONE);
     sp += intelligence;
     sp >>= FX32_SHIFT;
-    stats->mMaxSp = sp + mods->mUnk_02;
+    stats->mMaxSp = sp + mods->mMaxSp;
     if (rates) {
-        stats->mMaxSp = stats->mMaxSp * rates->mUnk_02 / 100;
+        stats->mMaxSp = stats->mMaxSp * rates->mMaxSp / 100;
     }
     if (stats->mMaxSp < 0) {
         stats->mMaxSp = 0;
@@ -436,10 +436,10 @@ void cChrParam::CalcMaxSp(UnitStats *stats, StatModifiers *mods, StatModifiers *
     }
 }
 
-void cChrParam::func_0205cbd4(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 slot, bool ranged,
-                              bool refill) {
+void cChrParam::CalcCharacterStats(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 slot, bool ranged,
+                                   bool refill) {
     cCharacter *character = data_020ddb08->GetCharacter(slot);
-    u32 id                = character->GetAppearance().mUnk_00;
+    u32 id                = character->GetAppearance().mUnitId;
     ItemType left, right;
     Inventory::GetInstance()->GetEquippedItem(id, SLOT_LEFT_HAND, &left, NULL);
     Inventory::GetInstance()->GetEquippedItem(id, SLOT_RIGHT_HAND, &right, NULL);
@@ -454,8 +454,8 @@ void cChrParam::func_0205cbd4(UnitStats *stats, StatModifiers *mods, StatModifie
     CalcMaxSp(stats, mods, rates, character->mJob, refill);
 }
 
-void cChrParam::func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right,
-                              bool ranged, bool refill) {
+void cChrParam::CalcStats(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right,
+                          bool ranged, bool refill) {
     CalcAttack(stats, mods, rates, ranged);
     CalcMagicAttack(stats, mods, rates);
     CalcHit(stats, mods, rates);
@@ -467,7 +467,7 @@ void cChrParam::func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifie
     CalcMaxSp(stats, mods, rates, job, refill);
 }
 
-void cChrParam::func_0205cd78(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 arg4) {
+void cChrParam::CalcEnemyStats(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 arg4) {
     CalcMagicAttack(stats, mods, rates);
     CalcHit(stats, mods, rates);
     CalcFlee(stats, mods, rates);
@@ -475,29 +475,29 @@ void cChrParam::func_0205cd78(UnitStats *stats, StatModifiers *mods, StatModifie
     CalcCritical(stats, mods, rates);
 }
 
-void cChrParam::func_0205cdb8(StatModifiers *mods, s32 slot, EquipmentSet *equipment, bool useParty, bool skipConditions,
-                              bool includeEquipment) {
+void cChrParam::CalcBonuses(StatModifiers *mods, s32 slot, EquipmentSet *equipment, bool useParty, bool skipConditions,
+                            bool includeEquipment) {
     cCharacter *character  = data_020ddb08->GetCharacter(slot);
-    u32 id                 = character->GetAppearance().mUnk_00;
+    u32 id                 = character->GetAppearance().mUnitId;
     int job                = character->mJob;
     cChrAbility *abilities = &character->mAbilities;
     CharacterStats *stats  = &character->mStats;
     memset(mods, 0, sizeof(*mods));
     if (id <= 18) {
-        func_0205cffc(mods, job, stats->GetJobLevel());
-        func_0205d19c(character->mJob, mods, abilities);
+        SetJobBonuses(mods, job, stats->GetJobLevel());
+        AddSkillBonuses(character->mJob, mods, abilities);
         if (includeEquipment) {
-            func_0205d328(mods, id, equipment);
+            AddEquipmentBonuses(mods, id, equipment);
         }
     } else if (id == 21) {
-        func_0205cffc(mods, job, stats->GetJobLevel());
+        SetJobBonuses(mods, job, stats->GetJobLevel());
     }
     if (skipConditions) {
         return;
     }
     cCondition *conditions = &stats->mConditions;
     if (conditions->IsActive(16)) {
-        mods->mUnk_04 += conditions->GetValue(16);
+        mods->mStr += conditions->GetValue(16);
     }
     if (conditions->IsActive(18)) {
         u8 value = conditions->GetValue(18);
@@ -509,38 +509,38 @@ void cChrParam::func_0205cdb8(StatModifiers *mods, s32 slot, EquipmentSet *equip
     }
     if (conditions->IsActive(21)) {
         u8 value = conditions->GetValue(21);
-        mods->mUnk_04 += value;
+        mods->mStr += value;
         mods->mInt += value;
         mods->mDex += value;
     }
     if (conditions->IsActive(20)) {
-        mods->mUnk_10 += conditions->GetValue(20);
+        mods->mAttack += conditions->GetValue(20);
     }
     if (conditions->IsActive(23)) {
-        mods->mUnk_04 += conditions->GetValue(23);
+        mods->mStr += conditions->GetValue(23);
     }
     if (conditions->IsActive(26)) {
         mods->mLuk += conditions->GetValue(26);
     }
     if (conditions->IsActive(39)) {
-        mods->mUnk_1C += conditions->GetValue(39);
+        mods->mFlee += conditions->GetValue(39);
     }
     if (conditions->IsActive(41)) {
-        mods->mUnk_04 += conditions->GetValue(41);
+        mods->mStr += conditions->GetValue(41);
     }
     if (conditions->IsActive(43)) {
         u8 value = conditions->GetValue(43);
-        mods->mUnk_12 += value;
-        mods->mUnk_18 += value;
+        mods->mDefense += value;
+        mods->mMagicDefense += value;
     }
     if (conditions->IsActive(44)) {
-        mods->mUnk_14 += conditions->GetValue(44);
+        mods->mMagicAttack += conditions->GetValue(44);
     }
     if (stats->mConditions.IsActive(51)) {
-        mods->mUnk_10 += conditions->GetValue(51);
+        mods->mAttack += conditions->GetValue(51);
     }
     if (stats->mConditions.IsActive(52)) {
-        mods->mUnk_14 += conditions->GetValue(52);
+        mods->mMagicAttack += conditions->GetValue(52);
     }
     if (useParty && stats->mConditions.IsActive(4)) {
         UnitStats base;
@@ -562,53 +562,53 @@ static inline u8 GetGrowth(s32 job, u32 level, u32 stat) {
     return (*(gSecondJobGrowth[job - 8] + level - 1))[stat];
 }
 
-void cChrParam::func_0205cffc(StatModifiers *mods, s32 job, s32 jobLevel) {
-    mods->mUnk_04 = GetGrowth(job, jobLevel, 0);
-    mods->mAgi    = GetGrowth(job, jobLevel, 1);
-    mods->mVit    = GetGrowth(job, jobLevel, 2);
-    mods->mInt    = GetGrowth(job, jobLevel, 3);
-    mods->mDex    = GetGrowth(job, jobLevel, 4);
-    mods->mLuk    = GetGrowth(job, jobLevel, 5);
+void cChrParam::SetJobBonuses(StatModifiers *mods, s32 job, s32 jobLevel) {
+    mods->mStr = GetGrowth(job, jobLevel, 0);
+    mods->mAgi = GetGrowth(job, jobLevel, 1);
+    mods->mVit = GetGrowth(job, jobLevel, 2);
+    mods->mInt = GetGrowth(job, jobLevel, 3);
+    mods->mDex = GetGrowth(job, jobLevel, 4);
+    mods->mLuk = GetGrowth(job, jobLevel, 5);
 }
 
-void cChrParam::func_0205d19c(s32 job, StatModifiers *mods, cChrAbility *abilities) {
+void cChrParam::AddSkillBonuses(s32 job, StatModifiers *mods, cChrAbility *abilities) {
     u32 level = abilities->GetSkillLevel(42);
     if (level != 0xff) {
         mods->mDex += cSkillDatabase::GetInstance()->GetSkill(42)->GetLevel(level - 1)->mUnk_06;
     }
     level = abilities->GetSkillLevel(43);
     if (level != 0xff) {
-        mods->mUnk_1A += cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level - 1)->mUnk_06;
+        mods->mHit += cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level - 1)->mUnk_06;
     }
     level = abilities->GetSkillLevel(47);
     if (level != 0xff) {
-        mods->mUnk_10 += cSkillDatabase::GetInstance()->GetSkill(47)->GetLevel(level - 1)->mUnk_06;
+        mods->mAttack += cSkillDatabase::GetInstance()->GetSkill(47)->GetLevel(level - 1)->mUnk_06;
     }
     level = abilities->GetSkillLevel(91);
     if (level != 0xff) {
         if (job == 5) {
-            mods->mUnk_1C += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mUnk_06;
+            mods->mFlee += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mUnk_06;
         } else {
-            mods->mUnk_1C += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mUnk_08;
+            mods->mFlee += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mUnk_08;
         }
     }
     level = abilities->GetSkillLevel(115);
     if (level != 0xff) {
-        mods->mUnk_04 += cSkillDatabase::GetInstance()->GetSkill(115)->GetLevel(level - 1)->mUnk_06;
+        mods->mStr += cSkillDatabase::GetInstance()->GetSkill(115)->GetLevel(level - 1)->mUnk_06;
     }
     level = abilities->GetSkillLevel(118);
     if (level != 0xff) {
         --level;
-        mods->mUnk_1A += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mUnk_06;
+        mods->mHit += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mUnk_06;
         mods->mDex += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mUnk_08;
     }
     level = abilities->GetSkillLevel(155);
     if (level != 0xff) {
-        mods->mUnk_20 += cSkillDatabase::GetInstance()->GetSkill(155)->GetLevel(level - 1)->mUnk_06;
+        mods->mCritical += cSkillDatabase::GetInstance()->GetSkill(155)->GetLevel(level - 1)->mUnk_06;
     }
 }
 
-void cChrParam::func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equipment) {
+void cChrParam::AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet *equipment) {
     s8 refineBonus[4][4] = {{0, 10, 25, 50}, {0, 15, 30, 62}, {0, 20, 38, 80}, {0, 25, 43, 99}};
     u8 jobLevel;
     bool dual;
@@ -626,7 +626,7 @@ void cChrParam::func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equip
     found                         = FALSE;
     for (i = 0; i < 3; ++i) {
         character = characters->GetCharacter(i);
-        if (character && unit == character->GetAppearance().mUnk_00) {
+        if (character && unit == character->GetAppearance().mUnitId) {
             found = TRUE;
             break;
         }
@@ -697,18 +697,18 @@ void cChrParam::func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equip
                     attack = attack * leftRate / 100;
                 }
             }
-            mods->mUnk_10 += attack;
+            mods->mAttack += attack;
             if (grade) {
-                mods->mUnk_10 += refineBonus[grade - 1][refine];
+                mods->mAttack += refineBonus[grade - 1][refine];
             }
         } else if (type >= ITEM_SHIELD && type <= ITEM_ACCESSORY) {
             cProtectorItem *armor = static_cast<cProtectorItem *>(items->GetItem(type, id));
-            mods->mUnk_12 += armor->mDefense;
-            mods->mUnk_12 += refine;
-            mods->mUnk_18 += armor->mUnk_12;
+            mods->mDefense += armor->mDefense;
+            mods->mDefense += refine;
+            mods->mMagicDefense += armor->mUnk_12;
         }
         if (type >= ITEM_KNIFE && type <= ITEM_ACCESSORY) {
-            mods->mUnk_04 += items->GetItem(type, id)->vfunc_30();
+            mods->mStr += items->GetItem(type, id)->vfunc_30();
             mods->mInt += items->GetItem(type, id)->vfunc_3C();
             mods->mVit += items->GetItem(type, id)->vfunc_38();
             mods->mAgi += items->GetItem(type, id)->vfunc_34();
@@ -720,30 +720,30 @@ void cChrParam::func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equip
     if (equipment) {
         preview = true;
     }
-    mods->mUnk_04 += inventory->GetEquipmentBonus(unit, 70, preview);
+    mods->mStr += inventory->GetEquipmentBonus(unit, 70, preview);
     mods->mInt += inventory->GetEquipmentBonus(unit, 73, preview);
     mods->mVit += inventory->GetEquipmentBonus(unit, 72, preview);
     mods->mAgi += inventory->GetEquipmentBonus(unit, 71, preview);
     mods->mDex += inventory->GetEquipmentBonus(unit, 74, preview);
     mods->mLuk += inventory->GetEquipmentBonus(unit, 75, preview);
-    mods->mUnk_00 += inventory->GetEquipmentBonus(unit, 76, preview);
-    mods->mUnk_02 += inventory->GetEquipmentBonus(unit, 78, preview);
-    mods->mUnk_10 += inventory->GetEquipmentBonus(unit, 80, preview);
-    mods->mUnk_14 += inventory->GetEquipmentBonus(unit, 81, preview);
-    mods->mUnk_12 += inventory->GetEquipmentBonus(unit, 83, preview);
-    mods->mUnk_18 += inventory->GetEquipmentBonus(unit, 85, preview);
-    mods->mUnk_1A += inventory->GetEquipmentBonus(unit, 86, preview);
-    mods->mUnk_20 += inventory->GetEquipmentBonus(unit, 87, preview);
-    mods->mUnk_1C += inventory->GetEquipmentBonus(unit, 89, preview);
-    mods->mUnk_1E += inventory->GetEquipmentBonus(unit, 91, preview);
-    mods->mUnk_22 += inventory->GetEquipmentBonus(unit, 92, preview);
+    mods->mMaxHp += inventory->GetEquipmentBonus(unit, 76, preview);
+    mods->mMaxSp += inventory->GetEquipmentBonus(unit, 78, preview);
+    mods->mAttack += inventory->GetEquipmentBonus(unit, 80, preview);
+    mods->mMagicAttack += inventory->GetEquipmentBonus(unit, 81, preview);
+    mods->mDefense += inventory->GetEquipmentBonus(unit, 83, preview);
+    mods->mMagicDefense += inventory->GetEquipmentBonus(unit, 85, preview);
+    mods->mHit += inventory->GetEquipmentBonus(unit, 86, preview);
+    mods->mCritical += inventory->GetEquipmentBonus(unit, 87, preview);
+    mods->mFlee += inventory->GetEquipmentBonus(unit, 89, preview);
+    mods->mPerfectDodge += inventory->GetEquipmentBonus(unit, 91, preview);
+    mods->mAttackSpeed += inventory->GetEquipmentBonus(unit, 92, preview);
     if (inventory->GetEquipmentBonus(unit, 127, preview) > 0) {
-        mods->mUnk_00 += 3 * jobLevel;
-        mods->mUnk_02 += 2 * jobLevel;
+        mods->mMaxHp += 3 * jobLevel;
+        mods->mMaxSp += 2 * jobLevel;
     }
 }
 
-void cChrParam::func_0205d954(StatModifiers *rates, u32 id, EquipmentSet *equipment) {
+void cChrParam::AddEquipmentRates(StatModifiers *rates, u32 id, EquipmentSet *equipment) {
     if (!rates) {
         return;
     }
@@ -751,88 +751,88 @@ void cChrParam::func_0205d954(StatModifiers *rates, u32 id, EquipmentSet *equipm
     if (equipment) {
         preview = true;
     }
-    rates->mUnk_00 += Inventory::GetInstance()->GetEquipmentBonus(id, 77, preview);
-    rates->mUnk_02 += Inventory::GetInstance()->GetEquipmentBonus(id, 79, preview);
-    rates->mUnk_14 += Inventory::GetInstance()->GetEquipmentBonus(id, 82, preview);
-    rates->mUnk_12 += Inventory::GetInstance()->GetEquipmentBonus(id, 84, preview);
-    rates->mUnk_20 += Inventory::GetInstance()->GetEquipmentBonus(id, 88, preview);
-    rates->mUnk_1C += Inventory::GetInstance()->GetEquipmentBonus(id, 90, preview);
-    rates->mUnk_22 += Inventory::GetInstance()->GetEquipmentBonus(id, 93, preview);
+    rates->mMaxHp += Inventory::GetInstance()->GetEquipmentBonus(id, 77, preview);
+    rates->mMaxSp += Inventory::GetInstance()->GetEquipmentBonus(id, 79, preview);
+    rates->mMagicAttack += Inventory::GetInstance()->GetEquipmentBonus(id, 82, preview);
+    rates->mDefense += Inventory::GetInstance()->GetEquipmentBonus(id, 84, preview);
+    rates->mCritical += Inventory::GetInstance()->GetEquipmentBonus(id, 88, preview);
+    rates->mFlee += Inventory::GetInstance()->GetEquipmentBonus(id, 90, preview);
+    rates->mAttackSpeed += Inventory::GetInstance()->GetEquipmentBonus(id, 93, preview);
     u8 type = equipment ? equipment->mItems[0].mType : Inventory::GetInstance()->GetEquippedData(id, 0)->mType;
     if (type == ITEM_KATAR) {
-        rates->mUnk_20 *= 2;
+        rates->mCritical *= 2;
     }
 }
 
-void cChrParam::func_0205da28(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty) {
-    u32 id = data_020ddb08->GetCharacter(slot)->GetAppearance().mUnk_00;
+void cChrParam::CalcRates(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty) {
+    u32 id = data_020ddb08->GetCharacter(slot)->GetAppearance().mUnitId;
     MI_CpuFill16(rates, 100, sizeof(*rates));
     if (id <= 18) {
         if (useParty) {
             cCharacterManager *characters = data_020ddb08;
             for (int i = 0; i < 3; i++) {
                 cCharacter *character = characters->GetCharacter(i);
-                if (character && id == character->GetAppearance().mUnk_00) {
+                if (character && id == character->GetAppearance().mUnitId) {
                     character->mStats.mConditions.RefreshStats();
                     character->mStats.GetRates(rates);
                     return;
                 }
             }
         } else {
-            func_0205d954(rates, id, equipment);
+            AddEquipmentRates(rates, id, equipment);
         }
     }
 }
 
-void cChrParam::func_0205dae0(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out) {
+void cChrParam::CalcRateBonuses(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out) {
     if (!stats || !mods || !rates || !out) {
         return;
     }
     memset(out, 0, sizeof(*out));
-    out->mUnk_00 = (stats->mMaxHp + mods->mUnk_00) * (rates->mUnk_00 - 100) / 100;
-    out->mUnk_02 = (stats->mMaxSp + mods->mUnk_02) * (rates->mUnk_02 - 100) / 100;
-    out->mUnk_04 = (stats->mStr + mods->mUnk_04) * (rates->mUnk_04 - 100) / 100;
-    out->mAgi    = (stats->mAgi + mods->mAgi) * (rates->mAgi - 100) / 100;
-    out->mVit    = (stats->mVit + mods->mVit) * (rates->mVit - 100) / 100;
-    out->mInt    = (stats->mInt + mods->mInt) * (rates->mInt - 100) / 100;
-    out->mDex    = (stats->mDex + mods->mDex) * (rates->mDex - 100) / 100;
-    out->mLuk    = (stats->mLuk + mods->mLuk) * (rates->mLuk - 100) / 100;
-    out->mUnk_10 = (stats->mUnk_2C + mods->mUnk_10) * (rates->mUnk_10 - 100) / 100;
-    out->mUnk_12 = (stats->mUnk_30 + mods->mUnk_12) * (rates->mUnk_12 - 100) / 100;
-    out->mUnk_14 = (stats->mUnk_32 + mods->mUnk_14) * (rates->mUnk_14 - 100) / 100;
-    out->mUnk_16 = (stats->mUnk_34 + mods->mUnk_16) * (rates->mUnk_16 - 100) / 100;
-    out->mUnk_18 = (stats->mUnk_36 + mods->mUnk_18) * (rates->mUnk_18 - 100) / 100;
-    out->mUnk_1A = (stats->mUnk_38 + mods->mUnk_1A) * (rates->mUnk_1A - 100) / 100;
-    out->mUnk_1C = (stats->mUnk_3A + mods->mUnk_1C) * (rates->mUnk_1C - 100) / 100;
-    out->mUnk_1E = (stats->mUnk_3C + mods->mUnk_1E) * (rates->mUnk_1E - 100) / 100;
-    out->mUnk_20 = (stats->mUnk_3E + mods->mUnk_20) * (rates->mUnk_20 - 100) / 100;
-    out->mUnk_22 = (stats->mUnk_40 + mods->mUnk_22) * (rates->mUnk_22 - 100) / 100;
+    out->mMaxHp          = (stats->mMaxHp + mods->mMaxHp) * (rates->mMaxHp - 100) / 100;
+    out->mMaxSp          = (stats->mMaxSp + mods->mMaxSp) * (rates->mMaxSp - 100) / 100;
+    out->mStr            = (stats->mStr + mods->mStr) * (rates->mStr - 100) / 100;
+    out->mAgi            = (stats->mAgi + mods->mAgi) * (rates->mAgi - 100) / 100;
+    out->mVit            = (stats->mVit + mods->mVit) * (rates->mVit - 100) / 100;
+    out->mInt            = (stats->mInt + mods->mInt) * (rates->mInt - 100) / 100;
+    out->mDex            = (stats->mDex + mods->mDex) * (rates->mDex - 100) / 100;
+    out->mLuk            = (stats->mLuk + mods->mLuk) * (rates->mLuk - 100) / 100;
+    out->mAttack         = (stats->mMinAttack + mods->mAttack) * (rates->mAttack - 100) / 100;
+    out->mDefense        = (stats->mDefense + mods->mDefense) * (rates->mDefense - 100) / 100;
+    out->mMagicAttack    = (stats->mMinMagicAttack + mods->mMagicAttack) * (rates->mMagicAttack - 100) / 100;
+    out->mMaxMagicAttack = (stats->mMaxMagicAttack + mods->mMaxMagicAttack) * (rates->mMaxMagicAttack - 100) / 100;
+    out->mMagicDefense   = (stats->mMagicDefense + mods->mMagicDefense) * (rates->mMagicDefense - 100) / 100;
+    out->mHit            = (stats->mHit + mods->mHit) * (rates->mHit - 100) / 100;
+    out->mFlee           = (stats->mFlee + mods->mFlee) * (rates->mFlee - 100) / 100;
+    out->mPerfectDodge   = (stats->mPerfectDodge + mods->mPerfectDodge) * (rates->mPerfectDodge - 100) / 100;
+    out->mCritical       = (stats->mCritical + mods->mCritical) * (rates->mCritical - 100) / 100;
+    out->mAttackSpeed    = (stats->mAttackSpeed + mods->mAttackSpeed) * (rates->mAttackSpeed - 100) / 100;
 }
 
-void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out, s32 slot) {
+void cChrParam::UpdateStatChange(UnitStats *stats, UnitStats *base, UnitStats *out, s32 slot) {
     CharacterStats *character = &data_020ddb08->GetCharacter(slot)->mStats;
     UnitStats modified        = {};
     StatModifiers mods, rates;
     character->GetBonuses(&mods);
     character->GetRates(&rates);
-    modified.mStr    = stats->mStr * rates.mUnk_04 / 100;
-    modified.mInt    = stats->mInt * rates.mInt / 100;
-    modified.mVit    = stats->mVit * rates.mVit / 100;
-    modified.mAgi    = stats->mAgi * rates.mAgi / 100;
-    modified.mDex    = stats->mDex * rates.mDex / 100;
-    modified.mLuk    = stats->mLuk * rates.mLuk / 100;
-    modified.mMaxHp  = stats->mMaxHp * rates.mUnk_00 / 100;
-    modified.mMaxSp  = stats->mMaxSp * rates.mUnk_02 / 100;
-    modified.mUnk_2C = mods.mUnk_10 * rates.mUnk_10 / 100;
-    modified.mUnk_30 = mods.mUnk_12 * rates.mUnk_12 / 100;
-    modified.mUnk_32 = stats->mUnk_32 * rates.mUnk_14 / 100;
-    modified.mUnk_36 = stats->mUnk_36 * rates.mUnk_18 / 100;
-    modified.mUnk_38 = stats->mUnk_38 * rates.mUnk_1A / 100;
-    modified.mUnk_3A = stats->mUnk_3A * rates.mUnk_1C / 100;
-    modified.mUnk_3E = stats->mUnk_3E * rates.mUnk_20 / 100;
-    modified.mUnk_40 = stats->mUnk_40 * rates.mUnk_22 / 100;
-    bool up          = false;
-    bool down        = false;
+    modified.mStr            = stats->mStr * rates.mStr / 100;
+    modified.mInt            = stats->mInt * rates.mInt / 100;
+    modified.mVit            = stats->mVit * rates.mVit / 100;
+    modified.mAgi            = stats->mAgi * rates.mAgi / 100;
+    modified.mDex            = stats->mDex * rates.mDex / 100;
+    modified.mLuk            = stats->mLuk * rates.mLuk / 100;
+    modified.mMaxHp          = stats->mMaxHp * rates.mMaxHp / 100;
+    modified.mMaxSp          = stats->mMaxSp * rates.mMaxSp / 100;
+    modified.mMinAttack      = mods.mAttack * rates.mAttack / 100;
+    modified.mDefense        = mods.mDefense * rates.mDefense / 100;
+    modified.mMinMagicAttack = stats->mMinMagicAttack * rates.mMagicAttack / 100;
+    modified.mMagicDefense   = stats->mMagicDefense * rates.mMagicDefense / 100;
+    modified.mHit            = stats->mHit * rates.mHit / 100;
+    modified.mFlee           = stats->mFlee * rates.mFlee / 100;
+    modified.mCritical       = stats->mCritical * rates.mCritical / 100;
+    modified.mAttackSpeed    = stats->mAttackSpeed * rates.mAttackSpeed / 100;
+    bool up                  = false;
+    bool down                = false;
     if (character->mConditions.IsActive(51) || character->mConditions.IsActive(52) || character->mConditions.IsActive(16) ||
         character->mConditions.IsActive(18) || character->mConditions.IsActive(19) || character->mConditions.IsActive(21) ||
         character->mConditions.IsActive(23) || character->mConditions.IsActive(26) || character->mConditions.IsActive(39) ||
@@ -840,7 +840,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         up = true;
     }
     {
-        int diff = modified.mUnk_2C - mods.mUnk_10;
+        int diff = modified.mMinAttack - mods.mAttack;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -848,7 +848,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_30 - mods.mUnk_12;
+        int diff = modified.mDefense - mods.mDefense;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -856,7 +856,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_32 - base->mUnk_32;
+        int diff = modified.mMinMagicAttack - base->mMinMagicAttack;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -864,7 +864,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_36 - base->mUnk_36;
+        int diff = modified.mMagicDefense - base->mMagicDefense;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -872,7 +872,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_38 - base->mUnk_38;
+        int diff = modified.mHit - base->mHit;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -880,7 +880,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_3A - base->mUnk_3A;
+        int diff = modified.mFlee - base->mFlee;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -888,7 +888,7 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_3E - base->mUnk_3E;
+        int diff = modified.mCritical - base->mCritical;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
@@ -896,15 +896,15 @@ void cChrParam::func_0205dc98(UnitStats *stats, UnitStats *base, UnitStats *out,
         }
     }
     {
-        int diff = modified.mUnk_40 - base->mUnk_40;
+        int diff = modified.mAttackSpeed - base->mAttackSpeed;
         if (diff > 0) {
             up = true;
         } else if (diff < 0) {
             down = true;
         }
     }
-    character->mUnk_158 = up;
-    character->mUnk_159 = down;
+    character->mStatsRaised  = up;
+    character->mStatsLowered = down;
     if (out) {
         *out = modified;
     }

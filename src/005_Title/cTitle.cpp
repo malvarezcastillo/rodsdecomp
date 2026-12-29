@@ -1165,7 +1165,7 @@ void cTitle::WaitVBlank(s32 count) {
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
     GX_BeginLoadTexPltt();
-    data_020ddb08->func_02057260(0);
+    data_020ddb08->UploadTextures(0);
     GX_EndLoadTex();
     GX_EndLoadTexPltt();
     MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);

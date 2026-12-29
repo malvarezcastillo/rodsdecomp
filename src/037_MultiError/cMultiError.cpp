@@ -99,8 +99,8 @@ namespace MultiMenu {
             cCharacter *character         = characters->GetCharacter(slot);
             if (character != NULL) {
                 character->mStats.Refresh(0xFFFF, 0xFFFF);
-                characters->func_02055cc8(slot);
-                characters->func_02055148(slot);
+                characters->SaveNetworkUnit(slot);
+                characters->CopyToLeader(slot);
             }
         }
         if (data_020ddb30->GetDungeonSyncPhase()) {
@@ -237,7 +237,7 @@ namespace MultiMenu {
                     character->mStats.Refresh(0xFFFF, 0xFFFF);
                 }
             }
-            characters->func_020558bc(0);
+            characters->RestoreParty(0);
             MenuManager::GetInstance()->func_02061738();
             game->mFloor          = 0;
             multi->mErrorReported = false;

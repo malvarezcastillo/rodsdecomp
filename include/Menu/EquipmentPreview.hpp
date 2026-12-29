@@ -24,10 +24,10 @@ template <class Menu> bool EquipmentPreview<Menu>::CanEquip(u8 slot, ItemType ty
     if (type == ITEM_TYPE_COUNT || !character) {
         return false;
     }
-    if (character->GetAppearance().mUnk_00 == 1 && type == ITEM_HELMET && data_020ddb30->mProgress < 1400) {
+    if (character->GetAppearance().mUnitId == 1 && type == ITEM_HELMET && data_020ddb30->mProgress < 1400) {
         return false;
     }
-    bool arrow     = character->IsType4();
+    bool arrow     = character->UsesBow();
     s32 job        = character->mJob;
     Inventory *inv = Inventory::GetInstance();
     return inv->CanEquipType(SLOT_ARROW, job, type, id, arrow);
@@ -43,7 +43,7 @@ void EquipmentPreview<Menu>::Preview(u8 slot, EquipSlot index, Equipment item, c
         return;
     }
     memcpy(&set, current, sizeof(set));
-    u32 unit = character->GetAppearance().mUnk_00;
+    u32 unit = character->GetAppearance().mUnitId;
 
     set.mItems[index] = item;
     if (item.mType == ITEM_2H_SWORD || item.mType == ITEM_2H_SPEAR || item.mType == ITEM_2H_AX || item.mType == ITEM_KATAR ||
@@ -63,15 +63,15 @@ void EquipmentPreview<Menu>::Preview(u8 slot, EquipSlot index, Equipment item, c
 
     u8 id                 = character->GetId();
     cChrParam *parameters = cChrParam::GetInstance();
-    parameters->func_0205cdb8(&bonuses, id, &set, false, true, true);
+    parameters->CalcBonuses(&bonuses, id, &set, false, true, true);
     id         = character->GetId();
     parameters = cChrParam::GetInstance();
-    parameters->func_0205da28(&rates, id, &set, false);
+    parameters->CalcRates(&rates, id, &set, false);
     character->mStats.GetBase(&stats);
     s32 job    = character->mJob;
     parameters = cChrParam::GetInstance();
-    parameters->func_0205ccdc(&stats, &bonuses, &rates, job, set.mItems[SLOT_LEFT_HAND].mType,
-                              set.mItems[SLOT_RIGHT_HAND].mType, set.mItems[SLOT_RIGHT_HAND].mType == ITEM_BOW, false);
+    parameters->CalcStats(&stats, &bonuses, &rates, job, set.mItems[SLOT_LEFT_HAND].mType, set.mItems[SLOT_RIGHT_HAND].mType,
+                          set.mItems[SLOT_RIGHT_HAND].mType == ITEM_BOW, false);
     MenuManager::GetInstance()->SetBaseStats(&stats);
     MenuManager::GetInstance()->SetBonuses(&bonuses);
     MenuManager::GetInstance()->SetRates(&rates);
@@ -91,9 +91,9 @@ template <class Menu> void EquipmentPreview<Menu>::Compare(u8 slot, EquipSlot in
     }
     MenuManager::GetInstance();
     cChrParam *params = cChrParam::GetInstance();
-    u32 unit          = character->GetAppearance().mUnk_00;
+    u32 unit          = character->GetAppearance().mUnitId;
     for (i = 0; i < 8; ++i) {
-        s32 id        = character->GetAppearance().mUnk_00;
+        s32 id        = character->GetAppearance().mUnitId;
         set.mItems[i] = *Inventory::GetInstance()->GetEquippedData(id, i);
     }
 
@@ -112,48 +112,46 @@ template <class Menu> void EquipmentPreview<Menu>::Compare(u8 slot, EquipSlot in
 
     Inventory *inventory = Inventory::GetInstance();
     inventory->func_02094860(unit, &set);
-    params->func_0205cdb8(&newMods, character->GetId(), &set, false, true, true);
-    params->func_0205da28(&newRates, character->GetId(), &set, false);
+    params->CalcBonuses(&newMods, character->GetId(), &set, false, true, true);
+    params->CalcRates(&newRates, character->GetId(), &set, false);
     character->mStats.GetBase(&newBase);
-    params->func_0205ccdc(&newBase, &newMods, &newRates, character->mJob, set.mItems[SLOT_LEFT_HAND].mType,
-                          set.mItems[SLOT_RIGHT_HAND].mType, set.mItems[SLOT_RIGHT_HAND].mType == ITEM_BOW, false);
+    params->CalcStats(&newBase, &newMods, &newRates, character->mJob, set.mItems[SLOT_LEFT_HAND].mType,
+                      set.mItems[SLOT_RIGHT_HAND].mType, set.mItems[SLOT_RIGHT_HAND].mType == ITEM_BOW, false);
     character->mStats.GetBase(&base);
     character->mStats.GetBonuses(&mods);
     character->mStats.GetRates(&rates);
-    params->func_0205cdb8(&mods, character->GetId(), NULL, false, true, true);
-    params->func_0205da28(&rawRates, character->GetId(), NULL, false);
+    params->CalcBonuses(&mods, character->GetId(), NULL, false, true, true);
+    params->CalcRates(&rawRates, character->GetId(), NULL, false);
     // The preview uses the original base stats for both rate calculations.
-    params->func_0205dae0(&base, &mods, &rawRates, &rateBonuses);
-    params->func_0205dae0(&base, &newMods, &newRates, &newRateBonuses);
-    params->func_0205cbd4(&base, &mods, &rates, character->GetId(), character->IsType4(), 0);
+    params->CalcRateBonuses(&base, &mods, &rawRates, &rateBonuses);
+    params->CalcRateBonuses(&base, &newMods, &newRates, &newRateBonuses);
+    params->CalcCharacterStats(&base, &mods, &rates, character->GetId(), character->UsesBow(), 0);
 
     hpSp[0]   = newBase.mHp - base.mHp;
-    hpSp[1]   = (newBase.mMaxHp + newRateBonuses.mUnk_00) - (base.mMaxHp + rateBonuses.mUnk_00);
+    hpSp[1]   = (newBase.mMaxHp + newRateBonuses.mMaxHp) - (base.mMaxHp + rateBonuses.mMaxHp);
     hpSp[2]   = newBase.mSp - base.mSp;
-    hpSp[3]   = (newBase.mMaxSp + newRateBonuses.mUnk_02) - (base.mMaxSp + rateBonuses.mUnk_02);
+    hpSp[3]   = (newBase.mMaxSp + newRateBonuses.mMaxSp) - (base.mMaxSp + rateBonuses.mMaxSp);
     values[0] = newBase.mStr - base.mStr;
     values[1] = newBase.mAgi - base.mAgi;
     values[2] = newBase.mVit - base.mVit;
     values[3] = newBase.mInt - base.mInt;
     values[4] = newBase.mDex - base.mDex;
     values[5] = newBase.mLuk - base.mLuk;
-    values[6] =
-        (newBase.mUnk_2C + newMods.mUnk_10 + newRateBonuses.mUnk_10) - (base.mUnk_2C + mods.mUnk_10 + rateBonuses.mUnk_10);
-    values[7] = (newBase.mUnk_30 + newMods.mUnk_12 + newRateBonuses.mUnk_12 + newBase.mVit + newMods.mVit) -
-                (base.mUnk_30 + mods.mUnk_12 + rateBonuses.mUnk_12 + base.mVit + mods.mVit);
-    values[8] =
-        (newBase.mUnk_32 + newMods.mUnk_14 + newRateBonuses.mUnk_14) - (base.mUnk_32 + mods.mUnk_14 + rateBonuses.mUnk_14);
-    values[9] = (newBase.mUnk_36 + newMods.mUnk_18 + newRateBonuses.mUnk_18 + newBase.mInt + newMods.mInt) -
-                (base.mUnk_36 + mods.mUnk_18 + rateBonuses.mUnk_18 + base.mInt + mods.mInt);
-    values[10] =
-        (newBase.mUnk_38 + newMods.mUnk_1A + newRateBonuses.mUnk_1A) - (base.mUnk_38 + mods.mUnk_1A + rateBonuses.mUnk_1A);
-    values[11] =
-        (newBase.mUnk_3A + newMods.mUnk_1C + newRateBonuses.mUnk_1C) - (base.mUnk_3A + mods.mUnk_1C + rateBonuses.mUnk_1C);
-    values[12] =
-        (newBase.mUnk_3E + newMods.mUnk_20 + newRateBonuses.mUnk_20) - (base.mUnk_3E + mods.mUnk_20 + rateBonuses.mUnk_20);
-    values[13] =
-        (newBase.mUnk_40 + newMods.mUnk_22 + newRateBonuses.mUnk_22) - (base.mUnk_40 + mods.mUnk_22 + rateBonuses.mUnk_22);
-    extra[0] = (newMods.mUnk_04 + newRateBonuses.mUnk_04) - (mods.mUnk_04 + rateBonuses.mUnk_04);
+    values[6] = (newBase.mMinAttack + newMods.mAttack + newRateBonuses.mAttack) -
+                (base.mMinAttack + mods.mAttack + rateBonuses.mAttack);
+    values[7] = (newBase.mDefense + newMods.mDefense + newRateBonuses.mDefense + newBase.mVit + newMods.mVit) -
+                (base.mDefense + mods.mDefense + rateBonuses.mDefense + base.mVit + mods.mVit);
+    values[8] = (newBase.mMinMagicAttack + newMods.mMagicAttack + newRateBonuses.mMagicAttack) -
+                (base.mMinMagicAttack + mods.mMagicAttack + rateBonuses.mMagicAttack);
+    values[9] = (newBase.mMagicDefense + newMods.mMagicDefense + newRateBonuses.mMagicDefense + newBase.mInt + newMods.mInt) -
+                (base.mMagicDefense + mods.mMagicDefense + rateBonuses.mMagicDefense + base.mInt + mods.mInt);
+    values[10] = (newBase.mHit + newMods.mHit + newRateBonuses.mHit) - (base.mHit + mods.mHit + rateBonuses.mHit);
+    values[11] = (newBase.mFlee + newMods.mFlee + newRateBonuses.mFlee) - (base.mFlee + mods.mFlee + rateBonuses.mFlee);
+    values[12] = (newBase.mCritical + newMods.mCritical + newRateBonuses.mCritical) -
+                 (base.mCritical + mods.mCritical + rateBonuses.mCritical);
+    values[13] = (newBase.mAttackSpeed + newMods.mAttackSpeed + newRateBonuses.mAttackSpeed) -
+                 (base.mAttackSpeed + mods.mAttackSpeed + rateBonuses.mAttackSpeed);
+    extra[0] = (newMods.mStr + newRateBonuses.mStr) - (mods.mStr + rateBonuses.mStr);
     extra[1] = (newMods.mAgi + newRateBonuses.mAgi) - (mods.mAgi + rateBonuses.mAgi);
     extra[2] = (newMods.mVit + newRateBonuses.mVit) - (mods.mVit + rateBonuses.mVit);
     extra[3] = (newMods.mInt + newRateBonuses.mInt) - (mods.mInt + rateBonuses.mInt);
@@ -195,7 +193,7 @@ template <class Menu> bool EquipmentPreview<Menu>::IsEquipped(u8 slot, ItemType 
         return false;
     }
     for (u8 i = 0; i < 8; ++i) {
-        s32 unit           = character->GetAppearance().mUnk_00;
+        s32 unit           = character->GetAppearance().mUnitId;
         Equipment equipped = *Inventory::GetInstance()->GetEquippedData(unit, i);
         if (equipped.mType == type && equipped.mId == id) {
             return true;
@@ -287,10 +285,10 @@ template <class Menu> u16 EquipmentPreview<Menu>::PreviewAttack(u8 slot, EquipSl
     StatModifiers bonuses, rates;
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     for (u8 i = 0; i < 8; ++i) {
-        s32 id        = character->GetAppearance().mUnk_00;
+        s32 id        = character->GetAppearance().mUnitId;
         set.mItems[i] = *Inventory::GetInstance()->GetEquippedData(id, i);
     }
-    u32 unit         = character->GetAppearance().mUnk_00;
+    u32 unit         = character->GetAppearance().mUnitId;
     set.mItems[hand] = item;
     if (item.mType == ITEM_2H_SWORD || item.mType == ITEM_2H_SPEAR || item.mType == ITEM_2H_AX || item.mType == ITEM_BOW ||
         item.mType == ITEM_KATAR) {
@@ -302,14 +300,14 @@ template <class Menu> u16 EquipmentPreview<Menu>::PreviewAttack(u8 slot, EquipSl
 
     u8 id                 = character->GetId();
     cChrParam *parameters = cChrParam::GetInstance();
-    parameters->func_0205cdb8(&bonuses, id, &set, false, true, true);
+    parameters->CalcBonuses(&bonuses, id, &set, false, true, true);
     id         = character->GetId();
     parameters = cChrParam::GetInstance();
-    parameters->func_0205da28(&rates, id, &set, false);
+    parameters->CalcRates(&rates, id, &set, false);
     character->mStats.GetBase(&stats);
     s32 job    = character->mJob;
     parameters = cChrParam::GetInstance();
-    parameters->func_0205ccdc(&stats, &bonuses, &rates, job, set.mItems[SLOT_LEFT_HAND].mType,
-                              set.mItems[SLOT_RIGHT_HAND].mType, set.mItems[SLOT_RIGHT_HAND].mType == ITEM_BOW, false);
-    return stats.mUnk_2C + bonuses.mUnk_10 + rates.mUnk_10;
+    parameters->CalcStats(&stats, &bonuses, &rates, job, set.mItems[SLOT_LEFT_HAND].mType, set.mItems[SLOT_RIGHT_HAND].mType,
+                          set.mItems[SLOT_RIGHT_HAND].mType == ITEM_BOW, false);
+    return stats.mMinAttack + bonuses.mAttack + rates.mAttack;
 }

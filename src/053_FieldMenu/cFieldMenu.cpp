@@ -597,11 +597,11 @@ void cFieldMenu::DrawStats() {
             }
             mZeny      = inventory->mZeny;
             base       = unit.mStats;
-            oldBonuses = unit.mUnk_84;
+            oldBonuses = unit.mBonuses;
             job        = unit.mAppearance.mJob % 17;
             memcpy(stats, &base, sizeof(base));
             memcpy(bonuses, &oldBonuses, sizeof(oldBonuses));
-            rank = (s16) unit.mSettings.mUnk_2C;
+            rank = (s16) unit.mSettings.mRebirthCount;
             hp   = (s16) stats->mHp;
             sp   = (s16) stats->mSp;
             break;
@@ -648,29 +648,29 @@ void cFieldMenu::DrawStats() {
                 character->mStats.GetBonuses(&oldBonuses);
                 character->mStats.GetRates(&rates);
                 character->mStats.GetSettings(&settings);
-                params->func_0205cdb8(&oldBonuses, character->GetId(), NULL, false, true, true);
+                params->CalcBonuses(&oldBonuses, character->GetId(), NULL, false, true, true);
                 if (menuId == 18 || menuId == 12 || (menuId >= 40 && menuId <= 43) || (menuId == 13 && menu->mUnk_EA0 == 1)) {
-                    params->func_0205da28(&extra, character->GetId(), NULL, false);
-                    params->func_0205dae0(&base, &oldBonuses, &extra, &oldExtra);
+                    params->CalcRates(&extra, character->GetId(), NULL, false);
+                    params->CalcRateBonuses(&base, &oldBonuses, &extra, &oldExtra);
                     if (menuId == 12) {
                         memcpy(&extra, &oldExtra, sizeof(extra));
                     } else {
                         StatModifiers preview = menu->mRates;
-                        params->func_0205dae0(stats, bonuses, &preview, &extra);
+                        params->CalcRateBonuses(stats, bonuses, &preview, &extra);
                     }
-                    params->func_0205cbd4(&base, &oldBonuses, &rates, character->GetId(), character->IsType4(), false);
+                    params->CalcCharacterStats(&base, &oldBonuses, &rates, character->GetId(), character->UsesBow(), false);
                     hp = (s16) base.mHp;
                     sp = (s16) base.mSp;
                 } else {
-                    params->func_0205da28(&extra, character->GetId(), NULL, false);
-                    params->func_0205dae0(&base, &oldBonuses, &extra, &oldExtra);
-                    params->func_0205da28(&rates, character->GetId(), NULL, true);
-                    params->func_0205dae0(&base, &oldBonuses, &rates, &extra);
-                    params->func_0205cbd4(&base, &oldBonuses, &rates, character->GetId(), character->IsType4(), false);
+                    params->CalcRates(&extra, character->GetId(), NULL, false);
+                    params->CalcRateBonuses(&base, &oldBonuses, &extra, &oldExtra);
+                    params->CalcRates(&rates, character->GetId(), NULL, true);
+                    params->CalcRateBonuses(&base, &oldBonuses, &rates, &extra);
+                    params->CalcCharacterStats(&base, &oldBonuses, &rates, character->GetId(), character->UsesBow(), false);
                     hp = (s16) character->mStats.GetHp();
                     sp = (s16) character->mStats.mBase.mSp;
                 }
-                rank = (s16) settings.mUnk_2C;
+                rank = (s16) settings.mRebirthCount;
             } else {
                 base       = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mStats;
                 appearance = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mAppearance;
@@ -678,15 +678,15 @@ void cFieldMenu::DrawStats() {
                 memset(&oldBonuses, 0, sizeof(oldBonuses));
                 MI_CpuFill16(&rates, 100, sizeof(rates));
                 Inventory::GetInstance()->func_02094860(menu->GetCharacterSlot(), NULL);
-                params->func_0205cffc(&oldBonuses, job, base.mJobLevel);
-                params->func_0205d328(&oldBonuses, menu->GetCharacterSlot(), NULL);
-                params->func_0205d954(&rates, menu->GetCharacterSlot(), NULL);
-                params->func_0205dae0(&base, &oldBonuses, &rates, &oldExtra);
+                params->SetJobBonuses(&oldBonuses, job, base.mJobLevel);
+                params->AddEquipmentBonuses(&oldBonuses, menu->GetCharacterSlot(), NULL);
+                params->AddEquipmentRates(&rates, menu->GetCharacterSlot(), NULL);
+                params->CalcRateBonuses(&base, &oldBonuses, &rates, &oldExtra);
                 ItemType left, right;
                 Inventory::GetInstance()->GetEquippedItem(menu->GetCharacterSlot(), SLOT_LEFT_HAND, &left, NULL);
                 Inventory::GetInstance()->GetEquippedItem(menu->GetCharacterSlot(), SLOT_RIGHT_HAND, &right, NULL);
-                params->func_0205ccdc(&base, &oldBonuses, &rates, job, left, right, appearance.mUnk_20 == 4, false);
-                rank = (s16) data_020ddb30->GetUnit(menu->GetCharacterSlot())->mSettings.mUnk_2C;
+                params->CalcStats(&base, &oldBonuses, &rates, job, left, right, appearance.mKind == 4, false);
+                rank = (s16) data_020ddb30->GetUnit(menu->GetCharacterSlot())->mSettings.mRebirthCount;
                 memcpy(stats, &base, sizeof(base));
                 memcpy(bonuses, &oldBonuses, sizeof(oldBonuses));
                 memcpy(&extra, &oldExtra, sizeof(extra));
@@ -696,30 +696,34 @@ void cFieldMenu::DrawStats() {
             break;
         }
     }
-    hpChange   = stats->mMaxHp + extra.mUnk_00 - (base.mMaxHp + oldExtra.mUnk_00);
-    spChange   = stats->mMaxSp + extra.mUnk_02 - (base.mMaxSp + oldExtra.mUnk_02);
+    hpChange   = stats->mMaxHp + extra.mMaxHp - (base.mMaxHp + oldExtra.mMaxHp);
+    spChange   = stats->mMaxSp + extra.mMaxSp - (base.mMaxSp + oldExtra.mMaxSp);
     changes[0] = stats->mStr - base.mStr;
     changes[1] = stats->mAgi - base.mAgi;
     changes[2] = stats->mVit - base.mVit;
     changes[3] = stats->mInt - base.mInt;
     changes[4] = stats->mDex - base.mDex;
     changes[5] = stats->mLuk - base.mLuk;
-    changes[6] = stats->mUnk_2C + bonuses->mUnk_10 + extra.mUnk_10 - (base.mUnk_2C + oldBonuses.mUnk_10 + oldExtra.mUnk_10);
-    changes[7] = stats->mUnk_30 + bonuses->mUnk_12 + extra.mUnk_12 + stats->mVit + bonuses->mVit -
-                 (base.mUnk_30 + oldBonuses.mUnk_12 + oldExtra.mUnk_12 + base.mVit + oldBonuses.mVit);
-    changes[8] = stats->mUnk_32 + bonuses->mUnk_14 + extra.mUnk_14 - (base.mUnk_32 + oldBonuses.mUnk_14 + oldExtra.mUnk_14);
-    changes[9] = stats->mUnk_36 + bonuses->mUnk_18 + extra.mUnk_18 + stats->mInt + bonuses->mInt -
-                 (base.mUnk_36 + oldBonuses.mUnk_18 + oldExtra.mUnk_18 + base.mInt + oldBonuses.mInt);
-    changes[10] = stats->mUnk_38 + bonuses->mUnk_1A + extra.mUnk_1A - (base.mUnk_38 + oldBonuses.mUnk_1A + oldExtra.mUnk_1A);
-    changes[11] = stats->mUnk_3A + bonuses->mUnk_1C + extra.mUnk_1C - (base.mUnk_3A + oldBonuses.mUnk_1C + oldExtra.mUnk_1C);
-    changes[12] = stats->mUnk_3E + bonuses->mUnk_20 + extra.mUnk_20 - (base.mUnk_3E + oldBonuses.mUnk_20 + oldExtra.mUnk_20);
-    changes[13] = stats->mUnk_40 + bonuses->mUnk_22 + extra.mUnk_22 - (base.mUnk_40 + oldBonuses.mUnk_22 + oldExtra.mUnk_22);
-    strChange   = bonuses->mUnk_04 + extra.mUnk_04 - (oldBonuses.mUnk_04 + oldExtra.mUnk_04);
-    agiChange   = bonuses->mAgi + extra.mAgi - (oldBonuses.mAgi + oldExtra.mAgi);
-    vitChange   = bonuses->mVit + extra.mVit - (oldBonuses.mVit + oldExtra.mVit);
-    intChange   = bonuses->mInt + extra.mInt - (oldBonuses.mInt + oldExtra.mInt);
-    dexChange   = bonuses->mDex + extra.mDex - (oldBonuses.mDex + oldExtra.mDex);
-    lukChange   = bonuses->mLuk + extra.mLuk - (oldBonuses.mLuk + oldExtra.mLuk);
+    changes[6] =
+        stats->mMinAttack + bonuses->mAttack + extra.mAttack - (base.mMinAttack + oldBonuses.mAttack + oldExtra.mAttack);
+    changes[7] = stats->mDefense + bonuses->mDefense + extra.mDefense + stats->mVit + bonuses->mVit -
+                 (base.mDefense + oldBonuses.mDefense + oldExtra.mDefense + base.mVit + oldBonuses.mVit);
+    changes[8] = stats->mMinMagicAttack + bonuses->mMagicAttack + extra.mMagicAttack -
+                 (base.mMinMagicAttack + oldBonuses.mMagicAttack + oldExtra.mMagicAttack);
+    changes[9] = stats->mMagicDefense + bonuses->mMagicDefense + extra.mMagicDefense + stats->mInt + bonuses->mInt -
+                 (base.mMagicDefense + oldBonuses.mMagicDefense + oldExtra.mMagicDefense + base.mInt + oldBonuses.mInt);
+    changes[10] = stats->mHit + bonuses->mHit + extra.mHit - (base.mHit + oldBonuses.mHit + oldExtra.mHit);
+    changes[11] = stats->mFlee + bonuses->mFlee + extra.mFlee - (base.mFlee + oldBonuses.mFlee + oldExtra.mFlee);
+    changes[12] =
+        stats->mCritical + bonuses->mCritical + extra.mCritical - (base.mCritical + oldBonuses.mCritical + oldExtra.mCritical);
+    changes[13] = stats->mAttackSpeed + bonuses->mAttackSpeed + extra.mAttackSpeed -
+                  (base.mAttackSpeed + oldBonuses.mAttackSpeed + oldExtra.mAttackSpeed);
+    strChange = bonuses->mStr + extra.mStr - (oldBonuses.mStr + oldExtra.mStr);
+    agiChange = bonuses->mAgi + extra.mAgi - (oldBonuses.mAgi + oldExtra.mAgi);
+    vitChange = bonuses->mVit + extra.mVit - (oldBonuses.mVit + oldExtra.mVit);
+    intChange = bonuses->mInt + extra.mInt - (oldBonuses.mInt + oldExtra.mInt);
+    dexChange = bonuses->mDex + extra.mDex - (oldBonuses.mDex + oldExtra.mDex);
+    lukChange = bonuses->mLuk + extra.mLuk - (oldBonuses.mLuk + oldExtra.mLuk);
     menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 84, 68 + mFade.mLayers[2].mY, mGaugeChars.mTileOffset,
                                 mGaugePalette.mFirstPalette, 0, 30, 0);
     menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 204, 68 + mFade.mLayers[2].mY, mGaugeChars.mTileOffset,
@@ -736,7 +740,7 @@ void cFieldMenu::DrawStats() {
     }
     menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 228, 68 + mFade.mLayers[2].mY, mGaugeChars.mTileOffset,
                                 mGaugePalette.mFirstPalette, 0, 32 + base.mJobLevel % 10, 0);
-    this->DrawAttribute(mText, 32, stats->mStr, (s16) (bonuses->mUnk_04 + extra.mUnk_04), menu->GetStatColor(changes[0]),
+    this->DrawAttribute(mText, 32, stats->mStr, (s16) (bonuses->mStr + extra.mStr), menu->GetStatColor(changes[0]),
                         menu->GetStatColor(strChange), 54, 118, 1, false);
     this->DrawAttribute(mText, 32, stats->mAgi, (s16) (bonuses->mAgi + extra.mAgi), menu->GetStatColor(changes[1]),
                         menu->GetStatColor(agiChange), 54, 130, 1, false);
@@ -758,41 +762,47 @@ void cFieldMenu::DrawStats() {
     this->DrawNumber(stats->mMaxSp, 204, 52 + mFade.mLayers[2].mY, menu->GetStatColor(spChange));
     {
         s32 color = menu->GetStatColor(changes[6]);
-        this->DrawStat(mText, 32, ClampStat(stats->mUnk_2C + bonuses->mUnk_10 + extra.mUnk_10, 0, 999), 0, color, 203, 94, 1);
+        this->DrawStat(mText, 32, ClampStat(stats->mMinAttack + bonuses->mAttack + extra.mAttack, 0, 999), 0, color, 203, 94,
+                       1);
     }
     {
         s32 color = menu->GetStatColor(changes[7]);
-        this->DrawStat(mText, 32, ClampStat(stats->mVit + bonuses->mVit + (bonuses->mUnk_12 + extra.mUnk_12), 0, 999), 0,
+        this->DrawStat(mText, 32, ClampStat(stats->mVit + bonuses->mVit + (bonuses->mDefense + extra.mDefense), 0, 999), 0,
                        color, 203, 106, 1);
     }
     {
         s32 color = menu->GetStatColor(changes[8]);
-        this->DrawStat(
-            mText, 32,
-            ClampStat(((u32) ((stats->mUnk_34 + extra.mUnk_16) + (stats->mUnk_32 + extra.mUnk_14)) / 2) + bonuses->mUnk_14, 0,
-                      999),
-            0, color, 203, 118, 1);
+        this->DrawStat(mText, 32,
+                       ClampStat(((u32) ((stats->mMaxMagicAttack + extra.mMaxMagicAttack) +
+                                         (stats->mMinMagicAttack + extra.mMagicAttack)) /
+                                  2) +
+                                     bonuses->mMagicAttack,
+                                 0, 999),
+                       0, color, 203, 118, 1);
     }
     {
         s32 color = menu->GetStatColor(changes[9]);
-        this->DrawStat(mText, 32, ClampStat(stats->mInt + bonuses->mInt + (bonuses->mUnk_18 + extra.mUnk_18), 0, 999), 0,
+        this->DrawStat(mText, 32,
+                       ClampStat(stats->mInt + bonuses->mInt + (bonuses->mMagicDefense + extra.mMagicDefense), 0, 999), 0,
                        color, 203, 130, 1);
     }
     {
         s32 color = menu->GetStatColor(changes[10]);
-        this->DrawStat(mText, 32, ClampStat(stats->mUnk_38 + bonuses->mUnk_1A + extra.mUnk_1A, 1, 999), 0, color, 203, 142, 1);
+        this->DrawStat(mText, 32, ClampStat(stats->mHit + bonuses->mHit + extra.mHit, 1, 999), 0, color, 203, 142, 1);
     }
     {
         s32 color = menu->GetStatColor(changes[11]);
-        this->DrawStat(mText, 32, ClampStat(stats->mUnk_3A + bonuses->mUnk_1C + extra.mUnk_1C, 1, 999), 0, color, 203, 154, 1);
+        this->DrawStat(mText, 32, ClampStat(stats->mFlee + bonuses->mFlee + extra.mFlee, 1, 999), 0, color, 203, 154, 1);
     }
     {
         s32 color = menu->GetStatColor(changes[12]);
-        this->DrawStat(mText, 32, ClampStat(stats->mUnk_3E + bonuses->mUnk_20 + extra.mUnk_20, 1, 100), 0, color, 203, 166, 1);
+        this->DrawStat(mText, 32, ClampStat(stats->mCritical + bonuses->mCritical + extra.mCritical, 1, 100), 0, color, 203,
+                       166, 1);
     }
     {
         s32 color = menu->GetStatColor(changes[13]);
-        this->DrawStat(mText, 32, ClampStat(stats->mUnk_40 + bonuses->mUnk_22 + extra.mUnk_22, 1, 200), 0, color, 203, 178, 1);
+        this->DrawStat(mText, 32, ClampStat(stats->mAttackSpeed + bonuses->mAttackSpeed + extra.mAttackSpeed, 1, 200), 0,
+                       color, 203, 178, 1);
     }
     MenuOam::Params oam;
     oam.x           = 0;
@@ -1100,9 +1110,9 @@ void cFieldMenu::LoadFaces() {
                 break;
         }
         char path[512] = {};
-        u8 gender      = appearance.mUnk_08 / 23;
-        u8 color       = appearance.mUnk_0C % 8 + gender * 8;
-        u8 face        = appearance.mUnk_08 % 23;
+        u8 gender      = appearance.mHead / 23;
+        u8 color       = appearance.mPalette % 8 + gender * 8;
+        u8 face        = appearance.mHead % 23;
         u16 id         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);

@@ -28,7 +28,7 @@ namespace MultiMenu {
             cCharacter *character = characters->GetCharacter(i);
             if (character) {
                 if (character->IsDead()) {
-                    character->func_0204ccd0(9999, networked);
+                    character->Revive(9999, networked);
                 }
                 character->mStats.Refresh(0xFFFF, 0xFFFF);
             }

@@ -191,7 +191,7 @@ namespace MultiMenu {
             data_020ddbd8->PlaySound(0);
         }
         if (mPage == 0 && this->CheckButton(touch, 3, &result)) {
-            data_020ddb08->func_020558bc(0);
+            data_020ddb08->RestoreParty(0);
             MenuManager::GetInstance()->func_02061738();
             data_020ddb30->mFloor = 127;
             this->SetPage(1);

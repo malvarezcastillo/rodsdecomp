@@ -203,7 +203,7 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
     if (!mStarted) {
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
             cCharacter *target = data_020ddbbc->PickEnemyFirst(touch.x, touch.y, NULL, true);
-            if (target && target->GetAppearance().mUnk_20 == 1) {
+            if (target && target->GetAppearance().mKind == 1) {
                 mSkill->mTarget = target->GetId();
             } else {
                 result = 7;
@@ -225,7 +225,7 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
             if (mSkill->mTapCount >= level->mUnk_16) {
                 manager->HideGauge();
                 if (mSkillId == 150) {
-                    data_020ddb08->GetCharacter(mSkill->mCaster)->func_0204be30(10, FX32_ONE);
+                    data_020ddb08->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
                 }
                 return 2;
             }
@@ -234,7 +234,7 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
             manager->HideGauge();
             if (mSkill->mTapCount) {
                 if (mSkillId == 150) {
-                    data_020ddb08->GetCharacter(mSkill->mCaster)->func_0204be30(10, FX32_ONE);
+                    data_020ddb08->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
                 }
                 result = 2;
             } else {
@@ -318,7 +318,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
                 if (data->GetExecutionType() == 1 && !CanRevive(target->GetId())) {
                     return 7;
                 }
-                if ((u32) target->GetAppearance().mUnk_20 <= 1) {
+                if ((u32) target->GetAppearance().mKind <= 1) {
                     mSkill->mTarget = target->GetId();
                     result          = 0;
                 }
@@ -360,7 +360,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
     if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
         result             = 7;
         cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
-        if (target && target->GetAppearance().mUnk_20 == 0) {
+        if (target && target->GetAppearance().mKind == 0) {
             if (!target->mBits.mHidden) {
                 if (data->GetExecutionType() == 1 && !CanRevive(target->GetId())) {
                     return 7;
@@ -402,7 +402,7 @@ s32 SkillTarget::SelectEnemy(u16 elapsed) {
     GetTouch(&touch);
     if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
         cCharacter *target = data_020ddbbc->PickEnemyFirst(touch.x, touch.y, NULL, true);
-        if (target && target->GetAppearance().mUnk_20 == 1) {
+        if (target && target->GetAppearance().mKind == 1) {
             mSkill->mTarget = target->GetId();
         } else {
             result = 7;
@@ -469,7 +469,7 @@ s32 SkillTarget::ChargeSelf(u16 elapsed) {
                 mSkill->mTarget = target->mId;
                 AttachEffect(14);
                 if (mSkillId == 128) {
-                    target->func_0204be30(6, FX32_ONE);
+                    target->PlayMotion(6, FX32_ONE);
                 }
                 mStarted = true;
             }
@@ -561,7 +561,7 @@ s32 SkillTarget::ChargePosition(u16 elapsed) {
                 mSkill->mTarget = target->mId;
                 AttachEffect(14);
                 if (mSkillId == 133) {
-                    target->func_0204be30(13, FX32_ONE);
+                    target->PlayMotion(13, FX32_ONE);
                 }
                 mStarted = true;
             }
@@ -671,7 +671,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                         cEffect *effect        = effects->GetEffect(effectId);
                         cVecFx32 pos           = effect->GetPosition();
                         cCharacter *target     = data_020ddbbc->PickEnemyFirst(touch.previousX, touch.previousY, NULL, true);
-                        if (target && target->GetAppearance().mUnk_20 == 1) {
+                        if (target && target->GetAppearance().mKind == 1) {
                             pos = target->GetPosition();
                         }
                         if (mSkill->SnapToGround(pos)) {
@@ -975,7 +975,7 @@ bool SkillTarget::FindEnemy(const Point &start, const Point &end) {
     points[4].y = (points[1].y + points[2].y) / 2;
     for (u8 i = 0; i < 5; ++i) {
         target = data_020ddbbc->PickEnemyFirst(points[i].x, points[i].y, NULL, true);
-        if (target && target->GetAppearance().mUnk_20 == 1) {
+        if (target && target->GetAppearance().mKind == 1) {
             cVecFx32 pos = target->GetPosition();
             if (mSkill->SnapToGround(pos)) {
                 mSkill->mTarget = target->GetId();
@@ -1077,7 +1077,7 @@ bool SkillTarget::CanRevive(u8 slot) {
     if (!character) {
         return false;
     }
-    s32 side = character->GetAppearance().mUnk_20;
+    s32 side = character->GetAppearance().mKind;
     if (side == 0) {
         if (!character->mStats.GetHp()) {
             return true;

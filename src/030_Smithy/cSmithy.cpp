@@ -136,7 +136,7 @@ namespace Smithy {
 
         static s32 UnitId(cCharacter *character) {
             const CharacterAppearance &appearance = character->GetAppearance();
-            return appearance.mUnk_00;
+            return appearance.mUnitId;
         }
     };
 
@@ -675,9 +675,9 @@ namespace Smithy {
         }
         cChrParam *params = cChrParam::GetInstance();
         character->mStats.GetBase(&stats);
-        params->func_0205cdb8(&bonuses, character->mId, NULL, true, false, true);
-        params->func_0205da28(&rates, character->mId, 0, true);
-        params->func_0205cbd4(&stats, &bonuses, &rates, character->mId, character->IsType4(), 0);
+        params->CalcBonuses(&bonuses, character->mId, NULL, true, false, true);
+        params->CalcRates(&rates, character->mId, 0, true);
+        params->CalcCharacterStats(&stats, &bonuses, &rates, character->mId, character->UsesBow(), 0);
         menu->SetButtonState(0, 1, 0);
         menu->mUnk_E9C                                         = 7;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
@@ -777,7 +777,7 @@ namespace Smithy {
         u8 member                             = menu->GetCharacterSlot();
         cCharacter *character                 = data_020ddb08->GetCharacter(member);
         const CharacterAppearance &appearance = character->GetAppearance();
-        s32 unit                              = appearance.mUnk_00;
+        s32 unit                              = appearance.mUnitId;
         EquipSlot slot                        = (EquipSlot) menu->mEquipSlot;
         Inventory *items                      = Inventory::GetInstance();
         items->GetEquippedItem(unit, slot, &type, &id);
@@ -848,8 +848,8 @@ namespace Smithy {
             Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &left, &leftId);
             gJobData.SetWeaponAppearance(appearance.mJob, left, leftId, right, &appearance);
             character->SetAppearance(appearance);
-            character->LoadParts(appearance.mUnk_10, 4);
-            character->LoadParts(appearance.mUnk_14, 3);
+            character->LoadParts(appearance.mWeapon, 4);
+            character->LoadParts(appearance.mShield, 3);
         }
     }
 
@@ -862,9 +862,9 @@ namespace Smithy {
                 continue;
             }
             CharacterAppearance appearance = character->GetAppearance();
-            u8 gender                      = appearance.mUnk_08 / 23;
-            u8 face                        = appearance.mUnk_08 % 23;
-            u8 palette                     = appearance.mUnk_0C % 8;
+            u8 gender                      = appearance.mHead / 23;
+            u8 face                        = appearance.mHead % 23;
+            u8 palette                     = appearance.mPalette % 8;
             u16 file                       = face + (0x1600 + gender * 128);
             FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
             sprintf(path, "sis%4x_%d_%c.NCGR", file, face + 1, gender == 0 ? 'm' : 'f');

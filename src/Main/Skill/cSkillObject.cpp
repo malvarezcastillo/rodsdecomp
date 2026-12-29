@@ -78,7 +78,7 @@ void cSkillObject::UpdateTargeting() {
             return;
         case 1: {
             if (func_02098720()) {
-                u32 unit = data_020ddb08->GetCharacter(mTarget)->GetAppearance().mUnk_00;
+                u32 unit = data_020ddb08->GetCharacter(mTarget)->GetAppearance().mUnitId;
                 if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
                     data_020ddbd8->PlaySound(2, -1);
                     Stop();
@@ -249,7 +249,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster) {
     mMoveFrames           = 0;
     cCharacter *character = data_020ddb08->GetCharacter(caster);
     if (character) {
-        mTier = character->mAbilities.func_02085478(mSkillId);
+        mTier = character->mAbilities.GetSkillTier(mSkillId);
     }
     mTargeting.Start(this, mSkillId, mLevel);
     mExecution.Start(this, mSkillId, mLevel, mCaster);
@@ -276,7 +276,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mWaitTime   = 0;
     mMoveStep.Set(0, 0, 0);
     mMoveFrames      = 0;
-    mTier            = character->mAbilities.func_02085478(mSkillId);
+    mTier            = character->mAbilities.GetSkillTier(mSkillId);
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     switch (data->GetTargetType()) {
@@ -336,7 +336,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mImpact.Start(this, mSkillId, mLevel, mCaster);
     character->mSkillId = mSkillId;
     s32 job             = character->GetAppearance().mJob;
-    if (character->GetAppearance().mUnk_20 != 1 || (job != 84 && job != 85 && job != 36)) {
+    if (character->GetAppearance().mKind != 1 || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
         character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
@@ -417,7 +417,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mImpact.Start(this, mSkillId, mLevel, mCaster);
     character->mSkillId = mSkillId;
     s32 job             = character->GetAppearance().mJob;
-    if (character->GetAppearance().mUnk_20 != 1 || (job != 84 && job != 85 && job != 36)) {
+    if (character->GetAppearance().mKind != 1 || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
         character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
@@ -446,7 +446,7 @@ void cSkillObject::Stop() {
         cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
         if (character) {
             character->mSkillId = 255;
-            character->func_020a9080();
+            character->EndCast();
             character->StopMoving();
             character->mSkillDelay = 0;
         }
@@ -574,9 +574,9 @@ bool cSkillObject::func_02097f10() {
         if (mUnk_26A) {
             params.mId        = 253;
             cVecFx32 position = character->GetPosition();
-            if (character->GetAppearance().mUnk_20 == 1 && character->GetAppearance().mJob != 75 &&
+            if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob != 75 &&
                 character->GetAppearance().mJob != 81 && character->GetAppearance().mJob != 125) {
-                position.y += character->mUnk_3B8;
+                position.y += character->mFloatHeight;
             }
             manager->CreateEffect(&params, position, false);
 
@@ -586,9 +586,9 @@ bool cSkillObject::func_02097f10() {
             if (type != 12 && type != 13 && mSkillId != 186) {
                 params.mId        = type <= 2 ? 24 : 254;
                 cVecFx32 position = character->GetPosition();
-                if (character->GetAppearance().mUnk_20 == 1 && character->GetAppearance().mJob != 75 &&
+                if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob != 75 &&
                     character->GetAppearance().mJob != 81 && character->GetAppearance().mJob != 125) {
-                    position.y += character->mUnk_3B8;
+                    position.y += character->mFloatHeight;
                 }
                 manager->CreateEffect(&params, position, false);
 
@@ -617,7 +617,7 @@ bool cSkillObject::Execute() {
     if (!SkillManager::GetInstance()->CanUse(mSkillId, mLevel, mCaster, remote, mTier)) {
         return false;
     }
-    static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster))->func_020a9080();
+    static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster))->EndCast();
     mExecution.Execute();
     mState = 7;
     return true;
@@ -646,10 +646,10 @@ bool cSkillObject::func_020981b0() {
             }
         }
         if (mUnk_269) {
-            fx32 speed          = character->mUnk_308;
-            character->mUnk_308 = FX32_CONST(2);
+            fx32 speed              = character->mMotionSpeed;
+            character->mMotionSpeed = FX32_CONST(2);
             character->UpdateAttack(8, 0, mUnk_264);
-            character->mUnk_308 = speed;
+            character->mMotionSpeed = speed;
         } else {
             character->UpdateAttack(8, 0, mUnk_264);
         }
@@ -677,7 +677,7 @@ bool cSkillObject::func_020982e4() {
     if (job != 84 && job != 85) {
         character->SetFlag(4);
         character->SetFlag(0x2000);
-        character->vfunc_74();
+        character->Stand();
     }
     if (!duration) {
         return false;
@@ -703,9 +703,9 @@ bool cSkillObject::func_020982e4() {
         if (target) {
             position                       = target->GetPosition();
             CharacterAppearance appearance = target->GetAppearance();
-            if (appearance.mUnk_20 == 1 && appearance.mJob != 8 && appearance.mJob != 9 && appearance.mJob != 77 &&
+            if (appearance.mKind == 1 && appearance.mJob != 8 && appearance.mJob != 9 && appearance.mJob != 77 &&
                 appearance.mJob != 113 && appearance.mJob != 75 && appearance.mJob != 81 && appearance.mJob != 125) {
-                position.y += target->mUnk_3B8;
+                position.y += target->mFloatHeight;
             }
             u8 effectId     = manager->CreateEffect(&params, position, false);
             cEffect *effect = manager->GetEffect(effectId);
@@ -719,8 +719,8 @@ bool cSkillObject::func_020982e4() {
         params.Init();
         params.mId        = 23;
         cVecFx32 position = character->GetPosition();
-        if (character->GetAppearance().mUnk_20 == 1 && job != 75 && job != 81 && job != 125) {
-            position.y += character->mUnk_3B8;
+        if (character->GetAppearance().mKind == 1 && job != 75 && job != 81 && job != 125) {
+            position.y += character->mFloatHeight;
         }
         u8 effectId     = manager->CreateEffect(&params, position, true);
         cEffect *effect = manager->GetEffect(effectId);
@@ -733,8 +733,8 @@ bool cSkillObject::func_020982e4() {
         params.mId = 24;
         params.mUnk_10 += FX32_CONST(0.5);
         cVecFx32 position = character->GetPosition();
-        if (character->GetAppearance().mUnk_20 == 1 && job != 75 && job != 81 && job != 125) {
-            position.y += character->mUnk_3B8;
+        if (character->GetAppearance().mKind == 1 && job != 75 && job != 81 && job != 125) {
+            position.y += character->mFloatHeight;
         }
         manager->CreateEffect(&params, position, false);
     }
@@ -820,31 +820,31 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
         case 20:
         case 23:
         case 32: {
-            s32 type = character->GetAppearance().mUnk_24;
+            s32 type = character->GetAppearance().mWeaponType;
             if (type == 4) {
                 type = 1;
             }
-            speed = manager->func_020566b0(type, character->mPerson, &character->mAbilities);
+            speed = manager->GetAttackRange(type, character->mPerson, &character->mAbilities);
             break;
         }
         case 21:
             if (mSkillId == 131) {
                 speed = FX32_CONST(10);
             } else {
-                speed = manager->func_020566b0(12, character->mPerson, &character->mAbilities);
+                speed = manager->GetAttackRange(12, character->mPerson, &character->mAbilities);
             }
             break;
         case 29:
         case 30:
-            speed = manager->func_020566b0(1, character->mPerson, &character->mAbilities);
+            speed = manager->GetAttackRange(1, character->mPerson, &character->mAbilities);
             speed = FX_MulInline(speed, FX32_CONST(data->GetLevel(mLevel)->mUnk_06));
             break;
         default:
-            speed = manager->func_020566b0(12, character->mPerson, &character->mAbilities);
+            speed = manager->GetAttackRange(12, character->mPerson, &character->mAbilities);
             break;
     }
     flag = false;
-    if (mSource == 1 && data->vfunc_14() >= 14 && !character->GetAppearance().mUnk_20) {
+    if (mSource == 1 && data->vfunc_14() >= 14 && !character->GetAppearance().mKind) {
         flag  = true;
         speed = FX_Div(speed, FX32_CONST(1.5));
     }
@@ -865,7 +865,7 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
 
 bool cSkillObject::IsCanceled() {
     cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    if (!character || !character->mStats.GetHp() || character->mStats.mSettings.mBits.mUnk_02) {
+    if (!character || !character->mStats.GetHp() || character->mStats.mSettings.mBits.mDead) {
         return true;
     }
     cCondition *conditions = &character->mStats.mConditions;
@@ -973,7 +973,7 @@ void cSkillObject::func_02098d5c(u8 target) {
     mTarget               = -1;
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mUnk_20 == 0) {
+    if (character->GetAppearance().mKind == 0) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);
@@ -1034,7 +1034,7 @@ void cSkillObject::func_02098f20(u8 target) {
     mTarget               = target;
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mUnk_20 == 0) {
+    if (character->GetAppearance().mKind == 0) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);
@@ -1084,7 +1084,7 @@ void cSkillObject::func_0209913c(u8 target) {
     mTarget          = -1;
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mUnk_20 == 0) {
+    if (character->GetAppearance().mKind == 0) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);
@@ -1110,7 +1110,7 @@ void cSkillObject::func_02099200(u8 target) {
     u8 roll               = RandomRangeInclusive(0, 99);
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mUnk_20 == 0) {
+    if (character->GetAppearance().mKind == 0) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);

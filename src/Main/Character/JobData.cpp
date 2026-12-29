@@ -38,8 +38,8 @@ u16 data_020c4cc0[] = {50, 49, 50, 50, 50, 90, 89, 88, 90, 90, 87, 86, 85, 84, 8
 u16 data_020c4ce8[] = {0x3040, 0x3041, 0x3042, 0x3043, 0x3044, 0x3045, 0x3046, 0x3047, 0x3048, 0x3049, 0x304a,
                        0x304b, 0x304c, 0x304d, 0x304e, 0x304f, 0x3050, 0x3051, 0x3052, 0x3053, 0x3054, 0x3057};
 
-static u16 sUnk_020c4d14[] = {3,  24, 12, 25, 17, 1, 5,  11, 27, 13, 7,  28, 15, 22, 23, 8,
-                              29, 20, 2,  18, 16, 6, 21, 0,  26, 14, 10, 19, 4,  9,  30};
+static u16 sHeadgear[] = {3,  24, 12, 25, 17, 1, 5,  11, 27, 13, 7,  28, 15, 22, 23, 8,
+                          29, 20, 2,  18, 16, 6, 21, 0,  26, 14, 10, 19, 4,  9,  30};
 
 u16 gSundriesIcons[] = {0x3083, 0x3084, 0x3085, 0x3086, 0x3087, 0x3088, 0x3089, 0x308a, 0x308b, 0x308d,
                         0x308e, 0x308f, 0x3090, 0x3091, 0x3092, 0x3093, 0x3094, 0x3095, 0x3096, 0x3097,
@@ -200,7 +200,7 @@ bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right
     if (!appearance) {
         return false;
     }
-    appearance->mUnk_10 = appearance->mUnk_14 = 0xffff;
+    appearance->mWeapon = appearance->mShield = 0xffff;
 
     s32 baseJob = job % 17;
     if (left != ITEM_SHIELD && baseJob == 12) {
@@ -215,19 +215,19 @@ bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right
                     if (alternate) {
                         leftValue += 56;
                     }
-                    appearance->mUnk_14 = 0xffff;
-                    appearance->mUnk_10 = leftValue;
+                    appearance->mShield = 0xffff;
+                    appearance->mWeapon = leftValue;
                     changed             = true;
                     break;
                 }
             }
         } else if (left >= ITEM_KNIFE && left <= ITEM_BOOK) {
             s32 weapon          = left - ITEM_KNIFE;
-            appearance->mUnk_10 = alternate ? sWeapons[baseJob][weapon] + 56 : sWeapons[baseJob][weapon];
+            appearance->mWeapon = alternate ? sWeapons[baseJob][weapon] + 56 : sWeapons[baseJob][weapon];
             changed             = true;
         } else if (right >= ITEM_KNIFE && right <= ITEM_BOOK) {
             s32 weapon          = right - ITEM_KNIFE;
-            appearance->mUnk_10 = alternate ? sWeapons[baseJob][weapon] + 56 : sWeapons[baseJob][weapon];
+            appearance->mWeapon = alternate ? sWeapons[baseJob][weapon] + 56 : sWeapons[baseJob][weapon];
             changed             = true;
         }
     } else {
@@ -235,9 +235,9 @@ bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right
             s32 shield = (u32) id / 2;
             if (baseJob != 7 && baseJob != 14) {
                 if (alternate) {
-                    appearance->mUnk_14 = sShields[baseJob][shield] + 31;
+                    appearance->mShield = sShields[baseJob][shield] + 31;
                 } else {
-                    appearance->mUnk_14 = sShields[baseJob][shield];
+                    appearance->mShield = sShields[baseJob][shield];
                 }
             }
             changed = true;
@@ -246,9 +246,9 @@ bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right
             s32 weapon = right - ITEM_KNIFE;
             if (baseJob != 14) {
                 if (alternate) {
-                    appearance->mUnk_10 = sWeapons[baseJob][weapon] + 56;
+                    appearance->mWeapon = sWeapons[baseJob][weapon] + 56;
                 } else {
-                    appearance->mUnk_10 = sWeapons[baseJob][weapon];
+                    appearance->mWeapon = sWeapons[baseJob][weapon];
                 }
             }
             changed = true;
@@ -264,30 +264,30 @@ bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right
         case ITEM_1H_AX:
         case ITEM_2H_AX:
         case ITEM_KATAR:
-            appearance->mUnk_24 = 1;
+            appearance->mWeaponType = 1;
             break;
         case ITEM_1H_SPEAR:
         case ITEM_2H_SPEAR:
-            appearance->mUnk_24 = 3;
+            appearance->mWeaponType = 3;
             break;
         case ITEM_CLUB:
         case ITEM_ROD:
         case ITEM_BOOK:
-            appearance->mUnk_24 = 2;
+            appearance->mWeaponType = 2;
             break;
         case ITEM_BOW:
-            appearance->mUnk_24 = 4;
+            appearance->mWeaponType = 4;
             break;
         default:
-            appearance->mUnk_24 = 0;
+            appearance->mWeaponType = 0;
             break;
     }
     return changed;
 }
 #pragma pop
 
-s32 JobData::func_02084e90(s32 index) {
-    return sUnk_020c4d14[(u32) index / 2];
+s32 JobData::GetHeadgear(s32 itemId) {
+    return sHeadgear[(u32) itemId / 2];
 }
 
 s32 JobData::GetSkillId(s32 job, s32 index) {
@@ -470,9 +470,9 @@ s32 JobData::GetSkillIndex(s32 job, s32 skillId) {
     }
     return 255;
 }
-s32 JobData::func_02085150(s32 arg) {
-    return arg + 8;
+s32 JobData::GetSkillMessage(s32 skillId) {
+    return skillId + 8;
 }
-s32 JobData::func_02085158(s32 arg) {
-    return arg + 192;
+s32 JobData::GetSkillDetailMessage(s32 skillId) {
+    return skillId + 192;
 }

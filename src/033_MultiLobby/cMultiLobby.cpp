@@ -84,8 +84,8 @@ namespace MultiMenu {
         void PrepareCharacter() {
             this->StartExchange();
             cCharacterManager *characters = data_020ddb08;
-            characters->func_020559c8(Multiplayer::GetLocalPlayerId());
-            characters->func_02055148(Multiplayer::GetLocalPlayerId());
+            characters->SaveUnit(Multiplayer::GetLocalPlayerId());
+            characters->CopyToLeader(Multiplayer::GetLocalPlayerId());
         }
         void StartExchange() {
             if (mChooseFloor) {

@@ -70,8 +70,8 @@ inline void cMainGuildDataSave::SelectSlot(u32 slot) {
             UnitStats stats;
             StatModifiers bonuses;
             MenuManager::GetInstance()->CalculateSavedStats(mSaves[slot], &stats, &bonuses);
-            mUnits[0].mStats  = stats;
-            mUnits[0].mUnk_84 = bonuses;
+            mUnits[0].mStats   = stats;
+            mUnits[0].mBonuses = bonuses;
         } else {
             if (field) {
                 field->mShowParty = false;
@@ -111,9 +111,9 @@ void cMainGuildDataSave::vfunc_08() {
     if (mState != 0) {
         return;
     }
-    data_020ddb08->func_020559c8(0);
-    data_020ddb08->func_020559c8(1);
-    data_020ddb08->func_020559c8(2);
+    data_020ddb08->SaveUnit(0);
+    data_020ddb08->SaveUnit(1);
+    data_020ddb08->SaveUnit(2);
     s32 previous = MenuManager::GetInstance()->mPreviousMainMenuId;
     if (previous != 25 && previous != 26) {
         MenuManager::GetInstance()->mItemId = 0;
@@ -167,8 +167,8 @@ void cMainGuildDataSave::vfunc_0C() {
                 memcpy(&mUnits[i], mSaves[slot]->GetUnit(id), sizeof(cUnit));
             }
         }
-        mUnits[0].mStats  = stats;
-        mUnits[0].mUnk_84 = bonuses;
+        mUnits[0].mStats   = stats;
+        mUnits[0].mBonuses = bonuses;
     }
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 5, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 4, 1);
@@ -564,9 +564,9 @@ void cMainGuildDataSave::LoadFaces() {
         memcpy(&unit, save->GetUnit(unitId), sizeof(cUnit));
         char path[512]                 = {};
         CharacterAppearance appearance = unit.GetAppearance();
-        u8 gender                      = appearance.mUnk_08 / 23;
-        u8 face                        = appearance.mUnk_08 % 23;
-        u8 color                       = appearance.mUnk_0C % 8 + gender * 8;
+        u8 gender                      = appearance.mHead / 23;
+        u8 face                        = appearance.mHead % 23;
+        u8 color                       = appearance.mPalette % 8 + gender * 8;
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);

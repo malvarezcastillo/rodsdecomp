@@ -269,7 +269,7 @@ void cNameEntryTask::vfunc_14() {
                 data_020ddb30->mMode                               = 2;
                 data_020ddbbc->SetMode(2);
                 MenuManager::GetInstance()->SetCharacterSlot(0);
-                data_020ddb08->func_02054b28(0, 0, false);
+                data_020ddb08->AddPartyMember(0, 0, false);
                 cTaskID::GetInstance()->mNext = 3;
                 mUnk_08                       = 0;
             } else {

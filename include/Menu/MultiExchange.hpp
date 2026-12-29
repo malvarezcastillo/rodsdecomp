@@ -75,10 +75,10 @@ namespace MultiMenu {
         u8 color                      = game->mColor;
         unit                          = *data_020ddb30->GetUnit(ExchangeUnit<T>());
         CharacterAppearance appearance;
-        appearance         = unit.mAppearance;
-        appearance.mUnk_00 = (CharacterAppearance::UnitId)(16 + Multiplayer::GetLocalPlayerId());
-        appearance.mUnk_08 = gender * 23 + face;
-        appearance.mUnk_0C = gender * 8 + color;
+        appearance          = unit.mAppearance;
+        appearance.mUnitId  = (CharacterAppearance::UnitId)(16 + Multiplayer::GetLocalPlayerId());
+        appearance.mHead    = gender * 23 + face;
+        appearance.mPalette = gender * 8 + color;
         if (!T::MULTIPLAYER_LOBBY) {
             appearance.mJob += gender * 17;
         }
@@ -189,7 +189,7 @@ namespace MultiMenu {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
                     u16 id = Multiplayer::GetLocalPlayerId();
-                    data_020ddb08->func_02055070(id);
+                    data_020ddb08->CopyLeaderAbilities(id);
                     menu.mReceived |= 1 << i;
                 } else {
                     u32 j;
@@ -235,7 +235,7 @@ namespace MultiMenu {
 
     template <class T> inline void FinishEquipmentExchange(T &menu) {
         data_020ddb30->CopyPartyIds();
-        data_020ddb08->func_0205540c(1);
+        data_020ddb08->CreateNetworkParty(1);
         menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
         MenuManager::GetInstance()->mUnk_E9C                   = 8;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;

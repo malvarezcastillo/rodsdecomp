@@ -128,17 +128,17 @@ void SkillImpact::Heal(s16 target, s16 attack, bool flag) {
     cSkillData::Level *level = data->GetLevel(mLevel);
     cCharacter *character    = data_020ddb08->GetCharacter(target);
     if (character->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
-        u32 unit = character->GetAppearance().mUnk_00;
+        u32 unit = character->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             return;
         }
         if (data_020ddb30->mGimmick == 9 && target >= 3) {
             return;
         }
-        data_020ddb08->func_0205347c(mCaster, target, 0, 0, (s16) level->mUnk_04, 0, 0, 0, 0, 0, 0);
+        data_020ddb08->SendEvent(mCaster, target, 0, 0, (s16) level->mUnk_04, 0, 0, 0, 0, 0, 0);
     } else {
         character->mStats.AddHp(level->mUnk_06);
-        character->func_0204f040(level->mUnk_06, 2, 0);
+        character->AddDamageNumber(level->mUnk_06, 2, 0);
     }
     mCooldown[target] = level->mUnk_08;
 }
@@ -152,13 +152,13 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
     s32 condition            = data->GetCondition();
     if (mSkillId == 121 || mSkillId == 122) {
         ItemType type = ITEM_CONSUMPTION;
-        s32 unit      = character->GetAppearance().mUnk_00;
+        s32 unit      = character->GetAppearance().mUnitId;
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &type, NULL);
         if (type != ITEM_1H_AX && type != ITEM_2H_AX && type != ITEM_CLUB) {
             return;
         }
     }
-    if (character->GetAppearance().mUnk_20 == 1 && (character->mStats.mSettings.mUnk_28 & 0x10)) {
+    if (character->GetAppearance().mKind == 1 && (character->mStats.mSettings.mEnemyFlags & 0x10)) {
         return;
     }
     if ((data->vfunc_14() == 6 || data->vfunc_14() == 7) && conditions->IsActive(31)) {
@@ -181,9 +181,9 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
             return;
         }
         s32 duration = 0;
-        if (data_020ddb08->func_020522a0(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
-                                         &character->mAbilities)) {
-            data_020ddb08->func_0205347c(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
+        if (data_020ddb08->RollSkillCondition(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
+                                              &character->mAbilities)) {
+            data_020ddb08->SendEvent(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
         }
     }
 }
@@ -294,11 +294,11 @@ void SkillImpact::func_0209cb60(s16 target, s16 attack, bool flag) {
     cSkillData::Level *level = data->GetLevel(mLevel);
     cCharacter *character    = data_020ddb08->GetCharacter(target);
     CharacterStats *stats    = &character->mStats;
-    u32 unit                 = character->GetAppearance().mUnk_00;
+    u32 unit                 = character->GetAppearance().mUnitId;
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
         return;
     }
-    if (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mUnk_04 == 0) {
+    if (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == 0) {
         if (stats->mConditions.IsActive(31)) {
             mCooldown[target] = 180;
             return;
@@ -407,7 +407,7 @@ void SkillImpact::func_0209cf84(s16 target, s16 attack, bool flag) {
     }
     cCharacter *character = data_020ddb08->GetCharacter(target);
     if (mHitCount) {
-        if (data_020ddb08->func_02050a38(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
+        if (data_020ddb08->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
             if (data->GetHitEffect()) {
                 CreateEffect(target, data->GetHitEffect());
             }
@@ -467,11 +467,11 @@ void SkillImpact::func_0209d258(s16 target, s16 attack, bool flag) {
     cSkillData *data      = cSkillDatabase::GetInstance()->GetSkill(id);
     cCharacter *character = data_020ddb08->GetCharacter(target);
     CharacterStats *stats = &character->mStats;
-    if (character->GetAppearance().mUnk_20 == 1) {
-        if (stats->mSettings.mUnk_28 & 0x10) {
+    if (character->GetAppearance().mKind == 1) {
+        if (stats->mSettings.mEnemyFlags & 0x10) {
             return;
         }
-        if (mSkillId == 52 && stats->mSettings.mUnk_04 == 3) {
+        if (mSkillId == 52 && stats->mSettings.mRace == 3) {
             return;
         }
     }
@@ -484,9 +484,9 @@ void SkillImpact::func_0209d258(s16 target, s16 attack, bool flag) {
     if (data_020ddb30->mGimmick == 9 && target >= 3) {
         return;
     }
-    if (data_020ddb08->func_020522a0(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
-                                     &character->mAbilities)) {
-        data_020ddb08->func_0205347c(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
+    if (data_020ddb08->RollSkillCondition(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
+                                          &character->mAbilities)) {
+        data_020ddb08->SendEvent(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
     }
 }
 
@@ -496,7 +496,7 @@ void SkillImpact::func_0209d35c(s16 target, s16 attack, bool flag) {
     cSkillData::Level *level = data->GetLevel(mLevel);
     cCharacter *character    = data_020ddb08->GetCharacter(target);
     if (mSkillId != 60) {
-        u32 unit = character->GetAppearance().mUnk_00;
+        u32 unit = character->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             return;
         }
@@ -505,7 +505,7 @@ void SkillImpact::func_0209d35c(s16 target, s16 attack, bool flag) {
         return;
     }
     character->mStats.mConditions.RequestRemoval(31);
-    if (level->mUnk_06 && data_020ddb08->func_02050a38(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
+    if (level->mUnk_06 && data_020ddb08->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
         HitReaction(character);
     }
     if (mSkillId == 72) {
@@ -552,7 +552,7 @@ u8 SkillImpact::CreateEffect(s32 target, u16 effect) {
 void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {
     cCharacter *character = data_020ddb08->GetCharacter(target);
     cVecFx32 delta;
-    if (character->GetAppearance().mUnk_20 == 1 && character->GetAppearance().mJob == 36) {
+    if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob == 36) {
         return;
     }
     delta.x = 0;
@@ -567,8 +567,8 @@ void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {
 }
 
 void SkillImpact::HitReaction(cCharacter *character) {
-    if (character->mUnk_3A4 != 3 && character->mUnk_3A4 != 4 && character->mUnk_3A4 != 6) {
-        character->func_0204be30(7, FX32_ONE);
+    if (character->mMotion != 3 && character->mMotion != 4 && character->mMotion != 6) {
+        character->PlayMotion(7, FX32_ONE);
     }
-    character->mUnk_450 = FX32_CONST(10);
+    character->mHitCooldown = FX32_CONST(10);
 }

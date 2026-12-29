@@ -165,7 +165,7 @@ void ShortcutManager::Update() {
                 slot->mUsable = 0;
                 continue;
             }
-            if (character->mStats.GetHp() == 0 || character->mStats.mSettings.mBits.mUnk_02) {
+            if (character->mStats.GetHp() == 0 || character->mStats.mSettings.mBits.mDead) {
                 slot->mUsable = 0;
                 continue;
             }

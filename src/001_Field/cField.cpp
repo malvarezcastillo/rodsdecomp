@@ -142,9 +142,9 @@ cField::~cField() {
         cMap::GetInstance()->Unload(true);
         SkillManager::GetInstance()->func_020998b4();
         EffectManager::GetInstance()->RemoveAllEffects();
-        data_020ddb08->func_020559a4(0);
-        data_020ddb08->func_020559a4(1);
-        data_020ddb08->func_020559a4(2);
+        data_020ddb08->StorePartyMember(0);
+        data_020ddb08->StorePartyMember(1);
+        data_020ddb08->StorePartyMember(2);
         data_020ddb08->DeleteAllCharacters();
         AttackManager::GetInstance()->Clear();
         FieldCursor::GetInstance()->Reset();
@@ -233,12 +233,12 @@ void cField::vfunc_54() {
         data_020ddbbc->ResetOffset();
         cCharacterManager *characters = data_020ddb08;
         if (!GetGameData()->mMultiplayerMode) {
-            characters->func_02054b28(0, 0, true);
-            characters->func_02054b28(GetGameData()->mPartyIds[1], 1, true);
-            characters->func_02054b28(GetGameData()->mPartyIds[2], 2, true);
+            characters->AddPartyMember(0, 0, true);
+            characters->AddPartyMember(GetGameData()->mPartyIds[1], 1, true);
+            characters->AddPartyMember(GetGameData()->mPartyIds[2], 2, true);
             data_020ddbbc->GetUnit()->mUnk_3B0 = 1;
         } else {
-            characters->func_0205540c(1);
+            characters->CreateNetworkParty(1);
         }
         if (GetGameData()->mMapType >= 90 && GetGameData()->mMapType <= 94) {
             GetGameData()->mFlags->Clear(87);
@@ -345,7 +345,7 @@ void cField::vfunc_54() {
             }
         }
         data_020ddb08->DeleteEnemies();
-        data_020ddb08->func_0204ff1c();
+        data_020ddb08->DeleteNpcs();
         CMapScript::GetInstance()->SpawnEnemies();
         CMapScript::GetInstance()->LoadNpcs();
         cCharacter *camera = GetGameData()->GetCameraCharacter();
@@ -368,7 +368,7 @@ void cField::vfunc_54() {
         if (!CAdvManager::GetInstance()->mScript->IsRunning() || MenuManager::GetInstance()->GetPreviousMode() == 1) {
             // The original checks map type 6 twice.
             if (GetGameData()->mMapType == 5 || GetGameData()->mMapType == 6 || GetGameData()->mMapType == 6) {
-                data_020ddb08->func_0204ff1c();
+                data_020ddb08->DeleteNpcs();
                 CMapScript::GetInstance()->LoadNpcs();
             }
         }
@@ -507,8 +507,8 @@ void cField::Update() {
                     data_020ddbbc->Update(FX32_ONE);
                 }
                 SkillManager::GetInstance()->CheckTraps();
-                data_020ddb08->func_02050760();
-                data_020ddb08->func_0204ff80(FX32_ONE);
+                data_020ddb08->CheckAttacks();
+                data_020ddb08->UpdateEvents(FX32_ONE);
                 if (i == 0) {
                     data_020ddbbc->ReceivePackets();
                 }
@@ -524,7 +524,7 @@ void cField::Update() {
         data_020ddbbc->SetMode(2);
         mUnk_08 = 0;
     }
-    data_020ddb08->func_0204ffa0(count << FX32_SHIFT);
+    data_020ddb08->MoveCharacters(count << FX32_SHIFT);
     ShortcutManager::GetInstance()->Update();
     if (GetGameData()->mMode != 6) {
         data_020ddbbc->CheckAreas();
@@ -536,14 +536,14 @@ void cField::Update() {
 
 void cField::vfunc_18() {
     if (!data_020ddbbc->mUnk_F82) {
-        data_020ddb08->func_020506bc();
+        data_020ddb08->DrawShadows();
         if (mDrawCollision) {
             cMap::GetInstance()->DrawCollision();
         }
         if (mDrawMap) {
             cMap::GetInstance()->vfunc_30();
         }
-        data_020ddb08->func_020506a0();
+        data_020ddb08->Draw();
         if (mDrawCharacterSize) {
             Renderer::GetInstance()->Add(&mCharacterSize);
             AttackManager::GetInstance();
@@ -615,7 +615,7 @@ void cField::WaitVBlank(int count) {
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
     GX_BeginLoadTexPltt();
-    data_020ddb08->func_02057260(0);
+    data_020ddb08->UploadTextures(0);
     EffectManager::GetInstance()->UploadTextures(false);
     cModelResourceManager::UploadAllTextures(false);
     cPartikun::UploadTextures(false);
@@ -870,12 +870,12 @@ void cField::ChangeMap() {
     SkillManager::GetInstance()->func_020998b4();
     AttackManager::GetInstance()->Clear();
     EffectManager::GetInstance()->RemoveTransientEffects();
-    characters->func_0204ff1c();
+    characters->DeleteNpcs();
     characters->DeleteEnemies();
     if (oldCategory != category) {
-        characters->func_020559a4(0);
-        characters->func_020559a4(1);
-        characters->func_020559a4(2);
+        characters->StorePartyMember(0);
+        characters->StorePartyMember(1);
+        characters->StorePartyMember(2);
         previous = MenuManager::GetInstance()->mTownIcons;
     }
     this->ReloadMap();
@@ -885,9 +885,9 @@ void cField::ChangeMap() {
         CMapScript::GetInstance()->SpawnEnemies();
     }
     if (oldCategory != category) {
-        characters->func_02054b28(game.mPartyIds[0], 0, true);
-        characters->func_02054b28(game.mPartyIds[1], 1, true);
-        characters->func_02054b28(game.mPartyIds[2], 2, true);
+        characters->AddPartyMember(game.mPartyIds[0], 0, true);
+        characters->AddPartyMember(game.mPartyIds[1], 1, true);
+        characters->AddPartyMember(game.mPartyIds[2], 2, true);
         if (previous != MenuManager::GetInstance()->mTownIcons && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
             static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ReloadIcons();
         }
@@ -915,12 +915,12 @@ void cField::ChangeMap() {
         SetFieldPosition(field, position);
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02155bf0();
         field->RestoreParty();
-        characters->func_020559a4(0);
-        characters->func_020559a4(1);
-        characters->func_020559a4(2);
-        characters->func_02054b28(game.mPartyIds[0], 0, true);
-        characters->func_02054b28(game.mPartyIds[1], 1, true);
-        characters->func_02054b28(game.mPartyIds[2], 2, true);
+        characters->StorePartyMember(0);
+        characters->StorePartyMember(1);
+        characters->StorePartyMember(2);
+        characters->AddPartyMember(game.mPartyIds[0], 0, true);
+        characters->AddPartyMember(game.mPartyIds[1], 1, true);
+        characters->AddPartyMember(game.mPartyIds[2], 2, true);
     }
     {
         cVecFx32 position(GetFieldPosition(field));
@@ -929,15 +929,15 @@ void cField::ChangeMap() {
             cAction *character = static_cast<cAction *>(characters->GetCharacter(i));
             if (character) {
                 character->SetPosition(position);
-                int type = character->GetAppearance().mUnk_00;
+                int type = character->GetAppearance().mUnitId;
                 if (type >= 1 && type <= 15) {
-                    character->func_020a8db4(leader);
+                    character->PlaceBehind(leader);
                 }
                 if (Multiplayer::IsActive()) {
-                    if (character->mStats.mSettings.mBits.mUnk_02) {
-                        character->func_0204ccd0(1, true);
+                    if (character->mStats.mSettings.mBits.mDead) {
+                        character->Revive(1, true);
                     } else {
-                        character->vfunc_74();
+                        character->Stand();
                     }
                 }
                 leader = i;

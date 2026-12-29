@@ -401,7 +401,7 @@ public:
     }
 
     BOOL IsDead(cCharacter *character) {
-        return character->mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+        return character->mStats.mSettings.mBits.mDead ? TRUE : FALSE;
     }
 };
 
@@ -3358,7 +3358,7 @@ void cMainHave::CheckTargets(ItemType type, u32 id) {
             } else if ((u32) type >= ITEM_KNIFE && (u32) type <= ITEM_ACCESSORY) {
                 enabled = Preview::CanEquip(i, type, id);
                 if (enabled && Preview::ChooseSlot(i, type) == SLOT_LEFT_HAND) {
-                    Equipment item = *Inventory::GetInstance()->GetEquippedData(character->GetAppearance().mUnk_00, 0);
+                    Equipment item = *Inventory::GetInstance()->GetEquippedData(character->GetAppearance().mUnitId, 0);
                     if (item.mType == ITEM_2H_SWORD || item.mType == ITEM_2H_SPEAR || item.mType == ITEM_2H_AX ||
                         item.mType == ITEM_KATAR || (item.mType == ITEM_BOW && type != ITEM_ARROW)) {
                         mTargetState[i]                                   = 3;
@@ -3393,9 +3393,9 @@ void cMainHave::UpdateCharacters() {
             character->SetAlpha(31);
             character->Restart();
             if (mTargetState[i] == 1) {
-                character->func_0204be30(0, FX32_ONE);
+                character->PlayMotion(0, FX32_ONE);
             } else if (mTargetState[i] == 2 || mTargetState[i] == 3) {
-                character->func_0204be30(1, FX32_ONE);
+                character->PlayMotion(1, FX32_ONE);
             }
         }
     }
@@ -3532,7 +3532,7 @@ void cMainHave::ChooseCharacter() {
     MenuManager *menu = MenuManager::GetInstance();
     mMember           = menu->GetCharacterSlot();
     if (mTargetState[mMember] == 1 || mTargetState[mMember] == 5) {
-        CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(mMember)->GetAppearance().mUnk_00;
+        CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(mMember)->GetAppearance().mUnitId;
         if (mType == ITEM_2H_SWORD || mType == ITEM_2H_SPEAR || mType == ITEM_2H_AX || mType == ITEM_BOW ||
             mType == ITEM_KATAR) {
             ItemType right = ITEM_CONSUMPTION, left = ITEM_CONSUMPTION;
@@ -3575,12 +3575,12 @@ void cMainHave::Equip() {
     clearLeft                        = false;
     cCharacter *character            = data_020ddb08->GetCharacter(mMember);
     cCharacter *preview              = data_020ddb08->GetCharacter(mMember + 29);
-    CharacterAppearance::UnitId unit = character->GetAppearance().mUnk_00;
+    CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
     EquipSlot slot                   = Preview::ChooseSlot(mMember, mType);
     Equipment old                    = *Inventory::GetInstance()->GetEquippedData(unit, 0);
     {
         bool arrow;
-        if (character->IsType4()) {
+        if (character->UsesBow()) {
             arrow = true;
         } else {
             arrow = false;
@@ -3620,21 +3620,21 @@ void cMainHave::Equip() {
             Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &left, &leftId);
             gJobData.SetWeaponAppearance(appearance.mJob, left, leftId, right, &appearance);
             character->SetAppearance(appearance);
-            character->LoadParts(appearance.mUnk_10, 4);
-            character->LoadParts(appearance.mUnk_14, 3);
+            character->LoadParts(appearance.mWeapon, 4);
+            character->LoadParts(appearance.mShield, 3);
             break;
         }
         case SLOT_HELMET: {
             CharacterAppearance appearance = character->GetAppearance();
-            appearance.mUnk_18             = 65535;
+            appearance.mHeadgear           = 65535;
             ItemType type;
             s32 id;
             if (Inventory::GetInstance()->GetEquippedItem(unit, SLOT_HELMET, &type, &id)) {
-                appearance.mUnk_18 = gJobData.func_02084e90(id);
+                appearance.mHeadgear = gJobData.GetHeadgear(id);
             }
-            character->LoadParts(appearance.mUnk_18, 2);
+            character->LoadParts(appearance.mHeadgear, 2);
             character->Restart();
-            preview->LoadParts(appearance.mUnk_18, 2);
+            preview->LoadParts(appearance.mHeadgear, 2);
             preview->Restart();
             break;
         }
@@ -3644,7 +3644,7 @@ void cMainHave::Equip() {
     character->mStats.mConditions.RefreshStats();
     menu->func_02061f24(true);
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-    data_020ddb08->func_020559c8(mMember);
+    data_020ddb08->SaveUnit(mMember);
     menu->mEquipped  = true;
     menu->mEquipSlot = slot;
     EquipmentSet current;
@@ -3713,14 +3713,14 @@ void cMainHave::PreviewEquipment() {
     inv->GetEquipment(mCarried, index, &type, NULL);
     slot                             = Preview::ChooseSlot(member, type);
     cCharacter *character            = data_020ddb08->GetCharacter(member);
-    CharacterAppearance::UnitId unit = character->GetAppearance().mUnk_00;
+    CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
     EquipmentSet current;
     for (s32 i = 0; i < 8; i++) {
         current.mItems[i] = *Inventory::GetInstance()->GetEquippedData(unit, i);
     }
 
     bool arrow;
-    if (character->IsType4()) {
+    if (character->UsesBow()) {
         arrow = true;
     } else {
         arrow = false;

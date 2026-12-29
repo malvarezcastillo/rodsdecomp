@@ -249,9 +249,9 @@ bool Network::SendAppearance(u16 sender, CharacterAppearance appearance, s32 job
     if (GetFreeWords() >= 21) {
         WriteWord(0, MakeHeader(sender, 3));
         WriteWord(1, appearance.mJob);
-        WriteWord(2, appearance.mUnk_08);
-        WriteWord(3, appearance.mUnk_0C);
-        WriteWord(4, appearance.mUnk_18);
+        WriteWord(2, appearance.mHead);
+        WriteWord(3, appearance.mPalette);
+        WriteWord(4, appearance.mHeadgear);
         WriteWord(5, job);
         WriteWord(6, option);
         WriteString(7, name, 27);
@@ -270,14 +270,14 @@ bool Network::ReadAppearance(u32 offset, u16 id, CharacterAppearance *appearance
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 3) {
-        appearance->mUnk_00 = static_cast<CharacterAppearance::UnitId>(id + CharacterAppearance::NETWORK_UNIT_BASE);
-        appearance->mJob    = (data + offset)[1];
-        appearance->mUnk_08 = (data + offset)[2];
-        appearance->mUnk_0C = (data + offset)[3];
-        appearance->mUnk_18 = (data + offset)[4];
-        appearance->mUnk_1C = 0;
-        appearance->mUnk_20 = 0;
-        result              = true;
+        appearance->mUnitId   = static_cast<CharacterAppearance::UnitId>(id + CharacterAppearance::NETWORK_UNIT_BASE);
+        appearance->mJob      = (data + offset)[1];
+        appearance->mHead     = (data + offset)[2];
+        appearance->mPalette  = (data + offset)[3];
+        appearance->mHeadgear = (data + offset)[4];
+        appearance->mSize     = 0;
+        appearance->mKind     = 0;
+        result                = true;
     }
     return result;
 }

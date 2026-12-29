@@ -111,9 +111,9 @@ void cMainGuildDone::vfunc_08() {
             cGuildManager::GetInstance();
             job = appearance.mJob % 17;
             memset(&mods, 0, sizeof(mods));
-            cChrParam::GetInstance()->func_0205cffc(&mods, job, stats.mJobLevel);
-            cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, NULL, job, ITEM_TYPE_COUNT, ITEM_TYPE_COUNT,
-                                                    appearance.mUnk_20 == 4, false);
+            cChrParam::GetInstance()->SetJobBonuses(&mods, job, stats.mJobLevel);
+            cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, ITEM_TYPE_COUNT, ITEM_TYPE_COUNT,
+                                                appearance.mKind == 4, false);
 
             mMaxHp     = stats.mMaxHp;
             mMaxSp     = stats.mMaxSp;
@@ -123,16 +123,16 @@ void cMainGuildDone::vfunc_08() {
             break;
         }
         case 38: {
-            data_020ddb08->func_020559a4(0);
-            data_020ddb08->func_020559a4(1);
-            data_020ddb08->func_020559a4(2);
+            data_020ddb08->StorePartyMember(0);
+            data_020ddb08->StorePartyMember(1);
+            data_020ddb08->StorePartyMember(2);
             u8 slot     = MenuManager::GetInstance()->GetCharacterSlot();
             cUnit unit  = *data_020ddb30->GetUnit(slot);
             s32 current = unit.mAppearance.mJob % 17;
-            data_020ddb08->JobChange(unit.mAppearance.mUnk_00, current + 7);
-            data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[0], 0, true);
-            data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[1], 1, true);
-            data_020ddb08->func_02054b28(data_020ddb30->mPartyIds[2], 2, true);
+            data_020ddb08->JobChange(unit.mAppearance.mUnitId, current + 7);
+            data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[0], 0, true);
+            data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[1], 1, true);
+            data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[2], 2, true);
         }
     // Fall through to the updated unit's stats.
         case 19: {
@@ -151,13 +151,13 @@ void cMainGuildDone::vfunc_08() {
             Inventory *inv    = Inventory::GetInstance();
             inv->func_02094860(menu->GetCharacterSlot(), NULL);
             cChrParam *params = cChrParam::GetInstance();
-            params->func_0205cffc(&mods, job, stats.mJobLevel);
+            params->SetJobBonuses(&mods, job, stats.mJobLevel);
             menu   = MenuManager::GetInstance();
             params = cChrParam::GetInstance();
-            params->func_0205d328(&mods, menu->GetCharacterSlot(), 0);
+            params->AddEquipmentBonuses(&mods, menu->GetCharacterSlot(), 0);
             menu   = MenuManager::GetInstance();
             params = cChrParam::GetInstance();
-            params->func_0205d954(&rates, menu->GetCharacterSlot(), 0);
+            params->AddEquipmentRates(&rates, menu->GetCharacterSlot(), 0);
 
             menu = MenuManager::GetInstance();
             inv  = Inventory::GetInstance();
@@ -165,7 +165,7 @@ void cMainGuildDone::vfunc_08() {
             menu = MenuManager::GetInstance();
             inv  = Inventory::GetInstance();
             inv->GetEquippedItem(menu->GetCharacterSlot(), SLOT_RIGHT_HAND, &right, NULL);
-            cChrParam::GetInstance()->func_0205ccdc(&stats, &mods, &rates, job, left, right, appearance.mUnk_20 == 4, false);
+            cChrParam::GetInstance()->CalcStats(&stats, &mods, &rates, job, left, right, appearance.mKind == 4, false);
             slot = MenuManager::GetInstance()->GetCharacterSlot();
             mMessage.Format(data_020ddb30->GetUnit(slot)->mName);
             slot                  = MenuManager::GetInstance()->GetCharacterSlot();
@@ -195,8 +195,8 @@ void cMainGuildDone::vfunc_08() {
                 MenuManager *menu = MenuManager::GetInstance();
                 menu->CalculateSavedStats(mSave, &saved, &bonuses);
                 memcpy(&mUnit, mSave->GetUnit(0), sizeof(cUnit));
-                mUnit.mStats  = saved;
-                mUnit.mUnk_84 = bonuses;
+                mUnit.mStats   = saved;
+                mUnit.mBonuses = bonuses;
             }
             const UnitStats *base = &mUnit.mStats;
             stats                 = *base;
@@ -629,14 +629,14 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                     MenuManager *menu = MenuManager::GetInstance();
                     menu->CalculateSavedStats(mSave, &stats, &bonuses);
                     memcpy(&mUnit, mSave->GetUnit(0), sizeof(cUnit));
-                    mUnit.mStats  = stats;
-                    mUnit.mUnk_84 = bonuses;
-                    mMaxHp        = stats.mMaxHp;
-                    mMaxSp        = stats.mMaxSp;
-                    mBaseLevel    = stats.mBaseLevel;
-                    mJobLevel     = stats.mJobLevel;
-                    s32 minutes   = mSave->mFrameCount / 3600;
-                    s32 hours     = minutes / 60;
+                    mUnit.mStats   = stats;
+                    mUnit.mBonuses = bonuses;
+                    mMaxHp         = stats.mMaxHp;
+                    mMaxSp         = stats.mMaxSp;
+                    mBaseLevel     = stats.mBaseLevel;
+                    mJobLevel      = stats.mJobLevel;
+                    s32 minutes    = mSave->mFrameCount / 3600;
+                    s32 hours      = minutes / 60;
                     minutes %= 60;
                     if (hours > 999) {
                         hours   = 999;
@@ -966,9 +966,9 @@ void cMainGuildDone::LoadFaces(bool deferred) {
             default:
                 return;
         }
-        u8 gender = appearance.mUnk_08 / 23;
-        u8 face   = appearance.mUnk_08 % 23;
-        u8 color  = appearance.mUnk_0C % 8 + gender * 8;
+        u8 gender = appearance.mHead / 23;
+        u8 face   = appearance.mHead % 23;
+        u8 color  = appearance.mPalette % 8 + gender * 8;
         u16 id    = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);

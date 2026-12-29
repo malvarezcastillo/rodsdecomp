@@ -1197,7 +1197,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         *sp = 0;
     }
     if (show && type != 9) {
-        s16 variant = character->GetAppearance().mUnk_20 == 1 ? 1 : 0;
+        s16 variant = character->GetAppearance().mKind == 1 ? 1 : 0;
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
         params.Init();
@@ -1208,7 +1208,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         manager->AttachEffect(&params, slot, offset, false);
     }
     cCondition *conditions = &character->mStats.mConditions;
-    BOOL alive             = character->mStats.mSettings.mBits.mUnk_02 ? 0 : 1;
+    BOOL alive             = character->mStats.mSettings.mBits.mDead ? 0 : 1;
     bool dead              = alive == 0;
     if (dead == true || conditions->IsActive(8) || conditions->IsActive(7)) {
         usable = false;
@@ -1227,7 +1227,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     amount += amount * bonus / 100;
                     character->mStats.AddHp(amount);
                     if (show) {
-                        character->func_0204f040(amount, 2, 0);
+                        character->AddDamageNumber(amount, 2, 0);
                     }
                     if (hp) {
                         *hp = amount;
@@ -1242,7 +1242,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     u16 amount = RecoveryAmount(rate, id);
                     character->mStats.AddSp(amount);
                     if (show) {
-                        character->func_0204f040(amount, 3, 0);
+                        character->AddDamageNumber(amount, 3, 0);
                     }
                     if (sp) {
                         *sp = amount;
@@ -1325,14 +1325,14 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             }
             break;
         case 6:
-            if (character->GetAppearance().mUnk_20 == 0) {
+            if (character->GetAppearance().mKind == 0) {
                 if (dead == true) {
                     if (!checkOnly) {
-                        character->func_0204ccd0(1, true);
+                        character->Revive(1, true);
                     }
                     result = true;
                 }
-            } else if (character->GetAppearance().mUnk_20 == 1) {
+            } else if (character->GetAppearance().mKind == 1) {
                 result = true;
             }
             break;

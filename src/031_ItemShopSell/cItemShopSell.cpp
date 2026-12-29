@@ -1011,7 +1011,7 @@ namespace ItemShopSell {
         cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
         index                 = menu->mItemId;
         for (i = 0; i < 8; ++i) {
-            s32 unit      = character->GetAppearance().mUnk_00;
+            s32 unit      = character->GetAppearance().mUnitId;
             set.mItems[i] = *Inventory::GetInstance()->GetEquippedData(unit, i);
         }
         bool canEquip = false;

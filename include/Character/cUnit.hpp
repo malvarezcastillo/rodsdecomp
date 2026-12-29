@@ -29,39 +29,39 @@ struct UnitStats {
     /* 26 */ u16 mAgi;
     /* 28 */ u16 mDex;
     /* 2A */ u16 mLuk;
-    /* 2C */ u16 mUnk_2C;
-    /* 2E */ u16 mUnk_2E;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ u16 mUnk_34;
-    /* 36 */ u16 mUnk_36;
-    /* 38 */ u16 mUnk_38;
-    /* 3A */ u16 mUnk_3A;
-    /* 3C */ u16 mUnk_3C;
-    /* 3E */ u16 mUnk_3E;
-    /* 40 */ u16 mUnk_40;
+    /* 2C */ u16 mMinAttack;
+    /* 2E */ u16 mMaxAttack;
+    /* 30 */ u16 mDefense;
+    /* 32 */ u16 mMinMagicAttack;
+    /* 34 */ u16 mMaxMagicAttack;
+    /* 36 */ u16 mMagicDefense;
+    /* 38 */ u16 mHit;
+    /* 3A */ u16 mFlee;
+    /* 3C */ u16 mPerfectDodge;
+    /* 3E */ u16 mCritical;
+    /* 40 */ u16 mAttackSpeed;
     /* 44 */
 };
 
 struct StatModifiers {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ s16 mUnk_04;
+    /* 00 */ s16 mMaxHp;
+    /* 02 */ s16 mMaxSp;
+    /* 04 */ s16 mStr;
     /* 06 */ s16 mAgi;
     /* 08 */ s16 mVit;
     /* 0A */ s16 mInt;
     /* 0C */ s16 mDex;
     /* 0E */ s16 mLuk;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ s16 mUnk_18;
-    /* 1A */ s16 mUnk_1A;
-    /* 1C */ s16 mUnk_1C;
-    /* 1E */ s16 mUnk_1E;
-    /* 20 */ s16 mUnk_20;
-    /* 22 */ s16 mUnk_22;
+    /* 10 */ s16 mAttack;
+    /* 12 */ s16 mDefense;
+    /* 14 */ s16 mMagicAttack;
+    /* 16 */ s16 mMaxMagicAttack;
+    /* 18 */ s16 mMagicDefense;
+    /* 1A */ s16 mHit;
+    /* 1C */ s16 mFlee;
+    /* 1E */ s16 mPerfectDodge;
+    /* 20 */ s16 mCritical;
+    /* 22 */ s16 mAttackSpeed;
     /* 24 */
 };
 
@@ -77,17 +77,17 @@ struct UnitSettings {
     };
 
     /* 00 */ Element mElement;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0C */ u16 mUnk_0C[4];
+    /* 04 */ s32 mRace;
+    /* 08 */ s32 mCelestialType;
+    /* 0C */ u16 mPhysicalRates[4];
     /* 14 */ union {
         u16 mUnk_14[10];
         ElementRates mElementRates;
     };
-    /* 28 */ u8 mUnk_28;
+    /* 28 */ u8 mEnemyFlags;
     /* 2A */ u16 mTrust;
-    /* 2C */ u16 mUnk_2C;
-    /* 2E */ u16 mUnk_2E;
+    /* 2C */ u16 mRebirthCount;
+    /* 2E */ u16 mInitialStatusPoints;
     /* 30 */ u8 mGrowthIndex;
     /* 34 */ s32 mUnk_34;
     /* 38 */ union {
@@ -95,8 +95,8 @@ struct UnitSettings {
         struct {
             u16 mUnk_00 : 1;
             u16 mUnk_01 : 1;
-            u16 mUnk_02 : 1;
-            u16 mUnk_03 : 1;
+            u16 mDead : 1;
+            u16 mAnalyzed : 1;
         } mBits;
     };
     /* 3C */
@@ -107,11 +107,11 @@ public:
     /* 00 (vtable) */
     /* 04 */ UnitSettings mSettings;
     /* 40 */ UnitStats mStats;
-    /* 84 */ StatModifiers mUnk_84;
+    /* 84 */ StatModifiers mBonuses;
     /* A8 */ Ability mAbilities[26];
     /* 1E0 */ CharacterAppearance mAppearance;
-    /* 208 */ s32 mUnk_208;
-    /* 20C */ s32 mUnk_20C;
+    /* 208 */ s32 mPerson;
+    /* 20C */ s32 mTactics;
     /* 210 */ u32 mFlags;
     /* 214 */ u8 mAbilityCount;
     /* 215 */ char mName[32];

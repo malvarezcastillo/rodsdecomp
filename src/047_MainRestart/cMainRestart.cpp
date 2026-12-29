@@ -215,9 +215,9 @@ void cMainRestart::vfunc_08() {
         StatModifiers modifiers;
         menu->CalculateSavedStats(mSaveData, &stats, &modifiers);
         memcpy((void *) unit, mSaveData->mUnits[0], sizeof(cUnit));
-        unit->mStats  = stats;
-        unit->mUnk_84 = modifiers;
-        data_020ddb08->func_02054b28(0, 0, false);
+        unit->mStats   = stats;
+        unit->mBonuses = modifiers;
+        data_020ddb08->AddPartyMember(0, 0, false);
         MenuManager::GetInstance()->func_020626d0(&stats, &modifiers);
         mFrameCount = mSaveData->mFrameCount;
     }
@@ -586,9 +586,9 @@ void cMainRestart::LoadFaces() {
         }
         char path[512]                 = {};
         CharacterAppearance appearance = mSaveData->GetUnit(unit)->mAppearance;
-        u8 gender                      = appearance.mUnk_08 / 23;
-        u8 face                        = appearance.mUnk_08 % 23;
-        u8 color                       = appearance.mUnk_0C % 8 + gender * 8;
+        u8 gender                      = appearance.mHead / 23;
+        u8 face                        = appearance.mHead % 23;
+        u8 color                       = appearance.mPalette % 8 + gender * 8;
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);

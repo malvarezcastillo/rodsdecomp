@@ -814,7 +814,7 @@ namespace WeaponShop {
         s32 member            = menu->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
         for (i = 0; i < 8; ++i) {
-            s32 id        = character->GetAppearance().mUnk_00;
+            s32 id        = character->GetAppearance().mUnitId;
             set.mItems[i] = *Inventory::GetInstance()->GetEquippedData(id, i);
         }
         bool canEquip = false;
@@ -1189,9 +1189,9 @@ namespace WeaponShop {
                 continue;
             }
             CharacterAppearance appearance = character->GetAppearance();
-            u8 gender                      = appearance.mUnk_08 / 23;
-            u8 face                        = appearance.mUnk_08 % 23;
-            u8 palette                     = appearance.mUnk_0C % 8;
+            u8 gender                      = appearance.mHead / 23;
+            u8 face                        = appearance.mHead % 23;
+            u8 palette                     = appearance.mPalette % 8;
             u16 file                       = face + (0x1600 + gender * 128);
             FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
             sprintf(path, "sis%4x_%d_%c.NCGR", file, face + 1, gender == 0 ? 'm' : 'f');

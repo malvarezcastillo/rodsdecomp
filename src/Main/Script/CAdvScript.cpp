@@ -537,7 +537,7 @@ void CAdvScript::Start(const char *file) {
     for (s32 i = 0; i < 3; i++) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character) {
-            character->vfunc_74();
+            character->Stand();
         }
         s32 map = data_020ddb30->mMapType;
         if ((map < 67 || map > 69) && map != 74) {
@@ -547,7 +547,7 @@ void CAdvScript::Start(const char *file) {
     for (s32 i = 0; i < 13; i++) {
         cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(i));
         if (character) {
-            character->func_0204fce4();
+            character->ClearDamageNumbers();
         }
     }
     SkillManager::GetInstance()->func_020998b4();
@@ -852,7 +852,7 @@ int Lua_DispExtraCharacter(lua_State *state) {
         if (character) {
             if (show) {
                 character->ClearFlag(1);
-                if (!(character->mStats.mSettings.mUnk_28 & 0x20)) {
+                if (!(character->mStats.mSettings.mEnemyFlags & 0x20)) {
                     character->ClearFlag(2);
                 }
             } else {
@@ -920,7 +920,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             game->mFlags->Clear(91);
         } else {
             cMap::CreateMultiDungeon();
-            data_020ddb08->func_02055400();
+            data_020ddb08->CreateLocalParty();
             ChangeDungeonMap(game, field);
         }
     } else {
@@ -928,7 +928,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
         field->ResetOffset();
         game->mCamera.mUnit = LocalId();
         game->mCamera.mMode = 0;
-        data_020ddb08->func_0205540c(1);
+        data_020ddb08->CreateNetworkParty(1);
         ChangeDungeonMap(game, field);
     }
     return lua.Yield();
@@ -1004,11 +1004,11 @@ int Lua_MultiStart(lua_State *state) {
             MenuManager::GetInstance()->func_02061914(50, 7);
             break;
         case 4:
-            data_020ddb08->func_020559c8(0);
-            data_020ddb08->func_02054e58(0);
-            data_020ddb08->func_02055070(0);
+            data_020ddb08->SaveUnit(0);
+            data_020ddb08->CreateNetworkUnit(0);
+            data_020ddb08->CopyLeaderAbilities(0);
             game->CopyPartyIds();
-            data_020ddb08->func_02055400();
+            data_020ddb08->CreateLocalParty();
             game->mFloor = 0;
             MenuManager::GetInstance()->func_02061914(46, 7);
             break;
@@ -1017,9 +1017,9 @@ int Lua_MultiStart(lua_State *state) {
             Multiplayer::GetInstance();
             for (s32 i = 0; i < 3; i++) {
                 cCharacter *character = manager->GetCharacter(i);
-                if (character && character->mStats.mSettings.mBits.mUnk_02) {
-                    character->mStats.func_02095aa8(true);
-                    character->func_0204ccd0(character->mStats.GetMaxHp(), true);
+                if (character && character->mStats.mSettings.mBits.mDead) {
+                    character->mStats.SetDead(true);
+                    character->Revive(character->mStats.GetMaxHp(), true);
                 }
             }
             MenuManager::GetInstance()->func_02061914(59, 7);
@@ -1044,7 +1044,7 @@ int Lua_ExitChatMultiDungeon(lua_State *state) {
     LuaScript lua(state);
     data_020ddb30->mFloor = 0;
     s32 id                = LocalId();
-    data_020ddb08->func_020558bc(id);
+    data_020ddb08->RestoreParty(id);
     MenuManager::GetInstance()->func_02061738();
     Multiplayer::GetInstance()->DisconnectWifi();
     MenuManager::GetInstance()->mFieldTextId = 18;
@@ -1160,28 +1160,28 @@ int Lua_LoadUnit(lua_State *state) {
         slot    = data_020ddb08->LoadUnit(type, id, arg, NULL);
     } else if (count == 4) {
         CharacterAppearance appearance;
-        appearance.mUnk_00 = static_cast<CharacterAppearance::UnitId>(lua.GetInt(1));
-        appearance.mJob    = lua.GetInt(2);
-        appearance.mUnk_08 = lua.GetInt(3);
-        appearance.mUnk_0C = lua.GetInt(4);
-        appearance.mUnk_10 = 0xFFFF;
-        appearance.mUnk_18 = 0xFFFF;
-        appearance.mUnk_14 = 0xFFFF;
-        appearance.mUnk_1C = 1;
-        appearance.mUnk_24 = 0;
-        slot               = data_020ddb08->LoadUnit(type, id, 2, &appearance);
+        appearance.mUnitId     = static_cast<CharacterAppearance::UnitId>(lua.GetInt(1));
+        appearance.mJob        = lua.GetInt(2);
+        appearance.mHead       = lua.GetInt(3);
+        appearance.mPalette    = lua.GetInt(4);
+        appearance.mWeapon     = 0xFFFF;
+        appearance.mHeadgear   = 0xFFFF;
+        appearance.mShield     = 0xFFFF;
+        appearance.mSize       = 1;
+        appearance.mWeaponType = 0;
+        slot                   = data_020ddb08->LoadUnit(type, id, 2, &appearance);
     } else {
         CharacterAppearance appearance;
-        appearance.mJob    = lua.GetInt(2);
-        appearance.mUnk_08 = lua.GetInt(3);
-        appearance.mUnk_0C = lua.GetInt(4);
-        s32 arg            = lua.GetInt(5);
-        appearance.mUnk_10 = 0xFFFF;
-        appearance.mUnk_18 = 0xFFFF;
-        appearance.mUnk_14 = 0xFFFF;
-        appearance.mUnk_1C = 1;
-        appearance.mUnk_24 = 0;
-        slot               = data_020ddb08->LoadUnit(type, id, arg, &appearance);
+        appearance.mJob        = lua.GetInt(2);
+        appearance.mHead       = lua.GetInt(3);
+        appearance.mPalette    = lua.GetInt(4);
+        s32 arg                = lua.GetInt(5);
+        appearance.mWeapon     = 0xFFFF;
+        appearance.mHeadgear   = 0xFFFF;
+        appearance.mShield     = 0xFFFF;
+        appearance.mSize       = 1;
+        appearance.mWeaponType = 0;
+        slot                   = data_020ddb08->LoadUnit(type, id, arg, &appearance);
     }
     lua.PushInt(slot);
     return 1;
@@ -1205,7 +1205,7 @@ int Lua_SearchUnitID(lua_State *state) {
             cCharacter *character = manager->GetCharacter(i);
             if (character) {
                 CharacterAppearance appearance = character->GetAppearance();
-                if (appearance.mUnk_00 == type) {
+                if (appearance.mUnitId == type) {
                     slot = i;
                     break;
                 }
@@ -1222,7 +1222,7 @@ int Lua_SearchUnitID(lua_State *state) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character) {
             CharacterAppearance appearance = character->GetAppearance();
-            if (appearance.mUnk_00 == type && appearance.mJob == job) {
+            if (appearance.mUnitId == type && appearance.mJob == job) {
                 lua.PushInt(i);
                 if (++found >= limit) {
                     break;
@@ -1241,7 +1241,7 @@ int Lua_SetUnitDisp(lua_State *state) {
     s32 slot                                         = lua.GetInt(1);
     bool enabled                                     = lua.GetBool(2);
     data_020ddb08->GetCharacter(slot)->mBits.mHidden = !enabled;
-    if (enabled == true || !(data_020ddb08->GetCharacter(slot)->mStats.mSettings.mUnk_28 & 0x20)) {
+    if (enabled == true || !(data_020ddb08->GetCharacter(slot)->mStats.mSettings.mEnemyFlags & 0x20)) {
         data_020ddb08->GetCharacter(slot)->mBits.mShadowHidden = !enabled;
     }
     return 0;
@@ -1252,7 +1252,7 @@ int Lua_SetUnitShadowDisp(lua_State *state) {
     s32 slot              = lua.GetInt(1);
     bool enabled          = lua.GetBool(2);
     cCharacter *character = data_020ddb08->GetCharacter(slot);
-    if (enabled == true || !(character->mStats.mSettings.mUnk_28 & 0x20)) {
+    if (enabled == true || !(character->mStats.mSettings.mEnemyFlags & 0x20)) {
         data_020ddb08->GetCharacter(slot)->mBits.mShadowHidden = !enabled;
     }
     return 0;
@@ -1260,10 +1260,10 @@ int Lua_SetUnitShadowDisp(lua_State *state) {
 
 int Lua_SetUnitFloor(lua_State *state) {
     LuaScript lua(state);
-    s32 slot                                         = lua.GetInt(1);
-    bool enabled                                     = lua.GetBool(2);
-    data_020ddb08->GetCharacter(slot)->mBits.mUnk_05 = !enabled;
-    data_020ddb08->GetCharacter(slot)->mBits.mUnk_06 = !enabled;
+    s32 slot                                            = lua.GetInt(1);
+    bool enabled                                        = lua.GetBool(2);
+    data_020ddb08->GetCharacter(slot)->mBits.mUnk_05    = !enabled;
+    data_020ddb08->GetCharacter(slot)->mBits.mNoGravity = !enabled;
     return 0;
 }
 
@@ -1377,7 +1377,7 @@ int Lua_MoveUnit(lua_State *state) {
     }
     cCharacter *character      = data_020ddb08->GetCharacter(slot);
     character->mEventMoveState = 1;
-    if (character->GetAppearance().mUnk_20 == 1) {
+    if (character->GetAppearance().mKind == 1) {
         character->mUnk_3AC = 0;
         static_cast<cAction *>(character)->Move(pos, FX32_CONST(10), false, true, false);
     } else {
@@ -1407,16 +1407,16 @@ int Lua_StartEmotion(lua_State *state) {
     s32 count = lua.GetCount();
     if (count == 2) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), 0, 0, 0, 0, 1);
+            ->StartEmotion(lua.GetInt(2), 0, 0, 0, 0, 1);
     } else if (count == 3) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), 0, lua.GetFixed(3) / 256, 0, 0, 1);
+            ->StartEmotion(lua.GetInt(2), 0, lua.GetFixed(3) / 256, 0, 0, 1);
     } else if (count == 4) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), 0, lua.GetFixed(3) / 256, 0, lua.GetBool(4), 1);
+            ->StartEmotion(lua.GetInt(2), 0, lua.GetFixed(3) / 256, 0, lua.GetBool(4), 1);
     } else {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), 0, lua.GetFixed(3) / 256, lua.GetFixed(5) / 256, lua.GetBool(4), 1);
+            ->StartEmotion(lua.GetInt(2), 0, lua.GetFixed(3) / 256, lua.GetFixed(5) / 256, lua.GetBool(4), 1);
     }
     return 0;
 }
@@ -1426,24 +1426,24 @@ int Lua_StartAutoEmotion(lua_State *state) {
     s32 count = lua.GetCount();
     if (count == 3) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), lua.GetFixed(3) * 60, 0, 0, 0, 1);
+            ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, 0, 0, 0, 1);
     } else if (count == 4) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, 0, 0, 1);
+            ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, 0, 0, 1);
     } else if (count == 5) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, 0, lua.GetBool(5), 1);
+            ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, 0, lua.GetBool(5), 1);
     } else {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
-            ->func_0204f8c0(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, lua.GetFixed(6) / 256, lua.GetBool(5),
-                            1);
+            ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, lua.GetFixed(6) / 256, lua.GetBool(5),
+                           1);
     }
     return 0;
 }
 
 int Lua_EndEmotion(lua_State *state) {
     LuaScript lua(state);
-    static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))->func_0204fab8();
+    static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))->EndEmotion();
     return 0;
 }
 
@@ -1452,15 +1452,15 @@ int Lua_SetUnitMotion(lua_State *state) {
     const s32 motions[]   = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
     s32 motion            = motions[lua.GetInt(2)];
     cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
-    if (character->GetAppearance().mUnk_20 == 2 && character->GetAppearance().mJob == 58 && motion == 14) {
+    if (character->GetAppearance().mKind == 2 && character->GetAppearance().mJob == 58 && motion == 14) {
         data_020ddbd8->PlaySound(44, -1);
     }
-    if (character->GetAppearance().mUnk_20 == 3 || character->GetAppearance().mUnk_20 == 0) {
-        if (character->GetAppearance().mUnk_10 == 0xFFFF) {
+    if (character->GetAppearance().mKind == 3 || character->GetAppearance().mKind == 0) {
+        if (character->GetAppearance().mWeapon == 0xFFFF) {
             if (motion == 4) {
                 motion = 3;
             }
-        } else if (!character->func_0204bee4(motion, 4)) {
+        } else if (!character->IsMotionLoaded(motion, 4)) {
             if (motion == 3) {
                 motion = 4;
             } else if (motion == 4) {
@@ -1469,7 +1469,7 @@ int Lua_SetUnitMotion(lua_State *state) {
         }
     }
     data_020ddb08->GetCharacter(lua.GetInt(1))->ClearFlag(0x4000);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->func_0204be30(motion, FX32_ONE);
+    data_020ddb08->GetCharacter(lua.GetInt(1))->PlayMotion(motion, FX32_ONE);
     data_020ddb08->GetCharacter(lua.GetInt(1))->SetFlag(0x4000);
     return 0;
 }
@@ -2094,7 +2094,7 @@ int Lua_BreakUnitEquipment(lua_State *state) {
             break;
         }
         case SLOT_HELMET:
-            appearance.mUnk_18 = 0xFFFF;
+            appearance.mHeadgear = 0xFFFF;
             break;
     }
     Inventory::GetInstance()->func_02094860(id, NULL);

@@ -193,9 +193,9 @@ void cMainInterrupt::vfunc_08() {
     if (mState != 0) {
         return;
     }
-    data_020ddb08->func_020559c8(0);
-    data_020ddb08->func_020559c8(1);
-    data_020ddb08->func_020559c8(2);
+    data_020ddb08->SaveUnit(0);
+    data_020ddb08->SaveUnit(1);
+    data_020ddb08->SaveUnit(2);
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
@@ -480,9 +480,9 @@ void cMainInterrupt::LoadFaces() {
         }
         char path[512]                 = {};
         CharacterAppearance appearance = character->mAppearance;
-        u8 gender                      = appearance.mUnk_08 / 23;
-        u8 face                        = appearance.mUnk_08 % 23;
-        u8 color                       = appearance.mUnk_0C % 8 + gender * 8;
+        u8 gender                      = appearance.mHead / 23;
+        u8 face                        = appearance.mHead % 23;
+        u8 color                       = appearance.mPalette % 8 + gender * 8;
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);

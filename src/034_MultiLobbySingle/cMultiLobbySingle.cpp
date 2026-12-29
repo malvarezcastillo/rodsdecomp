@@ -144,8 +144,8 @@ namespace MultiMenu {
                             } else {
                                 this->SetPage(5);
                             }
-                            data_020ddb08->func_020559c8(Multiplayer::GetLocalPlayerId());
-                            data_020ddb08->func_02055148(Multiplayer::GetLocalPlayerId());
+                            data_020ddb08->SaveUnit(Multiplayer::GetLocalPlayerId());
+                            data_020ddb08->CopyToLeader(Multiplayer::GetLocalPlayerId());
                         }
                         data_020ddbd8->PlaySound(0);
                     }
@@ -277,7 +277,7 @@ namespace MultiMenu {
 
     void cMultiLobbySingle::vfunc_1C() {
         if (data_020ddb30->mFlags->Test(91)) {
-            data_020ddb08->func_020558bc(0);
+            data_020ddb08->RestoreParty(0);
             MenuManager::GetInstance()->func_02061738();
         }
         this->vfunc_18();

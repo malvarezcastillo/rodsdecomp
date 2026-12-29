@@ -709,7 +709,7 @@ void cFieldDetails::DrawEquipment() {
         refine = menu->mUnk_EE5;
     } else if (menu->mEquipped) {
         CharacterAppearance appearance = characters->GetCharacter(menu->GetCharacterSlot())->mAppearance;
-        s32 unit                       = appearance.mUnk_00;
+        s32 unit                       = appearance.mUnitId;
         inventory->GetEquippedItem(unit, (EquipSlot) menu->mEquipSlot, &type, &id);
         refine = inventory->GetEquippedRefine(unit, menu->mEquipSlot);
     } else {
@@ -722,7 +722,7 @@ void cFieldDetails::DrawEquipment() {
         } else {
             cCharacter *character = characters->GetCharacter(menu->GetCharacterSlot());
             bool dual             = character->mJob == 12;
-            bool arrow            = character->IsType4();
+            bool arrow            = character->UsesBow();
             s32 index             = inventory->FindEquipment(1, menu->mEquipSlot, menu->mItemId, dual, arrow);
             inventory->GetEquipment(1, index, &type, &id);
             refine = inventory->GetRefine(1, index);
@@ -931,7 +931,7 @@ void cFieldDetails::DrawSkill() {
         case 0:
         default: {
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            tier    = data_020ddb08->GetCharacter(slot)->mAbilities.func_02085478(id);
+            tier    = data_020ddb08->GetCharacter(slot)->mAbilities.GetSkillTier(id);
             break;
         }
         case 1: {
@@ -956,13 +956,13 @@ void cFieldDetails::DrawSkill() {
             if (!found) {
                 return;
             }
-            tier = cAbilityList::func_02086030(ability->mSkillId, ability->mUses);
+            tier = cAbilityList::CalcTier(ability->mSkillId, ability->mUses);
             break;
         }
         case 2: {
             u8 slot              = MenuManager::GetInstance()->GetCharacterSlot();
             cGuildManager *guild = cGuildManager::GetInstance();
-            tier                 = guild->mRecruits[guild->mOrder[slot]].mAbilities.func_02085478(id);
+            tier                 = guild->mRecruits[guild->mOrder[slot]].mAbilities.GetSkillTier(id);
             break;
         }
     }
@@ -1016,7 +1016,7 @@ void cFieldDetails::DrawSkill() {
         sprintf(text, "%2d", SkillManager::GetInstance()->GetSpCost(id, level, tier));
         this->DrawString(mText, 32, 1, text, 108, 31, 0, 0);
     }
-    mSkill.SetMessage(gJobData.func_02085150((u8) id));
+    mSkill.SetMessage(gJobData.GetSkillMessage((u8) id));
     this->DrawMessage(mText, 32, 1, &mSkill, false, 14, 86, 110, 168, 0, 0);
     if (skills->GetSkill(id)->vfunc_14() == 11) {
         mSkill.Format(SkillInput(1));
@@ -1111,7 +1111,7 @@ void cFieldDetails::DrawShortcutSkill() {
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 44, 45, 0, 0);
     menu->SetMenuMessage(166);
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 44, 30, 0, 0);
-    mSkill.SetMessage(gJobData.func_02085158((u8) id));
+    mSkill.SetMessage(gJobData.GetSkillDetailMessage((u8) id));
     this->DrawMessage(mText, 32, 1, &mSkill, false, 20, 86, 236, 178, 0, 0);
 }
 
@@ -1244,7 +1244,7 @@ void cFieldDetails::LoadItemIcon() {
             }
             case 1:
                 if (menu->mEquipped) {
-                    unit                 = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnk_00;
+                    unit                 = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
                     EquipSlot slot       = (EquipSlot) menu->mEquipSlot;
                     Inventory *inventory = Inventory::GetInstance();
                     inventory->GetEquippedItem(unit, slot, &type, &equipmentId);
@@ -1254,7 +1254,7 @@ void cFieldDetails::LoadItemIcon() {
                     inventory->GetEquipment(mCarried, index, &type, &equipmentId);
                 } else {
                     cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
-                    bool arrow            = character->IsType4();
+                    bool arrow            = character->UsesBow();
                     s32 job               = character->mJob;
                     u16 item              = menu->mItemId;
                     s32 slot              = menu->mEquipSlot;
@@ -1659,9 +1659,9 @@ void cFieldDetails::LoadFaces() {
             continue;
         }
         CharacterAppearance appearance = character->mAppearance;
-        u8 gender                      = appearance.mUnk_08 / 23;
-        u8 color                       = appearance.mUnk_0C % 8;
-        u8 face                        = appearance.mUnk_08 % 23;
+        u8 gender                      = appearance.mHead / 23;
+        u8 color                       = appearance.mPalette % 8;
+        u8 face                        = appearance.mHead % 23;
         u16 id                         = 0x1600 + gender * 0x80 + face;
         FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');

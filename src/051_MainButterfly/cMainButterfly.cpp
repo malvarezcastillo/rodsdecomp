@@ -457,9 +457,9 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                     }
                     SkillManager::GetInstance()->func_020998b4();
                     EffectManager::GetInstance()->RemoveAllEffects();
-                    data_020ddb08->func_020559a4(0);
-                    data_020ddb08->func_020559a4(1);
-                    data_020ddb08->func_020559a4(2);
+                    data_020ddb08->StorePartyMember(0);
+                    data_020ddb08->StorePartyMember(1);
+                    data_020ddb08->StorePartyMember(2);
                     data_020ddb08->DeleteAllCharacters();
                     AttackManager::GetInstance()->Clear();
                     FieldCursor::GetInstance()->Reset();

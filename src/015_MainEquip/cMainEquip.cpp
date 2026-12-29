@@ -451,7 +451,7 @@ void cMainEquip::DrawText() {
     s32 unit;
     if (!MenuManager::GetInstance()->mCharacterSource) {
         u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-        unit      = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
+        unit      = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
     } else {
         unit = MenuManager::GetInstance()->GetCharacterSlot();
     }
@@ -573,7 +573,7 @@ void cMainEquip::DrawButtons() {
                     MenuManager::GetInstance()->GetMainOam()->DrawCell(&face->mCells, &face->mAnimations, 10 + 36 * i, 13,
                                                                        tile, palette, 0, 0, 0);
                 } else {
-                    u8 gender  = character->GetAppearance().mUnk_08 / 23;
+                    u8 gender  = character->GetAppearance().mHead / 23;
                     u16 tile   = face->mObjChars.mTileOffset;
                     u8 palette = gender ? mGrayFemale.mFirstPalette : mGrayMale.mFirstPalette;
                     MenuManager::GetInstance()->GetMainOam()->DrawCell(&face->mCells, &face->mAnimations, 10 + 36 * i, 13,
@@ -606,7 +606,7 @@ void cMainEquip::DrawButtons() {
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
         ItemType type         = ITEM_CONSUMPTION;
-        s32 unit              = character->GetAppearance().mUnk_00;
+        s32 unit              = character->GetAppearance().mUnitId;
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &type, NULL);
         for (i = 0; i < 8; i++) {
             if (slot == 6 && i >= 6 && i <= 7) {
@@ -920,9 +920,9 @@ void cMainEquip::SelectCharacter(u8 member) {
             cCharacter *character = data_020ddb08->GetCharacter(member);
             bool available        = true;
             if (slot < 8) {
-                s32 unit  = character->GetAppearance().mUnk_00;
+                s32 unit  = character->GetAppearance().mUnitId;
                 bool dual = character->mJob == 12;
-                available = this->HasEquipment(unit, slot, dual, character->IsType4());
+                available = this->HasEquipment(unit, slot, dual, character->UsesBow());
             }
             if (available) {
                 menu->mUnk_EB0 = 0;
@@ -991,7 +991,7 @@ void cMainEquip::CheckSlots() {
                 job  = data_020ddb30->GetUnit(unit)->mAppearance.mJob % 17;
             } else {
                 cCharacter *character = data_020ddb08->GetCharacter(member);
-                unit                  = character->GetAppearance().mUnk_00;
+                unit                  = character->GetAppearance().mUnitId;
                 job                   = character->mJob;
             }
             break;
@@ -1061,13 +1061,13 @@ void cMainEquip::SelectSlot(s32 slot) {
             cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
             appearance            = character->GetAppearance();
             job                   = character->mJob;
-            unit                  = appearance.mUnk_00;
+            unit                  = appearance.mUnitId;
             break;
         }
         case 1:
             appearance = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mAppearance;
             job        = appearance.mJob % 17;
-            unit       = appearance.mUnk_00;
+            unit       = appearance.mUnitId;
             break;
         default:
             data_020ddbd8->PlaySound(0);
@@ -1079,7 +1079,7 @@ void cMainEquip::SelectSlot(s32 slot) {
         s32 id;
         s32 equipped = inventory->GetEquippedItem(unit, selected, &type, &id);
         bool dual    = job == 12;
-        bool arrow   = appearance.mUnk_24 == 4;
+        bool arrow   = appearance.mWeaponType == 4;
         u8 count     = inventory->CountEquipment(1, selected, dual, arrow);
         if (count + equipped <= 0) {
             this->ShowEmpty(menu);
@@ -1110,7 +1110,7 @@ void cMainEquip::UpdateDetailsButton(s32 slot) {
     }
     s32 enabled = 0;
     u8 member   = MenuManager::GetInstance()->GetCharacterSlot();
-    s32 unit    = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
+    s32 unit    = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
     ItemType type;
     s32 id;
     if (Inventory::GetInstance()->GetEquippedItem(unit, (EquipSlot) slot, &type, &id)) {
@@ -1139,7 +1139,7 @@ void cMainEquip::UpdateDetailsButton(s32 slot) {
 void cMainEquip::CheckCardSlots() {
     u8 member                        = MenuManager::GetInstance()->GetCharacterSlot();
     cCharacter *character            = data_020ddb08->GetCharacter(member);
-    CharacterAppearance::UnitId unit = character->GetAppearance().mUnk_00;
+    CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
     s32 slot                         = MenuManager::GetInstance()->mEquipSlot;
     if (slot == 1 && character->mJob == 12) {
         ItemType type = ITEM_CONSUMPTION;
@@ -1222,7 +1222,7 @@ void cMainEquip::CompareEquipment() {
     if (slot == 8) {
         return;
     }
-    CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnk_00;
+    CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
     Equipment item;
     item = *Inventory::GetInstance()->GetEquippedData(unit, slot);
     u32 id;
@@ -1271,14 +1271,14 @@ void cMainEquip::Face::Load(s32 index) {
     }
     char path[512];
     CharacterAppearance appearance = character->GetAppearance();
-    s32 gender                     = appearance.mUnk_08 / 23;
+    s32 gender                     = appearance.mHead / 23;
     char sex                       = gender == 0 ? 'm' : 'f';
-    s32 face                       = appearance.mUnk_08 % 23;
+    s32 face                       = appearance.mHead % 23;
     s32 id                         = 0x1600 + gender * 0x80 + face;
 
     sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, sex);
     mChars.Load(path);
-    u8 color = appearance.mUnk_0C % 8 + gender * 8;
+    u8 color = appearance.mPalette % 8 + gender * 8;
     strcpy(path, data_020c4d54[color]);
     mPalette.Load(path);
     sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, sex);

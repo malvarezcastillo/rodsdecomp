@@ -64,7 +64,7 @@ cMenuTask::cMenuTask() {
         MenuManager::GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_OBJ_16_I);
     }
     for (s32 i = 0; i < 3; ++i) {
-        data_020ddb08->func_020559c8(i);
+        data_020ddb08->SaveUnit(i);
     }
     mFraction = 0;
 }
@@ -218,7 +218,7 @@ void cMenuTask::WaitVBlank(s32 arg) {
         NNS_GfdDoVramTransfer();
         GX_BeginLoadTex();
         GX_BeginLoadTexPltt();
-        data_020ddb08->func_02057260(0);
+        data_020ddb08->UploadTextures(0);
         EffectManager::GetInstance()->UploadTextures(0);
         cPartikun::UploadTextures(false);
         GX_EndLoadTex();

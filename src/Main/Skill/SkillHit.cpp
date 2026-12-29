@@ -43,11 +43,11 @@ void SkillHit::Update() {
         return;
     }
     if (!mTimer) {
-        data_020ddb08->func_02050a38(mTarget, mSource, (s16) mSkill->mIndex, 0, 0);
-        if (target->mUnk_3A4 != 3 && target->mUnk_3A4 != 4 && target->mUnk_3A4 != 6) {
-            target->func_0204be30(7, FX32_ONE);
+        data_020ddb08->HitCharacter(mTarget, mSource, (s16) mSkill->mIndex, 0, 0);
+        if (target->mMotion != 3 && target->mMotion != 4 && target->mMotion != 6) {
+            target->PlayMotion(7, FX32_ONE);
         }
-        target->mUnk_450 = 10 * FX32_ONE;
+        target->mHitCooldown = 10 * FX32_ONE;
         --mRemaining;
         mTimer = mInterval;
         if (!mRemaining) {

@@ -596,8 +596,8 @@ namespace MultiMenu {
                     data_020ddb08->AddExp(character->GetId(), mJobExp, true, true);
                 }
                 cCharacterManager *characters = data_020ddb08;
-                characters->func_020559c8(Multiplayer::GetLocalPlayerId());
-                characters->func_02055148(Multiplayer::GetLocalPlayerId());
+                characters->SaveUnit(Multiplayer::GetLocalPlayerId());
+                characters->CopyToLeader(Multiplayer::GetLocalPlayerId());
                 break;
             }
             case 3:
@@ -1296,7 +1296,7 @@ namespace MultiMenu {
             case 0:
                 data_020ddb30->mFloor = 0;
                 data_020ddb08->GetCharacter(mLocalId)->mStats.Refresh(0xFFFF, 0xFFFF);
-                data_020ddb08->func_020558bc(mLocalId);
+                data_020ddb08->RestoreParty(mLocalId);
                 MenuManager::GetInstance()->func_02061738();
                 this->SetPage(7);
                 this->ResetExchange(WAITING);

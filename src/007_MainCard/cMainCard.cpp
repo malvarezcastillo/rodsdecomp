@@ -778,7 +778,7 @@ void cMainCard::DrawDialogText() {
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
         s32 slot              = this->EquippedSlot();
-        s32 unit              = character->GetAppearance().mUnk_00;
+        s32 unit              = character->GetAppearance().mUnitId;
         Equipment item;
         item = *Inventory::GetInstance()->GetEquippedData(unit, slot);
         type = (ItemType) item.mType;
@@ -839,7 +839,7 @@ void cMainCard::DrawDialogButtons() {
 
     if (MenuManager::GetInstance()->mEquipped) {
         u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-        unit      = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
+        unit      = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
         s32 slot  = this->EquippedSlot();
         Equipment item;
         item = *Inventory::GetInstance()->GetEquippedData(unit, slot);
@@ -1608,7 +1608,7 @@ void cMainCard::ChooseEquipment() {
         s32 slots;
         if (MenuManager::GetInstance()->mEquipped) {
             u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-            u8 unit   = data_020ddb08->GetCharacter(member)->GetAppearance().mUnk_00;
+            u8 unit   = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
             s32 slot  = MenuManager::GetInstance()->mEquipSlot;
             if (MenuManager::GetInstance()->mUnk_EDD == 1) {
                 slot = 7;
@@ -1664,7 +1664,7 @@ void cMainCard::InsertCard() {
     if (MenuManager::GetInstance()->mEquipped) {
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
-        unit                  = character->GetAppearance().mUnk_00;
+        unit                  = character->GetAppearance().mUnitId;
         slot                  = MenuManager::GetInstance()->mEquipSlot;
         if (MenuManager::GetInstance()->mUnk_EDD == 1) {
             slot = 7;
@@ -1679,15 +1679,15 @@ void cMainCard::InsertCard() {
         s32 id = character->GetId();
         cChrParam *params;
         params = cChrParam::GetInstance();
-        params->func_0205cdb8(&bonuses, id, NULL, true, false, true);
+        params->CalcBonuses(&bonuses, id, NULL, true, false, true);
         id     = character->GetId();
         params = cChrParam::GetInstance();
-        params->func_0205da28(&rates, id, NULL, true);
-        bool arrow = character->IsType4();
+        params->CalcRates(&rates, id, NULL, true);
+        bool arrow = character->UsesBow();
         id         = character->GetId();
         params     = cChrParam::GetInstance();
-        params->func_0205cbd4(&base, &bonuses, &rates, id, arrow, false);
-        data_020ddb08->func_020559c8(character->GetId());
+        params->CalcCharacterStats(&base, &bonuses, &rates, id, arrow, false);
+        data_020ddb08->SaveUnit(character->GetId());
         MenuManager::GetInstance()->func_02061f24(true);
     } else {
         s32 item = this->FindEquipment();

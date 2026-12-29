@@ -121,26 +121,26 @@ cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden)
     if (character->mBits.mUnk_07) {
         return NULL;
     }
-    if (character->GetAppearance().mUnk_20 == 1 && character->mBits.mHidden) {
+    if (character->GetAppearance().mKind == 1 && character->mBits.mHidden) {
         return NULL;
     }
-    if (!includeHidden && character->GetAppearance().mUnk_20 == 0 && character->mBits.mHidden) {
+    if (!includeHidden && character->GetAppearance().mKind == 0 && character->mBits.mHidden) {
         return NULL;
     }
     int left, top, right, bottom;
     fx32 radius = character->vfunc_34();
     pos         = character->GetPosition();
     pos.x -= radius;
-    fx32 height = character->mUnk_3B8;
+    fx32 height = character->mFloatHeight;
     fx32 size   = character->vfunc_3C();
     pos.y += size + height;
     pos.z -= radius;
     NNS_G3dWorldPosToScrPos(&pos, &left, &top);
     pos = character->GetPosition();
     pos.x += radius;
-    if (character->GetAppearance().mUnk_20 == 1 &&
-        (character->GetAppearance().mUnk_00 == 9 || character->GetAppearance().mUnk_00 == 8)) {
-        pos.y += character->mUnk_3B8;
+    if (character->GetAppearance().mKind == 1 &&
+        (character->GetAppearance().mUnitId == 9 || character->GetAppearance().mUnitId == 8)) {
+        pos.y += character->mFloatHeight;
     }
     pos.z += radius;
     NNS_G3dWorldPosToScrPos(&pos, &right, &bottom);
@@ -195,7 +195,7 @@ void FieldController::Update(fx32 elapsed) {
     cCharacterManager *manager = data_020ddb08;
     cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
     if (character) {
-        s32 action = this->func_02077204(character, character->mUnk_39C);
+        s32 action = this->func_02077204(character, character->mMotionSet);
         MenuTouch touch;
         GetTouch(&touch);
         if (GetGameData()->mMode != 4 && !GetGameData()->GetDungeonSyncPhase()) {
@@ -220,7 +220,7 @@ void FieldController::Update(fx32 elapsed) {
         if (unit) {
             if (unit->mUnk_3A0 == 1) {
                 unit->mUnk_45C &= ~1;
-                unit->vfunc_8C(elapsed);
+                unit->UpdateThink(elapsed);
             } else {
                 unit->mUnk_45C = (unit->mUnk_45C & ~1) | 1;
             }
@@ -229,7 +229,7 @@ void FieldController::Update(fx32 elapsed) {
     for (s32 i = 3; i < 13; ++i) {
         cCharacter *unit = manager->GetCharacter(i);
         if (unit) {
-            unit->vfunc_8C(elapsed);
+            unit->UpdateThink(elapsed);
         }
     }
 }
@@ -258,7 +258,7 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
     // The first comparison is redundant but the original has it.
     if (GetGameData()->mGimmickData[1] >= count - 1 && GetGameData()->mGimmickData[1] == count - 1) {
         GetGameData()->mGimmickData[1] = count;
-        unit->func_0204be30(14, FX32_ONE);
+        unit->PlayMotion(14, FX32_ONE);
         unit->SetFlag(1 << 14);
         data_020ddbd8->PlaySound(57, -1);
         if (GetGameData()->mGimmickData[0] == count) {
@@ -315,11 +315,11 @@ void FieldController::ReceivePackets() {
                             if (hp == (u32) -1) {
                                 if (unit->IsDead() == false) {
                                     unit->mStats.SetHp(0);
-                                    unit->vfunc_D0(0, 8);
-                                    unit->mUnk_450 = FX32_CONST(10);
+                                    unit->Die(0, 8);
+                                    unit->mHitCooldown = FX32_CONST(10);
                                     unit->SetFlag(1 << 14);
                                     ClearConditions(unit);
-                                    if (unit->GetAppearance().mUnk_20 == 1) {
+                                    if (unit->GetAppearance().mKind == 1) {
                                         cEnemyData::GetInstance()->PlaySound(1, (u8) unit->GetAppearance().mJob);
                                     }
                                 }
@@ -334,8 +334,8 @@ void FieldController::ReceivePackets() {
                         } else {
                             if (hp != unit->mStats.GetHp()) {
                                 if ((s32) hp > 0 && unit->mStats.GetHp() == 0) {
-                                    unit->mStats.func_02095aa8(true);
-                                    unit->func_0204ccd0(hp, true);
+                                    unit->mStats.SetDead(true);
+                                    unit->Revive(hp, true);
                                 } else {
                                     unit->mStats.SetHp(hp);
                                     MenuManager::GetInstance()->RedrawFieldMenu();
@@ -346,8 +346,8 @@ void FieldController::ReceivePackets() {
                                 MenuManager::GetInstance()->RedrawFieldMenu();
                             }
                             if (unit->mStats.GetHp() == 0 && unit->IsDead() == false) {
-                                unit->vfunc_D0(0, 8);
-                                unit->mUnk_450 = FX32_CONST(10);
+                                unit->Die(0, 8);
+                                unit->mHitCooldown = FX32_CONST(10);
                                 unit->SetFlag(1 << 14);
                                 ClearConditions(unit);
                             }
@@ -428,7 +428,7 @@ void FieldController::ReceivePackets() {
                                             }
                                         }
                                         if (flags == members) {
-                                            unit->func_0204be30(14, FX32_ONE);
+                                            unit->PlayMotion(14, FX32_ONE);
                                             unit->SetFlag(1 << 14);
                                             MapMenu()->ShowMessage(22, NULL, 0);
                                             data_020ddbd8->PlaySound(58, -1);
@@ -442,7 +442,7 @@ void FieldController::ReceivePackets() {
                                             if (GetGameData()->mGimmickData[j + 1] == GetGameData()->mDungeonNo &&
                                                 !GetGameData()->mFlags->Test(97 + j)) {
                                                 GetGameData()->mFlags->Set(97 + j);
-                                                unit->func_0204be30(14, FX32_ONE);
+                                                unit->PlayMotion(14, FX32_ONE);
                                                 unit->SetFlag(1 << 14);
                                                 data_020ddbd8->PlaySound(57, -1);
                                             }
@@ -497,7 +497,7 @@ void FieldController::ReceivePackets() {
                 if (characters->GetCharacter(peer)) {
                     if (characters->GetCharacter(peer)) {
                         Inventory *inventory = Inventory::GetInstance();
-                        inventory->func_020947bc(characters->GetCharacter(peer)->GetAppearance().mUnk_00);
+                        inventory->func_020947bc(characters->GetCharacter(peer)->GetAppearance().mUnitId);
                     }
                     characters->DeleteCharacter(peer);
                     game->mPartyIds[(u8) peer] = -1;
@@ -527,11 +527,11 @@ void FieldController::ReceivePackets() {
             s16 hp        = network->ReadEventHp(packet);
             s16 sp        = network->ReadEventSp(packet);
             u16 flags     = network->ReadEventFlags(packet);
-            manager->func_020535b4(id, target, type, flags, amount, condition, duration, hp, sp);
+            manager->ApplyEvent(id, target, type, flags, amount, condition, duration, hp, sp);
             u16 distance = network->ReadEventDistance(packet);
             if (distance) {
                 cCharacter *hit = manager->GetCharacter(target);
-                if (hit && hit->mUnk_3A4 == 7) {
+                if (hit && hit->mMotion == 7) {
                     cVecFx32 delta(0, 0, 0);
                     delta.z   = ((distance << FX32_SHIFT) / 1000) / 256;
                     u16 angle = network->ReadEventDirection(packet) - hit->mDirection;
@@ -606,7 +606,7 @@ void FieldController::ReceivePackets() {
             }
             packet = network->FindPacket(id, 29);
             if (packet) {
-                if (Inventory::GetInstance()->HasArrows(unit->GetAppearance().mUnk_00)) {
+                if (Inventory::GetInstance()->HasArrows(unit->GetAppearance().mUnitId)) {
                     if (unit->mEventMoveState == 2 || unit->mEventMoveState == 0) {
                         if (unit->mUnk_3F0 > 0) {
                             if (unit->mUnk_3F4 < 4) {
@@ -618,7 +618,7 @@ void FieldController::ReceivePackets() {
                         fx32 normal[4] = {FX32_CONST(30), FX32_CONST(24), FX32_CONST(24), FX32_CONST(24)};
                         fx32 heavy[4]  = {FX32_CONST(48), FX32_CONST(36), FX32_CONST(24), FX32_CONST(24)};
                         fx32 duration  = 0;
-                        Equipment item = *Inventory::GetInstance()->GetEquippedData(unit->GetAppearance().mUnk_00, 0);
+                        Equipment item = *Inventory::GetInstance()->GetEquippedData(unit->GetAppearance().mUnitId, 0);
                         switch (item.mType) {
                             case ITEM_KNIFE:
                             case ITEM_1H_SWORD:
@@ -641,8 +641,8 @@ void FieldController::ReceivePackets() {
                         unit->mUnk_3F0 = duration;
                     }
                     unit->vfunc_58(1);
-                    fx32 speed = manager->func_020566b0(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
-                    fx32 other = manager->func_020567c4(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
+                    fx32 speed = manager->GetAttackRange(unit->GetAppearance().mWeaponType, unit->mPerson, &unit->mAbilities);
+                    fx32 other = manager->GetRetreatRange(unit->GetAppearance().mWeaponType, unit->mPerson, &unit->mAbilities);
                     unit->SetManualAction(2);
                     unit->MoveToTarget(network->ReadAttackTarget(packet), speed, other, false);
                     unit->mEventMoveState = 2;
@@ -753,7 +753,7 @@ void FieldController::UpdateDungeonSync() {
                 for (u32 j = 0; j < 3; ++j) {
                     cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(j));
                     if (unit) {
-                        unit->func_020a9110();
+                        unit->CancelAction();
                     }
                 }
                 this->ChangeMap(game->mDungeonType, map, position, 0);
@@ -1074,7 +1074,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
         CheckMenuButton(touch);
         if (GetGameData()->mMode == 6) {
             if (character->mEventMoveState == 1) {
-                static_cast<cAction *>(character)->func_020ae228(1);
+                static_cast<cAction *>(character)->CancelMove(1);
             }
             return;
         }
@@ -1097,9 +1097,9 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
             target = this->PickEnemyFirst(touch->x, touch->y, character, false);
         }
         if (target && !(touch->flags & MenuTouch::Held)) {
-            if (target->mUnk_3A4 != 8) {
+            if (target->mMotion != 8) {
                 pos.Set(target->GetPosition());
-                switch (target->GetAppearance().mUnk_20) {
+                switch (target->GetAppearance().mKind) {
                     case 1: {
                         cAction *ally;
                         if (mCharacter != -1 &&
@@ -1346,7 +1346,7 @@ bool FieldController::UseItem(u8 source, u8 target) {
     CharacterAppearance appearance = unit->GetAppearance();
     rate                           = 0;
     if (type == 6) {
-        if (appearance.mUnk_20 == 0) {
+        if (appearance.mKind == 0) {
             if (unit->IsDead() == false) {
                 return false;
             }
@@ -1354,7 +1354,7 @@ bool FieldController::UseItem(u8 source, u8 target) {
             return false;
         }
     } else {
-        if (appearance.mUnk_20 != 0) {
+        if (appearance.mKind != 0) {
             return false;
         }
         if (type == 9) {
@@ -1440,7 +1440,7 @@ void FieldController::CheckAreas() {
                     unit->ClearFlag(1 << 11);
                     unit->mActionState = 4;
                     unit->SetManualAction(0);
-                    unit->vfunc_74();
+                    unit->Stand();
                     FieldCursor::GetInstance()->ClearTouch();
                     mIgnoreMoves = true;
                 }
@@ -1519,7 +1519,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
     MenuManager *menu          = MenuManager::GetInstance();
     game->mChangingTask        = true;
     cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
-    data_020ddb08->func_02057280();
+    data_020ddb08->ClearSpawns();
     if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
         game->mFlags->Clear(4015);
         game->mFlags->Clear(4001);
@@ -1644,8 +1644,8 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
     }
     character->vfunc_58(0);
     character->ClearFlag(1 << 13);
-    if (!character->mStats.mSettings.mBits.mUnk_02) {
-        character->vfunc_74();
+    if (!character->mStats.mSettings.mBits.mDead) {
+        character->Stand();
     }
     FieldCursor::GetInstance()->ClearTouch();
     for (s32 i = 0; i < 3; ++i) {
@@ -1653,7 +1653,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         if (unit) {
             if (Multiplayer::IsActive()) {
                 unit->mActionState = 4;
-            } else if (unit->mStats.mSettings.mBits.mUnk_02) {
+            } else if (unit->mStats.mSettings.mBits.mDead) {
                 unit->mBits.mHidden = 1;
                 unit->SetFlag(8);
                 unit->SetFlag(2);
@@ -1675,7 +1675,7 @@ void FieldController::RestoreParty() {
         if (character) {
             character->mStats.SetHp(manager->GetCharacter(i)->mStats.GetMaxHp());
             character->mStats.SetSp(manager->GetCharacter(i)->mStats.mBase.mMaxSp);
-            character->mStats.func_02095aa8(false);
+            character->mStats.SetDead(false);
         }
     }
 }
@@ -1689,7 +1689,7 @@ void FieldController::BeginDungeonSync(bool fade) {
     for (u32 i = 0; i < 3; ++i) {
         cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
         if (unit) {
-            unit->func_020a9110();
+            unit->CancelAction();
         }
     }
     if (fade) {

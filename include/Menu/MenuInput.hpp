@@ -9,7 +9,7 @@
 inline CharacterAppearance::UnitId GetMenuUnitId() {
     u8 slot                               = MenuManager::GetInstance()->GetCharacterSlot();
     const CharacterAppearance &appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
-    return appearance.mUnk_00;
+    return appearance.mUnitId;
 }
 
 inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {

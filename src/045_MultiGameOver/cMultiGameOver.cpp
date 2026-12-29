@@ -455,7 +455,7 @@ namespace MultiMenu {
 
     void cMultiGameOver::LeaveGame() {
         data_020ddb30->mFloor = 0;
-        data_020ddb08->func_020558bc(mLocalId);
+        data_020ddb08->RestoreParty(mLocalId);
         MenuManager::GetInstance()->func_02061738();
         if (this->IsMode(1)) {
             Multiplayer::GetInstance()->mMode = 0;

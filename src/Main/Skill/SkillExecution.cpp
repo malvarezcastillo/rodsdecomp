@@ -53,7 +53,7 @@ void SkillExecution::Execute() {
     caster->mEventMoveState = 0;
     if (mSkill->mTarget != -1 && mSkill->func_02098720()) {
         cAction *target = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
-        u32 unit        = target->GetAppearance().mUnk_00;
+        u32 unit        = target->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             MenuManager::GetInstance()->mSubMenu->mRedraw = true;
             mSkill->mDuration                             = FX32_CONST(4);
@@ -203,7 +203,7 @@ void SkillExecution::Execute() {
     MenuManager::GetInstance()->mSubMenu->mRedraw = true;
     CAdvScript *script                            = CAdvManager::GetInstance()->mScript;
     if (!script->IsRunning() && !FadeManager::GetInstance()->mFading && data->vfunc_14() != 9) {
-        if (caster->GetAppearance().mUnk_20 == 1 && data->GetSoundId() == 0xffff) {
+        if (caster->GetAppearance().mKind == 1 && data->GetSoundId() == 0xffff) {
             cEnemyData::GetInstance()->PlaySound(0, (u8) caster->GetAppearance().mJob);
         } else if (data->GetSoundId()) {
             SoundManager *sound = data_020ddbd8;
@@ -218,7 +218,7 @@ void SkillExecution::Execute() {
         mSkill->mUnk_25E       = level->mUnk_04;
         mSkill->mConditionRate = level->mUnk_12;
     }
-    u32 unit               = caster->GetAppearance().mUnk_00;
+    u32 unit               = caster->GetAppearance().mUnitId;
     cChrAbility *abilities = &caster->mAbilities;
     u8 tier                = mSkill->mTier;
     SkillManager *manager  = SkillManager::GetInstance();
@@ -227,7 +227,7 @@ void SkillExecution::Execute() {
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus((u32) unit, 120, false) > 0) {
         cost *= 2;
     }
-    if (caster->GetAppearance().mUnk_20 != 1) {
+    if (caster->GetAppearance().mKind != 1) {
         caster->mStats.AddSp(-cost);
     }
     abilities->IncrementUses(mSkillId);
@@ -252,16 +252,16 @@ void SkillExecution::Heal() {
         if (data_020ddb30->mGimmick == 9 && mSkill->mTarget >= 3) {
             return;
         }
-        u32 unit = target->GetAppearance().mUnk_00;
+        u32 unit = target->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             amount = 0;
         }
-        characters->func_0205347c(mCaster, mSkill->mTarget, 0, 0, amount / 2, 0, 0, 0, 0, 0, 0);
+        characters->SendEvent(mCaster, mSkill->mTarget, 0, 0, amount / 2, 0, 0, 0, 0, 0, 0);
     } else {
         u16 effect = data->GetTargetEffect() + level->mUnk_06;
         AttachEffect(effect, target->GetId());
         target->mStats.AddHp(amount);
-        target->func_0204f040((u16) amount, 2, 0);
+        target->AddDamageNumber((u16) amount, 2, 0);
     }
 
     for (s32 i = 3; i < 13; ++i) {
@@ -288,16 +288,16 @@ void SkillExecution::func_0209dde0() {
         if (data_020ddb30->mGimmick == 9 && mSkill->mTarget >= 3) {
             return;
         }
-        u32 unit = target->GetAppearance().mUnk_00;
+        u32 unit = target->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             amount = 0;
         } else {
             amount = level->mUnk_04 + (caster->mStats.GetBaseLevel() + caster->mStats.GetInt());
         }
-        data_020ddb08->func_0205347c(mCaster, mSkill->mTarget, 0, 0, amount, 0, 0, 0, 0, 0, 0);
+        data_020ddb08->SendEvent(mCaster, mSkill->mTarget, 0, 0, amount, 0, 0, 0, 0, 0, 0);
     } else {
         AttachEffect(data->GetTargetEffect(), target->GetId());
-        target->func_0204ccd0(level->mUnk_06 * target->mStats.GetMaxHp() / 100, true);
+        target->Revive(level->mUnk_06 * target->mStats.GetMaxHp() / 100, true);
     }
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
@@ -363,7 +363,7 @@ void SkillExecution::RestoreHp() {
     AttachEffect(data->GetTargetEffect(), target->GetId());
     s16 amount = level->mUnk_06;
     target->mStats.AddHp(amount);
-    target->func_0204f040((u16) amount, 2, 0);
+    target->AddDamageNumber((u16) amount, 2, 0);
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
@@ -384,7 +384,7 @@ void SkillExecution::RestoreSp() {
     }
     AttachEffect(effect, target->GetId());
     target->mStats.AddSp(amount);
-    target->func_0204f040((u16) amount, 3, 0);
+    target->AddDamageNumber((u16) amount, 3, 0);
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
@@ -399,19 +399,19 @@ void SkillExecution::func_0209e314() {
     s32 condition            = data->GetCondition();
     switch (condition) {
         case 48:
-            caster->func_0204be30(2, FX32_ONE);
+            caster->PlayMotion(2, FX32_ONE);
             caster->SetFlag(0x2000);
             break;
         case 36:
-            caster->func_0204be30(12, FX32_ONE);
+            caster->PlayMotion(12, FX32_ONE);
             break;
         case 37:
-            caster->func_0204be30(10, FX32_ONE);
+            caster->PlayMotion(10, FX32_ONE);
             break;
         case 38:
         case 39:
         case 40:
-            caster->func_0204be30(11, FX32_ONE);
+            caster->PlayMotion(11, FX32_ONE);
             break;
         default:
             PlayMotion(mCaster);
@@ -427,8 +427,8 @@ void SkillExecution::func_0209e314() {
     if (data->GetInitialEffect()) {
         AttachEffect(data->GetInitialEffect(), target->GetId());
     }
-    if (mSkillId == 68 && (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mUnk_04 == 0)) {
-        if (!(stats->mSettings.mUnk_28 & 0x10)) {
+    if (mSkillId == 68 && (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == 0)) {
+        if (!(stats->mSettings.mEnemyFlags & 0x10)) {
             conditions->Add(22, level->mConditionDuration << FX32_SHIFT, level->mUnk_06, level->mUnk_08);
         }
     } else {
@@ -496,7 +496,7 @@ void SkillExecution::func_0209e748() {
         if (data_020ddb30->mGimmick == 9 && slot >= 3) {
             return;
         }
-        data_020ddb08->func_0205347c(mCaster, slot, 0, 0, (s16) level->mUnk_04, 0, 0, 0, 0, 0, 0);
+        data_020ddb08->SendEvent(mCaster, slot, 0, 0, (s16) level->mUnk_04, 0, 0, 0, 0, 0, 0);
     } else {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
@@ -1014,9 +1014,9 @@ void SkillExecution::func_0209fb50() {
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     caster->mUnk_3AC = 0;
     if (mSkillId == 130) {
-        caster->func_0204be30(11, FX32_ONE);
+        caster->PlayMotion(11, FX32_ONE);
     } else if (mSkillId == 132) {
-        caster->func_0204be30(13, FX32_ONE);
+        caster->PlayMotion(13, FX32_ONE);
     }
     cVecFx32 pos;
     if (data->GetInitialEffect()) {
@@ -1038,7 +1038,7 @@ void SkillExecution::func_0209fb50() {
     u16 angle              = caster->mDirection;
     const cVecFx32 &origin = caster->GetPosition();
     CreateAttack(params, origin, angle, mCaster, data->GetAttackDelay() << FX32_SHIFT);
-    if (mSkillId == 111 && caster->GetAppearance().mUnk_20 == 0) {
+    if (mSkillId == 111 && caster->GetAppearance().mKind == 0) {
         if (Multiplayer::IsActive()) {
             local = 0;
             if (Multiplayer::GetInstance()) {
@@ -1099,7 +1099,7 @@ void SkillExecution::func_0209ff34() {
         caster->mMotionCount = 1;
     } else if (mSkillId == 131) {
         caster->mUnk_3AC = 0;
-        caster->func_0204be30(12, FX32_ONE);
+        caster->PlayMotion(12, FX32_ONE);
         caster->mMotionCount = 1;
         mSkill->mUnk_264     = 4;
     } else {
@@ -1253,7 +1253,7 @@ void SkillExecution::func_020a0568() {
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     caster->mUnk_3AC         = 0;
     if (mSkillId == 129 || mSkillId == 133) {
-        caster->func_0204be30(10, FX32_ONE);
+        caster->PlayMotion(10, FX32_ONE);
         mSkill->mUnk_264 = 4;
     }
     mSkill->mDirection = caster->mDirection;
@@ -1308,7 +1308,7 @@ void SkillExecution::func_020a0808() {
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     const AttackData *params;
-    caster->func_0204be30(6, FX32_ONE);
+    caster->PlayMotion(6, FX32_ONE);
     EffectManager *effects = EffectManager::GetInstance();
     u16 idEffect           = data->GetInitialEffect();
     CreateEffect(idEffect, caster->GetPosition(), FX32_ONE, FX32_CONST(0.1));
@@ -1348,7 +1348,7 @@ void SkillExecution::func_020a0a08() {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    s32 side                 = caster->GetAppearance().mUnk_20 == 0 ? 0 : 1;
+    s32 side                 = caster->GetAppearance().mKind == 0 ? 0 : 1;
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
     SkillManager *manager = SkillManager::GetInstance();
@@ -1362,7 +1362,7 @@ void SkillExecution::func_020a0aa8() {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    s32 side                 = caster->GetAppearance().mUnk_20 == 0 ? 0 : 1;
+    s32 side                 = caster->GetAppearance().mKind == 0 ? 0 : 1;
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
     SkillManager *manager = SkillManager::GetInstance();
@@ -1409,7 +1409,7 @@ void SkillExecution::func_020a0c78() {
     cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     AttachEffect(data->GetTargetEffect(), target->GetId());
-    target->mStats.mSettings.mBits.mUnk_03 = 1;
+    target->mStats.mSettings.mBits.mAnalyzed = 1;
     if (MenuManager::GetInstance()->mMainMenu->mMenuId == 10) {
         static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_02157a20();
     }
@@ -1424,7 +1424,7 @@ void SkillExecution::StealItem() {
     PlayMotion(mCaster);
     AttachEffect(data->GetInitialEffect(), mCaster);
     u16 chance = level->mUnk_06;
-    if (target->mStats.mSettings.mUnk_28 & 0x10) {
+    if (target->mStats.mSettings.mEnemyFlags & 0x10) {
         chance = 0;
     }
     if (target->mBits.mStolen) {
@@ -1654,11 +1654,11 @@ void SkillExecution::PlayMotion(u8 slot) {
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     if (character->GetAppearance().mJob == 79) {
         if (mSkillId == 33 || mSkillId == 34 || mSkillId == 32 || mSkillId == 40) {
-            character->func_0204be30(16, FX32_ONE);
+            character->PlayMotion(16, FX32_ONE);
         } else {
-            character->func_0204be30(15, FX32_ONE);
+            character->PlayMotion(15, FX32_ONE);
         }
     } else {
-        character->func_0204be30(6, FX32_ONE);
+        character->PlayMotion(6, FX32_ONE);
     }
 }

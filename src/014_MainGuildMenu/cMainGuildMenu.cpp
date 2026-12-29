@@ -86,9 +86,9 @@ void cMainGuildMenu::vfunc_08() {
     this->vfunc_10();
     MenuManager::GetInstance()->ClearNotice();
     mPressed = 7;
-    data_020ddb08->func_020559c8(0);
-    data_020ddb08->func_020559c8(1);
-    data_020ddb08->func_020559c8(2);
+    data_020ddb08->SaveUnit(0);
+    data_020ddb08->SaveUnit(1);
+    data_020ddb08->SaveUnit(2);
     cUnit *leader        = data_020ddb30->GetUnit(0);
     cGuildManager *guild = cGuildManager::GetInstance();
     guild->GenerateRecruits(leader->mStats.mBaseLevel);

@@ -52,18 +52,18 @@ public:
     u16 GetSequence(u32 kind, u32 id, u32 part, s32 direction, bool pack);
     s32 GetBank(u32 kind, bool pack);
     u32 MotionMask(u32 kind, u32 id, u32 job, u32 part, s32 mode, u32 requested, u32 *texture);
-    u32 func_0204f0cc();
-    u32 func_0204f0d0();
-    u32 func_0204f0d8();
-    u32 func_0204f0e0();
+    u32 GetMotionMask0();
+    u32 GetMotionMask1();
+    u32 GetMotionMask2();
+    u32 GetMotionMask3();
     void UpdateCellOffsets();
     bool UsesEightDirections();
     void SetCellOffset(const cVecFx32 &offset);
     void func_0204e874(const cVecFx32 &value);
     cVecFx32 &GetCellOffset(s32 index);
-    u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, u8 sound, u8 menu);
-    void func_0204fab8();
-    void func_0204fce4();
+    u8 StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, u8 menu);
+    void EndEmotion();
+    void ClearDamageNumbers();
 };
 
 class cAction : public cCell3DCharacter {
@@ -155,9 +155,9 @@ public:
     cAction(u8 slot, CharacterAppearance appearance);
     virtual ~cAction();
     virtual bool vfunc_88(fx32 elapsed);
-    virtual void vfunc_8C(fx32 elapsed);
+    virtual void UpdateThink(fx32 elapsed);
     virtual bool vfunc_A8(fx32 elapsed);
-    virtual void vfunc_CC(fx32 elapsed);
+    virtual void UpdateConditions(fx32 elapsed);
     virtual s32 vfunc_D8();
     virtual s32 vfunc_DC() = 0;
     virtual s32 vfunc_E0() = 0;
@@ -167,7 +167,7 @@ public:
 
     void AdvanceMotion() {
         if (++mUnk_1346 == mUnk_1347) {
-            vfunc_74();
+            Stand();
             s16 count = mMotionCount - 1;
             if (count >= 0) {
                 mMotionCount = count;
@@ -179,19 +179,19 @@ public:
 
     bool UpdateFollowing(fx32 &elapsed);
     void SetFollowState(s32 state);
-    void func_020a8db4(u8 slot);
+    void PlaceBehind(u8 slot);
     void FaceLeader();
     u16 GetLeaderDirection();
     fx32 GetLeaderDistance();
-    void func_020a9080();
-    void func_020a9110();
+    void EndCast();
+    void CancelAction();
     void UpdateAttack(s32 action, fx32 elapsed, s32 motion);
     PartState GetPartState();
     bool WallAhead();
     void SetAction(s32 state, s32 arg);
     cVecFx32 GetDestination();
     u8 FindPartySlot(s32 id);
-    s32 func_020aaca4(u16 direction);
+    s32 TurnTo(u16 direction);
     u16 GetTargetDirection();
     s32 UpdateDirection();
     fx32 func_020aadcc();
@@ -220,13 +220,13 @@ public:
     bool AvoidWall(const VecFx32 &goal);
     bool CanUseMotion(s32 motion, s32 index);
     bool CheckWall(u16 angle, fx32 distance, u16 *normal);
-    void func_020ad558();
-    void func_020ad5ac();
-    void func_020ad624();
+    void UseWallCollision();
+    void UseCharacterCollision();
+    void InitPart();
     void UpdatePart(fx32 elapsed);
     bool SetPartDirection(u16 angle);
     void SetPartState(int state);
-    void func_020ae228(u8 arg);
+    void CancelMove(u8 arg);
     void SetManualAction(u8 arg);
     void Retreat(cVecFx32 pos, s32 range);
     void MoveToTarget(s32 target, fx32 range, bool noRetreat);

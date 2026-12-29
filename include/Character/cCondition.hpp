@@ -61,7 +61,7 @@ public:
     bool HasAilments();
     bool HasAny();
     s32 LastAilment();
-    s32 func_0208d640();
+    s32 GetReplacedAilment();
     void RefreshStats();
     void UpdateEntries(fx32 elapsed);
     void UpdateAilments(fx32 elapsed);

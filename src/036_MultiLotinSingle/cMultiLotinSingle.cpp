@@ -139,7 +139,7 @@ namespace MultiMenu {
             }
         }
         void LeaveDungeon() {
-            data_020ddb08->func_020558bc(0);
+            data_020ddb08->RestoreParty(0);
             MenuManager::GetInstance()->func_02061738();
             data_020ddb30->mFloor = 127;
             this->SetPage(6);
@@ -401,8 +401,8 @@ namespace MultiMenu {
                         data_020ddb08->AddExp(character->GetId(), mJobExp, true, true);
                     }
                     cCharacterManager *characters = data_020ddb08;
-                    characters->func_020559c8(0);
-                    characters->func_02055148(0);
+                    characters->SaveUnit(0);
+                    characters->CopyToLeader(0);
                 } else {
                     this->SetPage(2);
                 }

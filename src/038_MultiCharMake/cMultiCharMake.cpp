@@ -149,7 +149,7 @@ namespace MultiMenu {
             cVecFx32 position;
             data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[job]), &position, 100);
             preview->SetPosition(position);
-            preview->func_0204be30(0, FX32_ONE);
+            preview->PlayMotion(0, FX32_ONE);
             preview->mBits.mHidden = 0;
             preview->SetAlpha(mAlpha);
         }
@@ -484,8 +484,8 @@ namespace MultiMenu {
                         return result;
                     }
                     mGender = 0;
-                    data_020ddb08->GetCharacter(29)->func_0204be30(0, FX32_ONE);
-                    data_020ddb08->GetCharacter(30)->func_0204be30(1, FX32_ONE);
+                    data_020ddb08->GetCharacter(29)->PlayMotion(0, FX32_ONE);
+                    data_020ddb08->GetCharacter(30)->PlayMotion(1, FX32_ONE);
                     data_020ddbd8->PlaySound(3);
                     return result;
                 }
@@ -495,8 +495,8 @@ namespace MultiMenu {
                         return result;
                     }
                     mGender = 1;
-                    data_020ddb08->GetCharacter(29)->func_0204be30(1, FX32_ONE);
-                    data_020ddb08->GetCharacter(30)->func_0204be30(0, FX32_ONE);
+                    data_020ddb08->GetCharacter(29)->PlayMotion(1, FX32_ONE);
+                    data_020ddb08->GetCharacter(30)->PlayMotion(0, FX32_ONE);
                     data_020ddbd8->PlaySound(3);
                     return result;
                 }
@@ -922,7 +922,7 @@ namespace MultiMenu {
     void cMultiCharMake::vfunc_18() {
         if (mObjChars.IsAllocated()) {
             ReleaseMainResources(*this);
-            data_020ddb08->func_02057260(1);
+            data_020ddb08->UploadTextures(1);
             GX_SetVisiblePlane(GX_PLANEMASK_NONE);
         }
     }
@@ -1010,13 +1010,13 @@ namespace MultiMenu {
                     job = appearance.mJob;
                 }
                 data_020ddbbc->ScreenToWorld(70, (u16) (136 + sJobOffsets[job]), &position, 100);
-                appearance.mUnk_0C = sColors[mColor];
+                appearance.mPalette = sColors[mColor];
                 preview->SetPosition(position);
                 preview->SetAppearance(appearance);
                 preview->LoadParts(sFaces[mFace], 1);
                 preview->LoadParts(job, 0);
-                preview->LoadParts(appearance.mUnk_18, 2);
-                preview->func_0204be30(mGender == 0 ? SELECTED : UNSELECTED, FX32_ONE);
+                preview->LoadParts(appearance.mHeadgear, 2);
+                preview->PlayMotion(mGender == 0 ? SELECTED : UNSELECTED, FX32_ONE);
                 preview->Restart();
                 preview->mBits.mHidden = 0;
 
@@ -1026,12 +1026,12 @@ namespace MultiMenu {
                 if (job < 17) {
                     job += 17;
                 }
-                appearance.mUnk_0C = sColors[mColor] + 8;
+                appearance.mPalette = sColors[mColor] + 8;
                 second->SetAppearance(appearance);
                 second->LoadParts(sFaces[mFace] + 23, 1);
                 second->LoadParts(job, 0);
-                second->LoadParts(appearance.mUnk_18, 2);
-                second->func_0204be30(mGender == 1 ? SELECTED : UNSELECTED, FX32_ONE);
+                second->LoadParts(appearance.mHeadgear, 2);
+                second->PlayMotion(mGender == 1 ? SELECTED : UNSELECTED, FX32_ONE);
                 second->Restart();
                 second->mBits.mHidden = 0;
             }
@@ -1070,7 +1070,7 @@ namespace MultiMenu {
         data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[offset]), &position, 100);
         preview->SetPosition(position);
         if (face) {
-            appearance.mUnk_0C = mGender == 0 ? sColors[mColor] : sColors[mColor] + 8;
+            appearance.mPalette = mGender == 0 ? sColors[mColor] : sColors[mColor] + 8;
             preview->SetAppearance(appearance);
             preview->LoadParts(mGender == 0 ? sFaces[mFace] : sFaces[mFace] + 23, 1);
         }
@@ -1089,8 +1089,8 @@ namespace MultiMenu {
                 preview->LoadParts(id, 0);
             }
         }
-        preview->LoadParts(appearance.mUnk_18, 2);
-        preview->func_0204be30(0, FX32_ONE);
+        preview->LoadParts(appearance.mHeadgear, 2);
+        preview->PlayMotion(0, FX32_ONE);
         preview->Restart();
         preview->SetAlpha(mAlpha);
         if (mAlpha == 0) {

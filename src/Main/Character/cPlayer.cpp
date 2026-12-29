@@ -15,8 +15,8 @@ bool cPlayer::vfunc_A8(fx32 elapsed) {
     return false;
 }
 
-u8 cPlayer::vfunc_68() {
-    switch (mUnk_39C) {
+u8 cPlayer::GetStandMotion() {
+    switch (mMotionSet) {
         case 0:
         case 3:
             return 1;
@@ -30,8 +30,8 @@ u8 cPlayer::vfunc_68() {
     return 0xFF;
 }
 
-u8 cPlayer::vfunc_6C() {
-    switch (mUnk_39C) {
+u8 cPlayer::GetWalkMotion() {
+    switch (mMotionSet) {
         case 0:
         case 2:
         case 3:
@@ -43,7 +43,7 @@ u8 cPlayer::vfunc_6C() {
 }
 
 u8 cPlayer::vfunc_70() {
-    switch (mUnk_39C) {
+    switch (mMotionSet) {
         case 0:
         case 1:
         case 2:

@@ -226,7 +226,7 @@ static const MotionSequences sEnemy79Seq23 = {
     {9, 8, 10, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 11, 12, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5, 13, 14, 0xFFFF, 0xFFFF}};
 
 const cCharacter::Size *cCharacter::GetSize(CharacterAppearance appearance) {
-    return &sCharacterSizes[appearance.mUnk_1C];
+    return &sCharacterSizes[appearance.mSize];
 }
 
 const cCharacter::Size *cCharacter::GetSize() {
@@ -238,7 +238,7 @@ s32 cCharacter::vfunc_38() {
 }
 
 s32 cCharacter::vfunc_34() {
-    if (mBits.mUnk_19 && mAppearance.mUnk_1C != 3 && mAppearance.mUnk_1C != 4) {
+    if (mBits.mUnk_19 && mAppearance.mSize != 3 && mAppearance.mSize != 4) {
         return 0x240;
     }
     return GetSize()->mRadius;
@@ -253,7 +253,7 @@ s32 cCharacter::vfunc_40() {
 }
 
 Cylinder cCharacter::GetCylinder() {
-    fx32 offset = mUnk_3B8;
+    fx32 offset = mFloatHeight;
     fx32 height = vfunc_40();
     height += offset;
     Cylinder cylinder = {GetPosition(), vfunc_34(), height};
@@ -263,14 +263,14 @@ Cylinder cCharacter::GetCylinder() {
 cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mAppearance(appearance),
     mId(slot) {
-    mUnk_1B1        = 0;
+    mMotionFlags    = 0;
     mDirection      = 0;
     mGroundHeight   = 0;
-    mUnk_39C        = 5;
+    mMotionSet      = 5;
     mUnk_3A0        = 0;
-    mUnk_3A4        = 0xFF;
+    mMotion         = 0xFF;
     mUnk_3B0        = 0;
-    mUnk_3B4        = 6;
+    mTactics        = 6;
     mEventMoveState = 0;
     mUnk_3AC        = 0;
     mFlags          = 0;
@@ -280,16 +280,16 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mCommandIndex   = 0;
     mCommandTime    = 0;
     mUnk_42C        = 0;
-    mUnk_434        = 0;
+    mDeathDelay     = 0;
     mJob            = 0;
     mPerson         = 0;
     mTarget         = NULL;
     mSkillId        = 0xff;
     for (int i = 0; i < 6; i++) {
-        mUnk_438[i] = 0;
+        mLoadedMotions[i] = 0;
     }
     mUnk_3D8.Set(0);
-    mUnk_3FC = 0;
+    mNpcMotionTime = 0;
     for (int i = 0; i < 10; ++i) {
         mDamageNumbers[i].mActive = false;
         mDamageNumbers[i].mType   = 0;
@@ -305,7 +305,7 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     for (int i = 0; i < 4; ++i) {
         mEffects[i].mId = 0xff;
     }
-    mUnk_450            = 0;
+    mHitCooldown        = 0;
     mUnk_3EC            = 0;
     mUnk_3E8            = 0;
     mUnk_3F0            = 0;
@@ -318,20 +318,20 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mUnk_45C            = 0;
     mScriptFile[0]      = '\0';
     mSpeed              = FX32_ONE;
-    mUnk_300            = FX32_ONE;
+    mMoveSpeed          = FX32_ONE;
     mEventMoveSpeedRate = FX32_ONE;
-    mUnk_308            = FX32_ONE;
+    mMotionSpeed        = FX32_ONE;
     mEffectId           = 0xff;
     mUnk_324            = 0;
     mUnk_320            = 0;
     mUnk_325            = 0;
-    mUnk_3B8            = 0;
+    mFloatHeight        = 0;
     mScale.Set(FX32_ONE);
     mTargetAlpha              = 31;
     mStartAlpha               = 31;
     mAlphaDuration            = 0;
     mAlphaTime                = 0;
-    mUnk_414                  = 0;
+    mOverlapping              = 0;
     mStats.mConditions.mOwner = slot;
     memset(mName, 0, sizeof(mName));
     mEventSource  = 0;
@@ -367,7 +367,7 @@ void cCharacter::vfunc_48() {
         if (manager && manager->CountLoaded() == 0) {
             cModelResourceManager::Delete(type);
         }
-        mUnk_3A4 = 0xFF;
+        mMotion = 0xFF;
     }
 }
 
@@ -379,13 +379,13 @@ void cCharacter::vfunc_58(s32 value) {
     mUnk_3A0 = value;
 }
 
-bool cCharacter::func_0204be30(s32 motion, fx32 rate) {
+bool cCharacter::PlayMotion(s32 motion, fx32 rate) {
     if (mBits.mFixMotion) {
         return false;
     }
     cCondition *conditions = &mStats.mConditions;
     if (conditions->HasExclusive()) {
-        BOOL dead = mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+        BOOL dead = mStats.mSettings.mBits.mDead ? TRUE : FALSE;
         if (!dead) {
             return false;
         }
@@ -393,8 +393,8 @@ bool cCharacter::func_0204be30(s32 motion, fx32 rate) {
     if (vfunc_5C(motion)) {
         vfunc_60(motion);
         bool changed = false;
-        if (mUnk_3A4 != motion) {
-            mUnk_3A4 = motion;
+        if (mMotion != motion) {
+            mMotion = motion;
             mUnk_45C |= 2;
             changed = true;
             mUnk_45C |= 4;
@@ -412,11 +412,11 @@ bool cCharacter::vfunc_5C(s32 motion) {
     return true;
 }
 
-bool cCharacter::func_0204bee4(s32 motion, s32 part) {
+bool cCharacter::IsMotionLoaded(s32 motion, s32 part) {
     if (!cCharacter::vfunc_5C(motion)) {
         return false;
     }
-    if (motion != mUnk_3A4 && !(mUnk_438[part] & (1 << motion))) {
+    if (motion != mMotion && !(mLoadedMotions[part] & (1 << motion))) {
         return false;
     }
     return true;
@@ -444,9 +444,9 @@ void cCharacter::vfunc_60(s32 motion) {
 void cCharacter::vfunc_64() {
     cVecFx32 &offset = mKnockback;
     cVecFx32 &other  = mMovement;
-    switch (mUnk_3A4) {
+    switch (mMotion) {
         case 0:
-            if (GetAppearance().mUnk_20 == 2) {
+            if (GetAppearance().mKind == 2) {
                 ClearFlag(64);
             }
             offset.z = 0x4D;
@@ -463,7 +463,7 @@ void cCharacter::vfunc_64() {
             }
             break;
         default:
-            if (GetAppearance().mUnk_20 == 2) {
+            if (GetAppearance().mKind == 2) {
                 SetFlag(64);
             }
             offset.x = 0;
@@ -476,43 +476,43 @@ void cCharacter::vfunc_64() {
     }
 }
 
-u8 cCharacter::vfunc_68() {
+u8 cCharacter::GetStandMotion() {
     return 0xff;
 }
-u8 cCharacter::vfunc_6C() {
+u8 cCharacter::GetWalkMotion() {
     return 0xff;
 }
 u8 cCharacter::vfunc_70() {
     return 0xff;
 }
 
-bool cCharacter::func_0204c040() {
+bool cCharacter::IsStanding() {
     bool result = true;
-    if (mUnk_3A4 != 2 && mUnk_3A4 != 1) {
+    if (mMotion != 2 && mMotion != 1) {
         result = false;
     }
     return result;
 }
 
-bool cCharacter::func_0204c058() {
-    return mUnk_3A4 == vfunc_6C();
+bool cCharacter::IsWalking() {
+    return mMotion == GetWalkMotion();
 }
 bool cCharacter::func_0204c074() {
-    return mUnk_3A4 == vfunc_70();
+    return mMotion == vfunc_70();
 }
 
-bool cCharacter::vfunc_74() {
-    u8 motion = vfunc_68();
+bool cCharacter::Stand() {
+    u8 motion = GetStandMotion();
     if (motion != 0xff) {
-        return func_0204be30(motion, FX32_ONE);
+        return PlayMotion(motion, FX32_ONE);
     }
     return false;
 }
 
-bool cCharacter::vfunc_78() {
-    u8 motion = vfunc_6C();
+bool cCharacter::Walk() {
+    u8 motion = GetWalkMotion();
     if (motion != 0xff) {
-        func_0204be30(motion, FX32_ONE);
+        PlayMotion(motion, FX32_ONE);
         return mSpeed != 0;
     }
     return false;
@@ -520,37 +520,37 @@ bool cCharacter::vfunc_78() {
 
 bool cCharacter::vfunc_7C(s32 motion) {
     if (motion != 0xff) {
-        return func_0204be30(motion, mUnk_308);
+        return PlayMotion(motion, mMotionSpeed);
     }
     return false;
 }
 
-bool cCharacter::func_0204c0f8(s32 index) {
-    u8 flags = mUnk_1B1;
+bool cCharacter::HasMotionFlag(s32 index) {
+    u8 flags = mMotionFlags;
     return (flags & (1 << index)) != 0;
 }
 
-void cCharacter::func_0204c110(s32 index, bool value) {
+void cCharacter::SetMotionFlag(s32 index, bool value) {
     u8 mask = 1 << index;
     if (value) {
-        mUnk_1B1 |= mask;
+        mMotionFlags |= mask;
     } else {
-        mUnk_1B1 &= ~mask;
+        mMotionFlags &= ~mask;
     }
 }
 
-bool cCharacter::func_0204c13c() {
-    return mBits.mUnk_06 ? true : false;
+bool cCharacter::HasNoGravity() {
+    return mBits.mNoGravity ? true : false;
 }
-bool cCharacter::func_0204c154() {
-    return mBits.mUnk_02 ? true : false;
+bool cCharacter::IsImmovable() {
+    return mBits.mImmovable ? true : false;
 }
 
-void cCharacter::func_0204c16c(s32 index, bool value) {
+void cCharacter::SetOverlapping(s32 index, bool value) {
     if (value) {
-        mUnk_414 |= 1 << index;
+        mOverlapping |= 1 << index;
     } else {
-        mUnk_414 &= ~(1 << index);
+        mOverlapping &= ~(1 << index);
     }
 }
 
@@ -594,7 +594,7 @@ void cCharacter::DrawShadow() {
 bool cCharacter::vfunc_88(fx32 elapsed) {
     return false;
 }
-void cCharacter::vfunc_8C(fx32 elapsed) {}
+void cCharacter::UpdateThink(fx32 elapsed) {}
 u8 cCharacter::vfunc_90() {
     return 0;
 }
@@ -616,7 +616,7 @@ void cCharacter::vfunc_AC(s32 motion) {
     mCommands = NULL;
     if (!mBits.mUnk_15 && mSkillId == 0xff) {
         if (motion == 4 && (mAppearance.mJob == 20 || mAppearance.mJob == 3)) {
-            if (func_0204c0f8(0)) {
+            if (HasMotionFlag(0)) {
                 mCommands = GetCommands(5);
             } else {
                 mCommands = GetCommands(motion);
@@ -631,13 +631,13 @@ void cCharacter::vfunc_AC(s32 motion) {
 
 void cCharacter::vfunc_B0(fx32 elapsed) {
     if (mCommands && !mBits.mUnk_08) {
-        if (mUnk_3A4 == 3 || (u32) mUnk_3A4 == 4) {
-            mCommandTime += FX_MulInline(elapsed, mUnk_308);
+        if (mMotion == 3 || (u32) mMotion == 4) {
+            mCommandTime += FX_MulInline(elapsed, mMotionSpeed);
         } else {
             mCommandTime += elapsed;
         }
         for (;;) {
-            if (!vfunc_B4(&mCommands[mCommandIndex])) {
+            if (!RunMotionCommand(&mCommands[mCommandIndex])) {
                 break;
             }
             ++mCommandIndex;
@@ -656,7 +656,7 @@ static inline void SetEffectSlot(cCharacter::EffectSlot *effects, const cCharact
     }
 }
 
-bool cCharacter::vfunc_B4(const MotionCommand *command) {
+bool cCharacter::RunMotionCommand(const MotionCommand *command) {
     bool advance = true;
     const AttackData *primary;
     const AttackData *secondary;
@@ -716,8 +716,8 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
             cAttack *attack        = factory->CreateAttack(primary, position, angle, vfunc_94(), 1);
             if (attack) {
                 attack->mSource = mId;
-                attack->mUnk_4C = mUnk_3A4;
-                if (GetAppearance().mUnk_24 == 4) {
+                attack->mUnk_4C = mMotion;
+                if (GetAppearance().mWeaponType == 4) {
                     u32 level = mAbilities.GetSkillLevel(43);
                     if (level != 0xff) {
                         --level;
@@ -857,7 +857,7 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
             cAttack *attack        = factory->CreateAttack(secondary, first->GetPosition(), angle, mirror, kind);
             if (attack) {
                 attack->mSource = mId;
-                attack->mUnk_4C = mUnk_3A4;
+                attack->mUnk_4C = mMotion;
                 if (command->mArg1 != 0xff) {
                     AttackSlot &slot = mAttacks[command->mArg1];
                     slot.mId         = attack->mId;
@@ -945,8 +945,8 @@ bool cCharacter::vfunc_B4(const MotionCommand *command) {
 }
 
 const AttackData *cCharacter::GetAttackData(u32 index) {
-    if (index < sAttackCounts[mAppearance.mUnk_24]) {
-        return &sAttacks[mAppearance.mUnk_24][index];
+    if (index < sAttackCounts[mAppearance.mWeaponType]) {
+        return &sAttacks[mAppearance.mWeaponType][index];
     }
     return NULL;
 }
@@ -971,22 +971,22 @@ u8 cCharacter::GetAlpha() {
 }
 void cCharacter::SetScale(const cVecFx32 &scale) {}
 
-bool cCharacter::func_0204ccd0(s32 hp, bool arg) {
+bool cCharacter::Revive(s32 hp, bool stand) {
     CharacterStats *stats = &mStats;
-    if (!stats->mSettings.mBits.mUnk_02) {
+    if (!stats->mSettings.mBits.mDead) {
         return false;
     }
-    stats->func_02095aa8(false);
+    stats->SetDead(false);
     stats->SetHp(hp);
-    if (arg == true) {
+    if (stand == true) {
         ClearFlag(0x4000);
-        vfunc_74();
+        Stand();
     }
     int category = gMapCategories[(u8) GetGameData()->mMapType];
     if (category == 2 || (u32) category == 3) {
         ClearFlag(1);
         ClearFlag(8);
-        if (!(mStats.mSettings.mUnk_28 & 0x20)) {
+        if (!(mStats.mSettings.mEnemyFlags & 0x20)) {
             ClearFlag(2);
         }
     }
@@ -1013,7 +1013,7 @@ void cCharacter::UpdateEvent(fx32 elapsed) {
     if (mEventPending) {
         if (mEventDelay <= 0) {
             if (mEventAmount < 0) {
-                data_020ddb08->func_02050a38(mId, mEventSource, 0xff, 0, 1);
+                data_020ddb08->HitCharacter(mId, mEventSource, 0xff, 0, 1);
             } else {
                 u8 sequence = 0;
                 if (Multiplayer::IsActive()) {
@@ -1061,9 +1061,9 @@ bool cCharacter::Update(fx32 elapsed) {
         Tick(time);
     }
     TickPack(time);
-    vfunc_CC(elapsed);
+    UpdateConditions(elapsed);
     UpdateEffect(elapsed);
-    fx32 speed = mUnk_300;
+    fx32 speed = mMoveSpeed;
     if (CAdvManager::GetInstance()->mScript->IsRunning() && (GetGameData()->mMapType < 67 || GetGameData()->mMapType > 70)) {
         u8 alpha;
         if (mAlphaDuration == 0) {
@@ -1086,9 +1086,9 @@ bool cCharacter::Update(fx32 elapsed) {
         if (conditions->IsActive(50)) {
             speed += FX_MulInline(speed, FX32_ONE / 10);
         }
-        if (GetAppearance().mUnk_20 != 3 && mAppearance.mUnk_00 >= 0 && mAppearance.mUnk_00 <= 18) {
+        if (GetAppearance().mKind != 3 && mAppearance.mUnitId >= 0 && mAppearance.mUnitId <= 18) {
             Inventory *inventory = Inventory::GetInstance();
-            int bonus            = inventory->GetEquipmentBonus(mAppearance.mUnk_00, 94, false);
+            int bonus            = inventory->GetEquipmentBonus(mAppearance.mUnitId, 94, false);
             if (bonus) {
                 speed += (bonus << FX32_SHIFT) / 100;
             }
@@ -1120,17 +1120,17 @@ bool cCharacter::Update(fx32 elapsed) {
         }
     }
     if (mBits.mUnk_19) {
-        if (speed && mUnk_3A4 == 7) {
+        if (speed && mMotion == 7) {
             speed = FX32_ONE;
         } else {
             ClearFlag(0x80000);
         }
     }
     mSpeed = speed;
-    if (mUnk_450 > 0) {
-        mUnk_450 -= elapsed;
+    if (mHitCooldown > 0) {
+        mHitCooldown -= elapsed;
     }
-    if (!mStats.mSettings.mBits.mUnk_02 && mUnk_3A4 != 3 && mUnk_3A4 != 4) {
+    if (!mStats.mSettings.mBits.mDead && mMotion != 3 && mMotion != 4) {
         fx32 step = elapsed;
         if (mUnk_3EC >= mUnk_3E8) {
             mUnk_3E8 += step;
@@ -1164,8 +1164,8 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
     if (kind == invalid) {
         return invalid;
     }
-    u32 mask   = mUnk_438[part];
-    u32 motion = mUnk_3A4;
+    u32 mask   = mLoadedMotions[part];
+    u32 motion = mMotion;
     if (!(mask & (1u << motion))) {
         return invalid;
     }
@@ -1207,7 +1207,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
         }
         return result;
     }
-    if (GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) {
+    if (GetAppearance().mKind == 0 || GetAppearance().mKind == 3) {
         if (part <= 2) {
             if (direction <= 1) {
                 MotionSequences sequences = sPlayerSeq01;
@@ -1250,7 +1250,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
             }
         }
-    } else if (GetAppearance().mUnk_20 == 1) {
+    } else if (GetAppearance().mKind == 1) {
         if (kind <= 5 || (kind >= 6 && kind <= 7)) {
             if (motion == 1) {
                 result = 0;
@@ -1314,7 +1314,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 result                    = sequences.values[motion];
             }
         }
-    } else if (GetAppearance().mUnk_20 == 2) {
+    } else if (GetAppearance().mKind == 2) {
         switch (id) {
             case 0: {
                 if (direction <= 1) {
@@ -1507,7 +1507,7 @@ s32 cCell3DCharacter::GetBank(u32 kind, bool pack) {
     if (pack) {
         return bank;
     }
-    if ((GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) && mUnk_3A4 != 1 && mUnk_3A4 != 9 && mUnk_3A4 != 0) {
+    if ((GetAppearance().mKind == 0 || GetAppearance().mKind == 3) && mMotion != 1 && mMotion != 9 && mMotion != 0) {
         bank = 1;
     }
     return bank;
@@ -1519,22 +1519,22 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
     switch (mode) {
         case 0:
             for (int i = 0; i < 6; i++) {
-                masks[i] = func_0204f0cc();
+                masks[i] = GetMotionMask0();
             }
             break;
         case 1:
             for (int i = 0; i < 6; i++) {
-                masks[i] = func_0204f0d0();
+                masks[i] = GetMotionMask1();
             }
             break;
         case 2:
             for (int i = 0; i < 6; i++) {
-                masks[i] = func_0204f0d8();
+                masks[i] = GetMotionMask2();
             }
             break;
         case 3:
             for (int i = 0; i < 6; i++) {
-                masks[i] = func_0204f0e0();
+                masks[i] = GetMotionMask3();
             }
             break;
         default:
@@ -1545,12 +1545,12 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
     }
     const CharacterAppearance &appearance = GetAppearance();
     u32 parts[6];
-    if (appearance.mUnk_20 == 0 || appearance.mUnk_20 == 3) {
+    if (appearance.mKind == 0 || appearance.mKind == 3) {
         parts[0] = appearance.mJob;
-        parts[1] = appearance.mUnk_08;
-        parts[2] = appearance.mUnk_18;
-        parts[3] = appearance.mUnk_14;
-        parts[4] = appearance.mUnk_10;
+        parts[1] = appearance.mHead;
+        parts[2] = appearance.mHeadgear;
+        parts[3] = appearance.mShield;
+        parts[4] = appearance.mWeapon;
         if (appearance.mJob == 13) {
             parts[5] = 112;
         } else if (appearance.mJob == 30) {
@@ -1559,7 +1559,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
             parts[5] = 0xffff;
         }
         mJob = appearance.mJob % 17;
-    } else if (appearance.mUnk_20 == 1) {
+    } else if (appearance.mKind == 1) {
         parts[0] = appearance.mJob;
         parts[1] = 0xffff;
         parts[2] = 0xffff;
@@ -1569,7 +1569,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
         if (parts[0] == 80) {
             parts[5] = 60;
         }
-    } else if (appearance.mUnk_20 == 2) {
+    } else if (appearance.mKind == 2) {
         parts[0] = appearance.mJob;
         parts[1] = 0xffff;
         parts[2] = 0xffff;
@@ -1577,11 +1577,11 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
         parts[4] = 0xffff;
         parts[5] = 0xffff;
     }
-    if (mUnk_39C == 5) {
+    if (mMotionSet == 5) {
         cCharacter::vfunc_44(arg);
         for (int i = 0; i < 6; ++i) {
             if (parts[i] != 0xffff) {
-                mCells[i].LoadPalette(GetAppearance().mUnk_20, parts[i], i, appearance.mUnk_0C);
+                mCells[i].LoadPalette(GetAppearance().mKind, parts[i], i, appearance.mPalette);
             }
         }
     } else {
@@ -1594,12 +1594,12 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
     }
     for (int i = 0; i < 6; ++i) {
         if (parts[i] != 0xffff) {
-            u32 requested = ~mUnk_438[i] & masks[i];
+            u32 requested = ~mLoadedMotions[i] & masks[i];
             u32 texture   = 0;
             if (requested) {
-                requested = MotionMask(GetAppearance().mUnk_20, parts[i], mJob, i, arg, requested, &texture);
+                requested = MotionMask(GetAppearance().mKind, parts[i], mJob, i, arg, requested, &texture);
             }
-            masks[i]    = requested | (mUnk_438[i] & masks[i]);
+            masks[i]    = requested | (mLoadedMotions[i] & masks[i]);
             u32 variant = 0;
             if (appearance.mJob >= 17) {
                 variant = 1;
@@ -1613,36 +1613,36 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
             if (Multiplayer::GetInstance()) {
                 localId = Multiplayer::GetInstance()->GetLocalId();
             }
-            if (mId == localId && GetAppearance().mUnk_20 == 0) {
+            if (mId == localId && GetAppearance().mKind == 0) {
                 pack = true;
             }
             if (pack && (u32) i <= 2) {
                 mCells[i].LoadPack(parts[i], i, mJob, variant);
             } else if ((u32) (i - 1) <= 1) {
                 if (mode <= 2) {
-                    mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 0, mJob, variant);
+                    mCells[i].LoadFiles(GetAppearance().mKind, parts[i], i, 0, mJob, variant);
                 }
                 if ((u32) (arg - 1) <= 1) {
-                    mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 1, mJob, variant);
+                    mCells[i].LoadFiles(GetAppearance().mKind, parts[i], i, 1, mJob, variant);
                 }
             } else {
-                mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 0, 0, 0);
-                if (appearance.mUnk_20 != 1 && ((u32) (arg - 1) <= 1)) {
-                    mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 1, 0, 0);
+                mCells[i].LoadFiles(GetAppearance().mKind, parts[i], i, 0, 0, 0);
+                if (appearance.mKind != 1 && ((u32) (arg - 1) <= 1)) {
+                    mCells[i].LoadFiles(GetAppearance().mKind, parts[i], i, 1, 0, 0);
                 }
             }
             if (mode == 3) {
-                mCells[i].AllocateTexture(parts[i], texture, appearance.mJob, appearance.mUnk_0C);
+                mCells[i].AllocateTexture(parts[i], texture, appearance.mJob, appearance.mPalette);
             } else {
-                mCells[i].AllocateTexture(parts[i], i, appearance.mJob, appearance.mUnk_0C);
+                mCells[i].AllocateTexture(parts[i], i, appearance.mJob, appearance.mPalette);
             }
-            mUnk_1340[i] = 1;
-            mUnk_438[i]  = masks[i];
+            mUnk_1340[i]      = 1;
+            mLoadedMotions[i] = masks[i];
         } else {
             mUnk_1340[i] = 0;
         }
     }
-    mUnk_39C = mode;
+    mMotionSet = mode;
 }
 
 u32 cCell3DCharacter::MotionMask(u32 kind, u32 id, u32 job, u32 part, s32 mode, u32 requested, u32 *texture) {
@@ -1819,14 +1819,14 @@ u32 cCell3DCharacter::MotionMask(u32 kind, u32 id, u32 job, u32 part, s32 mode, 
 }
 
 void cCell3DCharacter::vfunc_48() {
-    if (mUnk_39C != 5) {
-        mUnk_39C = 5;
+    if (mMotionSet != 5) {
+        mMotionSet = 5;
         for (int i = 0; i < 6; ++i) {
             u32 kind = mCells[i].mKind;
             mCells[i].FreeTexture();
             if (kind != 0xffff) {
                 mCells[i].FreeFiles();
-                mUnk_438[i] = 0;
+                mLoadedMotions[i] = 0;
             }
         }
         cCharacter::vfunc_48();
@@ -1873,7 +1873,7 @@ void cCell3DCharacter::SetDirection(u16 angle) {
 
 bool cCell3DCharacter::UsesEightDirections() {
     bool result = false;
-    if (mUnk_3A4 == 1 || (u32) mUnk_3A4 == 0) {
+    if (mMotion == 1 || (u32) mMotion == 0) {
         result = true;
     }
     return result;
@@ -1883,7 +1883,7 @@ bool cCell3DCharacter::vfunc_5C(s32 motion) {
     if (!cCharacter::vfunc_5C(motion)) {
         return false;
     }
-    if (motion != mUnk_3A4 && !(mUnk_438[0] & (1 << motion))) {
+    if (motion != mMotion && !(mLoadedMotions[0] & (1 << motion))) {
         return false;
     }
     return true;
@@ -1925,23 +1925,23 @@ void cCell3DCharacter::vfunc_64() {
 }
 
 bool cCell3DCharacter::vfunc_A8(fx32 elapsed) {
-    if (mUnk_3A4 == 8) {
+    if (mMotion == 8) {
         CharacterStats *stats = &mStats;
-        if (mUnk_1348 == 0xffff && !stats->mSettings.mBits.mUnk_02) {
-            fx32 time = mUnk_434 - elapsed;
+        if (mUnk_1348 == 0xffff && !stats->mSettings.mBits.mDead) {
+            fx32 time = mDeathDelay - elapsed;
             if (time <= 0) {
                 time = 0;
                 if (mStats.GetHp() <= 0) {
-                    mStats.func_02095aa8(true);
+                    mStats.SetDead(true);
                 }
             }
-            mUnk_434 = time;
+            mDeathDelay = time;
         }
-    } else if (!func_0204c040()) {
+    } else if (!IsStanding()) {
         bool active = mCells[0].IsActive();
         if (!active) {
             if (++mUnk_1346 == mUnk_1347) {
-                vfunc_74();
+                Stand();
                 cAction *action = static_cast<cAction *>(this);
                 s16 count       = action->mMotionCount - 1;
                 if (count >= 0) {
@@ -2080,7 +2080,7 @@ void cCell3DCharacter::vfunc_30() {
     if (mBits.mHidden) {
         return;
     }
-    if (mUnk_3A4 != 0xff) {
+    if (mMotion != 0xff) {
         cBase3DScene *scene = cBase3DScene::GetCurrent();
         if (!mBits.mUnk_10) {
             GXRgb light = scene->GetLightColor(0);
@@ -2102,21 +2102,21 @@ void cCell3DCharacter::vfunc_30() {
         cVecFx32 &head  = mCells[1].mOffset;
         cVecFx32 &hat   = mCells[2].mOffset;
         cVecFx32 &extra = mCells[5].mOffset;
-        if (GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) {
+        if (GetAppearance().mKind == 0 || GetAppearance().mKind == 3) {
             UpdateCellOffsets();
-            body.Set(mUnk_1D4.x, mUnk_3B8 + mUnk_1D4.z, body.z);
-            head.Set(mUnk_1D4.x, mUnk_3B8 + mUnk_1D4.z, head.z);
-            hat.Set(mUnk_1D4.x, mUnk_3B8 + mUnk_1D4.z, hat.z);
-        } else if (GetAppearance().mUnk_20 == 1) {
+            body.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, body.z);
+            head.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, head.z);
+            hat.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, hat.z);
+        } else if (GetAppearance().mKind == 1) {
             if (GetAppearance().mJob == 80) {
                 extra.z = -FX32_CONST(0.1);
                 body.z  = FX32_CONST(0.06);
             }
-            body.y = mUnk_3B8;
+            body.y = mFloatHeight;
         } else {
-            body.Set(0, mUnk_3B8, 0);
-            head.Set(0, mUnk_3B8, 0);
-            hat.Set(0, mUnk_3B8, 0);
+            body.Set(0, mFloatHeight, 0);
+            head.Set(0, mFloatHeight, 0);
+            hat.Set(0, mFloatHeight, 0);
         }
         SetScale(mScale);
         for (int i = 0; i < 6; i++) {
@@ -2180,7 +2180,7 @@ void cCell3DCharacter::UpdateCellOffsets() {
             continue;
         }
         int motion = orders[i].motion;
-        if ((motion == mUnk_3A4 || motion == 19) && mirror == orders[i].mirror &&
+        if ((motion == mMotion || motion == 19) && mirror == orders[i].mirror &&
             ((orders[i].start <= frame && frame <= orders[i].end) ||
              (orders[i].start <= frame && orders[i].end == FX32_CONST(100)))) {
             order = orders[i].order;
@@ -2189,7 +2189,7 @@ void cCell3DCharacter::UpdateCellOffsets() {
     }
     fx32 depth = FX32_CONST(0);
     // Motion 8 sets the same depth. The original still compares the motion.
-    if (mUnk_3A4 == 8) {
+    if (mMotion == 8) {
         depth = FX32_CONST(0);
     }
     switch (order) {
@@ -2283,7 +2283,7 @@ void cCell3DCharacter::UpdateCellOffsets() {
 }
 
 const cCharacter::MotionCommand *cCharacter::GetCommands(s32 motion) {
-    return sMotionSets[mAppearance.mUnk_24].commands[motion];
+    return sMotionSets[mAppearance.mWeaponType].commands[motion];
 }
 
 void cCharacter::CheckAttacks() {
@@ -2355,12 +2355,12 @@ void cCharacter::UpdateEffects() {
 }
 
 const cCharacter::MotionEffect *cCharacter::GetMotionEffect(u8 index) {
-    const MotionEffects &data = sEffects[mAppearance.mUnk_24];
+    const MotionEffects &data = sEffects[mAppearance.mWeaponType];
     if (index < data.commonCount) {
         return &data.common[index];
     }
     index -= data.commonCount;
-    switch (mUnk_39C) {
+    switch (mMotionSet) {
         case 0:
         case 3:
             if (index < data.firstCount) {
@@ -2376,7 +2376,7 @@ const cCharacter::MotionEffect *cCharacter::GetMotionEffect(u8 index) {
     return NULL;
 }
 
-void cCharacter::func_0204f040(s32 amount, s32 type, s32 delay) {
+void cCharacter::AddDamageNumber(s32 amount, s32 type, s32 delay) {
     for (int i = 0; i < 10; i++) {
         if (!mDamageNumbers[i].mActive) {
             mDamageNumbers[i].mActive = true;
@@ -2391,16 +2391,16 @@ void cCharacter::func_0204f040(s32 amount, s32 type, s32 delay) {
     }
 }
 
-u32 cCell3DCharacter::func_0204f0cc() {
+u32 cCell3DCharacter::GetMotionMask0() {
     return 3;
 }
-u32 cCell3DCharacter::func_0204f0d0() {
+u32 cCell3DCharacter::GetMotionMask1() {
     return 0x7fddf;
 }
-u32 cCell3DCharacter::func_0204f0d8() {
+u32 cCell3DCharacter::GetMotionMask2() {
     return 0x7ffdf;
 }
-u32 cCell3DCharacter::func_0204f0e0() {
+u32 cCell3DCharacter::GetMotionMask3() {
     return 0x7c3df;
 }
 
@@ -2462,18 +2462,18 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
         UnloadParts(part);
     }
     u32 mask;
-    switch (mUnk_39C) {
+    switch (mMotionSet) {
         case 0:
-            mask = func_0204f0cc();
+            mask = GetMotionMask0();
             break;
         case 1:
-            mask = func_0204f0d0();
+            mask = GetMotionMask1();
             break;
         case 2:
-            mask = func_0204f0d8();
+            mask = GetMotionMask2();
             break;
         case 3:
-            mask = func_0204f0e0();
+            mask = GetMotionMask3();
             break;
         default:
             mask = 0;
@@ -2482,22 +2482,22 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
     CharacterAppearance appearance = GetAppearance();
 
     u32 file;
-    if (appearance.mUnk_20 == 0 || appearance.mUnk_20 == 3) {
+    if (appearance.mKind == 0 || appearance.mKind == 3) {
         switch (part) {
             case 0:
                 file = appearance.mJob = id;
                 break;
             case 1:
-                file = appearance.mUnk_08 = id;
+                file = appearance.mHead = id;
                 break;
             case 2:
-                file = appearance.mUnk_18 = id;
+                file = appearance.mHeadgear = id;
                 break;
             case 3:
-                file = appearance.mUnk_14 = id;
+                file = appearance.mShield = id;
                 break;
             case 4:
-                file = appearance.mUnk_10 = id;
+                file = appearance.mWeapon = id;
                 break;
         }
     }
@@ -2507,14 +2507,14 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
         u16 localId;
         u32 palette;
         const CharacterAppearance &parts = GetAppearance();
-        palette                          = appearance.mUnk_0C;
-        mCells[part].LoadPalette(parts.mUnk_20, file, part, palette);
-        u32 requested = ~mUnk_438[part] & mask;
+        palette                          = appearance.mPalette;
+        mCells[part].LoadPalette(parts.mKind, file, part, palette);
+        u32 requested = ~mLoadedMotions[part] & mask;
         u32 texture   = 0;
         if (requested) {
-            requested = MotionMask(GetAppearance().mUnk_20, file, mJob, part, mUnk_39C, requested, &texture);
+            requested = MotionMask(GetAppearance().mKind, file, mJob, part, mMotionSet, requested, &texture);
         }
-        u32 newMask = (mUnk_438[part] & mask) | requested;
+        u32 newMask = (mLoadedMotions[part] & mask) | requested;
         variant     = 0;
         if (UsesSecondJobSet(appearance)) {
             variant = 1;
@@ -2526,27 +2526,27 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
         if (mId == localId && (u32) part <= 2) {
             mCells[part].LoadPack(file, part, mJob, variant);
         } else if (part == 1 || part == 2) {
-            if ((u32) mUnk_39C <= 2) {
-                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 0, mJob, variant);
+            if ((u32) mMotionSet <= 2) {
+                mCells[part].LoadFiles(GetAppearance().mKind, file, part, 0, mJob, variant);
             }
-            if ((u32) (mUnk_39C - 1) <= 1) {
-                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 1, mJob, variant);
+            if ((u32) (mMotionSet - 1) <= 1) {
+                mCells[part].LoadFiles(GetAppearance().mKind, file, part, 1, mJob, variant);
             }
         } else {
-            if ((u32) mUnk_39C <= 3) {
-                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 0, 0, 0);
+            if ((u32) mMotionSet <= 3) {
+                mCells[part].LoadFiles(GetAppearance().mKind, file, part, 0, 0, 0);
             }
-            if ((u32) (mUnk_39C - 1) <= 1) {
-                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 1, 0, 0);
+            if ((u32) (mMotionSet - 1) <= 1) {
+                mCells[part].LoadFiles(GetAppearance().mKind, file, part, 1, 0, 0);
             }
         }
-        if (mUnk_39C == 3) {
+        if (mMotionSet == 3) {
             mCells[part].AllocateTexture(file, texture, appearance.mJob, palette);
         } else {
             mCells[part].AllocateTexture(file, part, appearance.mJob, palette);
         }
-        mUnk_1340[part] = 1;
-        mUnk_438[part]  = newMask;
+        mUnk_1340[part]      = 1;
+        mLoadedMotions[part] = newMask;
     } else {
         mUnk_1340[part] = 0;
     }
@@ -2554,30 +2554,30 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
 }
 
 void cCell3DCharacter::UnloadParts(s32 part) {
-    if (mUnk_39C != 5) {
+    if (mMotionSet != 5) {
         u32 kind = mCells[part].mKind;
         mCells[part].FreeTexture();
         if (kind != 0xffff) {
-            func_0204d338(kind, mUnk_438[part]);
-            mUnk_438[part] = 0;
+            func_0204d338(kind, mLoadedMotions[part]);
+            mLoadedMotions[part] = 0;
             mCells[part].FreeFiles();
         }
     }
 }
 
-void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
-    BOOL dead = mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+void cCharacter::Die(const fx32 &delay, const s32 &motion) {
+    BOOL dead = mStats.mSettings.mBits.mDead ? TRUE : FALSE;
     if (dead) {
         return;
     }
     mEventMoveState = 4;
-    func_0204be30(motion, FX32_ONE);
-    mUnk_434 = delay;
-    mStats.func_02095aa8(true);
-    if (GetAppearance().mUnk_00 == 0) {
+    PlayMotion(motion, FX32_ONE);
+    mDeathDelay = delay;
+    mStats.SetDead(true);
+    if (GetAppearance().mUnitId == 0) {
         data_020ddbbc->mMenuEnabled = false;
     }
-    if (GetAppearance().mUnk_20 != 0) {
+    if (GetAppearance().mKind != 0) {
         if (GetAppearance().mJob >= 0 && GetAppearance().mJob <= 7) {
             static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(14, mName, 0);
         } else {
@@ -2590,7 +2590,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
             for (int i = 3; i < 13; i++) {
                 cCharacter *enemy = data_020ddb08->GetCharacter(i);
                 if (enemy) {
-                    BOOL defeated = enemy->mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+                    BOOL defeated = enemy->mStats.mSettings.mBits.mDead ? TRUE : FALSE;
                     if (!defeated) {
                         allDead = false;
                         break;
@@ -2614,18 +2614,18 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
             }
         }
         if (GetGameData()->mMapType < 67 || GetGameData()->mMapType > 69) {
-            data_020ddb08->func_02055fc4(&mStats);
+            data_020ddb08->GiveExp(&mStats);
             int bonus = 0;
             for (int i = 0; i < 3; i++) {
                 cCharacter *character = data_020ddb08->GetCharacter(i);
                 if (character) {
-                    u32 id = character->GetAppearance().mUnk_00;
+                    u32 id = character->GetAppearance().mUnitId;
                     if ((s32) id >= 0 && (s32) id <= 18) {
                         bonus += Inventory::GetInstance()->GetEquipmentBonus(id, 102, false);
                     }
                     if (i != 0) {
                         CharacterStats *stats = &character->mStats;
-                        stats->func_02095e60(stats->mSettings.mTrust + cChrParam::GetInstance()->mTrustChanges[0]);
+                        stats->UpdateTrust(stats->mSettings.mTrust + cChrParam::GetInstance()->mTrustChanges[0]);
                     }
                 }
             }
@@ -2658,7 +2658,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
     mKnockback.z = 0;
 }
 
-u8 cCell3DCharacter::func_0204f8c0(s32 id, s32 duration, s32 y, s32 x, u8 sound, u8 menu) {
+u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, u8 menu) {
     if (mEffectId == 0xff) {
         u8 effect;
         if (menu) {
@@ -2742,7 +2742,7 @@ u8 cCell3DCharacter::func_0204f8c0(s32 id, s32 duration, s32 y, s32 x, u8 sound,
     return mEffectId;
 }
 
-void cCell3DCharacter::func_0204fab8() {
+void cCell3DCharacter::EndEmotion() {
     if (mEffectId != 0xff) {
         mEffectState = 2;
         if (mUnk_325) {
@@ -2823,7 +2823,7 @@ void cCharacter::ClearEffect() {
     }
 }
 
-void cCell3DCharacter::func_0204fce4() {
+void cCell3DCharacter::ClearDamageNumbers() {
     for (int i = 0; i < 10; i++) {
         mDamageNumbers[i].mActive = false;
         mDamageNumbers[i].mType   = 0;

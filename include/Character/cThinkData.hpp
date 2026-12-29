@@ -27,18 +27,18 @@ public:
     struct CharacterTable {
         /* 00 */ u8 mCounts[4];
         /* 04 */ Rule *mRules;
-        /* 08 */ Choice *mChoices1;
-        /* 0C */ Choice *mChoices2;
-        /* 10 */ GroupChoice *mChoices3;
+        /* 08 */ Choice *mTargets;
+        /* 0C */ Choice *mActions;
+        /* 10 */ GroupChoice *mSkills;
         /* 14 */
     };
 
     struct EnemyTable {
         /* 00 */ u8 mCounts[4];
-        /* 04 */ Choice *mChoices3;
+        /* 04 */ Choice *mTargets;
         /* 08 */ Rule *mRules;
-        /* 0C */ Choice *mChoices1;
-        /* 10 */ GroupChoice *mChoices2;
+        /* 0C */ Choice *mActions;
+        /* 10 */ GroupChoice *mSkills;
         /* 14 */
     };
 
@@ -57,10 +57,10 @@ public:
     void LoadCharacters(const char *file, s32 job);
     void LoadEnemies(const char *file);
     void Free();
-    s8 func_02084a50(u8 job, u8 index);
-    s8 func_02084aa8(u8 job, u8 index, bool adjust);
-    s8 func_02084b28(u8 job, u8 index, u8 group);
-    s8 func_02084b84(s32 index, bool secondHalf);
-    s8 func_02084be0(s32 index, bool secondHalf);
-    s8 func_02084c3c(s32 index, bool secondHalf);
+    s8 ChooseTarget(u8 job, u8 index);
+    s8 ChooseAction(u8 job, u8 index, bool adjust);
+    s8 ChooseSkill(u8 job, u8 index, u8 group);
+    s8 ChooseEnemyTarget(s32 index, bool secondHalf);
+    s8 ChooseEnemyAction(s32 index, bool secondHalf);
+    s8 ChooseEnemySkill(s32 index, bool secondHalf);
 };
