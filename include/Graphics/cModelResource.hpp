@@ -72,7 +72,7 @@ public:
     cModelResource();
     virtual ~cModelResource();
     virtual bool Load(const char *name, const void *params);
-    virtual bool vfunc_0C(const void *params);
+    virtual bool Load(const FSFileID *id, const void *params);
     virtual void Unload();
     void UpdateVramSize();
 };
@@ -85,7 +85,7 @@ public:
     cMotionResource();
     virtual ~cMotionResource();
     virtual bool Load(const char *name, const void *params);
-    virtual bool vfunc_0C(const void *params);
+    virtual bool Load(const FSFileID *id, const void *params);
     virtual void Unload();
     void *GetAnimation(int type, u32 index) const;
 };

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/Nitro.hpp"
 
 class cResource {
 public:
@@ -10,9 +10,9 @@ public:
 
     cResource();
     virtual ~cResource();
-    virtual bool Load(const char *name, const void *params) = 0;
-    virtual bool vfunc_0C(const void *params)               = 0;
-    virtual void Unload()                                   = 0;
+    virtual bool Load(const char *name, const void *params)   = 0;
+    virtual bool Load(const FSFileID *id, const void *params) = 0;
+    virtual void Unload()                                     = 0;
 
     u32 AddRef();
     u32 Release();

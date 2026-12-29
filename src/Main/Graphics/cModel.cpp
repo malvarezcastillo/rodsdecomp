@@ -886,10 +886,10 @@ void cModel::Advance(fx32 elapsed) {
     }
 }
 
-bool cModelResource::vfunc_0C(const void *params) {
+bool cModelResource::Load(const FSFileID *id, const void *params) {
     return false;
 }
 
-bool cMotionResource::vfunc_0C(const void *params) {
+bool cMotionResource::Load(const FSFileID *id, const void *params) {
     return false;
 }
