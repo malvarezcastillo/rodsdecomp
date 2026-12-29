@@ -323,6 +323,9 @@ void func_ov062_02184050(UtilMessage *message);
 u16 *func_ov062_0218407c(UtilMessage *message, int id);
 u16 *func_ov062_02184094(UtilMessage *message, int id, int index, int digit);
 
+// move.c
+BOOL func_ov062_02184208(void);
+
 // obj.c
 void func_ov062_0219a2f0(void);
 void func_ov062_0219a3d4(void);
@@ -344,17 +347,35 @@ void func_ov062_0218475c(void);
 // scenemenu.c
 void func_ov062_021849ec(void);
 
+// sceneopterase1.c
+void func_ov062_02185348(void);
+
+// sceneoptmenu.c
+void func_ov062_02185a24(void);
+
+// sceneoptmovcomplete.c
+void func_ov062_021863b4(void);
+
+// sceneoptmovdisconnect.c
+void func_ov062_02186b3c(void);
+
 // scenesetaosscomplete.c
 void func_ov062_02187e18(void);
 
 // scenesetlist.c
 void func_ov062_0218b3ec(void);
 
+// scenesetlistsave.c
+void func_ov062_0218d8c8(void);
+
 // scenesetrakucomplete.c
 void func_ov062_0218e350(void);
 
 // scenesetselectap.c
 void func_ov062_0218eed0(void);
+
+// scenesettest.c
+void func_ov062_021903c8(void);
 
 // scenesettestcomplete.c
 void func_ov062_02190814(void);
@@ -381,6 +402,9 @@ int func_ov062_02191bac(void);
 void func_ov062_02191bc0(int offset);
 void func_ov062_02191bcc(void);
 void func_ov062_02191be4(void);
+
+// search_dwcutil.c
+void func_ov062_0219217c(void);
 
 // setting.c
 void func_ov062_021925e0(void);

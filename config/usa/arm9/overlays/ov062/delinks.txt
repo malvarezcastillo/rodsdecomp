@@ -253,11 +253,31 @@ libs/NitroDWC/libraries/util/src/sceneinit.c:
     .data       start:0x021cbb10 end:0x021cbcb4
     .bss        start:0x021d2578 end:0x021d257c
 
+libs/NitroDWC/libraries/util/src/sceneopterase1.c:
+    complete
+    .text       start:0x02185348 end:0x02185574
+    .data       start:0x021cbd0c end:0x021cbd20
+
+libs/NitroDWC/libraries/util/src/sceneoptmovcomplete.c:
+    complete
+    .text       start:0x021863b4 end:0x021865c4
+
+libs/NitroDWC/libraries/util/src/sceneoptmovdisconnect.c:
+    complete
+    .text       start:0x02186b3c end:0x02186d24
+    .data       start:0x021cbdd4 end:0x021cbde8
+    .bss        start:0x021d259c end:0x021d25a0
+
 libs/NitroDWC/libraries/util/src/scenesetaosscomplete.c:
     complete
     .text       start:0x02187e18 end:0x0218800c
     .data       start:0x021cbe68 end:0x021cbe7c
     .bss        start:0x021d25b4 end:0x021d25b8
+
+libs/NitroDWC/libraries/util/src/scenesetlistsave.c:
+    complete
+    .text       start:0x0218d8c8 end:0x0218dae8
+    .data       start:0x021cc014 end:0x021cc058
 
 libs/NitroDWC/libraries/util/src/scenesetrakucomplete.c:
     complete
@@ -270,6 +290,12 @@ libs/NitroDWC/libraries/util/src/scenesettestcomplete.c:
     .text       start:0x02190814 end:0x02190a88
     .data       start:0x021cc214 end:0x021cc228
     .bss        start:0x021d2604 end:0x021d2608
+
+libs/NitroDWC/libraries/util/src/scenesettestconfirm.c:
+    complete
+    .text       start:0x02190a88 end:0x02190cdc
+    .rodata     start:0x021c98d4 end:0x021c98e0
+    .data       start:0x021cc228 end:0x021cc23c
 
 libs/NitroDWC/libraries/util/src/scenesetusbcomplete.c:
     complete
