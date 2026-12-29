@@ -411,6 +411,13 @@ libs/NitroDWC/libraries/util/src/sceneseterror.c:
     .data       start:0x021cbf7c end:0x021cbf94
     .bss        start:0x021d25c8 end:0x021d25cc
 
+libs/NitroDWC/libraries/util/src/scenesetlist.c:
+    complete
+    .text       start:0x0218b3ec end:0x0218d8c8
+    .rodata     start:0x021c9648 end:0x021c9750
+    .data       start:0x021cbf94 end:0x021cc014
+    .bss        start:0x021d25cc end:0x021d25d8
+
 libs/NitroDWC/libraries/util/src/scenesetlistsave.c:
     complete
     .text       start:0x0218d8c8 end:0x0218dae8
