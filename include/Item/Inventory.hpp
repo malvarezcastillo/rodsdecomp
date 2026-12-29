@@ -189,6 +189,16 @@ public:
     bool HasEmptySlot(s32 carried, s32 index);
     s32 FindEquipment(s32 carried, s32 slot, s32 index, bool dualWield, bool arrow);
     Equipment *GetEquippedData(s32 unit, s32 slot);
+    bool AddCard(s32 id, s32 quantity, bool notify);
+    s32 GetItemCount(ItemType type, s32 storage);
+    s32 GetItemId(ItemType type, s32 index, s32 storage);
+    s32 GetQuantityAt(ItemType type, s32 index, s32 storage);
+    s32 GetMaxQuantity(ItemType type, s32 id, s32 storage);
+    bool GetEquipment(s32 storage, s32 index, ItemType *type, s32 *id);
+    s32 GetEquipmentCard(s32 storage, s32 index, s32 slot);
+    bool HasEmptySlot(s32 storage, s32 index);
+    s32 FindEquipment(s32 storage, s32 slot, s32 index, bool arg, bool arg2);
+    void func_02094860(s32 unit, s32 arg);
     bool GetEquippedItem(s32 unit, EquipSlot slot, ItemType *type, s32 *id);
     s32 GetEquippedRefine(s32 unit, s32 slot);
     bool HasEmptyEquippedSlot(s32 unit, s32 slot);

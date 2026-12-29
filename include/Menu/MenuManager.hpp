@@ -42,7 +42,8 @@ public:
     /* 0E9A */ u8 mUnk_E9A[2];
     /* 0E9C */ s32 mUnk_E9C;
     /* 0EA0 */ s32 mUnk_EA0;
-    /* 0EA4 */ s32 mUnk_EA4;
+    /* 0EA4 */ u16 mSkillId;
+    /* 0EA6 */ u8 mUnk_EA6[2];
     /* 0EA8 */ s32 mUnk_EA8;
     /* 0EAC */ s32 mUnk_EAC;
     /* 0EB0 */ s32 mUnk_EB0;
@@ -57,6 +58,11 @@ public:
     /* 0ECA */ bool mUnk_ECA;
     /* 0ECB */ bool mUnk_ECB;
     /* 0ECC */ u16 mQuestView;
+    /* 0EBD */ u8 mUnk_EBD[3];
+    /* 0EC0 */ u8 mUnk_EC0[3];
+    /* 0EC3 */ u8 mUnk_EC3[3];
+    /* 0EC6 */ u8 mUnk_EC6[3];
+    /* 0EC9 */ u8 mUnk_EC9[5];
     /* 0ECE */ u8 mUnk_ECE;
     /* 0ECF */ bool mUnk_ECF;
     /* 0ED0 */ u8 mEditMessage;
@@ -169,6 +175,7 @@ public:
     void SetMenuMessage(s32 id);
     void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
     void func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
+    s32 GetQuantityColor(s32 quantity, s32 limit);
     void ClearButtons();
     bool TickMessage() {
         if (mUnk_EAC > 0) {
