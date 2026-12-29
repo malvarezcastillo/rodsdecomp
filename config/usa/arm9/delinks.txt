@@ -1139,7 +1139,7 @@ src/Main/System/cListElement.cpp:
 
 src/Main/Menu/MenuOam.cpp:
     .text       start:0x020407e8 end:0x02040e74
-    .rodata     start:0x020b3574 end:0x020b358c
+    .rodata     start:0x020b3574 end:0x020b3594
 
 src/Main/System/cTask.cpp:
     complete
@@ -1179,6 +1179,13 @@ src/Main/Graphics/cG2DFile.cpp:
     .text       start:0x0204188c end:0x0204196c
     .data       start:0x020c1bb8 end:0x020c1bec
 
+src/Main/Graphics/cCell3D.cpp:
+    complete
+    .text       start:0x0204196c end:0x02043370
+    .rodata     start:0x020b3594 end:0x020b39a4
+    .data       start:0x020c1bec end:0x020c1f00
+    .bss        start:0x020dd920 end:0x020dd924
+
 src/Main/System/cResource.cpp:
     complete
     .text       start:0x02043370 end:0x0204355c
@@ -1187,7 +1194,7 @@ src/Main/System/cResource.cpp:
 src/Main/Graphics/Renderer.cpp:
     complete
     .text       start:0x0204355c end:0x02043f84
-    .rodata     start:0x020b39b0 end:0x020b39e0
+    .rodata     start:0x020b39a4 end:0x020b39e0
     .data       start:0x020c1f78 end:0x020c1fc0
     .bss        start:0x020dd924 end:0x020dd948
 
@@ -1460,10 +1467,6 @@ libs/msl/src/MSL_C/locale.c:
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
-
-src/Main/Graphics/cCell3DRTTI.cpp:
-    complete
-    .data       start:0x020c1bf0 end:0x020c1c68
 
 src/Main/Scene/cBase3DSceneRTTI.cpp:
     complete

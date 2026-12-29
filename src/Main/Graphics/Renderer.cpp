@@ -5,8 +5,8 @@
 #include <nnsys/g2d/g2d_OamSoftwareSpriteDraw.h>
 #include <nnsys/g3d.h>
 
-// Two more copies of the camera up vector follow the ones referenced here.
-static const VecFx32 sCameraUp[] = {{0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}};
+// The two up vectors used by the camera are surrounded by three unused copies.
+static const VecFx32 sCameraUp[] = {{0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}};
 static VecFx32 sScale            = {FX32_ONE, FX32_ONE, FX32_ONE};
 static fx32 sSlope;
 static Renderer *sInstance;
@@ -165,13 +165,13 @@ void Renderer::SetProjection() {
 }
 
 void Renderer::LookAtScene(const VecFx32 &target) {
-    VecFx32 up   = sCameraUp[1];
+    VecFx32 up   = sCameraUp[2];
     cVecFx32 eye = this->GetSceneCameraPosition(target);
     NNS_G3dGlbLookAt(&eye, &up, &target);
 }
 
 void Renderer::LookAt(const VecFx32 &target) {
-    VecFx32 up   = sCameraUp[0];
+    VecFx32 up   = sCameraUp[1];
     cVecFx32 eye = this->GetCameraPosition(target);
     NNS_G3dGlbLookAt(&eye, &up, &target);
 }

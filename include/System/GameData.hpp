@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Graphics/CellFileCache.hpp"
 #include "Graphics/cVecFx32.hpp"
 #include "types.h"
 
@@ -7,7 +8,8 @@ class CFlag;
 class cUnit;
 
 struct GameData {
-    /* 00 */ u8 mUnk_00[0x10];
+    /* 00 */ CellFileCache mCellFiles;
+    /* 08 */ CellPackCache mCellPacks;
     /* 10 */ s32 mMode;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 mUnk_18[8];

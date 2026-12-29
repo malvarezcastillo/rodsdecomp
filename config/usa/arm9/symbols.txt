@@ -2038,55 +2038,55 @@ _Z9UnpackG2DPvPP18NNSG2dCellDataBank kind:function(arm,size=0xc) addr:0x02041904
 _Z9UnpackG2DPvPP18NNSG2dAnimBankData kind:function(arm,size=0x44) addr:0x02041910
 _Z9UnpackG2DPvPP19NNSG2dCharacterData kind:function(arm,size=0xc) addr:0x02041954
 _Z9UnpackG2DPvPP17NNSG2dPaletteData kind:function(arm,size=0xc) addr:0x02041960
-func_0204196c kind:function(arm,size=0x38) addr:0x0204196c
-func_020419a4 kind:function(arm,size=0x258) addr:0x020419a4
-func_02041bfc kind:function(arm,size=0x10) addr:0x02041bfc
-func_02041c0c kind:function(arm,size=0x10) addr:0x02041c0c
-func_02041c1c kind:function(arm,size=0x4c) addr:0x02041c1c
-func_02041c68 kind:function(arm,size=0x114) addr:0x02041c68
+_ZNK7cCell3D11HasTransferEi kind:function(arm,size=0x38) addr:0x0204196c
+_ZN7cCell3D11LoadPaletteEjjjj kind:function(arm,size=0x258) addr:0x020419a4
+_ZNK7cCell3D13GetEnemyIndexEj kind:function(arm,size=0x10) addr:0x02041bfc
+_ZNK7cCell3D13GetEnemyColorEj kind:function(arm,size=0x10) addr:0x02041c0c
+_ZN7cCell3D11FreePaletteEv kind:function(arm,size=0x4c) addr:0x02041c1c
+_ZN7cCell3DC1Ev kind:function(arm,size=0x114) addr:0x02041c68
 _ZN7cCell3DD1Ev kind:function(arm,size=0x7c) addr:0x02041d7c
 _ZN7cCell3DD0Ev kind:function(arm,size=0x84) addr:0x02041df8
-func_02041e7c kind:function(arm,size=0x30) addr:0x02041e7c
-func_02041eac kind:function(arm,size=0x38) addr:0x02041eac
-func_02041ee4 kind:function(arm,size=0x114) addr:0x02041ee4
-func_02041ff8 kind:function(arm,size=0x8) addr:0x02041ff8
-func_02042000 kind:function(arm,size=0x244) addr:0x02042000
-func_02042244 kind:function(arm,size=0x164) addr:0x02042244
-func_020423a8 kind:function(arm,size=0x8) addr:0x020423a8
-func_020423b0 kind:function(arm,size=0x1c8) addr:0x020423b0
-func_02042578 kind:function(arm,size=0xc4) addr:0x02042578
-func_0204263c kind:function(arm,size=0xb8) addr:0x0204263c
-func_020426f4 kind:function(arm,size=0x1f8) addr:0x020426f4
-func_020428ec kind:function(arm,size=0x8) addr:0x020428ec
-func_020428f4 kind:function(arm,size=0x160) addr:0x020428f4
-func_02042a54 kind:function(arm,size=0x2c) addr:0x02042a54
-func_02042a80 kind:function(arm,size=0x80) addr:0x02042a80
-func_02042b00 kind:function(arm,size=0x8) addr:0x02042b00
-func_02042b08 kind:function(arm,size=0x1bc) addr:0x02042b08
-func_02042cc4 kind:function(arm,size=0x60) addr:0x02042cc4
-func_02042d24 kind:function(arm,size=0x14) addr:0x02042d24
-func_02042d38 kind:function(arm,size=0x4) addr:0x02042d38
-func_02042d3c kind:function(arm,size=0xfc) addr:0x02042d3c
-func_02042e38 kind:function(arm,size=0xd0) addr:0x02042e38
-func_02042f08 kind:function(arm,size=0x8) addr:0x02042f08
-func_02042f10 kind:function(arm,size=0x18) addr:0x02042f10
-func_02042f28 kind:function(arm,size=0x24) addr:0x02042f28
-func_02042f4c kind:function(arm,size=0x20) addr:0x02042f4c
-func_02042f6c kind:function(arm,size=0x48) addr:0x02042f6c
-func_02042fb4 kind:function(arm,size=0x8) addr:0x02042fb4
-func_02042fbc kind:function(arm,size=0x2c) addr:0x02042fbc
-func_02042fe8 kind:function(arm,size=0xc0) addr:0x02042fe8
-func_020430a8 kind:function(arm,size=0x8) addr:0x020430a8
-func_020430b0 kind:function(arm,size=0x68) addr:0x020430b0
-func_02043118 kind:function(arm,size=0x8) addr:0x02043118
-func_02043120 kind:function(arm,size=0x28) addr:0x02043120
-func_02043148 kind:function(arm,size=0x4) addr:0x02043148
-func_0204314c kind:function(arm,size=0x3c) addr:0x0204314c
-func_02043188 kind:function(arm,size=0x3c) addr:0x02043188
-func_020431c4 kind:function(arm,size=0x3c) addr:0x020431c4
-func_02043200 kind:function(arm,size=0x160) addr:0x02043200
-func_02043360 kind:function(arm,size=0x8) addr:0x02043360
-func_02043368 kind:function(arm,size=0x8) addr:0x02043368
+_ZN7cCell3D8GetImageEv kind:function(arm,size=0x30) addr:0x02041e7c
+_ZN7cCell3D10GetPaletteEv kind:function(arm,size=0x38) addr:0x02041eac
+_ZN7cCell3D15AllocateTextureEjjj kind:function(arm,size=0x114) addr:0x02041ee4
+_ZN9cCepkAnim11GetCellBankEv kind:function(arm,size=0x8) addr:0x02041ff8
+_ZN7cCell3D9LoadFilesEjjjijj kind:function(arm,size=0x244) addr:0x02042000
+_ZN7cCell3D8LoadPackEjjjj kind:function(arm,size=0x164) addr:0x02042244
+_ZN9cCepkAnim7SetPackEP9cCellPack kind:function(arm,size=0x8) addr:0x020423a8
+_ZNK7cCell3D7GetPathEPcjjjijjPKc kind:function(arm,size=0x1c8) addr:0x020423b0
+_ZN7cCell3D9FreeFilesEv kind:function(arm,size=0xc4) addr:0x02042578
+_ZN7cCell3D11FreeTextureEv kind:function(arm,size=0xb8) addr:0x0204263c
+_ZN7cCell3D12SetAnimationEtht kind:function(arm,size=0x1f8) addr:0x020426f4
+_ZN9cCepkAnim8vfunc_34Ei kind:function(arm,size=0x8) addr:0x020428ec
+_ZN7cCell3D12SetDirectionEjh kind:function(arm,size=0x160) addr:0x020428f4
+_ZN7cCell3D14ResetAnimationEv kind:function(arm,size=0x2c) addr:0x02042a54
+_ZN7cCell3D10GetElapsedEv kind:function(arm,size=0x80) addr:0x02042a80
+_ZNK9cCepkAnim8vfunc_18Ev kind:function(arm,size=0x8) addr:0x02042b00
+_ZN7cCell3D9IsVisibleEP11DisplayList kind:function(arm,size=0x1bc) addr:0x02042b08
+_Z9BeforeOamP22NNSG2dRendererInstanceP19NNSG2dRenderSurfacePK14NNSG2dCellDatatPK7MtxFx32 kind:function(arm,size=0x60) addr:0x02042cc4 local
+_Z8AfterOamP22NNSG2dRendererInstanceP19NNSG2dRenderSurfacePK14NNSG2dCellDatatPK7MtxFx32 kind:function(arm,size=0x14) addr:0x02042d24 local
+_ZN7cCell3D14SetPolygonAttrEP11DisplayList kind:function(arm,size=0x4) addr:0x02042d38
+_ZN7cCell3D8DrawCellEP11DisplayList kind:function(arm,size=0xfc) addr:0x02042d3c
+_ZN7cCell3D13UploadTextureEv kind:function(arm,size=0xd0) addr:0x02042e38
+_ZN7cCell3D13GetControllerEv kind:function(arm,size=0x8) addr:0x02042f08
+_ZNK7cCell3D7GetCellEv kind:function(arm,size=0x18) addr:0x02042f10
+_ZNK7cCell3D11GetSequenceEv kind:function(arm,size=0x24) addr:0x02042f28
+_ZN7cCell3D8SetFrameEt kind:function(arm,size=0x20) addr:0x02042f4c
+_ZN7cCell3D8SetSpeedEi kind:function(arm,size=0x48) addr:0x02042f6c
+_ZN9cCepkAnim8SetSpeedEi kind:function(arm,size=0x8) addr:0x02042fb4
+_ZN7cCell3D4TickEi kind:function(arm,size=0x2c) addr:0x02042fbc
+_ZN7cCell3D8TickPackEi kind:function(arm,size=0xc0) addr:0x02042fe8
+_ZNK9cCepkAnim8vfunc_30Ev kind:function(arm,size=0x8) addr:0x020430a8
+_ZNK7cCell3D8IsActiveEv kind:function(arm,size=0x68) addr:0x020430b0
+_ZNK9cCepkAnim8vfunc_1CEv kind:function(arm,size=0x8) addr:0x02043118
+_ZN7cCell3D7RestartEv kind:function(arm,size=0x28) addr:0x02043120
+_ZN7cCell3D13func_02043148Ev kind:function(arm,size=0x4) addr:0x02043148
+_ZNK7cCell3D11GetCellBankEi kind:function(arm,size=0x3c) addr:0x0204314c
+_ZNK7cCell3D11GetAnimBankEi kind:function(arm,size=0x3c) addr:0x02043188
+_ZNK7cCell3D11GetCharDataEi kind:function(arm,size=0x3c) addr:0x020431c4
+_ZN7cCell3D13InitPackEntryEv kind:function(arm,size=0x160) addr:0x02043200
+_ZN9cCepkAnim11GetCharDataEv kind:function(arm,size=0x8) addr:0x02043360
+_ZN9cCepkAnim11GetAnimBankEv kind:function(arm,size=0x8) addr:0x02043368
 _ZN9cResourceC2Ev kind:function(arm,size=0x18) addr:0x02043370
 _ZN9cResourceD1Ev kind:function(arm,size=0x4) addr:0x02043388
 _ZN9cResourceD0Ev kind:function(arm,size=0x14) addr:0x0204338c
@@ -5102,7 +5102,7 @@ func_020a6850 kind:function(arm,size=0x8) addr:0x020a6850
 _ZN8cG2DFileI19NNSG2dCharacterDataLm1313032018EED1Ev kind:function(arm,size=0x14) addr:0x020a6858
 _ZN8cG2DFileI18NNSG2dCellDataBankLm1313031506EED1Ev kind:function(arm,size=0x14) addr:0x020a686c
 _ZN8cG2DFileI18NNSG2dAnimBankDataLm1312902738EED1Ev kind:function(arm,size=0x14) addr:0x020a6880
-func_020a6894 kind:function(thumb,size=0x44) addr:0x020a6894
+_ZN9cCepkAnimC1Ev kind:function(thumb,size=0x44) addr:0x020a6894
 _ZN9cCepkAnimD1Ev kind:function(thumb,size=0x48) addr:0x020a68d8
 _ZN9cCepkAnimD0Ev kind:function(thumb,size=0x4c) addr:0x020a6920
 func_020a696c kind:function(thumb,size=0xf2) addr:0x020a696c
@@ -5188,8 +5188,8 @@ func_020a7954 kind:function(thumb,size=0x2e) addr:0x020a7954
 func_020a7984 kind:function(thumb,size=0x130) addr:0x020a7984
 func_020a7ab4 kind:function(thumb,size=0x80) addr:0x020a7ab4
 func_020a7b34 kind:function(thumb,size=0x26) addr:0x020a7b34
-func_020a7b5c kind:function(thumb,size=0x100) addr:0x020a7b5c
-func_020a7c5c kind:function(thumb,size=0xd8) addr:0x020a7c5c
+_ZN13CellFileCache4LoadEPKcNS_4TypeEi kind:function(thumb,size=0x100) addr:0x020a7b5c
+_ZN13CellFileCache7ReleaseEi kind:function(thumb,size=0xd8) addr:0x020a7c5c
 _ZN8cG2DFileI17NNSG2dPaletteDataLm1313033298EED0Ev kind:function(thumb,size=0x12) addr:0x020a7d34
 func_020a7d48 kind:function(thumb,size=0x30) addr:0x020a7d48
 func_020a7d78 kind:function(thumb,size=0x22) addr:0x020a7d78
@@ -5199,8 +5199,8 @@ func_020a7e1c kind:function(thumb,size=0x10) addr:0x020a7e1c
 func_020a7e2c kind:function(thumb,size=0x76) addr:0x020a7e2c
 _ZN8cG2DFileI17NNSG2dPaletteDataLm1313033298EED1Ev kind:function(thumb,size=0xc) addr:0x020a7ea4
 func_020a7eb0 kind:function(thumb,size=0x26) addr:0x020a7eb0
-func_020a7ed8 kind:function(thumb,size=0x7c) addr:0x020a7ed8
-func_020a7f54 kind:function(thumb,size=0x4a) addr:0x020a7f54
+_ZN13CellPackCache4LoadEPKci kind:function(thumb,size=0x7c) addr:0x020a7ed8
+_ZN13CellPackCache7ReleaseEi kind:function(thumb,size=0x4a) addr:0x020a7f54
 func_020a7fa0 kind:function(thumb,size=0x30) addr:0x020a7fa0
 func_020a7fd0 kind:function(thumb,size=0x22) addr:0x020a7fd0
 func_020a7ff4 kind:function(thumb,size=0x86) addr:0x020a7ff4
@@ -5330,9 +5330,8 @@ sScreenSizes kind:data(any) addr:0x020b3542 local
 sHeights kind:data(any) addr:0x020b3574 local
 sWidths kind:data(any) addr:0x020b3580 local
 data_020b358c kind:data(any) addr:0x020b358c
-data_020b3594 kind:data(any) addr:0x020b3594
-data_020b3598 kind:data(any) addr:0x020b3598
-sCameraUp kind:data(any) addr:0x020b39b0 local
+sEnemies kind:data(any) addr:0x020b3594 local
+sCameraUp kind:data(any) addr:0x020b39a4 local
 sLights kind:data(any) addr:0x020b39e0 local
 data_020b39f0 kind:data(any) addr:0x020b39f0
 data_020b39f1 kind:data(any) addr:0x020b39f1
@@ -6279,7 +6278,7 @@ _ZTV12cG2DCellAnim kind:data(any) addr:0x020c1ba8
 _ZTI12cG2DFileBase kind:data(any) addr:0x020c1bb8
 _ZTS12cG2DFileBase kind:data(any) addr:0x020c1bc0
 _ZTV12cG2DFileBase kind:data(any) addr:0x020c1bd0
-data_020c1bec kind:data(any) addr:0x020c1bec
+sPolygons kind:data(any) addr:0x020c1bec local
 _ZTI14cDisplayObject kind:data(any) addr:0x020c1bf0
 _ZTS7cCell3D kind:data(any) addr:0x020c1bf8
 _ZTI18cDisplayCellAnimEx kind:data(any) addr:0x020c1c04
@@ -6289,29 +6288,7 @@ _ZTS14cDisplayObject kind:data(any) addr:0x020c1c28
 _ZTS16cDisplayCellAnim kind:data(any) addr:0x020c1c3c
 _ZTS18cDisplayCellAnimEx kind:data(any) addr:0x020c1c50
 _ZTV7cCell3D kind:data(any) addr:0x020c1c68
-data_020c1cbb kind:data(any) addr:0x020c1cbb
-data_020c1cd2 kind:data(any) addr:0x020c1cd2
-data_020c1ceb kind:data(any) addr:0x020c1ceb
-data_020c1d0a kind:data(any) addr:0x020c1d0a
-data_020c1d23 kind:data(any) addr:0x020c1d23
-data_020c1d3c kind:data(any) addr:0x020c1d3c
-data_020c1d5a kind:data(any) addr:0x020c1d5a
-data_020c1d77 kind:data(any) addr:0x020c1d77
-data_020c1d94 kind:data(any) addr:0x020c1d94
-data_020c1daf kind:data(any) addr:0x020c1daf
-data_020c1db4 kind:data(any) addr:0x020c1db4
-data_020c1db9 kind:data(any) addr:0x020c1db9
-data_020c1dbe kind:data(any) addr:0x020c1dbe
-data_020c1dda kind:data(any) addr:0x020c1dda
-data_020c1dfb kind:data(any) addr:0x020c1dfb
-data_020c1e1c kind:data(any) addr:0x020c1e1c
-data_020c1e38 kind:data(any) addr:0x020c1e38
-data_020c1e5e kind:data(any) addr:0x020c1e5e
-data_020c1e84 kind:data(any) addr:0x020c1e84
-data_020c1e9f kind:data(any) addr:0x020c1e9f
-data_020c1eba kind:data(any) addr:0x020c1eba
-data_020c1ed1 kind:data(any) addr:0x020c1ed1
-data_020c1ee6 kind:data(any) addr:0x020c1ee6
+@stringBase0 kind:data(any) addr:0x020c1ca4 local
 _ZTI16cResourceManager kind:data(any) addr:0x020c1f00
 _ZTI9cResource kind:data(any) addr:0x020c1f08
 _ZTS9cResource kind:data(any) addr:0x020c1f10
@@ -7592,7 +7569,7 @@ gPadHeld kind:bss addr:0x020dd900
 sPad kind:bss addr:0x020dd902 local
 sTouch kind:bss addr:0x020dd910 local
 sRenderer kind:bss addr:0x020dd91c local
-data_020dd920 kind:bss addr:0x020dd920
+sSavedZ kind:bss addr:0x020dd920 local
 sSlope kind:bss addr:0x020dd924 local
 sInstance kind:bss addr:0x020dd928 local
 sShadowSlope kind:bss addr:0x020dd92c local
