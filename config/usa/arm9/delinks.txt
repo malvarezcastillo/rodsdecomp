@@ -1238,6 +1238,7 @@ src/Main/Graphics/cModel.cpp:
     .bss        start:0x020dd994 end:0x020ddb04
 
 src/Main/Map/cApf.cpp:
+    complete
     .text       start:0x0204698c end:0x020494c8
     .data       start:0x020c23a8 end:0x020c23f0
 

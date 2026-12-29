@@ -377,49 +377,56 @@ static inline bool InsideFloorEdge(fx32 x, fx32 z, const VecFx32 &origin, fx32 d
 static inline bool WithinRadius(fx32 x, fx32 z, const VecFx32 &v, s64 radiusSq) {
     fx32 dx = x - v.x;
     fx32 dz = z - v.z;
-    return (s64) dz * dz + (s64) dx * dx < radiusSq;
+    return (s64) dx * dx + (s64) dz * dz < radiusSq;
 }
 
-static inline fx32 FloorEdgeHeight(const VecFx32 &a, const VecFx32 &b, fx32 dx, fx32 dz, const u8 *flags, int first,
-                                   int second, fx32 x, fx32 z, fx32 radius, s64 radiusSq, fx32 limit, fx32 best) {
-    fx32 px      = x - a.x;
-    fx32 pz      = z - a.z;
-    s64 dxSq     = (s64) dx * dx;
-    s64 dzSq     = (s64) dz * dz;
-    s64 lengthSq = dxSq + dzSq;
-    s64 cross    = (s64) dx * pz - (s64) dz * px;
+static inline void FloorEdgeHeight(const VecFx32 &a, const VecFx32 &b, fx32 dx, fx32 dz, const u8 *flags, int first,
+                                   int second, fx32 x, fx32 z, fx32 radius, s64 radiusSq, fx32 limit, fx32 &height) {
+    s64 edgeSq;
+    s64 det;
+    s64 dzSq;
+    fx32 px   = x - a.x;
+    fx32 pz   = z - a.z;
+    s64 dxSq  = (s64) dx * dx;
+    dzSq      = (s64) dz * dz;
+    s64 cross = (s64) dx * pz - (s64) dz * px;
+
     // Project the cylinder onto the edge in XZ. A nonpositive discriminant misses the edge.
-    s64 det = radiusSq * lengthSq - cross * cross;
+    det = radiusSq * (dxSq + dzSq) - cross * cross;
     if (det > 0) {
         fx32 dy = b.y - a.y;
         if (flags[first] && flags[second]) {
             if (!dy) {
-                return a.y;
+                height = a.y;
+                return;
             }
+            // Cross the 3D edge with the horizontal perpendicular (dz, 0, -dx).
+            s64 radiusTerm;
             s64 nx = (s64) -dx * dy;
-            s64 ny = (s64) dx * dx + (s64) dz * dz;
+            s64 ny = (s64) (b.x - a.x) * dx + (s64) (b.z - a.z) * dz;
             s64 nz = (s64) -dz * dy;
             CP_SetSqrt64(nx * nx + ny * ny + nz * nz);
-            s64 plane = nx * (x - a.x) + nz * (z - a.z) - ny * a.y;
-            s64 slope = (s64) radius * (nx * nx + nz * nz);
-            s64 norm  = CP_GetSqrtResult32();
-            CP_SetDiv64_64(norm * plane - slope, -ny * norm);
-            return CP_GetDivResult32();
+            s64 plane = nx * (x - a.x) + nz * (z - a.z);
+            plane -= ny * a.y;
+            radiusTerm = (s64) radius * (nx * nx + nz * nz);
+            s64 norm   = CP_GetSqrtResult32();
+            CP_SetDiv64_64(norm * plane - radiusTerm, -ny * norm);
+            height = CP_GetDivResult32();
         } else {
-            s64 edgeSq = dxSq + (s64) dy * dy + dzSq;
+            edgeSq = dxSq + (s64) dy * dy + dzSq;
             // The hardware square root takes a 64-bit operand. Restore the shift below.
             CP_SetSqrt64((det >> 8) * (edgeSq >> 8));
             s64 dot  = (s64) dx * px + (s64) dz * pz;
-            s64 rise = dy * dot + ((s64) CP_GetSqrtResult32() << 8);
-            CP_SetDiv64_64(rise, lengthSq);
+            s64 rise = dy * dot;
+            rise += (s64) CP_GetSqrtResult32() << 8;
+            CP_SetDiv64_64(rise, dxSq + dzSq);
             fx32 h    = CP_GetDivResult32();
             s64 along = dot + (s64) h * dy;
             if (0 < along && along < edgeSq && h < limit) {
-                return h + a.y - radius;
+                height = h + a.y - radius;
             }
         }
     }
-    return best;
 }
 
 bool cApfBin::GetGround(Ground *out, const Cylinder &area) const {
@@ -490,11 +497,11 @@ bool cApfBin::GetGround(Ground *out, const Cylinder &area) const {
                         height = c.y;
                     }
                 } else if (!ab && bc && ca) {
-                    height = FloorEdgeHeight(a, b, abX, abZ, floor->mVertexFlags, 0, 1, x, z, radius, radiusSq, limit, best);
+                    FloorEdgeHeight(a, b, abX, abZ, floor->mVertexFlags, 0, 1, x, z, radius, radiusSq, limit, height);
                 } else if (ab && !bc && ca) {
-                    height = FloorEdgeHeight(b, c, bcX, bcZ, floor->mVertexFlags, 1, 2, x, z, radius, radiusSq, limit, best);
+                    FloorEdgeHeight(b, c, bcX, bcZ, floor->mVertexFlags, 1, 2, x, z, radius, radiusSq, limit, height);
                 } else if (ab && bc && !ca) {
-                    height = FloorEdgeHeight(c, a, caX, caZ, floor->mVertexFlags, 2, 0, x, z, radius, radiusSq, limit, best);
+                    FloorEdgeHeight(c, a, caX, caZ, floor->mVertexFlags, 2, 0, x, z, radius, radiusSq, limit, height);
                 }
             }
             if (height > best && height < limit) {
