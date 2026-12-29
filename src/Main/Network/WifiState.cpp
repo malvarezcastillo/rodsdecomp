@@ -194,7 +194,7 @@ void WifiConnection::SetDisconnecting(bool value) {
 u16 WifiConnection::GetAidBitmap() const {
     return mAidBitmap;
 }
-bool WifiConnection::IsConnected(u16 aid) const {
+bool WifiConnection::IsConnected(u32 aid) const {
     return (GetAidBitmap() & (u16) (1 << aid)) != 0;
 }
 u8 WifiConnection::GetHostCount() const {

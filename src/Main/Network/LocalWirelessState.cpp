@@ -365,7 +365,7 @@ void LocalWireless::SetAidBitmap(u16 bitmap) {
 u16 LocalWireless::GetAidBitmap() const {
     return mAidBitmap;
 }
-bool LocalWireless::IsConnected(u16 aid) const {
+bool LocalWireless::IsConnected(u32 aid) const {
     return (mAidBitmap & (u16) (1 << aid)) != 0;
 }
 int LocalWireless::GetLinkLevel() const {

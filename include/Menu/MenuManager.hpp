@@ -88,7 +88,8 @@ public:
     /* 0EEC */ s32 mUnk_EEC;
     /* 0EF0 */ ItemType mUnk_EF0;
     /* 0EF4 */ u8 mLocalId;
-    /* 0EF5 */ u8 mUnk_EF5[3];
+    /* 0EF5 */ u8 mUnk_EF5;
+    /* 0EF6 */ u16 mUnk_EF6;
     /* 0EF8 */ u16 mUnk_EF8;
     /* 0EFA */ u8 mUnk_EFA[0x28];
     /* 0F22 */ Button mButtons[40];

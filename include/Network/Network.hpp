@@ -353,7 +353,7 @@ public:
     int GetError() const;
     bool Receive(u16 aid, u8 *buffer);
     bool IsSharing() const;
-    bool IsConnected(u16 aid) const;
+    bool IsConnected(u32 aid) const;
     int GetLinkLevel() const;
     void CreateExchangeToken(const DWCUserData *user, DWCFriendData *token);
     void CreateFriendToken(const DWCUserData *user, DWCFriendData *token);
@@ -485,7 +485,7 @@ public:
     void ClearError();
     void SetDisconnecting(bool value);
     u16 GetAidBitmap() const;
-    bool IsConnected(u16 aid) const;
+    bool IsConnected(u32 aid) const;
     u8 GetHostCount() const;
     int GetLinkLevel() const;
     int GetNumConnectionHost();
@@ -617,7 +617,7 @@ public:
         return id;
     }
     u16 GetAidBitmap();
-    bool IsConnected(u16 aid);
+    bool IsConnected(u32 aid);
     int GetLinkLevel();
     void SetCounter(u32 index, u16 value);
     u16 GetCounter(u32 index);

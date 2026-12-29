@@ -152,7 +152,7 @@ u16 Multiplayer::GetAidBitmap() {
     return value;
 }
 
-bool Multiplayer::IsConnected(u16 aid) {
+bool Multiplayer::IsConnected(u32 aid) {
     bool value = false;
     if (LocalWireless::GetInstance()) {
         value = LocalWireless::GetInstance()->IsConnected(aid);
