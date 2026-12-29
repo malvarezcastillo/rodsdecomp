@@ -3542,13 +3542,13 @@ func_0207bacc kind:function(thumb,size=0x44) addr:0x0207bacc
 _ZN11Multiplayer10CreateWifiEv kind:function(thumb,size=0x5c) addr:0x0207bb10
 _ZN11Multiplayer11DestroyWifiEv kind:function(thumb,size=0x44) addr:0x0207bb6c
 func_0207bbb0 kind:function(thumb,size=0x74) addr:0x0207bbb0
-func_0207bc24 kind:function(thumb,size=0x58) addr:0x0207bc24
+_ZN11FadeManagerC1Ev kind:function(thumb,size=0x58) addr:0x0207bc24
 _ZN11FadeManager11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x0207bc7c
 _ZN11FadeManager6FadeInEbbt kind:function(thumb,size=0x7c) addr:0x0207bca8
 _ZN11FadeManager7FadeOutEbbbt kind:function(thumb,size=0x90) addr:0x0207bd24
-func_0207bdb4 kind:function(thumb,size=0x30) addr:0x0207bdb4
-func_0207bde4 kind:function(thumb,size=0x34) addr:0x0207bde4
-func_0207be18 kind:function(thumb,size=0x20) addr:0x0207be18
+_ZNK11FadeManager7IsFadedEv kind:function(thumb,size=0x30) addr:0x0207bdb4
+_ZN11FadeManager6UpdateEv kind:function(thumb,size=0x34) addr:0x0207bde4
+_ZN11FadeManager12ApplyTargetsEv kind:function(thumb,size=0x20) addr:0x0207be18
 func_0207be38 kind:function(thumb,size=0xa) addr:0x0207be38
 func_0207be44 kind:function(arm,size=0x4) addr:0x0207be44
 func_0207be48 kind:function(thumb,size=0xe) addr:0x0207be48
@@ -7602,7 +7602,7 @@ data_020ddbbc kind:bss addr:0x020ddbbc
 data_020ddbc0 kind:bss addr:0x020ddbc0
 data_020ddbc4 kind:bss addr:0x020ddbc4
 data_020ddbc8 kind:bss addr:0x020ddbc8
-data_020ddbd4 kind:bss addr:0x020ddbd4
+sInstance kind:bss addr:0x020ddbd4 local
 data_020ddbd8 kind:bss addr:0x020ddbd8
 data_020ddbdc kind:bss addr:0x020ddbdc
 data_020ddbe4 kind:bss addr:0x020ddbe4

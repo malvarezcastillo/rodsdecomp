@@ -1337,6 +1337,11 @@ libs/lua/src/lzio.c:
     complete
     .text       start:0x020734e8 end:0x0207366c
 
+src/Main/Graphics/FadeManager.cpp:
+    complete
+    .text       start:0x0207bc24 end:0x0207be38
+    .bss        start:0x020ddbd4 end:0x020ddbd8
+
 libs/dlmalloc/src/malloc.c:
     complete
     .text       start:0x020814d4 end:0x02084480
