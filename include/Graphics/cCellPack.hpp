@@ -58,18 +58,22 @@ public:
 
 class cCepkAnim {
 public:
+    typedef cG2DFile<NNSG2dCellDataBank, NNS_G2D_BINFILE_SIG_CELL> CellFile;
+    typedef cG2DFile<NNSG2dAnimBankData, NNS_G2D_BINFILE_SIG_CELLANIM> AnimationFile;
+    typedef cG2DFile<NNSG2dCharacterData, NNS_G2D_BINFILE_SIG_CHARACTERDATA> CharacterFile;
+
     /* 00 (vtable) */
     /* 04 */ cCellPack *mPack;
     /* 08 */ s32 mSequence;
     /* 0C */ s32 mFrame;
     /* 10 */ s32 mEntry;
     /* 14 */ fx32 mRemaining;
-    /* 18 */ u32 mUnk_18;
-    /* 1C */ cG2DFile<NNSG2dCharacterData, NNS_G2D_BINFILE_SIG_CHARACTERDATA> mCharacters;
-    /* 34 */ cG2DFile<NNSG2dCellDataBank, NNS_G2D_BINFILE_SIG_CELL> mCells;
-    /* 4C */ cG2DFile<NNSG2dAnimBankData, NNS_G2D_BINFILE_SIG_CELLANIM> mAnimations;
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
+    /* 18 */ u32 mElapsed;
+    /* 1C */ CharacterFile mCharacters;
+    /* 34 */ CellFile mCells;
+    /* 4C */ AnimationFile mAnimations;
+    /* 64 */ s32 mLoops;
+    /* 68 */ s32 mNextSequence;
     /* 6C */ fx32 mSpeed;
     /* 70 */
 
@@ -84,10 +88,10 @@ public:
         return mSequence;
     }
     virtual u32 vfunc_18() const {
-        return mUnk_18;
+        return mElapsed;
     }
     virtual s32 vfunc_1C() const {
-        return mUnk_64;
+        return mLoops;
     }
     virtual cCellPack::Entry *GetEntry() {
         return mPack->GetEntry(mEntry);
@@ -102,10 +106,10 @@ public:
         return mCharacters.mData;
     }
     virtual s32 vfunc_30() const {
-        return mUnk_68;
+        return mNextSequence;
     }
     virtual void vfunc_34(s32 value) {
-        mUnk_68 = value;
+        mNextSequence = value;
     }
     virtual void SetSpeed(fx32 speed) {
         mSpeed = speed;
