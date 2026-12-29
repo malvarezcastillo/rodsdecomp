@@ -170,15 +170,15 @@ public:
     void FindSlot(s32 &slot, bool &dual) const {
         slot = MenuManager::GetInstance()->mEquipSlot;
         dual = false;
-        if (MenuManager::GetInstance()->mUnk_EEC == 1) {
+        if (MenuManager::GetInstance()->mCardMode == 1) {
             u8 member = MenuManager::GetInstance()->GetCharacterSlot();
             if (data_020ddb08->GetCharacter(member)->mJob == 12) {
                 dual = true;
             }
         }
-        if (MenuManager::GetInstance()->mUnk_EDD == 1) {
+        if (MenuManager::GetInstance()->mSlotOverride == 1) {
             slot = 7;
-        } else if (MenuManager::GetInstance()->mUnk_EDD == 2) {
+        } else if (MenuManager::GetInstance()->mSlotOverride == 2) {
             dual = true;
         }
     }
@@ -191,7 +191,7 @@ public:
     }
     void StartTransition(s32 next, bool sub) {
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
         FadeManager::GetInstance()->FadeOut(true, sub, 0, 2);
         mTransition = next;
@@ -206,18 +206,18 @@ public:
     }
     s32 EquippedSlot() const {
         s32 slot = MenuManager::GetInstance()->mEquipSlot;
-        if (MenuManager::GetInstance()->mUnk_EDD == 1) {
+        if (MenuManager::GetInstance()->mSlotOverride == 1) {
             slot = 7;
-        } else if (MenuManager::GetInstance()->mUnk_EDD == 2) {
+        } else if (MenuManager::GetInstance()->mSlotOverride == 2) {
             slot = 1;
         }
         return slot;
     }
     void ResetSlot() {
-        MenuManager::GetInstance()->mUnk_EEA   = false;
-        MenuManager::GetInstance()->mEquipped  = false;
-        MenuManager::GetInstance()->mEquipSlot = 8;
-        MenuManager::GetInstance()->mItemId    = 0xff;
+        MenuManager::GetInstance()->mRestoreEquipment = false;
+        MenuManager::GetInstance()->mEquipped         = false;
+        MenuManager::GetInstance()->mEquipSlot        = 8;
+        MenuManager::GetInstance()->mItemId           = 0xff;
     }
 };
 
@@ -245,7 +245,7 @@ cMainCard::cMainCard() :
     mConfirmed                                  = false;
     mInsertOnExit                               = false;
     MenuManager::GetInstance()->mShowCharacters = false;
-    MenuManager::GetInstance()->mUnk_EA0        = 5;
+    MenuManager::GetInstance()->mDetailCategory = 5;
     mButtonMode                                 = 0;
 }
 
@@ -361,14 +361,14 @@ void cMainCard::Init() {
     this->LoadGraphics();
     mState = 6;
     MenuManager::GetInstance()->ResetTime();
-    MenuManager::GetInstance()->mUnk_ECB            = false;
+    MenuManager::GetInstance()->mNewCard            = false;
     MenuManager::GetInstance()->mButtons[1].mOffset = -32;
     MenuManager::GetInstance()->mButtons[2].mOffset = -32;
     MenuManager::GetInstance()->mButtons[1].mTarget = 0;
     MenuManager::GetInstance()->mButtons[2].mTarget = 0;
-    MenuManager::GetInstance()->mUnk_EBB            = false;
+    MenuManager::GetInstance()->mCanSelectCharacter = false;
     mFiltered                                       = false;
-    switch (MenuManager::GetInstance()->mUnk_EEC) {
+    switch (MenuManager::GetInstance()->mCardMode) {
         case 1:
             mFiltered                              = true;
             MenuManager::GetInstance()->mCardIndex = 0xff;
@@ -403,8 +403,8 @@ void cMainCard::Init() {
                 mBackgroundLoaded = false;
                 mDialog           = false;
                 this->ResetSlot();
-            } else if (MenuManager::GetInstance()->mUnk_EEA) {
-                MenuManager::GetInstance()->mUnk_EEA = false;
+            } else if (MenuManager::GetInstance()->mRestoreEquipment) {
+                MenuManager::GetInstance()->mRestoreEquipment = false;
                 this->RestoreEquipment();
                 mBackgroundLoaded = false;
                 mEquipmentList    = false;
@@ -442,9 +442,9 @@ s32 cMainCard::Update(fx32 step) {
             mState = 8;
             break;
         case 8:
-            if (mInsertOnExit && MenuManager::GetInstance()->mUnk_EEC != 0) {
+            if (mInsertOnExit && MenuManager::GetInstance()->mCardMode != 0) {
                 this->InsertCard();
-                MenuManager::GetInstance()->mUnk_EEC = 0;
+                MenuManager::GetInstance()->mCardMode = 0;
             }
             return 60;
         case 5:
@@ -453,7 +453,7 @@ s32 cMainCard::Update(fx32 step) {
             mPrevious.Tick(FX32_ONE);
             mCursor.Tick(FX32_ONE);
             if (MenuManager::GetInstance()->HasMessage() && MenuManager::GetInstance()->TickMessage()) {
-                MenuManager::GetInstance()->mUnk_EB0 = 0;
+                MenuManager::GetInstance()->mNotice = 0;
             }
             // The original checks both conditions without decrementing the timer.
             if (mTimer > 0) {
@@ -472,7 +472,7 @@ s32 cMainCard::Update(fx32 step) {
                     this->LoadCards();
                     sub = this->LoadDetails();
                     FadeManager::GetInstance()->FadeIn(true, sub, 2);
-                    if (!MenuManager::GetInstance()->mUnk_EEC) {
+                    if (!MenuManager::GetInstance()->mCardMode) {
                         MenuManager::GetInstance()->mEquipSlot = 8;
                     }
                     break;
@@ -494,7 +494,7 @@ s32 cMainCard::Update(fx32 step) {
                     break;
                 case 5: {
                     s32 index = MenuManager::GetInstance()->mCardIndex;
-                    if (!MenuManager::GetInstance()->mUnk_EEC) {
+                    if (!MenuManager::GetInstance()->mCardMode) {
                         mFiltered = false;
                         this->LoadCards();
                         mButtonMode = 0;
@@ -525,16 +525,16 @@ s32 cMainCard::Update(fx32 step) {
                     mConfirmed        = false;
                     MenuManager::GetInstance();
                     this->InsertCard();
-                    if (MenuManager::GetInstance()->mUnk_EEC == 4) {
+                    if (MenuManager::GetInstance()->mCardMode == 4) {
                         MenuManager::GetInstance()->mEquipped = false;
                     }
-                    MenuManager::GetInstance()->mUnk_EEC = 0;
+                    MenuManager::GetInstance()->mCardMode = 0;
                     FadeManager::GetInstance()->FadeIn(true, true, 2);
                     MenuManager::GetInstance()->mEquipSlot = 8;
                     break;
             }
-            mState                               = 5;
-            MenuManager::GetInstance()->mUnk_E9C = 5;
+            mState                                  = 5;
+            MenuManager::GetInstance()->mTransition = 5;
             break;
         }
     }
@@ -594,7 +594,7 @@ void cMainCard::DrawCardText() {
 
     s32 group;
     if (mFiltered) {
-        switch (MenuManager::GetInstance()->mUnk_EF0) {
+        switch (MenuManager::GetInstance()->mCardItemType) {
             case ITEM_KNIFE:
             case ITEM_1H_SWORD:
             case ITEM_2H_SWORD:
@@ -869,7 +869,7 @@ void cMainCard::DrawDialogButtons() {
 void cMainCard::DrawNotice() {
     s32 color   = 0;
     s32 message = 270;
-    switch (MenuManager::GetInstance()->mUnk_EB0) {
+    switch (MenuManager::GetInstance()->mNotice) {
         case 2:
             color   = 12;
             message = 239;
@@ -1106,7 +1106,7 @@ u8 cMainCard::HandleTouch(MenuTouch *touch, u8 result) {
         return 0;
     }
     if (Multiplayer::IsActive() && MenuManager::GetInstance()->mTimeLeft == 0) {
-        MenuManager::GetInstance()->func_02062be8();
+        MenuManager::GetInstance()->ReturnToLobby();
         return result;
     }
 
@@ -1133,10 +1133,10 @@ u8 cMainCard::HandleTouch(MenuTouch *touch, u8 result) {
                 this->ShowCards();
                 mButtonMode = 0;
             } else {
-                switch (MenuManager::GetInstance()->mUnk_EEC) {
+                switch (MenuManager::GetInstance()->mCardMode) {
                     case 0:
                         EnableMenuButton(0);
-                        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                        MenuManager::GetInstance()->mTransition                = 8;
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
 
@@ -1150,7 +1150,7 @@ u8 cMainCard::HandleTouch(MenuTouch *touch, u8 result) {
                     case 2:
                         this->ResetButtons();
                         EnableMenuButton(0);
-                        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                        MenuManager::GetInstance()->mTransition                = 8;
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
@@ -1217,7 +1217,7 @@ u8 cMainCard::HandleTouch(MenuTouch *touch, u8 result) {
             if ((touch->flags & 4) && i + 11 == MenuManager::GetInstance()->mPressedButton) {
                 this->ResetButtons();
                 if (mRow == i) {
-                    switch (MenuManager::GetInstance()->mUnk_EEC) {
+                    switch (MenuManager::GetInstance()->mCardMode) {
                         case 0:
                             if (mEquipmentList) {
                                 this->ChooseEquipment();
@@ -1264,7 +1264,7 @@ u8 cMainCard::HandleTouch(MenuTouch *touch, u8 result) {
 u8 cMainCard::TouchDialog(MenuTouch *touch, u8 result) {
     if (mConfirmed && (touch->flags & 1) && !(touch->flags & 2)) {
         mTimer = 0;
-        switch (MenuManager::GetInstance()->mUnk_EEC) {
+        switch (MenuManager::GetInstance()->mCardMode) {
             case 0:
             case 4:
                 this->Confirm();
@@ -1303,8 +1303,8 @@ u8 cMainCard::TouchDialog(MenuTouch *touch, u8 result) {
             result                                     = 1;
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 10) {
-            if (MenuManager::GetInstance()->mUnk_EEC == 4) {
-                MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            if (MenuManager::GetInstance()->mCardMode == 4) {
+                MenuManager::GetInstance()->mTransition                = 8;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
             } else {
@@ -1356,12 +1356,12 @@ u8 cMainCard::TouchCards(MenuTouch *touch, u8 result) {
             menu->mPartyEnabled[0]                                 = 1;
             menu->mPartyEnabled[1]                                 = 1;
             menu->mPartyEnabled[2]                                 = 1;
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 17;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
             MenuManager::GetInstance()->mEquipped = true;
-            MenuManager::GetInstance()->mUnk_EEC  = 4;
+            MenuManager::GetInstance()->mCardMode = 4;
             data_020ddbd8->PlaySound(0);
         }
     }
@@ -1380,7 +1380,7 @@ u8 cMainCard::TouchEquipment(MenuTouch *touch, u8 result) {
             this->ResetButtons();
             MenuManager::GetInstance()->SetButtonState(3, 1, 0);
 
-            switch (MenuManager::GetInstance()->mUnk_EEC) {
+            switch (MenuManager::GetInstance()->mCardMode) {
                 case 1:
                 case 2: {
                     if ((mEquipmentList ? MenuManager::GetInstance()->mItemId : MenuManager::GetInstance()->mCardIndex) ==
@@ -1416,7 +1416,7 @@ void cMainCard::BackToEquip() {
     menu->mPartyEnabled[0]                                 = 1;
     menu->mPartyEnabled[1]                                 = 1;
     menu->mPartyEnabled[2]                                 = 1;
-    menu->mUnk_E9C                                         = 8;
+    menu->mTransition                                      = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 17;
     MenuManager::GetInstance()->GetMainMenu()->Close();
 
@@ -1431,7 +1431,7 @@ void cMainCard::BackToItems() {
     menu->mPartyEnabled[0]                                 = 1;
     menu->mPartyEnabled[1]                                 = 1;
     menu->mPartyEnabled[2]                                 = 1;
-    menu->mUnk_E9C                                         = 8;
+    menu->mTransition                                      = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 13;
     MenuManager::GetInstance()->GetMainMenu()->Close();
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
@@ -1456,9 +1456,9 @@ void cMainCard::SetPaletteFrame(u8 frame) {
 }
 
 void cMainCard::InitCards() {
-    MenuManager::GetInstance()->mUnk_EA0 = 5;
+    MenuManager::GetInstance()->mDetailCategory = 5;
     if (mFiltered) {
-        ItemType type = MenuManager::GetInstance()->mUnk_EF0;
+        ItemType type = MenuManager::GetInstance()->mCardItemType;
         mCount        = Inventory::GetInstance()->ListCompatibleCards(type, mCards);
     } else {
         mCount = Inventory::GetInstance()->mCounts[3];
@@ -1467,13 +1467,13 @@ void cMainCard::InitCards() {
     mListPage  = 0;
     this->ResetPage(false);
     if (!mCount) {
-        MenuManager::GetInstance()->mUnk_EB0 = 5;
-        MenuManager::GetInstance()->mUnk_EAC = 0;
+        MenuManager::GetInstance()->mNotice     = 5;
+        MenuManager::GetInstance()->mNoticeTime = 0;
     }
 }
 
 void cMainCard::InitEquipment() {
-    MenuManager::GetInstance()->mUnk_EA0 = 5;
+    MenuManager::GetInstance()->mDetailCategory = 5;
     s32 slot;
     bool dual;
     this->FindSlot(slot, dual);
@@ -1482,8 +1482,8 @@ void cMainCard::InitEquipment() {
     mListPage  = 0;
     this->ResetPage(true);
     if (!mCount) {
-        MenuManager::GetInstance()->mUnk_EB0 = 2;
-        MenuManager::GetInstance()->mUnk_EAC = 0;
+        MenuManager::GetInstance()->mNotice     = 2;
+        MenuManager::GetInstance()->mNoticeTime = 0;
     }
 }
 
@@ -1527,12 +1527,12 @@ void cMainCard::UpdateCard() {
         if (mFiltered) {
             index = mCards[index];
         }
-        card                                 = Inventory::GetInstance()->GetCardId(index);
-        MenuManager::GetInstance()->mUnk_EAC = 1;
+        card                                    = Inventory::GetInstance()->GetCardId(index);
+        MenuManager::GetInstance()->mNoticeTime = 1;
     } else {
-        MenuManager::GetInstance()->mCardIndex = 0xff;
-        s32 timer                              = mCount > 0 ? 1 : 0;
-        MenuManager::GetInstance()->mUnk_EAC   = timer;
+        MenuManager::GetInstance()->mCardIndex  = 0xff;
+        s32 timer                               = mCount > 0 ? 1 : 0;
+        MenuManager::GetInstance()->mNoticeTime = timer;
     }
     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
         this->GetDetails()->ShowCard(card);
@@ -1548,12 +1548,12 @@ void cMainCard::UpdateCard() {
 void cMainCard::UpdateEquipment() {
     s32 index = mListPage * 6 + mRow;
     if (index < mCount) {
-        MenuManager::GetInstance()->mItemId  = index;
-        MenuManager::GetInstance()->mUnk_EAC = 1;
+        MenuManager::GetInstance()->mItemId     = index;
+        MenuManager::GetInstance()->mNoticeTime = 1;
     } else {
-        MenuManager::GetInstance()->mItemId  = 0xff;
-        s32 timer                            = mCount > 0 ? 1 : 0;
-        MenuManager::GetInstance()->mUnk_EAC = timer;
+        MenuManager::GetInstance()->mItemId     = 0xff;
+        s32 timer                               = mCount > 0 ? 1 : 0;
+        MenuManager::GetInstance()->mNoticeTime = timer;
     }
     this->CheckCards();
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
@@ -1577,17 +1577,17 @@ void cMainCard::ChooseCard() {
 }
 
 void cMainCard::LoadEquipment() {
-    mEquipmentList                       = true;
-    MenuManager::GetInstance()->mUnk_EAC = 1;
+    mEquipmentList                          = true;
+    MenuManager::GetInstance()->mNoticeTime = 1;
     this->InitEquipment();
     this->CheckCards();
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
 }
 
 void cMainCard::LoadCards() {
-    mEquipmentList                       = false;
-    MenuManager::GetInstance()->mUnk_EAC = 1;
-    u8 index                             = MenuManager::GetInstance()->mCardIndex;
+    mEquipmentList                          = false;
+    MenuManager::GetInstance()->mNoticeTime = 1;
+    u8 index                                = MenuManager::GetInstance()->mCardIndex;
     this->InitCards();
     MenuManager::GetInstance()->mCardIndex = index;
     if (index == 0xff) {
@@ -1610,7 +1610,7 @@ void cMainCard::ChooseEquipment() {
             u8 member = MenuManager::GetInstance()->GetCharacterSlot();
             u8 unit   = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
             s32 slot  = MenuManager::GetInstance()->mEquipSlot;
-            if (MenuManager::GetInstance()->mUnk_EDD == 1) {
+            if (MenuManager::GetInstance()->mSlotOverride == 1) {
                 slot = 7;
             }
             slots = Inventory::GetInstance()->HasEmptyEquippedSlot(unit, slot);
@@ -1620,15 +1620,15 @@ void cMainCard::ChooseEquipment() {
             slots    = Inventory::GetInstance()->GetEquipmentSlotCount(1, item);
         }
         if (slots <= 0) {
-            mFull                                = true;
-            MenuManager::GetInstance()->mUnk_EB0 = 13;
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            mFull                                   = true;
+            MenuManager::GetInstance()->mNotice     = 13;
+            MenuManager::GetInstance()->mNoticeTime = 120;
             data_020ddbd8->PlaySound(2);
             return;
         }
         mFull                                                 = false;
-        MenuManager::GetInstance()->mUnk_EAC                  = 1;
-        MenuManager::GetInstance()->mUnk_E9C                  = 8;
+        MenuManager::GetInstance()->mNoticeTime               = 1;
+        MenuManager::GetInstance()->mTransition               = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
@@ -1666,9 +1666,9 @@ void cMainCard::InsertCard() {
         cCharacter *character = data_020ddb08->GetCharacter(member);
         unit                  = character->GetAppearance().mUnitId;
         slot                  = MenuManager::GetInstance()->mEquipSlot;
-        if (MenuManager::GetInstance()->mUnk_EDD == 1) {
+        if (MenuManager::GetInstance()->mSlotOverride == 1) {
             slot = 7;
-        } else if (MenuManager::GetInstance()->mUnk_EDD == 2) {
+        } else if (MenuManager::GetInstance()->mSlotOverride == 2) {
             slot = 1;
         }
         Inventory::GetInstance()->InsertEquippedCard(unit, slot, index);
@@ -1688,7 +1688,7 @@ void cMainCard::InsertCard() {
         params     = cChrParam::GetInstance();
         params->CalcCharacterStats(&base, &bonuses, &rates, id, arrow, false);
         data_020ddb08->SaveUnit(character->GetId());
-        MenuManager::GetInstance()->func_02061f24(true);
+        MenuManager::GetInstance()->CalculateStats(true);
     } else {
         s32 item = this->FindEquipment();
         Inventory::GetInstance()->InsertStoredCard(index, item);
@@ -1705,7 +1705,7 @@ void cMainCard::InsertCard() {
     } else {
         this->UpdateCard();
     }
-    MenuManager::GetInstance()->mUnk_EDD = 0;
+    MenuManager::GetInstance()->mSlotOverride = 0;
 }
 
 void cMainCard::Cancel() {

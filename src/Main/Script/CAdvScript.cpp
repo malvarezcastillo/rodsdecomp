@@ -521,7 +521,7 @@ void CAdvScript::Update() {
             break;
         }
         case WAIT_2D_EFFECT:
-            if (MainEffect()->mUnk_38 == -1) {
+            if (MainEffect()->mEffectId == -1) {
                 resume = true;
             }
             break;
@@ -556,7 +556,7 @@ void CAdvScript::Start(const char *file) {
     strcpy(CAdvManager::GetInstance()->mScriptFile, file);
     mLua.LoadFile(file);
     mActive = 1;
-    MenuManager::GetInstance()->func_020617a0(true);
+    MenuManager::GetInstance()->CancelSkill(true);
 }
 
 void CAdvScript::WaitDecide() {
@@ -883,7 +883,7 @@ static inline s32 LocalId() {
 }
 
 static inline void ChangeDungeonMap(GameData *game, FieldController *field) {
-    MenuManager::GetInstance()->func_02061738();
+    MenuManager::GetInstance()->RefreshFieldMenus();
     game->mDungeonNo = game->mStart;
     field->ChangeMap(game->mDungeonType, game->mAreas[game->mDungeonNo], 0, 0);
     MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
@@ -956,7 +956,7 @@ int Lua_MultiStart(lua_State *state) {
     switch (lua.GetInt(1)) {
         case 0:
             game->mFloor = 0;
-            MenuManager::GetInstance()->func_02061914(45, 7);
+            MenuManager::GetInstance()->ChangeMenus(45, 7);
             game->mMultiplayerMode = 1;
             game->CopyPartyIds();
             break;
@@ -976,16 +976,16 @@ int Lua_MultiStart(lua_State *state) {
             }
             SaveManager::Result result = SaveManager::GetInstance()->mResult;
             if (result == SaveManager::SUCCESS || result == SaveManager::INVALID) {
-                MenuManager::GetInstance()->func_0206170c(28);
+                MenuManager::GetInstance()->SetMode(28);
             } else if (result == SaveManager::EMPTY) {
-                MenuManager::GetInstance()->func_0206170c(29);
+                MenuManager::GetInstance()->SetMode(29);
             } else {
                 MenuManager::GetInstance()->mReturnMenuId = 51;
                 MenuManager::GetInstance()->mFieldTextId  = 17;
                 if (buffer) {
                     delete[] buffer;
                 }
-                MenuManager::GetInstance()->func_02061914(28, 7);
+                MenuManager::GetInstance()->ChangeMenus(28, 7);
                 break;
             }
             MenuManager::GetInstance()->mItemId       = slot;
@@ -994,14 +994,14 @@ int Lua_MultiStart(lua_State *state) {
             if (buffer) {
                 delete[] buffer;
             }
-            MenuManager::GetInstance()->func_02061914(25, 7);
+            MenuManager::GetInstance()->ChangeMenus(25, 7);
             break;
         }
         case 2:
-            MenuManager::GetInstance()->func_02061914(49, 7);
+            MenuManager::GetInstance()->ChangeMenus(49, 7);
             break;
         case 3:
-            MenuManager::GetInstance()->func_02061914(50, 7);
+            MenuManager::GetInstance()->ChangeMenus(50, 7);
             break;
         case 4:
             data_020ddb08->SaveUnit(0);
@@ -1010,7 +1010,7 @@ int Lua_MultiStart(lua_State *state) {
             game->CopyPartyIds();
             data_020ddb08->CreateLocalParty();
             game->mFloor = 0;
-            MenuManager::GetInstance()->func_02061914(46, 7);
+            MenuManager::GetInstance()->ChangeMenus(46, 7);
             break;
         case 5: {
             cCharacterManager *manager = data_020ddb08;
@@ -1022,11 +1022,11 @@ int Lua_MultiStart(lua_State *state) {
                     character->Revive(character->mStats.GetMaxHp(), true);
                 }
             }
-            MenuManager::GetInstance()->func_02061914(59, 7);
+            MenuManager::GetInstance()->ChangeMenus(59, 7);
             break;
         }
         case 6:
-            MenuManager::GetInstance()->func_02061914(48, 7);
+            MenuManager::GetInstance()->ChangeMenus(48, 7);
             break;
     }
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MULTI_START;
@@ -1035,7 +1035,7 @@ int Lua_MultiStart(lua_State *state) {
 
 int Lua_MultiLotin(lua_State *state) {
     LuaScript lua(state);
-    MenuManager::GetInstance()->func_02061914(47, 7);
+    MenuManager::GetInstance()->ChangeMenus(47, 7);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MULTI_LOTIN;
     return lua.Yield();
 }
@@ -1045,10 +1045,10 @@ int Lua_ExitChatMultiDungeon(lua_State *state) {
     data_020ddb30->mFloor = 0;
     s32 id                = LocalId();
     data_020ddb08->RestoreParty(id);
-    MenuManager::GetInstance()->func_02061738();
+    MenuManager::GetInstance()->RefreshFieldMenus();
     Multiplayer::GetInstance()->DisconnectWifi();
     MenuManager::GetInstance()->mFieldTextId = 18;
-    MenuManager::GetInstance()->func_02061914(56, 7);
+    MenuManager::GetInstance()->ChangeMenus(56, 7);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MULTI_START;
     return lua.Yield();
 }
@@ -1703,7 +1703,7 @@ int Lua_ShopMenuStart(lua_State *state) {
             menu = 40;
             break;
     }
-    MenuManager::GetInstance()->func_02061914(menu, 6);
+    MenuManager::GetInstance()->ChangeMenus(menu, 6);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_SHOP_MENU;
     return lua.Yield();
 }
@@ -1738,7 +1738,7 @@ int Lua_SetShopGoodwill(lua_State *state) {
 
 int Lua_TownSmithyMenu(lua_State *state) {
     LuaScript lua(state);
-    MenuManager::GetInstance()->func_02061914(44, 1);
+    MenuManager::GetInstance()->ChangeMenus(44, 1);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_SHOP_MENU;
     return lua.Yield();
 }
@@ -1770,7 +1770,7 @@ int Lua_EndMoneyWindow(lua_State *state) {
 
 int Lua_StartKafraMenu(lua_State *state) {
     LuaScript lua(state);
-    MenuManager::GetInstance()->func_02061914(39, 8);
+    MenuManager::GetInstance()->ChangeMenus(39, 8);
     return 0;
 }
 
@@ -1945,39 +1945,39 @@ int Lua_StartQuestView(lua_State *state) {
     LuaScript lua(state);
     switch (lua.GetInt(1)) {
         case 6:
-            MenuManager::GetInstance()->func_0206170c(0);
+            MenuManager::GetInstance()->SetMode(0);
             MenuManager::GetInstance()->mQuestView = 0;
             break;
         case 7:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 1;
             break;
         case 0:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 2;
             break;
         case 1:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 3;
             break;
         case 2:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 4;
             break;
         case 3:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 5;
             break;
         case 4:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 6;
             break;
         case 5:
-            MenuManager::GetInstance()->func_0206170c(9);
+            MenuManager::GetInstance()->SetMode(9);
             MenuManager::GetInstance()->mQuestView = 7;
             break;
     }
-    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+    MenuManager::GetInstance()->mTransition                = 8;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 4;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
@@ -2010,7 +2010,7 @@ int Lua_SubClearQuestCnt(lua_State *state) {
 
 int Lua_OpenTacticsWindow(lua_State *state) {
     LuaScript lua(state);
-    MainEffect()->func_ov008_02155974();
+    MainEffect()->CloseTacticsWindow();
     s32 id = lua.GetInt(1);
     if (id != -1) {
         MainEffect()->OpenTacticsWindow(id);
@@ -2068,7 +2068,7 @@ int Lua_SetShortcutSlotNo(lua_State *state) {
     ShortcutManager::GetInstance()->SetSlot(slot);
     if (MainEffect()->mMenuId == 10) {
         MainEffect()->func_ov008_02155488();
-        MainEffect()->func_ov008_021553f4();
+        MainEffect()->ReloadIcons();
     }
     return 0;
 }

@@ -128,7 +128,7 @@ void cFieldButterfly::Init() {
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
-    MenuManager::GetInstance()->func_02061f24(0);
+    MenuManager::GetInstance()->CalculateStats(0);
     mState = 6;
 }
 

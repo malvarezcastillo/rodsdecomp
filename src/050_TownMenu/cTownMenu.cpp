@@ -334,11 +334,11 @@ namespace TownMenu {
         GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
         GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
         MenuManager::GetInstance()->InitVram(GX_VRAM_BG_256_AB, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_32_H, GX_VRAM_SUB_OBJ_16_I);
-        u8 returning                            = MenuManager::GetInstance()->mShopTown != -1 ? 1 : 0;
-        mTown                                   = MenuManager::GetInstance()->GetTownIndex(data_020ddb30->mMapType);
-        u8 town                                 = mTown;
-        MenuManager::GetInstance()->mShopTown   = town;
-        MenuManager::GetInstance()->mUnk_EDA[0] = 1;
+        u8 returning                                  = MenuManager::GetInstance()->mShopTown != -1 ? 1 : 0;
+        mTown                                         = MenuManager::GetInstance()->GetTownIndex(data_020ddb30->mMapType);
+        u8 town                                       = mTown;
+        MenuManager::GetInstance()->mShopTown         = town;
+        MenuManager::GetInstance()->mHasEventPosition = 1;
         if (data_020ddb30->mFlags->Test(88)) {
             data_020ddb30->mFlags->Clear(88);
             this->LoadEntries(1);
@@ -651,9 +651,9 @@ namespace TownMenu {
                     MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
-                    mSwitchSubMenu                       = false;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
+                    mSwitchSubMenu                          = false;
                 }
                 break;
         }
@@ -1068,8 +1068,8 @@ namespace TownMenu {
     }
 
     void cTownMenu::OpenSaveMenu() {
-        MenuManager::GetInstance()->mUnk_E9C = 8;
-        MenuManager::GetInstance()->func_0206170c(27);
+        MenuManager::GetInstance()->mTransition = 8;
+        MenuManager::GetInstance()->SetMode(27);
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 1;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
@@ -1084,7 +1084,7 @@ namespace TownMenu {
         MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = id;
         MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
-        MenuManager::GetInstance()->mUnk_E9C                  = 10;
+        MenuManager::GetInstance()->mTransition               = 10;
         MenuManager::GetInstance()->mUnk_EBA                  = true;
         FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
         mSwitchSubMenu = true;
@@ -1155,8 +1155,8 @@ namespace TownMenu {
     }
 
     void cTownMenu::FreeField() {
-        if (MenuManager::GetInstance()->mUnk_EA8 != -1) {
-            MenuManager::GetInstance()->func_020617c8(1);
+        if (MenuManager::GetInstance()->mActiveSkill != -1) {
+            MenuManager::GetInstance()->CancelShortcutSkill(1);
         }
         SkillManager::GetInstance()->StopAll();
         EffectManager::GetInstance()->RemoveAllEffects();

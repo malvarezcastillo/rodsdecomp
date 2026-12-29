@@ -237,7 +237,7 @@ void cFieldDetails::LoadGraphics() {
     mGauge2.SetSequence(15, true);
 
     s32 icons = 0;
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
         case 1:
         case 2:
@@ -275,7 +275,7 @@ void cFieldDetails::LoadGraphics() {
     mPalettes[9].mPalette.Load("sis1860_sle.NCLR");
     mExtPalette.AllocatePalettes(&mCardPalette, 16);
     menu->GetSubBg()->AllocateTiles(&mCardChars, 8, 192);
-    this->LoadBackground(menu->mUnk_EA0);
+    this->LoadBackground(menu->mDetailCategory);
     this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
     if (!mBlankTile.IsAllocated()) {
         menu->GetSubBg()->AllocateTiles(&mBlankTile, 1, 1);
@@ -338,7 +338,7 @@ void cFieldDetails::Init() {
         this->AllocateScreens();
         this->LoadGraphics();
         mState       = 6;
-        s32 category = MenuManager::GetInstance()->mUnk_EA0;
+        s32 category = MenuManager::GetInstance()->mDetailCategory;
         if (category != 8 && category != 5) {
             this->Refresh();
         }
@@ -374,7 +374,7 @@ s32 cFieldDetails::Update(fx32 step) {
             mFade.Update();
             mGauge1.Tick(FX32_ONE);
             mGauge2.Tick(FX32_ONE);
-            if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
+            if (MenuManager::GetInstance()->mDetailCategory == 0) {
                 for (s32 i = 0; i < 10; i++) {
                     if (++mPalettes[i].mTimer >= 10) {
                         mPalettes[i].mTimer = 0;
@@ -435,7 +435,7 @@ void cFieldDetails::DrawIcons() {
         menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 240, 0, mGaugeChars.mTileOffset,
                                     mGaugePalette.mFirstPalette, 0, sequence, 0);
     }
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
             this->DrawStatus();
         // Fall through.
@@ -450,8 +450,8 @@ void cFieldDetails::DrawIcons() {
             if (((mode == 2 || mode == 4) && menu->mDetailItemId == 255) || (!menu->mEquipped && menu->mItemId == 255)) {
                 return;
             }
-            if (menu->mUnk_EA0 == 1 ||
-                (menu->mUnk_EA0 == 4 && menu->mDetailItemType >= ITEM_KNIFE && menu->mDetailItemType <= ITEM_ACCESSORY)) {
+            if (menu->mDetailCategory == 1 || (menu->mDetailCategory == 4 && menu->mDetailItemType >= ITEM_KNIFE &&
+                                               menu->mDetailItemType <= ITEM_ACCESSORY)) {
                 menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 212, 4, mGaugeChars.mTileOffset,
                                             mGaugePalette.mFirstPalette, 0, 73, 0);
             }
@@ -535,7 +535,7 @@ void cFieldDetails::UpdatePalette(u8 index, u8 frame) {
 }
 
 void cFieldDetails::DrawText() {
-    switch (MenuManager::GetInstance()->mUnk_EA0) {
+    switch (MenuManager::GetInstance()->mDetailCategory) {
         case 8:
             this->func_ov058_0215bfb0();
             break;
@@ -706,7 +706,7 @@ void cFieldDetails::DrawEquipment() {
         if (id == 255) {
             return;
         }
-        refine = menu->mUnk_EE5;
+        refine = menu->mDetailRefine;
     } else if (menu->mEquipped) {
         CharacterAppearance appearance = characters->GetCharacter(menu->GetCharacterSlot())->mAppearance;
         s32 unit                       = appearance.mUnitId;
@@ -884,7 +884,7 @@ void cFieldDetails::DrawShopItem() {
         this->DrawMessage(mText, 32, 1, &mEquipment, false, 20, 9, 0, 0);
         mEquipment.SetMessage(inventory->GetEquipmentNameId(type, id));
         this->DrawMessage(mText, 32, 1, &mEquipment, false, 32, 90, 224, 160, 0, 0);
-        refine = menu->mUnk_EE5;
+        refine = menu->mDetailRefine;
         DrawRefinement(this, refine);
     }
     if (type >= ITEM_KNIFE && type <= ITEM_ARROW) {
@@ -1127,13 +1127,13 @@ void cFieldDetails::DrawFaces() {
         } else {
             DrawSubCell(&mFaces[i].mCells, &mFaces[i].mAnimations, 52 + i * 64, 152, mFaces[i].mChars, mGrayPalette, 1, 0, 0);
         }
-        if (MenuManager::GetInstance()->mUnk_EC0[(u8) i]) {
+        if (MenuManager::GetInstance()->mPartyStatsUp[(u8) i]) {
             DrawSubCell(&mGaugeCells, &mGaugeAnimations, 82 + i * 64, 153, mGaugeChars, mGaugePalette, 0, 0, 0);
         }
-        if (MenuManager::GetInstance()->mUnk_EC3[(u8) i]) {
+        if (MenuManager::GetInstance()->mPartyStatsDown[(u8) i]) {
             DrawSubCell(&mGaugeCells, &mGaugeAnimations, 82 + i * 64, 168, mGaugeChars, mGaugePalette, 0, 1, 0);
         }
-        if (MenuManager::GetInstance()->mUnk_EC6[(u8) i]) {
+        if (MenuManager::GetInstance()->mPartyEquipped[(u8) i]) {
             DrawSubCell(&mGaugeCells, &mGaugeAnimations, 54 + i * 64, 154, mGaugeChars, mGaugePalette, 0, 69, 0);
         }
     }
@@ -1220,7 +1220,7 @@ void cFieldDetails::Refresh() {
 
 void cFieldDetails::LoadItemIcon() {
     MenuManager *menu = MenuManager::GetInstance();
-    s32 category      = menu->mUnk_EA0;
+    s32 category      = menu->mDetailCategory;
     if ((!menu->mEquipped && menu->mItemId == 255) || category == 5) {
         return;
     }
@@ -1558,13 +1558,13 @@ void cFieldDetails::ShowShortcut(bool item) {
 }
 
 void cFieldDetails::ShowSkill(s32 category) {
-    MenuManager *menu = MenuManager::GetInstance();
-    s32 old           = menu->mUnk_EA0;
-    menu->mUnk_EA0    = category;
+    MenuManager *menu     = MenuManager::GetInstance();
+    s32 old               = menu->mDetailCategory;
+    menu->mDetailCategory = category;
     this->Refresh();
-    menu->mUnk_EA0 = old;
-    mRedraw        = true;
-    if (category != menu->mUnk_EA0) {
+    menu->mDetailCategory = old;
+    mRedraw               = true;
+    if (category != menu->mDetailCategory) {
         this->ClearTiles(0, 8, 32, 24);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
         if (menu->mSkillId != 255) {
@@ -1576,10 +1576,10 @@ void cFieldDetails::ShowSkill(s32 category) {
         mUpdatePlanes = true;
         if (category == 7) {
             this->LoadSkillBackground();
-            menu->mUnk_EA0 = 7;
+            menu->mDetailCategory = 7;
         } else {
             this->LoadShortcutBackground();
-            menu->mUnk_EA0 = 6;
+            menu->mDetailCategory = 6;
         }
     }
 }
@@ -1591,7 +1591,7 @@ void cFieldDetails::LoadBackground(s32 category) {
 
 void cFieldDetails::SetBackgroundMode(s32 category) {
     MenuManager *menu = MenuManager::GetInstance();
-    if (category != menu->mUnk_EA0) {
+    if (category != menu->mDetailCategory) {
         GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ);
         mUpdatePlanes = true;
     }
@@ -1645,7 +1645,7 @@ void cFieldDetails::LoadCategory(s32 category) {
             }
             break;
     }
-    if (category != MenuManager::GetInstance()->mUnk_EA0) {
+    if (category != MenuManager::GetInstance()->mDetailCategory) {
         GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     }
 }
@@ -1718,7 +1718,7 @@ void cFieldDetails::UpdateSkillIcons(u8 set) {
     if (icon == 255) {
         return;
     }
-    if (menu->mUnk_EA0 == 7) {
+    if (menu->mDetailCategory == 7) {
         menu->GetSubOam()->DrawCell(&mIconCells, &mIconAnimations, 198, 116, mIconChars.mTileOffset,
                                     mIconPalette.mFirstPalette, 0, icon, 0);
     }

@@ -262,7 +262,7 @@ namespace TextInput {
             return result;
         }
         if (mPage == CHAT && this->CheckButton(touch, 0, &result)) {
-            MenuManager::GetInstance()->mUnk_E9C                   = 7;
+            MenuManager::GetInstance()->mTransition                = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
             data_020ddbbc->SetMode(0);

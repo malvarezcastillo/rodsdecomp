@@ -81,7 +81,7 @@ public:
     void FreeFaces();
     void CancelRestart() {
         data_020ddb30->mFlags->Set(4000);
-        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
@@ -218,7 +218,7 @@ void cMainRestart::Init() {
         unit->mStats   = stats;
         unit->mBonuses = modifiers;
         data_020ddb08->AddPartyMember(0, 0, false);
-        MenuManager::GetInstance()->func_020626d0(&stats, &modifiers);
+        MenuManager::GetInstance()->SetStats(&stats, &modifiers);
         mFrameCount = mSaveData->mFrameCount;
     }
     data_020ddb30->CopyPartyIds();

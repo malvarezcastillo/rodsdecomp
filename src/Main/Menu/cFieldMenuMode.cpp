@@ -17,11 +17,11 @@ cFieldMenuMode::cFieldMenuMode() {
     mCharsShown  = 0;
     mCharDelay   = 0;
     mCharTimer   = 0;
-    mUnk_19      = 0;
+    mDrawStrokes = 0;
     mPage        = 0;
     mUnk_1C      = 0;
     mHasNextPage = false;
-    mUnk_1F      = 0;
+    mMessageOpen = 0;
 }
 
 cFieldMenuMode::~cFieldMenuMode() {}

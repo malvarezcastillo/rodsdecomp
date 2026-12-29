@@ -405,7 +405,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == MenuTouch::Down) {
                     mPressed = 0;
                 } else if (touch->flags == MenuTouch::Released && mPressed == 0) {
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                    MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 26;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
                     switch (MenuManager::GetInstance()->GetMode()) {
@@ -413,7 +413,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                             s32 view = MenuManager::GetInstance()->mQuestView;
                             if (view >= 2 && view <= 6) {
                                 ReturnToFieldMenu(8);
-                                MenuManager::GetInstance()->func_0206170c(0);
+                                MenuManager::GetInstance()->SetMode(0);
                                 if (cGuildManager::GetInstance()->mUnk_18[0]) {
                                     char path[128];
                                     sprintf(path, "%s", cGuildManager::GetInstance()->mUnk_18);
@@ -424,27 +424,27 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                                     CAdvManager::GetInstance()->mScript->Start("/script/quest/bar_10.lbn");
                                 }
                             } else {
-                                MenuManager::GetInstance()->func_0206170c(11);
+                                MenuManager::GetInstance()->SetMode(11);
                             }
                             break;
                         }
                         case 12:
-                            MenuManager::GetInstance()->func_0206170c(13);
+                            MenuManager::GetInstance()->SetMode(13);
                             break;
                         case 18:
-                            MenuManager::GetInstance()->func_0206170c(19);
+                            MenuManager::GetInstance()->SetMode(19);
                             break;
                         case 24:
-                            MenuManager::GetInstance()->func_0206170c(25);
+                            MenuManager::GetInstance()->SetMode(25);
                             break;
                         case 37:
-                            MenuManager::GetInstance()->func_0206170c(38);
+                            MenuManager::GetInstance()->SetMode(38);
                             break;
                         case 28:
-                            MenuManager::GetInstance()->func_0206170c(30);
+                            MenuManager::GetInstance()->SetMode(30);
                             break;
                         case 29:
-                            MenuManager::GetInstance()->func_0206170c(31);
+                            MenuManager::GetInstance()->SetMode(31);
                             break;
                         case 32:
                             break;
@@ -456,28 +456,28 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == MenuTouch::Down) {
                     mPressed = 1;
                 } else if (touch->flags == MenuTouch::Released && mPressed == 1) {
-                    MenuManager::GetInstance()->mUnk_E9C = 8;
+                    MenuManager::GetInstance()->mTransition = 8;
                     switch (MenuManager::GetInstance()->GetMode()) {
                         case 10:
                         case 12:
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
                             MenuManager::GetInstance()->GetMainMenu()->Close();
-                            MenuManager::GetInstance()->func_0206170c(9);
+                            MenuManager::GetInstance()->SetMode(9);
                             break;
                         case 18:
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(14);
+                            MenuManager::GetInstance()->SetMode(14);
                             break;
                         case 24:
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(20);
+                            MenuManager::GetInstance()->SetMode(20);
                             break;
                         case 37:
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(33);
+                            MenuManager::GetInstance()->SetMode(33);
                             break;
                         case 28:
                         case 29:
@@ -488,17 +488,17 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = next;
                                 MenuManager::GetInstance()->mReturnMenuId              = 255;
                                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                                MenuManager::GetInstance()->func_0206170c(0);
+                                MenuManager::GetInstance()->SetMode(0);
                             } else if (MenuManager::GetInstance()->mReturnMenuId == 51) {
                                 MenuManager::GetInstance()->mReturnMenuId = 255;
                                 ReturnToFieldMenu(8);
-                                MenuManager::GetInstance()->func_0206170c(0);
+                                MenuManager::GetInstance()->SetMode(0);
                                 data_020ddb30->mMultiplayerMode = 0;
                                 data_020ddb30->mFlags->Set(91);
                             } else {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
                                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                                MenuManager::GetInstance()->func_0206170c(27);
+                                MenuManager::GetInstance()->SetMode(27);
                             }
                             Inventory::GetInstance()->UpdateBonuses(0, NULL);
                             break;

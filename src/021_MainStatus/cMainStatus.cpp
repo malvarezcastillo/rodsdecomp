@@ -168,7 +168,7 @@ cMainStatus::cMainStatus() :
     }
     MenuManager::GetInstance()->mShowCharacters = false;
     MenuManager::GetInstance()->mStatsChanged   = false;
-    MenuManager::GetInstance()->mUnk_EA0        = 8;
+    MenuManager::GetInstance()->mDetailCategory = 8;
     mTransition                                 = 0;
 }
 
@@ -293,9 +293,9 @@ void cMainStatus::Init() {
         data_020ddb08->CreateCharacter(29, character->GetAppearance(), 0, false);
     }
     if (mUnk_24) {
-        MenuManager::GetInstance()->mUnk_EB0 = 23;
-        MenuManager::GetInstance()->mUnk_EAC = 300;
-        mTransition                          = 0x2000;
+        MenuManager::GetInstance()->mNotice     = 23;
+        MenuManager::GetInstance()->mNoticeTime = 300;
+        mTransition                             = 0x2000;
     } else {
         MenuManager::GetInstance()->ClearNotice();
     }
@@ -334,13 +334,13 @@ s32 cMainStatus::Update(fx32 step) {
             mIcon.Tick(FX32_ONE);
             if (menu->HasMessage()) {
                 if (menu->TickMessage()) {
-                    menu->mUnk_EB0 = 0;
+                    menu->mNotice = 0;
                     if (data_020ddb30->mMode != 2) {
                         mBackgroundLoaded                                 = false;
                         mConfirm                                          = false;
                         mApply                                            = false;
                         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-                        menu->mUnk_E9C                                    = 10;
+                        menu->mTransition                                 = 10;
                         FadeManager::GetInstance()->FadeOut(true, false, false, 2);
                         mTransition = 0;
                     } else if (mTransition == 0x2000) {
@@ -348,7 +348,7 @@ s32 cMainStatus::Update(fx32 step) {
                         MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                         MenuManager::GetInstance()->GetSubMenu()->mState      = 7;
-                        menu->mUnk_E9C                                        = 10;
+                        menu->mTransition                                     = 10;
                         FadeManager::GetInstance()->FadeOut(false, true, false, 2);
                     } else {
                         mConfirm    = true;
@@ -371,7 +371,7 @@ s32 cMainStatus::Update(fx32 step) {
                 MenuManager::GetInstance()->GetSubMenu()->mState = 0;
                 MenuManager::GetInstance()->GetSubMenu()->Init();
                 MenuManager::GetInstance()->GetSubMenu()->mState = 5;
-                MenuManager::GetInstance()->mUnk_E9C             = 5;
+                MenuManager::GetInstance()->mTransition          = 5;
                 if (mTransition >= 0x100) {
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
                     if (mTransition == 0x2000) {
@@ -385,17 +385,17 @@ s32 cMainStatus::Update(fx32 step) {
                 }
             } else {
                 MenuManager::GetInstance()->GetMainMenu()->mState = 5;
-                MenuManager::GetInstance()->mUnk_E9C              = 5;
+                MenuManager::GetInstance()->mTransition           = 5;
                 FadeManager::GetInstance()->FadeIn(true, false, 2);
             }
             if (mApply) {
                 this->ApplyStats();
                 this->CheckPoints();
-                MenuManager::GetInstance()->mUnk_EB0 = 22;
-                MenuManager::GetInstance()->mUnk_EAC = 300;
-                MenuManager *manager                 = MenuManager::GetInstance();
-                cCharacterManager *chars             = data_020ddb08;
-                u8 slot                              = manager->GetCharacterSlot();
+                MenuManager::GetInstance()->mNotice     = 22;
+                MenuManager::GetInstance()->mNoticeTime = 300;
+                MenuManager *manager                    = MenuManager::GetInstance();
+                cCharacterManager *chars                = data_020ddb08;
+                u8 slot                                 = manager->GetCharacterSlot();
                 chars->SaveUnit(slot);
                 mTransition = 0x1000;
             }
@@ -783,23 +783,23 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
         }
     }
     if (multi && menu->mTimeLeft == 0) {
-        menu->func_02062be8();
+        menu->ReturnToLobby();
         return result;
     }
 
     if (mTransition == 0x3000) {
-        menu->mUnk_E9C                                         = 8;
+        menu->mTransition                                      = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 1;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-        MenuManager::GetInstance()->func_0206170c(27);
+        MenuManager::GetInstance()->SetMode(27);
         this->ApplyStats();
         return result;
     }
     if (mTransition >= 0x1000) {
         if (touch->flags & 4) {
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
             data_020ddbd8->PlaySound(0);
         }
         return result;
@@ -814,7 +814,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
         if ((touch->flags & 4) && menu->mPressedButton == 0) {
             if (data_020ddb30->mMode != 2) {
                 menu->SetButtonState(0, 1, 0);
-                menu->mUnk_E9C                                         = 8;
+                menu->mTransition                                      = 8;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
@@ -845,7 +845,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
                     ++mTransition;
                 }
                 MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-                menu->mUnk_E9C                                    = 10;
+                menu->mTransition                                 = 10;
                 FadeManager::GetInstance()->FadeOut(true, sub, false, 2);
                 data_020ddbd8->PlaySound(0);
             }
@@ -883,7 +883,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                 }
                 MenuManager::GetInstance()->GetSubMenu()->mState = 8;
-                menu->mUnk_E9C                                   = 10;
+                menu->mTransition                                = 10;
                 mTransition                                      = 0x100;
                 FadeManager::GetInstance()->FadeOut(false, true, false, 2);
                 data_020ddbd8->PlaySound(0);
@@ -952,14 +952,14 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
                 if (mConfirm) {
                     mApply                                            = true;
                     MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-                    menu->mUnk_E9C                                    = 10;
+                    menu->mTransition                                 = 10;
                     mTransition                                       = 0x1000;
                     FadeManager::GetInstance()->FadeOut(true, false, false, 2);
                 } else {
                     this->ReadStats();
                     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                     menu->SetButtonState(0, 1, 0);
-                    menu->mUnk_E9C                                         = 8;
+                    menu->mTransition                                      = 8;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
                     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId != 1) {
@@ -985,7 +985,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
                 } else {
                     mApply                                            = false;
                     MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-                    menu->mUnk_E9C                                    = 10;
+                    menu->mTransition                                 = 10;
                     mTransition                                       = 1;
                     FadeManager::GetInstance()->FadeOut(true, false, false, 2);
                 }
@@ -1014,7 +1014,7 @@ void cMainStatus::SetPaletteFrame(u8 frame) {
 void cMainStatus::ReadStats() {
     u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
     mPoints = data_020ddb08->GetCharacter(slot)->mStats.mBase.mStatusPoints;
-    MenuManager::GetInstance()->func_02061f24(0);
+    MenuManager::GetInstance()->CalculateStats(0);
 }
 
 void cMainStatus::ApplyStats() {

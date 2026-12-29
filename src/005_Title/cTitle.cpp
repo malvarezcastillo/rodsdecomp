@@ -961,7 +961,7 @@ void cTitle::Update() {
                     ++mState;
                 } else if (mSelection == 1) {
                     mButtons[1].SetSequence(6, true);
-                    MenuManager::GetInstance()->mUnk_E9C               = 8;
+                    MenuManager::GetInstance()->mTransition            = 8;
                     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 34;
                     MenuManager::GetInstance()->mMainMenu->mState      = 7;
                     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 1;
@@ -974,7 +974,7 @@ void cTitle::Update() {
                     ++mState;
                 } else if (mSelection == 2) {
                     mButtons[2].SetSequence(7, true);
-                    MenuManager::GetInstance()->mUnk_E9C               = 8;
+                    MenuManager::GetInstance()->mTransition            = 8;
                     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 33;
                     MenuManager::GetInstance()->mMainMenu->mState      = 7;
                     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 1;

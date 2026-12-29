@@ -456,7 +456,7 @@ namespace MultiMenu {
     void cMultiGameOver::LeaveGame() {
         data_020ddb30->mFloor = 0;
         data_020ddb08->RestoreParty(mLocalId);
-        MenuManager::GetInstance()->func_02061738();
+        MenuManager::GetInstance()->RefreshFieldMenus();
         if (this->IsMode(1)) {
             Multiplayer::GetInstance()->mMode = 0;
             Multiplayer::GetInstance()->StopLocal(0);
@@ -549,7 +549,7 @@ namespace MultiMenu {
     void cMultiGameOver::FinishVote() {
         if (mChoices[mLocalId] == 0) {
             data_020ddb30->mFloor                                  = 0;
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
             MenuManager::GetInstance()->GetMainMenu()->Close();
         } else {

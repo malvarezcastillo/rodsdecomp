@@ -35,9 +35,9 @@ namespace MultiMenu {
         }
         SetPartyDisplay(MenuManager::GetInstance(), true);
         for (u8 i = 0; i < 3; ++i) {
-            MenuManager::GetInstance()->mUnk_EC0[i] = 0;
-            MenuManager::GetInstance()->mUnk_EC3[i] = 0;
-            MenuManager::GetInstance()->mUnk_EC6[i] = 0;
+            MenuManager::GetInstance()->mPartyStatsUp[i]   = 0;
+            MenuManager::GetInstance()->mPartyStatsDown[i] = 0;
+            MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
         }
         if (data_020ddb30->mFloor == 15) {
             data_020ddb30->mFlags->Set(89);
@@ -245,13 +245,13 @@ namespace MultiMenu {
         }
         SaveManager::Result result = SaveManager::GetInstance()->mResult;
         if (result == SaveManager::SUCCESS || result == SaveManager::INVALID) {
-            MenuManager::GetInstance()->func_0206170c(28);
+            MenuManager::GetInstance()->SetMode(28);
         } else if (result == SaveManager::EMPTY) {
-            MenuManager::GetInstance()->func_0206170c(29);
+            MenuManager::GetInstance()->SetMode(29);
         } else {
             MenuManager::GetInstance()->mReturnMenuId              = returnMenu;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
             if (save) {
                 delete[] save;
@@ -259,7 +259,7 @@ namespace MultiMenu {
             return;
         }
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 25;
-        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
         MenuManager::GetInstance()->mItemId                    = slot;
         MenuManager::GetInstance()->mReturnMenuId              = returnMenu;

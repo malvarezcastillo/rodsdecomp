@@ -92,7 +92,7 @@ namespace MultiMenu {
             return mMotion.mSlots[3].type == 4 || mMotion.mSlots[7].type == 4;
         }
         void ConfirmGender() {
-            this->SetPage(mGender != MenuManager::GetInstance()->mUnk_F1F ? 6 : 0);
+            this->SetPage(mGender != MenuManager::GetInstance()->mCharacterGender ? 6 : 0);
             data_020ddbd8->PlaySound(0);
         }
     };
@@ -123,18 +123,18 @@ namespace MultiMenu {
             mFace   = sFaces[data_020ddb30->mFace];
             mColor  = sColors[data_020ddb30->mColor];
             strcpy(MenuManager::GetInstance()->mLoginName, mName);
-            u8 gender                            = mGender;
-            MenuManager::GetInstance()->mUnk_F1F = gender;
-            u8 face                              = sFaces[mFace];
-            MenuManager::GetInstance()->mUnk_F20 = face;
-            u8 color                             = sColors[mColor];
-            MenuManager::GetInstance()->mUnk_F21 = color;
-            mAlpha                               = 0;
+            u8 gender                                    = mGender;
+            MenuManager::GetInstance()->mCharacterGender = gender;
+            u8 face                                      = sFaces[mFace];
+            MenuManager::GetInstance()->mCharacterFace   = face;
+            u8 color                                     = sColors[mColor];
+            MenuManager::GetInstance()->mCharacterColor  = color;
+            mAlpha                                       = 0;
         } else {
             strcpy(mName, MenuManager::GetInstance()->mLoginName);
-            mGender = MenuManager::GetInstance()->mUnk_F1F;
-            mFace   = sFaces[MenuManager::GetInstance()->mUnk_F20];
-            mColor  = sColors[MenuManager::GetInstance()->mUnk_F21];
+            mGender = MenuManager::GetInstance()->mCharacterGender;
+            mFace   = sFaces[MenuManager::GetInstance()->mCharacterFace];
+            mColor  = sColors[MenuManager::GetInstance()->mCharacterColor];
             mAlpha  = 0;
         }
         cCharacter *leader             = data_020ddb08->GetCharacter(0);
@@ -371,17 +371,17 @@ namespace MultiMenu {
                     data_020ddbd8->PlaySound(1);
                     return result;
                 case 1:
-                    mFace = sFaces[MenuManager::GetInstance()->mUnk_F20];
+                    mFace = sFaces[MenuManager::GetInstance()->mCharacterFace];
                     this->SetPage(0);
                     data_020ddbd8->PlaySound(1);
                     return result;
                 case 2:
-                    mColor = sColors[MenuManager::GetInstance()->mUnk_F21];
+                    mColor = sColors[MenuManager::GetInstance()->mCharacterColor];
                     this->SetPage(0);
                     data_020ddbd8->PlaySound(1);
                     return result;
                 case 3:
-                    mGender = MenuManager::GetInstance()->mUnk_F1F;
+                    mGender = MenuManager::GetInstance()->mCharacterGender;
                     this->SetPage(0);
                     data_020ddbd8->PlaySound(1);
                     return result;
@@ -421,8 +421,8 @@ namespace MultiMenu {
                 break;
             case 1:
                 if (this->CheckButton(touch, 4, &result)) {
-                    u8 value                             = sFaces[mFace];
-                    MenuManager::GetInstance()->mUnk_F20 = value;
+                    u8 value                                   = sFaces[mFace];
+                    MenuManager::GetInstance()->mCharacterFace = value;
                     this->SetPage(0);
                     data_020ddbd8->PlaySound(0);
                     return result;
@@ -434,7 +434,7 @@ namespace MultiMenu {
                             break;
                         }
                         if (mFace == choice) {
-                            MenuManager::GetInstance()->mUnk_F20 = sFaces[mFace];
+                            MenuManager::GetInstance()->mCharacterFace = sFaces[mFace];
                             this->SetPage(0);
                             data_020ddbd8->PlaySound(0);
                             return result;
@@ -448,8 +448,8 @@ namespace MultiMenu {
                 break;
             case 2:
                 if (this->CheckButton(touch, 4, &result)) {
-                    u8 value                             = sColors[mColor];
-                    MenuManager::GetInstance()->mUnk_F21 = value;
+                    u8 value                                    = sColors[mColor];
+                    MenuManager::GetInstance()->mCharacterColor = value;
                     this->SetPage(0);
                     data_020ddbd8->PlaySound(0);
                     return result;
@@ -461,7 +461,7 @@ namespace MultiMenu {
                             break;
                         }
                         if (mColor == choice) {
-                            MenuManager::GetInstance()->mUnk_F21 = sColors[mColor];
+                            MenuManager::GetInstance()->mCharacterColor = sColors[mColor];
                             this->SetPage(0);
                             data_020ddbd8->PlaySound(0);
                             return result;
@@ -530,8 +530,8 @@ namespace MultiMenu {
                     return result;
                 }
                 if (mPage == 6 && this->CheckButton(touch, 1, &result)) {
-                    u8 gender                            = mGender;
-                    MenuManager::GetInstance()->mUnk_F1F = gender;
+                    u8 gender                                    = mGender;
+                    MenuManager::GetInstance()->mCharacterGender = gender;
                     this->SetPage(0);
                     data_020ddbd8->PlaySound(0);
                     return result;

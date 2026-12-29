@@ -166,7 +166,7 @@ namespace ItemShopSell {
                 break;
         }
         mState                                 = 0;
-        MenuManager::GetInstance()->mUnk_EB0   = 0;
+        MenuManager::GetInstance()->mNotice    = 0;
         MenuManager::GetInstance()->mEquipped  = false;
         MenuManager::GetInstance()->mEquipSlot = SLOT_ARROW;
         mPaletteFrame                          = 0;
@@ -187,16 +187,16 @@ namespace ItemShopSell {
         menu->mPartyEnabled[1] = 1;
         menu->mPartyEnabled[2] = 1;
         for (u8 i = 0; i < 3; ++i) {
-            MenuManager::GetInstance()->mUnk_EC0[i] = 0;
-            MenuManager::GetInstance()->mUnk_EC3[i] = 0;
-            MenuManager::GetInstance()->mUnk_EC6[i] = 0;
+            MenuManager::GetInstance()->mPartyStatsUp[i]   = 0;
+            MenuManager::GetInstance()->mPartyStatsDown[i] = 0;
+            MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
         }
         mMode    = mode;
         mCarried = mode != 3;
         MenuManager::GetInstance()->SetCharacterSlot(0);
         MenuManager::GetInstance()->mUnk_EBA        = false;
         MenuManager::GetInstance()->mShowCharacters = true;
-        MenuManager::GetInstance()->mUnk_EAC        = 0;
+        MenuManager::GetInstance()->mNoticeTime     = 0;
     }
 
     cItemShopSell::~cItemShopSell() {
@@ -229,8 +229,8 @@ namespace ItemShopSell {
             }
             this->CheckCards();
         } else {
-            MenuManager::GetInstance()->mUnk_EAC = 1;
-            u8 index                             = MenuManager::GetInstance()->mItemId;
+            MenuManager::GetInstance()->mNoticeTime = 1;
+            u8 index                                = MenuManager::GetInstance()->mItemId;
             this->ShowEquipment();
             mListPage                           = index / 6;
             mRow                                = index % 6;
@@ -372,7 +372,7 @@ namespace ItemShopSell {
                 mNext.Tick(FX32_ONE);
                 mPrevious.Tick(FX32_ONE);
                 if (MenuManager::GetInstance()->HasMessage() && MenuManager::GetInstance()->TickMessage()) {
-                    MenuManager::GetInstance()->mUnk_EB0 = 0;
+                    MenuManager::GetInstance()->mNotice = 0;
                 }
                 if (mButtonTimer > 0 && --mButtonTimer == 0) {
                     MenuManager::GetInstance()->ClearButtons();
@@ -391,10 +391,10 @@ namespace ItemShopSell {
                     mBackgroundLoaded = false;
                     mDialog ^= 1;
                     if (mDialog) {
-                        mConfirmed                           = false;
-                        MenuManager::GetInstance()->mUnk_EBB = false;
-                    } else if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
-                        MenuManager::GetInstance()->mUnk_EBB = true;
+                        mConfirmed                                      = false;
+                        MenuManager::GetInstance()->mCanSelectCharacter = false;
+                    } else if (MenuManager::GetInstance()->mDetailCategory == 1) {
+                        MenuManager::GetInstance()->mCanSelectCharacter = true;
                     }
                     s32 next          = MenuManager::GetInstance()->GetSubMenu()->mNextMenuId;
                     MenuManager *menu = MenuManager::GetInstance();
@@ -404,8 +404,8 @@ namespace ItemShopSell {
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(true, true, 2);
                     this->UpdateDetails();
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
                 } else {
                     s32 next          = MenuManager::GetInstance()->GetSubMenu()->mNextMenuId;
                     MenuManager *menu = MenuManager::GetInstance();
@@ -414,8 +414,8 @@ namespace ItemShopSell {
                     MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
                     this->UpdateDetails();
                     mSwitchSubMenu = false;
                 }
@@ -446,7 +446,7 @@ namespace ItemShopSell {
             if ((touch->flags & 4) && menu->mPressedButton == 5) {
                 menu->ClearButtons();
                 menu->SetButtonState(5, 1, 0);
-                if (menu->mUnk_EA0 != 0) {
+                if (menu->mDetailCategory != 0) {
                     this->ChangeSubMenu(6);
                     this->ShowConsumables();
                     this->GetDetails()->LoadBackground(0);
@@ -465,7 +465,7 @@ namespace ItemShopSell {
             if ((touch->flags & 4) && menu->mPressedButton == 6) {
                 menu->ClearButtons();
                 menu->SetButtonState(6, 1, 0);
-                if (menu->mUnk_EA0 != 1) {
+                if (menu->mDetailCategory != 1) {
                     this->CycleCharacter(0);
                     this->ShowEquipment();
                     this->GetDetails()->LoadBackground(1);
@@ -484,7 +484,7 @@ namespace ItemShopSell {
             if ((touch->flags & 4) && menu->mPressedButton == 7) {
                 menu->ClearButtons();
                 menu->SetButtonState(7, 1, 0);
-                if (menu->mUnk_EA0 != 2) {
+                if (menu->mDetailCategory != 2) {
                     this->ChangeSubMenu(6);
                     this->ShowSundries();
                     this->GetDetails()->LoadBackground(2);
@@ -503,17 +503,17 @@ namespace ItemShopSell {
             if ((touch->flags & 4) && menu->mPressedButton == 0) {
 
                 menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
-                menu->mUnk_EBB                                = false;
+                menu->mCanSelectCharacter                     = false;
                 menu->SetButtonState(0, 1, 0);
                 if (mMode == 3) {
-                    menu->mUnk_E9C                                         = 8;
+                    menu->mTransition                                      = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 5;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
                     menu->ClearNotice();
                     menu->SetCharacterSlot(Multiplayer::GetLocalPlayerId());
-                    MenuManager::GetInstance()->func_0206170c(1);
+                    MenuManager::GetInstance()->SetMode(1);
                 } else {
-                    menu->mUnk_E9C                                         = 7;
+                    menu->mTransition                                      = 7;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                     data_020ddb30->mMode                                   = 7;
@@ -596,8 +596,8 @@ namespace ItemShopSell {
                 if ((touch->flags & 4) && menu->mPressedButton == 8) {
                     menu->ClearButtons();
                     menu->SetButtonState(8, 1, 0);
-                    menu->mUnk_EEC                                        = 5;
-                    menu->mUnk_E9C                                        = 8;
+                    menu->mCardMode                                       = 5;
+                    menu->mTransition                                     = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
                     MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
@@ -660,7 +660,7 @@ namespace ItemShopSell {
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 178, y, 0, 0);
         }
         s32 color, id;
-        switch (MenuManager::GetInstance()->mUnk_EB0) {
+        switch (MenuManager::GetInstance()->mNotice) {
             case 50:
                 color = 12;
                 id    = 358;
@@ -687,11 +687,11 @@ namespace ItemShopSell {
                 break;
             default:
                 color = 0;
-                if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
+                if (MenuManager::GetInstance()->mDetailCategory == 0) {
                     id = 339;
-                } else if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+                } else if (MenuManager::GetInstance()->mDetailCategory == 1) {
                     id = 349;
-                } else if (MenuManager::GetInstance()->mUnk_EA0 == 2) {
+                } else if (MenuManager::GetInstance()->mDetailCategory == 2) {
                     id = 340;
                 }
                 break;
@@ -726,7 +726,7 @@ namespace ItemShopSell {
             s32 id;
             u8 refine = 0;
             this->GetItem(index, &type, &id, &refine);
-            if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
+            if (MenuManager::GetInstance()->mDetailCategory == 0) {
                 mItemMessage.SetMessage(id);
                 this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
                 Inventory *inventory = Inventory::GetInstance();
@@ -737,7 +737,7 @@ namespace ItemShopSell {
                 MenuManager *menu = MenuManager::GetInstance();
                 s32 color         = menu->GetQuantityColor(count, (s16) limit);
                 this->DrawString(mText, 32, color, text, 191, 51 + i % 6 * 16, 0, 0);
-            } else if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+            } else if (MenuManager::GetInstance()->mDetailCategory == 1) {
                 ItemType equipmentType = ITEM_CONSUMPTION;
                 s32 equipmentId        = 0;
                 Inventory *inventory   = Inventory::GetInstance();
@@ -752,7 +752,7 @@ namespace ItemShopSell {
                     u16 sequence = data_020c4cc0[slots - 1][count];
                     DrawMainCell(&mCells, &mAnimations, 191, 48 + i % 6 * 16, mObjChars, mObjPalette, 1, sequence, 0);
                 }
-            } else if (MenuManager::GetInstance()->mUnk_EA0 == 2) {
+            } else if (MenuManager::GetInstance()->mDetailCategory == 2) {
                 mItemMessage.SetMessage(id);
                 this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
                 Inventory *inventory = Inventory::GetInstance();
@@ -772,8 +772,8 @@ namespace ItemShopSell {
     void cItemShopSell::DrawButtons() {
         {
             u8 palette;
-            u8 sequence  = MenuManager::GetInstance()->mUnk_EA0 == 0 ? 74 : 73;
-            s32 priority = MenuManager::GetInstance()->mUnk_EA0 == 0 ? 1 : 2;
+            u8 sequence  = MenuManager::GetInstance()->mDetailCategory == 0 ? 74 : 73;
+            s32 priority = MenuManager::GetInstance()->mDetailCategory == 0 ? 1 : 2;
             palette      = mObjPalette.mFirstPalette;
             u16 tile     = mObjChars.mTileOffset;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 28, 24, tile, palette, priority,
@@ -781,8 +781,8 @@ namespace ItemShopSell {
         }
         {
             u8 palette;
-            u8 sequence  = MenuManager::GetInstance()->mUnk_EA0 == 1 ? 74 : 73;
-            s32 priority = MenuManager::GetInstance()->mUnk_EA0 == 1 ? 1 : 2;
+            u8 sequence  = MenuManager::GetInstance()->mDetailCategory == 1 ? 74 : 73;
+            s32 priority = MenuManager::GetInstance()->mDetailCategory == 1 ? 1 : 2;
             palette      = mObjPalette.mFirstPalette;
             u16 tile     = mObjChars.mTileOffset;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 69, 24, tile, palette, priority,
@@ -790,8 +790,8 @@ namespace ItemShopSell {
         }
         {
             u8 palette;
-            u8 sequence  = MenuManager::GetInstance()->mUnk_EA0 == 2 ? 74 : 73;
-            s32 priority = MenuManager::GetInstance()->mUnk_EA0 == 2 ? 1 : 2;
+            u8 sequence  = MenuManager::GetInstance()->mDetailCategory == 2 ? 74 : 73;
+            s32 priority = MenuManager::GetInstance()->mDetailCategory == 2 ? 1 : 2;
             palette      = mObjPalette.mFirstPalette;
             u16 tile     = mObjChars.mTileOffset;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 110, 24, tile, palette, priority,
@@ -865,7 +865,7 @@ namespace ItemShopSell {
                     CopyMainBgChars(mBgChars, file, 8);
                 }
                 {
-                    if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+                    if (MenuManager::GetInstance()->mDetailCategory == 1) {
                         buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
                     } else {
                         buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1900_shop_bg1_nsc.bin"));
@@ -948,7 +948,7 @@ namespace ItemShopSell {
         MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = id;
         MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
-        MenuManager::GetInstance()->mUnk_E9C                  = 10;
+        MenuManager::GetInstance()->mTransition               = 10;
         MenuManager::GetInstance()->mUnk_EBA                  = true;
         FadeManager::GetInstance()->FadeOut(false, true, false, 2);
         mSwitchSubMenu = true;
@@ -973,7 +973,7 @@ namespace ItemShopSell {
         if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
             this->GetDetails()->Refresh();
-            if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+            if (MenuManager::GetInstance()->mDetailCategory == 1) {
                 ItemType type = ITEM_TYPE_COUNT;
                 s32 id        = 0;
                 if (MenuManager::GetInstance()->mItemId != 0xff) {
@@ -989,9 +989,9 @@ namespace ItemShopSell {
                 menu->mPartyEnabled[1] = 1;
                 menu->mPartyEnabled[2] = 1;
                 for (u8 i = 0; i < 3; ++i) {
-                    MenuManager::GetInstance()->mUnk_EC0[i] = 0;
-                    MenuManager::GetInstance()->mUnk_EC3[i] = 0;
-                    MenuManager::GetInstance()->mUnk_EC6[i] = 0;
+                    MenuManager::GetInstance()->mPartyStatsUp[i]   = 0;
+                    MenuManager::GetInstance()->mPartyStatsDown[i] = 0;
+                    MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
                 }
             }
         } else if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 1) {
@@ -1043,9 +1043,9 @@ namespace ItemShopSell {
         u16 index         = menu->mItemId;
         if (index == 0xff) {
             for (u8 i = 0; i < 3; ++i) {
-                menu->mUnk_EC0[i] = 0;
-                menu->mUnk_EC3[i] = 0;
-                menu->mUnk_EC6[i] = 0;
+                menu->mPartyStatsUp[i]   = 0;
+                menu->mPartyStatsDown[i] = 0;
+                menu->mPartyEquipped[i]  = 0;
             }
             return;
         }
@@ -1059,10 +1059,10 @@ namespace ItemShopSell {
             if (menu->mItemId != 0xff && Preview::CanEquip(i, type, id)) {
                 Preview::Compare(i, equip, item, &up, &down);
             }
-            bool equipped     = Preview::IsEquipped(i, type, id);
-            menu->mUnk_EC0[i] = up;
-            menu->mUnk_EC3[i] = down;
-            menu->mUnk_EC6[i] = equipped;
+            bool equipped            = Preview::IsEquipped(i, type, id);
+            menu->mPartyStatsUp[i]   = up;
+            menu->mPartyStatsDown[i] = down;
+            menu->mPartyEquipped[i]  = equipped;
         }
     }
 
@@ -1070,20 +1070,20 @@ namespace ItemShopSell {
         u16 index = mListPage * 6 + mRow;
         if (index >= mCount) {
             data_020ddbd8->PlaySound(2);
-            s32 timer                            = mCount > 0 ? 1 : 0;
-            MenuManager::GetInstance()->mUnk_EAC = timer;
+            s32 timer                               = mCount > 0 ? 1 : 0;
+            MenuManager::GetInstance()->mNoticeTime = timer;
             return;
         }
         if (this->GetPrice(index) == 0) {
             data_020ddbd8->PlaySound(2);
-            if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
-                MenuManager::GetInstance()->mUnk_EB0 = 50;
-            } else if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
-                MenuManager::GetInstance()->mUnk_EB0 = 51;
-            } else if (MenuManager::GetInstance()->mUnk_EA0 == 2) {
-                MenuManager::GetInstance()->mUnk_EB0 = 52;
+            if (MenuManager::GetInstance()->mDetailCategory == 0) {
+                MenuManager::GetInstance()->mNotice = 50;
+            } else if (MenuManager::GetInstance()->mDetailCategory == 1) {
+                MenuManager::GetInstance()->mNotice = 51;
+            } else if (MenuManager::GetInstance()->mDetailCategory == 2) {
+                MenuManager::GetInstance()->mNotice = 52;
             }
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
         data_020ddbd8->PlaySound(0);
@@ -1096,7 +1096,7 @@ namespace ItemShopSell {
         }
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -1135,7 +1135,7 @@ namespace ItemShopSell {
                 data_020ddbd8->PlaySound(1);
             }
         }
-        if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+        if (MenuManager::GetInstance()->mDetailCategory == 1) {
             return result;
         }
         ItemType type;
@@ -1200,7 +1200,7 @@ namespace ItemShopSell {
         ItemType type;
         s32 id;
         this->GetItem(MenuManager::GetInstance()->mItemId, &type, &id, NULL);
-        if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+        if (MenuManager::GetInstance()->mDetailCategory == 1) {
             s32 price = this->GetPrice(MenuManager::GetInstance()->mItemId);
             Inventory::GetInstance()->AddMoney(price);
             u16 index            = MenuManager::GetInstance()->mItemId;
@@ -1211,10 +1211,10 @@ namespace ItemShopSell {
             MenuManager *menu = MenuManager::GetInstance();
             if (menu->mItemId >= mCount) {
                 if (mCount <= 0) {
-                    MenuManager::GetInstance()->mUnk_EB0 = 2;
-                    MenuManager::GetInstance()->mUnk_EAC = 0;
-                    mPageCount                           = 1;
-                    mListPage                            = 0;
+                    MenuManager::GetInstance()->mNotice     = 2;
+                    MenuManager::GetInstance()->mNoticeTime = 0;
+                    mPageCount                              = 1;
+                    mListPage                               = 0;
                     this->ResetPage();
                 } else {
                     u8 last   = mCount - 1;
@@ -1231,20 +1231,20 @@ namespace ItemShopSell {
             inventory->AddMoney(price * mQuantity);
             inventory = Inventory::GetInstance();
             inventory->RemoveItem(type, id, mQuantity, this->Carried());
-            if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
+            if (MenuManager::GetInstance()->mDetailCategory == 0) {
                 mCount = this->GetCount(InventoryEntry::CONSUMPTION);
-            } else if (MenuManager::GetInstance()->mUnk_EA0 == 2) {
+            } else if (MenuManager::GetInstance()->mDetailCategory == 2) {
                 mCount = this->GetCount(InventoryEntry::SUNDRIES);
             }
             mPageCount        = (mCount - 1) / 6 + 1;
             MenuManager *menu = MenuManager::GetInstance();
             if (mCount <= menu->mItemId) {
                 if (mCount <= 0) {
-                    s32 notice                           = MenuManager::GetInstance()->mUnk_EA0 == 0 ? 1 : 3;
-                    MenuManager::GetInstance()->mUnk_EB0 = notice;
-                    MenuManager::GetInstance()->mUnk_EAC = 0;
-                    mPageCount                           = 1;
-                    mListPage                            = 0;
+                    s32 notice                              = MenuManager::GetInstance()->mDetailCategory == 0 ? 1 : 3;
+                    MenuManager::GetInstance()->mNotice     = notice;
+                    MenuManager::GetInstance()->mNoticeTime = 0;
+                    mPageCount                              = 1;
+                    mListPage                               = 0;
                     this->ResetPage();
                 } else {
                     u8 last   = mCount - 1;
@@ -1259,7 +1259,7 @@ namespace ItemShopSell {
     }
 
     void cItemShopSell::DrawDialogText() {
-        if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+        if (MenuManager::GetInstance()->mDetailCategory == 1) {
             this->DrawEquipmentDialog();
             return;
         }
@@ -1294,9 +1294,9 @@ namespace ItemShopSell {
             this->DrawString(mText, 32, 1, text, 215, 43, 0, 0);
             DrawShopQuantity(*this, mText, text, mQuantity);
         } else {
-            if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
+            if (MenuManager::GetInstance()->mDetailCategory == 0) {
                 MenuManager::GetInstance()->SetMenuMessage(344);
-            } else if (MenuManager::GetInstance()->mUnk_EA0 == 2) {
+            } else if (MenuManager::GetInstance()->mDetailCategory == 2) {
                 MenuManager::GetInstance()->SetMenuMessage(345);
             }
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
@@ -1426,7 +1426,7 @@ namespace ItemShopSell {
                 MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 144, y, tile, palette, 2, sequence,
                                                                    0);
             }
-            if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+            if (MenuManager::GetInstance()->mDetailCategory == 1) {
                 return;
             }
             if (MenuManager::GetInstance()->GetButtonState(11)) {
@@ -1445,7 +1445,7 @@ namespace ItemShopSell {
     }
 
     void cItemShopSell::CloseDialog() {
-        if (!mCharacterSlot || MenuManager::GetInstance()->mUnk_EA0 != 1) {
+        if (!mCharacterSlot || MenuManager::GetInstance()->mDetailCategory != 1) {
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
         } else {
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
@@ -1453,7 +1453,7 @@ namespace ItemShopSell {
         }
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = false;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -1498,16 +1498,16 @@ namespace ItemShopSell {
     }
 
     void cItemShopSell::ShowConsumables() {
-        MenuManager::GetInstance()->mUnk_EA0 = 0;
-        MenuManager::GetInstance()->mUnk_EBB = false;
-        mCount                               = this->GetCount(InventoryEntry::CONSUMPTION);
-        mPageCount                           = (mCount - 1) / 6 + 1;
-        mListPage                            = 0;
+        MenuManager::GetInstance()->mDetailCategory     = 0;
+        MenuManager::GetInstance()->mCanSelectCharacter = false;
+        mCount                                          = this->GetCount(InventoryEntry::CONSUMPTION);
+        mPageCount                                      = (mCount - 1) / 6 + 1;
+        mListPage                                       = 0;
         this->ResetPage();
         MenuManager::GetInstance()->ClearNotice();
         if (mCount <= 0) {
-            MenuManager::GetInstance()->mUnk_EB0 = 1;
-            MenuManager::GetInstance()->mUnk_EAC = 0;
+            MenuManager::GetInstance()->mNotice     = 1;
+            MenuManager::GetInstance()->mNoticeTime = 0;
         }
         mItemBuffer.Free();
         mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
@@ -1516,16 +1516,16 @@ namespace ItemShopSell {
     }
 
     void cItemShopSell::ShowEquipment() {
-        MenuManager::GetInstance()->mUnk_EA0 = 1;
-        MenuManager::GetInstance()->mUnk_EBB = true;
-        mCount                               = this->GetCount(InventoryEntry::EQUIPMENT);
-        mPageCount                           = (mCount - 1) / 6 + 1;
-        mListPage                            = 0;
+        MenuManager::GetInstance()->mDetailCategory     = 1;
+        MenuManager::GetInstance()->mCanSelectCharacter = true;
+        mCount                                          = this->GetCount(InventoryEntry::EQUIPMENT);
+        mPageCount                                      = (mCount - 1) / 6 + 1;
+        mListPage                                       = 0;
         this->ResetPage();
         MenuManager::GetInstance()->ClearNotice();
         if (mCount <= 0) {
-            MenuManager::GetInstance()->mUnk_EB0 = 2;
-            MenuManager::GetInstance()->mUnk_EAC = 0;
+            MenuManager::GetInstance()->mNotice     = 2;
+            MenuManager::GetInstance()->mNoticeTime = 0;
         }
         mItemBuffer.Free();
         mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
@@ -1534,16 +1534,16 @@ namespace ItemShopSell {
     }
 
     void cItemShopSell::ShowSundries() {
-        MenuManager::GetInstance()->mUnk_EA0 = 2;
-        MenuManager::GetInstance()->mUnk_EBB = false;
-        mCount                               = this->GetCount(InventoryEntry::SUNDRIES);
-        mPageCount                           = (mCount - 1) / 6 + 1;
-        mListPage                            = 0;
+        MenuManager::GetInstance()->mDetailCategory     = 2;
+        MenuManager::GetInstance()->mCanSelectCharacter = false;
+        mCount                                          = this->GetCount(InventoryEntry::SUNDRIES);
+        mPageCount                                      = (mCount - 1) / 6 + 1;
+        mListPage                                       = 0;
         this->ResetPage();
         MenuManager::GetInstance()->ClearNotice();
         if (mCount <= 0) {
-            MenuManager::GetInstance()->mUnk_EB0 = 3;
-            MenuManager::GetInstance()->mUnk_EAC = 0;
+            MenuManager::GetInstance()->mNotice     = 3;
+            MenuManager::GetInstance()->mNoticeTime = 0;
         }
         mItemBuffer.Free();
         mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
@@ -1569,12 +1569,12 @@ namespace ItemShopSell {
     void cItemShopSell::UpdateSelection() {
         s32 index = mListPage * 6 + mRow;
         if (index < mCount) {
-            MenuManager::GetInstance()->mItemId  = index;
-            MenuManager::GetInstance()->mUnk_EAC = 1;
+            MenuManager::GetInstance()->mItemId     = index;
+            MenuManager::GetInstance()->mNoticeTime = 1;
         } else {
-            MenuManager::GetInstance()->mItemId  = 0xFF;
-            s32 timer                            = mCount > 0 ? 1 : 0;
-            MenuManager::GetInstance()->mUnk_EAC = timer;
+            MenuManager::GetInstance()->mItemId     = 0xFF;
+            s32 timer                               = mCount > 0 ? 1 : 0;
+            MenuManager::GetInstance()->mNoticeTime = timer;
         }
         this->CheckCards();
         this->UpdateDetails();
@@ -1582,8 +1582,8 @@ namespace ItemShopSell {
 
     void cItemShopSell::CheckCards() {
         mHasCard = false;
-        if (MenuManager::GetInstance()->mItemId == 0xff || MenuManager::GetInstance()->mUnk_EA0 == 0 ||
-            MenuManager::GetInstance()->mUnk_EA0 == 2) {
+        if (MenuManager::GetInstance()->mItemId == 0xff || MenuManager::GetInstance()->mDetailCategory == 0 ||
+            MenuManager::GetInstance()->mDetailCategory == 2) {
             return;
         }
         if (!mPageCount) {
@@ -1618,7 +1618,7 @@ namespace ItemShopSell {
     void cItemShopSell::GetItem(u8 index, ItemType *type, s32 *id, u8 *refine) {
         ItemType itemType;
         s32 itemId;
-        switch (MenuManager::GetInstance()->mUnk_EA0) {
+        switch (MenuManager::GetInstance()->mDetailCategory) {
             case 0: {
                 itemType             = ITEM_CONSUMPTION;
                 Inventory *inventory = Inventory::GetInstance();

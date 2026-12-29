@@ -78,7 +78,7 @@ namespace MultiMenu {
         MenuManager::GetInstance()->mShowLinkLevel        = true;
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         MenuManager::GetInstance()->mFieldTextId          = 16;
-        MenuManager::GetInstance()->mUnk_EB9              = false;
+        MenuManager::GetInstance()->mFromLobby            = false;
         G2S_SetBG2Offset(0, 0);
 
         u16 slot = 0;
@@ -238,7 +238,7 @@ namespace MultiMenu {
                 }
             }
             characters->RestoreParty(0);
-            MenuManager::GetInstance()->func_02061738();
+            MenuManager::GetInstance()->RefreshFieldMenus();
             game->mFloor          = 0;
             multi->mErrorReported = false;
         }

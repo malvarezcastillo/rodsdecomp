@@ -41,7 +41,7 @@ cMenuTask::cMenuTask() {
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
     GX_ResetBankForSubBGExtPltt();
-    if (data_020ddb30->mMode == 9 || MenuManager::GetInstance()->mUnk_ED8) {
+    if (data_020ddb30->mMode == 9 || MenuManager::GetInstance()->mKeepSubMenu) {
         GX_SetBankForTex(GX_VRAM_TEX_01_AB);
         GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_F);
         GX_SetBankForBG(GX_VRAM_BG_128_D);
@@ -72,7 +72,7 @@ cMenuTask::cMenuTask() {
 cMenuTask::~cMenuTask() {
     if ((MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 && MenuManager::GetInstance()->GetMode() != 26 &&
          data_020ddb30->mMode != 12) ||
-        MenuManager::GetInstance()->mUnk_ED8) {
+        MenuManager::GetInstance()->mKeepSubMenu) {
         MenuManager::GetInstance()->ReleaseMenus(false, true);
     } else {
         MenuManager::GetInstance()->ReleaseMenus(true, true);
@@ -88,15 +88,15 @@ cMenuTask::~cMenuTask() {
 
 s32 cMenuTask::Init() {
     this->MakeCurrent();
-    if ((data_020ddb30->mMode != 9 && !MenuManager::GetInstance()->mUnk_ED8) ||
+    if ((data_020ddb30->mMode != 9 && !MenuManager::GetInstance()->mKeepSubMenu) ||
         MenuManager::GetInstance()->GetPreviousMode() == 26) {
         s32 next = MenuManager::GetInstance()->mSubMenu->mNextMenuId;
         MenuManager::GetInstance()->LoadMenu(true, next);
     }
     s32 next = MenuManager::GetInstance()->mMainMenu->mNextMenuId;
     MenuManager::GetInstance()->LoadMenu(false, next);
-    MenuManager::GetInstance()->func_02060a70();
-    MenuManager::GetInstance()->mUnk_E9C = 6;
+    MenuManager::GetInstance()->InitMenus();
+    MenuManager::GetInstance()->mTransition = 6;
     this->InitScene();
     cTaskManager::GetInstance()->mHalfFrameRate = false;
     return 0;
@@ -131,7 +131,7 @@ void cMenuTask::Update() {
             case 10:
             case 11:
             case 13:
-                MenuManager::GetInstance()->func_02061d60();
+                MenuManager::GetInstance()->UpdateTransition();
                 this->UpdateMenus();
                 break;
             case 0:
@@ -236,13 +236,13 @@ void cMenuTask::WaitVBlank(s32 arg) {
             Multiplayer::GetInstance()->SendWifi();
         }
     }
-    MenuManager::GetInstance()->func_02061684(arg);
+    MenuManager::GetInstance()->VBlank(arg);
 }
 
 s32 cMenuTask::Exit() {
     if ((MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 && MenuManager::GetInstance()->GetMode() != 26 &&
          MenuManager::GetInstance()->GetMainMenu()->mMenuId != 29 && data_020ddb30->mMode != 12) ||
-        MenuManager::GetInstance()->mUnk_ED8) {
+        MenuManager::GetInstance()->mKeepSubMenu) {
         FadeManager::GetInstance()->FadeOut(true, false, false, 8);
     } else {
         FadeManager::GetInstance()->FadeOut(true, true, false, 8);

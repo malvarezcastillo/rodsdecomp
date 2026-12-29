@@ -185,14 +185,14 @@ namespace MultiMenu {
         }
         if (mPage == 0 && this->CheckButton(touch, 2, &result)) {
             data_020ddb30->mFloor                                  = 0;
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
             MenuManager::GetInstance()->GetMainMenu()->Close();
             data_020ddbd8->PlaySound(0);
         }
         if (mPage == 0 && this->CheckButton(touch, 3, &result)) {
             data_020ddb08->RestoreParty(0);
-            MenuManager::GetInstance()->func_02061738();
+            MenuManager::GetInstance()->RefreshFieldMenus();
             data_020ddb30->mFloor = 127;
             this->SetPage(1);
             data_020ddbd8->PlaySound(0);

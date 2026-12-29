@@ -28,52 +28,52 @@ MenuData::MenuData() :
     mSubObjPalette(false),
     mJobMessage(24 * GetGameData()->GetTextCapacityMultiplier()),
     mMenuMessage(90 * GetGameData()->GetTextCapacityMultiplier()) {
-    mStartTick     = OS_GetTick();
-    mCharacterSlot = 0;
-    mMainPage      = 0;
-    mGuildPage     = 0;
-    mUnk_E9C       = 5;
-    mSkillId       = 255;
-    mUnk_EA8       = -1;
-    mShowLinkLevel = false;
-    mUnk_EB9       = false;
-    mStatsChanged  = false;
-    mShowSkill     = 0;
-    mUnk_1015      = 0;
-    mTownIcons     = 0;
-    mUnk_1017      = false;
-    mUnk_EA0       = 0;
-    mItemId        = 0;
-    mCardIndex     = 0;
-    mShortcutPage  = 0;
-    mShortcutSlot  = 0;
-    mEquipSlot     = 0;
-    mUnk_EBA       = false;
-    mEquipped      = false;
+    mStartTick      = OS_GetTick();
+    mCharacterSlot  = 0;
+    mMainPage       = 0;
+    mGuildPage      = 0;
+    mTransition     = 5;
+    mSkillId        = 255;
+    mActiveSkill    = -1;
+    mShowLinkLevel  = false;
+    mFromLobby      = false;
+    mStatsChanged   = false;
+    mShowSkill      = 0;
+    mShowItem       = 0;
+    mTownIcons      = 0;
+    mFadeSubScreen  = false;
+    mDetailCategory = 0;
+    mItemId         = 0;
+    mCardIndex      = 0;
+    mShortcutPage   = 0;
+    mShortcutSlot   = 0;
+    mEquipSlot      = 0;
+    mUnk_EBA        = false;
+    mEquipped       = false;
     for (u8 i = 0; i < 3; ++i) {
-        mPartyEnabled[i] = 1;
-        mUnk_EC0[i]      = 0;
-        mUnk_EC3[i]      = 0;
-        mUnk_EC6[i]      = 0;
+        mPartyEnabled[i]   = 1;
+        mPartyStatsUp[i]   = 0;
+        mPartyStatsDown[i] = 0;
+        mPartyEquipped[i]  = 0;
     }
-    mUnk_EC9       = false;
-    mUnk_ECA       = false;
-    mUnk_ECB       = false;
-    mQuestView     = 0;
-    mUnk_EBB       = false;
-    mShowLinkLevel = false;
-    mFieldTextId   = 0;
-    mEditMessage   = 0;
-    mUnk_1018      = 0;
-    mReturnMenuId  = 255;
-    mUnk_ED8       = false;
-    mShopTown      = -1;
-    mUnk_EDA[0]    = 0;
-    mUnk_EDA[1]    = 0;
-    mUnk_EDA[2]    = 0;
-    mUnk_EEA       = false;
-    mUnk_EDD       = 0;
-    mUnk_EEC       = 0;
+    mNewItem            = false;
+    mNewEquipment       = false;
+    mNewCard            = false;
+    mQuestView          = 0;
+    mCanSelectCharacter = false;
+    mShowLinkLevel      = false;
+    mFieldTextId        = 0;
+    mEditMessage        = 0;
+    mWarpState          = 0;
+    mReturnMenuId       = 255;
+    mKeepSubMenu        = false;
+    mShopTown           = -1;
+    mHasEventPosition   = 0;
+    mContinued          = 0;
+    mHasDetails         = 0;
+    mRestoreEquipment   = false;
+    mSlotOverride       = 0;
+    mCardMode           = 0;
     this->InitVram(GX_VRAM_BG_64_E, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_32_H, GX_VRAM_SUB_OBJ_16_I);
     mMainBgPalette.Init(0);
     mMainObjPalette.Init(1);
@@ -135,11 +135,11 @@ void MenuManager::SetMenuMessage(s32 id) {
     mMenuMessage.SetMessage(id);
 }
 
-void MenuManager::func_02061d60() {
+void MenuManager::UpdateTransition() {
     if (!FadeManager::GetInstance()->mFading) {
         MenuManager *sub, *main;
         FadeManager *fade;
-        switch (mUnk_E9C) {
+        switch (mTransition) {
             case 5:
                 GetInstance()->SetSubMenuState(5);
                 GetInstance()->SetMainMenuState(5);
@@ -149,33 +149,33 @@ void MenuManager::func_02061d60() {
                 main = GetInstance();
                 fade = FadeManager::GetInstance();
                 fade->FadeIn(main->IsMainMenuState(6), sub->IsSubMenuState(6), 2);
-                mUnk_E9C = 5;
+                mTransition = 5;
                 break;
             case 7:
                 sub  = GetInstance();
                 main = GetInstance();
                 fade = FadeManager::GetInstance();
                 fade->FadeOut(main->IsMainMenuState(7), sub->IsSubMenuState(7), 0, 2);
-                mUnk_E9C = 6;
+                mTransition = 6;
                 break;
             case 8:
                 sub  = GetInstance();
                 main = GetInstance();
                 fade = FadeManager::GetInstance();
                 fade->FadeOut(main->IsMainMenuState(7), sub->IsSubMenuState(7), 0, 2);
-                mUnk_E9C = 0;
+                mTransition = 0;
                 break;
             case 9:
                 sub  = GetInstance();
                 main = GetInstance();
                 fade = FadeManager::GetInstance();
                 fade->FadeOut(main->IsMainMenuState(7), sub->IsSubMenuState(7), 1, 2);
-                mUnk_E9C = 0;
+                mTransition = 0;
                 break;
             case 0:
                 GetInstance()->Update(FX32_ONE);
-                GetInstance()->func_02060a70();
-                mUnk_E9C = 6;
+                GetInstance()->InitMenus();
+                mTransition = 6;
                 break;
         }
     }
@@ -189,7 +189,7 @@ void MenuManager::ReadBonuses() {
     data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.GetBonuses(&mBonuses);
 }
 
-void MenuManager::func_02061f24(bool useParty) {
+void MenuManager::CalculateStats(bool useParty) {
     cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
     character->mStats.GetBase(&mStats);
     u8 slot           = character->GetId();
@@ -204,7 +204,7 @@ void MenuManager::func_02061f24(bool useParty) {
     params->CalcCharacterStats(&mStats, &mBonuses, &mRates, slot, special, 0);
 }
 
-void MenuManager::func_02061fd0(s32 slot, s32 unit, bool inParty) {
+void MenuManager::CalculateMemberStats(s32 slot, s32 unit, bool inParty) {
     ItemType left, right;
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     if ((u32) unit <= 18 && (GetGameData()->GetUnit(unit)->mFlags & 1)) {
@@ -285,13 +285,13 @@ void MenuManager::PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 
     mBonuses = bonuses;
 }
 
-void MenuManager::func_020626d0(const UnitStats *stats, const StatModifiers *modifiers) {
+void MenuManager::SetStats(const UnitStats *stats, const StatModifiers *modifiers) {
     mStats   = *stats;
     mBonuses = *modifiers;
 }
 
 s32 MenuManager::GetStatColor(s32 change) {
-    if (mCharacterSlot < 3 && !mPartyEnabled[mCharacterSlot] && mUnk_EA0 == 1) {
+    if (mCharacterSlot < 3 && !mPartyEnabled[mCharacterSlot] && mDetailCategory == 1) {
         return 2;
     }
     if (change > 0) {
@@ -391,13 +391,13 @@ void MenuManager::DrawTime(cMessage *message, void *text, u16 stride) {
     GetInstance()->GetMainMenu()->DrawString(text, stride, 0, buffer, 224, 3, 0, 0);
 }
 
-void MenuManager::func_02062be8() {
+void MenuManager::ReturnToLobby() {
     GetInstance()->GetSubMenu()->mNextMenuId  = 7;
     GetInstance()->GetSubMenu()->mState       = 7;
     GetInstance()->GetMainMenu()->mNextMenuId = 46;
     GetInstance()->GetMainMenu()->mState      = 7;
-    mUnk_E9C                                  = 8;
-    mUnk_EB9                                  = false;
+    mTransition                               = 8;
+    mFromLobby                                = false;
 }
 
 static inline bool IsBow(ItemType type) {

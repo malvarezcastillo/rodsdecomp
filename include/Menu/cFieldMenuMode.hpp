@@ -16,11 +16,11 @@ public:
     /* 16 */ u8 mCharsShown;
     /* 17 */ u8 mCharDelay;
     /* 18 */ u8 mCharTimer;
-    /* 19 */ u8 mUnk_19;
+    /* 19 */ u8 mDrawStrokes;
     /* 1A */ u8 mPage;
     /* 1C */ u16 mUnk_1C;
     /* 1E */ bool mHasNextPage;
-    /* 1F */ u8 mUnk_1F;
+    /* 1F */ u8 mMessageOpen;
     /* 20 */
 
     cFieldMenuMode();

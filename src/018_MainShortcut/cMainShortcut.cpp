@@ -270,7 +270,7 @@ void cMainShortcut::Init() {
         MenuManager::GetInstance()->mShortcutPage = page;
         MenuManager::GetInstance()->mShortcutSlot = 0;
         mSelection                                = 3;
-        MenuManager::GetInstance()->mUnk_EB0      = 0;
+        MenuManager::GetInstance()->mNotice       = 0;
     } else {
         ShortcutManager *shortcuts = ShortcutManager::GetInstance();
         s32 page                   = MenuManager::GetInstance()->mShortcutPage;
@@ -302,8 +302,8 @@ s32 cMainShortcut::Update(fx32 step) {
         case 5:
             mCursor.Tick(FX32_ONE);
             MenuManager::GetInstance()->UpdateTime();
-            if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
-                MenuManager::GetInstance()->mUnk_EB0 = 0;
+            if (MenuManager::GetInstance()->mNoticeTime > 0 && MenuManager::GetInstance()->TickMessage()) {
+                MenuManager::GetInstance()->mNotice = 0;
             }
             MenuManager::GetInstance()->SlideButtons(8);
             break;
@@ -317,7 +317,7 @@ s32 cMainShortcut::Update(fx32 step) {
             MenuManager::GetInstance()->GetSubMenu()->Init();
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
-            MenuManager::GetInstance()->mUnk_E9C              = 5;
+            MenuManager::GetInstance()->mTransition           = 5;
             FadeManager::GetInstance()->FadeIn(true, true, 2);
             break;
         }
@@ -371,7 +371,7 @@ void cMainShortcut::DrawText() {
 }
 
 void cMainShortcut::DrawNotice() {
-    switch (MenuManager::GetInstance()->mUnk_EB0) {
+    switch (MenuManager::GetInstance()->mNotice) {
         case 0: {
             u8 slot = MenuManager::GetInstance()->mShortcutSlot;
             this->DrawShortcutName(MenuManager::GetInstance()->mShortcutPage, slot);
@@ -550,7 +550,7 @@ u8 cMainShortcut::HandleTouch(MenuTouch *touch, u8 result) {
         }
     }
     if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
-        MenuManager::GetInstance()->func_02062be8();
+        MenuManager::GetInstance()->ReturnToLobby();
         return result;
     }
 
@@ -565,7 +565,7 @@ u8 cMainShortcut::HandleTouch(MenuTouch *touch, u8 result) {
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);
-            MenuManager::GetInstance()->mUnk_E9C                  = 8;
+            MenuManager::GetInstance()->mTransition               = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
             MenuManager::GetInstance()->GetSubMenu()->Close();
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
@@ -708,19 +708,19 @@ void cMainShortcut::FreeIcons() {
 }
 
 void cMainShortcut::ShowNotice() {
-    mNotice                              = true;
-    MenuManager::GetInstance()->mUnk_EB0 = 44;
-    MenuManager::GetInstance()->mUnk_EAC = 120;
+    mNotice                                 = true;
+    MenuManager::GetInstance()->mNotice     = 44;
+    MenuManager::GetInstance()->mNoticeTime = 120;
 }
 
 void cMainShortcut::HideNotice() {
-    mNotice                              = false;
-    MenuManager::GetInstance()->mUnk_EB0 = 0;
-    MenuManager::GetInstance()->mUnk_EAC = 0;
+    mNotice                                 = false;
+    MenuManager::GetInstance()->mNotice     = 0;
+    MenuManager::GetInstance()->mNoticeTime = 0;
 }
 
 void cMainShortcut::OpenSlot() {
-    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+    MenuManager::GetInstance()->mTransition                = 8;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 8;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 8;
@@ -739,7 +739,7 @@ void cMainShortcut::ClearSlot() {
     page = MenuManager::GetInstance()->mShortcutPage;
     ShortcutManager::GetInstance()->Clear(page, slot);
     this->ShowNotice();
-    MenuManager::GetInstance()->mUnk_EB0 = 45;
+    MenuManager::GetInstance()->mNotice = 45;
 }
 
 void cMainShortcut::SelectSlot(s32 row, s32 slot) {

@@ -380,7 +380,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                             if (MenuManager::GetInstance()->mPreviousMainMenuId == 10) {
                                 ReturnToFieldMenu();
                             } else {
-                                MenuManager::GetInstance()->mUnk_E9C                  = 8;
+                                MenuManager::GetInstance()->mTransition               = 8;
                                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
                                 MenuManager::GetInstance()->GetSubMenu()->Close();
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 13;
@@ -452,8 +452,8 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                     }
                     data_020ddb30->mFlags->Clear(4014);
                     cMap::GetInstance()->Unload(true);
-                    if (MenuManager::GetInstance()->mUnk_EA8 != -1) {
-                        MenuManager::GetInstance()->func_020617c8(1);
+                    if (MenuManager::GetInstance()->mActiveSkill != -1) {
+                        MenuManager::GetInstance()->CancelShortcutSkill(1);
                     }
                     SkillManager::GetInstance()->StopAll();
                     EffectManager::GetInstance()->RemoveAllEffects();

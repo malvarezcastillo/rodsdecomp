@@ -239,7 +239,7 @@ void cMainGuildMemberData::LoadGraphics() {
     if (IsSavedUnit(unit)) {
         Inventory::GetInstance()->UpdateBonuses(unit, NULL);
     }
-    MenuManager::GetInstance()->func_02061fd0(slot, unit, inParty);
+    MenuManager::GetInstance()->CalculateMemberStats(slot, unit, inParty);
     mUnitId = unit;
 }
 
@@ -304,13 +304,13 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                         case 0:
                             break;
                         case 15:
-                            MenuManager::GetInstance()->func_0206170c(16);
+                            MenuManager::GetInstance()->SetMode(16);
                             break;
                         case 21:
-                            MenuManager::GetInstance()->func_0206170c(22);
+                            MenuManager::GetInstance()->SetMode(22);
                             break;
                         case 34:
-                            MenuManager::GetInstance()->func_0206170c(35);
+                            MenuManager::GetInstance()->SetMode(35);
                             break;
                     }
                     data_020ddbd8->PlaySound(0);
@@ -320,7 +320,7 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == MenuTouch::Down) {
                     mPressed = 1;
                 } else if (touch->flags == MenuTouch::Released && mPressed == 1) {
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                    MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 16;
@@ -329,13 +329,13 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                         case 0:
                             break;
                         case 15:
-                            MenuManager::GetInstance()->func_0206170c(17);
+                            MenuManager::GetInstance()->SetMode(17);
                             break;
                         case 21:
-                            MenuManager::GetInstance()->func_0206170c(23);
+                            MenuManager::GetInstance()->SetMode(23);
                             break;
                         case 34:
-                            MenuManager::GetInstance()->func_0206170c(36);
+                            MenuManager::GetInstance()->SetMode(36);
                             break;
                     }
                     data_020ddbd8->PlaySound(0);
@@ -345,7 +345,7 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == MenuTouch::Down) {
                     mPressed = 2;
                 } else if (touch->flags == MenuTouch::Released && mPressed == 2) {
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                    MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 5;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
@@ -354,13 +354,13 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                         case 0:
                             break;
                         case 15:
-                            MenuManager::GetInstance()->func_0206170c(14);
+                            MenuManager::GetInstance()->SetMode(14);
                             break;
                         case 21:
-                            MenuManager::GetInstance()->func_0206170c(20);
+                            MenuManager::GetInstance()->SetMode(20);
                             break;
                         case 34:
-                            MenuManager::GetInstance()->func_0206170c(33);
+                            MenuManager::GetInstance()->SetMode(33);
                             break;
                     }
                     data_020ddbd8->PlaySound(1);

@@ -486,14 +486,14 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
         func_0207b974();
     }
     if (touch->flags == MenuTouch::Released) {
-        MenuManager::GetInstance()->mUnk_E9C = 8;
+        MenuManager::GetInstance()->mTransition = 8;
         switch (MenuManager::GetInstance()->GetMode()) {
             case 11:
             case 13: {
                 s32 view = MenuManager::GetInstance()->mQuestView;
                 if (view >= 2 && view <= 6) {
                     ReturnToFieldMenu(8);
-                    MenuManager::GetInstance()->func_0206170c(0);
+                    MenuManager::GetInstance()->SetMode(0);
                     if (cGuildManager::GetInstance()->mUnk_18[0]) {
                         char path[128];
                         sprintf(path, "%s", cGuildManager::GetInstance()->mUnk_18);
@@ -507,7 +507,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
 
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(9);
+                    MenuManager::GetInstance()->SetMode(9);
                 }
                 data_020ddbd8->PlaySound(0);
                 break;
@@ -517,7 +517,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
-                MenuManager::GetInstance()->func_0206170c(14);
+                MenuManager::GetInstance()->SetMode(14);
                 data_020ddbd8->PlaySound(0);
                 break;
             case 25:
@@ -525,7 +525,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 data_020ddb30->mMode          = 8;
                 data_020ddb30->mNameEntryType = mIndex - 1;
-                MenuManager::GetInstance()->func_0206170c(26);
+                MenuManager::GetInstance()->SetMode(26);
                 data_020ddbd8->PlaySound(0);
                 break;
             case 38:
@@ -533,7 +533,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
-                MenuManager::GetInstance()->func_0206170c(33);
+                MenuManager::GetInstance()->SetMode(33);
                 data_020ddbd8->PlaySound(0);
                 break;
             case 32:
@@ -543,7 +543,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                     if (data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
                         if (data_020ddb30->mMultiplayerMode == 1) {
                             ChangeMainMenu(45);
-                            MenuManager::GetInstance()->func_0206170c(0);
+                            MenuManager::GetInstance()->SetMode(0);
                         } else {
                             bool wifi = false;
                             if (Multiplayer::GetInstance()) {
@@ -551,7 +551,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                             }
                             if (wifi) {
                                 ChangeMainMenu(56);
-                                MenuManager::GetInstance()->func_0206170c(0);
+                                MenuManager::GetInstance()->SetMode(0);
                             }
                         }
                     } else if (!data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
@@ -560,21 +560,21 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                     } else {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = next;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
-                        MenuManager::GetInstance()->func_0206170c(0);
+                        MenuManager::GetInstance()->SetMode(0);
                     }
                 } else if (data_020ddb30->mMode == 2) {
                     ReturnToFieldMenu(8, 1);
-                    MenuManager::GetInstance()->func_0206170c(0);
+                    MenuManager::GetInstance()->SetMode(0);
                     data_020ddbd8->StopBgm(30);
                 } else if (data_020ddb30->mMode == 10) {
                     ReturnToFieldMenu(8);
-                    MenuManager::GetInstance()->func_0206170c(0);
+                    MenuManager::GetInstance()->SetMode(0);
                 } else {
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                     MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(27);
+                    MenuManager::GetInstance()->SetMode(27);
                 }
                 Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 data_020ddbd8->PlaySound(0);
@@ -584,7 +584,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
-                MenuManager::GetInstance()->func_0206170c(33);
+                MenuManager::GetInstance()->SetMode(33);
                 data_020ddbd8->PlaySound(0);
                 break;
         }
@@ -595,7 +595,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
         case 31:
             SaveManager::GetInstance()->Update();
             if (SaveManager::GetInstance()->mOperation == SaveManager::IDLE) {
-                MenuManager::GetInstance()->func_0206170c(32);
+                MenuManager::GetInstance()->SetMode(32);
                 switch (SaveManager::GetInstance()->mResult) {
                     case SaveManager::SUCCESS:
                         data_020ddbd8->PlaySound(33);

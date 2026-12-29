@@ -13,7 +13,7 @@ inline CharacterAppearance::UnitId GetMenuUnitId() {
 }
 
 inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {
-    MenuManager::GetInstance()->mUnk_E9C                   = transition;
+    MenuManager::GetInstance()->mTransition                = transition;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
@@ -23,7 +23,7 @@ inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {
 }
 
 inline void ChangeMainMenu(s32 id) {
-    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+    MenuManager::GetInstance()->mTransition                = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = id;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
 }

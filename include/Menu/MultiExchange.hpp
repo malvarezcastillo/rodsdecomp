@@ -237,7 +237,7 @@ namespace MultiMenu {
         data_020ddb30->CopyPartyIds();
         data_020ddb08->CreateNetworkParty(1);
         menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
-        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
         MenuManager::GetInstance()->GetMainMenu()->Close();
         MenuManager::GetInstance()->mTimeLimit = 0xFFFF;

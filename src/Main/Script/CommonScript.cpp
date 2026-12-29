@@ -234,7 +234,7 @@ int Lua_SetMapFlag(lua_State *state) {
     if (map == data_020ddb30->mMapType && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
         u8 number           = data_020ddb30->mMapNo;
         cFieldMenuMap *menu = static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
-        menu->func_ov054_0215e3f4(map, number, true);
+        menu->LoadMap(map, number, true);
     }
     return 0;
 }
@@ -438,14 +438,14 @@ int Lua_PartyIn(lua_State *state) {
     s32 slot = script.GetInt(1);
     s32 id   = script.GetInt(2);
     data_020ddb08->AddPartyMember(id, (u8) slot, true);
-    MenuManager::GetInstance()->func_02061738();
+    MenuManager::GetInstance()->RefreshFieldMenus();
     return 0;
 }
 
 int Lua_PartyOut(lua_State *state) {
     LuaScript script(state);
     data_020ddb08->RemovePartyMember(script.GetInt(1));
-    MenuManager::GetInstance()->func_02061738();
+    MenuManager::GetInstance()->RefreshFieldMenus();
     return 0;
 }
 
@@ -518,7 +518,7 @@ int Lua_GuildPartyOut(lua_State *state) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character && id == character->GetAppearance().mUnitId) {
             data_020ddb08->RemovePartyMember(i);
-            MenuManager::GetInstance()->func_02061738();
+            MenuManager::GetInstance()->RefreshFieldMenus();
             break;
         }
     }
@@ -542,10 +542,10 @@ int Lua_HideParty(lua_State *state) {
         data_020ddb08->StorePartyMember(slot);
     }
     if (count == 2) {
-        MenuManager::GetInstance()->func_02061738();
+        MenuManager::GetInstance()->RefreshFieldMenus();
     } else if (count == 3) {
         if (script.GetBool(3)) {
-            MenuManager::GetInstance()->func_02061738();
+            MenuManager::GetInstance()->RefreshFieldMenus();
         } else {
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         }

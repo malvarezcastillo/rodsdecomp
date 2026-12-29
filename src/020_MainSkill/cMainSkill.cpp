@@ -137,7 +137,7 @@ cMainSkill::cMainSkill() :
     mAvailable                                  = false;
     mNoPoints                                   = false;
     MenuManager::GetInstance()->mShowCharacters = false;
-    MenuManager::GetInstance()->mUnk_EA0        = 6;
+    MenuManager::GetInstance()->mDetailCategory = 6;
     mDialog                                     = 0;
     mClosingDialog                              = 0;
     mCanLearn                                   = false;
@@ -307,8 +307,8 @@ s32 cMainSkill::Update(fx32 step) {
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
             mIcon.Tick(FX32_ONE);
-            if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
-                MenuManager::GetInstance()->mUnk_EB0 = 0;
+            if (MenuManager::GetInstance()->mNoticeTime > 0 && MenuManager::GetInstance()->TickMessage()) {
+                MenuManager::GetInstance()->mNotice = 0;
             }
             MenuManager::GetInstance()->SlideButtons(4);
             break;
@@ -325,8 +325,8 @@ s32 cMainSkill::Update(fx32 step) {
                 this->LoadConfirmBackground();
             }
             FadeManager::GetInstance()->FadeIn(true, sub, 4);
-            mState                               = 5;
-            MenuManager::GetInstance()->mUnk_E9C = 5;
+            mState                                  = 5;
+            MenuManager::GetInstance()->mTransition = 5;
             break;
         }
     }
@@ -426,7 +426,7 @@ void cMainSkill::DrawNotice() {
         MenuManager::GetInstance()->GetMode() == 36 || MenuManager::GetInstance()->mPreviousMainMenuId != 11) {
         id = 452;
     } else {
-        s32 notice = MenuManager::GetInstance()->mUnk_EB0;
+        s32 notice = MenuManager::GetInstance()->mNotice;
         // The game tests for an active notice before checking the range for this menu.
         if (notice > 0 && notice <= 19 && notice >= 17) {
             switch (notice) {
@@ -717,7 +717,7 @@ u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
         }
     }
     if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
-        MenuManager::GetInstance()->func_02062be8();
+        MenuManager::GetInstance()->ReturnToLobby();
         return result;
     }
 
@@ -732,28 +732,28 @@ u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);
-            MenuManager::GetInstance()->mUnk_E9C = 8;
+            MenuManager::GetInstance()->mTransition = 8;
             switch (MenuManager::GetInstance()->GetMode()) {
                 case 17:
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                     MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(15);
+                    MenuManager::GetInstance()->SetMode(15);
                     break;
                 case 23:
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                     MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(21);
+                    MenuManager::GetInstance()->SetMode(21);
                     break;
                 case 36:
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                     MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(34);
+                    MenuManager::GetInstance()->SetMode(34);
                     break;
                 default:
                     if (MenuManager::GetInstance()->mPreviousMainMenuId == 11) {
@@ -958,13 +958,13 @@ void cMainSkill::ResetPage() {
 void cMainSkill::UpdateDetails() {
     s32 index = mListPage * 6 + mRow;
     if (index < mCount) {
-        MenuManager::GetInstance()->mItemId  = index;
-        s32 timer                            = mNoPoints ? 0 : 1;
-        MenuManager::GetInstance()->mUnk_EAC = timer;
+        MenuManager::GetInstance()->mItemId     = index;
+        s32 timer                               = mNoPoints ? 0 : 1;
+        MenuManager::GetInstance()->mNoticeTime = timer;
     } else {
-        MenuManager::GetInstance()->mItemId  = 0xFF;
-        s32 timer                            = mNoPoints ? 0 : (mCount != 0 ? 1 : 0);
-        MenuManager::GetInstance()->mUnk_EAC = timer;
+        MenuManager::GetInstance()->mItemId     = 0xFF;
+        s32 timer                               = mNoPoints ? 0 : (mCount != 0 ? 1 : 0);
+        MenuManager::GetInstance()->mNoticeTime = timer;
     }
     if (mCanLearn) {
         this->UpdateSkill();
@@ -1095,11 +1095,11 @@ bool cMainSkill::CheckLearn(bool checkOnly) {
             s32 index = MenuManager::GetInstance()->mItemId;
             u8 state  = cSkillInfo::GetInstance()->mSkillStates[index];
             if (state == 0) {
-                MenuManager::GetInstance()->mUnk_EB0 = 18;
-                MenuManager::GetInstance()->mUnk_EAC = 120;
+                MenuManager::GetInstance()->mNotice     = 18;
+                MenuManager::GetInstance()->mNoticeTime = 120;
             } else if (state == 4) {
-                MenuManager::GetInstance()->mUnk_EB0 = 19;
-                MenuManager::GetInstance()->mUnk_EAC = 120;
+                MenuManager::GetInstance()->mNotice     = 19;
+                MenuManager::GetInstance()->mNoticeTime = 120;
             }
         }
         return false;
@@ -1107,8 +1107,8 @@ bool cMainSkill::CheckLearn(bool checkOnly) {
     if (mNoPoints) {
         if (!checkOnly) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EB0 = 17;
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            MenuManager::GetInstance()->mNotice     = 17;
+            MenuManager::GetInstance()->mNoticeTime = 120;
         }
         return false;
     }
@@ -1116,7 +1116,7 @@ bool cMainSkill::CheckLearn(bool checkOnly) {
         return true;
     }
     MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-    MenuManager::GetInstance()->mUnk_E9C              = 10;
+    MenuManager::GetInstance()->mTransition           = 10;
     FadeManager::GetInstance()->FadeOut(true, false, false, 4);
     mClosingDialog = 0;
     data_020ddbd8->PlaySound(0);
@@ -1125,7 +1125,7 @@ bool cMainSkill::CheckLearn(bool checkOnly) {
 
 void cMainSkill::CloseDialog() {
     MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-    MenuManager::GetInstance()->mUnk_E9C              = 10;
+    MenuManager::GetInstance()->mTransition           = 10;
     FadeManager::GetInstance()->FadeOut(true, true, false, 4);
     mClosingDialog = 1;
 }

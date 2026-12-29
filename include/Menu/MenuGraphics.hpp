@@ -163,7 +163,7 @@ inline void DrawDetailsButton(u8 index, const bool &switching, MenuCells *cells,
         details = true;
     }
     u8 sequence;
-    if (!MenuManager::GetInstance()->mUnk_EDA[2] && !details) {
+    if (!MenuManager::GetInstance()->mHasDetails && !details) {
         sequence = DETAILS_BUTTON_DISABLED;
     } else {
         sequence = details ? DETAILS_BUTTON_DOWN : DETAILS_BUTTON;

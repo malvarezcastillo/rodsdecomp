@@ -278,7 +278,7 @@ namespace MultiMenu {
     void cMultiLobbySingle::Release() {
         if (data_020ddb30->mFlags->Test(91)) {
             data_020ddb08->RestoreParty(0);
-            MenuManager::GetInstance()->func_02061738();
+            MenuManager::GetInstance()->RefreshFieldMenus();
         }
         this->FreeGraphics();
     }

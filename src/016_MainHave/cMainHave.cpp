@@ -367,7 +367,7 @@ public:
         s32 refine = 0;
         s32 index  = menu->mItemId;
         if (index != 0xff) {
-            switch (menu->mUnk_EA0) {
+            switch (menu->mDetailCategory) {
                 case 0:
                     type = ITEM_CONSUMPTION;
                     id   = Inventory::GetInstance()->GetItemId(type, index, mCarried);
@@ -419,7 +419,7 @@ cMainHave::cMainHave() :
     mMenuId           = 13;
     mNextMenuId       = 13;
     mState            = 0;
-    menu->mUnk_EB0    = 0;
+    menu->mNotice     = 0;
     mTimer            = 0;
     mFrameTimer       = 0;
     mItemId           = 0;
@@ -454,9 +454,9 @@ cMainHave::cMainHave() :
     bool fromStorage = MenuManager::GetInstance()->mPreviousMainMenuId == 24;
     switch (MenuManager::GetInstance()->GetMode()) {
         case 2:
-            mStorage       = true;
-            mCarried       = true;
-            menu->mUnk_EA0 = fromStorage ? 0 : 1;
+            mStorage              = true;
+            mCarried              = true;
+            menu->mDetailCategory = fromStorage ? 0 : 1;
             break;
         case 4: {
             mStorage  = true;
@@ -465,20 +465,20 @@ cMainHave::cMainHave() :
             if (!fromStorage) {
                 group = 1;
             }
-            menu->mUnk_EA0 = group;
+            menu->mDetailCategory = group;
             break;
         }
         default:
-            mStorage       = false;
-            mCarried       = true;
-            menu->mUnk_EA0 = 0;
+            mStorage              = false;
+            mCarried              = true;
+            menu->mDetailCategory = 0;
             break;
     }
     mPreviousMember        = MenuManager::GetInstance()->GetCharacterSlot();
     mMember                = mPreviousMember;
     menu->mUnk_EBA         = false;
     menu->mShowCharacters  = false;
-    menu->mUnk_EAC         = 0;
+    menu->mNoticeTime      = 0;
     menu->mEquipSlot       = 8;
     menu->mEquipped        = false;
     menu->mPartyEnabled[0] = 1;
@@ -584,7 +584,7 @@ void cMainHave::LoadGraphics() {
         switch (MenuManager::GetInstance()->GetMode()) {
             case 2:
             case 4:
-                switch (MenuManager::GetInstance()->mUnk_EA0) {
+                switch (MenuManager::GetInstance()->mDetailCategory) {
                     case 0:
                         strcpy(path, "sis1509_shit_bg1_nsc.bin");
                         break;
@@ -630,7 +630,7 @@ void cMainHave::Init() {
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
-    if (MenuManager::GetInstance()->mUnk_EB9) {
+    if (MenuManager::GetInstance()->mFromLobby) {
         mMultiplayer = true;
         MenuManager::GetInstance()->ResetTime();
     }
@@ -677,15 +677,15 @@ void cMainHave::Init() {
             }
         }
     }
-    mState                               = 6;
-    MenuManager::GetInstance()->mUnk_EC9 = false;
-    MenuManager::GetInstance()->mUnk_ECA = false;
+    mState                                    = 6;
+    MenuManager::GetInstance()->mNewItem      = false;
+    MenuManager::GetInstance()->mNewEquipment = false;
     this->CheckTargets(ITEM_TYPE_COUNT, 0xffff);
     if (mStorage) {
         if (MenuManager::GetInstance()->mPreviousMainMenuId == 24) {
             MenuManager::GetInstance()->mItemId = 0;
         }
-        switch (MenuManager::GetInstance()->mUnk_EA0) {
+        switch (MenuManager::GetInstance()->mDetailCategory) {
             case 0:
                 this->InitConsumables(false, false);
                 break;
@@ -704,9 +704,9 @@ void cMainHave::Init() {
             MenuManager::GetInstance()->mItemId = 0;
             this->InitConsumables(true, false);
         } else {
-            MenuManager::GetInstance()->mUnk_EA0 = 1;
-            MenuManager::GetInstance()->mUnk_EAC = 1;
-            u8 index                             = MenuManager::GetInstance()->mItemId;
+            MenuManager::GetInstance()->mDetailCategory = 1;
+            MenuManager::GetInstance()->mNoticeTime     = 1;
+            u8 index                                    = MenuManager::GetInstance()->mItemId;
             this->InitEquipment(true, false);
             mListPage = index / 6;
             this->ResetPage(true);
@@ -750,7 +750,7 @@ s32 cMainHave::Update(fx32 step) {
             mContinue.Tick(FX32_ONE);
 
             if (menu->HasMessage() && menu->TickMessage()) {
-                menu->mUnk_EB0 = 0;
+                menu->mNotice = 0;
             }
             if (mTimer > 0 && !this->IsEffectActive() && --mTimer <= 0) {
                 this->CloseTarget();
@@ -810,7 +810,7 @@ s32 cMainHave::Update(fx32 step) {
                     s32 index      = menu->mItemId;
                     Inventory *bag = Inventory::GetInstance();
                     bag->MoveItem(mCarried, mMoveType, index, mQuantity);
-                    switch (menu->mUnk_EA0) {
+                    switch (menu->mDetailCategory) {
                         case 0:
                             this->InitConsumables(false, false);
                             break;
@@ -841,16 +841,16 @@ s32 cMainHave::Update(fx32 step) {
                 } else {
                     menu->mShowCharacters = false;
                     GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-                    if (menu->mUnk_EA0 == 1) {
+                    if (menu->mDetailCategory == 1) {
                         menu->mEquipped  = false;
                         menu->mEquipSlot = 8;
-                        menu->func_02061f24(true);
+                        menu->CalculateStats(true);
                         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                         this->InitEquipment(true, false);
                         this->CheckCards();
                         this->CompareEquipment();
                         this->UpdateButtons();
-                    } else if (menu->mUnk_EA0 == 0 && !mUseHere) {
+                    } else if (menu->mDetailCategory == 0 && !mUseHere) {
                         this->InitConsumables(true, false);
                     }
                 }
@@ -862,7 +862,7 @@ s32 cMainHave::Update(fx32 step) {
                     mUseHere = false;
                 }
             }
-            menu->mUnk_E9C = mState = reload ? 6 : 5;
+            menu->mTransition = mState = reload ? 6 : 5;
             this->LoadScreen();
             break;
         }
@@ -922,7 +922,7 @@ void cMainHave::DrawMoveText() {
     this->DrawMessage(mText, 32, 1, &mQuestMessage, false, 29, 42, 0, 0);
 
     s32 message = 459;
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
             if (mCarried) {
                 message += 2;
@@ -1078,7 +1078,7 @@ void cMainHave::DrawText() {
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 10, 2, 0, 0);
 
     this->DrawNotice();
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
             this->DrawConsumables();
             break;
@@ -1171,7 +1171,7 @@ void cMainHave::DrawText() {
             menu->SetMenuMessage(130);
             this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 154, 28, 0, 0);
 
-            switch (menu->mUnk_EA0) {
+            switch (menu->mDetailCategory) {
                 case 0: {
                     menu->SetMenuMessage(140);
                     s32 y = mEnabled[0] ? menu->GetButtonState(5) : 0;
@@ -1222,8 +1222,8 @@ void cMainHave::DrawText() {
 void cMainHave::DrawNotice() {
     s32 color   = 0;
     s32 message = 231;
-    s32 group   = MenuManager::GetInstance()->mUnk_EA0;
-    switch (MenuManager::GetInstance()->mUnk_EB0) {
+    s32 group   = MenuManager::GetInstance()->mDetailCategory;
+    switch (MenuManager::GetInstance()->mNotice) {
         case 58:
             color   = 12;
             message = 466;
@@ -1411,7 +1411,7 @@ void cMainHave::DrawButtons() {
     u8 sequence;
     s32 offset;
     if (mStorage) {
-        s32 group = MenuManager::GetInstance()->mUnk_EA0;
+        s32 group = MenuManager::GetInstance()->mDetailCategory;
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][0] * 40, 24, mObjChars, mObjPalette, 2, 74, 0);
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][1] * 40, 24, mObjChars, mObjPalette, 2, 73, 0);
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][2] * 40, 24, mObjChars, mObjPalette, 2, 73, 0);
@@ -1445,13 +1445,13 @@ void cMainHave::DrawButtons() {
             }
         }
     } else {
-        s32 group = MenuManager::GetInstance()->mUnk_EA0;
+        s32 group = MenuManager::GetInstance()->mDetailCategory;
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][0] * 40, 24, mObjChars, mObjPalette, 2, 74, 0);
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][1] * 40, 24, mObjChars, mObjPalette, 2, 73, 0);
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][2] * 40, 24, mObjChars, mObjPalette, 2, 73, 0);
         DrawMainCell(&mCells, &mAnimations, 28 + sTabOrder[group][3] * 40, 24, mObjChars, mObjPalette, 2, 73, 0);
 
-        switch (MenuManager::GetInstance()->mUnk_EA0) {
+        switch (MenuManager::GetInstance()->mDetailCategory) {
             case 0: {
                 {
                     if (mEnabled[0]) {
@@ -1572,7 +1572,7 @@ void cMainHave::DrawTargetText() {
     menu->SetMenuMessage(71);
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 10, 2, 0, 0);
 
-    s32 group = menu->mUnk_EA0;
+    s32 group = menu->mDetailCategory;
     if (group == 0) {
         if (mUseHere) {
             s32 limit = Inventory::GetInstance()->GetMaxQuantity(ITEM_CONSUMPTION, mItemId, mCarried);
@@ -1640,7 +1640,7 @@ void cMainHave::DrawTargetText() {
 
     cCharacter *character = data_020ddb08->GetCharacter(mMember);
     s32 color             = 1;
-    switch (menu->mUnk_EB0) {
+    switch (menu->mNotice) {
         case 0:
             if (group == 0) {
                 mItemMessage.Format(this->GetMessage(0));
@@ -1845,7 +1845,7 @@ void cMainHave::DrawDiscardText() {
     MenuManager::GetInstance()->SetMenuMessage(71);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
 
-    if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+    if (MenuManager::GetInstance()->mDetailCategory == 1) {
         Inventory *bag = Inventory::GetInstance();
         MenuManager::GetInstance()->mMenuMessage.Format(bag->GetItemName(mType, mItemId));
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 29, 42, 0, 0);
@@ -1946,7 +1946,7 @@ void cMainHave::DrawDiscardButtons() {
         menu->GetMainOam()->DrawAnimation(&mCursor, 228, 160, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2);
     }
 
-    if (menu->mUnk_EA0 == 1) {
+    if (menu->mDetailCategory == 1) {
         s32 slots = Inventory::GetInstance()->GetCardSlotCount(mType, mItemId);
         if (slots) {
             s32 index            = menu->mItemId;
@@ -2048,7 +2048,7 @@ void cMainHave::ClearText() {
 
 void cMainHave::LoadScreen() {
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
-    s32 group = MenuManager::GetInstance()->mUnk_EA0;
+    s32 group = MenuManager::GetInstance()->mDetailCategory;
     const char *path;
     if (mUseHere || mDiscardNotice) {
         path = "sis150b_shih_bg1_nsc.bin";
@@ -2061,7 +2061,7 @@ void cMainHave::LoadScreen() {
     } else if (mChooseQuantity) {
         path = "sis150a_itha_bg1_nsc.bin";
     } else {
-        switch (MenuManager::GetInstance()->mUnk_EA0) {
+        switch (MenuManager::GetInstance()->mDetailCategory) {
             case 0:
                 path = "sis1509_shit_bg1_nsc.bin";
                 break;
@@ -2172,7 +2172,7 @@ void cMainHave::ResetButtons() {
 u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
     MenuManager *menu = MenuManager::GetInstance();
     if (Multiplayer::IsActive() && menu->mTimeLeft == 0) {
-        menu->func_02062be8();
+        menu->ReturnToLobby();
         return result;
     }
     if (mState != 5 || this->IsEffectActive()) {
@@ -2238,8 +2238,8 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
             return result;
         }
         if (mHasCard && menu->IsButtonReady(24) && this->TouchButton(24, touch, &result)) {
-            menu->mUnk_EEC                                        = 3;
-            menu->mUnk_E9C                                        = 8;
+            menu->mCardMode                                       = 3;
+            menu->mTransition                                     = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
             MenuManager::GetInstance()->GetSubMenu()->Close();
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
@@ -2250,35 +2250,35 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
         }
     } else {
         if (this->TouchButton(1, touch, &result)) {
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
             this->InitConsumables(true, false);
             mHasCard = false;
             this->ChangeTab();
             return result;
         }
         if (this->TouchButton(2, touch, &result)) {
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
             this->InitEquipment(true, false);
             this->CheckCards();
             this->ChangeTab();
             return result;
         }
         if (this->TouchButton(3, touch, &result)) {
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
             this->InitSundries(true, false);
             mHasCard = false;
             this->ChangeTab();
             return result;
         }
         if (this->TouchButton(4, touch, &result)) {
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
             this->InitEventItems();
             mHasCard = false;
             this->ChangeTab();
             return result;
         }
 
-        switch (menu->mUnk_EA0) {
+        switch (menu->mDetailCategory) {
             case 0:
                 if (this->HitButton(touch, 5)) {
                     if (!mEnabled[0]) {
@@ -2309,15 +2309,15 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                 }
                 if (this->TouchButton(8, touch, &result)) {
                     if (mEnabled[1]) {
-                        menu->mUnk_EEC                                        = 2;
-                        menu->mUnk_E9C                                        = 8;
+                        menu->mCardMode                                       = 2;
+                        menu->mTransition                                     = 8;
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
                         MenuManager::GetInstance()->GetSubMenu()->Close();
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
                         data_020ddbd8->PlaySound(0);
 
-                        MenuManager::GetInstance()->mUnk_EEC = 2;
+                        MenuManager::GetInstance()->mCardMode = 2;
                     } else {
                         data_020ddbd8->PlaySound(2);
                     }
@@ -2368,7 +2368,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                             this->MoveItem(false);
                             break;
                         default:
-                            if ((menu->mUnk_EA0 == 0 && mEnabled[0]) || menu->mUnk_EA0 == 1) {
+                            if ((menu->mDetailCategory == 0 && mEnabled[0]) || menu->mDetailCategory == 1) {
                                 this->ChooseItem(false);
                             } else {
                                 data_020ddbd8->PlaySound(2);
@@ -2393,15 +2393,15 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
     }
     MenuManager *menu = MenuManager::GetInstance();
     if (this->TouchButton(13, touch, &result)) {
-        menu->mUnk_EAC = 1;
-        if (menu->mUnk_EA0 == 0) {
+        menu->mNoticeTime = 1;
+        if (menu->mDetailCategory == 0) {
             this->UseItem();
         } else {
             this->ChooseCharacter();
         }
     }
     if (this->TouchButton(14, touch, &result)) {
-        menu->mUnk_EAC = 1;
+        menu->mNoticeTime = 1;
         this->CloseTarget();
         data_020ddbd8->PlaySound(1);
     }
@@ -2411,12 +2411,12 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
         } else {
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-            if (menu->mUnk_EA0 == 1) {
+            if (menu->mDetailCategory == 1) {
                 this->PreviewEquipment();
             }
         }
         MenuManager::GetInstance()->GetSubMenu()->mState = 8;
-        menu->mUnk_E9C                                   = 10;
+        menu->mTransition                                = 10;
         FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
         mSwitchSubMenu = true;
         data_020ddbd8->PlaySound(0);
@@ -2432,7 +2432,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
                 if (data_020ddb08->GetCharacter(i)) {
                     if (i == menu->GetCharacterSlot()) {
                         this->ResetButtons();
-                        if (menu->mUnk_EA0 == 0) {
+                        if (menu->mDetailCategory == 0) {
                             this->UseItem();
                         } else {
                             this->ChooseCharacter();
@@ -2450,7 +2450,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
                             }
                         }
                         this->SelectCharacter(i);
-                        if (menu->mUnk_EA0 == 1) {
+                        if (menu->mDetailCategory == 1) {
                             this->PreviewEquipment();
                         }
                         data_020ddbd8->PlaySound(0);
@@ -2465,9 +2465,9 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
 u8 cMainHave::TouchMove(MenuTouch *touch, u8 result) {
     if (touch->flags & 4) {
         data_020ddbd8->PlaySound(0);
-        mEndMove                             = true;
-        mState                               = 10;
-        MenuManager::GetInstance()->mUnk_E9C = 10;
+        mEndMove                                = true;
+        mState                                  = 10;
+        MenuManager::GetInstance()->mTransition = 10;
         FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
         this->ResetButtons();
     }
@@ -2477,18 +2477,18 @@ u8 cMainHave::TouchMove(MenuTouch *touch, u8 result) {
 u8 cMainHave::TouchQuantity(MenuTouch *touch, u8 result) {
     if (this->TouchButton(18, touch, &result)) {
         data_020ddbd8->PlaySound(0);
-        mConfirmMove                         = true;
-        mState                               = 10;
-        MenuManager::GetInstance()->mUnk_E9C = 10;
+        mConfirmMove                            = true;
+        mState                                  = 10;
+        MenuManager::GetInstance()->mTransition = 10;
         FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
         this->ResetButtons();
         return result;
     }
     if (this->TouchButton(19, touch, &result)) {
         data_020ddbd8->PlaySound(0);
-        mEndMove                             = true;
-        mState                               = 10;
-        MenuManager::GetInstance()->mUnk_E9C = 10;
+        mEndMove                                = true;
+        mState                                  = 10;
+        MenuManager::GetInstance()->mTransition = 10;
         FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
         this->ResetButtons();
         return result;
@@ -2497,9 +2497,9 @@ u8 cMainHave::TouchQuantity(MenuTouch *touch, u8 result) {
         mQuantity = mMoveLimit;
 
         data_020ddbd8->PlaySound(0);
-        mConfirmMove                         = true;
-        mState                               = 10;
-        MenuManager::GetInstance()->mUnk_E9C = 10;
+        mConfirmMove                            = true;
+        mState                                  = 10;
+        MenuManager::GetInstance()->mTransition = 10;
         FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
         this->ResetButtons();
         return result;
@@ -2514,7 +2514,7 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
         if (Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried) == 16) {
             if (!data_020ddb30->CanUseButterfly()) {
                 if (touch->flags & 4) {
-                    MenuManager::GetInstance()->mUnk_EAC = 1;
+                    MenuManager::GetInstance()->mNoticeTime = 1;
                     this->CloseTarget();
                     data_020ddbd8->PlaySound(0);
                 }
@@ -2522,7 +2522,7 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
             }
         } else if (!data_020ddb30->CanUseFly()) {
             if (touch->flags & 4) {
-                MenuManager::GetInstance()->mUnk_EAC = 1;
+                MenuManager::GetInstance()->mNoticeTime = 1;
                 this->CloseTarget();
                 data_020ddbd8->PlaySound(0);
             }
@@ -2530,12 +2530,12 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
         }
 
         if (this->TouchButton(16, touch, &result)) {
-            MenuManager::GetInstance()->mUnk_EAC = 1;
+            MenuManager::GetInstance()->mNoticeTime = 1;
             this->UseItem();
             data_020ddbd8->PlaySound(0);
         }
         if (this->TouchButton(17, touch, &result)) {
-            MenuManager::GetInstance()->mUnk_EAC = 1;
+            MenuManager::GetInstance()->mNoticeTime = 1;
             this->CloseTarget();
             data_020ddbd8->PlaySound(1);
         }
@@ -2546,7 +2546,7 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
         this->ToggleDiscard();
         data_020ddbd8->PlaySound(0);
     }
-    if (MenuManager::GetInstance()->mUnk_EA0 == 1) {
+    if (MenuManager::GetInstance()->mDetailCategory == 1) {
         if (this->TouchButton(16, touch, &result)) {
             mDiscardNotice = true;
             this->LoadScreen();
@@ -2606,7 +2606,7 @@ void cMainHave::InitList(bool reset, bool moved) {
     }
     ItemType type;
     s32 notice;
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
             type   = ITEM_CONSUMPTION;
             notice = 1;
@@ -2653,8 +2653,8 @@ void cMainHave::InitList(bool reset, bool moved) {
     if (mStorage) {
         this->UpdateSelection(false, moved);
     } else if (!mCount) {
-        menu->mUnk_EB0 = notice;
-        menu->mUnk_EAC = 0;
+        menu->mNotice     = notice;
+        menu->mNoticeTime = 0;
     }
 }
 
@@ -2663,14 +2663,14 @@ void cMainHave::InitConsumables(bool reset, bool moved) {
     menu->mPartyEnabled[0] = 1;
     menu->mPartyEnabled[1] = 1;
     menu->mPartyEnabled[2] = 1;
-    menu->mUnk_EA0         = 0;
+    menu->mDetailCategory  = 0;
     menu->SetButtonOffset(23, -32, 0);
     this->InitList(reset, moved);
 }
 
 void cMainHave::InitEquipment(bool reset, bool moved) {
-    MenuManager *menu = MenuManager::GetInstance();
-    menu->mUnk_EA0    = 1;
+    MenuManager *menu     = MenuManager::GetInstance();
+    menu->mDetailCategory = 1;
     menu->SetButtonOffset(23, -32, 0);
     menu->mButtons[24].mOffset = -32;
     this->InitList(reset, moved);
@@ -2681,7 +2681,7 @@ void cMainHave::InitSundries(bool reset, bool moved) {
     menu->mPartyEnabled[0] = 1;
     menu->mPartyEnabled[1] = 1;
     menu->mPartyEnabled[2] = 1;
-    menu->mUnk_EA0         = 2;
+    menu->mDetailCategory  = 2;
     menu->SetButtonOffset(23, -32, 0);
     this->InitList(reset, moved);
 }
@@ -2691,7 +2691,7 @@ void cMainHave::InitEventItems() {
     menu->mPartyEnabled[0] = 1;
     menu->mPartyEnabled[1] = 1;
     menu->mPartyEnabled[2] = 1;
-    menu->mUnk_EA0         = 3;
+    menu->mDetailCategory  = 3;
     this->InitList(true, false);
 }
 
@@ -2748,7 +2748,7 @@ void cMainHave::UpdateSelection(bool selected, bool moved) {
         s32 notice = 0;
         if (!mCount) {
             if (mCarried) {
-                switch (menu->mUnk_EA0) {
+                switch (menu->mDetailCategory) {
                     case 0:
                         notice = 1;
                         break;
@@ -2764,12 +2764,12 @@ void cMainHave::UpdateSelection(bool selected, bool moved) {
                 notice = 57;
             }
         }
-        switch (menu->mUnk_EA0) {
+        switch (menu->mDetailCategory) {
             case 0:
             case 2:
             default:
                 if (index < mCount) {
-                    ItemType type = menu->mUnk_EA0 == 0 ? ITEM_CONSUMPTION : ITEM_SUNDRIES;
+                    ItemType type = menu->mDetailCategory == 0 ? ITEM_CONSUMPTION : ITEM_SUNDRIES;
                     if (bag->MovableQuantity(mCarried, type, index, NULL, NULL) <= 0) {
                         notice = mCarried ? 58 : 59;
                     }
@@ -2781,18 +2781,18 @@ void cMainHave::UpdateSelection(bool selected, bool moved) {
                 }
                 break;
         }
-        menu->mItemId  = index < mCount ? (u16) index : 0xff;
-        menu->mUnk_EB0 = notice;
-        menu->mUnk_EAC = 0;
+        menu->mItemId     = index < mCount ? (u16) index : 0xff;
+        menu->mNotice     = notice;
+        menu->mNoticeTime = 0;
         if (!moved) {
             this->SetDetailItem(menu);
         }
     } else if (index < mCount) {
-        menu->mItemId  = index;
-        menu->mUnk_EAC = 1;
+        menu->mItemId     = index;
+        menu->mNoticeTime = 1;
     } else {
-        menu->mItemId  = 0xff;
-        menu->mUnk_EAC = mCount ? 1 : 0;
+        menu->mItemId     = 0xff;
+        menu->mNoticeTime = mCount ? 1 : 0;
     }
     this->CheckCards();
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
@@ -2806,11 +2806,11 @@ bool cMainHave::ChooseItem(bool check) {
     MenuManager *menu = MenuManager::GetInstance();
     ItemType type     = ITEM_CONSUMPTION;
     s32 id            = 0;
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0: {
             if (menu->mItemId == 0xff) {
                 if (!check) {
-                    menu->mUnk_EAC = mCount ? 1 : 0;
+                    menu->mNoticeTime = mCount ? 1 : 0;
                     data_020ddbd8->PlaySound(2);
                 }
                 return false;
@@ -2819,7 +2819,7 @@ bool cMainHave::ChooseItem(bool check) {
             if (check) {
                 return true;
             }
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
 
             u16 index      = menu->mItemId;
             Inventory *inv = Inventory::GetInstance();
@@ -2840,7 +2840,7 @@ bool cMainHave::ChooseItem(bool check) {
             }
 
             MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-            menu->mUnk_E9C                                    = 10;
+            menu->mTransition                                 = 10;
             menu->mUnk_EBA                                    = true;
             FadeManager::GetInstance()->FadeOut(true, !mUseHere, 0, 2);
             data_020ddbd8->PlaySound(0);
@@ -2850,7 +2850,7 @@ bool cMainHave::ChooseItem(bool check) {
         case 1: {
             if (menu->mItemId == 0xff) {
                 if (!check) {
-                    menu->mUnk_EAC = mCount ? 1 : 0;
+                    menu->mNoticeTime = mCount ? 1 : 0;
                     data_020ddbd8->PlaySound(2);
                 }
                 return false;
@@ -2859,7 +2859,7 @@ bool cMainHave::ChooseItem(bool check) {
             if (check) {
                 return true;
             }
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
 
             u16 index      = menu->mItemId;
             Inventory *inv = Inventory::GetInstance();
@@ -2871,7 +2871,7 @@ bool cMainHave::ChooseItem(bool check) {
             this->UpdateCharacters();
 
             MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-            menu->mUnk_E9C                                    = 10;
+            menu->mTransition                                 = 10;
             menu->mUnk_EBA                                    = true;
             FadeManager::GetInstance()->FadeOut(true, !mUseHere, 0, 2);
             data_020ddbd8->PlaySound(0);
@@ -2886,15 +2886,15 @@ bool cMainHave::ChooseItem(bool check) {
         case 2:
             if (menu->mItemId == 0xff) {
                 if (!check) {
-                    menu->mUnk_EAC = mCount ? 1 : 0;
+                    menu->mNoticeTime = mCount ? 1 : 0;
                     data_020ddbd8->PlaySound(2);
                 }
                 return false;
             }
 
             if (!check) {
-                menu->mUnk_EB0 = 11;
-                menu->mUnk_EAC = 120;
+                menu->mNotice     = 11;
+                menu->mNoticeTime = 120;
             }
             return false;
     }
@@ -2919,64 +2919,64 @@ void cMainHave::UseItem() {
     bool used             = bag->UseItem(slot, roll, id, false, &mHpRecovered, &mSpRecovered);
     mMember               = menu->GetCharacterSlot();
     if (!used) {
-        menu->mUnk_EB0 = 12;
-        menu->mUnk_EAC = 0;
+        menu->mNotice     = 12;
+        menu->mNoticeTime = 0;
         data_020ddbd8->PlaySound(2);
         return;
     }
     switch (bag->GetConsumptionType(id)) {
         case 0:
             if (character->mStats.GetHp() >= character->mStats.GetMaxHp()) {
-                menu->mUnk_EB0 = 27;
+                menu->mNotice = 27;
             } else {
-                menu->mUnk_EB0 = 25;
+                menu->mNotice = 25;
             }
             break;
         case 1:
             if (character->mStats.mBase.mSp >= character->mStats.mBase.mMaxSp) {
-                menu->mUnk_EB0 = 28;
+                menu->mNotice = 28;
             } else {
-                menu->mUnk_EB0 = 26;
+                menu->mNotice = 26;
             }
             break;
         case 2:
-            menu->mUnk_EB0 = 32;
+            menu->mNotice = 32;
             break;
         case 3:
-            menu->mUnk_EB0 = 34;
+            menu->mNotice = 34;
             break;
         case 7:
-            menu->mUnk_EB0 = 33;
+            menu->mNotice = 33;
             break;
         case 8:
-            menu->mUnk_EB0 = 35;
+            menu->mNotice = 35;
             break;
         case 6:
-            menu->mUnk_EB0 = 29;
+            menu->mNotice = 29;
             if (EffectManager::GetInstance()->GetEffect(menu->GetCharacterSlot() + 61)) {
                 EffectManager::GetInstance()->RemoveEffect(menu->GetCharacterSlot() + 61);
             }
             break;
         case 4:
-            menu->mUnk_EB0 = 30;
+            menu->mNotice = 30;
             break;
         case 5:
-            menu->mUnk_EB0 = 31;
+            menu->mNotice = 31;
             break;
         case 10:
-            menu->mUnk_EB0 = 36;
+            menu->mNotice = 36;
             break;
         case 11:
-            menu->mUnk_EB0 = 37;
+            menu->mNotice = 37;
             break;
         case 12:
-            menu->mUnk_EB0 = 38;
+            menu->mNotice = 38;
             break;
         case 13:
-            menu->mUnk_EB0 = 39;
+            menu->mNotice = 39;
             break;
     }
-    menu->mUnk_EAC = 0;
+    menu->mNoticeTime = 0;
     if (id != 16 && id != 21) {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
@@ -2999,14 +2999,14 @@ void cMainHave::UseItem() {
         mTimer = 30;
     }
     if (id == 16) {
-        menu->mUnk_E9C                                        = 8;
+        menu->mTransition                                     = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 9;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 37;
         MenuManager::GetInstance()->GetMainMenu()->Close();
         menu->ClearNotice();
     } else if (id == 21) {
-        menu->mUnk_E9C                                         = 7;
+        menu->mTransition                                      = 7;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
@@ -3028,7 +3028,7 @@ void cMainHave::CloseTarget() {
         MenuManager::GetInstance()->GetSubMenu()->Close();
     }
     MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-    MenuManager::GetInstance()->mUnk_E9C              = 10;
+    MenuManager::GetInstance()->mTransition           = 10;
     MenuManager::GetInstance()->mUnk_EBA              = false;
     FadeManager::GetInstance()->FadeOut(true, !mUseHere, 0, 2);
 }
@@ -3044,11 +3044,11 @@ bool cMainHave::MoveItem(bool check) {
         return false;
     }
 
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
         case 2:
         default:
-            mMoveType  = menu->mUnk_EA0 == 0 ? ITEM_CONSUMPTION : ITEM_SUNDRIES;
+            mMoveType  = menu->mDetailCategory == 0 ? ITEM_CONSUMPTION : ITEM_SUNDRIES;
             mQuantity  = bag->MovableQuantity(mCarried, mMoveType, index, NULL, &mMoveCount);
             mMoveLimit = mQuantity;
             if (mMoveLimit <= 0) {
@@ -3070,8 +3070,8 @@ bool cMainHave::MoveItem(bool check) {
             mRepeating   = false;
             mStartMove   = true;
 
-            mState         = 10;
-            menu->mUnk_E9C = 10;
+            mState            = 10;
+            menu->mTransition = 10;
             FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
             this->ResetButtons();
             data_020ddbd8->PlaySound(0);
@@ -3100,8 +3100,8 @@ bool cMainHave::MoveItem(bool check) {
             mQuantity    = mMoveCount;
             mMoveLimit   = mQuantity;
 
-            mState         = 10;
-            menu->mUnk_E9C = 10;
+            mState            = 10;
+            menu->mTransition = 10;
             FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
             this->ResetButtons();
             data_020ddbd8->PlaySound(0);
@@ -3115,14 +3115,14 @@ bool cMainHave::DiscardItem(bool check) {
     MenuManager *menu = MenuManager::GetInstance();
     ItemType type     = ITEM_CONSUMPTION;
     s32 id            = 0;
-    switch (menu->mUnk_EA0) {
+    switch (menu->mDetailCategory) {
         case 0:
             if (menu->mItemId != 0xff) {
                 if (!check) {
-                    menu->mUnk_EAC = 1;
-                    u16 index      = menu->mItemId;
-                    Inventory *inv = Inventory::GetInstance();
-                    mItemCount     = inv->GetItemCount(ITEM_CONSUMPTION, index, mCarried);
+                    menu->mNoticeTime = 1;
+                    u16 index         = menu->mItemId;
+                    Inventory *inv    = Inventory::GetInstance();
+                    mItemCount        = inv->GetItemCount(ITEM_CONSUMPTION, index, mCarried);
                 }
                 u16 index      = menu->mItemId;
                 Inventory *inv = Inventory::GetInstance();
@@ -3132,8 +3132,8 @@ bool cMainHave::DiscardItem(bool check) {
                 Inventory *pricing = Inventory::GetInstance();
                 if (pricing->GetSellPrice(type, id) == 0) {
                     if (!check) {
-                        menu->mUnk_EB0 = 7;
-                        menu->mUnk_EAC = 120;
+                        menu->mNotice     = 7;
+                        menu->mNoticeTime = 120;
                         data_020ddbd8->PlaySound(2);
                     }
                     return false;
@@ -3148,7 +3148,7 @@ bool cMainHave::DiscardItem(bool check) {
         case 1:
             if (menu->mItemId != 0xff) {
                 if (!check) {
-                    menu->mUnk_EAC = 1;
+                    menu->mNoticeTime = 1;
                 }
                 u16 index      = menu->mItemId;
                 Inventory *inv = Inventory::GetInstance();
@@ -3158,8 +3158,8 @@ bool cMainHave::DiscardItem(bool check) {
                 Inventory *pricing     = Inventory::GetInstance();
                 if (pricing->GetSellPrice(equipmentType, equipmentId) == 0) {
                     if (!check) {
-                        menu->mUnk_EB0 = 8;
-                        menu->mUnk_EAC = 120;
+                        menu->mNotice     = 8;
+                        menu->mNoticeTime = 120;
                         data_020ddbd8->PlaySound(2);
                     }
                     return false;
@@ -3174,10 +3174,10 @@ bool cMainHave::DiscardItem(bool check) {
         case 2:
             if (menu->mItemId != 0xff) {
                 if (!check) {
-                    menu->mUnk_EAC = 1;
-                    u16 index      = menu->mItemId;
-                    Inventory *inv = Inventory::GetInstance();
-                    mItemCount     = inv->GetItemCount(ITEM_SUNDRIES, index, mCarried);
+                    menu->mNoticeTime = 1;
+                    u16 index         = menu->mItemId;
+                    Inventory *inv    = Inventory::GetInstance();
+                    mItemCount        = inv->GetItemCount(ITEM_SUNDRIES, index, mCarried);
                 }
                 u16 index      = menu->mItemId;
                 Inventory *inv = Inventory::GetInstance();
@@ -3187,8 +3187,8 @@ bool cMainHave::DiscardItem(bool check) {
                 Inventory *pricing = Inventory::GetInstance();
                 if (pricing->GetSellPrice(type, id) == 0) {
                     if (!check) {
-                        menu->mUnk_EB0 = 9;
-                        menu->mUnk_EAC = 120;
+                        menu->mNotice     = 9;
+                        menu->mNoticeTime = 120;
                         data_020ddbd8->PlaySound(2);
                     }
                     return false;
@@ -3211,8 +3211,8 @@ bool cMainHave::DiscardItem(bool check) {
     mRepeating     = false;
     mSwitchDiscard = true;
 
-    mState         = 10;
-    menu->mUnk_E9C = 10;
+    mState            = 10;
+    menu->mTransition = 10;
     FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
     this->ResetButtons();
     data_020ddbd8->PlaySound(0);
@@ -3222,7 +3222,7 @@ bool cMainHave::DiscardItem(bool check) {
 
 void cMainHave::RemoveItem() {
     MenuManager *menu = MenuManager::GetInstance();
-    if (menu->mUnk_EA0 == 1) {
+    if (menu->mDetailCategory == 1) {
         u16 index      = menu->mItemId;
         Inventory *inv = Inventory::GetInstance();
         inv->RemoveEquipment(mCarried, index);
@@ -3245,7 +3245,7 @@ void cMainHave::RemoveItem() {
         inv   = Inventory::GetInstance();
         inv->RemoveAt(mType, index, mQuantity, mCarried);
         if (last) {
-            if (menu->mUnk_EA0 == 0) {
+            if (menu->mDetailCategory == 0) {
                 this->InitConsumables(true, false);
                 u8 page, slot;
                 if (ShortcutManager::GetInstance()->Find(&page, &slot, 1, id)) {
@@ -3259,9 +3259,9 @@ void cMainHave::RemoveItem() {
 }
 
 void cMainHave::ToggleDiscard() {
-    mSwitchDiscard                       = true;
-    mState                               = 10;
-    MenuManager::GetInstance()->mUnk_E9C = 10;
+    mSwitchDiscard                          = true;
+    mState                                  = 10;
+    MenuManager::GetInstance()->mTransition = 10;
     FadeManager::GetInstance()->FadeOut(true, mDiscardConfirmed, 0, 2);
     this->ResetButtons();
 }
@@ -3269,7 +3269,7 @@ void cMainHave::ToggleDiscard() {
 void cMainHave::SelectCharacter(s32 member) {
     MenuManager::GetInstance()->SetCharacterSlot(member);
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-    MenuManager::GetInstance()->func_02061f24(true);
+    MenuManager::GetInstance()->CalculateStats(true);
     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 1) {
         cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
         if (field) {
@@ -3284,7 +3284,7 @@ void cMainHave::CheckCards() {
     menu->mPartyEnabled[0] = 1;
     menu->mPartyEnabled[1] = 1;
     menu->mPartyEnabled[2] = 1;
-    if (menu->mUnk_EA0 == 1) {
+    if (menu->mDetailCategory == 1) {
         mHasCard                   = false;
         menu->mButtons[24].mTarget = -32;
         if (menu->mItemId != 0xff && menu->mItemId < mCount) {
@@ -3303,7 +3303,7 @@ void cMainHave::CheckCards() {
 void cMainHave::Back() {
     MenuManager *menu = MenuManager::GetInstance();
     menu->SetButtonState(0, 1, 0);
-    menu->mUnk_E9C = 8;
+    menu->mTransition = 8;
     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId != 1) {
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
         MenuManager::GetInstance()->GetSubMenu()->Close();
@@ -3319,14 +3319,14 @@ void cMainHave::Back() {
 
 void cMainHave::BackToStorage() {
     MenuManager *menu                                     = MenuManager::GetInstance();
-    menu->mUnk_E9C                                        = 8;
+    menu->mTransition                                     = 8;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 5;
     MenuManager::GetInstance()->GetSubMenu()->Close();
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
     MenuManager::GetInstance()->GetMainMenu()->Close();
     menu->ClearNotice();
     menu->SetCharacterSlot(this->GetLocalId());
-    MenuManager::GetInstance()->func_0206170c(1);
+    MenuManager::GetInstance()->SetMode(1);
     menu->mPartyEnabled[0] = 1;
     menu->mPartyEnabled[1] = 1;
     menu->mPartyEnabled[2] = 1;
@@ -3504,7 +3504,7 @@ u8 cMainHave::ChangeQuantity(MenuTouch *touch, u8 result) {
 void cMainHave::GetItem(u8 index, ItemType *outType, s32 *outId) {
     ItemType type;
     s32 id;
-    switch (MenuManager::GetInstance()->mUnk_EA0) {
+    switch (MenuManager::GetInstance()->mDetailCategory) {
         case 0:
             type = ITEM_CONSUMPTION;
             {
@@ -3546,24 +3546,24 @@ void cMainHave::ChooseCharacter() {
                 ++count;
             }
             if (count > space + 1) {
-                menu->mUnk_EB0 = 15;
-                menu->mUnk_EAC = 0;
+                menu->mNotice     = 15;
+                menu->mNoticeTime = 0;
                 data_020ddbd8->PlaySound(2);
                 return;
             }
         }
-        menu->mUnk_EB0 = 40;
-        menu->mUnk_EAC = 0;
+        menu->mNotice     = 40;
+        menu->mNoticeTime = 0;
         data_020ddbd8->PlaySound(6);
         this->Equip();
     } else if (menu->mItemId != 0xff) {
         if (mTargetState[mMember] == 3) {
-            menu->mUnk_EB0 = 16;
-            menu->mUnk_EAC = 0;
+            menu->mNotice     = 16;
+            menu->mNoticeTime = 0;
             data_020ddbd8->PlaySound(2);
         } else {
-            menu->mUnk_EB0 = 14;
-            menu->mUnk_EAC = 0;
+            menu->mNotice     = 14;
+            menu->mNoticeTime = 0;
             data_020ddbd8->PlaySound(2);
         }
     }
@@ -3642,7 +3642,7 @@ void cMainHave::Equip() {
     Inventory::GetInstance()->UpdateBonuses(unit, NULL);
     menu->RecalculateStats(true);
     character->mStats.mConditions.RefreshStats();
-    menu->func_02061f24(true);
+    menu->CalculateStats(true);
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
     data_020ddb08->SaveUnit(mMember);
     menu->mEquipped  = true;
@@ -3659,13 +3659,13 @@ void cMainHave::Equip() {
 
 void cMainHave::CompareEquipment() {
     MenuManager *menu = MenuManager::GetInstance();
-    if (menu->mUnk_EA0 != 1 || menu->mItemId == 0xff) {
+    if (menu->mDetailCategory != 1 || menu->mItemId == 0xff) {
         for (u8 i = 0; i < 3; i++) {
-            menu->mUnk_EC0[i] = 0;
-            menu->mUnk_EC3[i] = 0;
-            menu->mUnk_EC6[i] = 0;
+            menu->mPartyStatsUp[i]   = 0;
+            menu->mPartyStatsDown[i] = 0;
+            menu->mPartyEquipped[i]  = 0;
         }
-        if (menu->mUnk_EA0 == 0 && menu->mItemId != 0xff) {
+        if (menu->mDetailCategory == 0 && menu->mItemId != 0xff) {
             s32 index = menu->mItemId;
             s32 id    = Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried);
             this->CheckTargets(ITEM_CONSUMPTION, id);
@@ -3693,10 +3693,10 @@ void cMainHave::CompareEquipment() {
         if (menu->mItemId != 0xff && Preview::CanEquip(i, (ItemType) type, item.mId)) {
             Preview::Compare(i, equip, item, &up, &down);
         }
-        bool equipped     = Preview::IsEquipped(i, (ItemType) type, item.mId);
-        menu->mUnk_EC0[i] = up;
-        menu->mUnk_EC3[i] = down;
-        menu->mUnk_EC6[i] = equipped;
+        bool equipped            = Preview::IsEquipped(i, (ItemType) type, item.mId);
+        menu->mPartyStatsUp[i]   = up;
+        menu->mPartyStatsDown[i] = down;
+        menu->mPartyEquipped[i]  = equipped;
     }
     menu->UpdateEquipEligibility(item.mType, item.mId);
 }
@@ -3744,7 +3744,7 @@ void cMainHave::ChangeTab() {
     data_020ddbd8->PlaySound(0);
     this->LoadScreen();
     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
-        s32 group = MenuManager::GetInstance()->mUnk_EA0;
+        s32 group = MenuManager::GetInstance()->mDetailCategory;
         this->GetDetails()->LoadCategory(group);
     }
     this->UpdateButtons();
@@ -3761,14 +3761,14 @@ void cMainHave::UpdateButtons() {
         s32 index     = MenuManager::GetInstance()->mItemId;
         mEnabled[1]   = false;
         mEnabled[2]   = false;
-        if (index != 0xff && MenuManager::GetInstance()->mUnk_EA0 == 1) {
+        if (index != 0xff && MenuManager::GetInstance()->mDetailCategory == 1) {
             Inventory::GetInstance()->GetEquipment(mCarried, index, &type, &id);
             if ((s32) Inventory::GetInstance()->GetCardSlotCount(type, id) > 0) {
                 mEnabled[1] = true;
             }
         }
     } else {
-        switch (MenuManager::GetInstance()->mUnk_EA0) {
+        switch (MenuManager::GetInstance()->mDetailCategory) {
             case 0:
                 mEnabled[0] = mMultiplayer ? false : (MenuManager::GetInstance()->mItemId != 0xff ? true : false);
                 mEnabled[1] = this->DiscardItem(true);

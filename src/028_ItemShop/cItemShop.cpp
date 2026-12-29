@@ -117,21 +117,21 @@ namespace ItemShop {
     cItemShop::cItemShop() :
         mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
         mItemBuffer(0) {
-        mSelf                                = this;
-        mMenuId                              = 40;
-        mNextMenuId                          = 40;
-        mState                               = 0;
-        MenuManager::GetInstance()->mUnk_EB0 = 0;
-        mFrameTimer                          = 0;
-        mPaletteFrame                        = 0;
-        mListPage                            = 0;
-        mPageCount                           = 5;
-        mRow                                 = 0xFF;
-        mRows                                = 0;
-        mUnk_420                             = 0;
-        mBackgroundLoaded                    = false;
-        mDialog                              = false;
-        mUnk_27                              = 1;
+        mSelf                               = this;
+        mMenuId                             = 40;
+        mNextMenuId                         = 40;
+        mState                              = 0;
+        MenuManager::GetInstance()->mNotice = 0;
+        mFrameTimer                         = 0;
+        mPaletteFrame                       = 0;
+        mListPage                           = 0;
+        mPageCount                          = 5;
+        mRow                                = 0xFF;
+        mRows                               = 0;
+        mUnk_420                            = 0;
+        mBackgroundLoaded                   = false;
+        mDialog                             = false;
+        mUnk_27                             = 1;
         this->LoadItems();
         mCount = 0;
         for (u16 i = 0; i < 125 && mItems[i].mType != 0xFF; ++i) {
@@ -144,10 +144,10 @@ namespace ItemShop {
         type  = mItems[mIndex].mType;
         MenuManager::GetInstance()->SetDetailItem(type, id, 0);
         MenuManager::GetInstance()->mItemId         = 0;
-        MenuManager::GetInstance()->mUnk_EA0        = 0;
+        MenuManager::GetInstance()->mDetailCategory = 0;
         MenuManager::GetInstance()->mUnk_EBA        = false;
         MenuManager::GetInstance()->mShowCharacters = true;
-        MenuManager::GetInstance()->mUnk_EAC        = 0;
+        MenuManager::GetInstance()->mNoticeTime     = 0;
     }
 
     cItemShop::~cItemShop() {
@@ -169,9 +169,9 @@ namespace ItemShop {
         menu->mPartyEnabled[1] = 1;
         menu->mPartyEnabled[2] = 1;
         for (u8 i = 0; i < 3; ++i) {
-            MenuManager::GetInstance()->mUnk_EC0[i] = 0;
-            MenuManager::GetInstance()->mUnk_EC3[i] = 0;
-            MenuManager::GetInstance()->mUnk_EC6[i] = 0;
+            MenuManager::GetInstance()->mPartyStatsUp[i]   = 0;
+            MenuManager::GetInstance()->mPartyStatsDown[i] = 0;
+            MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
         }
     }
 
@@ -300,8 +300,8 @@ namespace ItemShop {
             case 5:
                 mNext.Tick(FX32_ONE);
                 mPrevious.Tick(FX32_ONE);
-                if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
-                    MenuManager::GetInstance()->mUnk_EB0 = 0;
+                if (MenuManager::GetInstance()->mNoticeTime > 0 && MenuManager::GetInstance()->TickMessage()) {
+                    MenuManager::GetInstance()->mNotice = 0;
                 }
                 if (mDialog) {
                     mUp.Tick(FX32_ONE);
@@ -330,8 +330,8 @@ namespace ItemShop {
                 MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                 FadeManager::GetInstance()->FadeIn(true, true, 2);
                 this->UpdateDetails();
-                mState                               = 5;
-                MenuManager::GetInstance()->mUnk_E9C = 5;
+                mState                                  = 5;
+                MenuManager::GetInstance()->mTransition = 5;
                 break;
             }
         }
@@ -458,7 +458,7 @@ namespace ItemShop {
         s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 157 : 156;
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 110 + x, y, 0, spacing);
         s32 color, id;
-        switch (MenuManager::GetInstance()->mUnk_EB0) {
+        switch (MenuManager::GetInstance()->mNotice) {
             case 48:
                 color = 12;
                 id    = 356;
@@ -632,7 +632,7 @@ namespace ItemShop {
         u16 index = mListPage * 6 + mRow;
         if (index >= mCount) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EAC = 1;
+            MenuManager::GetInstance()->mNoticeTime = 1;
             return;
         }
         ItemType type;
@@ -642,15 +642,15 @@ namespace ItemShop {
         u16 count            = inventory->GetQuantity(type, id, 1);
         if ((u16) Inventory::GetInstance()->mStackLimit <= count || (Inventory::GetInstance()->IsFull(1) && count == 0)) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EB0 = 49;
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            MenuManager::GetInstance()->mNotice     = 49;
+            MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
         u32 money = Inventory::GetInstance()->mZeny;
         if (this->GetPrice(mIndex) > money) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EB0 = 48;
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            MenuManager::GetInstance()->mNotice     = 48;
+            MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
         data_020ddbd8->PlaySound(0);
@@ -659,7 +659,7 @@ namespace ItemShop {
         mRepeatTimer = 0;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -876,7 +876,7 @@ namespace ItemShop {
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = false;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -917,8 +917,8 @@ namespace ItemShop {
     }
 
     void cItemShop::InitPage() {
-        MenuManager::GetInstance()->mUnk_EA0 = 4;
-        mListPage                            = 0;
+        MenuManager::GetInstance()->mDetailCategory = 4;
+        mListPage                                   = 0;
         this->ResetPage();
     }
 
@@ -939,13 +939,13 @@ namespace ItemShop {
     void cItemShop::UpdateSelection() {
         s32 index = mListPage * 6 + mRow;
         if (index < mCount) {
-            mIndex                               = index;
-            MenuManager::GetInstance()->mItemId  = 0;
-            MenuManager::GetInstance()->mUnk_EAC = 1;
+            mIndex                                  = index;
+            MenuManager::GetInstance()->mItemId     = 0;
+            MenuManager::GetInstance()->mNoticeTime = 1;
         } else {
-            MenuManager::GetInstance()->mItemId  = 0xFF;
-            s32 timer                            = mUnk_420 ? 1 : 0;
-            MenuManager::GetInstance()->mUnk_EAC = timer;
+            MenuManager::GetInstance()->mItemId     = 0xFF;
+            s32 timer                               = mUnk_420 ? 1 : 0;
+            MenuManager::GetInstance()->mNoticeTime = timer;
         }
         this->UpdateDetails();
     }

@@ -199,7 +199,7 @@ void cMainInterrupt::Init() {
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
-    MenuManager::GetInstance()->func_02061f24(1);
+    MenuManager::GetInstance()->CalculateStats(1);
     mState = 6;
 }
 
@@ -396,7 +396,7 @@ u8 cMainInterrupt::HandleTouch(MenuTouch *touch, u8 result) {
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
                     MenuManager::GetInstance()->SetButtonState(1, 1, 0);
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                    MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;

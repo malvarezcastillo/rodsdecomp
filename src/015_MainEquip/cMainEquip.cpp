@@ -163,12 +163,12 @@ public:
         return disabled;
     }
     void ShowDisabled(MenuManager *menu) {
-        menu->mUnk_EB0 = 14;
-        menu->mUnk_EAC = 0;
+        menu->mNotice     = 14;
+        menu->mNoticeTime = 0;
     }
     void ShowEmpty(MenuManager *menu) {
-        menu->mUnk_EB0 = 21;
-        menu->mUnk_EAC = 0;
+        menu->mNotice     = 21;
+        menu->mNoticeTime = 0;
     }
 };
 
@@ -178,29 +178,29 @@ cMainEquip::Face::Face() {
 }
 
 cMainEquip::cMainEquip() {
-    mSelf                                       = this;
-    mUnk_24                                     = false;
-    mMenuId                                     = 17;
-    mNextMenuId                                 = 17;
-    mState                                      = 0;
-    mButtonTimer                                = 0;
-    mFrameTimer                                 = 0;
-    mPaletteFrame                               = 0;
-    mRightDisabled                              = false;
-    mLeftDisabled                               = false;
-    mHelmetDisabled                             = false;
-    mSwitchSubMenu                              = false;
-    mCardMode                                   = false;
-    mHasSlot                                    = false;
-    mSecondAccessory                            = false;
-    mSecondWeapon                               = false;
-    mSlot                                       = 0xff;
-    MenuManager::GetInstance()->mShowCharacters = false;
-    MenuManager::GetInstance()->mUnk_EBB        = true;
+    mSelf                                           = this;
+    mUnk_24                                         = false;
+    mMenuId                                         = 17;
+    mNextMenuId                                     = 17;
+    mState                                          = 0;
+    mButtonTimer                                    = 0;
+    mFrameTimer                                     = 0;
+    mPaletteFrame                                   = 0;
+    mRightDisabled                                  = false;
+    mLeftDisabled                                   = false;
+    mHelmetDisabled                                 = false;
+    mSwitchSubMenu                                  = false;
+    mCardMode                                       = false;
+    mHasSlot                                        = false;
+    mSecondAccessory                                = false;
+    mSecondWeapon                                   = false;
+    mSlot                                           = 0xff;
+    MenuManager::GetInstance()->mShowCharacters     = false;
+    MenuManager::GetInstance()->mCanSelectCharacter = true;
 }
 cMainEquip::~cMainEquip() {
     this->Release();
-    MenuManager::GetInstance()->mUnk_EDA[2] = 0;
+    MenuManager::GetInstance()->mHasDetails = 0;
 }
 
 void cMainEquip::InitGraphics() {
@@ -299,9 +299,9 @@ void cMainEquip::Init() {
     this->LoadGraphics();
     MenuManager *menu = MenuManager::GetInstance();
     menu->mEquipped   = true;
-    if (menu->mUnk_EB9) {
-        mUnk_24        = true;
-        menu->mUnk_EBB = false;
+    if (menu->mFromLobby) {
+        mUnk_24                   = true;
+        menu->mCanSelectCharacter = false;
         menu->ResetTime();
     }
     if (Multiplayer::IsActive()) {
@@ -312,16 +312,16 @@ void cMainEquip::Init() {
         MenuManager::GetInstance()->SetCharacterSlot(local);
     }
     if (MenuManager::GetInstance()->mPreviousMainMenuId == 27) {
-        menu->mUnk_EBB = false;
+        menu->mCanSelectCharacter = false;
     }
     for (s32 i = 0; i < 3; i++) {
-        menu->mUnk_EC0[(u8) i]      = 0;
-        menu->mUnk_EC3[(u8) i]      = 0;
-        menu->mUnk_EC6[(u8) i]      = 0;
-        menu->mPartyEnabled[(u8) i] = 1;
+        menu->mPartyStatsUp[(u8) i]   = 0;
+        menu->mPartyStatsDown[(u8) i] = 0;
+        menu->mPartyEquipped[(u8) i]  = 0;
+        menu->mPartyEnabled[(u8) i]   = 1;
     }
     if (MenuManager::GetInstance()->mPreviousMainMenuId != 18) {
-        if (menu->mUnk_EEC == 4) {
+        if (menu->mCardMode == 4) {
             u32 card             = menu->mCardIndex;
             Inventory *inv       = Inventory::GetInstance();
             s32 id               = inv->GetCardId(card);
@@ -331,10 +331,10 @@ void cMainEquip::Init() {
             mSlot                = slot;
             mCardMode            = true;
             this->CheckCardSlots();
-            menu->mUnk_EDD = 0;
+            menu->mSlotOverride = 0;
         } else {
-            menu->mUnk_EA0   = 1;
-            menu->mEquipSlot = 8;
+            menu->mDetailCategory = 1;
+            menu->mEquipSlot      = 8;
             this->UpdateDetailsButton(menu->mEquipSlot);
         }
     } else {
@@ -373,7 +373,7 @@ s32 cMainEquip::Update(fx32 step) {
                 this->ResetButtons();
             }
             if (MenuManager::GetInstance()->HasMessage() && MenuManager::GetInstance()->TickMessage()) {
-                MenuManager::GetInstance()->mUnk_EB0              = 0;
+                MenuManager::GetInstance()->mNotice               = 0;
                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
             }
             break;
@@ -381,7 +381,7 @@ s32 cMainEquip::Update(fx32 step) {
             if (mSwitchSubMenu) {
                 this->LoadSubMenu();
                 MenuManager::GetInstance()->GetMainMenu()->mState = 5;
-                MenuManager::GetInstance()->mUnk_E9C              = 5;
+                MenuManager::GetInstance()->mTransition           = 5;
                 FadeManager::GetInstance()->FadeIn(false, true, 2);
                 mSwitchSubMenu = false;
             }
@@ -497,7 +497,7 @@ void cMainEquip::DrawNotice() {
             color   = 0;
         }
     }
-    switch (menu->mUnk_EB0) {
+    switch (menu->mNotice) {
         case 14:
             color   = 12;
             message = 265;
@@ -694,14 +694,14 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
         return 0;
     }
     if (Multiplayer::IsActive() && MenuManager::GetInstance()->mTimeLeft == 0) {
-        MenuManager::GetInstance()->func_02062be8();
+        MenuManager::GetInstance()->ReturnToLobby();
         return result;
     }
 
     if (((!mUnk_24 && MenuManager::GetInstance()->mPreviousMainMenuId == 11) ||
          MenuManager::GetInstance()->mPreviousMainMenuId == 18 || MenuManager::GetInstance()->mPreviousMainMenuId == 20 ||
          MenuManager::GetInstance()->mPreviousMainMenuId == 21 || MenuManager::GetInstance()->mPreviousMainMenuId == 10) &&
-        MenuManager::GetInstance()->mUnk_EBB) {
+        MenuManager::GetInstance()->mCanSelectCharacter) {
         for (s32 i = 0; i < 3; i++) {
             if (!data_020ddb08->GetCharacter(i)) {
                 continue;
@@ -733,7 +733,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
         }
     }
     if (this->IsPartyMenu()) {
-        if (this->HitButton(touch, 1) && MenuManager::GetInstance()->mUnk_EDA[2] && !mCardMode) {
+        if (this->HitButton(touch, 1) && MenuManager::GetInstance()->mHasDetails && !mCardMode) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(1, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 1;
@@ -749,7 +749,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                 }
                 MenuManager::GetInstance()->GetSubMenu()->mState = 8;
-                MenuManager::GetInstance()->mUnk_E9C             = 10;
+                MenuManager::GetInstance()->mTransition          = 10;
                 FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
                 mSwitchSubMenu = true;
                 data_020ddbd8->PlaySound(0);
@@ -772,16 +772,16 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                             if (data_020ddb08->GetCharacter(member)->mJob == 12 && slot == 0) {
                                 if ((i == 0 && mHasSlot) || (i == 1 && mSecondWeapon)) {
                                     if (i == 1) {
-                                        MenuManager::GetInstance()->mUnk_EDD = 2;
+                                        MenuManager::GetInstance()->mSlotOverride = 2;
                                     }
-                                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                                    MenuManager::GetInstance()->mTransition                = 8;
                                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                                     MenuManager::GetInstance()->GetMainMenu()->Close();
                                     data_020ddbd8->PlaySound(0);
                                     return 1;
                                 }
                             } else if (slot == i && mHasSlot) {
-                                MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                                MenuManager::GetInstance()->mTransition                = 8;
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                                 MenuManager::GetInstance()->GetMainMenu()->Close();
                                 data_020ddbd8->PlaySound(0);
@@ -792,10 +792,10 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                             }
                         } else if (slot == 6 && ((i == 6 && mHasSlot) || (i == 7 && mSecondAccessory))) {
                             if (i == 7) {
-                                MenuManager::GetInstance()->mUnk_EDD = 1;
+                                MenuManager::GetInstance()->mSlotOverride = 1;
                             }
                             MenuManager::GetInstance()->GetCharacterSlot();
-                            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                            MenuManager::GetInstance()->mTransition                = 8;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                             MenuManager::GetInstance()->GetMainMenu()->Close();
                             data_020ddbd8->PlaySound(0);
@@ -805,7 +805,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                             data_020ddbd8->PlaySound(2);
                         }
                     } else if (this->IsPartyMenu()) {
-                        if (MenuManager::GetInstance()->mUnk_EB0 != 21) {
+                        if (MenuManager::GetInstance()->mNotice != 21) {
                             this->OpenSlot(i);
                         } else {
                             data_020ddbd8->PlaySound(2);
@@ -817,7 +817,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                 } else {
                     this->SelectSlot(i);
                     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
-                        if (MenuManager::GetInstance()->mUnk_EDA[2]) {
+                        if (MenuManager::GetInstance()->mHasDetails) {
                             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                             static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu())->Refresh();
                         }
@@ -836,34 +836,34 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
         }
         if ((touch->flags & 4) && 0 == MenuManager::GetInstance()->mPressedButton) {
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);
-            MenuManager::GetInstance()->mUnk_E9C = 8;
+            MenuManager::GetInstance()->mTransition = 8;
             switch (MenuManager::GetInstance()->GetMode()) {
                 case 16:
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(15);
+                    MenuManager::GetInstance()->SetMode(15);
                     break;
                 case 22:
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(21);
+                    MenuManager::GetInstance()->SetMode(21);
                     break;
                 case 35:
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    MenuManager::GetInstance()->func_0206170c(34);
+                    MenuManager::GetInstance()->SetMode(34);
                     break;
 
                 default:
                     if (mCardMode) {
-                        MenuManager::GetInstance()->mUnk_E9C                  = 8;
+                        MenuManager::GetInstance()->mTransition               = 8;
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
                         MenuManager::GetInstance()->GetSubMenu()->Close();
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 20;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
 
-                        MenuManager::GetInstance()->mUnk_EEC = 0;
-                        MenuManager::GetInstance()->mUnk_EDD = 0;
+                        MenuManager::GetInstance()->mCardMode     = 0;
+                        MenuManager::GetInstance()->mSlotOverride = 0;
                     } else if (this->IsPartyMenu()) {
                         if (MenuManager::GetInstance()->GetSubMenu()->mMenuId != 1) {
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
@@ -872,10 +872,10 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
 
-                        MenuManager::GetInstance()->mUnk_EBB              = false;
+                        MenuManager::GetInstance()->mCanSelectCharacter   = false;
                         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                         mSwitchSubMenu                                    = true;
-                        MenuManager::GetInstance()->mUnk_EDA[2]           = 0;
+                        MenuManager::GetInstance()->mHasDetails           = 0;
                         MenuManager::GetInstance()->mEquipped             = false;
                     } else {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
@@ -914,7 +914,7 @@ void cMainEquip::SelectCharacter(u8 member) {
         }
         menu->SetCharacterSlot(member);
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-        menu->func_02061f24(true);
+        menu->CalculateStats(true);
         this->CheckSlots();
         if (!mCardMode) {
             cCharacter *character = data_020ddb08->GetCharacter(member);
@@ -925,8 +925,8 @@ void cMainEquip::SelectCharacter(u8 member) {
                 available = this->HasEquipment(unit, slot, dual, character->UsesBow());
             }
             if (available) {
-                menu->mUnk_EB0 = 0;
-                menu->mUnk_EAC = 0;
+                menu->mNotice     = 0;
+                menu->mNoticeTime = 0;
             } else {
                 this->ShowEmpty(menu);
             }
@@ -947,7 +947,7 @@ void cMainEquip::SelectCharacter(u8 member) {
         this->ShowDisabled(menu);
     }
     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
-        if (menu->mUnk_EDA[2]) {
+        if (menu->mHasDetails) {
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
             static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu())->Refresh();
         }
@@ -1028,7 +1028,7 @@ void cMainEquip::OpenSlot(s32 slot) {
         return;
     }
     MenuManager::GetInstance()->ClearButtons();
-    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+    MenuManager::GetInstance()->mTransition                = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 18;
     MenuManager::GetInstance()->GetMainMenu()->Close();
     data_020ddbd8->PlaySound(0);
@@ -1086,8 +1086,8 @@ void cMainEquip::SelectSlot(s32 slot) {
         } else if (!disabled) {
             if (this->HasEquipment(unit, selected, dual, arrow)) {
                 if (!menu->HasMessage()) {
-                    menu->mUnk_EB0 = 0;
-                    menu->mUnk_EAC = 0;
+                    menu->mNotice     = 0;
+                    menu->mNoticeTime = 0;
                 }
             } else {
                 this->ShowEmpty(menu);
@@ -1105,7 +1105,7 @@ void cMainEquip::SelectSlot(s32 slot) {
 
 void cMainEquip::UpdateDetailsButton(s32 slot) {
     if (slot == 8) {
-        MenuManager::GetInstance()->mUnk_EDA[2] = 0;
+        MenuManager::GetInstance()->mHasDetails = 0;
         return;
     }
     s32 enabled = 0;
@@ -1116,7 +1116,7 @@ void cMainEquip::UpdateDetailsButton(s32 slot) {
     if (Inventory::GetInstance()->GetEquippedItem(unit, (EquipSlot) slot, &type, &id)) {
         enabled = 1;
     }
-    if (MenuManager::GetInstance()->mUnk_EDA[2] == 1) {
+    if (MenuManager::GetInstance()->mHasDetails == 1) {
         if (enabled == 0) {
             mSwitchSubMenu = false;
             if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
@@ -1125,14 +1125,14 @@ void cMainEquip::UpdateDetailsButton(s32 slot) {
                 MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                 MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
-                MenuManager::GetInstance()->mUnk_E9C                  = 10;
+                MenuManager::GetInstance()->mTransition               = 10;
                 FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
                 mSwitchSubMenu = true;
             }
-            MenuManager::GetInstance()->mUnk_EDA[2] = 0;
+            MenuManager::GetInstance()->mHasDetails = 0;
         }
     } else if (enabled == 1) {
-        MenuManager::GetInstance()->mUnk_EDA[2] = 1;
+        MenuManager::GetInstance()->mHasDetails = 1;
     }
 }
 
@@ -1229,9 +1229,9 @@ void cMainEquip::CompareEquipment() {
     u32 type = item.mType;
     if (type < ITEM_KNIFE || type > ITEM_ACCESSORY) {
         for (u8 i = 0; i < 3; i++) {
-            menu->mUnk_EC0[i] = 0;
-            menu->mUnk_EC3[i] = 0;
-            menu->mUnk_EC6[i] = 0;
+            menu->mPartyStatsUp[i]   = 0;
+            menu->mPartyStatsDown[i] = 0;
+            menu->mPartyEquipped[i]  = 0;
         }
         menu->mPartyEnabled[0] = 1;
         menu->mPartyEnabled[1] = 1;
@@ -1245,10 +1245,10 @@ void cMainEquip::CompareEquipment() {
         if (menu->mItemId != 0xff && Preview::CanEquip(i, (ItemType) type, id)) {
             Preview::Compare(i, equip, item, &up, &down);
         }
-        bool equipped     = Preview::IsEquipped(i, (ItemType) type, item.mId);
-        menu->mUnk_EC0[i] = up;
-        menu->mUnk_EC3[i] = down;
-        menu->mUnk_EC6[i] = equipped;
+        bool equipped            = Preview::IsEquipped(i, (ItemType) type, item.mId);
+        menu->mPartyStatsUp[i]   = up;
+        menu->mPartyStatsDown[i] = down;
+        menu->mPartyEquipped[i]  = equipped;
     }
 
     menu->UpdateEquipEligibility((u8) type, (u8) id);

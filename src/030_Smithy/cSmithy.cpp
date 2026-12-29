@@ -148,7 +148,7 @@ namespace Smithy {
         mMenuId           = 44;
         mNextMenuId       = 44;
         mState            = 0;
-        menu->mUnk_EB0    = 0;
+        menu->mNotice     = 0;
         mFrameTimer       = 0;
         mPaletteFrame     = 0;
         mRow              = 0;
@@ -167,9 +167,9 @@ namespace Smithy {
         menu->mShowCharacters = true;
         menu->ReadBaseStats();
         menu->ReadBonuses();
-        menu->func_02061f24(0);
-        menu->mUnk_EBB                                = true;
-        menu->mUnk_EAC                                = 0;
+        menu->CalculateStats(0);
+        menu->mCanSelectCharacter                     = true;
+        menu->mNoticeTime                             = 0;
         menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
     }
 
@@ -305,17 +305,17 @@ namespace Smithy {
                 if (mButtonTimer > 0 && --mButtonTimer == 0) {
                     MenuManager::GetInstance()->ClearButtons();
                 }
-                if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
-                    MenuManager::GetInstance()->mUnk_EB0 = 0;
+                if (MenuManager::GetInstance()->mNoticeTime > 0 && MenuManager::GetInstance()->TickMessage()) {
+                    MenuManager::GetInstance()->mNotice = 0;
                 }
                 break;
             case 10: {
                 mBackgroundLoaded = false;
                 mDialog ^= 1;
                 if (mDialog) {
-                    MenuManager::GetInstance()->mUnk_EBB = false;
+                    MenuManager::GetInstance()->mCanSelectCharacter = false;
                 } else {
-                    MenuManager::GetInstance()->mUnk_EBB = true;
+                    MenuManager::GetInstance()->mCanSelectCharacter = true;
                 }
                 s32 next          = MenuManager::GetInstance()->GetSubMenu()->mNextMenuId;
                 MenuManager *menu = MenuManager::GetInstance();
@@ -324,8 +324,8 @@ namespace Smithy {
                 MenuManager::GetInstance()->GetSubMenu()->Init();
                 MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                 FadeManager::GetInstance()->FadeIn(true, true, 2);
-                mState                               = 5;
-                MenuManager::GetInstance()->mUnk_E9C = 5;
+                mState                                  = 5;
+                MenuManager::GetInstance()->mTransition = 5;
                 break;
             }
         }
@@ -387,7 +387,7 @@ namespace Smithy {
                     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                     MenuManager::GetInstance()->ReadBaseStats();
                     MenuManager::GetInstance()->ReadBonuses();
-                    MenuManager::GetInstance()->func_02061f24(0);
+                    MenuManager::GetInstance()->CalculateStats(0);
                     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 1) {
                         cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
                         if (field) {
@@ -591,13 +591,13 @@ namespace Smithy {
         if (Inventory::GetInstance()->mZeny < price) {
             mConfirmStep = 0;
         }
-        MenuManager::GetInstance()->mUnk_EA0 = 4;
+        MenuManager::GetInstance()->mDetailCategory = 4;
         MenuManager::GetInstance()->SetDetailItem(type, id, level);
         MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -619,7 +619,7 @@ namespace Smithy {
             if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(1, 1, 0);
-                MenuManager::GetInstance()->mUnk_EAC = 1;
+                MenuManager::GetInstance()->mNoticeTime = 1;
                 this->Refine();
             }
         }
@@ -632,7 +632,7 @@ namespace Smithy {
             if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 2) {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(2, 1, 0);
-                MenuManager::GetInstance()->mUnk_EAC = 1;
+                MenuManager::GetInstance()->mNoticeTime = 1;
                 this->CloseDialog();
                 data_020ddbd8->PlaySound(1);
             }
@@ -679,7 +679,7 @@ namespace Smithy {
         params->CalcRates(&rates, character->mId, 0, true);
         params->CalcCharacterStats(&stats, &bonuses, &rates, character->mId, character->UsesBow(), 0);
         menu->SetButtonState(0, 1, 0);
-        menu->mUnk_E9C                                         = 7;
+        menu->mTransition                                      = 7;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
@@ -796,7 +796,7 @@ namespace Smithy {
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = false;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }

@@ -2670,7 +2670,7 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
             mEffectOffsetX = x;
             mEffectOffsetY = y;
             u8 slot        = mId;
-            effect = static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02157690(id, slot);
+            effect         = static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->LoadEmotion(id, slot);
         } else {
             mUnk_325 = 0;
             EffectParams params;
@@ -2812,7 +2812,7 @@ void cCharacter::UpdateEffect(const fx32 &elapsed) {
 void cCharacter::ClearEffect() {
     if (mEffectId != 0xff) {
         if (mUnk_325) {
-            static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02157838(mEffectId);
+            static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->ReleaseEmotion(mEffectId);
             mCellAnim.Reset();
             mUnk_325 = 0;
         } else {

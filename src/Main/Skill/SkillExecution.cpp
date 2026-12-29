@@ -1411,7 +1411,7 @@ void SkillExecution::ShowMonsterProperty() {
     AttachEffect(data->GetTargetEffect(), target->GetId());
     target->mStats.mSettings.mBits.mAnalyzed = 1;
     if (MenuManager::GetInstance()->mMainMenu->mMenuId == 10) {
-        static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_02157a20();
+        static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->ShowTargetMessage();
     }
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
@@ -1453,7 +1453,7 @@ void SkillExecution::Teleport() {
     MenuManager *menu = MenuManager::GetInstance();
     menu->ClearButtons();
     menu->SetButtonState(0, 1, 0);
-    menu->mUnk_E9C                                     = 8;
+    menu->mTransition                                  = 8;
     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 9;
     MenuManager::GetInstance()->mSubMenu->mState       = 7;
     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 37;

@@ -237,7 +237,7 @@ namespace MultiMenu {
                     case 9:
                         MenuManager::GetInstance()->mShowLinkLevel = false;
                         MenuManager::GetInstance()->SetButtonState(0, 1, 0);
-                        MenuManager::GetInstance()->mUnk_E9C                   = 7;
+                        MenuManager::GetInstance()->mTransition                = 7;
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;

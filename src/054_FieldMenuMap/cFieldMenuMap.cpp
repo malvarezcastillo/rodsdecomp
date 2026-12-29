@@ -420,7 +420,7 @@ void cFieldMenuMap::LoadGraphics() {
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mNameChars, sizeof(mNameText), 0);
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mSkillChars, sizeof(mSkillText), 0);
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mWarningChars, sizeof(mWarnings), 0);
-    this->func_ov054_0215e3f4(data_020ddb30->mMapType, data_020ddb30->mMapNo, false);
+    this->LoadMap(data_020ddb30->mMapType, data_020ddb30->mMapNo, false);
     this->LoadFaces();
     this->LoadIcons();
     cBuffer buffer(0);
@@ -901,7 +901,7 @@ void cFieldMenuMap::DrawIcons() {
     if (!MenuManager::GetInstance()->mTownIcons && MenuManager::GetInstance()->mShowSkill) {
         return;
     }
-    if (MenuManager::GetInstance()->mUnk_EDA[0]) {
+    if (MenuManager::GetInstance()->mHasEventPosition) {
         return;
     }
     if (data_020ddb30->mChangingTask == true && mMapType >= 67 && mMapType <= 69) {
@@ -1255,7 +1255,7 @@ void cFieldMenuMap::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadSubPalette(block, path);
 }
 
-void cFieldMenuMap::func_ov054_0215e3f4(u8 type, u8 mapNo, bool force) {
+void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
     if (!mMapChars.IsAllocated()) {
         return;
     }

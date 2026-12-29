@@ -5,8 +5,8 @@
 
 namespace MultiMenu {
     inline void OpenLobbyEquipment() {
-        MenuManager::GetInstance()->mUnk_EB9                  = true;
-        MenuManager::GetInstance()->mUnk_E9C                  = 8;
+        MenuManager::GetInstance()->mFromLobby                = true;
+        MenuManager::GetInstance()->mTransition               = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;

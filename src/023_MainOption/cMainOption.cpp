@@ -354,7 +354,7 @@ u8 cMainOption::HandleTouch(MenuTouch *touch, u8 result) {
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
             MenuManager::GetInstance()->GetMainMenu()->Close();
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;

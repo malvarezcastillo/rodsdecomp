@@ -46,48 +46,50 @@ public:
     /* 0E98 */ u8 mShortcutPage;
     /* 0E99 */ u8 mShortcutSlot;
     /* 0E9A */ u8 mUnk_E9A[2];
-    /* 0E9C */ s32 mUnk_E9C;
-    /* 0EA0 */ s32 mUnk_EA0;
+    /* 0E9C */ s32 mTransition;
+    /* 0EA0 */ s32 mDetailCategory;
     /* 0EA4 */ s16 mSkillId;
     /* 0EA6 */ u8 mUnk_EA6[2];
-    /* 0EA8 */ s32 mUnk_EA8;
-    /* 0EAC */ s32 mUnk_EAC;
-    /* 0EB0 */ s32 mUnk_EB0;
+    /* 0EA8 */ s32 mActiveSkill;
+    /* 0EAC */ s32 mNoticeTime;
+    /* 0EB0 */ s32 mNotice;
     /* 0EB4 */ s32 mEquipSlot;
     /* 0EB8 */ bool mShowCharacters;
-    /* 0EB9 */ bool mUnk_EB9;
+    /* 0EB9 */ bool mFromLobby;
     /* 0EBA */ bool mUnk_EBA;
-    /* 0EBB */ bool mUnk_EBB;
+    /* 0EBB */ bool mCanSelectCharacter;
     /* 0EBC */ bool mEquipped;
     /* 0EBD */ u8 mPartyEnabled[3];
-    /* 0EC0 */ u8 mUnk_EC0[3];
-    /* 0EC3 */ u8 mUnk_EC3[3];
-    /* 0EC6 */ u8 mUnk_EC6[3];
-    /* 0EC9 */ bool mUnk_EC9;
-    /* 0ECA */ bool mUnk_ECA;
-    /* 0ECB */ bool mUnk_ECB;
+    /* 0EC0 */ u8 mPartyStatsUp[3];
+    /* 0EC3 */ u8 mPartyStatsDown[3];
+    /* 0EC6 */ u8 mPartyEquipped[3];
+    /* 0EC9 */ bool mNewItem;
+    /* 0ECA */ bool mNewEquipment;
+    /* 0ECB */ bool mNewCard;
     /* 0ECC */ s16 mQuestView;
     /* 0ECE */ u8 mFieldTextId;
     /* 0ECF */ bool mShowLinkLevel;
     /* 0ED0 */ u8 mEditMessage;
     /* 0ED1 */ u8 mUnk_ED1[3];
     /* 0ED4 */ s32 mReturnMenuId;
-    /* 0ED8 */ bool mUnk_ED8;
+    /* 0ED8 */ bool mKeepSubMenu;
     /* 0ED9 */ s8 mShopTown;
-    /* 0EDA */ u8 mUnk_EDA[3];
-    /* 0EDD */ s8 mUnk_EDD;
+    /* 0EDA */ u8 mHasEventPosition;
+    /* 0EDB */ u8 mContinued;
+    /* 0EDC */ u8 mHasDetails;
+    /* 0EDD */ s8 mSlotOverride;
     /* 0EDE */ u8 mUnk_EDE[2];
     /* 0EE0 */ ItemType mDetailItemType;
     /* 0EE4 */ u8 mDetailItemId;
-    /* 0EE5 */ u8 mUnk_EE5;
+    /* 0EE5 */ u8 mDetailRefine;
     /* 0EE6 */ u8 mSmithyResult;
     /* 0EE7 */ u8 mSmithyItemType;
     /* 0EE8 */ u8 mSmithyItemId;
     /* 0EE9 */ u8 mSmithyRefine;
-    /* 0EEA */ bool mUnk_EEA;
+    /* 0EEA */ bool mRestoreEquipment;
     /* 0EEB */ u8 mUnk_EEB;
-    /* 0EEC */ s32 mUnk_EEC;
-    /* 0EF0 */ ItemType mUnk_EF0;
+    /* 0EEC */ s32 mCardMode;
+    /* 0EF0 */ ItemType mCardItemType;
     /* 0EF4 */ u8 mLocalId;
     /* 0EF5 */ u8 mUnk_EF5;
     /* 0EF6 */ u16 mTimeLimit;
@@ -95,17 +97,17 @@ public:
     /* 0EFA */ u8 mUnk_EFA;
     /* 0EFC */ OSTick mStartTick;
     /* 0F04 */ char mLoginName[27];
-    /* 0F1F */ u8 mUnk_F1F;
-    /* 0F20 */ u8 mUnk_F20;
-    /* 0F21 */ u8 mUnk_F21;
+    /* 0F1F */ u8 mCharacterGender;
+    /* 0F20 */ u8 mCharacterFace;
+    /* 0F21 */ u8 mCharacterColor;
     /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
     /* 1014 */ u8 mShowSkill;
-    /* 1015 */ u8 mUnk_1015;
+    /* 1015 */ u8 mShowItem;
     /* 1016 */ u8 mTownIcons;
-    /* 1017 */ bool mUnk_1017;
-    /* 1018 */ s16 mUnk_1018;
+    /* 1017 */ bool mFadeSubScreen;
+    /* 1018 */ s16 mWarpState;
     /* 101A */ u8 mUnk_101A[2];
     /* 101C */
 
@@ -122,8 +124,8 @@ public:
     /* 1028 */ s32 mPreviousMode;
     /* 102C */ s32 mMode;
     /* 1030 */ s32 mCharacterSource;
-    /* 1034 */ u8 mUnk_1034;
-    /* 1035 */ u8 mUnk_1035;
+    /* 1034 */ u8 mGuildCharacterSlot;
+    /* 1035 */ u8 mGuildListIndex;
     /* 1038 */ cFieldMenuMode *mSubMenu;
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */
@@ -175,10 +177,10 @@ public:
         return &mSubOam;
     }
 
-    void SetDetailItem(ItemType type, u8 id, u8 arg) {
+    void SetDetailItem(ItemType type, u8 id, u8 refine) {
         mDetailItemType = type;
         mDetailItemId   = id;
-        mUnk_EE5        = arg;
+        mDetailRefine   = refine;
     }
 
     void LoadFieldMenus(bool sub, bool main);
@@ -187,27 +189,27 @@ public:
     void SetMenu(bool sub, cFieldMenuMode *menu);
     void UnloadMenu(bool sub);
     void InitMenu(bool sub);
-    void func_02060a70();
+    void InitMenus();
     void ReleaseMenus(bool sub, bool main);
     void LoadMenu(bool sub, s32 id);
     void Draw();
     void Update(fx32 step);
-    void func_02061684(s32 arg);
+    void VBlank(s32 arg);
     bool IsSubMenuState(s32 state);
     void SetSubMenuState(s32 state);
     bool IsMainMenuState(s32 state);
     void SetMainMenuState(s32 state);
-    void func_02061738();
+    void RefreshFieldMenus();
     void RedrawFieldMenu();
-    void func_0206170c(s32 arg);
-    void func_020617c8(s32 arg);
+    void SetMode(s32 mode);
+    void CancelShortcutSkill(s32 stop);
     void UpdateFieldMenu();
     bool IsFieldMenuFading();
-    void func_02061914(s32 menu, s32 arg);
-    void func_020617a0(bool arg);
+    void ChangeMenus(s32 mainMenu, s32 subMenu);
+    void CancelSkill(bool stop);
     s32 GetMode();
     s32 GetPreviousMode();
-    void func_02061d60();
+    void UpdateTransition();
     void LoadMessages();
     void FreeMessages();
     void ReadBaseStats();
@@ -218,8 +220,8 @@ public:
         mSmithyItemId   = id;
         mSmithyRefine   = refine;
     }
-    void func_02061f24(bool useParty);
-    void func_02061fd0(s32 slot, s32 unit, bool inParty);
+    void CalculateStats(bool useParty);
+    void CalculateMemberStats(s32 slot, s32 unit, bool inParty);
     s8 GetTownIndex(s32 mapType);
     void SetMainPage(u8 value);
     u8 GetMainPage();
@@ -238,7 +240,7 @@ public:
     void SetJobMessage(s32 id);
     void SetMenuMessage(s32 id);
     void PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 dex, u16 luk);
-    void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
+    void SetStats(const UnitStats *stats, const StatModifiers *modifiers);
     void CalculateSavedStats(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
     void AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *modifiers);
     void AddSavedEquipmentRates(const SaveData *save, StatModifiers *modifiers);
@@ -254,23 +256,23 @@ public:
         return mButtons[index].mTarget == mButtons[index].mOffset;
     }
     bool HasMessage() const {
-        return mUnk_EAC > 0;
+        return mNoticeTime > 0;
     }
     bool TickMessage() {
-        if (mUnk_EAC > 0) {
-            --mUnk_EAC;
+        if (mNoticeTime > 0) {
+            --mNoticeTime;
         }
-        return mUnk_EAC == 0;
+        return mNoticeTime == 0;
     }
     void ClearNotice() {
-        mUnk_EAC = 0;
-        mUnk_EB0 = 0;
+        mNoticeTime = 0;
+        mNotice     = 0;
     }
     void SlideButtons(s32 step);
     void ResetTime();
     void UpdateTime();
     void DrawTime(cMessage *message, void *text, u16 stride);
-    void func_02062be8();
+    void ReturnToLobby();
     void SetButtonState(u8 index, u8 enabled, u8 pressed);
     u8 IsButtonEnabled(u8 index);
     s32 GetButtonState(u8 index);

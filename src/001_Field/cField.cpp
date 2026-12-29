@@ -128,7 +128,7 @@ cField::cField() {
 }
 
 cField::~cField() {
-    if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 || MenuManager::GetInstance()->mUnk_ED8) {
+    if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 || MenuManager::GetInstance()->mKeepSubMenu) {
         MenuManager::GetInstance()->ReleaseMenus(false, true);
     } else {
         if (MenuManager::GetInstance()->GetMainMenu()->mNextMenuId == 37) {
@@ -164,7 +164,7 @@ int cField::Init() {
     GetGameData()->UpdateOverlayHeap();
     if ((MenuManager::GetInstance()->GetSubMenu() && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 &&
          MenuManager::GetInstance()->GetMainMenu()->mMenuId == 24) ||
-        MenuManager::GetInstance()->mUnk_ED8) {
+        MenuManager::GetInstance()->mKeepSubMenu) {
         GX_ResetBankForTex();
         GX_ResetBankForTexPltt();
         GX_ResetBankForBG();
@@ -197,8 +197,8 @@ int cField::Init() {
     } else {
         cTaskManager::GetInstance()->mHalfFrameRate = false;
     }
-    if (MenuManager::GetInstance()->mUnk_ED8) {
-        MenuManager::GetInstance()->mUnk_ED8 = false;
+    if (MenuManager::GetInstance()->mKeepSubMenu) {
+        MenuManager::GetInstance()->mKeepSubMenu = false;
     }
     return 0;
 }
@@ -245,7 +245,7 @@ void cField::LoadData() {
             u16 type = 0xff;
             u8 number;
             fx32 x, y, z;
-            if (!MenuManager::GetInstance()->mUnk_EDA[1]) {
+            if (!MenuManager::GetInstance()->mContinued) {
                 LuaScript lua;
                 lua.Open();
                 lua_settop(lua.mState, 0);
@@ -293,7 +293,7 @@ void cField::LoadData() {
                     }
                 }
                 GetGameData()->SavePartyPositions();
-                MenuManager::GetInstance()->mUnk_EDA[0] = 1;
+                MenuManager::GetInstance()->mHasEventPosition = 1;
             } else {
                 char file[64];
                 sprintf(file, "/script/dat/maptype%02d.lbn", (u8) GetGameData()->mMapType);
@@ -335,9 +335,9 @@ void cField::LoadData() {
             CMapScript::GetInstance()->LoadType(file);
             CMapScript::GetInstance()->mMapPoint = value;
         }
-        if (MenuManager::GetInstance()->mUnk_EDA[0]) {
-            MenuManager::GetInstance()->mUnk_EDA[0] = 0;
-            GetGameData()->mPosNo                   = -1;
+        if (MenuManager::GetInstance()->mHasEventPosition) {
+            MenuManager::GetInstance()->mHasEventPosition = 0;
+            GetGameData()->mPosNo                         = -1;
         }
         for (int i = 0; i < 3; ++i) {
             if (GetGameData()->mPartyIds[(u8) i] != -1) {
@@ -353,17 +353,17 @@ void cField::LoadData() {
         target.Set(camera->GetPosition() + data_020ddbbc->mOffset.mValue);
         GetGameData()->mCamera.mTarget.Set(target);
         MenuManager::GetInstance()->LoadFieldMenus(true, true);
-        MenuManager::GetInstance()->func_02060a70();
+        MenuManager::GetInstance()->InitMenus();
         GetGameData()->mFieldLoaded = 1;
     } else {
         GetGameData()->UpdateOverlayHeap();
         LoadMap(false);
-        if (MenuManager::GetInstance()->GetPreviousMode() == 1 || MenuManager::GetInstance()->mUnk_ED8) {
+        if (MenuManager::GetInstance()->GetPreviousMode() == 1 || MenuManager::GetInstance()->mKeepSubMenu) {
             MenuManager::GetInstance()->LoadFieldMenus(false, true);
             MenuManager::GetInstance()->InitMenu(false);
         } else {
             MenuManager::GetInstance()->LoadFieldMenus(true, true);
-            MenuManager::GetInstance()->func_02060a70();
+            MenuManager::GetInstance()->InitMenus();
         }
         if (!CAdvManager::GetInstance()->mScript->IsRunning() || MenuManager::GetInstance()->GetPreviousMode() == 1) {
             // The original checks map type 6 twice.
@@ -400,9 +400,9 @@ static inline void PlayFieldBgm(GameData *game) {
 static inline void PrepareMenu(int mode) {
     MenuManager::GetInstance()->ClearButtons();
     MenuManager::GetInstance()->SetButtonState(0, 1, 0);
-    MenuManager::GetInstance()->mUnk_E9C = 8;
+    MenuManager::GetInstance()->mTransition = 8;
     MenuManager::GetInstance()->SetGuildPage(0);
-    MenuManager::GetInstance()->func_0206170c(mode);
+    MenuManager::GetInstance()->SetMode(mode);
 }
 
 void cField::Update() {
@@ -431,7 +431,7 @@ void cField::Update() {
                 CAdvManager::GetInstance()->mScript->Start(script);
                 memset(GetGameData()->mScript, 0, sizeof(GetGameData()->mScript));
             } else if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
-                if (MenuManager::GetInstance()->mPreviousMainMenuId == 24 || MenuManager::GetInstance()->mUnk_ED8) {
+                if (MenuManager::GetInstance()->mPreviousMainMenuId == 24 || MenuManager::GetInstance()->mKeepSubMenu) {
                     FadeManager::GetInstance()->FadeIn(true, false, 8);
                 } else {
                     FadeManager::GetInstance()->FadeIn(true, true, 8);
@@ -573,7 +573,7 @@ int cField::Exit() {
         }
     }
     if (!CAdvManager::GetInstance()->mScript->IsRunning() && GetGameData()->mMode != 9 &&
-        !MenuManager::GetInstance()->mUnk_ED8 && GetGameData()->mMode != 14) {
+        !MenuManager::GetInstance()->mKeepSubMenu && GetGameData()->mMode != 14) {
         FadeManager::GetInstance()->FadeOut(true, true, 0, 8);
     }
     return 0;
@@ -626,7 +626,7 @@ void cField::WaitVBlank(int count) {
     if (Multiplayer::GetInstance()) {
         Multiplayer::GetInstance()->SendWifi();
     }
-    MenuManager::GetInstance()->func_02061684(count);
+    MenuManager::GetInstance()->VBlank(count);
 }
 
 void cField::UpdateField() {
@@ -861,11 +861,11 @@ void cField::ChangeMap() {
     u8 oldCategory                = gMapCategories[field->mPreviousMapType];
     u8 category                   = gMapCategories[(u8) game.mMapType];
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 10 &&
-        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mUnk_26) {
-        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02155974();
+        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mTacticsWindow) {
+        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->CloseTacticsWindow();
     }
-    if (MenuManager::GetInstance()->mUnk_EA8 != -1) {
-        MenuManager::GetInstance()->func_020617c8(1);
+    if (MenuManager::GetInstance()->mActiveSkill != -1) {
+        MenuManager::GetInstance()->CancelShortcutSkill(1);
     }
     SkillManager::GetInstance()->StopAll();
     AttackManager::GetInstance()->Clear();
@@ -899,9 +899,9 @@ void cField::ChangeMap() {
     }
     game.UpdateDay();
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 10 &&
-        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mUnk_40) {
-        if (MenuManager::GetInstance()->mUnk_EDA[1]) {
-            MenuManager::GetInstance()->mUnk_EDA[1] = 0;
+        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mGameOver) {
+        if (MenuManager::GetInstance()->mContinued) {
+            MenuManager::GetInstance()->mContinued = 0;
             GetGameData()->mFlags->Set(88);
             LuaScript lua;
             lua.Open();
@@ -913,7 +913,7 @@ void cField::ChangeMap() {
         game.mFlags->Clear(0xFB0);
         cVecFx32 position(CMapScript::GetInstance()->mPositions[0]);
         SetFieldPosition(field, position);
-        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02155bf0();
+        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->HideGameOver();
         field->RestoreParty();
         characters->StorePartyMember(0);
         characters->StorePartyMember(1);
@@ -985,7 +985,7 @@ void cField::ChangeMap() {
             CAdvManager::GetInstance()->mScript->Start(game.mScript);
             memset(game.mScript, 0, sizeof(game.mScript));
         } else if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
-            bool sub = MenuManager::GetInstance()->mUnk_1017;
+            bool sub = MenuManager::GetInstance()->mFadeSubScreen;
             FadeManager::GetInstance()->FadeIn(true, sub, 8);
         }
         PlayFieldBgm(&game);

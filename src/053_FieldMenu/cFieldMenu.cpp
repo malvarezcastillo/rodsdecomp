@@ -649,7 +649,8 @@ void cFieldMenu::DrawStats() {
                 character->mStats.GetRates(&rates);
                 character->mStats.GetSettings(&settings);
                 params->CalcBonuses(&oldBonuses, character->GetId(), NULL, false, true, true);
-                if (menuId == 18 || menuId == 12 || (menuId >= 40 && menuId <= 43) || (menuId == 13 && menu->mUnk_EA0 == 1)) {
+                if (menuId == 18 || menuId == 12 || (menuId >= 40 && menuId <= 43) ||
+                    (menuId == 13 && menu->mDetailCategory == 1)) {
                     params->CalcRates(&extra, character->GetId(), NULL, false);
                     params->CalcRateBonuses(&base, &oldBonuses, &extra, &oldExtra);
                     if (menuId == 12) {

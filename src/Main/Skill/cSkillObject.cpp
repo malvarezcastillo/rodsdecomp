@@ -68,7 +68,7 @@ void cSkillObject::UpdateTargeting() {
     }
     if (IsCanceled()) {
         Stop();
-        MenuManager::GetInstance()->func_020617c8(1);
+        MenuManager::GetInstance()->CancelShortcutSkill(1);
         return;
     }
     Multiplayer *multi = Multiplayer::GetInstance();
@@ -82,7 +82,7 @@ void cSkillObject::UpdateTargeting() {
                 if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
                     data_020ddbd8->PlaySound(2, -1);
                     Stop();
-                    MenuManager::GetInstance()->func_020617c8(1);
+                    MenuManager::GetInstance()->CancelShortcutSkill(1);
                     return;
                 }
             }
@@ -155,19 +155,19 @@ void cSkillObject::UpdateTargeting() {
         case 7:
             data_020ddbd8->PlaySound(2, -1);
             Stop();
-            MenuManager::GetInstance()->func_020617c8(1);
+            MenuManager::GetInstance()->CancelShortcutSkill(1);
             return;
     }
     FieldCursor::GetInstance()->Reset();
     if (sent) {
         cCharacter *character = data_020ddb08->GetCharacter(mCaster);
         mState                = 2;
-        MenuManager::GetInstance()->func_020617c8(0);
+        MenuManager::GetInstance()->CancelShortcutSkill(0);
         character->mSkillId = mSkillId;
         character->SetFlag(0x2000);
     } else {
         Stop();
-        MenuManager::GetInstance()->func_020617c8(1);
+        MenuManager::GetInstance()->CancelShortcutSkill(1);
     }
 }
 
@@ -176,7 +176,7 @@ void cSkillObject::Update() {
         case 1:
             if (IsCanceled()) {
                 Stop();
-                MenuManager::GetInstance()->func_020617c8(1);
+                MenuManager::GetInstance()->CancelShortcutSkill(1);
             }
             break;
         case 2:

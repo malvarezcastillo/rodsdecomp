@@ -110,22 +110,22 @@ cMainSetShortcut::cMainSetShortcut() :
     mSkillBuffer(0),
     mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
     mItemBuffer(0) {
-    mSelf                                 = this;
-    mMenuId                               = 15;
-    mNextMenuId                           = 15;
-    mState                                = 0;
-    mFrameTimer                           = 0;
-    mPaletteFrame                         = 0;
-    mListPage                             = 0;
-    mPageCount                            = 0;
-    mRow                                  = 0;
-    mRows                                 = 0;
-    mCount                                = 0;
-    mUnk_28                               = 0xFF;
-    mBackgroundLoaded                     = false;
-    MenuManager::GetInstance()->mUnk_EA0  = 7;
-    MenuManager::GetInstance()->mEquipped = false;
-    mAbilities                            = NULL;
+    mSelf                                       = this;
+    mMenuId                                     = 15;
+    mNextMenuId                                 = 15;
+    mState                                      = 0;
+    mFrameTimer                                 = 0;
+    mPaletteFrame                               = 0;
+    mListPage                                   = 0;
+    mPageCount                                  = 0;
+    mRow                                        = 0;
+    mRows                                       = 0;
+    mCount                                      = 0;
+    mUnk_28                                     = 0xFF;
+    mBackgroundLoaded                           = false;
+    MenuManager::GetInstance()->mDetailCategory = 7;
+    MenuManager::GetInstance()->mEquipped       = false;
+    mAbilities                                  = NULL;
 }
 
 cMainSetShortcut::~cMainSetShortcut() {
@@ -250,10 +250,10 @@ void cMainSetShortcut::Init() {
         character->mAbilities.CopyAbilities(mAbilities, 0);
     }
     for (u8 i = 0; i < 3; ++i) {
-        MenuManager::GetInstance()->mUnk_EC0[i]      = 0;
-        MenuManager::GetInstance()->mUnk_EC3[i]      = 0;
-        MenuManager::GetInstance()->mUnk_EC6[i]      = 0;
-        MenuManager::GetInstance()->mPartyEnabled[i] = 1;
+        MenuManager::GetInstance()->mPartyStatsUp[i]   = 0;
+        MenuManager::GetInstance()->mPartyStatsDown[i] = 0;
+        MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
+        MenuManager::GetInstance()->mPartyEnabled[i]   = 1;
     }
 }
 
@@ -271,7 +271,7 @@ s32 cMainSetShortcut::Update(fx32 step) {
             break;
         case 6: {
             u8 id = this->GetCurrentShortcut();
-            if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+            if (MenuManager::GetInstance()->mDetailCategory == 7) {
                 this->LoadSkillBackground();
                 this->SelectSkills();
                 if (id != 0xFF) {
@@ -302,8 +302,8 @@ s32 cMainSetShortcut::Update(fx32 step) {
             MenuManager::GetInstance()->UpdateTime();
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
-            if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
-                MenuManager::GetInstance()->mUnk_EB0 = 0;
+            if (MenuManager::GetInstance()->mNoticeTime > 0 && MenuManager::GetInstance()->TickMessage()) {
+                MenuManager::GetInstance()->mNotice = 0;
             }
             MenuManager::GetInstance()->SlideButtons(4);
             break;
@@ -334,7 +334,7 @@ void cMainSetShortcut::DrawText() {
     MenuManager::GetInstance()->SetMenuMessage(84);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
     this->DrawNotice();
-    switch (MenuManager::GetInstance()->mUnk_EA0) {
+    switch (MenuManager::GetInstance()->mDetailCategory) {
         case 7:
             this->DrawSkills();
             break;
@@ -362,7 +362,7 @@ void cMainSetShortcut::DrawText() {
 
 void cMainSetShortcut::DrawNotice() {
     s32 id, color;
-    switch (MenuManager::GetInstance()->mUnk_EB0) {
+    switch (MenuManager::GetInstance()->mNotice) {
         case 1:
             color = 12;
             id    = 238;
@@ -373,7 +373,7 @@ void cMainSetShortcut::DrawNotice() {
             break;
         default:
             color = 0;
-            if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+            if (MenuManager::GetInstance()->mDetailCategory == 7) {
                 id = 250;
             } else {
                 id = 251;
@@ -423,9 +423,9 @@ void cMainSetShortcut::DrawItems() {
 }
 
 void cMainSetShortcut::DrawButtons() {
-    s32 sequence = MenuManager::GetInstance()->mUnk_EA0 == 7 ? 111 : 110;
+    s32 sequence = MenuManager::GetInstance()->mDetailCategory == 7 ? 111 : 110;
     DrawMainCell(&mCells, &mAnimations, 28, 24, mObjChars, mObjPalette, 2, (u8) sequence, 0);
-    sequence = MenuManager::GetInstance()->mUnk_EA0 == 0 ? 111 : 110;
+    sequence = MenuManager::GetInstance()->mDetailCategory == 0 ? 111 : 110;
     DrawMainCell(&mCells, &mAnimations, 88, 24, mObjChars, mObjPalette, 2, (u8) sequence, 0);
     u8 button;
     s32 y;
@@ -480,7 +480,7 @@ void cMainSetShortcut::VBlank(s32 arg) {
         MenuManager::GetInstance()->GetMainOam()->Clear();
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
         if (!mBackgroundLoaded) {
-            if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+            if (MenuManager::GetInstance()->mDetailCategory == 7) {
                 this->LoadSkillBackground();
             } else {
                 this->LoadItemBackground();
@@ -547,7 +547,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
         }
     }
     if (multi && MenuManager::GetInstance()->mTimeLeft == 0) {
-        MenuManager::GetInstance()->func_02062be8();
+        MenuManager::GetInstance()->ReturnToLobby();
         return result;
     }
 
@@ -565,7 +565,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
             data_020ddbd8->PlaySound(1);
         }
     }
-    if (MenuManager::GetInstance()->mUnk_EA0 == 0 && this->HitButton(touch, 2)) {
+    if (MenuManager::GetInstance()->mDetailCategory == 0 && this->HitButton(touch, 2)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(2, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 2;
@@ -579,7 +579,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
             data_020ddbd8->PlaySound(0);
         }
     }
-    if (MenuManager::GetInstance()->mUnk_EA0 == 7 && this->HitButton(touch, 3)) {
+    if (MenuManager::GetInstance()->mDetailCategory == 7 && this->HitButton(touch, 3)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(3, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 3;
@@ -676,7 +676,7 @@ void cMainSetShortcut::SetPaletteFrame(u8 frame) {
 }
 
 void cMainSetShortcut::ReturnToShortcuts() {
-    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+    MenuManager::GetInstance()->mTransition                = 8;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 8;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 2;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 8;
@@ -696,7 +696,7 @@ void cMainSetShortcut::AssignShortcut() {
     s32 type;
     u8 page = MenuManager::GetInstance()->mShortcutPage;
     u8 slot = MenuManager::GetInstance()->mShortcutSlot;
-    switch (MenuManager::GetInstance()->mUnk_EA0) {
+    switch (MenuManager::GetInstance()->mDetailCategory) {
         case 0:
             type = 1;
             break;
@@ -717,8 +717,8 @@ void cMainSetShortcut::AssignShortcut() {
         }
     }
     this->ReturnToShortcuts();
-    MenuManager::GetInstance()->mUnk_EB0 = 44;
-    MenuManager::GetInstance()->mUnk_EAC = 120;
+    MenuManager::GetInstance()->mNotice     = 44;
+    MenuManager::GetInstance()->mNoticeTime = 120;
     data_020ddbd8->PlaySound(0);
 }
 
@@ -730,45 +730,45 @@ u8 cMainSetShortcut::GetCurrentShortcut() {
     ShortcutManager::Slot *shortcut = ShortcutManager::GetInstance()->GetSlot(page, slot);
     switch (shortcut->mType) {
         case 0:
-            MenuManager::GetInstance()->mUnk_EA0 = 7;
-            id                                   = shortcut->mId;
+            MenuManager::GetInstance()->mDetailCategory = 7;
+            id                                          = shortcut->mId;
             break;
         case 1:
-            MenuManager::GetInstance()->mUnk_EA0 = 0;
-            id                                   = shortcut->mId;
+            MenuManager::GetInstance()->mDetailCategory = 0;
+            id                                          = shortcut->mId;
             break;
         case 3:
-            MenuManager::GetInstance()->mUnk_EA0 = 7;
+            MenuManager::GetInstance()->mDetailCategory = 7;
             break;
     }
     return id;
 }
 
 void cMainSetShortcut::SelectSkills() {
-    MenuManager::GetInstance()->mUnk_EA0 = 7;
-    mBackgroundLoaded                    = false;
-    mCount                               = mSkillCount;
-    mPageCount                           = (mCount - 1) / 6 + 1;
-    mListPage                            = 0;
-    mRow                                 = 0;
+    MenuManager::GetInstance()->mDetailCategory = 7;
+    mBackgroundLoaded                           = false;
+    mCount                                      = mSkillCount;
+    mPageCount                                  = (mCount - 1) / 6 + 1;
+    mListPage                                   = 0;
+    mRow                                        = 0;
     this->ResetPage();
     if (!mCount) {
-        MenuManager::GetInstance()->mUnk_EB0 = 6;
-        MenuManager::GetInstance()->mUnk_EAC = 0;
+        MenuManager::GetInstance()->mNotice     = 6;
+        MenuManager::GetInstance()->mNoticeTime = 0;
     }
 }
 
 void cMainSetShortcut::SelectItems() {
-    MenuManager::GetInstance()->mUnk_EA0 = 0;
-    mBackgroundLoaded                    = false;
-    mCount                               = Inventory::GetInstance()->GetCount(ITEM_CONSUMPTION, 1);
-    mPageCount                           = (mCount - 1) / 6 + 1;
-    mListPage                            = 0;
-    mRow                                 = 0;
+    MenuManager::GetInstance()->mDetailCategory = 0;
+    mBackgroundLoaded                           = false;
+    mCount                                      = Inventory::GetInstance()->GetCount(ITEM_CONSUMPTION, 1);
+    mPageCount                                  = (mCount - 1) / 6 + 1;
+    mListPage                                   = 0;
+    mRow                                        = 0;
     this->ResetPage();
     if (!mCount) {
-        MenuManager::GetInstance()->mUnk_EB0 = 1;
-        MenuManager::GetInstance()->mUnk_EAC = 0;
+        MenuManager::GetInstance()->mNotice     = 1;
+        MenuManager::GetInstance()->mNoticeTime = 0;
     }
 }
 
@@ -790,7 +790,7 @@ void cMainSetShortcut::ResetPage() {
 }
 
 bool cMainSetShortcut::SelectEntry(s32 id) {
-    if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+    if (MenuManager::GetInstance()->mDetailCategory == 7) {
         for (s32 i = 0; i < mCount; ++i) {
             if (id == mAbilities[i].mSkillId) {
                 mListPage = i / 6;
@@ -811,7 +811,7 @@ bool cMainSetShortcut::SelectEntry(s32 id) {
 }
 
 bool cMainSetShortcut::ClearDuplicate(u8 id, u8 page, u8 slot) {
-    if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+    if (MenuManager::GetInstance()->mDetailCategory == 7) {
         for (s32 i = 0; i < 3; ++i) {
             for (s32 j = 0; j < 4; ++j) {
                 if (ShortcutManager::GetInstance()->GetType(i, j) == 0 && ShortcutManager::GetInstance()->GetId(i, j) == id) {
@@ -842,24 +842,24 @@ bool cMainSetShortcut::ClearDuplicate(u8 id, u8 page, u8 slot) {
 void cMainSetShortcut::UpdateDetails(bool changeTab) {
     s32 index = mListPage * 6 + mRow;
     if (index < mCount) {
-        MenuManager::GetInstance()->mItemId  = index;
-        MenuManager::GetInstance()->mUnk_EAC = 1;
-        if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+        MenuManager::GetInstance()->mItemId     = index;
+        MenuManager::GetInstance()->mNoticeTime = 1;
+        if (MenuManager::GetInstance()->mDetailCategory == 7) {
             s32 skill                            = mAbilities[mListPage * 6 + mRow].mSkillId;
             MenuManager::GetInstance()->mSkillId = skill;
             cFieldDetails *details               = this->GetDetails();
             details->SetSkillLevel(mAbilities[mListPage * 6 + mRow].mLevel - 1);
         }
     } else {
-        MenuManager::GetInstance()->mItemId  = 0xFF;
-        s32 timer                            = mCount != 0 ? 1 : 0;
-        MenuManager::GetInstance()->mUnk_EAC = timer;
-        if (MenuManager::GetInstance()->mUnk_EA0 == 7) {
+        MenuManager::GetInstance()->mItemId     = 0xFF;
+        s32 timer                               = mCount != 0 ? 1 : 0;
+        MenuManager::GetInstance()->mNoticeTime = timer;
+        if (MenuManager::GetInstance()->mDetailCategory == 7) {
             MenuManager::GetInstance()->mSkillId = 0xFF;
         }
     }
     if (changeTab) {
-        s32 mode = MenuManager::GetInstance()->mUnk_EA0;
+        s32 mode = MenuManager::GetInstance()->mDetailCategory;
         this->GetDetails()->ShowShortcut(mode == 0);
     } else {
         this->GetDetails()->mRedraw = true;

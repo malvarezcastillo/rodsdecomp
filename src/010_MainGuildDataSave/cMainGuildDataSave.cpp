@@ -34,9 +34,9 @@ static GuildCell sCells[]         = {{6, 224, 176}, {0, 224, 176}};
 inline void cMainGuildDataSave::SelectSlot(u32 slot) {
     if (mSelection == slot) {
         if (mResults[slot] == SaveManager::SUCCESS || mResults[slot] == SaveManager::INVALID) {
-            MenuManager::GetInstance()->func_0206170c(28);
+            MenuManager::GetInstance()->SetMode(28);
         } else if (mResults[slot] == SaveManager::EMPTY) {
-            MenuManager::GetInstance()->func_0206170c(29);
+            MenuManager::GetInstance()->SetMode(29);
         } else {
             return;
         }
@@ -333,60 +333,60 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released) {
                     if (mPressed == 2) {
                         if (data_020ddb30->mMode == 9) {
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
+                            MenuManager::GetInstance()->mTransition = 8;
 
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 5;
                             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(1);
+                            MenuManager::GetInstance()->SetMode(1);
                             data_020ddbd8->PlaySound(1);
                         } else if (data_020ddb30->mMode == 10) {
                             ReturnToFieldMenu();
-                            MenuManager::GetInstance()->func_0206170c(0);
+                            MenuManager::GetInstance()->SetMode(0);
                             data_020ddbd8->PlaySound(1);
                         } else if (data_020ddb30->mMode == 2) {
-                            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                            MenuManager::GetInstance()->mTransition                = 8;
                             MenuManager::GetInstance()->mFieldTextId               = 37;
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 7;
                             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(0);
+                            MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->SetCharacterSlot(0);
                             data_020ddbd8->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId == 39) {
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
+                            MenuManager::GetInstance()->mTransition = 8;
 
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 39;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(0);
+                            MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
                             data_020ddbd8->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId == 51) {
-                            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                            MenuManager::GetInstance()->mTransition                = 8;
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                             data_020ddbbc->SetMode(0);
                             data_020ddb30->mMode = 7;
-                            MenuManager::GetInstance()->func_0206170c(0);
+                            MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
                             data_020ddb30->mMultiplayerMode           = 0;
                             data_020ddb30->mFlags->Set(91);
                             data_020ddbd8->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId != 255) {
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
+                            MenuManager::GetInstance()->mTransition = 8;
 
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 7;
                             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                             s32 next                                               = MenuManager::GetInstance()->mReturnMenuId;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = next;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            MenuManager::GetInstance()->func_0206170c(0);
+                            MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
                             data_020ddbd8->PlaySound(1);
                         }

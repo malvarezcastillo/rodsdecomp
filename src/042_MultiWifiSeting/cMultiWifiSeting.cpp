@@ -104,7 +104,7 @@ namespace MultiMenu {
         data_020ddb08->DeleteNpcs();
         CMapScript::GetInstance()->LoadNpcs();
 
-        MenuManager::GetInstance()->mUnk_E9C                   = 0;
+        MenuManager::GetInstance()->mTransition                = 0;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 51;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 8;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 8;

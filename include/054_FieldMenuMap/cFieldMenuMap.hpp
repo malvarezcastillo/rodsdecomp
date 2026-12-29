@@ -121,7 +121,7 @@ public:
     void ClearWarnings();
     void ClearText();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
-    void func_ov054_0215e3f4(u8 type, u8 mapNo, bool force);
+    void LoadMap(u8 type, u8 mapNo, bool force);
     void ReloadIcons();
     void SetGoalVisible(bool value);
     void SetHitTimer(u8 slot, s32 frames);

@@ -1009,7 +1009,7 @@ void FieldController::HandlePadInput(cCharacter *character, s32) {
         }
         if (moving) {
             if (mMode == 1) {
-                MenuManager::GetInstance()->func_020617c8(1);
+                MenuManager::GetInstance()->CancelShortcutSkill(1);
             }
             MainEffect()->ResetButtons();
             FieldCursor::GetInstance()->Reset();
@@ -1238,11 +1238,11 @@ void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
             MainEffect()->FinishText();
         }
     } else if (!MainEffect()->mPrinting && !MainEffect()->GetCharDelay() && !MainEffect()->GetCharTimer()) {
-        if (MainEffect()->mUnk_27) {
-            MainEffect()->func_ov008_02154e88(touch, 0);
-            if (!MainEffect()->mUnk_27) {
+        if (MainEffect()->mShowBranches) {
+            MainEffect()->HandleBranchTouch(touch, 0);
+            if (!MainEffect()->mShowBranches) {
                 FieldCursor::GetInstance()->Reset();
-                MainEffect()->func_ov008_02155820(false);
+                MainEffect()->CloseMessage(false);
             }
             CheckMenuButton(touch);
         } else if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
@@ -1253,7 +1253,7 @@ void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
                     MainEffect()->SetBranchSelect(count);
                 } else {
                     FieldCursor::GetInstance()->Reset();
-                    MainEffect()->func_ov008_02155820(false);
+                    MainEffect()->CloseMessage(false);
                 }
             } else {
                 MainEffect()->ShowNextPage();
@@ -1270,7 +1270,7 @@ void FieldController::HandleTacticsTouch(cCharacter *, MenuTouch *touch) {
     u8 result = MainEffect()->HandleTouch(touch, 0);
     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
         MainEffect()->ResetButtons();
-        MainEffect()->func_ov008_02155974();
+        MainEffect()->CloseTacticsWindow();
         this->SetMode(0);
         return;
     }
@@ -1323,12 +1323,12 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
 }
 
 void FieldController::HandleGameOverTouch(cCharacter *, MenuTouch *touch) {
-    MainEffect()->func_ov008_021550e4(touch, 0);
+    MainEffect()->HandleGameOverTouch(touch, 0);
     CheckMenuButton(touch);
 }
 
 void FieldController::HandleBranchTouch(cCharacter *, MenuTouch *touch) {
-    MainEffect()->func_ov008_02154e88(touch, 0);
+    MainEffect()->HandleBranchTouch(touch, 0);
     CheckMenuButton(touch);
 }
 
@@ -1432,8 +1432,8 @@ void FieldController::CheckAreas() {
                     (area.mDisableFlag != -1 && GetGameData()->mFlags->Test(area.mDisableFlag))) {
                     break;
                 }
-                if (MainEffect()->mUnk_26) {
-                    MainEffect()->func_ov008_02155974();
+                if (MainEffect()->mTacticsWindow) {
+                    MainEffect()->CloseTacticsWindow();
                 }
                 cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
                 if (unit) {
@@ -1540,7 +1540,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         u16 eventType = 255;
         u8 eventNo;
 
-        if (!MenuManager::GetInstance()->mUnk_EDA[1]) {
+        if (!MenuManager::GetInstance()->mContinued) {
             LuaScript lua;
             lua.Open();
             lua_settop(lua.mState, 0);
@@ -1586,7 +1586,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
             SetMapPosition(this, pos);
             game->mMode = 4;
             static_cast<cCell3DCharacter *>(manager->GetCharacter(Multiplayer::GetLocalPlayerId()))->func_0204e874(pos);
-            MenuManager::GetInstance()->mUnk_1017 = previous != eventType;
+            MenuManager::GetInstance()->mFadeSubScreen = previous != eventType;
             if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
                 FadeManager::GetInstance()->FadeOut(true, previous != eventType, 0, 8);
             }
@@ -1596,9 +1596,9 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
             CMapScript::GetInstance()->LoadType(file);
             game->mMapType = type;
             if (MenuManager::GetInstance()->mShopTown == -1 && !game->mFlags->Test(88)) {
-                menu->func_02061914(39, 8);
+                menu->ChangeMenus(39, 8);
             } else {
-                menu->func_02061914(39, 0);
+                menu->ChangeMenus(39, 0);
             }
         }
     } else {
@@ -1627,7 +1627,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
             localId = Multiplayer::GetInstance()->GetLocalId();
         }
         static_cast<cCell3DCharacter *>(manager->GetCharacter(localId))->func_0204e874(pos);
-        MenuManager::GetInstance()->mUnk_1017 = previous != type;
+        MenuManager::GetInstance()->mFadeSubScreen = previous != type;
         if (type == 74) {
             WifiConnection::GetInstance()->SetDisconnecting(true);
             game->mConnectedPlayers = Multiplayer::GetInstance()->GetAidBitmap();

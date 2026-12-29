@@ -41,7 +41,7 @@ namespace MultiMenu {
             MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
             MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
-            menu->mUnk_E9C                                        = 10;
+            menu->mTransition                                     = 10;
             menu->mUnk_EBA                                        = true;
             FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
             mShowDetails = true;
@@ -51,7 +51,7 @@ namespace MultiMenu {
         if (mItems[mIndex].mType == ITEM_CARD) {
             SetPartyDisplay(menu, false);
             this->GetDetails()->LoadBackground(5);
-            menu->mUnk_EA0 = 5;
+            menu->mDetailCategory = 5;
             this->GetDetails()->ShowCard(mItems[mIndex].mId);
         } else {
             menu->UpdateEquipEligibility((u8) mItems[mIndex].mType, mItems[mIndex].mId);
@@ -64,7 +64,7 @@ namespace MultiMenu {
             } else {
                 this->GetDetails()->LoadBackground(1);
             }
-            menu->mUnk_EA0 = 4;
+            menu->mDetailCategory = 4;
             this->GetDetails()->Refresh();
         }
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
@@ -76,9 +76,9 @@ namespace MultiMenu {
         if (mItems[mIndex].mType == ITEM_CONSUMPTION || mItems[mIndex].mType == ITEM_SUNDRIES ||
             mItems[mIndex].mType == ITEM_CARD || mItems[mIndex].mType == ITEM_EVENT) {
             for (u8 i = 0; i < 3; ++i) {
-                menu->mUnk_EC0[i] = 0;
-                menu->mUnk_EC3[i] = 0;
-                menu->mUnk_EC6[i] = 0;
+                menu->mPartyStatsUp[i]   = 0;
+                menu->mPartyStatsDown[i] = 0;
+                menu->mPartyEquipped[i]  = 0;
             }
             return;
         }
@@ -90,10 +90,10 @@ namespace MultiMenu {
             if (menu->mItemId != 0xff && Preview::CanEquip(i, mItems[mIndex].mType, mItems[mIndex].mId)) {
                 Preview::Compare(i, equip, item, &up, &down);
             }
-            bool equipped     = Preview::IsEquipped(i, mItems[mIndex].mType, mItems[mIndex].mId);
-            menu->mUnk_EC0[i] = up;
-            menu->mUnk_EC3[i] = down;
-            menu->mUnk_EC6[i] = equipped;
+            bool equipped            = Preview::IsEquipped(i, mItems[mIndex].mType, mItems[mIndex].mId);
+            menu->mPartyStatsUp[i]   = up;
+            menu->mPartyStatsDown[i] = down;
+            menu->mPartyEquipped[i]  = equipped;
         }
     }
 

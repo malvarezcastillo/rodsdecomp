@@ -153,7 +153,7 @@ namespace WeaponShop {
         mMenuId           = 42;
         mNextMenuId       = 42;
         mState            = 0;
-        menu->mUnk_EB0    = 0;
+        menu->mNotice     = 0;
         menu->SetCharacterSlot(0);
         mFrameTimer       = 0;
         mPaletteFrame     = 0;
@@ -183,11 +183,11 @@ namespace WeaponShop {
         type  = mItems[mIndex].mType;
         menu->SetDetailItem(type, id, 0);
         menu->mItemId                                 = 0;
-        menu->mUnk_EA0                                = 0;
+        menu->mDetailCategory                         = 0;
         menu->mUnk_EBA                                = false;
         menu->mShowCharacters                         = true;
-        menu->mUnk_EBB                                = true;
-        menu->mUnk_EAC                                = 0;
+        menu->mCanSelectCharacter                     = true;
+        menu->mNoticeTime                             = 0;
         menu->mEquipSlot                              = SLOT_ARROW;
         menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
     }
@@ -359,7 +359,7 @@ namespace WeaponShop {
                     MenuManager::GetInstance()->ClearButtons();
                 }
                 if (MenuManager::GetInstance()->HasMessage() && MenuManager::GetInstance()->TickMessage()) {
-                    MenuManager::GetInstance()->mUnk_EB0 = 0;
+                    MenuManager::GetInstance()->mNotice = 0;
                 }
                 break;
             case 10: {
@@ -367,9 +367,9 @@ namespace WeaponShop {
                     mBackgroundLoaded = false;
                     mDialog ^= 1;
                     if (mDialog) {
-                        MenuManager::GetInstance()->mUnk_EBB = false;
+                        MenuManager::GetInstance()->mCanSelectCharacter = false;
                     } else {
-                        MenuManager::GetInstance()->mUnk_EBB = true;
+                        MenuManager::GetInstance()->mCanSelectCharacter = true;
                     }
                     s32 next          = MenuManager::GetInstance()->GetSubMenu()->mNextMenuId;
                     MenuManager *menu = MenuManager::GetInstance();
@@ -383,8 +383,8 @@ namespace WeaponShop {
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(true, true, 2);
                     this->UpdateDetails();
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
                 } else {
                     s32 next          = MenuManager::GetInstance()->GetSubMenu()->mNextMenuId;
                     MenuManager *menu = MenuManager::GetInstance();
@@ -397,8 +397,8 @@ namespace WeaponShop {
                     MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
                     this->UpdateDetails();
                     mSwitchSubMenu = false;
                 }
@@ -426,9 +426,9 @@ namespace WeaponShop {
             if ((touch->flags & 4) && menu->mPressedButton == 0) {
 
                 menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
-                menu->mUnk_EBB                                = false;
+                menu->mCanSelectCharacter                     = false;
                 menu->SetButtonState(0, 1, 0);
-                menu->mUnk_E9C                                         = 7;
+                menu->mTransition                                      = 7;
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                 MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
@@ -582,7 +582,7 @@ namespace WeaponShop {
         s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 157 : 156;
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 172 + x, y, 0, spacing);
         s32 color, id;
-        switch (MenuManager::GetInstance()->mUnk_EB0) {
+        switch (MenuManager::GetInstance()->mNotice) {
             case 2:
                 color = 12;
                 id    = 239;
@@ -768,7 +768,7 @@ namespace WeaponShop {
         MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = id;
         MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
-        MenuManager::GetInstance()->mUnk_E9C                  = 10;
+        MenuManager::GetInstance()->mTransition               = 10;
         MenuManager::GetInstance()->mUnk_EBA                  = true;
         FadeManager::GetInstance()->FadeOut(false, true, false, 2);
         mSwitchSubMenu = true;
@@ -844,9 +844,9 @@ namespace WeaponShop {
         MenuManager *menu = MenuManager::GetInstance();
         if (menu->mItemId == 0xff) {
             for (u8 i = 0; i < 3; ++i) {
-                menu->mUnk_EC0[i] = 0;
-                menu->mUnk_EC3[i] = 0;
-                menu->mUnk_EC6[i] = 0;
+                menu->mPartyStatsUp[i]   = 0;
+                menu->mPartyStatsDown[i] = 0;
+                menu->mPartyEquipped[i]  = 0;
             }
             return;
         }
@@ -858,10 +858,10 @@ namespace WeaponShop {
             if (menu->mItemId != 0xff && Preview::CanEquip(i, mItems[mIndex].mType, mItems[mIndex].mId)) {
                 Preview::Compare(i, equip, item, &up, &down);
             }
-            bool equipped     = Preview::IsEquipped(i, mItems[mIndex].mType, mItems[mIndex].mId);
-            menu->mUnk_EC0[i] = up;
-            menu->mUnk_EC3[i] = down;
-            menu->mUnk_EC6[i] = equipped;
+            bool equipped            = Preview::IsEquipped(i, mItems[mIndex].mType, mItems[mIndex].mId);
+            menu->mPartyStatsUp[i]   = up;
+            menu->mPartyStatsDown[i] = down;
+            menu->mPartyEquipped[i]  = equipped;
         }
     }
 
@@ -869,20 +869,20 @@ namespace WeaponShop {
         u16 index = mListPage * 6 + mRow;
         if (index >= mCount) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EAC = 1;
+            MenuManager::GetInstance()->mNoticeTime = 1;
             return;
         }
         if (Inventory::GetInstance()->ItemCount() >= 100) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EB0 = 49;
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            MenuManager::GetInstance()->mNotice     = 49;
+            MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
         u32 money = Inventory::GetInstance()->mZeny;
         if (this->GetPrice(mIndex) > money) {
             data_020ddbd8->PlaySound(2);
-            MenuManager::GetInstance()->mUnk_EB0 = 48;
-            MenuManager::GetInstance()->mUnk_EAC = 120;
+            MenuManager::GetInstance()->mNotice     = 48;
+            MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
         data_020ddbd8->PlaySound(0);
@@ -893,7 +893,7 @@ namespace WeaponShop {
         }
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -1060,7 +1060,7 @@ namespace WeaponShop {
         }
         MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
-        MenuManager::GetInstance()->mUnk_E9C              = 10;
+        MenuManager::GetInstance()->mTransition           = 10;
         MenuManager::GetInstance()->mUnk_EBA              = false;
         FadeManager::GetInstance()->FadeOut(true, true, false, 2);
     }
@@ -1085,8 +1085,8 @@ namespace WeaponShop {
     }
 
     void cWeaponShop::InitPage() {
-        MenuManager::GetInstance()->mUnk_EA0 = 4;
-        mListPage                            = 0;
+        MenuManager::GetInstance()->mDetailCategory = 4;
+        mListPage                                   = 0;
         this->ResetPage();
     }
 
@@ -1099,13 +1099,13 @@ namespace WeaponShop {
         MenuManager *menu = MenuManager::GetInstance();
         s32 index         = mListPage * 6 + mRow;
         if (index < mCount) {
-            mIndex         = index;
-            menu->mItemId  = 0;
-            menu->mUnk_EAC = 1;
+            mIndex            = index;
+            menu->mItemId     = 0;
+            menu->mNoticeTime = 1;
         } else {
-            menu->mItemId  = 0xFF;
-            s32 timer      = mUnk_424 ? 1 : 0;
-            menu->mUnk_EAC = timer;
+            menu->mItemId     = 0xFF;
+            s32 timer         = mUnk_424 ? 1 : 0;
+            menu->mNoticeTime = timer;
         }
         this->UpdateDetails();
     }

@@ -941,7 +941,7 @@ bool Inventory::AddItem(ItemType type, s32 id, s32 quantity, bool notify, bool c
     entry->Add(quantity, limit);
     if (carried) {
         if (notify) {
-            MenuManager::GetInstance()->mUnk_EC9 = notify;
+            MenuManager::GetInstance()->mNewItem = notify;
         }
         if (type == ITEM_CONSUMPTION) {
             ShortcutManager *shortcuts = ShortcutManager::GetInstance();
@@ -1386,7 +1386,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     MenuManager *menu = MenuManager::GetInstance();
                     menu->ClearButtons();
                     menu->SetButtonState(0, 1, 0);
-                    menu->mUnk_E9C                                         = 8;
+                    menu->mTransition                                      = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 9;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 37;
@@ -1404,7 +1404,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                 result = true;
             } else if (id == 21 && usable && data_020ddb30->CanUseFly()) {
                 if (!checkOnly) {
-                    MenuManager::GetInstance()->mUnk_1018 = 4;
+                    MenuManager::GetInstance()->mWarpState = 4;
                 }
                 result = true;
             }
@@ -1468,7 +1468,7 @@ bool Inventory::AddEquipment(ItemType type, s32 id, bool notify) {
     InsertItem(items, count, index, type, id);
     IncrementCount(type);
     if (notify) {
-        MenuManager::GetInstance()->mUnk_ECA = notify;
+        MenuManager::GetInstance()->mNewEquipment = notify;
     }
     return true;
 }
@@ -2051,7 +2051,7 @@ bool Inventory::AddEventItem(s32 id, bool notify) {
     mEventItems[id / 8] |= sEventBits[id % 8];
     ++mCounts[4];
     if (notify) {
-        MenuManager::GetInstance()->mUnk_EC9 = notify;
+        MenuManager::GetInstance()->mNewItem = notify;
     }
     return true;
 }
@@ -2130,7 +2130,7 @@ bool Inventory::AddCard(s32 id, s32 quantity, bool notify) {
     }
     mCards[index].Add(quantity, limit);
     if (notify) {
-        MenuManager::GetInstance()->mUnk_ECB = notify;
+        MenuManager::GetInstance()->mNewCard = notify;
     }
     return true;
 }

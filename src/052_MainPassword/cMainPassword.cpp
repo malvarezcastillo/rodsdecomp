@@ -191,7 +191,7 @@ s32 cMainPassword::Update(fx32 step) {
             MenuManager::GetInstance()->GetSubMenu()->Init();
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
-            MenuManager::GetInstance()->mUnk_E9C              = 5;
+            MenuManager::GetInstance()->mTransition           = 5;
             FadeManager::GetInstance()->FadeIn(false, true, 2);
             static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu())->Refresh();
             break;
@@ -344,8 +344,8 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
             break;
         case 1:
             if (touch->flags & 1) {
-                menu->mUnk_EAC                                         = 1;
-                menu->mUnk_E9C                                         = 8;
+                menu->mNoticeTime                                      = 1;
+                menu->mTransition                                      = 8;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
@@ -387,8 +387,8 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                         if (touch->flags == 1) {
                             mPressed = button;
                         } else if (touch->flags == 4 && mPressed == button) {
-                            menu->mUnk_EAC                                         = 1;
-                            menu->mUnk_E9C                                         = 8;
+                            menu->mNoticeTime                                      = 1;
+                            menu->mTransition                                      = 8;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
                             MenuManager::GetInstance()->GetMainMenu()->Close();
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
@@ -408,13 +408,13 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                                 data_020ddbd8->PlaySound(0);
                                 mItemId = id;
                                 MenuManager::GetInstance()->SetDetailItem(ITEM_EVENT, id, 0);
-                                MenuManager::GetInstance()->mUnk_EA0 = 3;
-                                MenuManager::GetInstance()->mItemId  = id;
+                                MenuManager::GetInstance()->mDetailCategory = 3;
+                                MenuManager::GetInstance()->mItemId         = id;
                                 if (MenuManager::GetInstance()->GetSubMenu()->mMenuId != 6) {
                                     MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
                                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
                                     MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
-                                    MenuManager::GetInstance()->mUnk_E9C                  = 10;
+                                    MenuManager::GetInstance()->mTransition               = 10;
                                     FadeManager::GetInstance()->FadeOut(false, true, false, 2);
                                 } else {
                                     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;

@@ -288,33 +288,33 @@ void cMainQuest::Init() {
     if (MenuManager::GetInstance()->GetMode() == 9) {
         switch (menu->mQuestView) {
             case 1:
-                side           = true;
-                menu->mUnk_EBB = true;
-                mCount         = 99;
+                side                      = true;
+                menu->mCanSelectCharacter = true;
+                mCount                    = 99;
                 break;
             case 2:
-                menu->mUnk_EBB = false;
-                mCount         = 6;
+                menu->mCanSelectCharacter = false;
+                mCount                    = 6;
                 break;
             case 3:
-                menu->mUnk_EBB = false;
-                mCount         = 6;
+                menu->mCanSelectCharacter = false;
+                mCount                    = 6;
                 break;
             case 4:
-                menu->mUnk_EBB = false;
-                mCount         = 6;
+                menu->mCanSelectCharacter = false;
+                mCount                    = 6;
                 break;
             case 5:
-                menu->mUnk_EBB = false;
-                mCount         = 6;
+                menu->mCanSelectCharacter = false;
+                mCount                    = 6;
                 break;
             case 6:
-                menu->mUnk_EBB = false;
-                mCount         = 6;
+                menu->mCanSelectCharacter = false;
+                mCount                    = 6;
                 break;
             case 7:
-                menu->mUnk_EBB = false;
-                mCount         = 69;
+                menu->mCanSelectCharacter = false;
+                mCount                    = 69;
                 break;
         }
         mPageCount = (mCount - 1) / 6 + 1;
@@ -325,10 +325,10 @@ void cMainQuest::Init() {
         mCount           = 99;
         side             = true;
         this->CheckSideCompletion();
-        menu->mQuestView = 0;
-        mCount           = 85;
-        mPageCount       = (mCount - 1) / 6 + 1;
-        menu->mUnk_EBB   = false;
+        menu->mQuestView          = 0;
+        mCount                    = 85;
+        mPageCount                = (mCount - 1) / 6 + 1;
+        menu->mCanSelectCharacter = false;
         this->CheckMainCompletion();
     }
     if (main) {
@@ -377,8 +377,8 @@ s32 cMainQuest::Update(fx32 step) {
         case 5:
             mNext.Tick(FX32_ONE);
             mPrevious.Tick(FX32_ONE);
-            if (MenuManager::GetInstance()->mUnk_EAC > 0 && MenuManager::GetInstance()->TickMessage()) {
-                MenuManager::GetInstance()->mUnk_EB0 = 0;
+            if (MenuManager::GetInstance()->mNoticeTime > 0 && MenuManager::GetInstance()->TickMessage()) {
+                MenuManager::GetInstance()->mNotice = 0;
             }
             if (mButtonTimer > 0 && --mButtonTimer == 0) {
                 this->ResetButtons();
@@ -393,8 +393,8 @@ s32 cMainQuest::Update(fx32 step) {
             MenuManager::GetInstance()->GetSubMenu()->mState = 5;
             FadeManager::GetInstance()->FadeIn(false, true, 2);
             this->ResetButtons();
-            mState                               = 5;
-            MenuManager::GetInstance()->mUnk_E9C = 5;
+            mState                                  = 5;
+            MenuManager::GetInstance()->mTransition = 5;
             break;
         }
     }
@@ -454,7 +454,7 @@ void cMainQuest::DrawText() {
     }
     MenuManager::GetInstance()->SetMenuMessage(title);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
-    if (MenuManager::GetInstance()->mUnk_EB0 == 20) {
+    if (MenuManager::GetInstance()->mNotice == 20) {
         notice = 57;
         color  = 12;
     }
@@ -710,9 +710,9 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
             result               = 1;
         }
         if ((touch->flags & 4) && menu->mPressedButton == 0) {
-            menu->mUnk_EAC = 1;
+            menu->mNoticeTime = 1;
             menu->SetButtonState(0, 1, 0);
-            menu->mUnk_E9C = 8;
+            menu->mTransition = 8;
             if (MenuManager::GetInstance()->GetMode() == 9) {
                 if (MenuManager::GetInstance()->mPreviousMainMenuId == 24) {
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
@@ -722,7 +722,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                         MenuManager::GetInstance()->GetSubMenu()->Close();
                     }
                 } else {
-                    menu->mUnk_E9C                                         = 8;
+                    menu->mTransition                                      = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
@@ -755,7 +755,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && menu->mPressedButton == 3) {
-                menu->mUnk_EAC = 1;
+                menu->mNoticeTime = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(3, 1, 0);
                 this->ConfirmQuest();
@@ -771,7 +771,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && menu->mPressedButton == 1) {
-                menu->mUnk_EAC = 1;
+                menu->mNoticeTime = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(1, 1, 0);
                 menu->mQuestView = 0;
@@ -792,7 +792,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && menu->mPressedButton == 2) {
-                menu->mUnk_EAC = 1;
+                menu->mNoticeTime = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(2, 1, 0);
                 menu->mQuestView = 1;
@@ -816,7 +816,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && menu->mPressedButton == 4) {
-                menu->mUnk_EAC = 1;
+                menu->mNoticeTime = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(4, 1, 0);
                 mListPage = (mListPage + 1) % mPageCount;
@@ -832,7 +832,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && menu->mPressedButton == 5) {
-                menu->mUnk_EAC = 1;
+                menu->mNoticeTime = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(5, 1, 0);
                 mListPage = (mListPage + mPageCount - 1) % mPageCount;
@@ -849,7 +849,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && i + 8 == menu->mPressedButton) {
-                menu->mUnk_EAC = 1;
+                menu->mNoticeTime = 1;
                 menu->ClearButtons();
                 if (mRow == i) {
                     if (MenuManager::GetInstance()->GetMode() == 9) {
@@ -883,7 +883,7 @@ void cMainQuest::SetPaletteFrame(u8 frame) {
 }
 
 void cMainQuest::ConfirmQuest() {
-    MenuManager::GetInstance()->mUnk_EAC = 1;
+    MenuManager::GetInstance()->mNoticeTime = 1;
     if (MenuManager::GetInstance()->mItemId == 0xFF) {
         return;
     }
@@ -892,8 +892,8 @@ void cMainQuest::ConfirmQuest() {
     cQuestInfo::Quest *quest = cQuestInfo::GetInstance()->GetQuest(row);
     ready                    = this->HasPrerequisite(quest);
     if (quest->mProgress > data_020ddb30->mProgress || !ready) {
-        MenuManager::GetInstance()->mUnk_EB0 = 20;
-        MenuManager::GetInstance()->mUnk_EAC = 120;
+        MenuManager::GetInstance()->mNotice     = 20;
+        MenuManager::GetInstance()->mNoticeTime = 120;
         return;
     }
     // The first flag is read even though only the third one blocks confirmation.
@@ -901,24 +901,24 @@ void cMainQuest::ConfirmQuest() {
         data_020ddb30->mFlags->Test(quest->mFlags[0]);
     }
     if (quest->mFlags[2] && data_020ddb30->mFlags->Test(quest->mFlags[2])) {
-        MenuManager::GetInstance()->mUnk_EB0 = 20;
-        MenuManager::GetInstance()->mUnk_EAC = 120;
+        MenuManager::GetInstance()->mNotice     = 20;
+        MenuManager::GetInstance()->mNoticeTime = 120;
         return;
     }
     if (cGuildManager::GetInstance()->mQuestId != -1) {
-        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->mUnk_EBA                   = true;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 25;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
         FadeManager::GetInstance()->FadeOut(true, false, false, 2);
-        MenuManager::GetInstance()->func_0206170c(12);
+        MenuManager::GetInstance()->SetMode(12);
     } else {
-        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->mUnk_EBA                   = true;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 25;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
         FadeManager::GetInstance()->FadeOut(true, false, false, 2);
-        MenuManager::GetInstance()->func_0206170c(10);
+        MenuManager::GetInstance()->SetMode(10);
         s32 index        = MenuManager::GetInstance()->mItemId;
         const char *file = cQuestInfo::GetInstance()->mQuests[index % 6].mFile;
         if (file[0]) {
@@ -974,7 +974,7 @@ void cMainQuest::MarkPagesViewed() {
         }
     }
     if (menu->mPreviousMainMenuId == 24) {
-        menu->func_0206170c(1);
+        menu->SetMode(1);
     }
     cQuestInfo::GetInstance()->Load(mListPage, list);
 }

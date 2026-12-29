@@ -206,7 +206,7 @@ namespace MultiMenu {
             data_020ddbd8->PlaySound(0);
         }
         if (mPage == 0 && this->CheckButton(touch, 3, &result)) {
-            MenuManager::GetInstance()->mUnk_E9C                   = 9;
+            MenuManager::GetInstance()->mTransition                = 9;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 58;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;

@@ -116,8 +116,8 @@ MenuManager::MenuManager() {
     mPreviousMode       = 0;
     mMode               = 0;
     mCharacterSource    = 0;
-    mUnk_1034           = 0;
-    mUnk_1035           = 0;
+    mGuildCharacterSlot = 0;
+    mGuildListIndex     = 0;
 }
 
 MenuManager *MenuManager::GetInstance() {
@@ -223,7 +223,7 @@ void MenuManager::InitMenu(bool sub) {
     }
 }
 
-void MenuManager::func_02060a70() {
+void MenuManager::InitMenus() {
     bool subPalette  = false;
     bool mainPalette = false;
     if ((mPreviousMainMenuId == 24 && mMainMenu->mMenuId == 13) || (mPreviousMainMenuId == 24 && mMainMenu->mMenuId == 30) ||
@@ -546,7 +546,7 @@ void MenuManager::Update(fx32 step) {
     }
 }
 
-void MenuManager::func_02061684(s32 arg) {
+void MenuManager::VBlank(s32 arg) {
     if (mMainMenu) {
         mMainMenu->VBlank(arg);
     }
@@ -577,9 +577,9 @@ void MenuManager::SetMainMenuState(s32 state) {
     mMainMenu->mState = state;
 }
 
-void MenuManager::func_0206170c(s32 arg) {
+void MenuManager::SetMode(s32 mode) {
     mPreviousMode = mMode;
-    mMode         = arg;
+    mMode         = mode;
 }
 
 s32 MenuManager::GetMode() {
@@ -590,7 +590,7 @@ s32 MenuManager::GetPreviousMode() {
     return mPreviousMode;
 }
 
-void MenuManager::func_02061738() {
+void MenuManager::RefreshFieldMenus() {
     if (mSubMenu && mSubMenu->mMenuId == 0) {
         static_cast<cFieldMenuMap *>(GetInstance()->GetSubMenu())->Refresh();
     }
@@ -605,16 +605,16 @@ void MenuManager::RedrawFieldMenu() {
     }
 }
 
-void MenuManager::func_020617a0(bool arg) {
+void MenuManager::CancelSkill(bool stop) {
     if (mMainMenu && mMainMenu->mMenuId == 10) {
-        static_cast<cMainEffect *>(GetInstance()->GetMainMenu())->func_ov008_0215729c(arg);
+        static_cast<cMainEffect *>(GetInstance()->GetMainMenu())->CancelSkill(stop);
     }
 }
 
-void MenuManager::func_020617c8(s32 arg) {
+void MenuManager::CancelShortcutSkill(s32 stop) {
     if (mMainMenu && mMainMenu->mMenuId == 10) {
         data_020ddbbc->SetMode(0);
-        static_cast<cMainEffect *>(GetInstance()->GetMainMenu())->func_ov008_0215729c(arg);
+        static_cast<cMainEffect *>(GetInstance()->GetMainMenu())->CancelSkill(stop);
         GetInstance()->mShortcutSlot = 4;
     }
 }
@@ -634,7 +634,7 @@ void MenuManager::UpdateFieldMenu() {
             this->InitMenu(true);
         } else {
             mapNo = GetGameData()->mMapNo;
-            static_cast<cFieldMenuMap *>(GetInstance()->GetSubMenu())->func_ov054_0215e3f4(type, mapNo, false);
+            static_cast<cFieldMenuMap *>(GetInstance()->GetSubMenu())->LoadMap(type, mapNo, false);
             GetInstance()->GetSubMenu()->mRedraw = true;
         }
     } else if (mSubMenu->mMenuId != 5) {
@@ -646,11 +646,11 @@ void MenuManager::UpdateFieldMenu() {
     }
 }
 
-void MenuManager::func_02061914(s32 menu, s32 arg) {
-    mUnk_E9C               = 8;
-    mSubMenu->mNextMenuId  = arg;
+void MenuManager::ChangeMenus(s32 mainMenu, s32 subMenu) {
+    mTransition            = 8;
+    mSubMenu->mNextMenuId  = subMenu;
     mSubMenu->mState       = 7;
-    mMainMenu->mNextMenuId = menu;
+    mMainMenu->mNextMenuId = mainMenu;
     mMainMenu->mState      = 7;
     data_020ddbbc->SetMode(2);
     GetGameData()->mMode = 6;

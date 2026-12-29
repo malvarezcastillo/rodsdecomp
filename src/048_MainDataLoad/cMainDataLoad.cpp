@@ -543,7 +543,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
                     data_020ddb30->mFlags->Set(4000);
                     data_020ddbd8->PlaySound(1);
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                    MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
@@ -592,7 +592,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                     data_020ddb30->LoadSaveData(&mSaveData[mSelection]);
                     data_020ddb30->mPosNo = -1;
                     data_020ddb30->CopyPartyIds();
-                    MenuManager::GetInstance()->mUnk_E9C                   = 7;
+                    MenuManager::GetInstance()->mTransition                = 7;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
@@ -752,7 +752,7 @@ void cMainDataLoad::PreviewParty(s32 slot) {
     unit->mStats   = stats;
     unit->mBonuses = modifiers;
     data_020ddb08->AddPartyMember(0, 0, false);
-    MenuManager::GetInstance()->func_020626d0(&stats, &modifiers);
+    MenuManager::GetInstance()->SetStats(&stats, &modifiers);
 }
 
 void cMainDataLoad::SetPaletteFrame(u8 frame) {

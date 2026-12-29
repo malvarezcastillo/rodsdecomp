@@ -45,11 +45,11 @@ void CAdvMessage::SetMes(s32 id, s32 arg) {
 
 void CAdvMessage::ClearMes() {
     FieldCursor::GetInstance()->Reset();
-    static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_02155820(false);
+    static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->CloseMessage(false);
 }
 
 u8 CAdvMessage::func_02086468() {
-    return MenuManager::GetInstance()->mMainMenu->mUnk_1F;
+    return MenuManager::GetInstance()->mMainMenu->mMessageOpen;
 }
 
 void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 offsetY, s32 offsetX) {

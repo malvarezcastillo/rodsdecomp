@@ -140,7 +140,7 @@ namespace MultiMenu {
         }
         void LeaveDungeon() {
             data_020ddb08->RestoreParty(0);
-            MenuManager::GetInstance()->func_02061738();
+            MenuManager::GetInstance()->RefreshFieldMenus();
             data_020ddb30->mFloor = 127;
             this->SetPage(6);
         }
@@ -251,7 +251,7 @@ namespace MultiMenu {
                     menu->LoadMenu(true, next);
                     if (mItems[mIndex].mType == ITEM_CARD) {
                         SetPartyDisplay(MenuManager::GetInstance(), false);
-                        MenuManager::GetInstance()->mUnk_EA0 = 5;
+                        MenuManager::GetInstance()->mDetailCategory = 5;
                     } else {
                         MenuManager *details = MenuManager::GetInstance();
                         details->UpdateEquipEligibility((u8) mItems[mIndex].mType, mItems[mIndex].mId);
@@ -259,7 +259,7 @@ namespace MultiMenu {
                         u8 id = mItems[mIndex].mId;
                         type  = mItems[mIndex].mType;
                         MenuManager::GetInstance()->SetDetailItem(type, id, 0);
-                        MenuManager::GetInstance()->mUnk_EA0 = 4;
+                        MenuManager::GetInstance()->mDetailCategory = 4;
                     }
                     MenuManager::GetInstance()->GetSubMenu()->Init();
                     if (mItems[mIndex].mType == ITEM_CARD) {
@@ -267,15 +267,15 @@ namespace MultiMenu {
                     }
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
                 } else {
                     MenuManager::GetInstance()->LoadMenu(true, 7);
                     MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
-                    mState                               = 5;
-                    MenuManager::GetInstance()->mUnk_E9C = 5;
+                    mState                                  = 5;
+                    MenuManager::GetInstance()->mTransition = 5;
                     this->SetPage(4);
                     mListPage = 0;
                 }
@@ -308,7 +308,7 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetSubMenu()->mState      = 7;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 7;
         MenuManager::GetInstance()->GetMainMenu()->mState     = 10;
-        MenuManager::GetInstance()->mUnk_E9C                  = 10;
+        MenuManager::GetInstance()->mTransition               = 10;
         MenuManager::GetInstance()->mUnk_EBA                  = true;
         FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
         mShowDetails = false;
@@ -363,7 +363,7 @@ namespace MultiMenu {
             this->Choose(LotinItem::PASS);
         }
         if (mPage == 5 && this->CheckButton(touch, 13, &result)) {
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
             MenuManager::GetInstance()->GetMainMenu()->Close();
             data_020ddbd8->PlaySound(0);

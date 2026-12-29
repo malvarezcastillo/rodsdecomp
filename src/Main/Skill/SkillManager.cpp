@@ -407,14 +407,14 @@ void SkillManager::TriggerTraps(const cVecFx32 &position, fx32 radius, fx32 heig
 }
 
 void SkillManager::StartDrawing() {
-    static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_021573bc();
+    static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->ShowStrokes();
     mDrawing = true;
     ClearPoints();
 }
 
 void SkillManager::StopDrawing() {
     if (mDrawing) {
-        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_021573c4();
+        static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->HideStrokes();
         mDrawing = false;
     }
 }

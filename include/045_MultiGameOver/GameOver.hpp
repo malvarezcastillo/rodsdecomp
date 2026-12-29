@@ -23,13 +23,13 @@ namespace MultiMenu {
         }
         SaveManager::Result result = SaveManager::GetInstance()->mResult;
         if (result == SaveManager::SUCCESS || result == SaveManager::INVALID) {
-            MenuManager::GetInstance()->func_0206170c(28);
+            MenuManager::GetInstance()->SetMode(28);
         } else if (result == SaveManager::EMPTY) {
-            MenuManager::GetInstance()->func_0206170c(29);
+            MenuManager::GetInstance()->SetMode(29);
         } else {
             MenuManager::GetInstance()->mReturnMenuId              = returnId;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
+            MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
             // As in the guild save menu, the game pairs scalar new with array delete.
             if (save) {
@@ -38,7 +38,7 @@ namespace MultiMenu {
             return;
         }
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 25;
-        MenuManager::GetInstance()->mUnk_E9C                   = 8;
+        MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
         MenuManager::GetInstance()->mItemId                    = slot;
         MenuManager::GetInstance()->mReturnMenuId              = returnId;

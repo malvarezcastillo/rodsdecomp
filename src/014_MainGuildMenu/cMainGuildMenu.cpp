@@ -64,13 +64,13 @@ cMainGuildMenu::cMainGuildMenu() :
     mExtPalettes(true),
     mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
-    mTab                                        = MenuManager::GetInstance()->GetGuildPage();
-    mPressed                                    = 0;
-    mMenuId                                     = 24;
-    mNextMenuId                                 = 24;
-    mState                                      = 0;
-    MenuManager::GetInstance()->mShowCharacters = false;
-    MenuManager::GetInstance()->mUnk_EBB        = false;
+    mTab                                            = MenuManager::GetInstance()->GetGuildPage();
+    mPressed                                        = 0;
+    mMenuId                                         = 24;
+    mNextMenuId                                     = 24;
+    mState                                          = 0;
+    MenuManager::GetInstance()->mShowCharacters     = false;
+    MenuManager::GetInstance()->mCanSelectCharacter = false;
 }
 
 cMainGuildMenu::~cMainGuildMenu() {
@@ -252,13 +252,13 @@ void cMainGuildMenu::VBlank(s32 arg) {
 }
 
 void cMainGuildMenu::OpenMemberList() {
-    MenuManager::GetInstance()->mUnk_E9C = 8;
-    cFieldMenuMode *main                 = MenuManager::GetInstance()->GetMainMenu();
-    main->mNextMenuId                    = 23;
-    main->mState                         = 7;
-    s32 index                            = mPressed - 3;
-    MenuManager *menu                    = MenuManager::GetInstance();
-    menu->func_0206170c(sModes[index]);
+    MenuManager::GetInstance()->mTransition = 8;
+    cFieldMenuMode *main                    = MenuManager::GetInstance()->GetMainMenu();
+    main->mNextMenuId                       = 23;
+    main->mState                            = 7;
+    s32 index                               = mPressed - 3;
+    MenuManager *menu                       = MenuManager::GetInstance();
+    menu->SetMode(sModes[index]);
 }
 
 u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
@@ -304,23 +304,23 @@ u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released && mPressed == 3) {
                     switch (mTab) {
                         case 0:
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
-                            sub->mNextMenuId                     = 6;
-                            sub->mState                          = 7;
-                            main->mNextMenuId                    = 13;
-                            main->mState                         = 7;
-                            menu->func_0206170c(2);
+                            MenuManager::GetInstance()->mTransition = 8;
+                            sub->mNextMenuId                        = 6;
+                            sub->mState                             = 7;
+                            main->mNextMenuId                       = 13;
+                            main->mState                            = 7;
+                            menu->SetMode(2);
                             break;
                         case 1:
                             this->OpenMemberList();
                             break;
                         case 2:
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
-                            sub->mNextMenuId                     = 1;
-                            sub->mState                          = 7;
-                            main->mNextMenuId                    = 28;
-                            main->mState                         = 7;
-                            menu->func_0206170c(27);
+                            MenuManager::GetInstance()->mTransition = 8;
+                            sub->mNextMenuId                        = 1;
+                            sub->mState                             = 7;
+                            main->mNextMenuId                       = 28;
+                            main->mState                            = 7;
+                            menu->SetMode(27);
                             break;
                     }
                     MenuManager::GetInstance()->ClearNotice();
@@ -335,12 +335,12 @@ u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released && mPressed == 4) {
                     switch (mTab) {
                         case 0:
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
-                            sub->mNextMenuId                     = 6;
-                            sub->mState                          = 7;
-                            main->mNextMenuId                    = 13;
-                            main->mState                         = 7;
-                            menu->func_0206170c(4);
+                            MenuManager::GetInstance()->mTransition = 8;
+                            sub->mNextMenuId                        = 6;
+                            sub->mState                             = 7;
+                            main->mNextMenuId                       = 13;
+                            main->mState                            = 7;
+                            menu->SetMode(4);
                             MenuManager::GetInstance()->ClearNotice();
                             data_020ddbd8->PlaySound(0);
                             break;
@@ -362,12 +362,12 @@ u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released && mPressed == 5) {
                     switch (mTab) {
                         case 0:
-                            MenuManager::GetInstance()->mUnk_E9C = 8;
-                            sub->mNextMenuId                     = 6;
-                            sub->mState                          = 7;
-                            main->mNextMenuId                    = 30;
-                            main->mState                         = 7;
-                            menu->func_0206170c(6);
+                            MenuManager::GetInstance()->mTransition = 8;
+                            sub->mNextMenuId                        = 6;
+                            sub->mState                             = 7;
+                            main->mNextMenuId                       = 30;
+                            main->mState                            = 7;
+                            menu->SetMode(6);
                             MenuManager::GetInstance()->ClearNotice();
                             data_020ddbd8->PlaySound(0);
                             break;
@@ -377,7 +377,7 @@ u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->ClearNotice();
                                 data_020ddbd8->PlaySound(0);
                             } else {
-                                MenuManager::GetInstance()->mUnk_EAC = 120;
+                                MenuManager::GetInstance()->mNoticeTime = 120;
                                 data_020ddbd8->PlaySound(2);
                                 mPressed = 7;
                             }
@@ -391,12 +391,12 @@ u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == MenuTouch::Down) {
                     mPressed = 6;
                 } else if (touch->flags == MenuTouch::Released && mPressed == 6) {
-                    MenuManager::GetInstance()->mUnk_E9C = 7;
-                    main->mNextMenuId                    = 10;
-                    main->mState                         = 7;
+                    MenuManager::GetInstance()->mTransition = 7;
+                    main->mNextMenuId                       = 10;
+                    main->mState                            = 7;
                     data_020ddbbc->SetMode(0);
                     data_020ddb30->mMode = 7;
-                    menu->func_0206170c(0);
+                    menu->SetMode(0);
                     menu->mCharacterSource = 0;
                     MenuManager::GetInstance()->ClearNotice();
                     data_020ddbd8->PlaySound(1);
@@ -489,7 +489,7 @@ void cMainGuildMenu::DrawText() {
                 this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 168, 134 + y, 256, 192, 0,
                                   0);
             }
-            if (MenuManager::GetInstance()->mUnk_EAC > 0) {
+            if (MenuManager::GetInstance()->mNoticeTime > 0) {
                 MenuManager::GetInstance()->SetMenuMessage(400);
                 this->DrawMessage(mText, 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 10, 178, 0, 0);
             } else {

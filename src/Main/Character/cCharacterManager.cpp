@@ -375,8 +375,8 @@ cCharacterManager::Node *cCharacterManager::BuildList() {
 
 void cCharacterManager::CheckAttacks() {
     if (CAdvManager::GetInstance()->mScript->IsRunning() || FadeManager::GetInstance()->mFading || GetGameData()->mMode == 6 ||
-        GetGameData()->GetDungeonSyncPhase() || static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mUnk_40 ||
-        MenuManager::GetInstance()->mUnk_1018) {
+        GetGameData()->GetDungeonSyncPhase() || static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mGameOver ||
+        MenuManager::GetInstance()->mWarpState) {
         return;
     }
     int i;
@@ -1988,10 +1988,10 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
                         member->Revive(member->mStats.GetMaxHp(), false);
                     }
                 }
-                static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_02155ce0();
+                static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->StartMultiGameOver();
             }
         } else if (!game->mMultiplayerMode && defender->mId == 0) {
-            static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_021559b8();
+            static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->ShowGameOver();
             SkillManager::GetInstance()->StopAll();
             EffectManager::GetInstance()->RemoveSkillEffects();
             AttackManager::GetInstance()->Clear();
@@ -2060,7 +2060,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                     int alpha = character->GetAlpha() - 1;
                     character->SetAlpha(alpha);
                 } else if (character->vfunc_C8()) {
-                    if (!static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mUnk_40 &&
+                    if (!static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mGameOver &&
                         character->mScriptFile[0]) {
                         StopFieldMovement();
                         if (!GetGameData()->mMultiplayerMode) {

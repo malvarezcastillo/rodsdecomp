@@ -233,8 +233,8 @@ cMainGuild::cMainGuild() :
     MenuManager *menu     = MenuManager::GetInstance();
     menu->mShowCharacters = false;
     if (manager->mCharacterSource == 0) {
-        manager->mUnk_1034 = menu->GetCharacterSlot();
-        manager->mUnk_1035 = 0;
+        manager->mGuildCharacterSlot = menu->GetCharacterSlot();
+        manager->mGuildListIndex     = 0;
     }
 }
 
@@ -316,7 +316,7 @@ void cMainGuild::BuildList() {
         }
     }
     mPageCount = (mCount + 2) / 3;
-    s32 index  = menu->mUnk_1035;
+    s32 index  = menu->mGuildListIndex;
     mListPage  = index / 3;
     mRow       = index % 3;
     if (mListPage >= mPageCount) {
@@ -584,7 +584,7 @@ s32 cMainGuild::Update(fx32 step) {
             mCursor.Tick(FX32_ONE);
             MenuManager *menu = MenuManager::GetInstance();
             if (menu->HasMessage() && menu->TickMessage()) {
-                menu->mUnk_EB0 = 0;
+                menu->mNotice = 0;
             }
             menu->SlideButtons(4);
             break;
@@ -632,7 +632,7 @@ void cMainGuild::DrawText() {
             notice  = 449;
             if (menu->HasMessage()) {
                 warning = true;
-                switch (menu->mUnk_EB0) {
+                switch (menu->mNotice) {
                     case 53:
                         notice = 455;
                         break;
@@ -1026,8 +1026,8 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
         manager = MenuManager::GetInstance();
         menu->SetButtonState(0, 1, 0);
 
-        menu->mUnk_E9C = 8;
-        menu->SetCharacterSlot(manager->mUnk_1034);
+        menu->mTransition = 8;
+        menu->SetCharacterSlot(manager->mGuildCharacterSlot);
         manager->mCharacterSource = 0;
         MenuManager *state        = MenuManager::GetInstance();
         switch (state->GetMode()) {
@@ -1036,14 +1036,14 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
             case 33: {
                 GameData *data = data_020ddb30;
                 if (data->mMode == 11) {
-                    menu->mUnk_E9C    = 8;
+                    menu->mTransition = 8;
                     sub->mNextMenuId  = 0;
                     sub->mState       = 7;
                     main->mNextMenuId = 10;
                     main->mState      = 7;
                     data_020ddbbc->SetMode(0);
                     data->mMode = 12;
-                    manager->func_0206170c(0);
+                    manager->SetMode(0);
 
                     cCharacterManager *characters = data_020ddb08;
                     characters->RemovePartyMember(1);
@@ -1067,7 +1067,7 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
                 } else {
                     main->mNextMenuId = 24;
                     main->Close();
-                    manager->func_0206170c(1);
+                    manager->SetMode(1);
                 }
                 break;
             }
@@ -1086,9 +1086,9 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
 }
 
 void cMainGuild::SaveSelection() {
-    MenuManager *manager = MenuManager::GetInstance();
-    manager->mUnk_1035   = mRow + 3 * mListPage;
-    MenuManager *menu    = MenuManager::GetInstance();
+    MenuManager *manager     = MenuManager::GetInstance();
+    manager->mGuildListIndex = mRow + 3 * mListPage;
+    MenuManager *menu        = MenuManager::GetInstance();
     menu->ClearNotice();
     switch (manager->mCharacterSource) {
         case 0:
@@ -1099,7 +1099,7 @@ void cMainGuild::SaveSelection() {
             for (s32 i = 0; i < 3; i++) {
                 if (slot == data->mPartyIds[(u8) i]) {
                     menu->SetCharacterSlot(i);
-                    menu->func_02061f24(false);
+                    menu->CalculateStats(false);
                     menu->SetCharacterSlot(slot);
                     break;
                 }
@@ -1122,12 +1122,12 @@ void cMainGuild::ShowDetails() {
             s32 id      = menu->GetCharacterSlot();
             cUnit *unit = data_020ddb30->GetUnit(id);
             if (id < 16 && (unit->mFlags & 1)) {
-                menu->mUnk_E9C   = 8;
-                sub->mNextMenuId = 1;
+                menu->mTransition = 8;
+                sub->mNextMenuId  = 1;
                 sub->Close();
                 main->mNextMenuId = 27;
                 main->Close();
-                manager->func_0206170c(15);
+                manager->SetMode(15);
                 manager->mCharacterSource = 1;
             } else {
                 success = false;
@@ -1135,12 +1135,12 @@ void cMainGuild::ShowDetails() {
             break;
         }
         case 20: {
-            menu->mUnk_E9C   = 8;
-            sub->mNextMenuId = 1;
+            menu->mTransition = 8;
+            sub->mNextMenuId  = 1;
             sub->Close();
             main->mNextMenuId = 27;
             main->Close();
-            manager->func_0206170c(21);
+            manager->SetMode(21);
             manager->mCharacterSource = 2;
             break;
         }
@@ -1148,12 +1148,12 @@ void cMainGuild::ShowDetails() {
             s32 id      = menu->GetCharacterSlot();
             cUnit *unit = data_020ddb30->GetUnit(id);
             if (id < 16 && (unit->mFlags & 1)) {
-                menu->mUnk_E9C   = 8;
-                sub->mNextMenuId = 1;
+                menu->mTransition = 8;
+                sub->mNextMenuId  = 1;
                 sub->Close();
                 main->mNextMenuId = 27;
                 main->Close();
-                manager->func_0206170c(34);
+                manager->SetMode(34);
                 manager->mCharacterSource = 1;
             } else {
                 success = false;
@@ -1164,8 +1164,8 @@ void cMainGuild::ShowDetails() {
             s32 id      = menu->GetCharacterSlot();
             cUnit *unit = data_020ddb30->GetUnit(id);
             if (id < 16 && (unit->mFlags & 1)) {
-                menu->mUnk_E9C   = 8;
-                sub->mNextMenuId = 1;
+                menu->mTransition = 8;
+                sub->mNextMenuId  = 1;
                 sub->Close();
                 main->mNextMenuId = 27;
                 main->Close();
@@ -1247,8 +1247,8 @@ bool cMainGuild::ToggleParty(bool check) {
     if (id < 16 && (unit->mFlags & 1)) {
         if (id == 0) {
             if (!check) {
-                menu->mUnk_EB0 = 53;
-                menu->mUnk_EAC = 120;
+                menu->mNotice     = 53;
+                menu->mNoticeTime = 120;
             }
         } else {
             bool add = true;
@@ -1278,8 +1278,8 @@ bool cMainGuild::ToggleParty(bool check) {
                     }
                 }
                 if (!success && !check) {
-                    menu->mUnk_EB0 = 54;
-                    menu->mUnk_EAC = 120;
+                    menu->mNotice     = 54;
+                    menu->mNoticeTime = 120;
                 }
             }
         }
@@ -1296,12 +1296,12 @@ bool cMainGuild::Recruit(bool check) {
     if (check) {
         return true;
     }
-    MenuManager *manager                 = MenuManager::GetInstance();
-    MenuManager::GetInstance()->mUnk_E9C = 8;
-    cFieldMenuMode *main                 = MenuManager::GetInstance()->GetMainMenu();
-    main->mNextMenuId                    = 25;
+    MenuManager *manager                    = MenuManager::GetInstance();
+    MenuManager::GetInstance()->mTransition = 8;
+    cFieldMenuMode *main                    = MenuManager::GetInstance()->GetMainMenu();
+    main->mNextMenuId                       = 25;
     main->Close();
-    manager->func_0206170c(24);
+    manager->SetMode(24);
     manager->mCharacterSource = 2;
     this->SaveSelection();
     return true;
@@ -1333,15 +1333,15 @@ bool cMainGuild::ChangeJob(bool check) {
                 if (!check) {
                     cFieldMenuMode *main = MenuManager::GetInstance()->GetMainMenu();
                     if (Inventory::GetInstance()->CanUnequipAll(unit->mAppearance.mUnitId)) {
-                        menu->mUnk_E9C    = 8;
+                        menu->mTransition = 8;
                         main->mNextMenuId = 25;
                         main->Close();
-                        manager->func_0206170c(37);
+                        manager->SetMode(37);
                     } else {
-                        menu->mUnk_E9C    = 8;
+                        menu->mTransition = 8;
                         main->mNextMenuId = 26;
                         main->Close();
-                        manager->func_0206170c(39);
+                        manager->SetMode(39);
                     }
                     manager->mCharacterSource = 1;
                     this->SaveSelection();
@@ -1415,19 +1415,19 @@ u8 cMainGuild::HandleDismiss(MenuTouch *touch, u8 result) {
                 success              = true;
                 cFieldMenuMode *main = MenuManager::GetInstance()->GetMainMenu();
                 cFieldMenuMode *sub  = MenuManager::GetInstance()->GetSubMenu();
-                menu->mUnk_E9C       = 8;
+                menu->mTransition    = 8;
                 sub->mNextMenuId     = 5;
                 sub->Close();
                 main->mNextMenuId = 25;
                 main->Close();
                 MenuManager *manager = MenuManager::GetInstance();
-                manager->func_0206170c(18);
+                manager->SetMode(18);
                 manager->mCharacterSource = 1;
                 this->SaveSelection();
             }
         } else {
-            menu->mUnk_EB0 = 55;
-            menu->mUnk_EAC = 120;
+            menu->mNotice     = 55;
+            menu->mNoticeTime = 120;
         }
         data_020ddbd8->PlaySound(success ? 0 : 2);
     }

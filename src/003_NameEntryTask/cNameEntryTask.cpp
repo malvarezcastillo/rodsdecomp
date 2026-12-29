@@ -246,7 +246,7 @@ void cNameEntryTask::Update() {
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 29;
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
-                MenuManager::GetInstance()->func_0206170c(40);
+                MenuManager::GetInstance()->SetMode(40);
                 data_020ddb30->mMode = 6;
                 data_020ddbbc->SetMode(2);
                 cTaskID::GetInstance()->mNext = 3;
@@ -256,7 +256,7 @@ void cNameEntryTask::Update() {
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 23;
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
-                MenuManager::GetInstance()->func_0206170c(20);
+                MenuManager::GetInstance()->SetMode(20);
                 data_020ddb30->mMode          = 9;
                 cTaskID::GetInstance()->mNext = 3;
                 mRunning                      = 0;

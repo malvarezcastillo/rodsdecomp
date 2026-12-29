@@ -373,8 +373,8 @@ s32 cMainGuildKafraSelect::Update(fx32 step) {
                     break;
             }
             FadeManager::GetInstance()->FadeIn(true, false, 2);
-            mState                               = 5;
-            MenuManager::GetInstance()->mUnk_E9C = 5;
+            mState                                  = 5;
+            MenuManager::GetInstance()->mTransition = 5;
             break;
     }
     return 29;
@@ -502,8 +502,8 @@ void cMainGuildKafraSelect::SetPaletteFrame(u8 frame) {
 }
 
 void cMainGuildKafraSelect::FadeOut() {
-    mState                               = 10;
-    MenuManager::GetInstance()->mUnk_E9C = 10;
+    mState                                  = 10;
+    MenuManager::GetInstance()->mTransition = 10;
     FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
 }
 
@@ -574,14 +574,14 @@ void cMainGuildKafraSelect::LoadKafra() {
 
 void cMainGuildKafraSelect::Finish() {
     mConfirm                                               = 2;
-    MenuManager::GetInstance()->mUnk_E9C                   = 7;
+    MenuManager::GetInstance()->mTransition                = 7;
     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 5;
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
     data_020ddbbc->SetMode(0);
     data_020ddb30->mMode = 7;
-    MenuManager::GetInstance()->func_0206170c(0);
+    MenuManager::GetInstance()->SetMode(0);
 }
 
 bool cMainGuildKafraSelect::Hit(MenuTouch touch, GuildButton button) {
