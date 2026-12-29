@@ -2,13 +2,62 @@
 
 #include "Character/CharacterStats.hpp"
 #include "Character/cCharacterManager.hpp"
+#include "Effect/EffectManager.hpp"
 #include "Graphics/cBase3DObject.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Graphics/cModel.hpp"
 #include "Map/Collision.hpp"
 
+struct AttackData;
+
 class cCharacter : public cBase3DObject {
 public:
+    struct Size {
+        /* 00 */ fx32 mRadius;
+        /* 04 */ fx32 mHeight;
+        /* 08 */
+    };
+
+    struct ShadowSize {
+        /* 00 */ fx16 x;
+        /* 02 */ fx16 z;
+        /* 04 */
+    };
+
+    struct MotionCommand {
+        /* 00 */ u8 mCommand;
+        /* 01 */ u8 mArg1;
+        /* 02 */ union {
+            u16 mValue;
+            struct {
+                /* 02 */ u8 mArg2;
+                /* 03 */ u8 mArg3;
+            };
+        };
+        /* 04 */
+    };
+
+    struct MotionEffect {
+        /* 00 */ EffectParams mParams;
+        /* 1C */ VecFx32 mOffset;
+        /* 28 */
+    };
+
+    struct AttackSlot {
+        /* 00 */ u8 mId;
+        /* 01 */ u8 mIndex;
+        /* 02 */ u8 mFlags;
+        /* 03 */
+    };
+
+    struct EffectSlot {
+        /* 00 */ u8 mId;
+        /* 01 */ u8 mIndex;
+        /* 02 */ u8 mAttack;
+        /* 03 */ u8 mFlags;
+        /* 04 */
+    };
+
     struct DamageNumber {
         /* 00 */ cVecFx32 mStart;
         /* 10 */ cVecFx32 mPosition;
@@ -40,13 +89,16 @@ public:
     /* 30C */ fx32 mEventMoveSpeedRate;
     /* 310 */ s32 mUnk_310;
     /* 314 */ u8 mEffectId;
-    /* 315 */ u8 mUnk_315[0xB];
+    /* 315 */ u8 mUnk_315[3];
+    /* 318 */ s32 mEffectState;
+    /* 31C */ fx32 mEffectScale;
     /* 320 */ s32 mUnk_320;
     /* 324 */ u8 mUnk_324;
     /* 325 */ u8 mUnk_325;
     /* 326 */ u8 mUnk_326[2];
     /* 328 */ cG2DCellAnim mCellAnim;
-    /* 394 */ u8 mUnk_394[8];
+    /* 394 */ fx32 mEffectOffsetY;
+    /* 398 */ fx32 mEffectOffsetX;
     /* 39C */ s32 mUnk_39C;
     /* 3A0 */ s32 mUnk_3A0;
     /* 3A4 */ s32 mUnk_3A4;
@@ -75,35 +127,52 @@ public:
         struct {
             u32 mHidden : 1;
             u32 mShadowHidden : 1;
-            u32 mUnk_02 : 3;
+            u32 mUnk_02 : 1;
+            u32 mUnk_03 : 2;
             u32 mUnk_05 : 1;
             u32 mUnk_06 : 1;
-            u32 mUnk_07 : 4;
+            u32 mUnk_07 : 1;
+            u32 mUnk_08 : 1;
+            u32 mCustomShadow : 1;
+            u32 mUnk_10 : 1;
             u32 mUnk_11 : 1;
             u32 mUnk_12 : 2;
             u32 mFixMotion : 1;
-            u32 : 1;
+            u32 mUnk_15 : 1;
             u32 mUnk_16 : 1;
             u32 mStolen : 1;
             u32 mUnk_18 : 1;
+            u32 mUnk_19 : 1;
         } mBits;
     };
     /* 410 */ cCharacter *mTarget;
     /* 414 */ s32 mUnk_414;
     /* 418 */ s32 mUnk_418;
     /* 41C */ s32 mUnk_41C;
-    /* 420 */ s32 mUnk_420;
-    /* 424 */ s32 mUnk_424;
-    /* 428 */ s32 mUnk_428;
-    /* 42C */ u16 mUnk_42C;
-    /* 42E */ u8 mUnk_42E[6];
+    /* 420 */ const MotionCommand *mCommands;
+    /* 424 */ s32 mCommandIndex;
+    /* 428 */ fx32 mCommandTime;
+    /* 42C */ union {
+        u16 mUnk_42C;
+        struct {
+            u16 mWaited : 1;
+        };
+    };
+    /* 42E */ u16 mRepeatCount;
+    /* 430 */ s32 mRepeatStart;
     /* 434 */ fx32 mUnk_434;
     /* 438 */ s32 mUnk_438[6];
     /* 450 */ fx32 mUnk_450;
     /* 454 */ u8 mUnk_454[4];
-    /* 458 */ u16 mUnk_458;
-    /* 45A */ u16 mUnk_45A;
-    /* 45C */ s32 mUnk_45C;
+    /* 458 */ ShadowSize mShadowSize;
+    /* 45C */ union {
+        u32 mUnk_45C;
+        struct {
+            u32 mSkipAction : 1;
+            u32 mSkipMotion : 1;
+            u32 mSkipTick : 1;
+        };
+    };
     /* 460 */ union {
         char mScriptFile[32];
         struct {
@@ -115,10 +184,16 @@ public:
         } mInteraction;
     };
     /* 480 */ s32 mSkillId;
-    /* 484 */ char mName[64];
+    /* 484 */ char mName[48];
+    /* 4B4 */ s16 mEventAmount;
+    /* 4B8 */ s32 mEventValue;
+    /* 4BC */ fx32 mEventDelay;
+    /* 4C0 */ u8 mEventSource;
+    /* 4C1 */ bool mEventPending;
+    /* 4C2 */ u8 mUnk_4C2[2];
     /* 4C4 */ u8 mUnk_4C4[5];
-    /* 4C9 */ u8 mUnk_4C9[4][3];
-    /* 4D5 */ u8 mUnk_4D5[4][4];
+    /* 4C9 */ AttackSlot mAttacks[4];
+    /* 4D5 */ EffectSlot mEffects[4];
     /* 4E5 */ u8 mUnk_4E5[3];
     /* 4E8 */ DamageNumber mDamageNumbers[10];
     /* 6C8 */
@@ -138,7 +213,7 @@ public:
     virtual void UploadTextures(s32 beginLoad);
     virtual void vfunc_58(s32 value);
     virtual bool vfunc_5C(s32 arg);
-    virtual void vfunc_60();
+    virtual void vfunc_60(s32 motion);
     virtual void vfunc_64();
     virtual u8 vfunc_68();
     virtual u8 vfunc_6C();
@@ -147,9 +222,9 @@ public:
     virtual bool vfunc_78();
     virtual bool vfunc_7C(s32 motion);
     virtual void SetDirection(u16 angle);
-    virtual void vfunc_84();
-    virtual void vfunc_88();
-    virtual void vfunc_8C();
+    virtual const ShadowSize *vfunc_84();
+    virtual bool vfunc_88(fx32 elapsed);
+    virtual void vfunc_8C(fx32 elapsed);
     virtual u8 vfunc_90();
     virtual bool vfunc_94();
     virtual bool vfunc_98();
@@ -157,16 +232,16 @@ public:
     virtual void TickPack(fx32 elapsed);
     virtual void Restart();
     virtual bool vfunc_A8(fx32 elapsed);
-    virtual void vfunc_AC();
-    virtual void vfunc_B0();
-    virtual void vfunc_B4();
+    virtual void vfunc_AC(s32 motion);
+    virtual void vfunc_B0(fx32 elapsed);
+    virtual bool vfunc_B4(const MotionCommand *command);
     virtual void SetColor(GXRgb color);
     virtual GXRgb GetColor();
     virtual void SetAlpha(u8 alpha);
     virtual u8 GetAlpha();
-    virtual bool vfunc_C8();
-    virtual void vfunc_CC(fx32 elapsed);
-    virtual void vfunc_D0(fx32 elapsed);
+    virtual inline bool vfunc_C8();
+    virtual inline void vfunc_CC(fx32 elapsed);
+    virtual void vfunc_D0(const fx32 &delay, const s32 &motion);
     virtual void SetSpeed(fx32 speed);
 
     CharacterAppearance GetAppearance() {
@@ -178,6 +253,12 @@ public:
 
     u8 GetId() {
         return mId;
+    }
+    bool IsDead() const {
+        if (mStats.mSettings.mBits.mUnk_02) {
+            return true;
+        }
+        return false;
     }
     bool IsType4() {
         return mAppearance.mUnk_24 == 4;
@@ -199,11 +280,33 @@ public:
     void ClearFlag(u32 flag) {
         mFlags &= ~flag;
     }
+    static const Size *GetSize(CharacterAppearance appearance);
+    const Size *GetSize();
     Cylinder GetCylinder();
+    bool func_0204c040();
+    bool func_0204c058();
+    bool func_0204c074();
+    bool func_0204c0f8(s32 index);
+    void func_0204c110(s32 index, bool value);
+    bool func_0204c13c();
+    bool func_0204c154();
+    void func_0204c16c(s32 index, bool value);
+    void DrawShadow();
+    const AttackData *GetAttackData(u32 index);
+    void RemoveAttack(u32 slot);
+    void QueueEvent(u8 source, s16 amount, s32 value, fx32 delay);
+    void UpdateEvent(fx32 elapsed);
+    static void func_0204d338(u32 kind, s32 mask);
+    const MotionCommand *GetCommands(s32 motion);
+    void CheckAttacks();
+    void UpdateEffects();
+    const MotionEffect *GetMotionEffect(u8 index);
+    void UpdateEffect(const fx32 &elapsed);
+    void ClearEffect();
     void func_0204f040(s32 amount, s32 type, s32 arg);
-    void func_0204ccd0(s32 hp, bool arg);
-    static u16 Direction4(u16 angle);
-    static s32 Direction8(u16 angle);
+    bool func_0204ccd0(s32 hp, bool arg);
+    static u8 Direction4(u16 angle);
+    static u8 Direction8(u16 angle);
     bool func_0204bee4(s32 motion, s32 arg);
     bool func_0204be30(s32 arg, fx32 rate);
 };

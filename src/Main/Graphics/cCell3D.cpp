@@ -388,7 +388,7 @@ static inline bool FlipDirection(u8 direction) {
     return flip;
 }
 
-void cCell3D::SetAnimation(u16 sequence, u8 direction, u16 bank) {
+void cCell3D::SetAnimation(u16 sequence, u8 direction, int bank) {
     if (mSequence == sequence && mBank == bank && mDirection == direction) {
         this->Restart();
         return;

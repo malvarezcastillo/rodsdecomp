@@ -17,7 +17,7 @@ public:
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
     virtual void Translate(const cVecFx32 &delta);
-    virtual void vfunc_14(const cVecFx32 &position);
+    virtual inline void vfunc_14(const cVecFx32 &position);
     virtual void SetPosition(const cVecFx32 &position);
     virtual void SetScale(const cVecFx32 &scale);
     virtual cVecFx32 &GetScale();
@@ -30,10 +30,10 @@ public:
     virtual void UnloadParts(s32 arg);
     virtual void UploadTextures(s32 beginLoad);
     virtual bool vfunc_5C(s32 arg);
-    virtual void vfunc_60();
+    virtual void vfunc_60(s32 motion);
     virtual void vfunc_64();
     virtual void SetDirection(u16 angle);
-    virtual void vfunc_84();
+    virtual const ShadowSize *vfunc_84();
     virtual u8 vfunc_90();
     virtual bool vfunc_94();
     virtual bool vfunc_98();
@@ -47,10 +47,20 @@ public:
     virtual u8 GetAlpha();
     virtual void SetSpeed(fx32 speed);
 
+    u16 GetSequence(u32 kind, u32 id, u32 part, u32 direction, bool pack);
+    s32 GetBank(u32 kind, bool pack);
+    u32 MotionMask(u32 kind, u32 id, u32 job, u32 part, s32 mode, u32 requested, u32 *texture);
+    u32 func_0204f0cc();
+    u32 func_0204f0d0();
+    u32 func_0204f0d8();
+    u32 func_0204f0e0();
+    void UpdateCellOffsets();
+    bool UsesEightDirections();
+    void SetCellOffset(const cVecFx32 &offset);
+    void func_0204e874(const cVecFx32 &value);
     cVecFx32 &GetCellOffset(s32 index);
-    u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+    u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, u8 sound, u8 menu);
     void func_0204fab8();
-    void ClearEffect();
     void func_0204fce4();
 };
 
@@ -108,7 +118,9 @@ public:
     /* 13FF */ u8 mUnk_13FF;
     /* 1400 */ s32 mUnk_1400;
     /* 1404 */ u8 mUnk_1404;
-    /* 1405 */ u8 mUnk_1405[0x13];
+    /* 1405 */ u8 mUnk_1405[3];
+    /* 1408 */ s32 mUnk_1408;
+    /* 140C */ u8 mUnk_140C[0xC];
     /* 1418 */ cVecFx32 mUnk_1418;
     /* 1428 */ u8 mUnk_1428[0x10];
     /* 1438 */ s32 mUnk_1438;
@@ -126,8 +138,8 @@ public:
 
     cAction(u8 slot, CharacterAppearance appearance);
     virtual ~cAction();
-    virtual void vfunc_88();
-    virtual void vfunc_8C();
+    virtual bool vfunc_88(fx32 elapsed);
+    virtual void vfunc_8C(fx32 elapsed);
     virtual bool vfunc_A8(fx32 elapsed);
     virtual void vfunc_CC(fx32 elapsed);
     virtual s32 vfunc_D8();

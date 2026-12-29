@@ -1287,6 +1287,10 @@ src/Main/Graphics/VectorInterpolation.cpp:
     complete
     .text       start:0x0204b6bc end:0x0204b7dc
 
+src/Main/Character/cCharacter.cpp:
+    .text       start:0x0204b7dc end:0x0204fd5c
+    .data       start:0x020c27d4 end:0x020c2994
+
 src/Main/Character/cPlayer.cpp:
     complete
     .text       start:0x02057294 end:0x02057448

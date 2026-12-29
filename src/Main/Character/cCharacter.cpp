@@ -1,0 +1,2634 @@
+#include "008_MainEffect/cMainEffect.hpp"
+#include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/cAction.hpp"
+#include "Character/cChrParam.hpp"
+#include "Character/cEnemyData.hpp"
+#include "Effect/EffectManager.hpp"
+#include "Graphics/Renderer.hpp"
+#include "Item/Inventory.hpp"
+#include "Map/FieldController.hpp"
+#include "Map/FieldCursor.hpp"
+#include "Menu/MenuManager.hpp"
+#include "Network/Network.hpp"
+#include "Scene/cBase3DScene.hpp"
+#include "Script/CAdvManager.hpp"
+#include "Script/CAdvScript.hpp"
+#include "Skill/AttackManager.hpp"
+#include "Skill/SkillManager.hpp"
+#include "Skill/cSkillData.hpp"
+#include "Skill/cSkillDatabase.hpp"
+#include "Sound/SoundManager.hpp"
+#include "System/GameData.hpp"
+#include <string.h>
+
+#pragma thumb on
+
+extern u8 gMapCategories[];
+extern const cCharacter::Size data_020b4cbc[6];
+extern const cCharacter::ShadowSize data_020b4888;
+extern const u8 data_020b488c[12];
+extern const AttackData *const data_020b4cec[12];
+extern const cCharacter::MotionCommand *const data_020b5b44[][24];
+
+const cCharacter::Size *cCharacter::GetSize(CharacterAppearance appearance) {
+    return &data_020b4cbc[appearance.mUnk_1C];
+}
+
+const cCharacter::Size *cCharacter::GetSize() {
+    return GetSize(mAppearance);
+}
+
+s32 cCharacter::vfunc_38() {
+    return GetSize()->mRadius;
+}
+
+s32 cCharacter::vfunc_34() {
+    if (mBits.mUnk_19 && mAppearance.mUnk_1C != 3 && mAppearance.mUnk_1C != 4) {
+        return 0x240;
+    }
+    return GetSize()->mRadius;
+}
+
+s32 cCharacter::vfunc_3C() {
+    return GetSize()->mHeight;
+}
+
+s32 cCharacter::vfunc_40() {
+    return GetSize()->mHeight;
+}
+
+Cylinder cCharacter::GetCylinder() {
+    fx32 offset = mUnk_3B8;
+    fx32 height = vfunc_40();
+    height += offset;
+    Cylinder cylinder  = {};
+    cylinder.mPosition = GetPosition();
+    cylinder.mRadius   = vfunc_34();
+    cylinder.mHeight   = height;
+    return cylinder;
+}
+
+cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
+    mAppearance(appearance),
+    mId(slot) {
+    mUnk_1B1        = 0;
+    mDirection      = 0;
+    mGroundHeight   = 0;
+    mUnk_39C        = 5;
+    mUnk_3A0        = 0;
+    mUnk_3A4        = 0xFF;
+    mUnk_3B0        = 0;
+    mUnk_3B4        = 6;
+    mEventMoveState = 0;
+    mUnk_3AC        = 0;
+    mFlags          = 0;
+    mUnk_41C        = 0;
+    mUnk_418        = mUnk_41C;
+    mCommands       = NULL;
+    mCommandIndex   = 0;
+    mCommandTime    = 0;
+    mUnk_42C        = 0;
+    mUnk_434        = 0;
+    mJob            = 0;
+    mPerson         = 0;
+    mTarget         = NULL;
+    mSkillId        = 0xff;
+    for (int i = 0; i < 6; i++) {
+        mUnk_438[i] = 0;
+    }
+    mUnk_3D8.Set(0);
+    mUnk_3FC = 0;
+    for (int i = 0; i < 10; ++i) {
+        mDamageNumbers[i].mActive = false;
+        mDamageNumbers[i].mType   = 0;
+        mDamageNumbers[i].mStart.Set(0, 0, 0);
+        mDamageNumbers[i].mPosition.Set(0, 0, 0);
+        mDamageNumbers[i].mAmount   = 0;
+        mDamageNumbers[i].mTime     = 0;
+        mDamageNumbers[i].mEffectId = 0xff;
+    }
+    for (int i = 0; i < 4; ++i) {
+        mAttacks[i].mId = 0xff;
+    }
+    for (int i = 0; i < 4; ++i) {
+        mEffects[i].mId = 0xff;
+    }
+    mUnk_450            = 0;
+    mUnk_3EC            = 0;
+    mUnk_3E8            = 0;
+    mUnk_3F0            = 0;
+    mUnk_3F4            = 0;
+    mUnk_400            = 0;
+    mUnk_404            = 0;
+    mUnk_408            = 0;
+    mShadowSize.x       = 0xD80;
+    mShadowSize.z       = 0xB40;
+    mUnk_45C            = 0;
+    mScriptFile[0]      = '\0';
+    mUnk_304            = FX32_ONE;
+    mUnk_300            = FX32_ONE;
+    mEventMoveSpeedRate = FX32_ONE;
+    mUnk_308            = FX32_ONE;
+    mEffectId           = 0xff;
+    mUnk_324            = 0;
+    mUnk_320            = 0;
+    mUnk_325            = 0;
+    mUnk_3B8            = 0;
+    mScale.Set(FX32_ONE);
+    mTargetAlpha              = 31;
+    mStartAlpha               = 31;
+    mAlphaDuration            = 0;
+    mAlphaTime                = 0;
+    mUnk_414                  = 0;
+    mStats.mConditions.mOwner = slot;
+    memset(mName, 0, sizeof(mName));
+    mEventSource  = 0;
+    mEventAmount  = 0;
+    mEventValue   = 0;
+    mEventDelay   = 0;
+    mEventPending = false;
+    mUnk_310      = 0;
+    mOffset.Set(0, 0, 0);
+    mUnk_1D4.Set(0, 0, 0);
+}
+
+cCharacter::~cCharacter() {
+    if (mEffectId != 0xff) {
+        ClearEffect();
+    }
+}
+
+void cCharacter::vfunc_44(s32 arg) {
+    cModelResourceManager::Create(43)->Acquire(0);
+    mShadow.Init(43, 0, 0);
+}
+
+void cCharacter::vfunc_48() {
+    u8 index = mShadow.mResourceIndex;
+    if (index != 0xff) {
+        s32 type = mShadow.mTypeIndex;
+        mShadow.Reset();
+        cModelResourceManager *manager = cModelResourceManager::Get(type);
+        if (manager) {
+            manager->Release(index);
+        }
+        if (manager && manager->CountLoaded() == 0) {
+            cModelResourceManager::Delete(type);
+        }
+        mUnk_3A4 = 0xFF;
+    }
+}
+
+void cCharacter::LoadParts(u16 id, s32 arg) {}
+void cCharacter::UnloadParts(s32 arg) {}
+void cCharacter::UploadTextures(s32 beginLoad) {}
+
+void cCharacter::vfunc_58(s32 value) {
+    mUnk_3A0 = value;
+}
+
+bool cCharacter::func_0204be30(s32 motion, fx32 rate) {
+    if (mBits.mFixMotion) {
+        return false;
+    }
+    cCondition *conditions = &mStats.mConditions;
+    if (conditions->HasExclusive()) {
+        BOOL dead = mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+        if (!dead) {
+            return false;
+        }
+    }
+    if (vfunc_5C(motion)) {
+        vfunc_60(motion);
+        bool changed = false;
+        if (mUnk_3A4 != motion) {
+            mUnk_3A4 = motion;
+            mUnk_45C |= 2;
+            changed = true;
+            mUnk_45C |= 4;
+        }
+        vfunc_64();
+        if (changed) {
+            SetSpeed(rate);
+        }
+        return true;
+    }
+    return false;
+}
+
+bool cCharacter::vfunc_5C(s32 motion) {
+    return true;
+}
+
+bool cCharacter::func_0204bee4(s32 motion, s32 part) {
+    if (!cCharacter::vfunc_5C(motion)) {
+        return false;
+    }
+    if (motion != mUnk_3A4 && !(mUnk_438[part] & (1 << motion))) {
+        return false;
+    }
+    return true;
+}
+
+void cCharacter::vfunc_60(s32 motion) {
+    vfunc_AC(motion);
+    for (u8 i = 0; i < 4; i++) {
+        AttackSlot &slot = mAttacks[i];
+        u8 id            = slot.mId;
+        if (id != 0xff && (slot.mFlags & 1)) {
+            AttackManager::GetInstance()->RemoveAttack(id);
+        }
+    }
+    u8 id;
+    for (u8 i = 0; i < 4; i++) {
+        EffectSlot &slot = mEffects[i];
+        id               = slot.mId;
+        if (id != 0xff && (slot.mFlags & 1)) {
+            EffectManager::GetInstance()->RemoveEffect(id);
+        }
+    }
+}
+
+void cCharacter::vfunc_64() {
+    cVecFx32 &offset = mKnockback;
+    cVecFx32 &other  = mUnk_2F0;
+    switch (mUnk_3A4) {
+        case 0:
+            if (GetAppearance().mUnk_20 == 2) {
+                ClearFlag(64);
+            }
+            offset.z = 0x4D;
+            break;
+        case 7:
+            offset.y = 0;
+            if (!mBits.mUnk_19) {
+                offset.x = 0;
+                offset.y = 0;
+                offset.z = 0;
+                other.x  = 0;
+                other.y  = 0;
+                other.z  = 0;
+            }
+            break;
+        default:
+            if (GetAppearance().mUnk_20 == 2) {
+                SetFlag(64);
+            }
+            offset.x = 0;
+            offset.y = 0;
+            offset.z = 0;
+            other.x  = 0;
+            other.y  = 0;
+            other.z  = 0;
+            break;
+    }
+}
+
+u8 cCharacter::vfunc_68() {
+    return 0xff;
+}
+u8 cCharacter::vfunc_6C() {
+    return 0xff;
+}
+u8 cCharacter::vfunc_70() {
+    return 0xff;
+}
+
+bool cCharacter::func_0204c040() {
+    bool result = true;
+    if (mUnk_3A4 != 2 && mUnk_3A4 != 1) {
+        result = false;
+    }
+    return result;
+}
+
+bool cCharacter::func_0204c058() {
+    return mUnk_3A4 == vfunc_6C();
+}
+bool cCharacter::func_0204c074() {
+    return mUnk_3A4 == vfunc_70();
+}
+
+bool cCharacter::vfunc_74() {
+    u8 motion = vfunc_68();
+    if (motion != 0xff) {
+        return func_0204be30(motion, FX32_ONE);
+    }
+    return false;
+}
+
+bool cCharacter::vfunc_78() {
+    u8 motion = vfunc_6C();
+    if (motion != 0xff) {
+        func_0204be30(motion, FX32_ONE);
+        return mUnk_304 != 0;
+    }
+    return false;
+}
+
+bool cCharacter::vfunc_7C(s32 motion) {
+    if (motion != 0xff) {
+        return func_0204be30(motion, mUnk_308);
+    }
+    return false;
+}
+
+bool cCharacter::func_0204c0f8(s32 index) {
+    bool set = true;
+    if (!(mUnk_1B1 & (1 << index))) {
+        set = false;
+    }
+    return set;
+}
+
+void cCharacter::func_0204c110(s32 index, bool value) {
+    u8 mask = 1 << index;
+    if (value) {
+        mUnk_1B1 |= mask;
+    } else {
+        mUnk_1B1 &= ~mask;
+    }
+}
+
+bool cCharacter::func_0204c13c() {
+    return mBits.mUnk_06 ? true : false;
+}
+bool cCharacter::func_0204c154() {
+    return mBits.mUnk_02 ? true : false;
+}
+
+void cCharacter::func_0204c16c(s32 index, bool value) {
+    if (value) {
+        mUnk_414 |= 1 << index;
+    } else {
+        mUnk_414 &= ~(1 << index);
+    }
+}
+
+void cCharacter::SetDirection(u16 angle) {
+    mDirection = angle;
+}
+
+const cCharacter::ShadowSize *cCharacter::vfunc_84() {
+    return &data_020b4888;
+}
+
+void cCharacter::DrawShadow() {
+    if (mBits.mShadowHidden) {
+        return;
+    }
+    if (mShadow.mTypeIndex != 0xff) {
+        cVecFx32 &position     = GetPosition();
+        const ShadowSize *size = mBits.mCustomShadow ? &mShadowSize : vfunc_84();
+        fx32 factor            = ((position.y - mGroundHeight) << 8) / 128 + FX32_ONE;
+        fx32 x                 = factor > FX32_ONE ? FX_Div(size->x, factor) : size->x;
+        fx32 z                 = factor > FX32_ONE ? FX_Div(size->z, factor) : size->z;
+        if (x > 0 && z > 0) {
+            cVecFx32 point;
+            point.Set(position.x, mGroundHeight, position.z);
+            MTX_MultVec43(&point, NNS_G3dGlbGetCameraMtx(), &point);
+            point.y += 80;
+            MTX_MultVec43(&point, NNS_G3dGlbGetInvV(), &point);
+            mShadow.GetPosition() = point;
+            MtxFx33 rotation;
+            MTX_RotY33(&rotation, FX_SinIdx(mDirection), FX_CosIdx(mDirection));
+            mShadow.mRotation = rotation;
+            cVecFx32 &scale   = mShadow.mScale;
+            scale.x           = x;
+            scale.z           = z;
+            mShadow.mAlpha    = GetAlpha();
+            Renderer::GetInstance()->Add(&mShadow);
+        }
+    }
+}
+
+bool cCharacter::vfunc_88(fx32 elapsed) {
+    return false;
+}
+void cCharacter::vfunc_8C(fx32 elapsed) {}
+u8 cCharacter::vfunc_90() {
+    return 0;
+}
+bool cCharacter::vfunc_94() {
+    return false;
+}
+bool cCharacter::vfunc_98() {
+    return false;
+}
+void cCharacter::Tick(fx32 elapsed) {}
+void cCharacter::TickPack(fx32 elapsed) {}
+void cCharacter::Restart() {}
+bool cCharacter::vfunc_A8(fx32 elapsed) {
+    return false;
+}
+void cCharacter::SetSpeed(fx32 speed) {}
+
+void cCharacter::vfunc_AC(s32 motion) {
+    mCommands = NULL;
+    if (!mBits.mUnk_15 && mSkillId == 0xff) {
+        if (motion == 4 && (mAppearance.mJob == 20 || mAppearance.mJob == 3)) {
+            if (func_0204c0f8(0)) {
+                mCommands = GetCommands(5);
+            } else {
+                mCommands = GetCommands(motion);
+            }
+        } else {
+            mCommands = GetCommands(motion);
+        }
+    }
+    mCommandIndex = 0;
+    mCommandTime  = 0;
+}
+
+void cCharacter::vfunc_B0(fx32 elapsed) {
+    if (mCommands && !mBits.mUnk_08) {
+        if (mUnk_3A4 == 3 || (u32) mUnk_3A4 == 4) {
+            mCommandTime += FX_MulInline(elapsed, mUnk_308);
+        } else {
+            mCommandTime += elapsed;
+        }
+        for (;;) {
+            if (!vfunc_B4(&mCommands[mCommandIndex])) {
+                break;
+            }
+            ++mCommandIndex;
+            mWaited = false;
+        }
+    }
+}
+
+static inline void SetEffectSlot(cCharacter::EffectSlot *effects, const cCharacter::MotionCommand *command, u8 id) {
+    if (command->mArg1 != 0xff) {
+        cCharacter::EffectSlot &slot = effects[command->mArg1];
+        slot.mId                     = id;
+        slot.mIndex                  = command->mArg2;
+        slot.mAttack                 = 0xff;
+        slot.mFlags                  = 0;
+    }
+}
+
+bool cCharacter::vfunc_B4(const MotionCommand *command) {
+    bool advance = true;
+    switch (command->mCommand) {
+        case 0:
+            mCommands = NULL;
+            return false;
+        case 1:
+            mRepeatCount = command->mArg1;
+            mRepeatStart = mCommandIndex;
+            break;
+        case 2:
+            if (--mRepeatCount) {
+                mCommandIndex = mRepeatStart;
+            }
+            break;
+        case 3:
+            mCommandTime = 0;
+            break;
+        case 4: {
+            fx32 duration = ((command->mArg2 << 8) + command->mArg1) << FX32_SHIFT;
+            if (mCommandTime < duration) {
+                return false;
+            }
+            if (command->mArg3) {
+                mCommandTime -= duration;
+            }
+            break;
+        }
+        case 5: {
+            fx32 duration = mUnk_310;
+            if (mCommandTime < duration) {
+                return false;
+            }
+            if (command->mArg1) {
+                mCommandTime -= duration;
+            }
+            break;
+        }
+        case 6:
+            advance = !vfunc_98();
+            if (command->mArg1 && !mWaited) {
+                mWaited = true;
+                return false;
+            }
+            return advance;
+        case 7:
+            Restart();
+            break;
+        case 8: {
+            const AttackData *data = GetAttackData(command->mArg2);
+            cVecFx32 &offset       = static_cast<cCell3DCharacter *>(this)->GetCellOffset(0);
+            cVecFx32 position(offset + GetPosition());
+            position.y      = GetPosition().y;
+            u16 angle       = mDirection;
+            cAttack *attack = AttackManager::GetInstance()->CreateAttack(data, position, angle, vfunc_94(), 1);
+            if (attack) {
+                attack->mSource = mId;
+                attack->mUnk_4C = mUnk_3A4;
+                if (GetAppearance().mUnk_24 == 4) {
+                    u32 level = mAbilities.GetSkillLevel(43);
+                    if (level != 0xff) {
+                        --level;
+                        attack->mExtraLifetime =
+                            FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level)->mUnk_08 * 5);
+                    }
+                }
+                if (command->mArg1 < 4) {
+                    AttackSlot &slot = mAttacks[command->mArg1];
+                    slot.mId         = attack->mId;
+                    slot.mIndex      = command->mArg2;
+                    slot.mFlags      = 0;
+                }
+            }
+            break;
+        }
+        case 12:
+        case 16: {
+            const MotionEffect *data = GetMotionEffect(command->mArg2);
+            cVecFx32 offset(data->mOffset);
+            if (vfunc_94()) {
+                offset.x = -offset.x;
+            }
+            RotateY(offset, offset.x, offset.y, offset.z, mDirection);
+            EffectParams params = data->mParams;
+            u16 angle           = mDirection;
+            u8 id = EffectManager::GetInstance()->CreateEffect(&params, GetPosition() + offset, 0, angle, vfunc_94(), false);
+            SetEffectSlot(mEffects, command, id);
+            break;
+        }
+        case 13: {
+            EffectSlot &slot = mEffects[command->mArg1];
+            slot.mAttack     = command->mArg2;
+            if (command->mArg3) {
+                slot.mFlags |= 2;
+            }
+            break;
+        }
+        case 9: {
+            cAttack *attack = AttackManager::GetInstance()->GetAttack(mAttacks[command->mArg1].mId);
+            if (attack) {
+                attack->mUnk_70 = &GetMotionEffect(command->mArg2)->mParams;
+            }
+            break;
+        }
+        case 10: {
+            AttackSlot &slot = mAttacks[command->mArg1];
+            slot.mFlags |= 1;
+        } break;
+        case 14: {
+            EffectSlot &slot = mEffects[command->mArg1];
+            slot.mFlags |= 1;
+        } break;
+        case 15: {
+            EffectSlot &slot = mEffects[command->mArg1];
+            slot.mFlags |= 4;
+        } break;
+        case 17: {
+            EffectSlot &slot = mEffects[command->mArg1];
+            if (slot.mId != 0xff) {
+                cEffect *effect = EffectManager::GetInstance()->GetEffect(slot.mId);
+                if (effect && effect->IsActive() && !effect->mRemove) {
+                    return false;
+                }
+            }
+            break;
+        }
+        case 11: {
+            AttackSlot &slot = mAttacks[command->mArg1];
+            if (slot.mId != 0xff) {
+                cAttack *attack = AttackManager::GetInstance()->GetAttack(slot.mId);
+                if (attack && attack->IsActive() && !attack->mUnk_1A_2) {
+                    return false;
+                }
+            }
+            break;
+        }
+        case 18:
+        case 19: {
+            EffectSlot &slot    = mEffects[command->mArg3];
+            cEffect *effect     = EffectManager::GetInstance()->GetEffect(slot.mId);
+            EffectParams params = GetMotionEffect(command->mArg2)->mParams;
+            bool mirror         = effect->mMirror;
+            u16 y               = effect->mRotationY;
+            u16 x               = effect->mRotationX;
+            u8 id = EffectManager::GetInstance()->CreateEffect(&params, effect->GetPosition(), x, y, mirror, false);
+            SetEffectSlot(mEffects, command, id);
+            break;
+        }
+        case 20:
+            if (command->mArg1) {
+                mKnockback.x = 0;
+            }
+            if (command->mArg2) {
+                mKnockback.y = 0;
+            }
+            if (command->mArg3) {
+                mKnockback.z = 0;
+            }
+            break;
+        case 21: {
+            EffectSlot &slot = mEffects[command->mArg1];
+            slot.mFlags |= 8;
+        } break;
+        case 22: {
+            const MotionEffect *data = GetMotionEffect(command->mArg2);
+            cVecFx32 offset(data->mOffset);
+            if (vfunc_94()) {
+                offset.x = -offset.x;
+            }
+            RotateY(offset, offset.x, offset.y, offset.z, mDirection);
+            AttackSlot &slot    = mAttacks[command->mArg3];
+            cAttack *attack     = AttackManager::GetInstance()->GetAttack(slot.mId);
+            EffectParams params = data->mParams;
+            BOOL mirror         = attack->mMirror ? TRUE : FALSE;
+            u16 angle           = attack->mDirection;
+            u8 id = EffectManager::GetInstance()->CreateEffect(&params, attack->mOrigin + offset, 0, angle, mirror, false);
+            SetEffectSlot(mEffects, command, id);
+            break;
+        }
+        case 23: {
+            AttackSlot &source     = mAttacks[command->mArg3];
+            cAttack *first         = AttackManager::GetInstance()->GetAttack(source.mId);
+            const AttackData *data = GetAttackData(command->mArg2);
+            u8 kind                = first->mUnk_52;
+            BOOL mirror            = first->mMirror ? TRUE : FALSE;
+            u16 angle              = first->mDirection;
+            cAttack *attack = AttackManager::GetInstance()->CreateAttack(data, first->GetPosition(), angle, mirror, kind);
+            if (attack) {
+                attack->mSource = mId;
+                attack->mUnk_4C = mUnk_3A4;
+                if (command->mArg1 != 0xff) {
+                    AttackSlot &slot = mAttacks[command->mArg1];
+                    slot.mId         = attack->mId;
+                    slot.mIndex      = command->mArg2;
+                    slot.mFlags      = 0;
+                }
+            }
+            break;
+        }
+        case 35: {
+            u8 direction             = vfunc_90();
+            const MotionEffect *data = GetMotionEffect(command->mArg2 + direction);
+            cVecFx32 offset(data->mOffset);
+            if (vfunc_94()) {
+                offset.x = -offset.x;
+            }
+            RotateY(offset, offset.x, offset.y, offset.z, mDirection);
+            bool mirror;
+            switch (command->mArg3) {
+                case 0:
+                    mirror = false;
+                    break;
+                case 1:
+                    mirror = vfunc_94();
+                    break;
+                case 2:
+                    mirror = direction == 3 || direction == 1;
+                    break;
+                default:
+                    mirror = vfunc_94();
+                    break;
+            }
+            EffectParams params = data->mParams;
+            u16 angle           = mDirection;
+            u8 id = EffectManager::GetInstance()->CreateEffect(&params, GetPosition() + offset, 0, angle, mirror, false);
+            SetEffectSlot(mEffects, command, id);
+            break;
+        }
+        case 24:
+            RemoveAttack(command->mArg1);
+            break;
+        case 26: {
+            EffectSlot &slot = mEffects[command->mArg1];
+            if (slot.mId != 0xff) {
+                EffectManager::GetInstance()->GetEffect(slot.mId)->SetLifetime(command->mArg2 << FX32_SHIFT);
+                slot.mAttack = 0xff;
+                slot.mFlags &= ~6;
+            }
+            break;
+        }
+        case 27: {
+            AttackSlot &slot = mAttacks[command->mArg1];
+            cAttack *attack  = AttackManager::GetInstance()->GetAttack(slot.mId);
+            if (attack) {
+                attack->mUnk_6C = GetAttackData(command->mArg2);
+            }
+            break;
+        }
+        case 28: {
+            AttackSlot &slot = mAttacks[command->mArg1];
+            cAttack *attack  = AttackManager::GetInstance()->GetAttack(slot.mId);
+            if (attack) {
+                attack->mUnk_5C = command->mValue;
+            }
+            break;
+        }
+        case 32: {
+            AttackSlot &slot = mAttacks[command->mArg1];
+            cAttack *attack  = AttackManager::GetInstance()->GetAttack(slot.mId);
+            if (attack) {
+                attack->mUnk_58 = command->mValue;
+            }
+            break;
+        }
+        case 33:
+            SetSpeed(FX32_CONST(command->mArg1));
+            break;
+    }
+    return true;
+}
+
+const AttackData *cCharacter::GetAttackData(u32 index) {
+    if (index < data_020b488c[mAppearance.mUnk_24]) {
+        return &data_020b4cec[mAppearance.mUnk_24][index];
+    }
+    return NULL;
+}
+
+void cCharacter::RemoveAttack(u32 slot) {
+    if (slot < 4) {
+        u8 id = mAttacks[slot].mId;
+        if (id < 32) {
+            AttackManager::GetInstance()->RemoveAttack(id);
+            mAttacks[slot].mId = 0xff;
+        }
+    }
+}
+
+void cCharacter::SetColor(GXRgb color) {}
+GXRgb cCharacter::GetColor() {
+    return GX_RGB(31, 31, 31);
+}
+void cCharacter::SetAlpha(u8 alpha) {}
+u8 cCharacter::GetAlpha() {
+    return 31;
+}
+void cCharacter::SetScale(const cVecFx32 &scale) {}
+
+bool cCharacter::func_0204ccd0(s32 hp, bool arg) {
+    CharacterStats *stats = &mStats;
+    if (!stats->mSettings.mBits.mUnk_02) {
+        return false;
+    }
+    stats->func_02095aa8(false);
+    stats->SetHp(hp);
+    if (arg == true) {
+        ClearFlag(0x4000);
+        vfunc_74();
+    }
+    int category = gMapCategories[(u8) GetGameData()->mMapType];
+    if (category == 2 || (u32) category == 3) {
+        ClearFlag(1);
+        ClearFlag(8);
+        if (!(mStats.mSettings.mUnk_28 & 0x20)) {
+            ClearFlag(2);
+        }
+    }
+    mEventMoveState = 0;
+    if (mUnk_3B0 == 1) {
+        cAction *action   = static_cast<cAction *>(this);
+        action->mUnk_1408 = 4;
+        action->func_020aa87c(0);
+        action->mUnk_1378 = 0;
+        action->mUnk_135C = FX32_CONST(30);
+    }
+    return true;
+}
+
+void cCharacter::QueueEvent(u8 source, s16 amount, s32 value, fx32 delay) {
+    mEventSource  = source;
+    mEventAmount  = amount;
+    mEventValue   = value;
+    mEventDelay   = delay;
+    mEventPending = true;
+}
+
+void cCharacter::UpdateEvent(fx32 elapsed) {
+    if (mEventPending) {
+        if (mEventDelay <= 0) {
+            if (mEventAmount < 0) {
+                data_020ddb08->func_02050a38(mId, mEventSource, 0xff, 0, 1);
+            } else {
+                u8 sequence = 0;
+                if (Multiplayer::IsActive()) {
+                    Multiplayer *multi = Multiplayer::GetInstance();
+                    sequence           = multi->GetEventSequence();
+                    multi->AddEvent(mEventSource, mId, mEventValue, 0, mEventAmount, 0, 0, 0, 0, 0, 0);
+                }
+                u8 target        = mId;
+                Network *network = Network::GetInstance();
+                network->func_0207d8dc(sequence, mEventSource, target, mEventValue, 0, mEventAmount, 0, 0, 0, 0, 0, 0);
+            }
+            mEventPending = false;
+        }
+        mEventDelay -= elapsed;
+    }
+}
+
+bool cCharacter::Update(fx32 elapsed) {
+    cCondition *conditions = &mStats.mConditions;
+    CheckAttacks();
+    UpdateEffects();
+    vfunc_B0(elapsed);
+    fx32 time = elapsed;
+    if (mSkipAction) {
+        mUnk_45C &= ~1;
+        time -= FX32_ONE;
+    }
+    if (time > 0) {
+        vfunc_88(time);
+    }
+    time = elapsed;
+    if (mSkipMotion) {
+        mUnk_45C &= ~2;
+        time -= FX32_ONE;
+    }
+    if (time > 0) {
+        vfunc_A8(time);
+    }
+    time = elapsed;
+    if (mSkipTick) {
+        mUnk_45C &= ~4;
+        time -= FX32_ONE;
+    }
+    if (time > 0 && !conditions->HasExclusive()) {
+        Tick(time);
+    }
+    TickPack(time);
+    vfunc_CC(elapsed);
+    UpdateEffect(elapsed);
+    fx32 speed = mUnk_300;
+    if (CAdvManager::GetInstance()->mScript->IsRunning() && (GetGameData()->mMapType < 67 || GetGameData()->mMapType > 70)) {
+        u8 alpha;
+        if (mAlphaDuration == 0) {
+            alpha = mTargetAlpha;
+        } else {
+            fx32 step = FX_Div(FX32_CONST(mStartAlpha - mTargetAlpha), mAlphaDuration);
+            alpha     = mStartAlpha - (u8) (FX_MulInline(step, mAlphaTime) >> FX32_SHIFT);
+        }
+        SetAlpha(alpha);
+        if (mAlphaDuration <= mAlphaTime) {
+            mAlphaTime = mAlphaDuration;
+        } else {
+            mAlphaTime += elapsed;
+        }
+        speed = FX_MulInline(speed, mEventMoveSpeedRate);
+    } else {
+        if (conditions->IsActive(19)) {
+            speed += FX_MulInline(speed, (conditions->GetValue2(19) << FX32_SHIFT) / 100);
+        }
+        if (conditions->IsActive(50)) {
+            speed += FX_MulInline(speed, FX32_ONE / 10);
+        }
+        if (GetAppearance().mUnk_20 != 3 && mAppearance.mUnk_00 >= 0 && mAppearance.mUnk_00 <= 18) {
+            Inventory *inventory = Inventory::GetInstance();
+            int bonus            = inventory->GetEquipmentBonus(mAppearance.mUnk_00, 94, false);
+            if (bonus) {
+                speed += (bonus << FX32_SHIFT) / 100;
+            }
+        }
+        if (conditions->IsActive(24)) {
+            speed = FX_MulInline(speed, ((100 - conditions->GetValue2(24)) << FX32_SHIFT) / 100);
+        }
+        if (conditions->IsActive(12)) {
+            speed = FX_Div(speed, FX32_CONST(2));
+        }
+        if (conditions->IsActive(4)) {
+            speed = FX_Div(FX32_CONST(cChrParam::GetInstance()->mUnk_F0), FX32_CONST(100));
+        }
+        if (mJob == 12) {
+            u32 level = mAbilities.GetSkillLevel(91);
+            if (level != 0xff) {
+                --level;
+                speed += FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level)->mUnk_04) / 100;
+            }
+        }
+        if (conditions->IsActive(11)) {
+            speed = 0;
+        }
+        if (conditions->IsActive(13) && conditions->GetValue(13)) {
+            speed = 0;
+        }
+        if (conditions->IsActive(31) && !conditions->GetValue(31)) {
+            speed = 0;
+        }
+    }
+    if (mBits.mUnk_19) {
+        if (speed && mUnk_3A4 == 7) {
+            speed = FX32_ONE;
+        } else {
+            ClearFlag(0x80000);
+        }
+    }
+    mUnk_304 = speed;
+    if (mUnk_450 > 0) {
+        mUnk_450 -= elapsed;
+    }
+    if (!mStats.mSettings.mBits.mUnk_02 && mUnk_3A4 != 3 && mUnk_3A4 != 4) {
+        fx32 step = elapsed;
+        if (mUnk_3EC >= mUnk_3E8) {
+            mUnk_3E8 += step;
+        }
+        mUnk_3F0 -= elapsed;
+        if (mUnk_3F0 <= 0) {
+            mUnk_3F4 = 0;
+        }
+    }
+    return true;
+}
+
+void cCharacter::func_0204d338(u32 kind, s32 mask) {}
+
+cCell3DCharacter::cCell3DCharacter(u8 slot, CharacterAppearance appearance) :
+    cCharacter(slot, appearance) {
+    mUnk_1346 = 0xff;
+    mUnk_1347 = 0;
+    mUnk_1348 = 0xffff;
+    for (int i = 0; i < 6; ++i) {
+        mUnk_1340[i] = 0;
+    }
+}
+
+cCell3DCharacter::~cCell3DCharacter() {}
+
+u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, u32 direction, bool pack) {
+    if (kind == 0xffff) {
+        return 0xffff;
+    }
+    u32 motion = mUnk_3A4;
+    if (!(mUnk_438[part] & (1 << motion))) {
+        return 0xffff;
+    }
+    u16 result = 0;
+    if (pack) {
+        if (motion == 1) {
+            if (direction <= 1) {
+                result = 0;
+            } else if (direction == 2 || direction == 3) {
+                result = 3;
+            } else if (direction == 4) {
+                result = 10;
+            } else if (direction == 5) {
+                result = 6;
+            } else {
+                result = 8;
+            }
+        } else if (motion == 0) {
+            if (direction <= 1) {
+                result = 1;
+            } else if (direction == 2 || direction == 3) {
+                result = 4;
+            } else if (direction == 4) {
+                result = 11;
+            } else if (direction == 5) {
+                result = 7;
+            } else {
+                result = 9;
+            }
+        } else {
+            if (direction <= 1) {
+                u16 sequences[] = {0xFFFF, 0xFFFF, 12, 13, 14,     0xFFFF, 15,     16,     17,    2,
+                                   24,     25,     26, 27, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {0xFFFF, 0xFFFF, 18, 19, 20,     0xFFFF, 21,     22,     17,    5,
+                                   28,     29,     30, 31, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        }
+        return result;
+    }
+    if (GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) {
+        if (part <= 2) {
+            if (direction <= 1) {
+                u16 sequences[] = {1, 0, 0, 1, 2, 0xFFFF, 3, 4, 5, 2, 12, 13, 14, 15, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {4, 3, 6, 7, 8, 0xFFFF, 9, 10, 5, 5, 16, 17, 18, 19, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else if (part == 3) {
+            result = 0xffff;
+            if (motion == 2) {
+                if (mCells[0].mDirection <= 1) {
+                    result = 0;
+                } else {
+                    result = 1;
+                }
+            }
+        } else if (part == 4) {
+            result = 0xffff;
+            if (motion == 3 || motion == 4) {
+                if (direction <= 1) {
+                    result = 1;
+                } else {
+                    result = 3;
+                }
+            } else if (motion == 2) {
+                if (direction <= 1) {
+                    result = 0;
+                } else {
+                    result = 2;
+                }
+            }
+        } else if (part == 5) {
+            result = 0xffff;
+            if (motion == 6) {
+                if (direction <= 1) {
+                    result = 0;
+                } else {
+                    result = 1;
+                }
+            }
+        }
+    } else if (GetAppearance().mUnk_20 == 1) {
+        if (kind <= 5 || (kind >= 6 && kind <= 7)) {
+            if (motion == 1) {
+                result = 0;
+            } else if (motion == 8) {
+                result = 1;
+            }
+        } else if (kind == 36) {
+            if (direction <= 1) {
+                u16 sequences[] = {0xFFFF, 0xFFFF, 0,      2,      0xFFFF, 0xFFFF, 0xFFFF, 4,      6,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {0xFFFF, 0xFFFF, 1,      3,      0xFFFF, 0xFFFF, 0xFFFF, 5,      7,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else if (kind == 81) {
+            if (direction <= 1) {
+                u16 sequences[] = {11,     10,     0,      1,      0xFFFF, 0xFFFF, 2,      3,      4,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {13,     12,     5,      6,      0xFFFF, 0xFFFF, 7,      8,      9,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else if (kind == 79) {
+            if (direction <= 1) {
+                u16 sequences[] = {1,      0,      2,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 3,      4,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5,      6,      7,      0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {9,      8,      10,     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 11,     12,    0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5,      13,     14,     0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else if (kind == 80 || (kind == 60 && id == 5)) {
+            if (direction <= 1) {
+                u16 sequences[] = {1,      0xFFFF, 0,      2,      3, 0xFFFF, 4,      5,      6,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 7, 8,      0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {10,     0xFFFF, 9,      11,     12, 0xFFFF, 13,     14,     15,    0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 16, 17,     0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else if (kind == 84 || kind == 85) {
+            if (direction <= 1) {
+                u16 sequences[] = {4,      0xFFFF, 0,      1,      2,      0xFFFF, 3,      0xFFFF, 0xFFFF, 0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {9,      0xFFFF, 5,      6,      7,      0xFFFF, 8,      0xFFFF, 0xFFFF, 0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else if (kind == 83) {
+            if (direction <= 1) {
+                u16 sequences[] = {0xFFFF, 0,      2,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 4,      6,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {0xFFFF, 1,      3,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 5,      7,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        } else {
+            if (direction <= 1) {
+                u16 sequences[] = {2,      0xFFFF, 0,      4,      0xFFFF, 0xFFFF, 0xFFFF, 6,      8,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            } else if (direction == 2 || direction == 3) {
+                u16 sequences[] = {3,      0xFFFF, 1,      5,      0xFFFF, 0xFFFF, 0xFFFF, 7,      9,     0xFFFF,
+                                   0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                result          = sequences[motion];
+            }
+        }
+    } else if (GetAppearance().mUnk_20 == 2) {
+        switch (id) {
+            case 0: {
+                if (direction <= 1) {
+                    result = 0;
+                } else {
+                    result = 1;
+                }
+            } break;
+            case 1:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 2;
+                    }
+                } else if (motion == 14) {
+                    if (direction <= 1) {
+                        result = 1;
+                    } else {
+                        result = 3;
+                    }
+                }
+                break;
+            case 2:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 1;
+                    }
+                } else if (motion == 14) {
+                    if (direction <= 1) {
+                        result = 2;
+                    } else {
+                        result = 3;
+                    }
+                } else if (motion == 15) {
+                    if (direction <= 1) {
+                        result = 4;
+                    } else {
+                        result = 5;
+                    }
+                }
+                break;
+            case 3:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 1;
+                    }
+                } else if (motion == 0) {
+                    if (direction <= 1) {
+                        result = 2;
+                    } else {
+                        result = 3;
+                    }
+                } else if (motion == 3) {
+                    if (direction <= 1) {
+                        result = 4;
+                    } else {
+                        result = 5;
+                    }
+                } else if (motion == 7) {
+                    if (direction <= 1) {
+                        result = 6;
+                    } else {
+                        result = 7;
+                    }
+                }
+                break;
+            case 4:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 2;
+                    }
+                } else if (motion == 0) {
+                    if (direction <= 1) {
+                        result = 1;
+                    } else {
+                        result = 3;
+                    }
+                }
+                break;
+            case 5:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 1;
+                    }
+                } else if (motion == 8) {
+                    if (direction <= 1) {
+                        result = 2;
+                    } else {
+                        result = 3;
+                    }
+                }
+                break;
+            case 6:
+                if (direction <= 1) {
+                    u16 sequences[] = {1,      0,      0xFFFF, 10,     11, 0xFFFF, 8,  0xFFFF, 6, 2,
+                                       0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 12, 13,     14, 15,     16};
+                    result          = sequences[motion];
+                } else if (direction == 2 || direction == 3) {
+                    u16 sequences[] = {4,      3,      0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 9,      0xFFFF, 7,     5,
+                                       0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF};
+                    result          = sequences[motion];
+                }
+                break;
+            case 7:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 2;
+                    }
+                } else if (motion == 0) {
+                    if (direction <= 1) {
+                        result = 1;
+                    } else {
+                        result = 3;
+                    }
+                } else if (motion == 6) {
+                    if (direction <= 1) {
+                        result = 4;
+                    } else {
+                        result = 5;
+                    }
+                }
+                break;
+            case 8:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 2;
+                    }
+                } else if (motion == 0) {
+                    if (direction <= 1) {
+                        result = 1;
+                    } else {
+                        result = 3;
+                    }
+                } else if (motion == 2) {
+                    if (direction <= 1) {
+                        result = 4;
+                    } else {
+                        result = 5;
+                    }
+                }
+                break;
+            case 9:
+                if (motion == 1) {
+                    if (direction <= 1) {
+                        result = 0;
+                    } else {
+                        result = 4;
+                    }
+                } else if (motion == 0) {
+                    if (direction <= 1) {
+                        result = 1;
+                    } else {
+                        result = 5;
+                    }
+                } else if (motion == 3) {
+                    if (direction <= 1) {
+                        result = 3;
+                    } else {
+                        result = 7;
+                    }
+                } else if (motion == 2) {
+                    if (direction <= 1) {
+                        result = 2;
+                    } else {
+                        result = 6;
+                    }
+                }
+                break;
+        }
+    }
+    return result;
+}
+
+s32 cCell3DCharacter::GetBank(u32 kind, bool pack) {
+    if (kind == 0xffff) {
+        return -1;
+    }
+    u16 bank = 0;
+    if (pack) {
+        return bank;
+    }
+    if ((GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) && mUnk_3A4 != 1 && mUnk_3A4 != 9 && mUnk_3A4 != 0) {
+        bank = 1;
+    }
+    return bank;
+}
+
+void cCell3DCharacter::vfunc_44(s32 arg) {
+    u32 mode = arg;
+    u32 masks[6];
+    switch (mode) {
+        case 0:
+            for (int i = 0; i < 6; i++) {
+                masks[i] = func_0204f0cc();
+            }
+            break;
+        case 1:
+            for (int i = 0; i < 6; i++) {
+                masks[i] = func_0204f0d0();
+            }
+            break;
+        case 2:
+            for (int i = 0; i < 6; i++) {
+                masks[i] = func_0204f0d8();
+            }
+            break;
+        case 3:
+            for (int i = 0; i < 6; i++) {
+                masks[i] = func_0204f0e0();
+            }
+            break;
+        default:
+            for (int i = 0; i < 6; i++) {
+                masks[i] = 0;
+            }
+            break;
+    }
+    const CharacterAppearance &appearance = GetAppearance();
+    u32 parts[6];
+    if (appearance.mUnk_20 == 0 || appearance.mUnk_20 == 3) {
+        parts[0] = appearance.mJob;
+        parts[1] = appearance.mUnk_08;
+        parts[2] = appearance.mUnk_18;
+        parts[3] = appearance.mUnk_14;
+        parts[4] = appearance.mUnk_10;
+        if (appearance.mJob == 13) {
+            parts[5] = 112;
+        } else if (appearance.mJob == 30) {
+            parts[5] = 113;
+        } else {
+            parts[5] = 0xffff;
+        }
+        mJob = appearance.mJob % 17;
+    } else if (appearance.mUnk_20 == 1) {
+        parts[0] = appearance.mJob;
+        parts[1] = 0xffff;
+        parts[2] = 0xffff;
+        parts[3] = 0xffff;
+        parts[4] = 0xffff;
+        parts[5] = 0xffff;
+        if (parts[0] == 80) {
+            parts[5] = 60;
+        }
+    } else if (appearance.mUnk_20 == 2) {
+        parts[0] = appearance.mJob;
+        parts[1] = 0xffff;
+        parts[2] = 0xffff;
+        parts[3] = 0xffff;
+        parts[4] = 0xffff;
+        parts[5] = 0xffff;
+    }
+    if (mUnk_39C == 5) {
+        cCharacter::vfunc_44(arg);
+        for (int i = 0; i < 6; ++i) {
+            if (parts[i] != 0xffff) {
+                mCells[i].LoadPalette(GetAppearance().mUnk_20, parts[i], i, appearance.mUnk_0C);
+            }
+        }
+    } else {
+        for (int i = 0; i < 6; ++i) {
+            if (parts[i] != 0xffff) {
+                mCells[i].FreeFiles();
+                mCells[i].FreeTexture();
+            }
+        }
+    }
+    for (int i = 0; i < 6; ++i) {
+        if (parts[i] != 0xffff) {
+            u32 requested = ~mUnk_438[i] & masks[i];
+            u32 texture   = 0;
+            if (requested) {
+                requested = MotionMask(GetAppearance().mUnk_20, parts[i], mJob, i, arg, requested, &texture);
+            }
+            masks[i]    = requested | (mUnk_438[i] & masks[i]);
+            u32 variant = 0;
+            if (appearance.mJob >= 17) {
+                variant = 1;
+            }
+            bool pack = false;
+            u16 localId;
+            if (GetGameData()->mLoadUnitExtra && CAdvManager::GetInstance()->mScript->IsRunning()) {
+                pack = true;
+            }
+            localId = 0;
+            if (Multiplayer::GetInstance()) {
+                localId = Multiplayer::GetInstance()->GetLocalId();
+            }
+            if (mId == localId && GetAppearance().mUnk_20 == 0) {
+                pack = true;
+            }
+            if (pack && (u32) i <= 2) {
+                mCells[i].LoadPack(parts[i], i, mJob, variant);
+            } else if ((u32) (i - 1) <= 1) {
+                if (mode <= 2) {
+                    mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 0, mJob, variant);
+                }
+                if ((u32) (arg - 1) <= 1) {
+                    mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 1, mJob, variant);
+                }
+            } else {
+                mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 0, 0, 0);
+                if (appearance.mUnk_20 != 1 && ((u32) (arg - 1) <= 1)) {
+                    mCells[i].LoadFiles(GetAppearance().mUnk_20, parts[i], i, 1, 0, 0);
+                }
+            }
+            if (mode == 3) {
+                mCells[i].AllocateTexture(parts[i], texture, appearance.mJob, appearance.mUnk_0C);
+            } else {
+                mCells[i].AllocateTexture(parts[i], i, appearance.mJob, appearance.mUnk_0C);
+            }
+            mUnk_1340[i] = 1;
+            mUnk_438[i]  = masks[i];
+        } else {
+            mUnk_1340[i] = 0;
+        }
+    }
+    mUnk_39C = mode;
+}
+
+u32 cCell3DCharacter::MotionMask(u32 kind, u32 id, u32 job, u32 part, s32 mode, u32 requested, u32 *texture) {
+    u32 result = 0;
+    u32 mask   = 0;
+    *texture   = part;
+    switch (kind) {
+        case 0:
+        case 3:
+            if (part <= 2) {
+                mask = job == 7 || job == 14 ? 0x3fdf : 0x3df;
+            } else if (part == 3) {
+                mask = 4;
+            } else if (part == 5) {
+                mask = 0x40;
+            } else if (part == 4) {
+                bool alternate = false;
+                switch (id) {
+                    case 1:
+                    case 8:
+                    case 12:
+                    case 14:
+                    case 15:
+                    case 19:
+                    case 20:
+                    case 22:
+                    case 23:
+                    case 27:
+                    case 30:
+                    case 33:
+                    case 36:
+                    case 40:
+                    case 41:
+                    case 42:
+                    case 43:
+                    case 44:
+                    case 45:
+                    case 46:
+                    case 47:
+                    case 49:
+                    case 50:
+                    case 57:
+                    case 64:
+                    case 67:
+                    case 70:
+                    case 71:
+                    case 75:
+                    case 76:
+                    case 78:
+                    case 79:
+                    case 83:
+                    case 86:
+                    case 89:
+                    case 92:
+                    case 96:
+                    case 97:
+                    case 98:
+                    case 99:
+                    case 100:
+                    case 101:
+                    case 102:
+                    case 103:
+                    case 105:
+                    case 106:
+                        alternate = true;
+                        break;
+                }
+                if (!alternate) {
+                    mask = 0xc;
+                } else {
+                    mask = 0x14;
+                }
+            }
+            break;
+        case 1:
+            if (id <= 5 || (id >= 6 && id <= 7)) {
+                mask = 0x104;
+            } else if (id == 36) {
+                mask = 0x18c;
+            } else if (id == 81) {
+                mask = 0x1cf;
+            } else if (id == 79) {
+                mask = 0x1c187;
+            } else if (id == 80 || (id == 60 && part == 5)) {
+                mask = 0xc1dd;
+            } else if (id == 84 || id == 85) {
+                mask = 0x5d;
+            } else if (id == 83) {
+                mask = 0x186;
+            } else {
+                mask = 0x18d;
+            }
+            break;
+        case 2:
+            switch (id) {
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 29:
+                case 31:
+                case 39:
+                case 45:
+                case 58:
+                case 69:
+                case 70:
+                case 80:
+                    mask     = 0x4002;
+                    *texture = 1;
+                    break;
+                case 71:
+                case 72:
+                case 73:
+                case 74:
+                    mask     = 0xc002;
+                    *texture = 2;
+                    break;
+                case 36:
+                    mask     = 0x8b;
+                    *texture = 3;
+                    break;
+                case 41:
+                case 46:
+                case 47:
+                case 48:
+                case 50:
+                case 53:
+                case 54:
+                case 55:
+                case 56:
+                case 57:
+                case 61:
+                case 62:
+                    mask     = 0x3;
+                    *texture = 4;
+                    break;
+                case 51:
+                case 68:
+                    mask     = 0x102;
+                    *texture = 5;
+                    break;
+                case 66:
+                    mask     = 0x7c35b;
+                    *texture = 6;
+                    break;
+                case 67:
+                    mask     = 0x43;
+                    *texture = 7;
+                    break;
+                case 59:
+                case 60:
+                    mask     = 0x7;
+                    *texture = 8;
+                    break;
+                case 76:
+                    mask     = 0xf;
+                    *texture = 9;
+                    break;
+                default:
+                    mask     = 2;
+                    *texture = 0;
+                    break;
+            }
+            break;
+    }
+    for (int i = 0; i < 19; i++) {
+        u32 bit = 1 << i;
+        if ((requested & bit) && (mask & bit)) {
+            result |= bit;
+        }
+    }
+    return result;
+}
+
+void cCell3DCharacter::vfunc_48() {
+    if (mUnk_39C != 5) {
+        mUnk_39C = 5;
+        for (int i = 0; i < 6; ++i) {
+            u32 kind = mCells[i].mKind;
+            mCells[i].FreeTexture();
+            if (kind != 0xffff) {
+                mCells[i].FreeFiles();
+                mUnk_438[i] = 0;
+            }
+        }
+        cCharacter::vfunc_48();
+    }
+}
+
+void cCell3DCharacter::UploadTextures(s32 beginLoad) {
+    if (beginLoad) {
+        GX_BeginLoadTex();
+        GX_BeginLoadTexPltt();
+    }
+    for (int i = 0; i < 6; ++i) {
+        if (mCells[i].mKind != 0xffff) {
+            mCells[i].UploadTexture();
+        }
+    }
+    if (beginLoad) {
+        GX_EndLoadTex();
+        GX_EndLoadTexPltt();
+    }
+}
+
+void cCell3DCharacter::SetDirection(u16 angle) {
+    cCharacter::SetDirection(angle);
+    int i;
+    u8 dir8;
+    u8 dir4 = Direction4(angle);
+    dir8    = Direction8(angle);
+    for (i = 0; i < 6; i++) {
+        bool pack  = mCells[i].mUsesPack;
+        bool eight = UsesEightDirections();
+        u8 dir;
+        if (pack && eight) {
+            dir = dir8;
+        } else {
+            dir = dir4;
+        }
+        if (dir != mCells[i].mDirection) {
+            u16 sequence = GetSequence(mCells[i].mKind, mCells[i].mId, i, dir, pack);
+            mCells[i].SetDirection(sequence, dir);
+        }
+    }
+}
+
+bool cCell3DCharacter::UsesEightDirections() {
+    bool result = false;
+    if (mUnk_3A4 == 1 || (u32) mUnk_3A4 == 0) {
+        result = true;
+    }
+    return result;
+}
+
+bool cCell3DCharacter::vfunc_5C(s32 motion) {
+    if (!cCharacter::vfunc_5C(motion)) {
+        return false;
+    }
+    if (motion != mUnk_3A4 && !(mUnk_438[0] & (1 << motion))) {
+        return false;
+    }
+    return true;
+}
+
+void cCell3DCharacter::vfunc_60(s32 motion) {
+    cCharacter::vfunc_60(motion);
+    mUnk_1346 = 0;
+    mUnk_1347 = 1;
+    mUnk_1348 = 0xffff;
+}
+
+void cCell3DCharacter::vfunc_64() {
+    cCharacter::vfunc_64();
+    int i;
+    u32 kind;
+    bool pack;
+    u8 dir8;
+    u8 dir4 = Direction4(mDirection);
+    dir8    = Direction8(mDirection);
+    for (i = 0; i < 6; i++) {
+        kind         = mCells[i].mKind;
+        u32 id       = mCells[i].mId;
+        pack         = mCells[i].mUsesPack;
+        bool eight   = UsesEightDirections();
+        u8 dir       = pack && eight ? dir8 : dir4;
+        u16 sequence = GetSequence(kind, id, i, dir, pack);
+        s32 bank     = GetBank(kind, pack);
+        if (sequence != 0xffff) {
+            if (sequence != mCells[i].mSequence || bank != mCells[i].mBank) {
+                mCells[i].SetAnimation(sequence, dir, bank);
+            } else {
+                mCells[i].SetDirection(sequence, dir);
+            }
+        } else {
+            mCells[i].ResetAnimation();
+        }
+    }
+}
+
+bool cCell3DCharacter::vfunc_A8(fx32 elapsed) {
+    if (mUnk_3A4 == 8) {
+        CharacterStats *stats = &mStats;
+        if (mUnk_1348 == 0xffff && !stats->mSettings.mBits.mUnk_02) {
+            fx32 time = mUnk_434 - elapsed;
+            if (time <= 0) {
+                time = 0;
+                if (mStats.GetHp() <= 0) {
+                    mStats.func_02095aa8(true);
+                }
+            }
+            mUnk_434 = time;
+        }
+    } else if (!func_0204c040()) {
+        bool active = mCells[0].IsActive();
+        if (!active) {
+            if (++mUnk_1346 == mUnk_1347) {
+                vfunc_74();
+                cAction *action = static_cast<cAction *>(this);
+                s16 count       = action->mUnk_13D2 - 1;
+                if (count >= 0) {
+                    action->mUnk_13D2 = count;
+                }
+            } else {
+                vfunc_64();
+            }
+        }
+        return !active;
+    }
+    return false;
+}
+
+void cCell3DCharacter::Tick(fx32 elapsed) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].Tick(elapsed);
+    }
+}
+
+void cCell3DCharacter::TickPack(fx32 elapsed) {
+    for (int i = 0; i < 6; i++) {
+        if (mCells[i].mKind != 0xffff) {
+            mCells[i].TickPack(elapsed);
+        }
+    }
+}
+
+void cCell3DCharacter::Restart() {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].Restart();
+    }
+}
+
+void cCell3DCharacter::SetSpeed(fx32 speed) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].SetSpeed(speed);
+    }
+}
+
+u8 cCell3DCharacter::vfunc_90() {
+    return mCells[0].mDirection;
+}
+
+bool cCell3DCharacter::vfunc_94() {
+    u8 direction = mCells[0].mDirection;
+    if (direction == 2 || direction == 3) {
+        return true;
+    }
+    return false;
+}
+
+bool cCell3DCharacter::vfunc_98() {
+    return mCells[0].IsActive();
+}
+const cCharacter::ShadowSize *cCell3DCharacter::vfunc_84() {
+    return cCharacter::vfunc_84();
+}
+
+void cCell3DCharacter::SetColor(GXRgb color) {
+    for (int i = 0; i < 6; i++) {
+        if (mUnk_1340[i]) {
+            mCells[i].mColor = color;
+        }
+    }
+}
+
+GXRgb cCell3DCharacter::GetColor() {
+    return mCells[0].mColor;
+}
+
+void cCell3DCharacter::SetAlpha(u8 alpha) {
+    for (int i = 0; i < 6; i++) {
+        if (mUnk_1340[i]) {
+            mCells[i].mAlpha = alpha;
+        }
+    }
+}
+
+u8 cCell3DCharacter::GetAlpha() {
+    return mCells[0].mAlpha;
+}
+cVecFx32 &cCell3DCharacter::GetPosition() {
+    return mCells[0].GetPosition();
+}
+const cVecFx32 &cCell3DCharacter::GetPosition() const {
+    return mCells[0].GetPosition();
+}
+
+void cCell3DCharacter::Translate(const cVecFx32 &delta) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].GetPosition().Add(delta);
+    }
+}
+
+void cCell3DCharacter::SetPosition(const cVecFx32 &position) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].GetPosition() = position;
+    }
+}
+
+void cCell3DCharacter::SetCellOffset(const cVecFx32 &offset) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].GetOffset() = offset;
+    }
+}
+
+cVecFx32 &cCell3DCharacter::GetCellOffset(s32 index) {
+    return mCells[index].GetOffset();
+}
+cVecFx32 &cCell3DCharacter::GetScale() {
+    return mCells[0].GetScale();
+}
+
+void cCell3DCharacter::SetScale(const cVecFx32 &scale) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].GetScale() = scale;
+    }
+}
+
+cVecFx32 &cCell3DCharacter::vfunc_24() {
+    return mCells[0].vfunc_30();
+}
+
+void cCell3DCharacter::vfunc_28(const cVecFx32 &value) {
+    for (int i = 0; i < 6; i++) {
+        mCells[i].vfunc_30() = value;
+    }
+}
+
+void cCell3DCharacter::func_0204e874(const cVecFx32 &value) {
+    mUnk_3D8 = value;
+}
+
+void cCell3DCharacter::vfunc_30() {
+    if (mBits.mHidden) {
+        return;
+    }
+    if (mUnk_3A4 != 0xff) {
+        cBase3DScene *scene = cBase3DScene::GetCurrent();
+        if (!mBits.mUnk_10) {
+            GXRgb light = scene->GetLightColor(0);
+            u8 red      = (light & 31) + 15;
+            if (red > 31) {
+                red = 31;
+            }
+            u8 green = ((light & 0x3e0) >> 5) + 15;
+            if (green > 31) {
+                green = 31;
+            }
+            u8 blue = ((light & 0x7c00) >> 10) + 15;
+            if (blue > 31) {
+                blue = 31;
+            }
+            SetColor(GX_RGB(red, green, blue));
+        }
+        cVecFx32 &body  = mCells[0].mOffset;
+        cVecFx32 &head  = mCells[1].mOffset;
+        cVecFx32 &hat   = mCells[2].mOffset;
+        cVecFx32 &extra = mCells[5].mOffset;
+        if (GetAppearance().mUnk_20 == 0 || GetAppearance().mUnk_20 == 3) {
+            UpdateCellOffsets();
+            body.Set(mUnk_1D4.x, mUnk_3B8 + mUnk_1D4.z, body.z);
+            head.Set(mUnk_1D4.x, mUnk_3B8 + mUnk_1D4.z, head.z);
+            hat.Set(mUnk_1D4.x, mUnk_3B8 + mUnk_1D4.z, hat.z);
+        } else if (GetAppearance().mUnk_20 == 1) {
+            if (GetAppearance().mJob == 80) {
+                extra.z = -FX32_CONST(0.1);
+                body.z  = FX32_CONST(0.06);
+            }
+            body.y = mUnk_3B8;
+        } else {
+            body.Set(0, mUnk_3B8, 0);
+            head.Set(0, mUnk_3B8, 0);
+            hat.Set(0, mUnk_3B8, 0);
+        }
+        SetScale(mScale);
+        for (int i = 0; i < 6; i++) {
+            cVecFx32 &delta = mCells[i].GetOffset();
+            delta.x += mOffset.x;
+            delta.y += mOffset.y;
+            delta.z += mOffset.z;
+            if (GetSequence(mCells[i].mKind, mCells[i].mId, i, mCells[i].mDirection, mCells[i].mUsesPack) != 0xffff) {
+                Renderer::GetInstance()->Add(&mCells[i]);
+            }
+        }
+    }
+}
+
+void cCell3DCharacter::UpdateCellOffsets() {
+    int order;
+    bool mirror;
+    cVecFx32 &body   = mCells[0].mOffset;
+    cVecFx32 &head   = mCells[1].mOffset;
+    cVecFx32 &hat    = mCells[2].mOffset;
+    cVecFx32 &shield = mCells[3].mOffset;
+    cVecFx32 &weapon = mCells[4].mOffset;
+    cVecFx32 &extra  = mCells[5].mOffset;
+    struct LayerOrder {
+        s32 job;
+        s32 motion;
+        bool mirror;
+        s32 order;
+        fx32 start, end;
+    };
+    LayerOrder orders[] = {
+        {11, 7, true, 0, FX32_CONST(0), FX32_CONST(100)},  {13, 4, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {13, 6, true, 0, FX32_CONST(0), FX32_CONST(100)},  {10, 7, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {17, 3, true, 0, FX32_CONST(0), FX32_CONST(10)},   {21, 3, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {21, 4, true, 0, FX32_CONST(0), FX32_CONST(100)},  {2, 2, false, 1, FX32_CONST(0), FX32_CONST(100)},
+        {4, 2, false, 1, FX32_CONST(0), FX32_CONST(100)},  {1, 7, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {0, 3, true, 0, FX32_CONST(0), FX32_CONST(100)},   {6, 3, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {9, 3, true, 2, FX32_CONST(0), FX32_CONST(100)},   {9, 2, true, 2, FX32_CONST(0), FX32_CONST(100)},
+        {22, 4, true, 2, FX32_CONST(0), FX32_CONST(100)},  {30, 4, true, 0, FX32_CONST(10), FX32_CONST(14)},
+        {18, 3, true, 2, FX32_CONST(18), FX32_CONST(100)}, {21, 3, false, 0, FX32_CONST(0), FX32_CONST(18)},
+        {21, 4, false, 0, FX32_CONST(0), FX32_CONST(18)},  {10, 4, true, 3, FX32_CONST(0), FX32_CONST(10)},
+        {9, 3, false, 3, FX32_CONST(0), FX32_CONST(100)},  {9, 4, false, 2, FX32_CONST(0), FX32_CONST(16)},
+        {2, 2, true, 2, FX32_CONST(0), FX32_CONST(100)},   {2, 3, true, 3, FX32_CONST(0), FX32_CONST(100)},
+        {2, 3, false, 3, FX32_CONST(0), FX32_CONST(100)},  {15, 19, true, 4, FX32_CONST(0), FX32_CONST(100)},
+        {8, 3, false, 3, FX32_CONST(0), FX32_CONST(100)},  {8, 3, true, 3, FX32_CONST(0), FX32_CONST(100)},
+        {9, 4, true, 3, FX32_CONST(0), FX32_CONST(100)},   {19, 4, true, 3, FX32_CONST(0), FX32_CONST(100)},
+        {19, 2, true, 1, FX32_CONST(0), FX32_CONST(100)},  {20, 2, true, 3, FX32_CONST(0), FX32_CONST(100)},
+        {30, 6, false, 3, FX32_CONST(20), FX32_CONST(30)}, {30, 6, true, 3, FX32_CONST(30), FX32_CONST(100)},
+        {30, 6, true, 0, FX32_CONST(20), FX32_CONST(30)},  {1, 3, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {25, 4, true, 3, FX32_CONST(0), FX32_CONST(100)},  {12, 7, true, 0, FX32_CONST(0), FX32_CONST(100)},
+        {12, 2, false, 1, FX32_CONST(0), FX32_CONST(100)}};
+    order        = 5;
+    u8 direction = mCells[0].mDirection;
+    fx32 frame   = mCells[0].GetElapsed();
+    mirror       = false;
+    if (direction == 2 || direction == 3) {
+        mirror = true;
+    }
+    for (u32 i = 0; i < sizeof(orders) / sizeof(orders[0]); ++i) {
+        if (orders[i].job != GetAppearance().mJob) {
+            continue;
+        }
+        int motion = orders[i].motion;
+        if ((motion == mUnk_3A4 || motion == 19) && mirror == orders[i].mirror &&
+            ((orders[i].start <= frame && frame <= orders[i].end) ||
+             (orders[i].start <= frame && orders[i].end == FX32_CONST(100)))) {
+            order = orders[i].order;
+            break;
+        }
+    }
+    fx32 depth = 0;
+    // Fake match: both paths set the same depth, but omitting the test loses the comparison against motion 8.
+    if (mUnk_3A4 == 8) {
+        depth = 0;
+    }
+    switch (order) {
+        case 0:
+            head.z = depth - FX32_CONST(0.16);
+            hat.z  = depth - FX32_CONST(0.08);
+            Direction4(mDirection);
+            if (mirror == true) {
+                shield.z = depth - FX32_CONST(0.22);
+                weapon.z = depth + FX32_CONST(0.12);
+                extra.z  = depth + FX32_CONST(0.06);
+            } else {
+                shield.z = depth + FX32_CONST(0.06);
+                weapon.z = depth + FX32_CONST(0.12);
+                extra.z  = depth + FX32_CONST(0.18);
+            }
+            body.z = depth;
+            break;
+        case 1:
+            head.z = depth + FX32_CONST(0.06);
+            hat.z  = depth + FX32_CONST(0.14);
+            Direction4(mDirection);
+            if (mirror == true) {
+                shield.z = depth - FX32_CONST(0.12);
+                weapon.z = depth - FX32_CONST(0.18);
+            } else {
+                shield.z = depth + FX32_CONST(0.20);
+                weapon.z = depth + FX32_CONST(0.15);
+            }
+            extra.z = depth + FX32_CONST(0.12);
+            body.z  = depth;
+            break;
+        case 2:
+            head.z = depth + FX32_CONST(0.06);
+            hat.z  = depth + FX32_CONST(0.14);
+            Direction4(mDirection);
+            if (mirror == true) {
+                shield.z = depth - FX32_CONST(0.18);
+                weapon.z = depth - FX32_CONST(0.12);
+            } else {
+                shield.z = depth + FX32_CONST(0.18);
+                weapon.z = depth - FX32_CONST(0.12);
+            }
+            extra.z = depth + FX32_CONST(0.18);
+            body.z  = depth;
+            break;
+        case 3:
+            head.z = depth + FX32_CONST(0.13);
+            hat.z  = depth + FX32_CONST(0.21);
+            Direction4(mDirection);
+            if (mirror == true) {
+                shield.z = depth - FX32_CONST(0.12);
+                weapon.z = depth + FX32_CONST(0.12);
+                extra.z  = depth + FX32_CONST(0.12);
+            } else {
+                shield.z = depth + FX32_CONST(0.12);
+                weapon.z = depth + FX32_CONST(0.06);
+                extra.z  = depth + FX32_CONST(0.06);
+            }
+            body.z = depth;
+            break;
+        case 4:
+            head.z = depth + FX32_CONST(0.06);
+            hat.z  = depth + FX32_CONST(0.14);
+            Direction4(mDirection);
+            if (mirror == true) {
+                shield.z = depth + FX32_CONST(0.24);
+                weapon.z = depth - FX32_CONST(0.12);
+            } else {
+                shield.z = depth + FX32_CONST(0.18);
+                weapon.z = depth - FX32_CONST(0.12);
+            }
+            extra.z = depth + FX32_CONST(0.18);
+            body.z  = depth;
+            break;
+        default:
+            head.z = depth + FX32_CONST(0.06);
+            hat.z  = depth + FX32_CONST(0.14);
+            Direction4(mDirection);
+            if (mirror == true) {
+                shield.z = depth - FX32_CONST(0.12);
+                weapon.z = depth + FX32_CONST(0.20);
+            } else {
+                shield.z = depth + FX32_CONST(0.15);
+                weapon.z = depth + FX32_CONST(0.20);
+            }
+            extra.z = depth + FX32_CONST(0.13);
+            body.z  = depth;
+            break;
+    }
+}
+
+const cCharacter::MotionCommand *cCharacter::GetCommands(s32 motion) {
+    return data_020b5b44[mAppearance.mUnk_24][motion];
+}
+
+void cCharacter::CheckAttacks() {
+    for (int i = 0; i < 4; i++) {
+        AttackSlot &slot = mAttacks[i];
+        if (slot.mId != 0xff && !AttackManager::GetInstance()->GetAttack(slot.mId)) {
+            slot.mId = 0xff;
+        }
+    }
+}
+
+void cCharacter::UpdateEffects() {
+
+    for (int i = 0; i < 4; ++i) {
+        EffectSlot &slot = mEffects[i];
+        if (slot.mId == 0xff) {
+            continue;
+        }
+        cEffect *effect = EffectManager::GetInstance()->GetEffect(slot.mId);
+        if (!effect) {
+            slot.mId = 0xff;
+            continue;
+        }
+        const MotionEffect *data = GetMotionEffect(slot.mIndex);
+        if (slot.mAttack != 0xff) {
+            AttackSlot &source = mAttacks[slot.mAttack];
+            if (source.mId != 0xff) {
+                cAttack *attack          = AttackManager::GetInstance()->GetAttack(source.mId);
+                const AttackData *params = attack->mData;
+                if (slot.mFlags & 2) {
+                    cVecFx32 offset(data->mOffset - params->mOffset);
+                    if (effect->mMirror) {
+                        offset.x = -offset.x;
+                    }
+                    if (effect->mRotationY) {
+                        RotateY(offset, offset.x, offset.y, offset.z, effect->mRotationY);
+                    }
+                    const VecFx32 &target = attack->GetPosition() + offset;
+                    effect->GetPosition().Set(target);
+                }
+                if ((slot.mFlags & 4) && params->mLifetime && !effect->mFading) {
+                    fx32 remaining = (params->mLifetime << FX32_SHIFT) - attack->mAge;
+                    if (remaining < FX32_CONST(8)) {
+                        effect->SetLifetime(remaining);
+                    }
+                }
+            } else {
+                effect->mFlags |= 2;
+                slot.mId = 0xff;
+            }
+        } else if (slot.mFlags & 8) {
+            cVecFx32 offset(data->mOffset);
+            if (effect->mMirror) {
+                offset.x = -offset.x;
+            }
+            if (effect->mRotationY) {
+                RotateY(offset, offset.x, offset.y, offset.z, effect->mRotationY);
+            }
+            const VecFx32 &target = GetPosition() + offset;
+            effect->GetPosition().Set(target);
+        }
+    }
+}
+
+struct MotionEffects {
+    /* 00 */ const cCharacter::MotionEffect *common;
+    /* 04 */ const cCharacter::MotionEffect *first;
+    /* 08 */ const cCharacter::MotionEffect *second;
+    /* 0C */ u8 commonCount;
+    /* 0D */ u8 firstCount;
+    /* 0E */ u8 secondCount;
+    /* 10 */
+};
+
+extern const MotionEffects data_020b56dc[12];
+
+const cCharacter::MotionEffect *cCharacter::GetMotionEffect(u8 index) {
+    const MotionEffects &data = data_020b56dc[mAppearance.mUnk_24];
+    if (index < data.commonCount) {
+        return &data.common[index];
+    }
+    index -= data.commonCount;
+    switch (mUnk_39C) {
+        case 0:
+        case 3:
+            if (index < data.firstCount) {
+                return &data.first[index];
+            }
+            break;
+        case 1:
+            if (index < data.secondCount) {
+                return &data.second[index];
+            }
+            break;
+    }
+    return NULL;
+}
+
+void cCharacter::func_0204f040(s32 amount, s32 type, s32 delay) {
+    for (int i = 0; i < 10; i++) {
+        if (!mDamageNumbers[i].mActive) {
+            mDamageNumbers[i].mActive = true;
+            mDamageNumbers[i].mType   = type;
+            mDamageNumbers[i].mStart.Set(GetPosition());
+            mDamageNumbers[i].mPosition.Set(GetPosition());
+            mDamageNumbers[i].mPosition.y += 600;
+            mDamageNumbers[i].mAmount = amount;
+            mDamageNumbers[i].mTime   = -delay;
+            break;
+        }
+    }
+}
+
+u32 cCell3DCharacter::func_0204f0cc() {
+    return 3;
+}
+u32 cCell3DCharacter::func_0204f0d0() {
+    return 0x7fddf;
+}
+u32 cCell3DCharacter::func_0204f0d8() {
+    return 0x7ffdf;
+}
+u32 cCell3DCharacter::func_0204f0e0() {
+    return 0x7c3df;
+}
+
+u8 cCharacter::Direction4(u16 direction) {
+    int angle = direction;
+    if (angle == 0) {
+        return 0;
+    }
+    if (angle > 0 && angle <= 0x4000) {
+        return 1;
+    }
+    if (angle < 0x8000) {
+        return 2;
+    }
+    if (angle < 0xc000) {
+        return 3;
+    }
+    return 0;
+}
+
+u8 cCharacter::Direction8(u16 direction) {
+    int angle = direction;
+    if (angle == 0) {
+        return 5;
+    }
+    if (angle > 0 && angle <= 0x1000) {
+        return 5;
+    }
+    if (angle < 0x3000) {
+        return 1;
+    }
+    if (angle < 0x5000) {
+        return 6;
+    }
+    if (angle < 0x7000) {
+        return 2;
+    }
+    if (angle < 0x9000) {
+        return 4;
+    }
+    if (angle < 0xb000) {
+        return 3;
+    }
+    if (angle < 0xd000) {
+        return 7;
+    }
+    if (angle < 0xf000) {
+        return 0;
+    }
+    return 5;
+}
+
+void cCell3DCharacter::LoadParts(u16 id, s32 part) {
+    if (mUnk_1340[part] == 1) {
+        UnloadParts(part);
+    }
+    u32 mask;
+    switch (mUnk_39C) {
+        case 0:
+            mask = func_0204f0cc();
+            break;
+        case 1:
+            mask = func_0204f0d0();
+            break;
+        case 2:
+            mask = func_0204f0d8();
+            break;
+        case 3:
+            mask = func_0204f0e0();
+            break;
+        default:
+            mask = 0;
+            break;
+    }
+    CharacterAppearance appearance = GetAppearance();
+    u32 file;
+    if (appearance.mUnk_20 == 0 || appearance.mUnk_20 == 3) {
+        switch (part) {
+            case 0:
+                file = appearance.mJob = id;
+                break;
+            case 1:
+                file = appearance.mUnk_08 = id;
+                break;
+            case 2:
+                file = appearance.mUnk_18 = id;
+                break;
+            case 3:
+                file = appearance.mUnk_14 = id;
+                break;
+            case 4:
+                file = appearance.mUnk_10 = id;
+                break;
+        }
+    }
+    SetAppearance(appearance);
+    if (file != 0xffff) {
+        mCells[part].LoadPalette(GetAppearance().mUnk_20, file, part, appearance.mUnk_0C);
+        u32 requested = ~mUnk_438[part] & mask;
+        u32 texture   = 0;
+        if (requested) {
+            requested = MotionMask(GetAppearance().mUnk_20, file, mJob, part, mUnk_39C, requested, &texture);
+        }
+        u32 newMask = (mUnk_438[part] & mask) | requested;
+        u32 variant = 0;
+        if (appearance.mJob >= 17) {
+            variant = 1;
+        }
+        if (mId == Multiplayer::GetLocalPlayerId() && (u32) part <= 2) {
+            mCells[part].LoadPack(file, part, mJob, variant);
+        } else if (part == 1 || part == 2) {
+            if ((u32) mUnk_39C <= 2) {
+                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 0, mJob, variant);
+            }
+            if ((u32) (mUnk_39C - 1) <= 1) {
+                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 1, mJob, variant);
+            }
+        } else {
+            if ((u32) mUnk_39C <= 3) {
+                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 0, 0, 0);
+            }
+            if ((u32) (mUnk_39C - 1) <= 1) {
+                mCells[part].LoadFiles(GetAppearance().mUnk_20, file, part, 1, 0, 0);
+            }
+        }
+        if (mUnk_39C == 3) {
+            mCells[part].AllocateTexture(file, texture, appearance.mJob, appearance.mUnk_0C);
+        } else {
+            mCells[part].AllocateTexture(file, part, appearance.mJob, appearance.mUnk_0C);
+        }
+        mUnk_1340[part] = 1;
+        mUnk_438[part]  = newMask;
+    } else {
+        mUnk_1340[part] = 0;
+    }
+    vfunc_64();
+}
+
+void cCell3DCharacter::UnloadParts(s32 part) {
+    if (mUnk_39C != 5) {
+        u32 kind = mCells[part].mKind;
+        mCells[part].FreeTexture();
+        if (kind != 0xffff) {
+            func_0204d338(kind, mUnk_438[part]);
+            mUnk_438[part] = 0;
+            mCells[part].FreeFiles();
+        }
+    }
+}
+
+void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
+    BOOL dead = mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+    if (dead) {
+        return;
+    }
+    mEventMoveState = 4;
+    func_0204be30(motion, FX32_ONE);
+    mUnk_434 = delay;
+    mStats.func_02095aa8(true);
+    if (GetAppearance().mUnk_00 == 0) {
+        data_020ddbbc->mUnk_FB4 = false;
+    }
+    if (GetAppearance().mUnk_20 != 0) {
+        if (GetAppearance().mJob >= 0 && GetAppearance().mJob <= 7) {
+            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(14, mName, 0);
+        } else {
+            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(13, mName, 0);
+        }
+        if (mScriptFile[0]) {
+            data_020ddbbc->mUnk_FB4 = false;
+        } else if (GetGameData()->mEnemyAnnihilationScript[0]) {
+            bool allDead = true;
+            for (int i = 3; i < 13; i++) {
+                cCharacter *enemy = data_020ddb08->GetCharacter(i);
+                if (enemy) {
+                    BOOL defeated = enemy->mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
+                    if (!defeated) {
+                        allDead = false;
+                        break;
+                    }
+                }
+            }
+            if (allDead) {
+                data_020ddbbc->mUnk_FB4 = false;
+                strcpy(mScriptFile, GetGameData()->mEnemyAnnihilationScript);
+                memset(GetGameData()->mEnemyAnnihilationScript, 0, sizeof(GetGameData()->mEnemyAnnihilationScript));
+                cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId()));
+                if (player) {
+                    player->ClearFlag(0x800);
+                    player->mUnk_1408 = 0;
+                    FieldCursor::GetInstance()->ClearTouch();
+                    data_020ddbbc->mUnk_FB5 = true;
+                }
+                SkillManager::GetInstance()->func_020998b4();
+                EffectManager::GetInstance()->RemoveSkillEffects();
+                AttackManager::GetInstance()->Clear();
+            }
+        }
+        if (GetGameData()->mMapType < 67 || GetGameData()->mMapType > 69) {
+            data_020ddb08->func_02055fc4(&mStats);
+            int bonus = 0;
+            for (int i = 0; i < 3; i++) {
+                cCharacter *character = data_020ddb08->GetCharacter(i);
+                if (character) {
+                    u32 id = character->GetAppearance().mUnk_00;
+                    if ((s32) id >= 0 && (s32) id <= 18) {
+                        bonus += Inventory::GetInstance()->GetEquipmentBonus(id, 102, false);
+                    }
+                    if (i != 0) {
+                        CharacterStats *stats = &character->mStats;
+                        stats->func_02095e60(stats->mSettings.mTrust + cChrParam::GetInstance()->mUnk_40);
+                    }
+                }
+            }
+            u8 slot             = GetId();
+            int job             = GetAppearance().mJob;
+            cEnemyData *enemies = cEnemyData::GetInstance();
+            enemies->DropItem((u8) job, (s8) bonus, slot);
+        } else {
+            int area     = GetGameData()->mDungeonNo;
+            int job      = GetAppearance().mJob;
+            bool cleared = GetGameData()->func_020749a8();
+            for (int i = 0; i < 5; ++i) {
+                if (job == GetGameData()->mEnemies[area][i]) {
+                    GetGameData()->mEnemies[area][i] = -1;
+                    break;
+                }
+            }
+            if (!cleared && GetGameData()->func_020749a8()) {
+                static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(22, NULL, 0);
+            }
+        }
+    } else {
+        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(8, mName, 0);
+        mStats.mConditions.RefreshStats();
+    }
+    SetFlag(8);
+    mKnockback.x = 0;
+    mKnockback.y = 0;
+    mKnockback.z = 0;
+}
+
+u8 cCell3DCharacter::func_0204f8c0(s32 id, s32 duration, s32 y, s32 x, u8 sound, u8 menu) {
+    if (mEffectId == 0xff) {
+        u8 effect;
+        if (menu) {
+            mUnk_325 = 1;
+            if (!y) {
+                const Size *size = GetSize();
+                y += mUnk_1D4.y + (size->mHeight + mOffset.y);
+            }
+            mEffectOffsetX = x;
+            mEffectOffsetY = y;
+            u8 slot        = mId;
+            effect = static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02157690(id, slot);
+        } else {
+            mUnk_325 = 0;
+            EffectParams params;
+            params.mType      = EffectParams::Cell3D;
+            params.mUnk_01    = id;
+            params.mId        = id;
+            params.mAlpha     = 31;
+            params.mColor     = GX_RGB(31, 31, 31);
+            params.mRotationX = Renderer::GetInstance()->mPitch;
+            params.mRotationY = 0;
+            params.mRotationZ = 0;
+            params.mUnk_0C    = FX32_ONE;
+            params.mUnk_10    = FX32_CONST(0.6);
+            params.mUnk_14    = FX32_ONE;
+            params.mUnk_19    = 0;
+            params.mFlags     = 0x1042;
+            bool particle     = false;
+            int resource;
+            switch (id) {
+                case 0:
+                    resource = 259;
+                    particle = true;
+                    break;
+                case 1:
+                    resource = 258;
+                    particle = true;
+                    break;
+                case 10:
+                    resource = 257;
+                    particle = true;
+                    break;
+            }
+            cVecFx32 offset(0, 0, 0);
+            if (!y) {
+                y += GetSize()->mHeight;
+            }
+            offset.y = y;
+            offset.x = x;
+            if (particle) {
+                params.mType           = EffectParams::Particle;
+                params.mUnk_01         = 0;
+                params.mId             = 0;
+                u8 slot                = mId;
+                EffectManager *manager = EffectManager::GetInstance();
+                effect                 = manager->AttachEffect(&params, slot, offset, true, EffectParams::Particle, resource);
+            } else {
+                u8 slot                = mId;
+                EffectManager *manager = EffectManager::GetInstance();
+                effect                 = manager->AttachEffect(&params, slot, offset, true, EffectParams::Cell3D, id);
+            }
+            cVecFx32 scale;
+            scale.Set(FX32_ONE, 0, FX32_ONE);
+            EffectManager::GetInstance()->GetEffect(effect)->SetScale(scale);
+            EffectManager::GetInstance()->GetEffect(effect)->mFlags |= 8;
+        }
+        mEffectScale = 0;
+        if (duration) {
+            mUnk_320 = duration;
+            mUnk_324 = 1;
+        } else {
+            mUnk_324 = 0;
+        }
+        if (sound) {
+            data_020ddbd8->PlaySound(41, -1);
+        }
+        mEffectId    = effect;
+        mEffectState = 0;
+    }
+    return mEffectId;
+}
+
+void cCell3DCharacter::func_0204fab8() {
+    if (mEffectId != 0xff) {
+        mEffectState = 2;
+        if (mUnk_325) {
+            mCellAnim.SetSequence(2, true);
+        }
+    }
+}
+
+void cCharacter::UpdateEffect(const fx32 &elapsed) {
+    if (mEffectId != 0xff) {
+        switch (mEffectState) {
+            case 0:
+                if (mEffectScale >= FX32_ONE) {
+                    mEffectScale = FX32_ONE;
+                    mEffectState = 1;
+                    if (mUnk_325) {
+                        mCellAnim.SetSequence(1, true);
+                    }
+                } else if (mUnk_325) {
+                    mEffectScale += FX32_CONST(0.25);
+                } else {
+                    mEffectScale += FX32_CONST(0.1);
+                }
+                if (!mUnk_325) {
+                    cVecFx32 scale;
+                    scale.Set(FX32_ONE, mEffectScale, FX32_ONE);
+                    EffectManager::GetInstance()->GetEffect(mEffectId)->SetScale(scale);
+                }
+                break;
+            case 1:
+                if (mUnk_320 <= 0 && mUnk_324) {
+                    mEffectState = 2;
+                    if (mUnk_325) {
+                        mCellAnim.SetSequence(2, true);
+                    }
+                }
+                mUnk_320 -= elapsed;
+                if (mUnk_320 < 0) {
+                    mUnk_320 = 0;
+                }
+                break;
+            case 2:
+                if (mEffectScale <= 0) {
+                    mEffectScale = 0;
+                    ClearEffect();
+                    return;
+                }
+                if (mUnk_325) {
+                    mEffectScale -= FX32_CONST(0.25);
+                } else {
+                    mEffectScale -= FX32_CONST(0.1);
+                }
+                if (!mUnk_325) {
+                    cVecFx32 scale;
+                    scale.Set(FX32_ONE, mEffectScale, FX32_ONE);
+                    if (EffectManager::GetInstance()->GetEffect(mEffectId)) {
+                        EffectManager::GetInstance()->GetEffect(mEffectId)->SetScale(scale);
+                    } else {
+                        mEffectId = 0xff;
+                    }
+                }
+                break;
+        }
+    }
+}
+
+void cCharacter::ClearEffect() {
+    if (mEffectId != 0xff) {
+        if (mUnk_325) {
+            static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02157838(mEffectId);
+            mCellAnim.Reset();
+            mUnk_325 = 0;
+        } else {
+            EffectManager *manager = EffectManager::GetInstance();
+            manager->RemoveEffect(mEffectId);
+        }
+        mEffectId = 0xff;
+    }
+}
+
+void cCell3DCharacter::func_0204fce4() {
+    for (int i = 0; i < 10; i++) {
+        mDamageNumbers[i].mActive = false;
+        mDamageNumbers[i].mType   = 0;
+        mDamageNumbers[i].mStart.Set(0, 0, 0);
+        mDamageNumbers[i].mPosition.Set(0, 0, 0);
+        mDamageNumbers[i].mAmount   = 0;
+        mDamageNumbers[i].mTime     = 0;
+        mDamageNumbers[i].mEffectId = 0xff;
+    }
+}

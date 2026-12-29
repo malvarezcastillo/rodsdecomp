@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 class cCharacter;
+class CharacterStats;
 struct UnitStats;
 struct UnitSettings;
 struct Ability;
@@ -73,6 +74,7 @@ public:
     void func_02055fa0(u8 slot);
     void RemovePartyMember(u8 slot);
     void func_020559c8(u8 slot);
+    void func_02055fc4(CharacterStats *stats);
     fx32 func_020566b0(s32 type, s32 person, cChrAbility *abilities);
     cCharacter *FindEnemy(s32 job);
     void CopyConditions(u8 source, u8 target);

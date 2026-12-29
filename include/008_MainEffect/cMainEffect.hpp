@@ -36,5 +36,7 @@ public:
     void SetBranchSelect(s32 count);
     void Start2DEffect(u16 id);
     void Stop2DEffect();
+    s32 func_ov008_02157690(s32 id, u8 slot);
+    void func_ov008_02157838(u8 id);
     void func_ov008_02157a20();
 };

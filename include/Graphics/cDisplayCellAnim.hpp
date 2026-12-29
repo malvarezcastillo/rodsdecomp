@@ -41,6 +41,9 @@ public:
     /* 70 */ cVecFx32 mOffset;
     /* 80 */
 
+    cVecFx32 &GetOffset() {
+        return mOffset;
+    }
     cDisplayCellAnimEx();
     virtual ~cDisplayCellAnimEx();
     virtual cVecFx32 &GetPosition();

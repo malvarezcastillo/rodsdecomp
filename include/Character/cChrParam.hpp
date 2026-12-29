@@ -24,7 +24,9 @@ public:
     /* 030 */ AbilityData *mAbilities;
     /* 034 */ u8 *mUnk_34;
     /* 038 */ s32 *mGrowthIndices;
-    /* 03C */ u8 mUnk_3C[0x10];
+    /* 03C */ u8 mUnk_3C[4];
+    /* 040 */ s16 mUnk_40;
+    /* 042 */ u8 mUnk_42[10];
     /* 04C */ u16 mTrustThresholds[5];
     /* 056 */ u8 mUnk_56[10];
     /* 060 */ s16 mFameThresholds[17];
@@ -32,7 +34,9 @@ public:
     /* 0D8 */ u32 mHpDrainInterval;
     /* 0DC */ u32 mHpDrainPercent;
     /* 0E0 */ u32 mHpDrainLimit;
-    /* 0E4 */ u8 mUnk_E4[0x50];
+    /* 0E4 */ u8 mUnk_E4[0xC];
+    /* 0F0 */ u32 mUnk_F0;
+    /* 0F4 */ u8 mUnk_F4[0x40];
     /* 134 */ s16 mJobLevelCaps[6];
     /* 140 ... */
 

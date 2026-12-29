@@ -56,7 +56,7 @@ public:
     void GetPath(char *path, u32 kind, u32 id, u32 part, int bank, u32 variant, u32 slot, const char *extension) const;
     void FreeFiles();
     void FreeTexture();
-    void SetAnimation(u16 sequence, u8 direction, u16 bank);
+    void SetAnimation(u16 sequence, u8 direction, int bank);
     void SetDirection(u32 sequence, u8 direction);
     void ResetAnimation();
     fx32 GetElapsed();
