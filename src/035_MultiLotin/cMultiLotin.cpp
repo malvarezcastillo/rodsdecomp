@@ -740,6 +740,9 @@ namespace MultiMenu {
 namespace MultiMenu {
 
     void cMultiLotin::DrawItems() {
+        s32 top;
+        s16 left;
+
         this->DrawTimer();
         mMessage.SetMessage(27);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
@@ -751,34 +754,39 @@ namespace MultiMenu {
         }
         s16 x = 22 + offset;
         mMessage.SetMessage(34);
-        s32 y = MenuManager::GetInstance()->GetButtonState(3) ? 173 : 172;
-        this->DrawMessage(mText, 32, 0, &mMessage, false, x, y, 0, 0);
+        top = MenuManager::GetInstance()->GetButtonState(3) ? 173 : 172;
+        this->DrawMessage(mText, 32, 0, &mMessage, false, x, top, 0, 0);
         offset = 0;
         if (data_020ddb30->mLanguage == 1) {
             offset = 8;
         }
         x = 88 + offset;
         mMessage.SetMessage(35);
-        y = MenuManager::GetInstance()->GetButtonState(4) ? 173 : 172;
-        this->DrawMessage(mText, 32, 0, &mMessage, false, x, y, 0, 0);
+        top = MenuManager::GetInstance()->GetButtonState(4) ? 173 : 172;
+        this->DrawMessage(mText, 32, 0, &mMessage, false, x, top, 0, 0);
         offset = 0;
         if (data_020ddb30->mLanguage == 1) {
             offset = 6;
         }
         x = 166 + offset;
         mMessage.SetMessage(36);
-        y = MenuManager::GetInstance()->GetButtonState(5) ? 173 : 172;
-        this->DrawMessage(mText, 32, 0, &mMessage, false, x, y, 0, spacing);
+        top = MenuManager::GetInstance()->GetButtonState(5) ? 173 : 172;
+        this->DrawMessage(mText, 32, 0, &mMessage, false, x, top, 0, spacing);
         mMessage.Format("%d/%d", mListPage + 1, mPageCount);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 201, 27, 0, 0);
-        for (s32 i = mListPage * 2; i < (mListPage + 1) * 2; ++i) {
+
+        s32 i;
+        u8 id;
+        s32 listIndex;
+        u8 rollSequence;
+        for (i = mListPage * 2; i < (mListPage + 1) * 2; ++i) {
             if (i >= mCount) {
                 break;
             }
-            s16 left      = sButtons[i % 2 + 8].left + 3;
-            s16 top       = sButtons[i % 2 + 8].top + 3;
+            left          = sButtons[i % 2 + 8].left + 3;
+            top           = (s16) (sButtons[i % 2 + 8].top + 3);
             ItemType type = mItems[i].mType;
-            u8 id         = mItems[i].mId;
+            id            = mItems[i].mId;
             if (type == ITEM_CONSUMPTION) {
                 mCards.Format(cItemDatabase::GetInstance()->GetItem(type, id)->GetName());
                 this->DrawMessage(mText, 32, 0, &mCards, false, left, top, 0, 0);
@@ -804,53 +812,57 @@ namespace MultiMenu {
                 }
             }
         }
-        for (s32 i = mListPage * 2; i < (mListPage + 1) * 2; ++i) {
-            if (i >= mCount) {
+
+        for (listIndex = mListPage * 2; listIndex < (mListPage + 1) * 2; ++listIndex) {
+            if (listIndex >= mCount) {
                 break;
             }
             for (u8 j = 0; j < 3; ++j) {
                 if (Multiplayer::GetInstance()->IsConnected(j)) {
-                    s32 row    = 46 + (i % 2) * 72 + j * 16;
+                    top        = 46 + (listIndex % 2) * 72 + j * 16;
                     cUnit unit = *data_020ddb30->GetUnit(16 + j);
                     mMessage.Format(unit.mName);
-                    this->DrawMessage(mText, 32, 1, &mMessage, false, 100, (s16) row, 0, 0);
-                    s16 top = row;
+                    this->DrawMessage(mText, 32, 1, &mMessage, false, 100, (s16) top, 0, 0);
+                    s16 scoreY = top;
                     if (j == mLocalId) {
-                        if (mItems[i].mState == LotinItem::PENDING) {
+                        if (mItems[listIndex].mState == LotinItem::PENDING) {
                             mMessage.Format("---");
-                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, top + 1, 0, 8);
-                        } else if (mItems[i].mState == LotinItem::PASS || mItems[i].mState == LotinItem::PASSING) {
+                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, scoreY + 1, 0, 8);
+                        } else if (mItems[listIndex].mState == LotinItem::PASS ||
+                                   mItems[listIndex].mState == LotinItem::PASSING) {
                             mMessage.SetMessage(36);
-                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, top, 0, 0);
+                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, scoreY, 0, 0);
                         } else {
-                            mMessage.Format("%3d", mItems[i].mRoll);
-                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, top + 1, 0, 8);
+                            mMessage.Format("%3d", mItems[listIndex].mRoll);
+                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, scoreY + 1, 0, 8);
                         }
-                    } else if (mRolls[j][i] == 0) {
-                        if (mHasRoll[j][i]) {
+                    } else if (mRolls[j][listIndex] == 0) {
+                        if (mHasRoll[j][listIndex]) {
                             mMessage.SetMessage(36);
-                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, top, 0, 0);
+                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, scoreY, 0, 0);
                         } else {
                             mMessage.Format("---");
-                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, top + 1, 0, 8);
+                            this->DrawMessage(mText, 32, 1, &mMessage, false, 206, scoreY + 1, 0, 8);
                         }
                     } else {
-                        mMessage.Format("%3d", mRolls[j][i]);
-                        this->DrawMessage(mText, 32, 1, &mMessage, false, 206, top + 1, 0, 8);
+                        mMessage.Format("%3d", mRolls[j][listIndex]);
+                        this->DrawMessage(mText, 32, 1, &mMessage, false, 206, scoreY + 1, 0, 8);
                     }
                 }
             }
         }
+
         bool done = mWait < ROLL_WAITING;
 
         {
-            u8 sequence = mItems[mIndex].mState != LotinItem::PENDING || done ? 108
-                          : MenuManager::GetInstance()->GetButtonState(3)     ? 14
-                                                                              : 13;
-            u8 palette  = mObjPalette.mFirstPalette;
-            u16 tile    = mObjChars.mTileOffset;
-            s32 y       = MenuManager::GetInstance()->GetButtonState(3) ? 169 : 168;
-            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 16, y, tile, palette, 2, sequence, 0);
+            rollSequence = mItems[mIndex].mState != LotinItem::PENDING || done ? 108
+                           : MenuManager::GetInstance()->GetButtonState(3)     ? 14
+                                                                               : 13;
+            u8 palette   = mObjPalette.mFirstPalette;
+            u16 tile     = mObjChars.mTileOffset;
+            s32 y        = MenuManager::GetInstance()->GetButtonState(3) ? 169 : 168;
+            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 16, y, tile, palette, 2, rollSequence,
+                                                               0);
         }
 
         {
@@ -891,11 +903,13 @@ namespace MultiMenu {
         }
 
         {
-            u16 x      = sButtons[mIndex % 2 + 8].left;
-            u16 y      = sButtons[mIndex % 2 + 8].top;
-            u8 palette = mObjPalette.mFirstPalette;
-            u16 tile   = mObjChars.mTileOffset;
-            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, x, y, tile, palette, 0x402, 138, 0);
+            // Fake match: direct rectangle reads move both coordinate loads past GetInstance.
+            const u8 *xs  = (const u8 *) &sButtons + offsetof(MenuRect, left);
+            const u8 *ys  = (const u8 *) &sButtons + offsetof(MenuRect, top);
+            u32 rowOffset = (mIndex % 2 + 8) * sizeof(MenuRect);
+            left          = xs[rowOffset];
+            top           = ys[rowOffset];
+            DrawMainCell(&mCells, &mAnimations, left, top, mObjChars, mObjPalette, 0x402, 138, 0);
         }
         DrawMainAnimation(mRollAnim, sButtons[mIndex % 2 + 10].left + 8, sButtons[mIndex % 2 + 10].top + 8, mObjChars,
                           mObjPalette, 2);
