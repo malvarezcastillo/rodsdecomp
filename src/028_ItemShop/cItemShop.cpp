@@ -959,7 +959,7 @@ namespace ItemShop {
             if (character) {
                 s32 level = character->mAbilities.GetSkillLevel(109);
                 if (level != 0xFF) {
-                    s32 discount = cSkillDatabase::GetInstance()->GetSkill(109)->GetLevel(level - 1)->mUnk_06;
+                    s32 discount = cSkillDatabase::GetInstance()->GetSkill(109)->GetLevel(level - 1)->mValue;
                     price        = price * (100 - discount) / 100;
                 }
             }

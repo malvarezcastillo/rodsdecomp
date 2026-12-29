@@ -20,9 +20,9 @@ public:
     /* 5138 */ cVecFx32 mPoints[100];
     /* 5778 */ u8 mSkillIndices[3];
     /* 577B */ u8 mAttackIds[3];
-    /* 577E */ u8 mUnk_577E;
-    /* 5780 */ u16 mUnk_5780;
-    /* 5782 */ u16 mTimer;
+    /* 577E */ u8 mBonusElement;
+    /* 5780 */ u16 mElementBonus;
+    /* 5782 */ u16 mElementBonusTime;
     /* 5784 */ fx32 mShakeStrength;
     /* 5788 */ fx32 mShakeTime;
     /* 578C */ fx32 mShakeDelay;
@@ -38,7 +38,7 @@ public:
     void UpdateHits();
     void ApplyImpact(s32 index, s16 target, s16 attack, bool flag);
     bool CanHit(s32 index, s32 target);
-    void func_020998b4();
+    void StopAll();
     s32 StartSkill(s16 skillId, u8 level, s16 caster);
     s32 StartSkill(s16 skillId, u8 level, s16 caster, s16 target, const cVecFx32 &position);
     s32 StartSkill(s16 skillId, u8 level, s16 caster, s16 target, const cVecFx32 *positions, u32 count, u16 arg, fx32 radius,
@@ -65,10 +65,10 @@ public:
     void StopDuplicates(u8 index, s16 skillId, s16 caster);
     void SetAttack(s32 slot, u8 skill, u8 attack);
     void StopAttack(s32 slot);
-    void func_0209a0ac(u8 id, u16 value, u16 time);
-    u16 func_0209a0c4(u8 id);
+    void SetElementBonus(u8 element, u16 bonus, u16 time);
+    u16 GetElementBonus(u8 element);
     void ShakeCamera(fx32 duration, fx32 strength, fx32 delay);
     bool CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier);
     u16 GetSpCost(s32 skillId, u8 level, u8 tier);
-    void func_0209a4b8(s32 caster);
+    void StopDuringMovement(s32 caster);
 };

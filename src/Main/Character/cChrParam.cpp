@@ -574,37 +574,37 @@ void cChrParam::SetJobBonuses(StatModifiers *mods, s32 job, s32 jobLevel) {
 void cChrParam::AddSkillBonuses(s32 job, StatModifiers *mods, cChrAbility *abilities) {
     u32 level = abilities->GetSkillLevel(42);
     if (level != 0xff) {
-        mods->mDex += cSkillDatabase::GetInstance()->GetSkill(42)->GetLevel(level - 1)->mUnk_06;
+        mods->mDex += cSkillDatabase::GetInstance()->GetSkill(42)->GetLevel(level - 1)->mValue;
     }
     level = abilities->GetSkillLevel(43);
     if (level != 0xff) {
-        mods->mHit += cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level - 1)->mUnk_06;
+        mods->mHit += cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level - 1)->mValue;
     }
     level = abilities->GetSkillLevel(47);
     if (level != 0xff) {
-        mods->mAttack += cSkillDatabase::GetInstance()->GetSkill(47)->GetLevel(level - 1)->mUnk_06;
+        mods->mAttack += cSkillDatabase::GetInstance()->GetSkill(47)->GetLevel(level - 1)->mValue;
     }
     level = abilities->GetSkillLevel(91);
     if (level != 0xff) {
         if (job == 5) {
-            mods->mFlee += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mUnk_06;
+            mods->mFlee += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mValue;
         } else {
-            mods->mFlee += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mUnk_08;
+            mods->mFlee += cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level - 1)->mValue2;
         }
     }
     level = abilities->GetSkillLevel(115);
     if (level != 0xff) {
-        mods->mStr += cSkillDatabase::GetInstance()->GetSkill(115)->GetLevel(level - 1)->mUnk_06;
+        mods->mStr += cSkillDatabase::GetInstance()->GetSkill(115)->GetLevel(level - 1)->mValue;
     }
     level = abilities->GetSkillLevel(118);
     if (level != 0xff) {
         --level;
-        mods->mHit += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mUnk_06;
-        mods->mDex += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mUnk_08;
+        mods->mHit += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mValue;
+        mods->mDex += cSkillDatabase::GetInstance()->GetSkill(118)->GetLevel(level)->mValue2;
     }
     level = abilities->GetSkillLevel(155);
     if (level != 0xff) {
-        mods->mCritical += cSkillDatabase::GetInstance()->GetSkill(155)->GetLevel(level - 1)->mUnk_06;
+        mods->mCritical += cSkillDatabase::GetInstance()->GetSkill(155)->GetLevel(level - 1)->mValue;
     }
 }
 
@@ -635,11 +635,11 @@ void cChrParam::AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet 
         cChrAbility *abilities = &character->mAbilities;
         u32 level              = abilities->GetSkillLevel(97);
         if (level != 0xff) {
-            rightRate = skills->GetSkill(97)->GetLevel(level - 1)->mUnk_06;
+            rightRate = skills->GetSkill(97)->GetLevel(level - 1)->mValue;
         }
         level = abilities->GetSkillLevel(98);
         if (level != 0xff) {
-            leftRate = skills->GetSkill(98)->GetLevel(level - 1)->mUnk_06;
+            leftRate = skills->GetSkill(98)->GetLevel(level - 1)->mValue;
         }
         jobLevel = character->mStats.GetJobLevel();
     } else {
@@ -647,10 +647,10 @@ void cChrParam::AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet 
         Ability *abilities = data->mAbilities;
         for (int i = 0; i < data->mAbilityCount; ++i) {
             if (abilities[i].mSkillId == 97) {
-                rightRate = skills->GetSkill(97)->GetLevel(abilities[i].mLevel - 1)->mUnk_06;
+                rightRate = skills->GetSkill(97)->GetLevel(abilities[i].mLevel - 1)->mValue;
             }
             if (abilities[i].mSkillId == 98) {
-                leftRate = skills->GetSkill(98)->GetLevel(abilities[i].mLevel - 1)->mUnk_06;
+                leftRate = skills->GetSkill(98)->GetLevel(abilities[i].mLevel - 1)->mValue;
             }
         }
         jobLevel = data->mStats.mJobLevel;

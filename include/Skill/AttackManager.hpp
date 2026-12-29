@@ -51,7 +51,7 @@ public:
         struct {
             u8 mMirror : 1;
             u8 mDisabled : 1;
-            u8 mUnk_1A_2 : 1;
+            u8 mRemove : 1;
         };
     };
     /* 1B */ u8 mId;
@@ -61,8 +61,8 @@ public:
     /* 3C */ cVecFx32 mPosition;
     /* 4C */ s32 mUnk_4C;
     /* 50 */ u8 mSource;
-    /* 51 */ u8 mUnk_51;
-    /* 52 */ u8 mUnk_52;
+    /* 51 */ u8 mFollowedCharacter;
+    /* 52 */ u8 mKind;
     /* 54 */ u16 mSkillIndex;
     /* 56 */ s16 mSkillId;
     /* 58 */ u32 mUnk_58;
@@ -70,8 +70,8 @@ public:
     /* 60 */ u32 mUnk_60;
     /* 64 */ fx32 mExtraLifetime;
     /* 68 */ fx32 mRadiusScale;
-    /* 6C */ const AttackData *mUnk_6C;
-    /* 70 */ const EffectParams *mUnk_70;
+    /* 6C */ const AttackData *mHitAttack;
+    /* 70 */ const EffectParams *mHitEffect;
     /* 74 */ cVecFx32 mScale;
     /* 84 */ cVecFx32 mUnk_84;
     /* 94 */
@@ -110,5 +110,5 @@ public:
     void Clear();
     void Update(fx32 elapsed);
     cAttack *GetAttack(u8 id);
-    void func_02060300(u8 slot, u16 skill);
+    void RemoveSkillAttacks(u8 slot, u16 skill);
 };

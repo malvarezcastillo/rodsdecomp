@@ -281,7 +281,7 @@ void cCharacterManager::ResolveMapCollision(Node *list) {
                     character->Stand();
                     u8 id                = character->mId;
                     SkillManager *skills = SkillManager::GetInstance();
-                    skills->func_0209a4b8(id);
+                    skills->StopDuringMovement(id);
                     if (!character->mId) {
                         FieldCursor::GetInstance()->Reset();
                     }
@@ -470,7 +470,7 @@ bool cCharacterManager::HitCharacter(u8 target, u8 source, u16 index, u8 attack,
         if (skill == -1) {
             return 0;
         }
-        magic = cSkillDatabase::GetInstance()->GetSkill(skill)->vfunc_14() >= 14;
+        magic = cSkillDatabase::GetInstance()->GetSkill(skill)->GetCategory() >= 14;
     }
     bool hit;
     if (defender->mStats.mSettings.mEnemyFlags & 0x80) {
@@ -630,14 +630,14 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
                 if (skill == 100) {
                     int level = abilities->GetSkillLevel(104);
                     if (level != 0xff) {
-                        accuracy += database->GetSkill(104)->GetLevel(level - 1)->mUnk_06;
+                        accuracy += database->GetSkill(104)->GetLevel(level - 1)->mValue;
                     }
                 }
                 if (skill == 3) {
-                    accuracy += database->GetSkill(3)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_06;
+                    accuracy += database->GetSkill(3)->GetLevel(GetSkillObject(skills, index)->mLevel)->mValue;
                 }
                 if (skill == 4) {
-                    accuracy += database->GetSkill(3)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_06;
+                    accuracy += database->GetSkill(3)->GetLevel(GetSkillObject(skills, index)->mLevel)->mValue;
                 }
             }
             hitChance = accuracy + 80 - flee;
@@ -666,7 +666,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     if (skill == 100) {
         int level = abilities->GetSkillLevel(104);
         if (level != 0xff) {
-            amount += database->GetSkill(104)->GetLevel(level - 1)->mUnk_08;
+            amount += database->GetSkill(104)->GetLevel(level - 1)->mValue2;
         }
     }
     if (critical) {
@@ -677,7 +677,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         amount += RandomRangeInclusive(fromStats->GetMinAttack(), fromStats->GetMaxAttack());
     }
     if (index != 0xff) {
-        amount = amount * GetSkillObject(skills, index)->mUnk_25E / 100;
+        amount = amount * GetSkillObject(skills, index)->mPower / 100;
     }
     if (!critical && !IgnoresDefense(attacker, defender)) {
         vit     = toStats->GetVit();
@@ -701,7 +701,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     amount += GetWeaponBonus(source);
     int right = 10, left = 10;
     if (index != 0xff) {
-        left = right = database->GetSkill(skill)->vfunc_18();
+        left = right = database->GetSkill(skill)->GetElement();
     }
     if (!HasWeaponElement(right)) {
         GetWeaponElements(&right, &left, source);
@@ -811,7 +811,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             inventory->GetEquippedItem(unit, SLOT_LEFT_HAND, &leftType, &leftId);
             inventory->GetEquippedItem(unit, SLOT_RIGHT_HAND, &rightType, &rightId);
             if (rightType == ITEM_KNIFE || leftType == ITEM_KNIFE || rightType == ITEM_KATAR) {
-                u8 chance = database->GetSkill(90)->GetLevel(level - 1)->mUnk_06;
+                u8 chance = database->GetSkill(90)->GetLevel(level - 1)->mValue;
                 if ((u8) RandomRangeInclusive(0, 100) <= chance) {
                     damage->mFlags = 2;
                 }
@@ -837,8 +837,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         }
     }
     if (skill == 160 && amount > 0) {
-        damage->mHpChange +=
-            database->GetSkill(skill)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_06 * amount / 100;
+        damage->mHpChange += database->GetSkill(skill)->GetLevel(GetSkillObject(skills, index)->mLevel)->mValue * amount / 100;
     }
     if (Multiplayer::IsActive() &&
         (skill == 183 || skill == 10 || skill == 15 || skill == 48 || skill == 58 || skill == 113 || skill == 131) &&
@@ -847,9 +846,9 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         cSkillData::Level *level = database->GetSkill(skill)->GetLevel(object->mLevel);
         damage->mDistance        = 6;
         if (object->mCharge == 2) {
-            damage->mDistance *= level->mUnk_00;
+            damage->mDistance *= level->mChargedValue;
         } else {
-            damage->mDistance *= level->mUnk_06;
+            damage->mDistance *= level->mValue;
         }
         if (defender->GetAppearance().mSize == 1) {
             damage->mDistance *= 12;
@@ -914,16 +913,16 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
     amount           = amount * factor / 100;
     int intelligence = stats->GetInt();
     amount -= intelligence + stats->GetVit() / 2;
-    amount = GetElementRate(database->GetSkill(skill)->vfunc_18(), attacker, &defender->mStats, info.mUnitId, equipped) *
+    amount = GetElementRate(database->GetSkill(skill)->GetElement(), attacker, &defender->mStats, info.mUnitId, equipped) *
              amount / 100;
     amount    = EquipmentRate(attacker, defender, &damage->mHpChange, &damage->mSpChange, false, true) * amount / 100;
     int scale = 100;
     if (index != 0xff) {
-        scale = GetSkillObject(skills, index)->mUnk_25E;
+        scale = GetSkillObject(skills, index)->mPower;
     }
     amount = amount * scale / 100;
     if (skill == 28 && defender->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
-        amount += database->GetSkill(skill)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_08 * amount / 100;
+        amount += database->GetSkill(skill)->GetLevel(GetSkillObject(skills, index)->mLevel)->mValue2 * amount / 100;
     }
     int rate = GetDamageRate(attacker, defender, amount, true, index);
     if (!rate) {
@@ -1071,11 +1070,11 @@ int cCharacterManager::GetElementRate(int element, cCharacter *attacker, Charact
         AdjustElementRates(&rates, unit);
     }
     int rate = params->GetElementRate(element, rates);
-    rate += SkillManager::GetInstance()->func_0209a0c4(element);
+    rate += SkillManager::GetInstance()->GetElementBonus(element);
     if (element == 3 || element == 0) {
         int level = abilities->GetSkillLevel(119);
         if (level != 0xff) {
-            rate -= cSkillDatabase::GetInstance()->GetSkill(119)->GetLevel(level - 1)->mUnk_06;
+            rate -= cSkillDatabase::GetInstance()->GetSkill(119)->GetLevel(level - 1)->mValue;
         }
     }
     if (source >= 0 && source <= 18) {
@@ -1106,26 +1105,26 @@ int cCharacterManager::GetWeaponBonus(u8 source) {
         case ITEM_1H_SWORD: {
             int level = abilities->GetSkillLevel(0);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(0)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(0)->GetLevel(level - 1)->mValue;
             }
         }
             {
                 int level = abilities->GetSkillLevel(152);
                 if (level != 0xff) {
-                    bonus = cSkillDatabase::GetInstance()->GetSkill(152)->GetLevel(level - 1)->mUnk_06;
+                    bonus = cSkillDatabase::GetInstance()->GetSkill(152)->GetLevel(level - 1)->mValue;
                 }
             }
             break;
         case ITEM_2H_SWORD: {
             int level = abilities->GetSkillLevel(1);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(1)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(1)->GetLevel(level - 1)->mValue;
             }
         }
             {
                 int level = abilities->GetSkillLevel(153);
                 if (level != 0xff) {
-                    bonus = cSkillDatabase::GetInstance()->GetSkill(153)->GetLevel(level - 1)->mUnk_06;
+                    bonus = cSkillDatabase::GetInstance()->GetSkill(153)->GetLevel(level - 1)->mValue;
                 }
             }
             break;
@@ -1133,32 +1132,32 @@ int cCharacterManager::GetWeaponBonus(u8 source) {
         case ITEM_2H_SPEAR: {
             int level = abilities->GetSkillLevel(8);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(8)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(8)->GetLevel(level - 1)->mValue;
             }
         } break;
         case ITEM_CLUB: {
             int level = abilities->GetSkillLevel(76);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(76)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(76)->GetLevel(level - 1)->mValue;
             }
         } break;
         case ITEM_KATAR: {
             int level = abilities->GetSkillLevel(99);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(99)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(99)->GetLevel(level - 1)->mValue;
             }
         } break;
         case ITEM_TYPE_COUNT: {
             int level = abilities->GetSkillLevel(128);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(128)->GetLevel(level - 1)->mUnk_08;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(128)->GetLevel(level - 1)->mValue2;
             }
         } break;
         case ITEM_1H_AX:
         case ITEM_2H_AX: {
             int level = abilities->GetSkillLevel(154);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(154)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(154)->GetLevel(level - 1)->mValue;
             }
         } break;
     }
@@ -1178,14 +1177,14 @@ int cCharacterManager::GetAttackBonus(u8 source, u8 target) {
         case 4: {
             int level = abilities->GetSkillLevel(49);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(49)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(49)->GetLevel(level - 1)->mValue;
             }
         } break;
         case 0:
         case 6: {
             int level = abilities->GetSkillLevel(66);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(66)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(66)->GetLevel(level - 1)->mValue;
             }
         } break;
     }
@@ -1205,7 +1204,7 @@ int cCharacterManager::GetDefenseBonus(u8 source, u8 target) {
         case 6: {
             int level = abilities->GetSkillLevel(65);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(65)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(65)->GetLevel(level - 1)->mValue;
             }
         } break;
     }
@@ -1230,7 +1229,7 @@ bool cCharacterManager::RollSkillCondition(s32 skill, u8 level, cCharacter *targ
     if (skill == 3) {
         int rank = abilities->GetSkillLevel(6);
         if (rank != 0xff) {
-            chance = cSkillDatabase::GetInstance()->GetSkill(6)->GetLevel(rank - 1)->mUnk_06;
+            chance = cSkillDatabase::GetInstance()->GetSkill(6)->GetLevel(rank - 1)->mValue;
         }
     }
     if (!chance) {
@@ -1551,7 +1550,7 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
             if (index != 0xff) {
                 int skill        = SkillManager::GetInstance()->mSkills[index].mSkillId;
                 cSkillData *data = cSkillDatabase::GetInstance()->mSkills;
-                if (data[skill].vfunc_18() == 2) {
+                if (data[skill].GetElement() == 2) {
                     valid = true;
                 }
                 if (data[skill].GetExecutionType() == 34) {
@@ -1577,7 +1576,7 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
         }
         int skill        = SkillManager::GetInstance()->mSkills[index].mSkillId;
         cSkillData *data = cSkillDatabase::GetInstance()->mSkills;
-        if (data[skill].vfunc_18() != 2 && data[skill].GetExecutionType() != 34) {
+        if (data[skill].GetElement() != 2 && data[skill].GetExecutionType() != 34) {
             rate = 0;
         }
     }
@@ -1993,7 +1992,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             }
         } else if (!game->mMultiplayerMode && defender->mId == 0) {
             static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_021559b8();
-            SkillManager::GetInstance()->func_020998b4();
+            SkillManager::GetInstance()->StopAll();
             EffectManager::GetInstance()->RemoveSkillEffects();
             AttackManager::GetInstance()->Clear();
             EffectManager::GetInstance()->RemoveTransientEffects();
@@ -2067,7 +2066,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                         if (!GetGameData()->mMultiplayerMode) {
                             CAdvManager::GetInstance()->mScript->Start(character->mScriptFile);
                         }
-                        SkillManager::GetInstance()->func_020998b4();
+                        SkillManager::GetInstance()->StopAll();
                         EffectManager::GetInstance()->RemoveSkillEffects();
                         AttackManager::GetInstance()->Clear();
                     }
@@ -2093,7 +2092,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                 CAdvManager::GetInstance()->mScript->Start(character->mScriptFile);
                 character->mStats.mSettings.mBits.mUnk_01 = 1;
                 EffectManager::GetInstance()->RemoveTransientEffects();
-                SkillManager::GetInstance()->func_020998b4();
+                SkillManager::GetInstance()->StopAll();
                 EffectManager::GetInstance()->RemoveSkillEffects();
                 AttackManager::GetInstance()->Clear();
             }
@@ -2168,15 +2167,15 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
             int sp    = stats->mBase.mInt / 5 + 1 + stats->mBase.mMaxSp / 100;
             int level = character->mAbilities.GetSkillLevel(20);
             if (level != 0xff) {
-                sp += database->GetSkill(20)->GetLevel(level - 1)->mUnk_06;
+                sp += database->GetSkill(20)->GetLevel(level - 1)->mValue;
             }
             level = character->mAbilities.GetSkillLevel(77);
             if (level != 0xff) {
-                sp += database->GetSkill(77)->GetLevel(level - 1)->mUnk_06;
+                sp += database->GetSkill(77)->GetLevel(level - 1)->mValue;
             }
             level = character->mAbilities.GetSkillLevel(167);
             if (level != 0xff) {
-                sp += database->GetSkill(167)->GetLevel(level - 1)->mUnk_06;
+                sp += database->GetSkill(167)->GetLevel(level - 1)->mValue;
             }
             int unit  = character->GetAppearance().mUnitId;
             int bonus = Inventory::GetInstance()->GetEquipmentBonus(unit, 49, false);
@@ -2196,11 +2195,11 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
         recover   = false;
         int level = character->mAbilities.GetSkillLevel(2);
         if (level != 0xff) {
-            hp = database->GetSkill(2)->GetLevel(level - 1)->mUnk_06;
+            hp = database->GetSkill(2)->GetLevel(level - 1)->mValue;
             if (character->mEventMoveState == 1) {
                 level = character->mAbilities.GetSkillLevel(7);
                 if (level != 0xff) {
-                    hp          = database->GetSkill(7)->GetLevel(level - 1)->mUnk_06 * hp / 100;
+                    hp          = database->GetSkill(7)->GetLevel(level - 1)->mValue * hp / 100;
                     bool moving = character->mRegenMoving ? true : false;
                     if (moving == false) {
                         character->mHpRegenTime = 0;
@@ -2768,20 +2767,20 @@ void cCharacterManager::GiveExp(CharacterStats *enemy) {
             if (enemy->mSettings.mCelestialType == 2) {
                 int level = abilities->GetSkillLevel(148);
                 if (level != 0xff) {
-                    bonus = cSkillDatabase::GetInstance()->GetSkill(148)->GetLevel(level - 1)->mUnk_06;
+                    bonus = cSkillDatabase::GetInstance()->GetSkill(148)->GetLevel(level - 1)->mValue;
                 }
             }
         } else if (!kind) {
             if (!enemy->mSettings.mCelestialType) {
                 int level = abilities->GetSkillLevel(146);
                 if (level != 0xff) {
-                    bonus = cSkillDatabase::GetInstance()->GetSkill(146)->GetLevel(level - 1)->mUnk_06;
+                    bonus = cSkillDatabase::GetInstance()->GetSkill(146)->GetLevel(level - 1)->mValue;
                 }
             }
         } else if (enemy->mSettings.mCelestialType == 1) {
             int level = abilities->GetSkillLevel(147);
             if (level != 0xff) {
-                bonus = cSkillDatabase::GetInstance()->GetSkill(147)->GetLevel(level - 1)->mUnk_06;
+                bonus = cSkillDatabase::GetInstance()->GetSkill(147)->GetLevel(level - 1)->mValue;
             }
         }
         bool baseUp = stats->AddBaseExp((100u + bonus) * enemy->mBase.mBaseExp / 100);
@@ -2888,7 +2887,7 @@ fx32 cCharacterManager::GetAttackRange(s32 type, s32 person, cChrAbility *abilit
             u32 level = abilities->GetSkillLevel(43);
             if (level != 0xff) {
                 range +=
-                    FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(static_cast<int>(level - 1))->mUnk_08);
+                    FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(static_cast<int>(level - 1))->mValue2);
             }
             break;
         }
@@ -3180,7 +3179,7 @@ void cCharacterManager::RaiseSkill(s32 job, cChrAbility *abilities, s32 person) 
             }
             if (cSkillDatabase::GetInstance()->GetSkill(id)->GetMaxLevel() > candidates[count].mLevel) {
                 candidates[count].mWeight =
-                    candidates[count].mLevel + cSkillDatabase::GetInstance()->GetSkill(id)->vfunc_3C(column);
+                    candidates[count].mLevel + cSkillDatabase::GetInstance()->GetSkill(id)->GetWeight(column);
                 candidates[count].mIndex = i;
                 total += candidates[count].mWeight;
                 ++count;

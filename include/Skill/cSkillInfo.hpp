@@ -34,6 +34,6 @@ public:
 
     void Init();
     void Load(s32 job);
-    void func_020a3e18();
+    void Free();
     s32 CheckRequirements(s32 skillId, cChrAbility *abilities, s32 job);
 };

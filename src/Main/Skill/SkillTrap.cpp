@@ -117,7 +117,7 @@ void SkillTrap::Trigger() {
     if (attack) {
         attack->mSource     = caster->mId;
         attack->mSkillIndex = mSkill->mIndex;
-        attack->SetRadiusScale((data->vfunc_30() << 12) / 100);
+        attack->SetRadiusScale((data->GetRadiusScale() << 12) / 100);
         attack->mDelay = data->GetAttackDelay() << 12;
     }
     mSkill->mPauseTimer = 0;

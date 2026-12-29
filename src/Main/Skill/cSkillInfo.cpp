@@ -16,7 +16,7 @@ cSkillInfo::cSkillInfo() {
 }
 
 cSkillInfo::~cSkillInfo() {
-    func_020a3e18();
+    Free();
 }
 
 cSkillInfo *cSkillInfo::GetInstance() {
@@ -55,7 +55,7 @@ void cSkillInfo::Init() {
 }
 
 void cSkillInfo::Load(s32 job) {
-    func_020a3e18();
+    Free();
     const char *files[] = {
         "nov",     "swo_kni", "mag_wiz", "arc_hun", "aco_pri", "thi_asa", "mer_bls", "tko_kwo", "swo_kni",
         "mag_wiz", "arc_hun", "aco_pri", "thi_asa", "mer_bls", "tko_kwo", "sha",     "dar",
@@ -91,7 +91,7 @@ void cSkillInfo::Load(s32 job) {
     script.Close();
 }
 
-void cSkillInfo::func_020a3e18() {}
+void cSkillInfo::Free() {}
 
 s32 cSkillInfo::CheckRequirements(s32 skillId, cChrAbility *abilities, s32 job) {
     s32 index = gJobData.GetSkillIndex(job, skillId);

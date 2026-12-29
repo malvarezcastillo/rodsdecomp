@@ -48,7 +48,7 @@ void SkillEffect::Update() {
     if (mAttackId != 0xff) {
         AttackManager *manager = AttackManager::GetInstance();
         cAttack *attack        = manager->GetAttack(mAttackId);
-        if (!attack || attack->mUnk_1A_2) {
+        if (!attack || attack->mRemove) {
             Stop();
             return;
         }

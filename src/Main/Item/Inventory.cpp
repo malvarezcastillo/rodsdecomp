@@ -1220,7 +1220,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     s32 level = character->mAbilities.GetSkillLevel(2);
                     u32 bonus = 0;
                     if (level != 255) {
-                        bonus = cSkillDatabase::GetInstance()->GetSkill(2)->GetLevel(level - 1)->mUnk_08;
+                        bonus = cSkillDatabase::GetInstance()->GetSkill(2)->GetLevel(level - 1)->mValue2;
                     }
                     u16 amount = RecoveryAmount(rate, id);
                     amount += amount * (u32) character->mStats.GetVit() * 2 / 100;

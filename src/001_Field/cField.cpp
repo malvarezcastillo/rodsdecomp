@@ -140,7 +140,7 @@ cField::~cField() {
     s32 mode = GetGameData()->mMode;
     if (mode != 6 && mode != 9 && mode != 10 && mode != 11 && mode != 8) {
         cMap::GetInstance()->Unload(true);
-        SkillManager::GetInstance()->func_020998b4();
+        SkillManager::GetInstance()->StopAll();
         EffectManager::GetInstance()->RemoveAllEffects();
         data_020ddb08->StorePartyMember(0);
         data_020ddb08->StorePartyMember(1);
@@ -867,7 +867,7 @@ void cField::ChangeMap() {
     if (MenuManager::GetInstance()->mUnk_EA8 != -1) {
         MenuManager::GetInstance()->func_020617c8(1);
     }
-    SkillManager::GetInstance()->func_020998b4();
+    SkillManager::GetInstance()->StopAll();
     AttackManager::GetInstance()->Clear();
     EffectManager::GetInstance()->RemoveTransientEffects();
     characters->DeleteNpcs();

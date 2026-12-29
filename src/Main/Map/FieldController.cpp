@@ -1445,7 +1445,7 @@ void FieldController::CheckAreas() {
                     mIgnoreMoves = true;
                 }
                 CAdvManager::GetInstance()->mScript->Start(area.mScript);
-                SkillManager::GetInstance()->func_020998b4();
+                SkillManager::GetInstance()->StopAll();
                 EffectManager::GetInstance()->RemoveSkillEffects();
                 AttackManager::GetInstance()->Clear();
                 break;

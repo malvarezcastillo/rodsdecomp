@@ -1607,7 +1607,7 @@ namespace ItemShopSell {
             if (character) {
                 s32 level = character->mAbilities.GetSkillLevel(110);
                 if (level != 0xFF) {
-                    s32 bonus = cSkillDatabase::GetInstance()->GetSkill(110)->GetLevel(level - 1)->mUnk_06;
+                    s32 bonus = cSkillDatabase::GetInstance()->GetSkill(110)->GetLevel(level - 1)->mValue;
                     price     = price * (100 + bonus) / 100;
                 }
             }

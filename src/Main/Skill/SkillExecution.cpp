@@ -51,7 +51,7 @@ void SkillExecution::Execute() {
     cAction *caster         = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     caster->mSkillId        = 255;
     caster->mEventMoveState = 0;
-    if (mSkill->mTarget != -1 && mSkill->func_02098720()) {
+    if (mSkill->mTarget != -1 && mSkill->IsTargetedMagic()) {
         cAction *target = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
         u32 unit        = target->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
@@ -74,13 +74,13 @@ void SkillExecution::Execute() {
             Heal();
             break;
         case 1:
-            func_0209dde0();
+            Revive();
             break;
         case 2:
-            func_0209df4c();
+            CureConditions();
             break;
         case 3:
-            func_0209e018();
+            CastSanctuary();
             break;
         case 4:
             RestoreHp();
@@ -89,97 +89,97 @@ void SkillExecution::Execute() {
             RestoreSp();
             break;
         case 6:
-            func_0209e314();
+            ApplyCondition();
             break;
         case 7:
-            func_0209e574();
+            ApplyAreaCondition();
             break;
         case 8:
-            func_0209e748();
+            EnchantWeapon();
             break;
         case 9:
-            func_0209e908();
+            CastBolts();
             break;
         case 10:
-            func_0209ea9c();
+            CreateWall();
             break;
         case 11:
-            func_0209ecd4();
+            StrikePositions();
             break;
         case 12:
-            func_0209ef80();
+            StrikeLine();
             break;
         case 13:
-            func_0209f138();
+            CastHeavensDrive();
             break;
         case 14:
-            func_0209f2c0();
+            CastAreaMagic();
             break;
         case 15:
-            func_0209f4d8();
+            ShootMagic();
             break;
         case 16:
-            func_0209f7bc();
+            CastFirePillar();
             break;
         case 17:
-            func_0209f8d4();
+            CastMagnusExorcismus();
             break;
         case 18:
-            func_0209fa54();
+            StrikeTarget();
             break;
         case 19:
-            func_0209fb50();
+            Attack();
             break;
         case 20:
-            func_0209fda8();
+            AttackRepeatedly();
             break;
         case 21:
-            func_0209ff34();
+            AttackArea();
             break;
         case 22:
-            func_020a01e0();
+            Shoot();
             break;
         case 23:
-            func_020a046c();
+            AttackWithKnockBack();
             break;
         case 24:
-            func_020a0568();
+            ChargeAttack();
             break;
         case 25:
-            func_020a076c();
+            CastBlitzBeat();
             break;
         case 26:
-            func_020a0808();
+            CastFalconArrow();
             break;
         case 27:
-            func_020a0a08();
+            SetDamageTrap();
             break;
         case 28:
-            func_020a0aa8();
+            SetConditionTrap();
             break;
         case 29:
-            func_020a0b48();
+            RemoveTrap();
             break;
         case 30:
-            func_020a0bb8();
+            SpringTrap();
             break;
         case 31:
-            func_020a0c78();
+            ShowMonsterProperty();
             break;
         case 32:
             StealItem();
             break;
         case 33:
-            func_020a0e4c();
+            Teleport();
             break;
         case 34:
-            func_020a0f28();
+            RevealHidden();
             break;
         case 35:
-            func_020a1118();
+            CreateProtection();
             break;
         case 36:
-            func_020a1274();
+            RaiseElementRate();
             break;
     }
     cSkillData::Level *level;
@@ -202,7 +202,7 @@ void SkillExecution::Execute() {
     }
     MenuManager::GetInstance()->mSubMenu->mRedraw = true;
     CAdvScript *script                            = CAdvManager::GetInstance()->mScript;
-    if (!script->IsRunning() && !FadeManager::GetInstance()->mFading && data->vfunc_14() != 9) {
+    if (!script->IsRunning() && !FadeManager::GetInstance()->mFading && data->GetCategory() != 9) {
         if (caster->GetAppearance().mKind == 1 && data->GetSoundId() == 0xffff) {
             cEnemyData::GetInstance()->PlaySound(0, (u8) caster->GetAppearance().mJob);
         } else if (data->GetSoundId()) {
@@ -212,11 +212,11 @@ void SkillExecution::Execute() {
         }
     }
     if (mSkill->mCharge == 2) {
-        mSkill->mUnk_25E       = level->mUnk_02;
-        mSkill->mConditionRate = level->mUnk_08;
+        mSkill->mPower         = level->mChargedPower;
+        mSkill->mConditionRate = level->mValue2;
     } else {
-        mSkill->mUnk_25E       = level->mUnk_04;
-        mSkill->mConditionRate = level->mUnk_12;
+        mSkill->mPower         = level->mPower;
+        mSkill->mConditionRate = level->mConditionRate;
     }
     u32 unit               = caster->GetAppearance().mUnitId;
     cChrAbility *abilities = &caster->mAbilities;
@@ -258,7 +258,7 @@ void SkillExecution::Heal() {
         }
         characters->SendEvent(mCaster, mSkill->mTarget, 0, 0, amount / 2, 0, 0, 0, 0, 0, 0);
     } else {
-        u16 effect = data->GetTargetEffect() + level->mUnk_06;
+        u16 effect = data->GetTargetEffect() + level->mValue;
         AttachEffect(effect, target->GetId());
         target->mStats.AddHp(amount);
         target->AddDamageNumber((u16) amount, 2, 0);
@@ -275,7 +275,7 @@ void SkillExecution::Heal() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209dde0() {
+void SkillExecution::Revive() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -292,17 +292,17 @@ void SkillExecution::func_0209dde0() {
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             amount = 0;
         } else {
-            amount = level->mUnk_04 + (caster->mStats.GetBaseLevel() + caster->mStats.GetInt());
+            amount = level->mPower + (caster->mStats.GetBaseLevel() + caster->mStats.GetInt());
         }
         data_020ddb08->SendEvent(mCaster, mSkill->mTarget, 0, 0, amount, 0, 0, 0, 0, 0, 0);
     } else {
         AttachEffect(data->GetTargetEffect(), target->GetId());
-        target->Revive(level->mUnk_06 * target->mStats.GetMaxHp() / 100, true);
+        target->Revive(level->mValue * target->mStats.GetMaxHp() / 100, true);
     }
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209df4c() {
+void SkillExecution::CureConditions() {
     s16 id                 = mSkillId;
     cSkillData *data       = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *target        = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
@@ -324,7 +324,7 @@ void SkillExecution::func_0209df4c() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209e018() {
+void SkillExecution::CastSanctuary() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -337,7 +337,7 @@ void SkillExecution::func_0209e018() {
     cVecFx32 pos;
     pos = mSkill->mPositions[0];
     CreateEffect(data->GetInitialEffect(), pos, FX32_ONE, FX32_CONST(0.5));
-    fx32 radius = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     fx32 scale  = FX_Div(mSkill->mRadius, FX32_CONST(0.4));
     fx32 size   = FX_MulInline(radius, scale);
     u8 effect   = CreateEffect(data->GetTargetEffect(), pos, scale, FX32_CONST(0.1));
@@ -361,7 +361,7 @@ void SkillExecution::RestoreHp() {
     cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     AttachEffect(data->GetTargetEffect(), target->GetId());
-    s16 amount = level->mUnk_06;
+    s16 amount = level->mValue;
     target->mStats.AddHp(amount);
     target->AddDamageNumber((u16) amount, 2, 0);
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
@@ -378,9 +378,9 @@ void SkillExecution::RestoreSp() {
     s16 amount;
     if (mSkillId == 169) {
         amount = caster->mStats.GetInt() * (mLevel + 1) / 2;
-        effect += level->mUnk_06;
+        effect += level->mValue;
     } else {
-        amount = level->mUnk_06;
+        amount = level->mValue;
     }
     AttachEffect(effect, target->GetId());
     target->mStats.AddSp(amount);
@@ -388,7 +388,7 @@ void SkillExecution::RestoreSp() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209e314() {
+void SkillExecution::ApplyCondition() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -429,10 +429,10 @@ void SkillExecution::func_0209e314() {
     }
     if (mSkillId == 68 && (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == 0)) {
         if (!(stats->mSettings.mEnemyFlags & 0x10)) {
-            conditions->Add(22, level->mConditionDuration << FX32_SHIFT, level->mUnk_06, level->mUnk_08);
+            conditions->Add(22, level->mConditionDuration << FX32_SHIFT, level->mValue, level->mValue2);
         }
     } else {
-        conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, level->mUnk_06, level->mUnk_08);
+        conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, level->mValue, level->mValue2);
     }
     if (mSkillId == 5) {
         for (s32 i = 3; i < 13; ++i) {
@@ -440,14 +440,14 @@ void SkillExecution::func_0209e314() {
             if (enemy && enemy->GetThreatTarget() != -1 &&
                 VEC_Distance(&caster->GetPosition(), &enemy->GetPosition()) <= enemy->mAggroRange / 256) {
                 fx32 threat = enemy->mThreat[(u8) mCaster];
-                enemy->SetThreat(mCaster, threat * level->mUnk_04 / 100);
+                enemy->SetThreat(mCaster, threat * level->mPower / 100);
             }
         }
     }
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209e574() {
+void SkillExecution::ApplyAreaCondition() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     PlayMotion(mCaster);
@@ -461,7 +461,7 @@ void SkillExecution::func_0209e574() {
     if (data->GetInitialEffect()) {
         CreateEffect(data->GetInitialEffect(), pos, FX32_ONE, FX32_CONST(0.5));
     }
-    fx32 radius = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     if (data->GetTargetEffect()) {
         fx32 scale = FX32_ONE;
         if (data->GetTargetType() == 15) {
@@ -483,20 +483,20 @@ void SkillExecution::func_0209e574() {
     mSkill->mDuration = ((u16) (time + data->GetAttackDelay() + data->GetAttackInterval())) << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209e748() {
+void SkillExecution::EnchantWeapon() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     u8 slot                  = mSkill->mTarget;
     cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
     PlayMotion(mCaster);
-    u8 type = data->vfunc_18();
+    u8 type = data->GetElement();
     if (mSkillId == 79 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         AttachEffect(data->GetHitEffect(), slot);
         if (data_020ddb30->mGimmick == 9 && slot >= 3) {
             return;
         }
-        data_020ddb08->SendEvent(mCaster, slot, 0, 0, (s16) level->mUnk_04, 0, 0, 0, 0, 0, 0);
+        data_020ddb08->SendEvent(mCaster, slot, 0, 0, (s16) level->mPower, 0, 0, 0, 0, 0, 0);
     } else {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
@@ -533,12 +533,12 @@ void SkillExecution::func_0209e748() {
                 mSkill->mEffectIds[0] = index;
             }
         }
-        target->mStats.mConditions.Add(45, level->mConditionDuration << FX32_SHIFT, type, level->mUnk_12);
+        target->mStats.mConditions.Add(45, level->mConditionDuration << FX32_SHIFT, type, level->mConditionRate);
     }
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209e908() {
+void SkillExecution::CastBolts() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -553,9 +553,9 @@ void SkillExecution::func_0209e908() {
     fx32 delay;
     u16 count;
     if (mSkill->mCharge == 2) {
-        count = level->mUnk_00;
+        count = level->mChargedValue;
     } else {
-        count = level->mUnk_16;
+        count = level->mHitCount;
     }
     EffectManager *effects = EffectManager::GetInstance();
     pos                    = mSkill->mPositions[0];
@@ -581,7 +581,7 @@ void SkillExecution::func_0209e908() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209ea9c() {
+void SkillExecution::CreateWall() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -639,7 +639,7 @@ void SkillExecution::func_0209ea9c() {
     mSkill->mDuration = ((u16) (level->mDuration + data->GetAttackInterval())) << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209ecd4() {
+void SkillExecution::StrikePositions() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     u8 index;
@@ -659,7 +659,7 @@ void SkillExecution::func_0209ecd4() {
         effect.mUnk_10 = FX32_CONST(0.1);
     }
     cVecFx32 pos;
-    fx32 radius              = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius              = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     EffectManager *effects   = EffectManager::GetInstance();
     for (s32 i = 0; i < mSkill->mPointCount; ++i) {
@@ -710,7 +710,7 @@ void SkillExecution::func_0209ecd4() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209ef80() {
+void SkillExecution::StrikeLine() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -730,9 +730,9 @@ void SkillExecution::func_0209ef80() {
     fx32 delay;
     u16 count;
     if (mSkill->mCharge == 2) {
-        count = level->mUnk_00;
+        count = level->mChargedValue;
     } else {
-        count = level->mUnk_06;
+        count = level->mValue;
     }
     for (u16 i = 0; i < count; ++i) {
         fx32 delay = (data->GetAttackDelay() + i * interval) << FX32_SHIFT;
@@ -758,22 +758,22 @@ void SkillExecution::func_0209ef80() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209f138() {
+void SkillExecution::CastHeavensDrive() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     PlayMotion(mCaster);
     cVecFx32 pos = mSkill->mPositions[0];
-    fx32 radius  = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius  = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     u8 idEffect  = data->GetTargetEffect();
     fx32 scale;
     if (mSkill->mCharge == 2) {
-        fx32 factor = (level->mUnk_00 << FX32_SHIFT) / 100;
+        fx32 factor = (level->mChargedValue << FX32_SHIFT) / 100;
         radius      = FX_MulInline(radius, factor);
         ++idEffect;
         scale = FX_Div(factor, FX32_CONST(1.5));
     } else {
-        scale  = (level->mUnk_06 << FX32_SHIFT) / 100;
+        scale  = (level->mValue << FX32_SHIFT) / 100;
         radius = FX_MulInline(radius, scale);
     }
     u8 index = CreateEffect(idEffect, pos, scale, FX32_CONST(0.5));
@@ -792,7 +792,7 @@ void SkillExecution::func_0209f138() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209f2c0() {
+void SkillExecution::CastAreaMagic() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -802,13 +802,13 @@ void SkillExecution::func_0209f2c0() {
     if (mSkillId == 186) {
         offset = FX32_CONST(1.2);
     }
-    fx32 radius = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     fx32 scale;
     if (data->GetTargetType() != 15) {
         if (mSkill->mCharge == 2) {
-            scale = (level->mUnk_00 << FX32_SHIFT) / 100;
+            scale = (level->mChargedValue << FX32_SHIFT) / 100;
         } else {
-            scale = (level->mUnk_06 << FX32_SHIFT) / 100;
+            scale = (level->mValue << FX32_SHIFT) / 100;
         }
         radius = FX_MulInline(radius, scale);
     } else {
@@ -831,7 +831,7 @@ void SkillExecution::func_0209f2c0() {
         cAttack *attack          = CreateAttack(params, pos, 0, mCaster, data->GetAttackDelay() << FX32_SHIFT);
         if (attack) {
             attack->SetRadiusScale(radius);
-            attack->mExtraLifetime = data->vfunc_38() << FX32_SHIFT;
+            attack->mExtraLifetime = data->GetExtraLifetime() << FX32_SHIFT;
         }
     }
     if (mSkillId == 34) {
@@ -844,7 +844,7 @@ void SkillExecution::func_0209f2c0() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209f4d8() {
+void SkillExecution::ShootMagic() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -866,11 +866,11 @@ void SkillExecution::func_0209f4d8() {
     RotateY(velocity, params->mVelocity.x, params->mVelocity.y, params->mVelocity.z, caster->mDirection);
     fx32 time;
     if (mSkill->mCharge == 2) {
-        time = (params->mLifetime * level->mUnk_00 / 100 - params->mLifetime) << FX32_SHIFT;
+        time = (params->mLifetime * level->mChargedValue / 100 - params->mLifetime) << FX32_SHIFT;
     } else {
-        time = (params->mLifetime * level->mUnk_06 / 100 - params->mLifetime) << FX32_SHIFT;
+        time = (params->mLifetime * level->mValue / 100 - params->mLifetime) << FX32_SHIFT;
     }
-    for (u8 i = 0; i < level->mUnk_16; i++) {
+    for (u8 i = 0; i < level->mHitCount; i++) {
         u16 delay = (data->GetAttackDelay() + i * data->GetAttackInterval());
         if (job != 84 && job != 85) {
             pos = caster->GetPosition();
@@ -922,7 +922,7 @@ void SkillExecution::func_0209f4d8() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209f7bc() {
+void SkillExecution::CastFirePillar() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -940,9 +940,9 @@ void SkillExecution::func_0209f7bc() {
         mSkill->AddEffect(index);
         const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
         if (mSkill->mCharge == 2) {
-            time = level->mUnk_00;
+            time = level->mChargedValue;
         } else {
-            time = level->mUnk_06;
+            time = level->mValue;
         }
         cAttack *attack = CreateAttack(params, pos, 0, mCaster, 0);
         if (attack) {
@@ -952,7 +952,7 @@ void SkillExecution::func_0209f7bc() {
     mSkill->mDuration = ((u16) (time + level->mDuration)) << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209f8d4() {
+void SkillExecution::CastMagnusExorcismus() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -960,9 +960,9 @@ void SkillExecution::func_0209f8d4() {
     cVecFx32 pos = mSkill->mPositions[0];
     fx32 scale;
     if (mSkill->mCharge == 2) {
-        scale = (level->mUnk_00 << FX32_SHIFT) / 100;
+        scale = (level->mChargedValue << FX32_SHIFT) / 100;
     } else {
-        scale = (level->mUnk_06 << FX32_SHIFT) / 100;
+        scale = (level->mValue << FX32_SHIFT) / 100;
     }
     CreateEffect(data->GetTargetEffect(), pos, FX32_ONE, FX32_CONST(0.5));
     cVecFx32 velocity(0, 0, 0);
@@ -987,7 +987,7 @@ void SkillExecution::func_0209f8d4() {
     mSkill->mDuration = ((u16) (level->mDuration + data->GetAttackDelay())) << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209fa54() {
+void SkillExecution::StrikeTarget() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
@@ -1008,7 +1008,7 @@ void SkillExecution::func_0209fa54() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209fb50() {
+void SkillExecution::Attack() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
@@ -1049,10 +1049,10 @@ void SkillExecution::func_0209fb50() {
                 goto finish;
             }
         }
-        cost         = data->GetLevel(mLevel)->mUnk_06;
+        cost         = data->GetLevel(mLevel)->mValue;
         s32 discount = caster->mAbilities.GetSkillLevel(124);
         if (discount != 0xff) {
-            u16 rate = cSkillDatabase::GetInstance()->GetSkill(124)->GetLevel(discount - 1)->mUnk_06;
+            u16 rate = cSkillDatabase::GetInstance()->GetSkill(124)->GetLevel(discount - 1)->mValue;
             cost     = cost * (100 - rate) / 100;
         }
         Inventory::GetInstance()->SubtractMoney(cost);
@@ -1061,7 +1061,7 @@ finish:
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209fda8() {
+void SkillExecution::AttackRepeatedly() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
@@ -1077,7 +1077,7 @@ void SkillExecution::func_0209fda8() {
             instance->mSkillId = mSkillId;
         }
     }
-    mSkill->mUnk_269 = 1;
+    mSkill->mFastMotion = 1;
     if (count >= 0) {
         caster->mMotionCount = count;
     }
@@ -1089,7 +1089,7 @@ void SkillExecution::func_0209fda8() {
     mSkill->mDuration = (u16) (data->GetAttackDelay() + count * data->GetAttackInterval()) << FX32_SHIFT;
 }
 
-void SkillExecution::func_0209ff34() {
+void SkillExecution::AttackArea() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -1101,7 +1101,7 @@ void SkillExecution::func_0209ff34() {
         caster->mUnk_3AC = 0;
         caster->PlayMotion(12, FX32_ONE);
         caster->mMotionCount = 1;
-        mSkill->mUnk_264     = 4;
+        mSkill->mMotion      = 4;
     } else {
         PlayMotion(mCaster);
     }
@@ -1124,9 +1124,9 @@ void SkillExecution::func_0209ff34() {
     fx32 scale;
     if (data->GetTargetType() != 15) {
         if (mSkill->mCharge == 2) {
-            scale = (level->mUnk_00 << FX32_SHIFT) / 100;
+            scale = (level->mChargedValue << FX32_SHIFT) / 100;
         } else {
-            scale = (level->mUnk_06 << FX32_SHIFT) / 100;
+            scale = (level->mValue << FX32_SHIFT) / 100;
         }
     } else {
         fx32 unit = FX32_CONST(0.5);
@@ -1136,8 +1136,8 @@ void SkillExecution::func_0209ff34() {
         scale = FX_Div(mSkill->mRadius, unit);
     }
     fx32 size = scale;
-    if (data->vfunc_30() != 100) {
-        size = FX_MulInline(scale, (data->vfunc_30() << FX32_SHIFT) / 100);
+    if (data->GetRadiusScale() != 100) {
+        size = FX_MulInline(scale, (data->GetRadiusScale() << FX32_SHIFT) / 100);
     }
     pos = mSkill->mPositions[0];
     if (data->GetTargetEffect()) {
@@ -1158,7 +1158,7 @@ void SkillExecution::func_0209ff34() {
     cAttack *attack          = CreateAttack(params, pos, 0, mCaster, data->GetAttackDelay() << FX32_SHIFT);
     if (attack) {
         attack->SetRadiusScale(size);
-        attack->mExtraLifetime = data->vfunc_38() << FX32_SHIFT;
+        attack->mExtraLifetime = data->GetExtraLifetime() << FX32_SHIFT;
     }
     if (mSkillId == 127) {
         SkillManager::GetInstance()->ShakeCamera(FX32_CONST(240), FX32_CONST(0.2), data->GetAttackDelay() << FX32_SHIFT);
@@ -1166,12 +1166,12 @@ void SkillExecution::func_0209ff34() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a01e0() {
+void SkillExecution::Shoot() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    u16 count                = level->mUnk_16;
+    u16 count                = level->mHitCount;
     if (data->GetTargetType() == 2) {
         count = mSkill->mTapCount;
     }
@@ -1204,7 +1204,7 @@ void SkillExecution::func_020a01e0() {
     offset.z = 256;
     RotateY(offset, offset.x, offset.y, offset.z, caster->mDirection);
     pos.Set(caster->GetPosition() + offset);
-    fx32 radius = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     fx32 time   = params->mLifetime << FX32_SHIFT;
     for (u16 i = 0; i < count; ++i) {
         u16 delay         = data->GetAttackDelay() + i * data->GetAttackInterval();
@@ -1228,7 +1228,7 @@ void SkillExecution::func_020a01e0() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a046c() {
+void SkillExecution::AttackWithKnockBack() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
@@ -1246,7 +1246,7 @@ void SkillExecution::func_020a046c() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0568() {
+void SkillExecution::ChargeAttack() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -1254,7 +1254,7 @@ void SkillExecution::func_020a0568() {
     caster->mUnk_3AC         = 0;
     if (mSkillId == 129 || mSkillId == 133) {
         caster->PlayMotion(10, FX32_ONE);
-        mSkill->mUnk_264 = 4;
+        mSkill->mMotion = 4;
     }
     mSkill->mDirection = caster->mDirection;
     if (data->GetInitialEffect()) {
@@ -1275,14 +1275,14 @@ void SkillExecution::func_020a0568() {
             attack->SetRadiusScale(caster->vfunc_34());
             caster->SetFlag(8);
         }
-        attack->mUnk_51 = mCaster;
+        attack->mFollowedCharacter = mCaster;
         cVecFx32 delta(0, 0, 0);
         delta.z = 96;
         fx32 scale;
         if (mSkill->mCharge == 2) {
-            scale = (level->mUnk_00 << FX32_SHIFT) / 100;
+            scale = (level->mChargedValue << FX32_SHIFT) / 100;
         } else {
-            scale = (level->mUnk_06 << FX32_SHIFT) / 100;
+            scale = (level->mValue << FX32_SHIFT) / 100;
         }
         delta.z = FX_MulInline(delta.z, scale);
         RotateY(delta, delta.x, delta.y, delta.z, caster->mDirection);
@@ -1291,18 +1291,18 @@ void SkillExecution::func_020a0568() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a076c() {
+void SkillExecution::CastBlitzBeat() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     fx32 time;
-    func_020a13f8(target->GetPosition(), params->mVelocity.z, &time, true);
+    SendFalcon(target->GetPosition(), params->mVelocity.z, &time, true);
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0808() {
+void SkillExecution::CastFalconArrow() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
@@ -1343,7 +1343,7 @@ void SkillExecution::func_020a0808() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0a08() {
+void SkillExecution::SetDamageTrap() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -1352,12 +1352,12 @@ void SkillExecution::func_020a0a08() {
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
     SkillManager *manager = SkillManager::GetInstance();
-    manager->StartTrap(mSkill, skill->mPositions[0], mSkillId, level->mUnk_06, side);
+    manager->StartTrap(mSkill, skill->mPositions[0], mSkillId, level->mValue, side);
     mSkill->mPauseTimer = 1;
     mSkill->mDuration   = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0aa8() {
+void SkillExecution::SetConditionTrap() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -1366,12 +1366,12 @@ void SkillExecution::func_020a0aa8() {
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
     SkillManager *manager = SkillManager::GetInstance();
-    manager->StartTrap(mSkill, skill->mPositions[0], mSkillId, level->mUnk_06, side);
+    manager->StartTrap(mSkill, skill->mPositions[0], mSkillId, level->mValue, side);
     mSkill->mPauseTimer = 1;
     mSkill->mDuration   = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0b48() {
+void SkillExecution::RemoveTrap() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     PlayMotion(mCaster);
@@ -1383,7 +1383,7 @@ void SkillExecution::func_020a0b48() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0bb8() {
+void SkillExecution::SpringTrap() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     PlayMotion(mCaster);
@@ -1391,7 +1391,7 @@ void SkillExecution::func_020a0bb8() {
     SkillTrap *trap = SkillManager::GetInstance()->FindTrap(pos);
     if (trap) {
         fx32 time;
-        func_020a13f8(pos, 240, &time, false);
+        SendFalcon(pos, 240, &time, false);
         u8 index          = CreateEffect(data->GetHitEffect(), pos, FX32_ONE, FX32_CONST(0.5));
         cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
         if (instance) {
@@ -1403,7 +1403,7 @@ void SkillExecution::func_020a0bb8() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0c78() {
+void SkillExecution::ShowMonsterProperty() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
@@ -1423,7 +1423,7 @@ void SkillExecution::StealItem() {
     cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     AttachEffect(data->GetInitialEffect(), mCaster);
-    u16 chance = level->mUnk_06;
+    u16 chance = level->mValue;
     if (target->mStats.mSettings.mEnemyFlags & 0x10) {
         chance = 0;
     }
@@ -1446,7 +1446,7 @@ void SkillExecution::StealItem() {
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0e4c() {
+void SkillExecution::Teleport() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     data_020ddb30->mFlags->Set(4014);
@@ -1470,7 +1470,7 @@ void SkillExecution::func_020a0e4c() {
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a0f28() {
+void SkillExecution::RevealHidden() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -1482,7 +1482,7 @@ void SkillExecution::func_020a0f28() {
     }
     cVecFx32 pos;
     pos         = mSkill->mPositions[0];
-    fx32 radius = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     fx32 delay  = data->GetAttackDelay() << FX32_SHIFT;
     if (data->GetTargetEffect()) {
         fx32 scale        = FX_Div(mSkill->mRadius, FX32_CONST(0.5));
@@ -1500,7 +1500,7 @@ void SkillExecution::func_020a0f28() {
                 entry->mLifetime = level->mDuration;
             }
         } else {
-            func_020a13f8(pos, 240, &delay, false);
+            SendFalcon(pos, 240, &delay, false);
             if (instance) {
                 instance->vfunc_54(delay);
             }
@@ -1516,7 +1516,7 @@ void SkillExecution::func_020a0f28() {
     mSkill->mDuration = ((u16) (level->mDuration + data->GetAttackDelay() + data->GetAttackInterval())) << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a1118() {
+void SkillExecution::CreateProtection() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
@@ -1528,7 +1528,7 @@ void SkillExecution::func_020a1118() {
     mSkill->AddEffect(CreateEffect(data->GetTargetEffect(), pos, FX32_ONE, FX32_CONST(0.1)));
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     u16 time                 = level->mDuration - params->mLifetime;
-    fx32 radius              = (data->vfunc_30() << FX32_SHIFT) / 100;
+    fx32 radius              = (data->GetRadiusScale() << FX32_SHIFT) / 100;
     cAttack *attack          = CreateAttack(params, pos, 0, mCaster, data->GetAttackDelay() << FX32_SHIFT);
     if (attack) {
         attack->SetRadiusScale(radius);
@@ -1541,13 +1541,13 @@ void SkillExecution::func_020a1118() {
     mSkill->mDuration = ((u16) (level->mDuration + data->GetAttackInterval())) << FX32_SHIFT;
 }
 
-void SkillExecution::func_020a1274() {
+void SkillExecution::RaiseElementRate() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     PlayMotion(mCaster);
     AttachEffect(data->GetInitialEffect(), mCaster);
-    SkillManager::GetInstance()->func_0209a0ac(data->vfunc_18(), level->mUnk_06, level->mUnk_08);
+    SkillManager::GetInstance()->SetElementBonus(data->GetElement(), level->mValue, level->mValue2);
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }
 
@@ -1595,7 +1595,7 @@ cAttack *SkillExecution::CreateAttack(const AttackData *params, const cVecFx32 &
     return attack;
 }
 
-bool SkillExecution::func_020a13f8(const cVecFx32 &position, fx32 speed, fx32 *time, bool attack) {
+bool SkillExecution::SendFalcon(const cVecFx32 &position, fx32 speed, fx32 *time, bool attack) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     EffectParams effect;

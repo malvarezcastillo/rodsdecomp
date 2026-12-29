@@ -471,7 +471,7 @@ void cFieldDetails::DrawIcons() {
                                         mItemPalette.mFirstPalette, 0, 0, 0);
             s32 icon  = 0;
             s32 skill = menu->mSkillId;
-            if (cSkillDatabase::GetInstance()->GetSkill(skill)->vfunc_14() != 11) {
+            if (cSkillDatabase::GetInstance()->GetSkill(skill)->GetCategory() != 11) {
                 icon = this->GetSkillIcon(menu->mSkillId);
                 if (icon == 255) {
                     return;
@@ -969,7 +969,7 @@ void cFieldDetails::DrawSkill() {
     char text[12];
     mSkill.Format(skills->GetSkill(id)->GetName());
     this->DrawMessage(mText, 32, 1, &mSkill, false, 20, 9, 0, 0);
-    if (skills->GetSkill(id)->vfunc_14() == 11) {
+    if (skills->GetSkill(id)->GetCategory() == 11) {
         menu->SetMenuMessage(158);
         this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 44, 45, 0, 0);
         menu->SetMenuMessage(166);
@@ -1018,7 +1018,7 @@ void cFieldDetails::DrawSkill() {
     }
     mSkill.SetMessage(gJobData.GetSkillMessage((u8) id));
     this->DrawMessage(mText, 32, 1, &mSkill, false, 14, 86, 110, 168, 0, 0);
-    if (skills->GetSkill(id)->vfunc_14() == 11) {
+    if (skills->GetSkill(id)->GetCategory() == 11) {
         mSkill.Format(SkillInput(1));
     } else if (id == 136) {
         mSkill.Format(SkillInput(12));
@@ -1099,7 +1099,7 @@ void cFieldDetails::DrawShortcutSkill() {
     mSkill.Format(cSkillDatabase::GetInstance()->GetSkill(id)->GetName());
     this->DrawMessage(mText, 32, 2, &mSkill, false, 20, 9, 0, 0);
     char text[128];
-    if (cSkillDatabase::GetInstance()->GetSkill(id)->vfunc_14() == 11) {
+    if (cSkillDatabase::GetInstance()->GetSkill(id)->GetCategory() == 11) {
         menu->SetMenuMessage(158);
         sprintf(text, "---");
         this->DrawString(mText, 32, 1, text, 108, 30, 0, 0);
@@ -1340,7 +1340,7 @@ void cFieldDetails::LoadItemIcon() {
     mItemAnimations.LoadData(mItemPack.GetAnimations(0));
     mItemPack.Free();
     if (category >= 6 && category <= 7) {
-        u8 set = cSkillDatabase::GetInstance()->GetSkill(id)->vfunc_14() == 11 ? 2 : 1;
+        u8 set = cSkillDatabase::GetInstance()->GetSkill(id)->GetCategory() == 11 ? 2 : 1;
         this->UpdateSkillIcons(set);
     }
 }

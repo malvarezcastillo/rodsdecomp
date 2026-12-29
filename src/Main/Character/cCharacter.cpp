@@ -722,7 +722,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
                     if (level != 0xff) {
                         --level;
                         attack->mExtraLifetime =
-                            FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level)->mUnk_08 * 5);
+                            FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(43)->GetLevel(level)->mValue2 * 5);
                     }
                 }
                 if (command->mArg1 < 4) {
@@ -760,7 +760,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
         case 9: {
             cAttack *attack = AttackManager::GetInstance()->GetAttack(mAttacks[command->mArg1].mId);
             if (attack) {
-                attack->mUnk_70 = &GetMotionEffect(command->mArg2)->mParams;
+                attack->mHitEffect = &GetMotionEffect(command->mArg2)->mParams;
             }
             break;
         }
@@ -792,7 +792,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
             if (slot.mId != 0xff) {
                 AttackManager *manager = AttackManager::GetInstance();
                 cAttack *attack        = manager->GetAttack(slot.mId);
-                if (attack && attack->IsActive() && !attack->mUnk_1A_2) {
+                if (attack && attack->IsActive() && !attack->mRemove) {
                     return false;
                 }
             }
@@ -850,7 +850,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
             AttackManager *manager = AttackManager::GetInstance();
             cAttack *first         = manager->GetAttack(source.mId);
             secondary              = GetAttackData(command->mArg2);
-            u8 kind                = first->mUnk_52;
+            u8 kind                = first->mKind;
             bool mirror            = first->mMirror ? true : false;
             u16 angle              = first->mDirection;
             AttackManager *factory = AttackManager::GetInstance();
@@ -915,7 +915,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
             AttackManager *manager = AttackManager::GetInstance();
             cAttack *attack        = manager->GetAttack(slot.mId);
             if (attack) {
-                attack->mUnk_6C = GetAttackData(command->mArg2);
+                attack->mHitAttack = GetAttackData(command->mArg2);
             }
             break;
         }
@@ -1106,7 +1106,7 @@ bool cCharacter::Update(fx32 elapsed) {
             u32 level = mAbilities.GetSkillLevel(91);
             if (level != 0xff) {
                 --level;
-                speed += FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level)->mUnk_04) / 100;
+                speed += FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level)->mPower) / 100;
             }
         }
         if (conditions->IsActive(11)) {
@@ -2608,7 +2608,7 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
                     FieldCursor::GetInstance()->ClearTouch();
                     data_020ddbbc->mIgnoreMoves = true;
                 }
-                SkillManager::GetInstance()->func_020998b4();
+                SkillManager::GetInstance()->StopAll();
                 EffectManager::GetInstance()->RemoveSkillEffects();
                 AttackManager::GetInstance()->Clear();
             }

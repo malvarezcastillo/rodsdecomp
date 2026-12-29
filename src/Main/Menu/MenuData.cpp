@@ -468,10 +468,10 @@ void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *
     s32 count                = unit->mAbilityCount;
     for (s32 i = 0; i < count; ++i) {
         if (abilities[i].mSkillId == 97) {
-            rightRate = cSkillDatabase::GetInstance()->GetSkill(97)->GetLevel(abilities[i].mLevel - 1)->mUnk_06;
+            rightRate = cSkillDatabase::GetInstance()->GetSkill(97)->GetLevel(abilities[i].mLevel - 1)->mValue;
         }
         if (abilities[i].mSkillId == 98) {
-            leftRate = cSkillDatabase::GetInstance()->GetSkill(98)->GetLevel(abilities[i].mLevel - 1)->mUnk_06;
+            leftRate = cSkillDatabase::GetInstance()->GetSkill(98)->GetLevel(abilities[i].mLevel - 1)->mValue;
         }
     }
     jobLevel = unit->mStats.mJobLevel;

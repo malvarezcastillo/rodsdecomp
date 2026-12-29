@@ -2200,7 +2200,7 @@ s32 cAction::ChooseSkill(s32 rule) {
         if (!manager->CanUse(mChosenSkill, mChosenLevel, id, false, 5)) {
             return -1;
         }
-        s32 type = cSkillDatabase::GetInstance()->GetSkill(skill)->vfunc_14();
+        s32 type = cSkillDatabase::GetInstance()->GetSkill(skill)->GetCategory();
         if (type == 4 || type == 5 || type == 8) {
             s32 slot = this->FindBuffTarget(skill);
             if (slot == -1) {

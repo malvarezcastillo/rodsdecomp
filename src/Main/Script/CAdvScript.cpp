@@ -550,7 +550,7 @@ void CAdvScript::Start(const char *file) {
             character->ClearDamageNumbers();
         }
     }
-    SkillManager::GetInstance()->func_020998b4();
+    SkillManager::GetInstance()->StopAll();
     EffectManager::GetInstance()->RemoveSkillEffects();
     memset(mCallback, 0, sizeof(mCallback));
     strcpy(CAdvManager::GetInstance()->mUnk_18, file);

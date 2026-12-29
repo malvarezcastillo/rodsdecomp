@@ -6,24 +6,24 @@
 #pragma thumb on
 
 cAttack::cAttack() {
-    mData          = NULL;
-    mFlags         = 0;
-    mId            = 255;
-    mAge           = 0;
-    mDelay         = 0;
-    mUnk_4C        = 255;
-    mSource        = 255;
-    mSkillIndex    = 255;
-    mSkillId       = 255;
-    mUnk_51        = 255;
-    mUnk_52        = 0;
-    mUnk_6C        = NULL;
-    mUnk_70        = NULL;
-    mUnk_58        = -1;
-    mUnk_5C        = -1;
-    mUnk_60        = 0;
-    mExtraLifetime = 0;
-    mRadiusScale   = FX32_ONE;
+    mData              = NULL;
+    mFlags             = 0;
+    mId                = 255;
+    mAge               = 0;
+    mDelay             = 0;
+    mUnk_4C            = 255;
+    mSource            = 255;
+    mSkillIndex        = 255;
+    mSkillId           = 255;
+    mFollowedCharacter = 255;
+    mKind              = 0;
+    mHitAttack         = NULL;
+    mHitEffect         = NULL;
+    mUnk_58            = -1;
+    mUnk_5C            = -1;
+    mUnk_60            = 0;
+    mExtraLifetime     = 0;
+    mRadiusScale       = FX32_ONE;
 }
 
 cAttack::~cAttack() {}
@@ -34,7 +34,7 @@ void cAttack::Init(u8 id, const AttackData *data, const VecFx32 &position, u16 d
     mDirection     = direction;
     mMirror        = mirror;
     mId            = id;
-    mUnk_52        = kind;
+    mKind          = kind;
     mUnk_58        = -1;
     mUnk_5C        = -1;
     mAge           = 0;
@@ -45,22 +45,22 @@ void cAttack::Init(u8 id, const AttackData *data, const VecFx32 &position, u16 d
 }
 
 void cAttack::Reset() {
-    mData          = NULL;
-    mFlags         = 0;
-    mId            = 255;
-    mAge           = 0;
-    mDelay         = 0;
-    mSource        = 255;
-    mSkillIndex    = 255;
-    mSkillId       = 255;
-    mUnk_51        = 255;
-    mUnk_52        = 0;
-    mUnk_6C        = NULL;
-    mUnk_70        = NULL;
-    mUnk_58        = -1;
-    mUnk_60        = 0;
-    mExtraLifetime = 0;
-    mRadiusScale   = FX32_ONE;
+    mData              = NULL;
+    mFlags             = 0;
+    mId                = 255;
+    mAge               = 0;
+    mDelay             = 0;
+    mSource            = 255;
+    mSkillIndex        = 255;
+    mSkillId           = 255;
+    mFollowedCharacter = 255;
+    mKind              = 0;
+    mHitAttack         = NULL;
+    mHitEffect         = NULL;
+    mUnk_58            = -1;
+    mUnk_60            = 0;
+    mExtraLifetime     = 0;
+    mRadiusScale       = FX32_ONE;
 }
 
 void cAttack::GetHitPosition(cVecFx32 &out, u16 direction, const Cylinder &target) {
@@ -116,22 +116,22 @@ void cAttack::Hit(const VecFx32 &position, s32 type) {
             }
             break;
     }
-    if (mUnk_6C) {
+    if (mHitAttack) {
         AttackManager *manager = AttackManager::GetInstance();
-        cAttack *attack        = manager->CreateAttack(mUnk_6C, position, mDirection, false, mUnk_52);
+        cAttack *attack        = manager->CreateAttack(mHitAttack, position, mDirection, false, mKind);
         attack->mSource        = mSource;
         attack->mUnk_4C        = mUnk_4C;
         if (mUnk_5C != (u32) -1) {
             attack->mUnk_58 = mUnk_5C;
         }
     }
-    if (mUnk_70) {
-        EffectParams params    = *mUnk_70;
+    if (mHitEffect) {
+        EffectParams params    = *mHitEffect;
         EffectManager *effects = EffectManager::GetInstance();
         effects->CreateEffect(&params, position, 0, mDirection, false, false);
     }
     if (mData->mFlags & 4) {
-        mUnk_1A_2 = 1;
+        mRemove = 1;
     }
 }
 
@@ -178,10 +178,10 @@ bool cAttack::Update(fx32 elapsed) {
         }
         mPosition.Add(mOrigin);
     }
-    if (mUnk_51 != 255) {
-        cCharacter *target = data_020ddb08->GetCharacter(mUnk_51);
+    if (mFollowedCharacter != 255) {
+        cCharacter *target = data_020ddb08->GetCharacter(mFollowedCharacter);
         if (!target || target->mStats.GetHp() == 0) {
-            mUnk_1A_2 = 1;
+            mRemove = 1;
         } else {
             mPosition = target->GetPosition();
         }
@@ -266,9 +266,9 @@ bool cAttack::Update(fx32 elapsed) {
             pos.Add(mPosition);
             endPos.Add(mPosition);
             if (cMap::GetInstance()->IntersectWalls(NULL, pos, endPos)) {
-                if (!mUnk_1A_2) {
+                if (!mRemove) {
                     this->Hit(pos, 2);
-                    mUnk_1A_2 = 1;
+                    mRemove = 1;
                 }
                 // A wall hit takes precedence over a ground hit in the same frame.
                 goto collisionDone;
@@ -285,11 +285,11 @@ bool cAttack::Update(fx32 elapsed) {
                 if (mData->mFlags & 0x10000) {
                     mPosition.y = ground.mHeight;
                     pos.y -= mShape.mHeight / 2;
-                } else if (!mUnk_1A_2) {
+                } else if (!mRemove) {
                     mPosition.y = ground.mHeight;
                     pos.y -= mShape.mHeight / 2;
                     this->Hit(pos, 1);
-                    mUnk_1A_2 = 1;
+                    mRemove = 1;
                 }
             }
         }

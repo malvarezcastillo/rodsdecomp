@@ -158,10 +158,10 @@ void SkillManager::Init() {
         mSkillIndices[i] = 0xFF;
         mAttackIds[i]    = 0xFF;
     }
-    mUnk_577E      = 11;
-    mUnk_5780      = 0;
-    mTimer         = 0;
-    mShakeStrength = 0;
+    mBonusElement     = 11;
+    mElementBonus     = 0;
+    mElementBonusTime = 0;
+    mShakeStrength    = 0;
     // The original clears the time twice and leaves the delay alone.
     mShakeTime = 0;
     mShakeTime = 0;
@@ -179,11 +179,11 @@ void SkillManager::Update() {
         mSkills[i].Update();
     }
     UpdateTraps();
-    if (mTimer) {
-        --mTimer;
-        if (mTimer == 0) {
-            mUnk_577E = 11;
-            mUnk_5780 = 0;
+    if (mElementBonusTime) {
+        --mElementBonusTime;
+        if (mElementBonusTime == 0) {
+            mBonusElement = 11;
+            mElementBonus = 0;
         }
     }
     if (mShaking) {
@@ -256,13 +256,13 @@ bool SkillManager::CanHit(s32 index, s32 target) {
     return mSkills[index].CanHit(target);
 }
 
-void SkillManager::func_020998b4() {
+void SkillManager::StopAll() {
     for (u8 i = 0; i < 3; ++i) {
         if (mAttackIds[i] != 0xFF) {
             AttackManager *manager = AttackManager::GetInstance();
             cAttack *attack        = manager->GetAttack(mAttackIds[i]);
             if (attack) {
-                attack->mUnk_1A_2 = 1;
+                attack->mRemove = 1;
             }
         }
         mSkillIndices[i] = 0xFF;
@@ -507,7 +507,7 @@ void SkillManager::StopDuplicates(u8 index, s16 skillId, s16 caster) {
         if (caster == skill->mCaster && skillId == skill->mSkillId) {
             skill->Stop();
             EffectManager::GetInstance()->RemoveSkillEffects(caster, skillId);
-            AttackManager::GetInstance()->func_02060300(caster, skillId);
+            AttackManager::GetInstance()->RemoveSkillAttacks(caster, skillId);
         }
     }
 }
@@ -523,25 +523,25 @@ void SkillManager::StopAttack(s32 slot) {
             AttackManager *manager = AttackManager::GetInstance();
             cAttack *attack        = manager->GetAttack(mAttackIds[slot]);
             if (attack) {
-                attack->mUnk_1A_2 = 1;
+                attack->mRemove = 1;
             }
         }
         mSkills[mSkillIndices[slot]].Stop();
     }
 }
 
-void SkillManager::func_0209a0ac(u8 id, u16 value, u16 time) {
-    mUnk_577E = id;
-    mUnk_5780 = value;
-    mTimer    = time;
+void SkillManager::SetElementBonus(u8 element, u16 bonus, u16 time) {
+    mBonusElement     = element;
+    mElementBonus     = bonus;
+    mElementBonusTime = time;
 }
 
-u16 SkillManager::func_0209a0c4(u8 id) {
-    if (mUnk_577E == 11) {
+u16 SkillManager::GetElementBonus(u8 element) {
+    if (mBonusElement == 11) {
         return 0;
     }
-    if (id == mUnk_577E) {
-        return mUnk_5780;
+    if (element == mBonusElement) {
+        return mElementBonus;
     }
     return 0;
 }
@@ -610,10 +610,10 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             break;
         case 111:
             if (character->GetAppearance().mKind == 0 && !remote) {
-                u32 price    = data->GetLevel(level)->mUnk_06;
+                u32 price    = data->GetLevel(level)->mValue;
                 s32 discount = character->mAbilities.GetSkillLevel(124);
                 if (discount != 0xFF) {
-                    u16 rate = cSkillDatabase::GetInstance()->GetSkill(124)->GetLevel(discount - 1)->mUnk_06;
+                    u16 rate = cSkillDatabase::GetInstance()->GetSkill(124)->GetLevel(discount - 1)->mValue;
                     price    = price * (100 - rate) / 100;
                 }
                 if (Inventory::GetInstance()->mZeny < price) {
@@ -690,7 +690,7 @@ u16 SkillManager::GetSpCost(s32 skillId, u8 level, u8 tier) {
     return cost;
 }
 
-void SkillManager::func_0209a4b8(s32 caster) {
+void SkillManager::StopDuringMovement(s32 caster) {
     for (u8 i = 0; i < 32; ++i) {
         if (mSkills[i].mState == 3 && mSkills[i].mCaster == caster) {
             mSkills[i].Stop();

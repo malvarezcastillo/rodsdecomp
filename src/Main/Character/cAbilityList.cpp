@@ -54,7 +54,7 @@ s32 cAbilityList::GetTier() {
 
 s32 cAbilityList::CalcTier(s32 skillId, s32 uses) {
     cSkillData *skill = &cSkillDatabase::GetInstance()->mSkills[skillId];
-    switch (skill->vfunc_14()) {
+    switch (skill->GetCategory()) {
         case 12:
         case 13:
             if (uses == 255) {

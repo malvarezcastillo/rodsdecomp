@@ -222,7 +222,7 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
         manager->SetGaugeValue(mTime);
         if (touch.flags & MenuTouch::Released) {
             ++mSkill->mTapCount;
-            if (mSkill->mTapCount >= level->mUnk_16) {
+            if (mSkill->mTapCount >= level->mHitCount) {
                 manager->HideGauge();
                 if (mSkillId == 150) {
                     data_020ddb08->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
@@ -254,7 +254,7 @@ s32 SkillTarget::SelectPoints(u16 elapsed) {
     if (mStarted) {
         mTime += elapsed;
         SkillManager::GetInstance()->SetGaugeValue(mTime);
-        if (mTime >= level->mInputTime || mSkill->mPointCount >= level->mUnk_16) {
+        if (mTime >= level->mInputTime || mSkill->mPointCount >= level->mHitCount) {
             s32 result = 7;
             if (mSkill->mPointCount) {
                 result = 5;
@@ -843,7 +843,7 @@ s32 SkillTarget::SelectPosition(u16 elapsed) {
         s16 id           = mSkillId;
         cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
         result           = 7;
-        if (data->vfunc_14() != 9 || !SkillManager::GetInstance()->FindTrap(touch.x, touch.y)) {
+        if (data->GetCategory() != 9 || !SkillManager::GetInstance()->FindTrap(touch.x, touch.y)) {
             cVecFx32 pos;
             data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
             if (mSkill->SnapToGround(pos)) {

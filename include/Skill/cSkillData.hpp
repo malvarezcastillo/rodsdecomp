@@ -5,20 +5,20 @@
 class cSkillData {
 public:
     struct Level {
-        /* 00 */ u16 mUnk_00;
-        /* 02 */ u16 mUnk_02;
-        /* 04 */ u16 mUnk_04;
-        /* 06 */ u16 mUnk_06;
-        /* 08 */ u16 mUnk_08;
+        /* 00 */ u16 mChargedValue;
+        /* 02 */ u16 mChargedPower;
+        /* 04 */ u16 mPower;
+        /* 06 */ u16 mValue;
+        /* 08 */ u16 mValue2;
         /* 0A */ u16 mCastTime;
         /* 0C */ u16 mDelay;
         /* 0E */ u16 mDuration;
         /* 10 */ u16 mConditionDuration;
-        /* 12 */ u8 mUnk_12;
+        /* 12 */ u8 mConditionRate;
         /* 13 */ u8 mInputTime;
         /* 14 */ u8 mChargeTiming;
         /* 15 */ u8 mUnk_15;
-        /* 16 */ u8 mUnk_16;
+        /* 16 */ u8 mHitCount;
         /* 17 */ u8 mSpCost;
         /* 18 */
     };
@@ -28,18 +28,20 @@ public:
     /* 08 */ Level mLevels[8];
     /* C8 */ u8 mTargetType;
     /* C9 */ u8 mExecutionType;
-    /* CA */ u8 mUnk_CA;
-    /* CB */ u8 mUnk_CB;
+    // 0 HP, 1 SP, 2 cure, 3 revival, 4 own condition, 5 helpful condition, 6 and 7 harmful condition, 8 protection,
+    // 9 trap, 10 other, 11 passive, 12 and 13 physical attack, 14 and 15 magic.
+    /* CA */ u8 mCategory;
+    /* CB */ u8 mElement;
     /* CC */ u16 mInitialEffect;
     /* CE */ u16 mTargetEffect;
     /* D0 */ u16 mHitEffect;
     /* D2 */ u16 mSoundId;
     /* D4 */ u16 mUnk_D4;
-    /* D6 */ u16 mUnk_D6;
+    /* D6 */ u16 mRadiusScale;
     /* D8 */ u8 mAttackIndex;
-    /* D9 */ u8 mUnk_D9;
-    /* DA */ u8 mUnk_DA[14];
-    /* E8 */ u8 mUnk_E8;
+    /* D9 */ u8 mExtraLifetime;
+    /* DA */ u8 mWeights[14];
+    /* E8 */ u8 mPriority;
     /* EC */ u32 mWeaponMask;
     /* F0 */ u8 mAttackDelay;
     /* F1 */ u8 mAttackInterval;
@@ -59,11 +61,11 @@ public:
     virtual u8 GetExecutionType() {
         return mExecutionType;
     }
-    virtual u8 vfunc_14() {
-        return mUnk_CA;
+    virtual u8 GetCategory() {
+        return mCategory;
     }
-    virtual u8 vfunc_18() {
-        return mUnk_CB;
+    virtual u8 GetElement() {
+        return mElement;
     }
     virtual u16 GetInitialEffect() {
         return mInitialEffect;
@@ -80,20 +82,20 @@ public:
     virtual u16 vfunc_2C() {
         return mUnk_D4;
     }
-    virtual u16 vfunc_30() {
-        return mUnk_D6;
+    virtual u16 GetRadiusScale() {
+        return mRadiusScale;
     }
     virtual u8 GetAttackIndex() {
         return mAttackIndex;
     }
-    virtual u8 vfunc_38() {
-        return mUnk_D9;
+    virtual u8 GetExtraLifetime() {
+        return mExtraLifetime;
     }
-    virtual u8 vfunc_3C(s32 index) {
-        return mUnk_DA[index];
+    virtual u8 GetWeight(s32 index) {
+        return mWeights[index];
     }
-    virtual u8 vfunc_40() {
-        return mUnk_E8;
+    virtual u8 GetPriority() {
+        return mPriority;
     }
     virtual u32 GetWeaponMask() {
         return mWeaponMask;
@@ -123,11 +125,11 @@ public:
     virtual void SetExecutionType(u8 value) {
         mExecutionType = value;
     }
-    virtual void vfunc_68(u8 value) {
-        mUnk_CA = value;
+    virtual void SetCategory(u8 value) {
+        mCategory = value;
     }
-    virtual void vfunc_6C(u8 value) {
-        mUnk_CB = value;
+    virtual void SetElement(u8 value) {
+        mElement = value;
     }
     virtual void SetInitialEffect(u16 value) {
         mInitialEffect = value;
@@ -144,20 +146,20 @@ public:
     virtual void vfunc_80(u16 value) {
         mUnk_D4 = value;
     }
-    virtual void vfunc_84(u16 value) {
-        mUnk_D6 = value;
+    virtual void SetRadiusScale(u16 value) {
+        mRadiusScale = value;
     }
     virtual void SetAttackIndex(u8 value) {
         mAttackIndex = value;
     }
-    virtual void vfunc_8C(u8 value) {
-        mUnk_D9 = value;
+    virtual void SetExtraLifetime(u8 value) {
+        mExtraLifetime = value;
     }
-    virtual void vfunc_90(u8 value, s32 index) {
-        mUnk_DA[index] = value;
+    virtual void SetWeight(u8 value, s32 index) {
+        mWeights[index] = value;
     }
-    virtual void vfunc_94(u8 value) {
-        mUnk_E8 = value;
+    virtual void SetPriority(u8 value) {
+        mPriority = value;
     }
     virtual void SetWeaponMask(u32 value) {
         mWeaponMask = value;
@@ -175,20 +177,20 @@ public:
         mMaxLevel = value;
     }
     virtual void SetLevel(s32 index, const Level &level) {
-        mLevels[index].mUnk_00            = level.mUnk_00;
-        mLevels[index].mUnk_02            = level.mUnk_02;
-        mLevels[index].mUnk_04            = level.mUnk_04;
-        mLevels[index].mUnk_06            = level.mUnk_06;
-        mLevels[index].mUnk_08            = level.mUnk_08;
+        mLevels[index].mChargedValue      = level.mChargedValue;
+        mLevels[index].mChargedPower      = level.mChargedPower;
+        mLevels[index].mPower             = level.mPower;
+        mLevels[index].mValue             = level.mValue;
+        mLevels[index].mValue2            = level.mValue2;
         mLevels[index].mCastTime          = level.mCastTime;
         mLevels[index].mDelay             = level.mDelay;
         mLevels[index].mDuration          = level.mDuration;
         mLevels[index].mConditionDuration = level.mConditionDuration;
-        mLevels[index].mUnk_12            = level.mUnk_12;
+        mLevels[index].mConditionRate     = level.mConditionRate;
         mLevels[index].mInputTime         = level.mInputTime;
         mLevels[index].mChargeTiming      = level.mChargeTiming;
         mLevels[index].mUnk_15            = level.mUnk_15;
-        mLevels[index].mUnk_16            = level.mUnk_16;
+        mLevels[index].mHitCount          = level.mHitCount;
         mLevels[index].mSpCost            = level.mSpCost;
     }
 

@@ -65,7 +65,7 @@ cAttack *AttackManager::GetAttack(u8 id) {
 void AttackManager::Update(fx32 elapsed) {
     for (s32 i = 0; i < 32; ++i) {
         cAttack *attack = &mAttacks[i];
-        if (attack->IsActive() && !attack->mUnk_1A_2) {
+        if (attack->IsActive() && !attack->mRemove) {
             attack->Update(elapsed);
         } else if (attack->mId != 255) {
             this->RemoveAttack(attack->mId);
@@ -73,10 +73,10 @@ void AttackManager::Update(fx32 elapsed) {
     }
 }
 
-void AttackManager::func_02060300(u8 slot, u16 skill) {
+void AttackManager::RemoveSkillAttacks(u8 slot, u16 skill) {
     for (s32 i = 0; i < 32; ++i) {
         cAttack *attack = &mAttacks[i];
-        if (attack->IsActive() && !attack->mUnk_1A_2 && slot == attack->mSource && skill == (u16) attack->mSkillId) {
+        if (attack->IsActive() && !attack->mRemove && slot == attack->mSource && skill == (u16) attack->mSkillId) {
             this->RemoveAttack(attack->mId);
         }
     }

@@ -455,7 +455,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                     if (MenuManager::GetInstance()->mUnk_EA8 != -1) {
                         MenuManager::GetInstance()->func_020617c8(1);
                     }
-                    SkillManager::GetInstance()->func_020998b4();
+                    SkillManager::GetInstance()->StopAll();
                     EffectManager::GetInstance()->RemoveAllEffects();
                     data_020ddb08->StorePartyMember(0);
                     data_020ddb08->StorePartyMember(1);
