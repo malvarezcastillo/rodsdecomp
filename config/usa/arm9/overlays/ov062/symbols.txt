@@ -585,11 +585,11 @@ func_ov062_0217b038 kind:function(thumb,size=0x14) addr:0x0217b038
 func_ov062_0217b04c kind:function(thumb,size=0x70) addr:0x0217b04c
 func_ov062_0217b0bc kind:function(thumb,size=0xa) addr:0x0217b0bc
 func_ov062_0217b0c8 kind:function(thumb,size=0x8) addr:0x0217b0c8
-func_ov062_0217b0d0 kind:function(thumb,size=0x8c) addr:0x0217b0d0
-func_ov062_0217b15c kind:function(thumb,size=0x22) addr:0x0217b15c
-func_ov062_0217b180 kind:function(thumb,size=0x10) addr:0x0217b180
-func_ov062_0217b190 kind:function(thumb,size=0x14) addr:0x0217b190
-func_ov062_0217b1a4 kind:function(thumb,size=0x14) addr:0x0217b1a4
+func_ov062_0217b0d0 kind:function(thumb,size=0x8c) addr:0x0217b0d0 local
+func_ov062_0217b15c kind:function(thumb,size=0x22) addr:0x0217b15c local
+func_ov062_0217b180 kind:function(thumb,size=0x10) addr:0x0217b180 local
+func_ov062_0217b190 kind:function(thumb,size=0x14) addr:0x0217b190 local
+func_ov062_0217b1a4 kind:function(thumb,size=0x14) addr:0x0217b1a4 local
 func_ov062_0217b1b8 kind:function(thumb,size=0xc4) addr:0x0217b1b8
 func_ov062_0217b27c kind:function(thumb,size=0x98) addr:0x0217b27c
 func_ov062_0217b314 kind:function(thumb,size=0x38) addr:0x0217b314
@@ -3045,7 +3045,7 @@ data_ov062_021cb4f8 kind:data(any) addr:0x021cb4f8
 data_ov062_021cb500 kind:data(any) addr:0x021cb500
 data_ov062_021cb558 kind:data(any) addr:0x021cb558
 data_ov062_021cb564 kind:data(any) addr:0x021cb564
-data_ov062_021cb56c kind:data(any) addr:0x021cb56c
+sRates kind:data(any) addr:0x021cb56c local
 data_ov062_021cb59c kind:data(any) addr:0x021cb59c
 data_ov062_021cb5b0 kind:data(any) addr:0x021cb5b0
 data_ov062_021cb608 kind:data(any) addr:0x021cb608
@@ -3757,12 +3757,14 @@ data_ov062_021d09b8 kind:bss addr:0x021d09b8
 data_ov062_021d0d80 kind:bss addr:0x021d0d80
 data_ov062_021d0d88 kind:bss addr:0x021d0d88
 data_ov062_021d0d8a kind:bss addr:0x021d0d8a
-data_ov062_021d0e00 kind:bss addr:0x021d0e00
-data_ov062_021d0e0c kind:bss addr:0x021d0e0c
-data_ov062_021d0e10 kind:bss addr:0x021d0e10
-data_ov062_021d0e20 kind:bss addr:0x021d0e20
-data_ov062_021d0e40 kind:bss addr:0x021d0e40
-data_ov062_021d0f00 kind:bss addr:0x021d0f00
+gUtilAossAlloc kind:bss addr:0x021d0e00
+gUtilAossNotify kind:bss addr:0x021d0e04
+sWork kind:bss addr:0x021d0e08 local
+gUtilAossFree kind:bss addr:0x021d0e0c
+sMessages kind:bss addr:0x021d0e10 local
+sQueue kind:bss addr:0x021d0e20 local
+sTarget kind:bss addr:0x021d0e40 local
+sWep kind:bss addr:0x021d0f00 local
 sWork kind:bss addr:0x021d0f60 local
 sAp kind:bss addr:0x021d0f64 local
 sBssid kind:bss addr:0x021d0f88 local

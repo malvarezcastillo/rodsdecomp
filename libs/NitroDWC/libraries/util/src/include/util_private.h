@@ -170,6 +170,10 @@ typedef struct UtilAossConfig {
     u8 ssid40[33];
     u8 keys104[4][14];
     u8 ssid104[33];
+    u8 key_92[64];
+    u8 ssid_d2[33];
+    u8 key_f3[64];
+    u8 ssid_133[33];
 } UtilAossConfig;
 
 typedef struct UtilAossName {
@@ -186,7 +190,7 @@ typedef struct UtilAossWork {
     u8 mac[6];
     u8 status;
     UtilAossConfig config;
-    u8 unk_1a9[0xc3];
+    u8 padding_26b;
 } UtilAossWork; // size: 0x26c
 
 #define UTIL_AP_MAX 20
@@ -321,6 +325,39 @@ typedef struct UtilMoveTransfer {
 
 typedef void (*UtilApCallback)(int event, void *arg);
 
+typedef struct UtilAossNetwork {
+    int length;
+    u8 ssid[WM_SIZE_SSID];
+    int channel;
+    u8 unk_28[8];
+    u8 bssid[WM_SIZE_BSSID];
+    int rateCount;
+    u8 rates[16];
+    int beaconPeriod;
+    int type;
+} UtilAossNetwork; // size: 0x54
+
+typedef struct UtilAossList {
+    int count;
+    UtilAossNetwork networks[1];
+} UtilAossList;
+
+typedef struct UtilAossTarget {
+    int length;
+    u8 ssid[WM_SIZE_SSID];
+    int auth;
+    int keyLength;
+    u8 key[16];
+} UtilAossTarget;
+
+typedef struct UtilAossResult {
+    BOOL connected;
+    UtilAossNetwork network;
+} UtilAossResult; // size: 0x58
+
+extern UtilAllocFunc gUtilAossAlloc;
+extern UtilFreeFunc gUtilAossFree;
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -331,6 +368,11 @@ int func_ov062_02178ea4(UtilAossWork *work);
 // aosslink.c
 int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free);
 int func_ov062_0217b27c(void);
+int func_ov062_0217b314(void);
+int func_ov062_0217b34c(UtilAossList **output);
+int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output);
+void func_ov062_0217b694(u32 ms);
+int func_ov062_0217b69c(int status);
 
 // apc.c
 int func_ov062_0217b9d0(WMBssDesc *list, int capacity);
