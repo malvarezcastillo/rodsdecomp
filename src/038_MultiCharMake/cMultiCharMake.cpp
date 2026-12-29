@@ -76,6 +76,10 @@ namespace MultiMenu {
         MenuMotion::Slot &ChoiceMotion(s16 index) {
             return mMotion.mSlots[index];
         }
+        enum PreviewMotion {
+            SELECTED,
+            UNSELECTED
+        };
         void DrawGender();
         void DrawPrompt();
         void ClearText();
@@ -133,13 +137,15 @@ namespace MultiMenu {
             mColor  = sColors[MenuManager::GetInstance()->mUnk_F21];
             mAlpha  = 0;
         }
-        cCharacter *character          = data_020ddb08->GetCharacter(0);
-        CharacterAppearance appearance = character->GetAppearance();
+        cCharacter *leader             = data_020ddb08->GetCharacter(0);
+        CharacterAppearance appearance = leader->GetAppearance();
         s32 job                        = appearance.mJob;
         if (job < 17) {
             job += 17;
         }
-        cCharacter *preview = data_020ddb08->CreateCharacter(29, appearance, 0, true);
+        // Fake match: direct access reuses the manager from GetCharacter across the appearance copy.
+        cCharacterManager *volatile &manager = data_020ddb08;
+        cCharacter *preview                  = manager->CreateCharacter(29, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
             data_020ddbbc->func_02076edc(70, (u16) (150 + sJobOffsets[job]), &position, 100);
@@ -503,7 +509,7 @@ namespace MultiMenu {
                     strcpy(data_020ddb30->mLoginName, mName);
                     data_020ddb30->mUnk_16CF = mGender;
                     data_020ddb30->mUnk_16D0 = sFaces[mFace];
-                // The two tables have identical entries for all eight colors.
+                    // The two tables have identical entries for all eight colors.
                     data_020ddb30->mUnk_16D1 = sFaces[mColor];
                     ReturnToFieldMenu();
                     data_020ddbd8->PlaySound(0);
@@ -722,18 +728,20 @@ namespace MultiMenu {
             Y_SLOT = 4
         };
         u8 i;
+        u16 top;
+        s32 offset, spacing;
         for (i = 0; i < 4; ++i) {
             if (this->ChoiceMotion(X_SLOT + i).type != 4) {
-                s32 choice  = (mFirstFace + i) % 23;
-                s32 spacing = !face || choice < 9 ? 21 : 14;
-                s32 offset  = 0;
+                s32 choice = (mFirstFace + i) % 23;
+                spacing    = !face || choice < 9 ? 21 : 14;
+                offset     = 0;
                 if (data_020ddb30->mLanguage == 1) {
                     spacing = 0;
                     offset  = face ? (choice < 9 ? 12 : 9) : 8;
                 }
-                u16 y = sButtons[i + 12].top + 3 + this->ChoiceMotion(Y_SLOT + i).y;
+                top = sButtons[i + 12].top + 3 + this->ChoiceMotion(Y_SLOT + i).y;
                 mMessage.SetMessage(face ? 140 + choice : 163 + (mFirstColor + i) % 8);
-                this->DrawMessage(mText, 32, 0, &mMessage, false, offset + (sButtons[i + 12].left + 12), y, 0, spacing);
+                this->DrawMessage(mText, 32, 0, &mMessage, false, offset + (sButtons[i + 12].left + 12), top, 0, spacing);
             }
         }
         s32 sequence = MenuManager::GetInstance()->GetButtonState(0);
@@ -746,13 +754,11 @@ namespace MultiMenu {
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 120, y, tile, palette, 2, sequence, 0);
         }
 
-        u8 palette;
-        u16 tile;
-        u8 row;
-        u16 x;
-        u16 y;
-        u8 button;
-        for (row = 0; row < 4; ++row) {
+        for (u8 row = 0; row < 4; ++row) {
+            u8 palette;
+            u16 tile;
+            u8 button;
+            u16 x, y;
             u16 choice = face ? (mFirstFace + row) % 23 : (mFirstColor + row) % 8;
             if (face ? (choice >= 12 && (mLocked & sMasks[choice - 12])) : (choice >= 4 && (mLocked & sMasks[choice + 7]))) {
                 button = 41;
@@ -816,11 +822,12 @@ namespace MultiMenu {
         }
 
         u8 palette;
+        u16 tile;
         u16 left = sButtons[mGender == 0 ? 16 : 17].left;
+        u16 top  = sButtons[mGender == 0 ? 16 : 17].top;
         palette  = mObjPalette.mFirstPalette;
-        u16 tile = mObjChars.mTileOffset;
-        MenuManager::GetInstance()->GetMainOam()->DrawAnimation(&mHighlight, left, sButtons[mGender == 0 ? 16 : 17].top, tile,
-                                                                palette, 2);
+        tile     = mObjChars.mTileOffset;
+        MenuManager::GetInstance()->GetMainOam()->DrawAnimation(&mHighlight, left, top, tile, palette, 2);
     }
 
     void cMultiCharMake::DrawPrompt() {
@@ -1010,7 +1017,7 @@ namespace MultiMenu {
                 preview->LoadParts(sFaces[mFace], 1);
                 preview->LoadParts(job, 0);
                 preview->LoadParts(appearance.mUnk_18, 2);
-                preview->func_0204be30(mGender != 0 ? 1 : 0, FX32_ONE);
+                preview->func_0204be30(mGender == 0 ? SELECTED : UNSELECTED, FX32_ONE);
                 preview->Restart();
                 preview->mBits.mHidden = 0;
 
@@ -1025,7 +1032,7 @@ namespace MultiMenu {
                 second->LoadParts(sFaces[mFace] + 23, 1);
                 second->LoadParts(job, 0);
                 second->LoadParts(appearance.mUnk_18, 2);
-                second->func_0204be30(mGender != 1 ? 1 : 0, FX32_ONE);
+                second->func_0204be30(mGender == 1 ? SELECTED : UNSELECTED, FX32_ONE);
                 second->Restart();
                 second->mBits.mHidden = 0;
             }
