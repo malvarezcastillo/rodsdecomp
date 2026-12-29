@@ -200,7 +200,7 @@ void FieldController::Update(fx32 elapsed) {
         GetTouch(&touch);
         if (GetGameData()->mMode != 4 && !GetGameData()->GetDungeonSyncPhase()) {
             if (character->IsDead() == false) {
-                if (!GetGameData()->mFlags->Test(4005)) {
+                if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_FIELD_INPUT)) {
                     this->HandlePadInput(character, action);
                     this->HandleTouch(character, &touch);
                 }
@@ -211,7 +211,7 @@ void FieldController::Update(fx32 elapsed) {
     } else {
         MenuTouch touch;
         GetTouch(&touch);
-        if (!GetGameData()->mFlags->Test(4005)) {
+        if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_FIELD_INPUT)) {
             this->HandleMessageTouch(NULL, &touch);
         }
     }
@@ -262,7 +262,7 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
         unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
         data_020ddbd8->PlaySound(57, -1);
         if (GetGameData()->mGimmickData[0] == count) {
-            GetGameData()->mFlags->Set(97);
+            GetGameData()->mFlags->Set(GameData::FLAG_SWITCHES);
             MapMenu()->ShowMessage(22, NULL, 0);
         }
     }
@@ -396,17 +396,17 @@ void FieldController::ReceivePackets() {
                     network->ReadGimmickFlags(packet, &remote, &bits);
                     if (remote == room) {
                         bool first = (bits & 1) != 0;
-                        if (first && first != game->mFlags->Test(97)) {
+                        if (first && first != game->mFlags->Test(GameData::FLAG_SWITCHES)) {
                             member = 0;
                             limit  = 32;
                         }
                         bool second = (bits & 2) != 0;
-                        if (second && second != game->mFlags->Test(98)) {
+                        if (second && second != game->mFlags->Test(GameData::FLAG_SWITCHES + 1)) {
                             member = 1;
                             limit  = 32;
                         }
                         bool third = (bits & 4) != 0;
-                        if (third && third != game->mFlags->Test(99)) {
+                        if (third && third != game->mFlags->Test(GameData::FLAG_SWITCHES + 2)) {
                             member = 2;
                             limit  = 32;
                         }
@@ -416,11 +416,11 @@ void FieldController::ReceivePackets() {
                         if (unit && unit->mInteraction.mTag == 0xFDFD00) {
                             switch (unit->mInteraction.mType) {
                                 case 0:
-                                    if (!GetGameData()->mFlags->Test(member + 97)) {
+                                    if (!GetGameData()->mFlags->Test(member + GameData::FLAG_SWITCHES)) {
                                         s32 flags = 0, members = 0;
-                                        GetGameData()->mFlags->Set(member + 97);
+                                        GetGameData()->mFlags->Set(member + GameData::FLAG_SWITCHES);
                                         for (s32 i = 0; i < 3; ++i) {
-                                            if (GetGameData()->mFlags->Test(97 + i)) {
+                                            if (GetGameData()->mFlags->Test(GameData::FLAG_SWITCHES + i)) {
                                                 ++flags;
                                             }
                                             if (GetGameData()->mPartyIds[(u8) i] != -1) {
@@ -440,13 +440,13 @@ void FieldController::ReceivePackets() {
                                     if (!GetGameData()->IsGimmickCleared()) {
                                         for (s32 j = 0; j < GetGameData()->mGimmickData[0]; ++j) {
                                             if (GetGameData()->mGimmickData[j + 1] == GetGameData()->mDungeonNo &&
-                                                !GetGameData()->mFlags->Test(97 + j)) {
-                                                GetGameData()->mFlags->Set(97 + j);
+                                                !GetGameData()->mFlags->Test(GameData::FLAG_SWITCHES + j)) {
+                                                GetGameData()->mFlags->Set(GameData::FLAG_SWITCHES + j);
                                                 unit->PlayMotion(14, FX32_ONE);
                                                 unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                                 data_020ddbd8->PlaySound(57, -1);
                                             }
-                                            if (GetGameData()->mFlags->Test(97 + j)) {
+                                            if (GetGameData()->mFlags->Test(GameData::FLAG_SWITCHES + j)) {
                                                 ++flags;
                                             }
                                         }
@@ -729,7 +729,7 @@ void FieldController::UpdateDungeonSync() {
                     mReadyBitmap = 0;
                     mUnk_FA8     = 0;
                     mWaitTime    = 501;
-                    GetGameData()->mFlags->SetRange(97, 3, false);
+                    GetGameData()->mFlags->SetRange(GameData::FLAG_SWITCHES, 3, false);
                     GetGameData()->mDungeonNo = GetGameData()->mStart;
                     GameData *dungeon         = GetGameData();
                     this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], 0, 0);
@@ -986,7 +986,7 @@ void FieldController::HandlePadInput(cCharacter *character, s32) {
             (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
             MapMenu()->ToggleMessages();
         }
-        if (game->mChangingTask || character->mBits.mInputLocked || GetGameData()->mFlags->Test(4017)) {
+        if (game->mChangingTask || character->mBits.mInputLocked || GetGameData()->mFlags->Test(GameData::FLAG_NO_MOVING)) {
             return;
         }
         bool moving  = false;
@@ -1192,13 +1192,13 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
         if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
             switch (action.mType) {
                 case TouchAction::Move:
-                    if (!GetGameData()->mFlags->Test(4017) &&
+                    if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_MOVING) &&
                         VEC_Distance(&character->GetPosition(), &action.mPosition) > FX32_CONST(0.1)) {
                         network->SendMove(character->GetId(), action.mPosition);
                     }
                     break;
                 case TouchAction::Attack:
-                    if (!GetGameData()->mFlags->Test(4008) && GetGameData()->mGimmick != 10) {
+                    if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_ATTACKING) && GetGameData()->mGimmick != 10) {
                         network->SendAttack(character->GetId(), action.mTarget);
                     }
                     break;
@@ -1292,7 +1292,7 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
         }
         MainEffect()->ResetButtons();
         this->SetMode(MODE_FIELD);
-        if (GetGameData()->mMultiplayerMode == 0 && !GetGameData()->mFlags->Test(4011)) {
+        if (GetGameData()->mMultiplayerMode == 0 && !GetGameData()->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
             u8 slot = 0;
             for (u8 i = 0; i < 2; ++i) {
                 if (MainEffect()->HitButton(touch, 10 + i)) {
@@ -1381,7 +1381,7 @@ bool FieldController::UseItem(u8 source, u8 target) {
 }
 
 void FieldController::CheckAreas() {
-    if (CAdvManager::GetInstance()->mScript->IsRunning() || GetGameData()->mFlags->Test(4004) == true ||
+    if (CAdvManager::GetInstance()->mScript->IsRunning() || GetGameData()->mFlags->Test(GameData::FLAG_NO_AREAS) == true ||
         GetGameData()->mChangingTask) {
         return;
     }
@@ -1523,12 +1523,12 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
     cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
     data_020ddb08->ClearSpawns();
     if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
-        game->mFlags->Clear(4015);
-        game->mFlags->Clear(4001);
+        game->mFlags->Clear(GameData::FLAG_NO_INITIAL_SPAWNS);
+        game->mFlags->Clear(GameData::FLAG_NO_SPAWNS);
     }
     if ((s16) data_020c509e[(u8) type] != (s16) data_020c509e[(u8) game->mMapType] &&
         CAdvManager::GetInstance()->mScript->IsRunning() == false) {
-        game->mFlags->Clear(87);
+        game->mFlags->Clear(GameData::FLAG_FIELD_INTRO_SHOWN);
     }
     if (type == GameData::MAP_WORLD) {
         game->mMode = 5;
@@ -1597,7 +1597,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
             sprintf(file, "/script/dat/maptype%02d.lbn", type);
             CMapScript::GetInstance()->LoadType(file);
             game->mMapType = type;
-            if (MenuManager::GetInstance()->mShopTown == -1 && !game->mFlags->Test(88)) {
+            if (MenuManager::GetInstance()->mShopTown == -1 && !game->mFlags->Test(GameData::FLAG_RETURN_TO_TOWN_MENU)) {
                 menu->ChangeMenus(39, 8);
             } else {
                 menu->ChangeMenus(39, 0);
@@ -1668,9 +1668,9 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
 void FieldController::RestoreParty() {
     GameData *game             = GetGameData();
     cCharacterManager *manager = data_020ddb08;
-    game->mFlags->Clear(4000);
-    game->mFlags->Clear(4004);
-    game->mFlags->Clear(54);
+    game->mFlags->Clear(GameData::FLAG_NO_AI);
+    game->mFlags->Clear(GameData::FLAG_NO_AREAS);
+    game->mFlags->Clear(GameData::FLAG_AI_SKILLS);
     mMenuEnabled = true;
     for (s32 i = 0; i < 3; ++i) {
         cCharacter *character = manager->GetCharacter(i);
@@ -1935,7 +1935,7 @@ void FieldController::SyncSecondEnemyBlock() {
     SyncEnemies<5, 4>(this);
     if (CountdownFinished(this)) {
         NextPhase(this, GameData::DUNGEON_SYNC_NONE);
-        GetGameData()->mFlags->SetRange(97, 3, false);
+        GetGameData()->mFlags->SetRange(GameData::FLAG_SWITCHES, 3, false);
         GetGameData()->mDungeonNo = GetGameData()->mStart;
         GameData *dungeon         = GetGameData();
         this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], 0, 0);

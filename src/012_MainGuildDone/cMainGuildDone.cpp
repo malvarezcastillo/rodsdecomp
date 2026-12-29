@@ -555,7 +555,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                             }
                         }
                     } else if (!data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
-                        data_020ddb30->mFlags->Set(91);
+                        data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                         ReturnToFieldMenu();
                     } else {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = next;

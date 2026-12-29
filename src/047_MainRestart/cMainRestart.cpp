@@ -80,7 +80,7 @@ public:
     void LoadFaces();
     void FreeFaces();
     void CancelRestart() {
-        data_020ddb30->mFlags->Set(4000);
+        data_020ddb30->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
         MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;

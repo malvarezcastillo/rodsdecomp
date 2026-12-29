@@ -278,8 +278,8 @@ int cTitle::Init() {
     MenuManager::GetInstance()->GetMainBgPalette()->FreePalette(&mMainPalette);
     memset(mText, 0, sizeof(mText));
 
-    if (data_020ddb30->mFlags->Test(4000)) {
-        data_020ddb30->mFlags->Clear(4000);
+    if (data_020ddb30->mFlags->Test(GameData::FLAG_SKIP_TITLE_INTRO)) {
+        data_020ddb30->mFlags->Clear(GameData::FLAG_SKIP_TITLE_INTRO);
         {
             cNcl palette(mBackgrounds.GetColors(6));
             s32 size = palette.GetSize();

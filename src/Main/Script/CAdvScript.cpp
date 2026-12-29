@@ -870,7 +870,7 @@ int Lua_DeleteAllEnemy(lua_State *state) {
         data_020ddb08->DeleteCharacter(i);
     }
     CMapScript::GetInstance()->mSpawned = 0;
-    data_020ddb30->mFlags->Set(4001);
+    data_020ddb30->mFlags->Set(GameData::FLAG_NO_SPAWNS);
     return 0;
 }
 
@@ -903,7 +903,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
         }
     }
     if (!multi) {
-        if (game->mFlags->Test(91)) {
+        if (game->mFlags->Test(GameData::FLAG_RETURN_TO_TOWER_LOBBY)) {
             field->SetUnitSlot(0);
             field->ResetOffset();
             game->mCamera.mUnit = 0;
@@ -917,7 +917,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             if (data_020ddb30->GetDungeonSyncPhase()) {
                 data_020ddb30->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
             }
-            game->mFlags->Clear(91);
+            game->mFlags->Clear(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
         } else {
             cMap::CreateMultiDungeon();
             data_020ddb08->CreateLocalParty();
@@ -1623,10 +1623,10 @@ int Lua_SetCursor(lua_State *state) {
         s32 slot = lua.GetInt(1);
         if (slot != -1) {
             FieldCursor::GetInstance()->SetUnit(slot, 5, true);
-            game->mFlags->Set(4012);
+            game->mFlags->Set(GameData::FLAG_SCRIPT_CURSOR);
         } else {
             FieldCursor::GetInstance()->Reset();
-            game->mFlags->Clear(4012);
+            game->mFlags->Clear(GameData::FLAG_SCRIPT_CURSOR);
         }
     } else {
         u8 x = lua.GetInt(1);
@@ -1649,7 +1649,7 @@ int Lua_SetCursor(lua_State *state) {
             sequence = 6;
         }
         FieldCursor::GetInstance()->SetPosition(x, y, sequence);
-        game->mFlags->Set(4012);
+        game->mFlags->Set(GameData::FLAG_SCRIPT_CURSOR);
     }
     return 0;
 }

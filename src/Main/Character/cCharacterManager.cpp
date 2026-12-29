@@ -2017,7 +2017,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
                     enemy->Stand();
                 }
             }
-            game->mFlags->Set(4000);
+            game->mFlags->Set(GameData::FLAG_NO_AI);
         }
         return;
     }
@@ -2127,7 +2127,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
         } else {
             mSpawnTimer -= elapsed;
         }
-    } else if (!GetGameData()->mFlags->Test(4001)) {
+    } else if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_SPAWNS)) {
         u8 count = CMapScript::GetInstance()->mSpawnCount;
         if (CMapScript::GetInstance()->mSpawned < count) {
             mSpawnPending = 1;
@@ -2135,7 +2135,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
         }
     }
     if (mSummonPending) {
-        if (!GetGameData()->mFlags->Test(4002)) {
+        if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_SUMMONS)) {
             u8 limit = CMapScript::GetInstance()->mSummonCount;
             if (CMapScript::GetInstance()->mSummoned < limit) {
                 u8 spawned = CMapScript::GetInstance()->mSummoned;

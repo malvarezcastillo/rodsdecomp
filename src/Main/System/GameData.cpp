@@ -385,55 +385,55 @@ void GameData::InitUnits() {
 
 void GameData::InitFlags() {
     mMapFlags->ClearAll();
-    mMapFlags->Set(0x46);
-    mMapFlags->Set(0x43);
-    mMapFlags->Set(0x44);
-    mMapFlags->Set(0x45);
-    mMapFlags->Set(0x4a);
+    mMapFlags->Set(MAP_TOWER_LOBBY);
+    mMapFlags->Set(MAP_TOWER_LOW);
+    mMapFlags->Set(MAP_TOWER_MIDDLE);
+    mMapFlags->Set(MAP_TOWER_HIGH);
+    mMapFlags->Set(MAP_TOWER_CHAT);
     mMapFlags->Set(0x57);
-    mMapFlags->Set(0x2);
-    mMapFlags->Set(0x2d);
-    mMapFlags->Set(0x2c);
-    mMapFlags->Set(0x2b);
-    mMapFlags->Set(0x2f);
-    mMapFlags->Set(0x2e);
+    mMapFlags->Set(MAP_PRONTERA);
+    mMapFlags->Set(MAP_PRONTERA_WEAPON_SHOP);
+    mMapFlags->Set(MAP_PRONTERA_ITEM_SHOP);
+    mMapFlags->Set(MAP_PRONTERA_HOTEL);
+    mMapFlags->Set(MAP_PRONTERA_BAR);
+    mMapFlags->Set(MAP_PRONTERA_SMITHY);
     mMapFlags->Set(0x40);
-    mMapFlags->Set(0x5c);
-    mMapFlags->Set(0x36);
-    mMapFlags->Set(0x37);
-    mMapFlags->Set(0x3a);
-    mMapFlags->Set(0x38);
-    mMapFlags->Set(0x39);
-    mMapFlags->Set(0x3b);
-    mMapFlags->Set(0x48);
-    mMapFlags->Set(0x0);
-    mMapFlags->Set(0x26);
-    mMapFlags->Set(0x25);
-    mMapFlags->Set(0x24);
-    mMapFlags->Set(0x52);
+    mMapFlags->Set(MAP_PRONTERA_MENU);
+    mMapFlags->Set(MAP_SWORDSMAN_GUILD);
+    mMapFlags->Set(MAP_MAGICIAN_GUILD);
+    mMapFlags->Set(MAP_THIEF_GUILD);
+    mMapFlags->Set(MAP_ARCHER_GUILD);
+    mMapFlags->Set(MAP_ACOLYTE_GUILD);
+    mMapFlags->Set(MAP_MERCHANT_GUILD);
+    mMapFlags->Set(MAP_TAEKWON_GUILD);
+    mMapFlags->Set(MAP_GEFFEN);
+    mMapFlags->Set(MAP_GEFFEN_WEAPON_SHOP);
+    mMapFlags->Set(MAP_GEFFEN_ITEM_SHOP);
+    mMapFlags->Set(MAP_GEFFEN_HOTEL);
+    mMapFlags->Set(MAP_GEFFEN_BAR);
     mMapFlags->Set(0x58);
-    mMapFlags->Set(0x5a);
-    mMapFlags->Set(0x1);
-    mMapFlags->Set(0x28);
-    mMapFlags->Set(0x53);
-    mMapFlags->Set(0x27);
-    mMapFlags->Set(0x2a);
-    mMapFlags->Set(0x29);
-    mMapFlags->Set(0x5b);
-    mMapFlags->Set(0x3);
-    mMapFlags->Set(0x31);
-    mMapFlags->Set(0x30);
-    mMapFlags->Set(0x54);
-    mMapFlags->Set(0x55);
-    mMapFlags->Set(0x32);
-    mMapFlags->Set(0x5d);
-    mMapFlags->Set(0x4);
-    mMapFlags->Set(0x35);
-    mMapFlags->Set(0x34);
-    mMapFlags->Set(0x33);
-    mMapFlags->Set(0x56);
+    mMapFlags->Set(MAP_GEFFEN_MENU);
+    mMapFlags->Set(MAP_MOROCC);
+    mMapFlags->Set(MAP_MOROCC_WEAPON_SHOP);
+    mMapFlags->Set(MAP_MOROCC_ITEM_SHOP);
+    mMapFlags->Set(MAP_MOROCC_HOTEL);
+    mMapFlags->Set(MAP_MOROCC_BAR);
+    mMapFlags->Set(MAP_MOROCC_SMITHY);
+    mMapFlags->Set(MAP_MOROCC_MENU);
+    mMapFlags->Set(MAP_JUNO);
+    mMapFlags->Set(MAP_JUNO_WEAPON_SHOP);
+    mMapFlags->Set(MAP_JUNO_ITEM_SHOP);
+    mMapFlags->Set(MAP_JUNO_HOTEL);
+    mMapFlags->Set(MAP_JUNO_BAR);
+    mMapFlags->Set(MAP_JUNO_SMITHY);
+    mMapFlags->Set(MAP_JUNO_MENU);
+    mMapFlags->Set(MAP_LIGHTHALZEN);
+    mMapFlags->Set(MAP_LIGHTHALZEN_WEAPON_SHOP);
+    mMapFlags->Set(MAP_LIGHTHALZEN_ITEM_SHOP);
+    mMapFlags->Set(MAP_LIGHTHALZEN_HOTEL);
+    mMapFlags->Set(MAP_LIGHTHALZEN_BAR);
     mMapFlags->Set(0x59);
-    mMapFlags->Set(0x5e);
+    mMapFlags->Set(MAP_LIGHTHALZEN_MENU);
     mMapFlags->Set(0x49);
 }
 
@@ -663,7 +663,7 @@ bool GameData::IsGimmickCleared() {
         case 4: {
             s32 flags = 0, members = 0;
             for (s32 i = 0; i < 3; ++i) {
-                if (mFlags->Test(97 + i)) {
+                if (mFlags->Test(FLAG_SWITCHES + i)) {
                     ++flags;
                 }
                 if (mPartyIds[(u8) i] != -1) {
@@ -691,7 +691,7 @@ bool GameData::IsGimmickCleared() {
         case 6:
             mGimmickRemaining = 0;
             for (u32 i = 0; i < mGimmickData[0]; ++i) {
-                if (!mFlags->Test(97 + i)) {
+                if (!mFlags->Test(FLAG_SWITCHES + i)) {
                     ++mGimmickRemaining;
                 }
             }
@@ -700,7 +700,7 @@ bool GameData::IsGimmickCleared() {
             }
             break;
         case 7:
-            if (mFlags->Test(97)) {
+            if (mFlags->Test(FLAG_SWITCHES)) {
                 cleared = true;
             }
             mGimmickRemaining = mGimmickData[0] - mGimmickData[1];
@@ -718,7 +718,7 @@ bool GameData::IsGimmickCleared() {
 
 void GameData::ResetMultiDungeon() {
     if (mFlags) {
-        mFlags->SetRange(97, 3, false);
+        mFlags->SetRange(FLAG_SWITCHES, 3, false);
     }
     mFloor       = 0;
     mDungeonType = MAP_TOWER_LOW;
@@ -764,10 +764,10 @@ s32 GameData::GetMapCount() {
 }
 
 s32 GameData::GetLastFloorOption() {
-    if (mFlags->Test(90)) {
+    if (mFlags->Test(FLAG_TOWER_30_CLEARED)) {
         return 2;
     }
-    return mFlags->Test(89);
+    return mFlags->Test(FLAG_TOWER_15_CLEARED);
 }
 
 void GameData::SavePartyPositions() {
@@ -1040,7 +1040,7 @@ void GameData::AddShopSpending(s32 town, s32 amount) {
 }
 
 bool GameData::CanUseButterfly() {
-    if (mFlags->Test(4006)) {
+    if (mFlags->Test(FLAG_NO_WINGS)) {
         return false;
     }
     if (Multiplayer::IsActive()) {
@@ -1053,7 +1053,7 @@ bool GameData::CanUseButterfly() {
 }
 
 bool GameData::CanUseFly() {
-    if (mFlags->Test(4006)) {
+    if (mFlags->Test(FLAG_NO_WINGS)) {
         return false;
     }
     if (Multiplayer::IsActive()) {
@@ -1488,61 +1488,61 @@ void GameData::SaveContinueTown() {
     if (town != -1) {
         mContinueTown = town;
         for (u8 i = 0; i < 5; ++i) {
-            GetGameData()->mFlags->Clear(64 + i);
+            GetGameData()->mFlags->Clear(FLAG_CONTINUE_GEFFEN + i);
         }
         switch (mContinueTown) {
-            case 0:
-                GetGameData()->mFlags->Set(64);
+            case MAP_GEFFEN:
+                GetGameData()->mFlags->Set(FLAG_CONTINUE_GEFFEN);
                 break;
-            case 1:
-                GetGameData()->mFlags->Set(65);
+            case MAP_MOROCC:
+                GetGameData()->mFlags->Set(FLAG_CONTINUE_MOROCC);
                 break;
-            case 2:
-                GetGameData()->mFlags->Set(66);
+            case MAP_PRONTERA:
+                GetGameData()->mFlags->Set(FLAG_CONTINUE_PRONTERA);
                 break;
-            case 3:
-                GetGameData()->mFlags->Set(67);
+            case MAP_JUNO:
+                GetGameData()->mFlags->Set(FLAG_CONTINUE_JUNO);
                 break;
-            case 4:
-                GetGameData()->mFlags->Set(68);
+            case MAP_LIGHTHALZEN:
+                GetGameData()->mFlags->Set(FLAG_CONTINUE_LIGHTHALZEN);
                 break;
         }
     }
 }
 
 u16 GameData::GetContinueMap() {
-    s32 type = 43;
+    s32 type = MAP_PRONTERA_HOTEL;
     switch (mContinueTown) {
-        case 0:
-            type = 36;
+        case MAP_GEFFEN:
+            type = MAP_GEFFEN_HOTEL;
             break;
-        case 1:
-            type = 39;
+        case MAP_MOROCC:
+            type = MAP_MOROCC_HOTEL;
             break;
-        case 2:
-            type = 43;
+        case MAP_PRONTERA:
+            type = MAP_PRONTERA_HOTEL;
             break;
-        case 3:
-            type = 84;
+        case MAP_JUNO:
+            type = MAP_JUNO_HOTEL;
             break;
-        case 4:
-            type = 51;
+        case MAP_LIGHTHALZEN:
+            type = MAP_LIGHTHALZEN_HOTEL;
             break;
     }
     return type;
 }
 
 void GameData::UpdateContinueTown() {
-    if (GetGameData()->mFlags->Test(64)) {
-        mContinueTown = 0;
-    } else if (GetGameData()->mFlags->Test(65)) {
-        mContinueTown = 1;
-    } else if (GetGameData()->mFlags->Test(66)) {
-        mContinueTown = 2;
-    } else if (GetGameData()->mFlags->Test(67)) {
-        mContinueTown = 3;
-    } else if (GetGameData()->mFlags->Test(68)) {
-        mContinueTown = 4;
+    if (GetGameData()->mFlags->Test(FLAG_CONTINUE_GEFFEN)) {
+        mContinueTown = MAP_GEFFEN;
+    } else if (GetGameData()->mFlags->Test(FLAG_CONTINUE_MOROCC)) {
+        mContinueTown = MAP_MOROCC;
+    } else if (GetGameData()->mFlags->Test(FLAG_CONTINUE_PRONTERA)) {
+        mContinueTown = MAP_PRONTERA;
+    } else if (GetGameData()->mFlags->Test(FLAG_CONTINUE_JUNO)) {
+        mContinueTown = MAP_JUNO;
+    } else if (GetGameData()->mFlags->Test(FLAG_CONTINUE_LIGHTHALZEN)) {
+        mContinueTown = MAP_LIGHTHALZEN;
     } else {
         mContinueTown = -1;
     }

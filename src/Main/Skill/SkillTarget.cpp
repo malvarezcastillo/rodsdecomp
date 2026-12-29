@@ -1039,7 +1039,7 @@ u8 SkillTarget::PickPartyMember() {
     if (data_020ddb30->mMultiplayerMode) {
         return 0;
     }
-    if (data_020ddb30->mFlags->Test(4011)) {
+    if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
         return 0;
     }
     MenuTouch touch;

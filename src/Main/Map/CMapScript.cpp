@@ -452,7 +452,7 @@ bool CMapScript::ClampCamera(cVecFx32 &position) {
 }
 
 void CMapScript::UpdateAreaEffects(const cVecFx32 &) {
-    bool enabled = !GetGameData()->mFlags->Test(4004);
+    bool enabled = !GetGameData()->mFlags->Test(GameData::FLAG_NO_AREAS);
     bool running = false;
     if (CAdvManager::GetInstance()->mScript->IsRunning()) {
         running = true;
@@ -623,7 +623,7 @@ void CMapScript::LoadNpcs() {
                         for (u32 j = 0; j < game->mGimmickData[0]; ++j) {
                             u32 area = game->mGimmickData[j + 1];
                             if (area == game->mDungeonNo) {
-                                if (game->mFlags->Test(97 + j)) {
+                                if (game->mFlags->Test(GameData::FLAG_SWITCHES + j)) {
                                     character->PlayMotion(15, FX32_ONE);
                                     character->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                 }
@@ -644,7 +644,8 @@ void CMapScript::LoadNpcs() {
 }
 
 void CMapScript::SpawnEnemies() {
-    if (GetGameData()->mFlags->Test(4001) || GetGameData()->mFlags->Test(4015) || !mSpawnPositionCount) {
+    if (GetGameData()->mFlags->Test(GameData::FLAG_NO_SPAWNS) ||
+        GetGameData()->mFlags->Test(GameData::FLAG_NO_INITIAL_SPAWNS) || !mSpawnPositionCount) {
         return;
     }
     u8 *positions = new(2, NULL, 0) u8[mSpawnPositionCount];
@@ -662,7 +663,7 @@ void CMapScript::SpawnEnemies() {
 }
 
 void CMapScript::RespawnEnemy() {
-    if (!GetGameData()->mFlags->Test(4001) && mSpawnPositionCount) {
+    if (!GetGameData()->mFlags->Test(GameData::FLAG_NO_SPAWNS) && mSpawnPositionCount) {
         u8 *positions = new(2, NULL, 0) u8[mSpawnPositionCount];
         this->ShufflePositions(positions, mSpawnPositionCount);
         for (u8 slot = 0; slot < 13; ++slot) {
@@ -706,7 +707,7 @@ void CMapScript::RespawnEnemy() {
 }
 
 void CMapScript::SummonEnemies(u32 count) {
-    if (GetGameData()->mFlags->Test(4002) || !mSummonPositionCount) {
+    if (GetGameData()->mFlags->Test(GameData::FLAG_NO_SUMMONS) || !mSummonPositionCount) {
         return;
     }
     u8 *positions = new(2, NULL, 0) u8[mSummonPositionCount];

@@ -392,7 +392,7 @@ s32 cMainEffect::Draw() {
                 this->DrawCursor();
             } else {
                 mWasHidden = true;
-                if (data_020ddb30->mFlags->Test(4013)) {
+                if (data_020ddb30->mFlags->Test(GameData::FLAG_SHOW_CONTROLS)) {
                     this->DrawControls();
                     this->DrawShortcuts();
                     this->DrawFaces();
@@ -412,7 +412,7 @@ s32 cMainEffect::Draw() {
                         }
                         NNS_G2dTickCellAnimation(&FieldCursor::GetInstance()->mAnimation.mAnimation, FX32_ONE);
                     }
-                } else if (data_020ddb30->mFlags->Test(4012)) {
+                } else if (data_020ddb30->mFlags->Test(GameData::FLAG_SCRIPT_CURSOR)) {
                     this->DrawCursor();
                 } else {
                     FieldCursor::GetInstance()->Reset();
@@ -703,7 +703,8 @@ void cMainEffect::DrawControls() {
     MenuManager *menu          = MenuManager::GetInstance();
     GameData *game             = data_020ddb30;
     ShortcutManager *shortcuts = ShortcutManager::GetInstance();
-    if (!game->mFlags->Test(4010) && (game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
+    if (!game->mFlags->Test(GameData::FLAG_NO_MENU_BUTTON) &&
+        (game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
         game->mMapType != GameData::MAP_TOWER_CHAT && menu->IsButtonEnabled(0)) {
         u16 sequence = menu->GetButtonState(0);
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 224, 176, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 0,
@@ -729,7 +730,7 @@ void cMainEffect::DrawControls() {
     if (menu->mTownIcons) {
         return;
     }
-    if (!game->mFlags->Test(82)) {
+    if (!game->mFlags->Test(GameData::FLAG_SHORTCUTS_HIDDEN)) {
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 128, -4, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 0x401,
                                      4, 0);
 
@@ -773,11 +774,11 @@ void cMainEffect::DrawControls() {
     }
     if (!game->mMultiplayerMode) {
         if (menu->IsButtonEnabled(12) || menu->IsButtonEnabled(13)) {
-            u16 sequence = game->mFlags->Test(81) ? 40 : 19;
+            u16 sequence = game->mFlags->Test(GameData::FLAG_FACES_HIDDEN) ? 40 : 19;
             menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 128, 96, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 1,
                                          sequence, 0);
         }
-        if (!game->mFlags->Test(81)) {
+        if (!game->mFlags->Test(GameData::FLAG_FACES_HIDDEN)) {
             if (menu->IsButtonEnabled(12)) {
                 u16 sequence = menu->GetButtonState(12) ? 15 : 14;
                 menu->GetMainOam()->DrawCell(&mCells, &mAnimations, -2, -5, mObjChars.mTileOffset, mObjPalette.mFirstPalette,
@@ -922,7 +923,7 @@ void cMainEffect::DrawGameOver() {
 void cMainEffect::DrawShortcuts() {
     s32 i;
     MenuManager *menu = MenuManager::GetInstance();
-    if (menu->mTownIcons || data_020ddb30->mFlags->Test(82)) {
+    if (menu->mTownIcons || data_020ddb30->mFlags->Test(GameData::FLAG_SHORTCUTS_HIDDEN)) {
         return;
     }
     u8 page = ShortcutManager::GetInstance()->GetCurrentPage();
@@ -1028,7 +1029,7 @@ void cMainEffect::DrawShortcutInfo() {
 void cMainEffect::DrawFaces() {
     s32 i;
     MenuManager *menu = MenuManager::GetInstance();
-    if (data_020ddb30->mMultiplayerMode || menu->mTownIcons || data_020ddb30->mFlags->Test(81)) {
+    if (data_020ddb30->mMultiplayerMode || menu->mTownIcons || data_020ddb30->mFlags->Test(GameData::FLAG_FACES_HIDDEN)) {
         return;
     }
     if (MenuManager::GetInstance()->IsButtonEnabled(38)) {
@@ -1318,7 +1319,7 @@ void cMainEffect::ResetButtons() {
         menu->mShortcutSlot = 4;
         return;
     }
-    if (data_020ddb30->mFlags->Test(82)) {
+    if (data_020ddb30->mFlags->Test(GameData::FLAG_SHORTCUTS_HIDDEN)) {
         menu->SetButtonState(2, 0, 0);
         menu->SetButtonState(3, 0, 0);
         menu->SetButtonState(4, 0, 0);
@@ -1338,7 +1339,7 @@ void cMainEffect::ResetButtons() {
         menu->SetButtonState(8, 1, 0);
         menu->SetButtonState(9, 0, 0);
     }
-    if (data_020ddb30->mFlags->Test(81)) {
+    if (data_020ddb30->mFlags->Test(GameData::FLAG_FACES_HIDDEN)) {
         menu->SetButtonState(10, 0, 0);
         menu->SetButtonState(11, 0, 0);
         menu->SetButtonState(12, 0, 0);
@@ -1390,7 +1391,8 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
     }
     if ((game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
         game->mMapType != GameData::MAP_TOWER_CHAT) {
-        if (!game->mFlags->Test(4010) && data_020ddbbc->mMenuEnabled && this->TouchButton(touch, 0, &result, true)) {
+        if (!game->mFlags->Test(GameData::FLAG_NO_MENU_BUTTON) && data_020ddbbc->mMenuEnabled &&
+            this->TouchButton(touch, 0, &result, true)) {
             menu->mTransition                                      = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 1;
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
@@ -1444,7 +1446,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
         game->mMode = 6;
         data_020ddbd8->PlaySound(4);
     }
-    if (!game->mFlags->Test(4009)) {
+    if (!game->mFlags->Test(GameData::FLAG_NO_SHORTCUTS)) {
         for (s32 i = 0; i < 4; i++) {
             if (this->HitButton(touch, i + 2) && (touch->flags & 1) && !(touch->flags & 2)) {
                 this->PressShortcut(i);
@@ -1483,7 +1485,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
             this->ShowFaces();
             data_020ddbd8->PlaySound(0);
         }
-        if (!data_020ddb30->mFlags->Test(4011)) {
+        if (!data_020ddb30->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
             bool targeting = false;
             if (data_020ddbbc->mMode == FieldController::MODE_SKILL) {
                 s16 id;
@@ -1547,7 +1549,8 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
             }
         }
     }
-    if (!game->mFlags->Test(4010) && (game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
+    if (!game->mFlags->Test(GameData::FLAG_NO_MENU_BUTTON) &&
+        (game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
         game->mMapType != GameData::MAP_TOWER_CHAT && !data_020ddbbc->mChoosingMessage && data_020ddbbc->mMenuEnabled &&
         !CAdvManager::GetInstance()->mScript->IsRunning()) {
         if (gPadPressed & (PAD_BUTTON_A | PAD_BUTTON_X | PAD_BUTTON_Y | PAD_BUTTON_B)) {
@@ -1688,11 +1691,11 @@ u8 cMainEffect::HandleGameOverTouch(MenuTouch *touch, u8 result) {
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             for (s32 i = 0; i < 2; i++) {
                 if (this->TouchButton(touch, 28 + i, &result, false)) {
-                    game->mFlags->Clear(4006);
-                    game->mFlags->Clear(4007);
-                    game->mFlags->Clear(4001);
-                    game->mFlags->Clear(4000);
-                    game->mFlags->Clear(4016);
+                    game->mFlags->Clear(GameData::FLAG_NO_WINGS);
+                    game->mFlags->Clear(GameData::FLAG_NO_TEMPORARY_SAVE);
+                    game->mFlags->Clear(GameData::FLAG_NO_SPAWNS);
+                    game->mFlags->Clear(GameData::FLAG_NO_AI);
+                    game->mFlags->Clear(GameData::FLAG_CONTINUING);
                     if (i == 1) {
                         GX_DispOff();
                         GXS_DispOff();
@@ -1700,7 +1703,7 @@ u8 cMainEffect::HandleGameOverTouch(MenuTouch *touch, u8 result) {
                         OS_WaitVBlankIntr();
                         OS_ResetSystem(OS_GetResetParameter() + 1);
                     } else if (i == 0) {
-                        game->mFlags->Set(4016);
+                        game->mFlags->Set(GameData::FLAG_CONTINUING);
                         u32 zeny = Inventory::GetInstance()->mZeny;
                         Inventory::GetInstance()->SubtractMoney(zeny / 4);
                         cGuildManager::GetInstance()->SubtractFame(10);
@@ -2330,7 +2333,7 @@ void cMainEffect::HideShortcuts() {
     menu->SetButtonState(7, 1, 0);
     menu->SetButtonState(9, 1, 0);
 
-    data_020ddb30->mFlags->Set(82);
+    data_020ddb30->mFlags->Set(GameData::FLAG_SHORTCUTS_HIDDEN);
 }
 
 void cMainEffect::ShowShortcuts() {
@@ -2345,7 +2348,7 @@ void cMainEffect::ShowShortcuts() {
     menu->SetButtonState(7, 0, 0);
     menu->SetButtonState(9, 0, 0);
 
-    data_020ddb30->mFlags->Clear(82);
+    data_020ddb30->mFlags->Clear(GameData::FLAG_SHORTCUTS_HIDDEN);
 }
 
 void cMainEffect::HideFaces() {
@@ -2355,7 +2358,7 @@ void cMainEffect::HideFaces() {
     menu->SetButtonState(12, 0, 0);
     menu->SetButtonState(13, 1, 0);
 
-    data_020ddb30->mFlags->Set(81);
+    data_020ddb30->mFlags->Set(GameData::FLAG_FACES_HIDDEN);
 }
 
 void cMainEffect::ShowFaces() {
@@ -2365,7 +2368,7 @@ void cMainEffect::ShowFaces() {
     menu->SetButtonState(12, 1, 0);
     menu->SetButtonState(13, 0, 0);
 
-    data_020ddb30->mFlags->Clear(81);
+    data_020ddb30->mFlags->Clear(GameData::FLAG_FACES_HIDDEN);
 }
 
 void cMainEffect::PressShortcut(s32 slot) {
@@ -2646,7 +2649,7 @@ void cMainEffect::UpdateWarp() {
             field->ChangeMap(type, no, pos, 1);
             field->mPaused = 0;
             if (gMapCategories[(u8) type] == GameData::CATEGORY_FIELD) {
-                data_020ddb30->mFlags->Set(4019);
+                data_020ddb30->mFlags->Set(GameData::FLAG_FLY_WING_USED);
             }
             break;
         }

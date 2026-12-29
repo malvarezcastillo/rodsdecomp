@@ -90,6 +90,48 @@ struct GameData {
         CATEGORY_TOWN_MENU   = 14
     };
 
+    // Flags in mFlags. The others belong to the story, the quests and the treasure chests.
+    enum GameFlag {
+        FLAG_AI_SKILLS             = 54, // before the story allows them
+        FLAG_CONTINUE_GEFFEN       = 64,
+        FLAG_CONTINUE_MOROCC       = 65,
+        FLAG_CONTINUE_PRONTERA     = 66,
+        FLAG_CONTINUE_JUNO         = 67,
+        FLAG_CONTINUE_LIGHTHALZEN  = 68,
+        FLAG_FACES_HIDDEN          = 81,
+        FLAG_SHORTCUTS_HIDDEN      = 82,
+        FLAG_QUEST_CLEARED         = 85,
+        FLAG_AIRSHIP_TO_JUNO       = 86,
+        FLAG_FIELD_INTRO_SHOWN     = 87,
+        FLAG_RETURN_TO_TOWN_MENU   = 88,
+        FLAG_TOWER_15_CLEARED      = 89,
+        FLAG_TOWER_30_CLEARED      = 90,
+        FLAG_RETURN_TO_TOWER_LOBBY = 91,
+        FLAG_SWITCHES              = 97, // of a gimmick, up to three
+        FLAG_NO_AI                 = 4000, // set during events
+        FLAG_NO_SPAWNS             = 4001,
+        FLAG_NO_SUMMONS            = 4002,
+        FLAG_NO_AREAS              = 4004,
+        FLAG_NO_FIELD_INPUT        = 4005,
+        FLAG_NO_WINGS              = 4006,
+        FLAG_NO_TEMPORARY_SAVE     = 4007,
+        FLAG_NO_ATTACKING          = 4008,
+        FLAG_NO_SHORTCUTS          = 4009,
+        FLAG_NO_MENU_BUTTON        = 4010,
+        FLAG_NO_PARTY_PICKING      = 4011,
+        FLAG_SCRIPT_CURSOR         = 4012, // the script shows the cursor
+        FLAG_SHOW_CONTROLS         = 4013, // also while a script runs
+        FLAG_WARP_BY_SKILL         = 4014, // without a Butterfly Wing
+        FLAG_NO_INITIAL_SPAWNS     = 4015,
+        FLAG_CONTINUING            = 4016, // after a game over
+        FLAG_NO_MOVING             = 4017,
+        FLAG_NO_ENEMY_AI           = 4018,
+        FLAG_FLY_WING_USED         = 4019,
+        FLAG_FIXED_GUILD_MAP       = 4020, // not the one for the guild rank
+
+        FLAG_SKIP_TITLE_INTRO = FLAG_NO_AI // the title screen uses the same flag
+    };
+
     enum DungeonSyncPhase {
         DUNGEON_SYNC_NONE,
         DUNGEON_SYNC_REQUESTED,

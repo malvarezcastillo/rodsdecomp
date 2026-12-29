@@ -227,7 +227,7 @@ namespace MultiMenu {
                 mScreen                                  = 0;
                 break;
             case 3:
-                data_020ddb30->mFlags->Set(91);
+                data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                 ReturnToFieldMenu();
                 break;
         }

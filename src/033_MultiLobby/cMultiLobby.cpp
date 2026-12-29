@@ -743,7 +743,7 @@ namespace MultiMenu {
             if (FirstArea == 0) {
                 this->SetPage(9);
             } else {
-                data_020ddb30->mFlags->SetRange(97, 3, false);
+                data_020ddb30->mFlags->SetRange(GameData::FLAG_SWITCHES, 3, false);
                 GameData *game     = data_020ddb30;
                 Multiplayer *multi = Multiplayer::GetInstance();
                 multi->CreateExchangeToken(game->GetWifiUser(), &mToken);

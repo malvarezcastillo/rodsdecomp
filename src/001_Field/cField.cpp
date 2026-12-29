@@ -242,7 +242,7 @@ void cField::LoadData() {
         }
         if (GetGameData()->mMapType >= GameData::MAP_GEFFEN_MENU &&
             GetGameData()->mMapType <= GameData::MAP_LIGHTHALZEN_MENU) {
-            GetGameData()->mFlags->Clear(87);
+            GetGameData()->mFlags->Clear(GameData::FLAG_FIELD_INTRO_SHOWN);
             u16 type = 0xff;
             u8 number;
             fx32 x, y, z;
@@ -904,7 +904,7 @@ void cField::ChangeMap() {
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mGameOver) {
         if (MenuManager::GetInstance()->mContinued) {
             MenuManager::GetInstance()->mContinued = 0;
-            GetGameData()->mFlags->Set(88);
+            GetGameData()->mFlags->Set(GameData::FLAG_RETURN_TO_TOWN_MENU);
             LuaScript lua;
             lua.Open();
             lua_settop(lua.mState, 0);
@@ -912,7 +912,7 @@ void cField::ChangeMap() {
             lua.RunFile("/script/town_menu/game_over.lbn");
             lua.Close();
         }
-        game.mFlags->Clear(0xFB0);
+        game.mFlags->Clear(GameData::FLAG_CONTINUING);
         cVecFx32 position(CMapScript::GetInstance()->mPositions[0]);
         SetFieldPosition(field, position);
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->HideGameOver();
@@ -945,8 +945,8 @@ void cField::ChangeMap() {
                 leader = i;
             }
         }
-        if (GetGameData()->mFlags->Test(0xFB3)) {
-            GetGameData()->mFlags->Clear(0xFB3);
+        if (GetGameData()->mFlags->Test(GameData::FLAG_FLY_WING_USED)) {
+            GetGameData()->mFlags->Clear(GameData::FLAG_FLY_WING_USED);
             {
                 cCharacter *character = data_020ddb08->GetCharacter(1);
                 if (character) {

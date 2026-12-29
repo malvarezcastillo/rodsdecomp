@@ -195,7 +195,7 @@ namespace MultiMenu {
             data_020ddb30->mMultiplayerMode = 0;
             Multiplayer::DestroyWifi();
             Network::GetInstance()->Init(true, false, 0, NULL, NULL);
-            data_020ddb30->mFlags->Set(91);
+            data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
         }
         if (mPage == 0 && this->CheckButton(touch, 1, &result)) {
             ChangeMainMenu(52);

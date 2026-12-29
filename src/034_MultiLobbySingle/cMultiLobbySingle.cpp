@@ -161,7 +161,7 @@ namespace MultiMenu {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 0);
                     ReturnToFieldMenu();
                     data_020ddbd8->PlaySound(1);
-                    data_020ddb30->mFlags->Set(91);
+                    data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                 }
             }
         } else {
@@ -276,7 +276,7 @@ namespace MultiMenu {
     }
 
     void cMultiLobbySingle::Release() {
-        if (data_020ddb30->mFlags->Test(91)) {
+        if (data_020ddb30->mFlags->Test(GameData::FLAG_RETURN_TO_TOWER_LOBBY)) {
             data_020ddb08->RestoreParty(0);
             MenuManager::GetInstance()->RefreshFieldMenus();
         }

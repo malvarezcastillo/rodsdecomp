@@ -59,8 +59,8 @@ void cNewGame::Update() {
     data_020ddb30->mFlags->ClearAll();
     data_020ddb30->InitFlags();
     data_020ddb30->mFlags->Set(4003);
-    data_020ddb30->mFlags->Set(4001);
-    data_020ddb30->mFlags->Set(4000);
+    data_020ddb30->mFlags->Set(GameData::FLAG_NO_SPAWNS);
+    data_020ddb30->mFlags->Set(GameData::FLAG_NO_AI);
     cTaskManager::GetInstance()->mFrameCount = 0;
     cTaskID::GetInstance()->mNext            = 2;
     mRunning                                 = 0;

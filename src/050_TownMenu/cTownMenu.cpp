@@ -339,8 +339,8 @@ namespace TownMenu {
         u8 town                                       = mTown;
         MenuManager::GetInstance()->mShopTown         = town;
         MenuManager::GetInstance()->mHasEventPosition = 1;
-        if (data_020ddb30->mFlags->Test(88)) {
-            data_020ddb30->mFlags->Clear(88);
+        if (data_020ddb30->mFlags->Test(GameData::FLAG_RETURN_TO_TOWN_MENU)) {
+            data_020ddb30->mFlags->Clear(GameData::FLAG_RETURN_TO_TOWN_MENU);
             this->LoadEntries(1);
             returning = 1;
         } else {
@@ -1053,9 +1053,9 @@ namespace TownMenu {
         mLeaving = true;
         if (mEntries[mSelected].action == TRAVEL) {
             if (mTown == 2) {
-                data_020ddb30->mFlags->Set(86);
+                data_020ddb30->mFlags->Set(GameData::FLAG_AIRSHIP_TO_JUNO);
             } else if (mTown == 3) {
-                data_020ddb30->mFlags->Clear(86);
+                data_020ddb30->mFlags->Clear(GameData::FLAG_AIRSHIP_TO_JUNO);
             }
             data_020ddbd8->StopBgm(120);
         }
@@ -1063,7 +1063,7 @@ namespace TownMenu {
             MenuManager::GetInstance()->mShopTown = -1;
         }
         if (mEntries[mSelected].action == ENTER_SHOP) {
-            data_020ddb30->mFlags->Set(88);
+            data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWN_MENU);
         }
     }
 

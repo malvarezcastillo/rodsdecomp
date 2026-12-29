@@ -313,7 +313,7 @@ void cFieldQuest::DrawText() {
             if (quest->mFlags[3] && data->mFlags->Test(quest->mFlags[3])) {
                 showReward = true;
             }
-            if (quest->mId == cGuildManager::GetInstance()->mQuestId && data->mFlags->Test(85)) {
+            if (quest->mId == cGuildManager::GetInstance()->mQuestId && data->mFlags->Test(GameData::FLAG_QUEST_CLEARED)) {
                 showReward = true;
             }
         }

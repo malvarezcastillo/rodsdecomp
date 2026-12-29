@@ -40,9 +40,9 @@ namespace MultiMenu {
             MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
         }
         if (data_020ddb30->mFloor == 15) {
-            data_020ddb30->mFlags->Set(89);
+            data_020ddb30->mFlags->Set(GameData::FLAG_TOWER_15_CLEARED);
         } else if (data_020ddb30->mFloor == 30) {
-            data_020ddb30->mFlags->Set(90);
+            data_020ddb30->mFlags->Set(GameData::FLAG_TOWER_30_CLEARED);
         }
     }
 

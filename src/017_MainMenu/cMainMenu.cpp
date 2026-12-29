@@ -583,7 +583,7 @@ void cMainMenu::DrawText() {
             }
             {
                 s16 y;
-                if (data_020ddb30->mFlags->Test(4007)) {
+                if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
                     y = 0;
                 } else {
                     y = MenuManager::GetInstance()->GetButtonState(10);
@@ -655,7 +655,7 @@ void cMainMenu::DrawButtons() {
             panel.priority = 2;
             sequence       = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
             this->DrawPanelButton(9, panel.offset, 60, sequence);
-            if (data_020ddb30->mFlags->Test(4007)) {
+            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
                 optionSequence = MAIN_MENU_BUTTON_DISABLED;
                 yOffset        = 0;
             } else {
@@ -1151,7 +1151,7 @@ u8 cMainMenu::HandleSettings(MenuTouch *touch, u8 result) {
             result                                     = 1;
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 10) {
-            if (data_020ddb30->mFlags->Test(4007)) {
+            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
                 data_020ddbd8->PlaySound(2);
             } else {
                 MenuManager::GetInstance()->ClearButtons();

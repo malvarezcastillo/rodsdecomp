@@ -247,7 +247,7 @@ namespace MultiMenu {
                         game->mMultiplayerMode = 0;
                         Multiplayer::DestroyLocal();
                         Network::GetInstance()->Init(true, false, 0, NULL, NULL);
-                        game->mFlags->Set(91);
+                        game->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                         data_020ddbd8->PlaySound(1);
                         break;
                     case 1:

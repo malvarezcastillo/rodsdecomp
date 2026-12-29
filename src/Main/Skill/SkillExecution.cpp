@@ -1452,7 +1452,7 @@ void SkillExecution::StealItem() {
 void SkillExecution::Teleport() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    data_020ddb30->mFlags->Set(4014);
+    data_020ddb30->mFlags->Set(GameData::FLAG_WARP_BY_SKILL);
     MenuManager *menu = MenuManager::GetInstance();
     menu->ClearButtons();
     menu->SetButtonState(0, 1, 0);

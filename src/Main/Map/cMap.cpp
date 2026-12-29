@@ -273,7 +273,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
     if (mMapType == type && mMapNo == number) {
         return;
     }
-    if (!GetGameData()->mFlags->Test(0xFB4) && type == GameData::MAP_GUILD_1) {
+    if (!GetGameData()->mFlags->Test(GameData::FLAG_FIXED_GUILD_MAP) && type == GameData::MAP_GUILD_1) {
         s8 tier = 0;
         cGuildManager::GetInstance()->GetMemberLimit((u8 *) &tier);
         if (tier == 2) {
@@ -577,7 +577,7 @@ static inline bool IsLocalMultiplayer() {
 
 void cMap::CreateMultiDungeon() {
     GameData *game = GetGameData();
-    game->mFlags->SetRange(97, 3, false);
+    game->mFlags->SetRange(GameData::FLAG_SWITCHES, 3, false);
     int floor = game->mFloor + 1;
     if (floor < 1) {
         floor = 1;

@@ -377,7 +377,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                         if (touch->flags == 1) {
                             mPressed = button;
                         } else if (touch->flags == 4 && mPressed == button) {
-                            data_020ddb30->mFlags->Clear(4014);
+                            data_020ddb30->mFlags->Clear(GameData::FLAG_WARP_BY_SKILL);
                             if (MenuManager::GetInstance()->mPreviousMainMenuId == 10) {
                                 ReturnToFieldMenu();
                             } else {
@@ -441,7 +441,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == 1) {
                     mPressed = 6;
                 } else if (touch->flags == 4 && mPressed == 6) {
-                    if (!data_020ddb30->mFlags->Test(4014)) {
+                    if (!data_020ddb30->mFlags->Test(GameData::FLAG_WARP_BY_SKILL)) {
                         s32 count = Inventory::GetInstance()->GetQuantity(ITEM_CONSUMPTION, 16, 1);
                         Inventory::GetInstance()->RemoveItem(ITEM_CONSUMPTION, 16, 1, 1);
                         if (count <= 1) {
@@ -451,7 +451,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                             }
                         }
                     }
-                    data_020ddb30->mFlags->Clear(4014);
+                    data_020ddb30->mFlags->Clear(GameData::FLAG_WARP_BY_SKILL);
                     cMap::GetInstance()->Unload(true);
                     if (MenuManager::GetInstance()->mActiveSkill != -1) {
                         MenuManager::GetInstance()->CancelShortcutSkill(1);

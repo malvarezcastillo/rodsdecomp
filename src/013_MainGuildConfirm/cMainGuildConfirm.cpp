@@ -494,7 +494,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                                 ReturnToFieldMenu(8);
                                 MenuManager::GetInstance()->SetMode(0);
                                 data_020ddb30->mMultiplayerMode = 0;
-                                data_020ddb30->mFlags->Set(91);
+                                data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                             } else {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
                                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;

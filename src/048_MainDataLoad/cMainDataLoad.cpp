@@ -541,7 +541,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                     result                                     = 1;
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
-                    data_020ddb30->mFlags->Set(4000);
+                    data_020ddb30->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
                     data_020ddbd8->PlaySound(1);
                     MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;

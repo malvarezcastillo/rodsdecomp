@@ -278,7 +278,7 @@ void cNameEntryTask::Update() {
                 mRunning                      = 0;
             }
         } else if (mEntry->mState == 4) {
-            data_020ddb30->mFlags->Set(4000);
+            data_020ddb30->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
             strcpy(data_020ddb30->mUnits[0].mName, sDefaultNames[0]);
             data_020ddb30->mMode          = 0;
             cTaskID::GetInstance()->mNext = 1;

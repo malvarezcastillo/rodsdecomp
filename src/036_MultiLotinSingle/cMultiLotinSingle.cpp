@@ -463,7 +463,7 @@ namespace MultiMenu {
                 this->ShowActions(14);
                 break;
             case 9:
-                data_020ddb30->mFlags->Set(91);
+                data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                 ReturnToFieldMenu();
                 break;
         }

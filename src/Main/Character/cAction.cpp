@@ -160,10 +160,11 @@ void cAction::UpdateThink(fx32 elapsed) {
         }
         if (mManualAction == 20) {
             bool enabled = true;
-            if (data_020ddb30->mFlags->Test(4000)) {
+            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_AI)) {
                 enabled = false;
             }
-            if (data_020ddb30->mFlags->Test(4018) && this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
+            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_ENEMY_AI) &&
+                this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                 enabled = false;
             }
             if (!enabled && this->GetAppearance().mJob != 84 && this->GetAppearance().mJob != 85) {
@@ -721,7 +722,7 @@ static inline void AdvanceGimmick(cCharacter *target, u32 step) {
         OpenGimmick(target);
         data_020ddbd8->PlaySound(57);
         if (data_020ddb30->mGimmickData[0] == step) {
-            data_020ddb30->mFlags->Set(97);
+            data_020ddb30->mFlags->Set(GameData::FLAG_SWITCHES);
             GetFieldMap()->ShowMessage(22, NULL, 0);
         }
     }
@@ -897,11 +898,11 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                             } else if (interaction->mTag == 0xfdfd00) {
                                 switch (target->mInteraction.mType) {
                                     case 0:
-                                        if (!GetGameData()->mFlags->Test(mId + 97)) {
+                                        if (!GetGameData()->mFlags->Test(mId + GameData::FLAG_SWITCHES)) {
                                             s32 count = 0, total = 0;
-                                            GetGameData()->mFlags->Set(mId + 97);
+                                            GetGameData()->mFlags->Set(mId + GameData::FLAG_SWITCHES);
                                             for (s32 i = 0; i < 3; i++) {
-                                                if (GetGameData()->mFlags->Test(i + 97)) {
+                                                if (GetGameData()->mFlags->Test(i + GameData::FLAG_SWITCHES)) {
                                                     count++;
                                                 }
                                                 if (GetGameData()->mPartyIds[(u8) i] != -1) {
@@ -920,12 +921,12 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                                         if (!GetGameData()->IsGimmickCleared()) {
                                             for (s32 i = 0; i < GetGameData()->mGimmickData[0]; i++) {
                                                 if (GetGameData()->mGimmickData[i + 1] == GetGameData()->mDungeonNo &&
-                                                    !GetGameData()->mFlags->Test(i + 97)) {
-                                                    GetGameData()->mFlags->Set(i + 97);
+                                                    !GetGameData()->mFlags->Test(i + GameData::FLAG_SWITCHES)) {
+                                                    GetGameData()->mFlags->Set(i + GameData::FLAG_SWITCHES);
                                                     OpenGimmick(target);
                                                     data_020ddbd8->PlaySound(57);
                                                 }
-                                                if (GetGameData()->mFlags->Test(i + 97)) {
+                                                if (GetGameData()->mFlags->Test(i + GameData::FLAG_SWITCHES)) {
                                                     count++;
                                                 }
                                             }
@@ -1490,7 +1491,7 @@ bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
             if (!useSkills) {
                 continue;
             }
-            if (!data_020ddb30->mFlags->Test(54) && data_020ddb30->mProgress < 105) {
+            if (!data_020ddb30->mFlags->Test(GameData::FLAG_AI_SKILLS) && data_020ddb30->mProgress < 105) {
                 continue;
             }
             if (rule->mSkill == 69 || rule->mSkill == 168) {
@@ -1640,7 +1641,7 @@ bool cAction::ChoosePartyAction(fx32 &elapsed) {
             mChosenAction = 2;
             break;
         case 1:
-            if (data_020ddb30->mFlags->Test(54) || data_020ddb30->mProgress >= 105) {
+            if (data_020ddb30->mFlags->Test(GameData::FLAG_AI_SKILLS) || data_020ddb30->mProgress >= 105) {
                 if (mSkillDelay) {
                     return false;
                 }

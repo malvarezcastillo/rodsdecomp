@@ -376,7 +376,7 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
                             data_020ddb30->mMultiplayerMode           = 0;
-                            data_020ddb30->mFlags->Set(91);
+                            data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                             data_020ddbd8->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId != 255) {
                             MenuManager::GetInstance()->mTransition = 8;
