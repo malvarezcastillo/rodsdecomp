@@ -186,50 +186,75 @@ extern const void *const gJobDataTables[] = {
     gEquipmentIcons, data_020c4c98, data_020c4cc0,   data_020c4ce8, data_020c4d54, gSundriesIcons,
     gMapCategories,  gCardArtIds,   gEventItemIcons, data_020c509e, data_020c515c,
 };
+
+// Fake match: the dual-wield loop advances by one row and keeps the two column offsets in registers.
+#pragma push
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
 bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right, CharacterAppearance *appearance) {
+    s32 leftValue;
+    s32 rightValue;
+    u32 i;
     bool changed   = false;
     bool alternate = (u32) job / 17 != 0;
     if (!appearance) {
         return false;
     }
     appearance->mUnk_10 = appearance->mUnk_14 = 0xffff;
-    job %= 17;
-    if (left != ITEM_SHIELD && job == 12) {
+
+    s32 baseJob = job % 17;
+    if (left != ITEM_SHIELD && baseJob == 12) {
         if (left >= ITEM_KNIFE && left <= ITEM_BOOK && right >= ITEM_KNIFE && right <= ITEM_BOOK) {
-            for (u32 i = 0; i < 6; ++i) {
-                u16 *row = sDualWield[i];
-                u16 b    = row[right - ITEM_KNIFE];
-                u16 a    = row[left - ITEM_KNIFE];
-                if (a != 0xffff && a == b) {
-                    appearance->mUnk_10 = alternate ? a + 56 : a;
+            s32 leftIndex       = left - ITEM_KNIFE;
+            s32 rightIndex      = right - ITEM_KNIFE;
+            const u16(*row)[12] = sDualWield;
+            for (i = 0; i < 6; ++i, ++row) {
+                leftValue  = (*row)[leftIndex];
+                rightValue = (*row)[rightIndex];
+                if (leftValue != 0xffff && leftValue == rightValue) {
+                    if (alternate) {
+                        leftValue += 56;
+                    }
                     appearance->mUnk_14 = 0xffff;
+                    appearance->mUnk_10 = leftValue;
                     changed             = true;
                     break;
                 }
             }
         } else if (left >= ITEM_KNIFE && left <= ITEM_BOOK) {
-            appearance->mUnk_10 = alternate ? sWeapons[job][left - ITEM_KNIFE] + 56 : sWeapons[job][left - ITEM_KNIFE];
+            s32 weapon          = left - ITEM_KNIFE;
+            appearance->mUnk_10 = alternate ? sWeapons[baseJob][weapon] + 56 : sWeapons[baseJob][weapon];
             changed             = true;
         } else if (right >= ITEM_KNIFE && right <= ITEM_BOOK) {
-            appearance->mUnk_10 = alternate ? sWeapons[job][right - ITEM_KNIFE] + 56 : sWeapons[job][right - ITEM_KNIFE];
+            s32 weapon          = right - ITEM_KNIFE;
+            appearance->mUnk_10 = alternate ? sWeapons[baseJob][weapon] + 56 : sWeapons[baseJob][weapon];
             changed             = true;
         }
     } else {
         if (left == ITEM_SHIELD) {
             s32 shield = (u32) id / 2;
-            if (job != 7 && job != 14) {
-                appearance->mUnk_14 = alternate ? sShields[job][shield] + 31 : sShields[job][shield];
+            if (baseJob != 7 && baseJob != 14) {
+                if (alternate) {
+                    appearance->mUnk_14 = sShields[baseJob][shield] + 31;
+                } else {
+                    appearance->mUnk_14 = sShields[baseJob][shield];
+                }
             }
             changed = true;
         }
         if (right >= ITEM_KNIFE && right <= ITEM_BOOK) {
-            if (job != 14) {
-                appearance->mUnk_10 = alternate ? sWeapons[job][right - ITEM_KNIFE] + 56 : sWeapons[job][right - ITEM_KNIFE];
+            s32 weapon = right - ITEM_KNIFE;
+            if (baseJob != 14) {
+                if (alternate) {
+                    appearance->mUnk_10 = sWeapons[baseJob][weapon] + 56;
+                } else {
+                    appearance->mUnk_10 = sWeapons[baseJob][weapon];
+                }
             }
             changed = true;
         }
     }
-    if (job == 12 && right == ITEM_TYPE_COUNT) {
+    if (baseJob == 12 && right == ITEM_TYPE_COUNT) {
         right = left;
     }
     switch (right) {
@@ -259,6 +284,7 @@ bool JobData::SetWeaponAppearance(s32 job, ItemType left, s32 id, ItemType right
     }
     return changed;
 }
+#pragma pop
 
 s32 JobData::func_02084e90(s32 index) {
     return sUnk_020c4d14[(u32) index / 2];
