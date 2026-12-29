@@ -22,31 +22,34 @@ void cBase3DScene::vfunc_58() {
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 
-void cBase3DScene::InitTextureHeaps(u32 count, const u32 *sizes, const u32 *blockCounts) {
-    u32 available        = GX_GetSizeOfTex();
-    cTexVrmMngr *manager = cTexPixVrmMngr::GetInstance();
-    manager->Init(available, count);
-    for (u32 i = 0; i < count; i++) {
-        u32 size = sizes[i];
+// A zero-sized heap takes all remaining space in the current bank.
+struct HeapBuilder {
+    cTexVrmMngr *manager;
+
+    void Add(u32 index, u32 size, u32 blockCount, u32 &available) {
         if (!size) {
             size = available;
         }
-        manager->InitHeap(i, size, blockCounts[i]);
+        manager->InitHeap(index, size, blockCount);
         available -= size;
+    }
+};
+
+void cBase3DScene::InitTextureHeaps(u32 count, const u32 *sizes, const u32 *blockCounts) {
+    u32 available       = GX_GetSizeOfTex();
+    HeapBuilder builder = {cTexPixVrmMngr::GetInstance()};
+    builder.manager->Init(available, count);
+    for (u32 i = 0; i < count; ++i) {
+        builder.Add(i, sizes[i], blockCounts[i], available);
     }
 }
 
 void cBase3DScene::InitPaletteHeaps(u32 count, const u32 *sizes, const u32 *blockCounts) {
-    u32 available        = GX_GetSizeOfTexPltt();
-    cTexVrmMngr *manager = cTexPltVrmMngr::GetInstance();
-    manager->Init(available, count);
-    for (u32 i = 0; i < count; i++) {
-        u32 size = sizes[i];
-        if (!size) {
-            size = available;
-        }
-        manager->InitHeap(i, size, blockCounts[i]);
-        available -= size;
+    u32 available       = GX_GetSizeOfTexPltt();
+    HeapBuilder builder = {cTexPltVrmMngr::GetInstance()};
+    builder.manager->Init(available, count);
+    for (u32 i = 0; i < count; ++i) {
+        builder.Add(i, sizes[i], blockCounts[i], available);
     }
 }
 

@@ -1219,9 +1219,10 @@ src/Main/Text/cStrTbl.cpp:
     .data       start:0x020c20b8 end:0x020c20dc
 
 src/Main/Scene/cBase3DScene.cpp:
+    complete
     .text       start:0x02044d98 end:0x0204520c
     .rodata     start:0x020b39e0 end:0x020b39f0
-    .data       start:0x020c20f8 end:0x020c215c
+    .data       start:0x020c20dc end:0x020c215c
 
 src/Main/Graphics/cBase3DObject.cpp:
     complete
@@ -1664,10 +1665,6 @@ libs/msl/src/MSL_C/locale.c:
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
-
-src/Main/Scene/cBase3DSceneRTTI.cpp:
-    complete
-    .data       start:0x020c20dc end:0x020c20f8
 
 src/Main/Character/cCharacterRTTI.cpp:
     complete
