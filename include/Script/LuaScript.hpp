@@ -3,7 +3,7 @@
 #include "types.h"
 
 extern "C" {
-#include "../../libs/lua/src/lua.h"
+#include <lua.h>
 }
 
 class LuaScript {
