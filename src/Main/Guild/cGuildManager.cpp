@@ -224,9 +224,10 @@ void cGuildManager::StartQuestClearDemo() {
     script->mState = CAdvScript::CHANGE_SCRIPT;
 }
 
-// Fake match: the original keeps both page count comparisons even with a limit of one.
-#pragma push
-#pragma opt_propagation off
+enum QuestPages {
+    QUEST_PAGE_COUNT = 1
+};
+
 void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
     if (!out) {
         return;
@@ -255,15 +256,10 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
             return;
     }
 
-    s32 pages = 1;
-    s32 page  = 0;
-    if (pages <= 0) {
-        return;
-    }
-    do {
+    QuestPages pages = QUEST_PAGE_COUNT;
+    for (s32 page = 0; page < pages; page++) {
         cQuestInfo::GetInstance()->Load(page, (s16) list);
-        s32 i = 0;
-        do {
+        for (s32 i = 0; i < 6; i++) {
             u32 row                 = i;
             cQuestInfo::Quest quest = cQuestInfo::GetInstance()->mQuests[row];
             if (quest.mId == id) {
@@ -287,11 +283,9 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
                 strcpy(out->mFile, quest.mFile);
                 return;
             }
-        } while (++i < 6);
-    } while (++page < pages);
+        }
+    }
 }
-
-#pragma pop
 
 void cGuildManager::GenerateRecruits(s32 level) {
     if (level >= 30) {

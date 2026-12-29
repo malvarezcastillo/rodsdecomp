@@ -482,9 +482,8 @@ int Lua_GuildPartyIn(lua_State *state) {
             cChrParam *params = cChrParam::GetInstance();
             s32 job           = appearance.mJob;
             job %= 17;
-            s32 jobLevel = stats.mJobLevel;
-            // Fake match: keeping the signed byte conversion avoids rescheduling the next equipment lookup.
-            params->func_0205cffc(&mods, job, (s8) jobLevel);
+            u16 jobLevel = stats.mJobLevel;
+            params->func_0205cffc(&mods, job, jobLevel);
             cChrParam::GetInstance()->func_0205d328(&mods, i, NULL);
             Inventory::GetInstance()->GetEquippedItem(i, SLOT_LEFT_HAND, &left, NULL);
             Inventory::GetInstance()->GetEquippedItem(i, SLOT_RIGHT_HAND, &right, NULL);

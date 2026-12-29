@@ -110,9 +110,8 @@ void cMessage::SetMessage(s32 index, s32 page) {
         } else if (ch == 0xfff8) {
             cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnitNameId);
             if (!character) {
-                // Fake match: the original reads the global pointer again here.
-                cCharacterManager *volatile &manager = data_020ddb08;
-                character                            = manager->GetCharacter(0);
+                cCharacterManager &manager = *data_020ddb08;
+                character                  = manager.GetCharacter(0);
             }
             AppendUtf8(dst, ch, character->mName, copy, length);
             ++length;

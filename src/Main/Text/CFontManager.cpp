@@ -23,16 +23,15 @@ CFontManager *CFontManager::GetInstance() {
 }
 
 void CFontManager::Load() {
-    // Fake match: the original reads the global pointer again for each font path.
-    GameData *volatile &game = data_020ddb30;
     for (s32 i = 0; i < 3; ++i) {
-        if (game->mLanguage != 2 && i == 2) {
+        const GameData &game = *data_020ddb30;
+        if (game.mLanguage != 2 && i == 2) {
             continue;
         }
         if (i == 0) {
-            mBuffers[i].func_02040528(game->GetLocalizedPath(sFontNames[i], 0), 0);
+            mBuffers[i].func_02040528(data_020ddb30->GetLocalizedPath(sFontNames[i], 0), 0);
         } else {
-            mBuffers[i].func_02040528(game->GetLocalizedPath(sFontNames[i], 1), 0);
+            mBuffers[i].func_02040528(data_020ddb30->GetLocalizedPath(sFontNames[i], 1), 0);
         }
         mFonts[i].SetData(mBuffers[i].mData);
     }
