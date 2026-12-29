@@ -12,9 +12,9 @@ public:
     /* 18 */ u16 mUnk_18;
     /* 1A */ u8 mUnk_1A;
     /* 1C */ cG2DCellAnim mAnimation;
-    /* 88 */ bool mUnk_88;
+    /* 88 */ bool mEnabled;
     /* 89 */ u8 mUnk_89[3];
-    /* 8C */ u8 mUnk_8C;
+    /* 8C */ u8 mHoldTime;
     /* 8D */ bool mTouchActive;
     /* 8E */ u8 mTouchX;
     /* 8F */ u8 mTouchY;
@@ -26,7 +26,7 @@ public:
     static FieldCursor *GetInstance();
     void Init();
     void InitAnimation(MenuCells *cells, MenuAnimations *animations);
-    void SetPosition(const cVecFx32 &position, s32 sequence, bool start);
+    void SetPosition(cVecFx32 position, s32 sequence, bool start);
     void SetUnit(u8 slot, s32 sequence, bool start);
     void SetPosition(u8 x, u8 y, s32 sequence);
     void Reset();

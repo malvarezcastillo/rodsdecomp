@@ -1,4 +1,5 @@
 #include "Script/CAdvMessage.hpp"
+#include "008_MainEffect/cMainEffect.hpp"
 #include "Character/cUnit.hpp"
 #include "Map/FieldCursor.hpp"
 #include "Menu/MenuManager.hpp"
@@ -15,7 +16,6 @@ void func_ov008_02155518(cFieldMenuMode *window, const char *file);
 void func_ov008_0215554c(cFieldMenuMode *window);
 void func_ov008_0215555c(cFieldMenuMode *window, u16 id);
 void func_ov008_0215581c(cFieldMenuMode *window, s32 arg);
-void func_ov008_02155820(cFieldMenuMode *window, s32 arg);
 }
 
 CAdvMessage::CAdvMessage() {
@@ -49,7 +49,7 @@ void CAdvMessage::SetMes(s32 id, s32 arg) {
 
 void CAdvMessage::ClearMes() {
     FieldCursor::GetInstance()->Reset();
-    func_ov008_02155820(MenuManager::GetInstance()->mMainMenu, 0);
+    static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_02155820(false);
 }
 
 u8 CAdvMessage::func_02086468() {

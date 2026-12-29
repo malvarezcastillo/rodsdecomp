@@ -1,0 +1,1936 @@
+#include "Map/FieldController.hpp"
+#include "008_MainEffect/cMainEffect.hpp"
+#include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/cAction.hpp"
+#include "Character/cEnemyData.hpp"
+#include "Effect/EffectManager.hpp"
+#include "Graphics/FadeManager.hpp"
+#include "Graphics/Renderer.hpp"
+#include "Item/Inventory.hpp"
+#include "Map/CMapScript.hpp"
+#include "Map/FieldCursor.hpp"
+#include "Map/cMap.hpp"
+#include "Menu/MenuManager.hpp"
+#include "Menu/ShortcutManager.hpp"
+#include "Network/Network.hpp"
+#include "Script/CAdvManager.hpp"
+#include "Script/CAdvScript.hpp"
+#include "Script/CFlag.hpp"
+#include "Script/CommonScript.hpp"
+#include "Skill/AttackManager.hpp"
+#include "Skill/SkillManager.hpp"
+#include "Sound/SoundManager.hpp"
+#include "System/GameData.hpp"
+#include "System/Memory.hpp"
+#include "System/Pad.hpp"
+#include "System/Random.hpp"
+
+#include <nnsys/g3d.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#pragma thumb on
+
+extern u16 data_020c509e[];
+
+FieldController *data_020ddbbc;
+
+FieldController::FieldController() {
+    mUnitSlot          = 255;
+    mMode              = 0;
+    mUnk_F81           = 0;
+    mUnk_F82           = 0;
+    mItemTarget        = 255;
+    mCharacter         = -1;
+    mPickingItemTarget = 0;
+    mDefaultPosition   = false;
+    mChoosingMessage   = 0;
+    mUnk_FB4           = true;
+    mUnk_FB5           = true;
+    mMessageIndex      = 0;
+}
+
+FieldController *FieldController::GetInstance() {
+    if (!data_020ddbbc) {
+        data_020ddbbc = new(0, NULL, 0) FieldController;
+    }
+    return data_020ddbbc;
+}
+
+void FieldController::InitTransfers() {
+    NNS_GfdInitVramTransferManager(mVramTasks, 64);
+    NNS_G2dInitCellTransferStateManager(mTransfers, 60, NNS_GfdRegisterNewVramTransferTask);
+}
+
+cCharacter *FieldController::GetUnit() {
+    if (mUnitSlot != 255) {
+        return data_020ddb08->GetCharacter(mUnitSlot);
+    }
+    return NULL;
+}
+
+void FieldController::func_02076bf8(u8 slot) {
+    if (mUnitSlot != slot) {
+        mUnitSlot = slot;
+    }
+}
+
+void FieldController::func_02076c08() {
+    cVecFx32 offset;
+    offset.Set(0, 0, -FX32_CONST(0.25));
+    mOffset.Start(offset, 0);
+    mOffset.Update(FX32_ONE);
+}
+
+cCharacter *FieldController::PickCharacter(u16 x, u16 y, cCharacter *ignore, bool flag) {
+    for (s32 i = 0; i < 32; ++i) {
+        cCharacter *character = this->PickSlot(x, y, i, flag);
+        if (character && ignore != character) {
+            return character;
+        }
+    }
+    return NULL;
+}
+
+cCharacter *FieldController::PickEnemyFirst(u16 x, u16 y, cCharacter *ignore, bool flag) {
+    for (s32 i = 3; i < 32; ++i) {
+        cCharacter *character = this->PickSlot(x, y, i, flag);
+        if (character && ignore != character) {
+            return character;
+        }
+    }
+    for (s32 i = 0; i < 3; ++i) {
+        cCharacter *character = this->PickSlot(x, y, i, flag);
+        if (character && ignore != character) {
+            return character;
+        }
+    }
+    return NULL;
+}
+
+cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden) {
+    cVecFx32 pos;
+    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    if (!character) {
+        return NULL;
+    }
+    if (character->mBits.mUnk_07) {
+        return NULL;
+    }
+    if (character->GetAppearance().mUnk_20 == 1 && character->mBits.mHidden) {
+        return NULL;
+    }
+    if (!includeHidden && character->GetAppearance().mUnk_20 == 0 && character->mBits.mHidden) {
+        return NULL;
+    }
+    int left, top, right, bottom;
+    fx32 radius = character->vfunc_34();
+    pos         = character->GetPosition();
+    pos.x -= radius;
+    fx32 height = character->mUnk_3B8;
+    fx32 size   = character->vfunc_3C();
+    pos.y += size + height;
+    pos.z -= radius;
+    NNS_G3dWorldPosToScrPos(&pos, &left, &top);
+    pos = character->GetPosition();
+    pos.x += radius;
+    if (character->GetAppearance().mUnk_20 == 1 &&
+        (character->GetAppearance().mUnk_00 == 9 || character->GetAppearance().mUnk_00 == 8)) {
+        pos.y += character->mUnk_3B8;
+    }
+    pos.z += radius;
+    NNS_G3dWorldPosToScrPos(&pos, &right, &bottom);
+
+    // The original reads the target ID at +1364 from this, beyond the controller allocation.
+    if (((cAction *) this)->mTargetId == character->mId) {
+        left -= 10;
+        if (left < 0) {
+            left = 0;
+        }
+        right += 10;
+    } else if (character->IsDead() == true) {
+        left -= 20;
+        if (left < 0) {
+            left = 0;
+        }
+        right += 20;
+    }
+    if (left <= x && x <= right && top <= y && y <= bottom) {
+        return character;
+    }
+    return NULL;
+}
+
+void FieldController::func_02076edc(s32 x, s32 y, cVecFx32 *position, u16 scale) {
+    GameData *game = GetGameData();
+    if (!scale) {
+        scale = FX_FX32_TO_F32(
+            FX_MulInline(FX_Div(Renderer::GetInstance()->mDistance, game->mCamera.mBaseDistance), FX32_CONST(100)));
+    }
+    position->Set(game->mCamera.mTarget);
+    cVecFx32 offset;
+    VecFx32 nearPoint;
+    NNS_G3dScrPosToWorldLine(x, y, &nearPoint, NULL);
+    VecFx32 eye    = *NNS_G3dGlbGetCameraPos() - nearPoint;
+    VecFx32 target = *position - nearPoint;
+    fx32 ratio     = FX_Div(eye.y, target.y);
+    offset.x       = FX_MulInline(ratio, (x - 128) << 4);
+    offset.y       = 0;
+    offset.z       = FX_MulInline(ratio, (y - 96) << 4);
+    offset.x       = FX_MulInline(offset.x, FX_Div(scale, 100));
+    u16 pitch      = Renderer::GetInstance()->mPitch;
+    fx32 tangent   = FX_Div(FX_SinIdx(pitch), FX_CosIdx(pitch));
+    offset.z       = FX_MulInline(offset.z, FX_MulInline(tangent, tangent) - FX32_ONE);
+    offset.z       = FX_MulInline(offset.z, FX_Div(scale, 100));
+    position->x += offset.x;
+    position->y += offset.y;
+    position->z += offset.z;
+}
+
+void FieldController::func_020770ac(fx32 elapsed) {
+    cCharacterManager *manager = data_020ddb08;
+    cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
+    if (character) {
+        s32 action = this->func_02077204(character, character->mUnk_39C);
+        MenuTouch touch;
+        GetTouch(&touch);
+        if (GetGameData()->mMode != 4 && !GetGameData()->func_02074c38()) {
+            if (character->IsDead() == false) {
+                if (!GetGameData()->mFlags->Test(4005)) {
+                    this->func_02078a0c(character, action);
+                    this->func_0207895c(character, &touch);
+                }
+            } else {
+                this->func_020797f0(character, &touch);
+            }
+        }
+    } else {
+        MenuTouch touch;
+        GetTouch(&touch);
+        if (!GetGameData()->mFlags->Test(4005)) {
+            this->func_0207941c(NULL, &touch);
+        }
+    }
+    for (u8 i = 0; i < 3; ++i) {
+        cCharacter *unit = manager->GetCharacter(i);
+        if (unit) {
+            if (unit->mUnk_3A0 == 1) {
+                unit->mUnk_45C &= ~1;
+                unit->vfunc_8C(elapsed);
+            } else {
+                unit->mUnk_45C = (unit->mUnk_45C & ~1) | 1;
+            }
+        }
+    }
+    for (s32 i = 3; i < 13; ++i) {
+        cCharacter *unit = manager->GetCharacter(i);
+        if (unit) {
+            unit->vfunc_8C(elapsed);
+        }
+    }
+}
+
+s32 FieldController::func_02077204(cCharacter *, s32 state) {
+    u16 pressed = gPadPressed;
+    u16 held    = gPadHeld;
+    switch (mMode) {
+        case 0:
+        case 1:
+            switch (state) {
+                case 1:
+                    return 4;
+                case 0:
+                    return 2;
+            }
+    }
+    return 0;
+}
+
+static inline cFieldMenuMap *MapMenu() {
+    return static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
+}
+
+static inline void FinishGimmick(cCharacter *unit, u32 count) {
+    if (GetGameData()->mUnk_1A78[1] == count - 1) {
+        GetGameData()->mUnk_1A78[1] = count;
+        unit->func_0204be30(14, FX32_ONE);
+        unit->SetFlag(1 << 14);
+        data_020ddbd8->PlaySound(57, -1);
+        if (GetGameData()->mUnk_1A78[0] == count) {
+            GetGameData()->mFlags->Set(97);
+            MapMenu()->ShowMessage(22, NULL, 0);
+        }
+    }
+}
+
+static inline void HandleGimmick(cCharacter *unit, u32 member) {
+    switch (unit->mInteraction.mType) {
+        case 0:
+            if (!GetGameData()->mFlags->Test(member + 97)) {
+                s32 flags = 0, members = 0;
+                GetGameData()->mFlags->Set(member + 97);
+                for (s32 i = 0; i < 3; ++i) {
+                    if (GetGameData()->mFlags->Test(97 + i)) {
+                        ++flags;
+                    }
+                    if (GetGameData()->mPartyIds[(u8) i] != -1) {
+                        ++members;
+                    }
+                }
+                if (flags == members) {
+                    unit->func_0204be30(14, FX32_ONE);
+                    unit->SetFlag(1 << 14);
+                    MapMenu()->ShowMessage(22, NULL, 0);
+                    data_020ddbd8->PlaySound(58, -1);
+                }
+            }
+            break;
+        case 1: {
+            u32 flags = 0;
+            if (!GetGameData()->func_020749a8()) {
+                for (u32 j = 0; j < GetGameData()->mUnk_1A78[0]; ++j) {
+                    if (GetGameData()->mUnk_1A78[j + 1] == GetGameData()->mDungeonNo && !GetGameData()->mFlags->Test(97 + j)) {
+                        GetGameData()->mFlags->Set(97 + j);
+                        unit->func_0204be30(14, FX32_ONE);
+                        unit->SetFlag(1 << 14);
+                        data_020ddbd8->PlaySound(57, -1);
+                    }
+                    if (GetGameData()->mFlags->Test(97 + j)) {
+                        ++flags;
+                    }
+                }
+                if (flags == GetGameData()->mUnk_1A78[0] && GetGameData()->func_020749a8()) {
+                    MapMenu()->ShowMessage(22, NULL, 0);
+                }
+            }
+            break;
+        }
+    }
+}
+
+struct AttackIntervals {
+    /* 00 */ fx32 mDuration[4];
+    /* 10 */
+};
+
+static inline void UpdateAttackInterval(cAction *unit, AttackIntervals normal, AttackIntervals heavy) {
+    if (unit->mUnk_3F0 > 0) {
+        if (unit->mUnk_3F4 < 4) {
+            ++unit->mUnk_3F4;
+        }
+    } else {
+        unit->mUnk_3F4 = 0;
+    }
+    fx32 duration  = 0;
+    s32 id         = unit->GetAppearance().mUnk_00;
+    Equipment item = *Inventory::GetInstance()->GetEquippedData(id, 0);
+    switch (item.mType) {
+        case ITEM_KNIFE:
+        case ITEM_1H_SWORD:
+        case ITEM_1H_SPEAR:
+        case ITEM_1H_AX:
+        case ITEM_CLUB:
+        case ITEM_ROD:
+        case ITEM_KATAR:
+        case ITEM_BOOK:
+        case ITEM_TYPE_COUNT:
+            duration = normal.mDuration[unit->mUnk_3F4 - 1];
+            break;
+        case ITEM_2H_SWORD:
+        case ITEM_2H_SPEAR:
+        case ITEM_2H_AX:
+        case ITEM_BOW:
+            duration = heavy.mDuration[unit->mUnk_3F4 - 1];
+            break;
+    }
+    unit->mUnk_3F0 = duration;
+}
+
+void FieldController::func_02077238() {
+    const u32 firstPeerUnit = 16;
+    cCharacterManager::Node *node;
+    GameData *game;
+    Multiplayer *multi;
+    cCharacterManager *manager = data_020ddb08;
+    node                       = manager->BuildList();
+    cVecFx32 position;
+    Network *network = Network::GetInstance();
+    game             = GetGameData();
+    multi            = Multiplayer::GetInstance();
+    if (game->func_02074c38()) {
+        return;
+    }
+    if (Multiplayer::IsActive()) {
+        MenuManager *menu = MenuManager::GetInstance();
+        u16 connected     = game->mUnk_16D2;
+        for (u32 peer = 0; peer < 3; ++peer) {
+            if (multi->IsConnected(peer) && peer != multi->GetLocalId()) {
+                s32 room = game->mDungeonNo;
+                s8 remote;
+                u32 packet = network->FindPacket(peer, 17, NULL);
+                if (packet) {
+                    u16 slot;
+                    u32 hp, sp;
+                    network->func_0207cf60(packet, &remote, &slot, &hp, &sp);
+                    cCharacter *unit = manager->GetCharacter(slot);
+                    if (unit && remote == room) {
+                        if (slot >= 3) {
+                            if (hp == (u32) -1) {
+                                if (unit->IsDead() == false) {
+                                    unit->mStats.SetHp(0);
+                                    unit->vfunc_D0(0, 8);
+                                    unit->mUnk_450 = FX32_CONST(10);
+                                    unit->SetFlag(1 << 14);
+                                    for (s32 id = 0; id < 53; ++id) {
+                                        unit->mStats.mConditions.RequestRemoval(id);
+                                    }
+                                    if (unit->GetAppearance().mUnk_20 == 1) {
+                                        CharacterAppearance appearance = unit->GetAppearance();
+                                        cEnemyData::GetInstance()->PlaySound(1, (u8) appearance.mJob);
+                                    }
+                                }
+                            } else {
+                                if (hp != unit->mStats.GetHp()) {
+                                    unit->mStats.SetHp(hp);
+                                }
+                                if (sp != unit->mStats.mBase.mSp) {
+                                    unit->mStats.SetSp(sp);
+                                }
+                            }
+                        } else {
+                            if (hp != unit->mStats.GetHp()) {
+                                if ((s32) hp > 0 && unit->mStats.GetHp() == 0) {
+                                    unit->mStats.func_02095aa8(true);
+                                    unit->func_0204ccd0(hp, true);
+                                } else {
+                                    unit->mStats.SetHp(hp);
+                                    MenuManager::GetInstance()->RedrawFieldMenu();
+                                }
+                            }
+                            if (sp != unit->mStats.mBase.mSp) {
+                                unit->mStats.SetSp(sp);
+                                MenuManager::GetInstance()->RedrawFieldMenu();
+                            }
+                            if (unit->mStats.GetHp() == 0 && unit->IsDead() == false) {
+                                unit->vfunc_D0(0, 8);
+                                unit->mUnk_450 = FX32_CONST(10);
+                                unit->SetFlag(1 << 14);
+                                for (s32 id = 0; id < 53; ++id) {
+                                    unit->mStats.mConditions.RequestRemoval(id);
+                                }
+                            }
+                        }
+                    }
+                }
+                packet = network->FindPacket(peer, 18, NULL);
+                if (packet) {
+                    u16 slot;
+                    cVecFx32 pos;
+                    network->func_0207d070(packet, &remote, &slot, &pos);
+                    cCharacter *unit = manager->GetCharacter(slot);
+                    if (unit && remote == room) {
+                        unit->vfunc_14(pos);
+                    }
+                }
+                packet = network->FindPacket(peer, 21, NULL);
+                if (packet) {
+                    u16 current = game->func_02074c54();
+                    u16 sequence;
+                    s8 number, point;
+                    network->func_0207d318(packet, &remote, &sequence, &number, &point);
+                    if (remote != room && current < sequence) {
+                        GetGameData()->mDungeonNo = number;
+                        GameData *dungeon         = GetGameData();
+                        this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], point, 0);
+                    }
+                }
+                packet = network->FindPacket(peer, 22, NULL);
+                if (packet) {
+                    u16 sequence = network->func_0207d410(packet, Multiplayer::GetLocalPlayerId());
+                    if (sequence < multi->GetCounter(Multiplayer::GetLocalPlayerId()) ||
+                        sequence - multi->GetCounter(Multiplayer::GetLocalPlayerId()) > 32767) {
+                        u16 local       = Multiplayer::GetLocalPlayerId();
+                        u16 id          = Multiplayer::GetLocalPlayerId();
+                        Network *sender = Network::GetInstance();
+                        u16 count       = multi->GetCounter(id);
+                        sender->func_0207eba0(local, false, count, multi->GetMessage());
+                    }
+                }
+                packet = network->FindPacket(peer, 19, NULL);
+                if (packet) {
+                    u16 bits;
+                    u32 limit = 0;
+                    u32 member;
+                    network->func_0207d158(packet, &remote, &bits);
+                    if (remote == room) {
+                        bool first = (bits & 1) != 0;
+                        if (first && first != game->mFlags->Test(97)) {
+                            member = 0;
+                            limit  = 32;
+                        }
+                        bool second = (bits & 2) != 0;
+                        if (second && second != game->mFlags->Test(98)) {
+                            member = 1;
+                            limit  = 32;
+                        }
+                        bool third = (bits & 4) != 0;
+                        if (third && third != game->mFlags->Test(99)) {
+                            member = 2;
+                            limit  = 32;
+                        }
+                    }
+                    for (u32 j = 0; j < limit; ++j) {
+                        cCharacter *unit = manager->GetCharacter(j + 3);
+                        if (unit && unit->mInteraction.mTag == 0xFDFD00) {
+                            HandleGimmick(unit, member);
+                            break;
+                        }
+                    }
+                }
+                packet = network->FindPacket(peer, 20, NULL);
+                if (packet) {
+                    u16 index;
+                    u32 value;
+                    network->func_0207d21c(packet, &remote, &index, &value);
+                    if (remote == room && value != game->mUnk_1A78[index]) {
+                        for (u32 j = 0; j < 32; ++j) {
+                            cCharacter *unit = manager->GetCharacter(j);
+                            if (unit && unit->mInteraction.mTag == 0xFDFD00) {
+                                switch (unit->mInteraction.mType) {
+                                    case 2:
+                                        FinishGimmick(unit, 1);
+                                        break;
+                                    case 3:
+                                        FinishGimmick(unit, 2);
+                                        break;
+                                    case 4:
+                                        FinishGimmick(unit, 3);
+                                        break;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if (GetGameData()->mMapType == 74 && peer != Multiplayer::GetLocalPlayerId() && (connected & (1 << peer)) &&
+                !multi->IsConnected(peer)) {
+                connected &= ~(u16) (1 << peer);
+                game->mUnk_16D2    = connected;
+                cFieldMenuMap *map = MapMenu();
+                map->ShowMessage(23, game->GetUnit(peer + firstPeerUnit)->mName, 0);
+                cCharacterManager *characters = data_020ddb08;
+                if (characters->GetCharacter(peer)) {
+                    if (characters->GetCharacter(peer)) {
+                        Inventory *inventory = Inventory::GetInstance();
+                        inventory->func_020947bc(characters->GetCharacter(peer)->GetAppearance().mUnk_00);
+                    }
+                    characters->DeleteCharacter(peer);
+                    game->mPartyIds[(u8) peer] = -1;
+                }
+            }
+        }
+    }
+    if (node) {
+        AttackIntervals normal = {{FX32_CONST(30), FX32_CONST(24), FX32_CONST(24), FX32_CONST(24)}};
+        AttackIntervals heavy  = {{FX32_CONST(48), FX32_CONST(36), FX32_CONST(24), FX32_CONST(24)}};
+        for (; node; node = node->mNext) {
+            cAction *unit = static_cast<cAction *>(node->mCharacter);
+            u32 id        = unit->GetId();
+            u32 index     = 0;
+            u32 packet;
+            do {
+                packet = network->FindPacket(id, 30, &index);
+                if (!packet) {
+                    break;
+                }
+                u8 sequence = network->func_0207d998(packet);
+                if (Multiplayer::IsActive() && !Multiplayer::GetInstance()->RecordEvent(id, sequence)) {
+                    continue;
+                }
+                u16 target    = network->func_0207d9d4(packet);
+                u16 type      = network->func_0207da0c(packet);
+                s16 amount    = network->func_0207da7c(packet);
+                s16 a         = network->func_0207db24(packet);
+                s16 b         = network->func_0207db5c(packet);
+                s16 condition = network->func_0207db94(packet);
+                s16 duration  = network->func_0207dbcc(packet);
+                u16 flags     = network->func_0207da44(packet);
+                manager->func_020535b4(id, target, type, flags, amount, a, b, condition, duration);
+                u16 knockback = network->func_0207daec(packet);
+                if (knockback) {
+                    cCharacter *hit = manager->GetCharacter(target);
+                    if (hit && hit->mUnk_3A4 == 7) {
+                        cVecFx32 delta(0, 0, 0);
+                        delta.z   = ((knockback << FX32_SHIFT) / 1000) / 256;
+                        u16 angle = network->func_0207dab4(packet) - hit->mDirection;
+                        RotateY(hit->mKnockback, delta.x, delta.y, delta.z, angle);
+                        hit->ClearFlag(16);
+                        hit->ClearFlag(32);
+                        hit->ClearFlag(64);
+                        hit->SetFlag(1 << 19);
+                    }
+                }
+            } while (index < 32);
+
+            packet = network->FindPacket(id, 43, NULL);
+            if (packet) {
+                bool immediate = false;
+                u16 sequence   = 0;
+                char message[36], text[60];
+                network->func_0207ebf8(packet, &immediate, &sequence, message);
+                bool display = false;
+                if (id == Multiplayer::GetLocalPlayerId()) {
+                    if (immediate) {
+                        display = true;
+                    }
+                } else if (sequence != multi->GetCounter(id)) {
+                    multi->SetCounter(id, sequence);
+                    display = true;
+                }
+                if (display) {
+                    sprintf(text, "%s:%s", GetGameData()->GetUnit(id + firstPeerUnit)->mName, message);
+                    MapMenu()->ShowMessage(1, text, 0);
+                }
+            }
+
+            if ((CAdvManager::GetInstance()->mScript->IsRunning() ||
+                 (unit->mUnk_3B0 == 1 && !FadeManager::GetInstance()->mFading)) &&
+                unit->IsDead() == false && !mUnk_FB5) {
+                packet = network->FindPacket(id, 24, NULL);
+                if (packet && unit->mEventMoveState != 8) {
+                    unit->vfunc_58(1);
+                    if (unit->mUnk_3B0 == 1) {
+                        unit->func_020aa87c(0);
+                    }
+                    if (unit->mStats.mConditions.IsActive(5)) {
+                        unit->func_020aaa00(network->ReadMove(packet), 10);
+                    } else {
+                        unit->Move(network->ReadMove(packet), FX32_CONST(10), true, true, false);
+                    }
+                    unit->ClearFlag(1 << 11);
+                    unit->mUnk_3AC        = 0;
+                    unit->mEventMoveState = 1;
+                }
+            }
+            if (id < 3) {
+                packet = network->FindPacket(id, 31, NULL);
+                if (packet) {
+                    s32 hp = network->func_0207dc58(packet);
+                    if (hp > 0) {
+                        unit->mStats.SetHp(unit->mStats.GetHp() + hp);
+                        MenuManager::GetInstance()->RedrawFieldMenu();
+                    }
+                    s32 sp = network->func_0207dca0(packet);
+                    if (sp > 0) {
+                        unit->mStats.SetSp(unit->mStats.mBase.mSp + sp);
+                        MenuManager::GetInstance()->RedrawFieldMenu();
+                    }
+                }
+            }
+            if (unit->mUnk_3B0 == 1) {
+                if (unit->IsDead() || CAdvManager::GetInstance()->mScript->IsRunning()) {
+                    continue;
+                }
+                packet = network->FindPacket(id, 29, NULL);
+                if (packet) {
+                    s32 unitId = unit->GetAppearance().mUnk_00;
+                    if (Inventory::GetInstance()->HasArrows(unitId)) {
+                        if (unit->mEventMoveState == 2 || unit->mEventMoveState == 0) {
+                            UpdateAttackInterval(unit, normal, heavy);
+                        }
+                        unit->vfunc_58(1);
+                        fx32 speed = manager->func_020566b0(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
+                        fx32 other = manager->func_020567c4(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
+                        unit->func_020aa87c(2);
+                        unit->func_020aaaac(network->func_0207d8a4(packet), speed, other, false);
+                        unit->mEventMoveState = 2;
+                    } else {
+                        unit->ClearFlag(1 << 11);
+                    }
+                }
+                packet = network->FindPacket(id, 28, NULL);
+                if (packet) {
+                    unit->vfunc_58(1);
+                    unit->func_020aa87c(1);
+                    Multiplayer::GetLocalPlayerId();
+                    unit->func_020aaaa0(network->func_0207d82c(packet), FX32_CONST(110), false);
+                }
+                this->func_02078610(unit);
+                this->func_0207886c(unit);
+            } else if (unit->mUnk_3B0 == 0) {
+                packet = network->FindPacket(id, 34, NULL);
+                if (packet) {
+                    u16 type   = network->func_0207dee0(packet);
+                    u16 target = network->func_0207df18(packet);
+                    u16 arg    = network->func_0207df50(packet);
+                    u16 flag   = network->func_0207df88(packet);
+                    fx32 value = network->func_0207dfc0(packet);
+                    unit->func_020aac08(type, (u8) target, arg, flag, value);
+                }
+                packet = network->FindPacket(id, 23, NULL);
+                if (packet) {
+                    fx32 value            = network->func_0207d494(packet);
+                    unit->mEventMoveState = 0;
+                    unit->func_020aac64(0, 0, value);
+                }
+                packet = network->FindPacket(id, 25, NULL);
+                if (packet) {
+                    u16 arg               = network->func_0207d624(packet);
+                    fx32 value            = network->func_0207d65c(packet);
+                    unit->mEventMoveState = 1;
+                    unit->func_020aac64(11, arg, value);
+                }
+            }
+        }
+    }
+    mUnk_FB5 = false;
+}
+
+void FieldController::func_020782e8() {
+    u32 i;
+    Network *network = Network::GetInstance();
+    if (GetGameData()->func_02074c38()) {
+        return;
+    }
+    for (i = 0;; ++i) {
+        u32 packet = network->FindPacket(i, 32, NULL);
+        if (!packet) {
+            break;
+        }
+        u8 position = network->func_0207dd34(packet);
+        u8 enemy    = network->func_0207dd70(packet);
+        CMapScript::GetInstance()->SpawnEnemy(position, enemy);
+    }
+    for (i = 0;; ++i) {
+        u32 packet = network->FindPacket(i, 33, NULL);
+        if (!packet) {
+            break;
+        }
+        u8 position = network->func_0207ddf8(packet);
+        u8 enemy    = network->func_0207de34(packet);
+        CMapScript::GetInstance()->SpawnSummon(position, enemy);
+    }
+}
+
+void FieldController::func_02078378() {
+    GameData *game             = GetGameData();
+    cCharacterManager *manager = data_020ddb08;
+    Network *network           = Network::GetInstance();
+    if (game->mChangingTask) {
+        return;
+    }
+    if (game->func_02074c38()) {
+        if (game->mUnk_14) {
+            for (u32 i = 0; i < 3; ++i) {
+                if (manager->GetCharacter(i) && !Multiplayer::GetInstance()->IsConnected(i)) {
+                    cMap::CreateMultiDungeon();
+                    GetGameData()->func_02074c2c(0);
+                    mReadyBitmap = 0;
+                    mUnk_FA8     = 0;
+                    mWaitTime    = 501;
+                    GetGameData()->mFlags->SetRange(97, 3, false);
+                    GetGameData()->mDungeonNo = GetGameData()->mStart;
+                    GameData *dungeon         = GetGameData();
+                    this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], 0, 0);
+                    MenuManager::GetInstance()->GetMainMenu()->vfunc_58();
+                    break;
+                }
+            }
+        }
+    } else {
+        for (s32 i = 0; i < 3; ++i) {
+            u32 packet = network->FindPacket(i, 26, NULL);
+            if (packet) {
+                s8 floor = game->mFloor;
+                if (floor != (s16) network->func_0207d710(packet)) {
+                    break;
+                }
+                u16 number       = network->func_0207d748(packet);
+                u16 position     = network->func_0207d780(packet);
+                game->mDungeonNo = number;
+                s32 map          = game->mAreas[game->mDungeonNo];
+                for (u32 j = 0; j < 3; ++j) {
+                    cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(j));
+                    if (unit) {
+                        unit->func_020a9110();
+                    }
+                }
+                this->ChangeMap(game->mDungeonType, map, position, 0);
+                break;
+            }
+        }
+    }
+    switch (game->func_02074c38()) {
+        case 0:
+            if (!Multiplayer::GetLocalPlayerId()) {
+                for (u32 i = 0; i < 3; ++i) {
+                    if (Multiplayer::GetInstance()->IsConnected(i) && Network::GetInstance()->FindPacket(i, 27, NULL)) {
+                        cMap::CreateMultiDungeon();
+                        game->func_02074c2c(2);
+                        this->func_0207a4bc(true);
+                        break;
+                    }
+                }
+            } else if (Network::GetInstance()->FindPacket(0, 8, NULL)) {
+                game->func_02074c2c(2);
+                this->func_0207a4bc(true);
+            }
+            break;
+        case 1:
+            if (Multiplayer::GetLocalPlayerId()) {
+                if (Network::GetInstance()->FindPacket(0, 8, NULL)) {
+                    game->func_02074c2c(2);
+                    this->func_0207a4bc(false);
+                }
+                u16 local = Multiplayer::GetLocalPlayerId();
+                Network::GetInstance()->func_0207d7b8(local);
+            }
+            break;
+        case 2:
+            this->func_0207a544();
+            break;
+        case 3:
+            this->func_0207aa68();
+            break;
+        case 4:
+            this->func_0207ad7c();
+            break;
+        case 5:
+            break;
+    }
+}
+
+static inline bool RecordSkill(cCharacter *character, u8 sequence) {
+    u8 id              = character->GetId();
+    Multiplayer *multi = Multiplayer::GetInstance();
+    return multi->RecordAction(id, sequence);
+}
+
+void FieldController::func_02078610(cCharacter *character) {
+    Network *network = Network::GetInstance();
+    if (!GetGameData()->mUnk_14 || character->GetId() >= 3 || character->GetId() == Multiplayer::GetLocalPlayerId()) {
+        return;
+    }
+    u16 skill, level;
+    u32 packet, type;
+    bool flag;
+    u16 target         = 0;
+    cVecFx32 points[4] = {cVecFx32(0)};
+    u32 count          = 0;
+    u16 value          = 0;
+    fx32 scale         = 0;
+    if (network->func_0207cd3c(character->GetId(), &packet, &type, &flag)) {
+        u8 sequence = network->func_0207e500(packet);
+        if ((!Multiplayer::IsActive() || RecordSkill(character, sequence)) && network->func_0207e578(packet)) {
+            switch (type) {
+                case 35:
+                    value = network->func_0207e85c(packet);
+                case 36:
+                    target = network->func_0207e798(packet);
+                    break;
+                case 37:
+                    value = network->func_0207e85c(packet);
+                case 38:
+                    count     = 1;
+                    points[0] = network->func_0207e7d8(packet);
+                    break;
+                case 39:
+                    count = 3;
+                    for (u32 i = 0; i < 3; ++i) {
+                        points[i] = network->func_0207e89c(packet, i);
+                    }
+                    break;
+                case 40:
+                    count = network->func_0207e92c(packet);
+                    for (u32 i = 0; i < count; ++i) {
+                        points[i] = network->func_0207e964(packet, i);
+                    }
+                    break;
+                case 41:
+                    count     = 1;
+                    points[0] = network->func_0207e9e4(packet);
+                    scale     = FX_Div(network->func_0207ea44(packet), FX32_CONST(1000));
+                    break;
+            }
+            skill                = network->func_0207e630(packet);
+            level                = network->func_0207e6a8(packet);
+            u8 tier              = network->func_0207e720(packet);
+            u8 slot              = character->GetId();
+            SkillManager *skills = SkillManager::GetInstance();
+            skills->StartSkill(skill, level, slot, target, points, count, value, scale, tier);
+        }
+    }
+}
+
+static inline cMainEffect *MainEffect() {
+    return static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu());
+}
+
+void FieldController::func_0207886c(cCharacter *character) {
+    u32 slot;
+    Network *network           = Network::GetInstance();
+    Inventory *inventory       = Inventory::GetInstance();
+    ShortcutManager *shortcuts = ShortcutManager::GetInstance();
+    slot                       = character->GetId();
+    u32 packet                 = network->FindPacket(slot, 42, NULL);
+    if (packet) {
+        u16 target = network->func_0207eaf8(packet);
+        u16 item   = network->func_0207eb30(packet);
+        u16 rate   = network->func_0207eb68(packet);
+        inventory->UseItem(target, rate, item, true, NULL, NULL);
+        MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
+        if (slot == Multiplayer::GetLocalPlayerId() && item != 16) {
+            if (inventory->GetQuantity(ITEM_CONSUMPTION, item, 1) == 1) {
+                shortcuts->Clear();
+                cMainEffect *menu = MainEffect();
+                u8 page           = shortcuts->GetCurrentPage();
+                menu->ClearShortcut(page, shortcuts->GetCurrentSlot());
+            }
+            inventory->RemoveItem(ITEM_CONSUMPTION, item, 1, 1);
+        }
+        if (item != 21) {
+            data_020ddbd8->PlaySound(5, -1);
+        }
+    }
+}
+
+void FieldController::func_0207895c(cCharacter *character, MenuTouch *touch) {
+    switch (mMode) {
+        case 0:
+            if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
+                this->func_02078df8(character, touch);
+            }
+            break;
+        case 2:
+            this->func_02079360(character, touch);
+            break;
+        case 1:
+            this->func_020793f4(character, touch);
+            break;
+        case 3:
+            this->func_0207941c(character, touch);
+            break;
+        case 4:
+            this->func_020795dc(character, touch);
+            break;
+        case 5:
+            this->func_02079670(character, touch);
+            break;
+        case 6:
+            this->func_020797f0(character, touch);
+            break;
+        case 7:
+            this->func_0207983c(character, touch);
+            break;
+    }
+}
+
+static inline void CheckMenuButton(MenuTouch *touch) {
+    u8 button = MenuManager::GetInstance()->mPressedButton;
+    if (MainEffect()->vfunc_64(touch, button)) {
+        MainEffect()->vfunc_58();
+    }
+}
+
+static inline bool UseDefaultMessages() {
+    bool wifi = false;
+    if (Multiplayer::GetInstance()) {
+        wifi = Multiplayer::GetInstance()->mMode == 2;
+    }
+    bool useDefault = false;
+    if (wifi && WifiConnection::GetInstance()->mMatchMode == 0) {
+        useDefault = true;
+    }
+    return useDefault;
+}
+
+void FieldController::func_02078a0c(cCharacter *character, s32) {
+    if (CAdvManager::GetInstance()->mScript->IsRunning()) {
+        return;
+    }
+    Network *network   = Network::GetInstance();
+    Multiplayer *multi = Multiplayer::GetInstance();
+    GameData *game     = GetGameData();
+    if (!mChoosingMessage) {
+        if (Multiplayer::IsActive()) {
+            if (gPadPressed & PAD_BUTTON_START) {
+                mChoosingMessage = true;
+            } else if (gPadPressed & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y)) {
+                u8 index;
+                if (gPadPressed & PAD_BUTTON_A) {
+                    index = game->mMessageButtons[0];
+                } else if (gPadPressed & PAD_BUTTON_B) {
+                    index = game->mMessageButtons[1];
+                } else if (gPadPressed & PAD_BUTTON_X) {
+                    index = game->mMessageButtons[2];
+                } else if (gPadPressed & PAD_BUTTON_Y) {
+                    index = game->mMessageButtons[3];
+                }
+                const char *text;
+                if (UseDefaultMessages()) {
+                    text = game->GetDefaultMessage(index);
+                } else {
+                    text = game->mQuickMessages[index];
+                }
+                multi->SetMessage(text);
+                u8 slot      = character->GetId();
+                u16 sequence = multi->IncrementCounter();
+                network->func_0207eba0(slot, true, sequence, text);
+            }
+        }
+        if (game->mMapType >= 67 && game->mMapType <= 69 && (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
+            MapMenu()->func_ov054_0215fba8();
+        }
+        if (game->mChangingTask || character->mBits.mUnk_13 || GetGameData()->mFlags->Test(4017)) {
+            return;
+        }
+        bool moving  = false;
+        cVecFx32 pos = character->GetPosition();
+        if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
+            if (gPadHeld & PAD_KEY_UP) {
+                pos.z -= FX32_CONST(0.25);
+                moving = true;
+            }
+            if (gPadHeld & PAD_KEY_DOWN) {
+                pos.z += FX32_CONST(0.25);
+                moving = true;
+            }
+            if (gPadHeld & PAD_KEY_LEFT) {
+                pos.x -= FX32_CONST(0.25);
+                moving = true;
+            }
+            if (gPadHeld & PAD_KEY_RIGHT) {
+                pos.x += FX32_CONST(0.25);
+                moving = true;
+            }
+        }
+        if (moving) {
+            if (mMode == 1) {
+                MenuManager::GetInstance()->func_020617c8(1);
+            }
+            MainEffect()->vfunc_58();
+            FieldCursor::GetInstance()->Reset();
+            Network::GetInstance()->SendMove(character->GetId(), pos);
+        }
+    } else if (game->mUnk_14) {
+        if (gPadPressed & PAD_KEY_UP) {
+            mMessageIndex = (mMessageIndex + 11) % 12;
+        } else if (gPadPressed & PAD_KEY_DOWN) {
+            mMessageIndex = (mMessageIndex + 13) % 12;
+        } else if (gPadPressed & PAD_BUTTON_A) {
+            const char *text;
+            if (UseDefaultMessages()) {
+                text = game->GetDefaultMessage(mMessageIndex);
+            } else {
+                text = game->mQuickMessages[mMessageIndex];
+            }
+            multi->SetMessage(text);
+            u8 slot      = character->GetId();
+            u16 sequence = multi->IncrementCounter();
+            network->func_0207eba0(slot, true, sequence, text);
+            mChoosingMessage = false;
+        } else if (gPadPressed & PAD_BUTTON_START) {
+            mChoosingMessage   = false;
+            MapMenu()->mRedraw = true;
+        }
+    } else {
+        mChoosingMessage   = false;
+        MapMenu()->mRedraw = true;
+    }
+}
+
+struct TouchAction {
+    enum Type {
+        Move,
+        Attack,
+        Interact,
+        None
+    };
+    /* 00 */ Type mType;
+    /* 04 */ u8 mCursor;
+    /* 08 */ s32 mTargetType;
+    /* 0C */ u8 mTarget;
+    /* 10 */ cVecFx32 mPosition;
+    /* 20 */
+};
+
+void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
+    Network *network = Network::GetInstance();
+    TouchAction action;
+    action.mType   = TouchAction::None;
+    action.mCursor = 0;
+    action.mTarget = 255;
+    action.mPosition.Set(0, 0, 0);
+    if (MenuManager::GetInstance()->mUnk_1013) {
+        u8 result = MainEffect()->vfunc_5C(touch, 0);
+        if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
+            FieldCursor::GetInstance()->mEnabled = false;
+            if (!result) {
+                MainEffect()->vfunc_58();
+                FieldCursor::GetInstance()->mEnabled = true;
+            }
+        }
+        CheckMenuButton(touch);
+        if (GetGameData()->mMode == 6) {
+            if (character->mEventMoveState == 1) {
+                static_cast<cAction *>(character)->func_020ae228(1);
+            }
+            return;
+        }
+    }
+    if (FieldCursor::GetInstance()->mEnabled && !(gPadHeld & PAD_PLUS_KEY_MASK) &&
+        ((touch->flags & MenuTouch::Down) || FieldCursor::GetInstance()->mTouchActive)) {
+        if (!character || character->mBits.mUnk_13) {
+            return;
+        }
+        cCharacter *target = NULL;
+        cVecFx32 pos;
+        u8 x, y;
+        FieldCursor::GetInstance()->GetTouch(&x, &y);
+        if (FieldCursor::GetInstance()->mTouchActive) {
+            this->func_02076edc(x, y, &pos, 0);
+        } else {
+            this->func_02076edc(touch->x, touch->y, &pos, 0);
+        }
+        if (!FieldCursor::GetInstance()->mTouchActive) {
+            target = this->PickEnemyFirst(touch->x, touch->y, character, false);
+        }
+        if (target && !(touch->flags & MenuTouch::Held)) {
+            if (target->mUnk_3A4 != 8) {
+                pos.Set(target->GetPosition());
+                switch (target->GetAppearance().mUnk_20) {
+                    case 1: {
+                        cAction *ally;
+                        if (mCharacter != -1 &&
+                            (ally = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter))) != NULL) {
+                            ally->mUnk_13D8 = target->GetId();
+                            FieldCursor::GetInstance()->Reset();
+                        } else {
+                            u8 id               = target->GetId();
+                            FieldCursor *cursor = FieldCursor::GetInstance();
+                            cursor->SetUnit(id, 2, true);
+                            character->mTarget = target;
+                            action.mCursor     = 2;
+                            action.mType       = TouchAction::Attack;
+                            action.mTargetType = 0;
+                            action.mTarget     = target->GetId();
+                        }
+                        mCharacter = -1;
+                        break;
+                    }
+                    case 0:
+                        if (!Multiplayer::IsActive() && target->GetId() != 0) {
+                            this->func_02079d5c();
+                            if (target->mSkillId == 255) {
+                                u8 id               = target->GetId();
+                                FieldCursor *cursor = FieldCursor::GetInstance();
+                                cursor->SetUnit(id, 5, true);
+                                cAction *ally = static_cast<cAction *>(target);
+                                ally->SetThink(6);
+                                ally->mUnk_13D8 = 255;
+                                mCharacter      = target->GetId();
+                            }
+                        }
+                        break;
+                    case 2:
+                    case 3: {
+                        this->func_02079d5c();
+                        u8 id               = target->GetId();
+                        FieldCursor *cursor = FieldCursor::GetInstance();
+                        cursor->SetUnit(id, 3, true);
+                        action.mType       = TouchAction::Interact;
+                        action.mCursor     = 1;
+                        action.mTargetType = 0;
+                        action.mTarget     = target->GetId();
+                        break;
+                    }
+                }
+            } else {
+                target = NULL;
+            }
+        }
+        if (!target) {
+            this->func_02079d5c();
+            if (!(touch->flags & MenuTouch::Held) && (touch->flags & MenuTouch::Down)) {
+                FieldCursor::GetInstance()->ClearTouch();
+            }
+            s32 dx = abs(touch->x - touch->previousX);
+            s32 dy = abs(touch->y - touch->previousY);
+            if (dx < 3 && dy < 3) {
+                if (!FieldCursor::GetInstance()->mTouchActive) {
+                    ++FieldCursor::GetInstance()->mHoldTime;
+                    if (FieldCursor::GetInstance()->mHoldTime >= 30) {
+                        FieldCursor::GetInstance()->SetTouch(touch->x, touch->y);
+                    }
+                } else {
+                    dx = abs(touch->x - x);
+                    dy = abs(touch->y - y);
+                    if (dx >= 3 && dy >= 3) {
+                        FieldCursor::GetInstance()->ClearTouch();
+                    }
+                }
+            } else {
+                FieldCursor::GetInstance()->ClearTouch();
+            }
+            if (!FieldCursor::GetInstance()->mTouchActive) {
+                if (!(touch->flags & MenuTouch::Held) || FieldCursor::GetInstance()->mSequence != 0) {
+                    FieldCursor::GetInstance()->SetPosition(pos, 0, true);
+                } else {
+                    FieldCursor::GetInstance()->SetPosition(pos, 0, false);
+                }
+            } else {
+                FieldCursor::GetInstance()->SetPosition(pos, 0, false);
+            }
+            action.mType       = TouchAction::Move;
+            action.mCursor     = 0;
+            action.mTargetType = 1;
+            action.mPosition.Set(pos);
+        }
+        if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
+            switch (action.mType) {
+                case TouchAction::Move:
+                    if (!GetGameData()->mFlags->Test(4017) &&
+                        VEC_Distance(&character->GetPosition(), &action.mPosition) > FX32_CONST(0.1)) {
+                        network->SendMove(character->GetId(), action.mPosition);
+                    }
+                    break;
+                case TouchAction::Attack:
+                    if (!GetGameData()->mFlags->Test(4008) && GetGameData()->mGimmick != 10) {
+                        network->func_0207d864(character->GetId(), action.mTarget);
+                    }
+                    break;
+                case TouchAction::Interact:
+                    network->func_0207d7ec(character->GetId(), action.mTarget);
+                    break;
+            }
+        }
+    }
+}
+
+void FieldController::func_02079360(cCharacter *, MenuTouch *touch) {
+    MenuManager *manager = MenuManager::GetInstance();
+    cFieldMenuMode *menu = MenuManager::GetInstance()->GetMainMenu();
+    if (menu->mMenuId == 0) {
+        if (menu->mState == 6) {
+            this->SetMode(0);
+            mUnk_F81 = 0;
+            mUnk_F82 = 0;
+        }
+    } else if (menu->mState == 5 && !MenuManager::GetInstance()->IsFieldMenuFading()) {
+        u8 result = menu->vfunc_5C(touch, 0);
+        if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
+            menu->vfunc_58();
+        }
+        menu->vfunc_64(touch, MenuManager::GetInstance()->mPressedButton);
+    }
+}
+
+void FieldController::func_020793f4(cCharacter *, MenuTouch *touch) {
+    if (!MainEffect()->vfunc_5C(touch, 0)) {
+        SkillManager::GetInstance()->func_02099480();
+    }
+}
+
+void FieldController::func_0207941c(cCharacter *, MenuTouch *touch) {
+    if (MainEffect()->mPrinting && MainEffect()->GetCharDelay()) {
+        if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
+            MainEffect()->vfunc_4C();
+        }
+    } else if (!MainEffect()->mPrinting && !MainEffect()->GetCharDelay() && !MainEffect()->GetCharTimer()) {
+        if (MainEffect()->mUnk_27) {
+            MainEffect()->func_ov008_02154e88(touch, 0);
+            if (!MainEffect()->mUnk_27) {
+                FieldCursor::GetInstance()->Reset();
+                MainEffect()->func_ov008_02155820(false);
+            }
+            CheckMenuButton(touch);
+        } else if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
+            CAdvManager::GetInstance()->mMessage->mSpeakerId = -1;
+            if (!MainEffect()->mHasNextPage) {
+                if (MainEffect()->mBranch != -1) {
+                    u16 count = MainEffect()->mBranch;
+                    MainEffect()->SetBranchSelect(count);
+                } else {
+                    FieldCursor::GetInstance()->Reset();
+                    MainEffect()->func_ov008_02155820(false);
+                }
+            } else {
+                MainEffect()->vfunc_50();
+            }
+        }
+    }
+    if (!MainEffect()->mPrinting && MainEffect()->GetCharDelay() == 1 && !MainEffect()->GetCharTimer() &&
+        (touch->flags & MenuTouch::Released)) {
+        this->SetMode(0);
+    }
+}
+
+void FieldController::func_020795dc(cCharacter *, MenuTouch *touch) {
+    u8 result = MainEffect()->vfunc_5C(touch, 0);
+    if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
+        MainEffect()->vfunc_58();
+        MainEffect()->func_ov008_02155974();
+        this->SetMode(0);
+        return;
+    }
+    CheckMenuButton(touch);
+}
+
+void FieldController::func_02079670(cCharacter *character, MenuTouch *touch) {
+    if (MainEffect()->vfunc_5C(touch, 0)) {
+        return;
+    }
+    if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
+        cCharacter *target = data_020ddbbc->PickCharacter(touch->x, touch->y, NULL, true);
+        if (target) {
+            mItemTarget        = target->GetId();
+            mPickingItemTarget = true;
+            return;
+        }
+        MainEffect()->vfunc_58();
+        this->SetMode(0);
+        if (GetGameData()->mUnk_14 == 0 && !GetGameData()->mFlags->Test(4011)) {
+            u8 slot = 0;
+            for (u8 i = 0; i < 2; ++i) {
+                if (MainEffect()->vfunc_60(touch, 10 + i)) {
+                    slot = i + 1;
+                    break;
+                }
+            }
+            if (slot) {
+                this->func_02079888(character->GetId(), slot);
+                mPickingItemTarget = false;
+                mItemTarget        = 255;
+            }
+        }
+    } else if (mPickingItemTarget && (touch->flags & MenuTouch::Released)) {
+        MainEffect()->vfunc_58();
+        this->SetMode(0);
+        mPickingItemTarget = false;
+        cCharacter *target = data_020ddbbc->PickCharacter(touch->x, touch->y, NULL, true);
+        if (!target) {
+            mItemTarget = 255;
+            return;
+        }
+        if (mItemTarget != target->GetId()) {
+            mItemTarget = 255;
+            return;
+        }
+        mItemTarget = 255;
+        this->func_02079888(character->GetId(), target->GetId());
+    }
+}
+
+void FieldController::func_020797f0(cCharacter *, MenuTouch *touch) {
+    MainEffect()->func_ov008_021550e4(touch, 0);
+    CheckMenuButton(touch);
+}
+
+void FieldController::func_0207983c(cCharacter *, MenuTouch *touch) {
+    MainEffect()->func_ov008_02154e88(touch, 0);
+    CheckMenuButton(touch);
+}
+
+bool FieldController::func_02079888(u8 source, u8 target) {
+    u8 item;
+    u16 rate;
+    u16 localId;
+    Network *network;
+    network                        = Network::GetInstance();
+    cCharacterManager *manager     = data_020ddb08;
+    cCharacter *user               = manager->GetCharacter(source);
+    cCharacter *unit               = manager->GetCharacter(target);
+    item                           = ShortcutManager::GetInstance()->GetId();
+    u32 type                       = Inventory::GetInstance()->GetConsumptionType(item);
+    CharacterAppearance appearance = unit->GetAppearance();
+    rate                           = 0;
+    if (type == 6) {
+        if (appearance.mUnk_20 == 0) {
+            if (unit->IsDead() == false) {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        if (appearance.mUnk_20 != 0) {
+            return false;
+        }
+        if (type == 9) {
+            localId = 0;
+            if (Multiplayer::GetInstance()) {
+                localId = Multiplayer::GetInstance()->GetLocalId();
+            }
+            u8 id = unit->GetId();
+            if (id != localId) {
+                return false;
+            }
+        }
+        if (unit->IsDead() == true) {
+            return false;
+        }
+        if (type <= 1) {
+            rate = RandomRangeInclusive(0, 100);
+        }
+    }
+    network->func_0207eaa0(user->GetId(), unit->GetId(), item, rate);
+    return true;
+}
+
+void FieldController::func_0207998c() {
+    if (CAdvManager::GetInstance()->mScript->IsRunning() || GetGameData()->mFlags->Test(4004) == true ||
+        GetGameData()->mChangingTask) {
+        return;
+    }
+    s32 first, last;
+    Network *network = Network::GetInstance();
+    first            = 0;
+    if (GetGameData()->mUnk_14 == 0) {
+        first = Multiplayer::GetLocalPlayerId();
+        last  = first + 1;
+    } else if (GetGameData()->mMapType != 74) {
+        s32 highest = 0;
+        for (s32 i = 1; i < 3; ++i) {
+            if (data_020ddb08->GetCharacter(i)) {
+                highest = i;
+            }
+        }
+        if (highest != Multiplayer::GetLocalPlayerId()) {
+            last = 0;
+        } else {
+            last = 3;
+        }
+    } else {
+        first = Multiplayer::GetLocalPlayerId();
+        last  = first + 1;
+    }
+
+    for (s32 i = first; i < last; ++i) {
+        cCharacter *character = data_020ddb08->GetCharacter(i);
+        if (!character) {
+            continue;
+        }
+        CMapScript *script = CMapScript::GetInstance();
+        s32 index          = script->FindArea(&character->GetPosition());
+        if (index == -1) {
+            continue;
+        }
+        CMapScript::Area area = CMapScript::GetInstance()->mAreas[index];
+        cVecFx32 position;
+        switch (area.mAction) {
+            case 0:
+            case 1:
+                if (FadeManager::GetInstance()->mFading) {
+                    return;
+                }
+                this->ChangeMap(area.mMapType, area.mMapNo, area.mPosNo, 0);
+                break;
+            case 2: {
+                if (area.mProgressLow > GetGameData()->mProgress || area.mProgressHigh < GetGameData()->mProgress ||
+                    (area.mEnableFlag != -1 && !GetGameData()->mFlags->Test(area.mEnableFlag)) ||
+                    (area.mDisableFlag != -1 && GetGameData()->mFlags->Test(area.mDisableFlag))) {
+                    break;
+                }
+                if (MainEffect()->mUnk_26) {
+                    MainEffect()->func_ov008_02155974();
+                }
+                cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+                if (unit) {
+                    unit->ClearFlag(1 << 11);
+                    unit->mUnk_1408 = 4;
+                    unit->func_020aa87c(0);
+                    unit->vfunc_74();
+                    FieldCursor::GetInstance()->ClearTouch();
+                    mUnk_FB5 = true;
+                }
+                CAdvManager::GetInstance()->mScript->Start(area.mScript);
+                SkillManager::GetInstance()->func_020998b4();
+                EffectManager::GetInstance()->RemoveSkillEffects();
+                AttackManager::GetInstance()->Clear();
+                break;
+            }
+            case 3: {
+                GameData *game = GetGameData();
+                if (!game->func_02074c38() && GetGameData()->mUnk_1C != 2) {
+                    network->func_0207d6b8(i, game->mFloor, area.mMapNo, area.mPosNo);
+                    GetGameData()->func_02074bfc(area.mMapNo);
+                    GetGameData()->func_02074c14(area.mPosNo);
+                    GetGameData()->mUnk_1C = 1;
+                }
+                return;
+            }
+            case 4:
+                if (GetGameData()->func_020749a8() && GetGameData()->mUnk_1C != 1) {
+                    switch (GetGameData()->func_02074c38()) {
+                        case 0:
+                            if (Multiplayer::GetLocalPlayerId() == 0) {
+                                cMap::CreateMultiDungeon();
+                                GetGameData()->func_02074c2c(2);
+                            } else {
+                                GetGameData()->func_02074c2c(1);
+                                Network::GetInstance()->func_0207d7b8(i);
+                            }
+                            GetGameData()->mUnk_1C = 2;
+                            this->func_0207a4bc(true);
+                            break;
+                        case 1:
+                            if (Multiplayer::GetLocalPlayerId()) {
+                                Network::GetInstance()->func_0207d7b8(i);
+                            }
+                            break;
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                            break;
+                    }
+                    return;
+                }
+                break;
+            case 5:
+                CAdvManager::GetInstance()->mScript->Start(area.mScript);
+                break;
+        }
+    }
+}
+
+void FieldController::func_02079d5c() {
+    if (mCharacter != -1) {
+        cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter));
+        if (character) {
+            character->mUnk_13D8 = 255;
+            character->SetThink(2);
+        }
+        mCharacter = -1;
+        FieldCursor::GetInstance()->Reset();
+    }
+}
+
+static inline void SetMapPosition(FieldController *field, VecFx32 pos) {
+    field->mPosition.Set(pos);
+}
+
+void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
+    fx32 x, y, z;
+    u16 previousId, localId;
+    GameData *game             = GetGameData();
+    cCharacterManager *manager = data_020ddb08;
+    MenuManager *menu          = MenuManager::GetInstance();
+    game->mChangingTask        = true;
+    cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
+    data_020ddb08->func_02057280();
+    if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
+        game->mFlags->Clear(4015);
+        game->mFlags->Clear(4001);
+    }
+    if ((s16) data_020c509e[(u8) type] != (s16) data_020c509e[(u8) game->mMapType] &&
+        CAdvManager::GetInstance()->mScript->IsRunning() == false) {
+        game->mFlags->Clear(87);
+    }
+    if (type == 34) {
+        game->mMode = 5;
+        if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
+            FadeManager::GetInstance()->FadeOut(true, true, white == 1 ? 1 : 0, 8);
+            menu->mPreviousSubMenuId  = 255;
+            menu->mPreviousMainMenuId = 255;
+        }
+    } else if (type >= 90 && type <= 94) {
+
+        u16 eventType = 255;
+        u8 eventNo;
+
+        if (!MenuManager::GetInstance()->mUnk_EDA[1]) {
+            LuaScript lua;
+            lua.Open();
+            lua_settop(lua.mState, 0);
+            CommonScript::GetInstance()->Register(&lua);
+            s32 town;
+            switch (type) {
+                case 90:
+                    town = 0;
+                    break;
+                case 91:
+                    town = 1;
+                    break;
+                case 92:
+                    town = 2;
+                    break;
+                case 93:
+                    town = 3;
+                    break;
+                case 94:
+                    town = 4;
+                    break;
+            }
+            char file[64];
+            sprintf(file, "/script/town_menu/town_event_0%d.lbn", town);
+            lua.RunFile(file);
+            eventType = lua.GetIntField("%s%s", "TownEventTbl", "MapType");
+            eventNo   = lua.GetIntField("%s%s", "TownEventTbl", "MapNo");
+            x         = lua.GetFixedField("%s%s", "TownEventTbl", "PosX");
+            y         = lua.GetFixedField("%s%s", "TownEventTbl", "PosY");
+            z         = lua.GetFixedField("%s%s", "TownEventTbl", "PosZ");
+            lua.Close();
+        }
+        if (eventType != 255) {
+            u8 previous      = game->mMapType;
+            mPreviousMapType = previous;
+            game->mMapType   = eventType;
+            game->mMapNo     = eventNo;
+            game->mUnk_3A    = -1;
+            cVecFx32 pos;
+            pos.x = x;
+            pos.y = y;
+            pos.z = z;
+            SetMapPosition(this, pos);
+            game->mMode = 4;
+            static_cast<cCell3DCharacter *>(manager->GetCharacter(Multiplayer::GetLocalPlayerId()))->func_0204e874(pos);
+            MenuManager::GetInstance()->mUnk_1017 = previous != eventType;
+            if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
+                FadeManager::GetInstance()->FadeOut(true, previous != eventType, 0, 8);
+            }
+        } else {
+            char file[64];
+            sprintf(file, "/script/dat/maptype%02d.lbn", type);
+            CMapScript::GetInstance()->LoadType(file);
+            game->mMapType = type;
+            if (MenuManager::GetInstance()->mShopTown == -1 && !game->mFlags->Test(88)) {
+                menu->func_02061914(39, 8);
+            } else {
+                menu->func_02061914(39, 0);
+            }
+        }
+    } else {
+        cVecFx32 pos;
+        u8 previous        = game->mMapType;
+        Multiplayer *multi = Multiplayer::GetInstance();
+        mPreviousMapType   = previous;
+        game->mMapType     = type;
+        game->mMapNo       = number;
+        game->mUnk_3A      = position;
+        const VecFx32 *destination;
+        if (position != -1) {
+            destination = &CMapScript::GetInstance()->mPositions[position];
+        } else {
+            previousId = 0;
+            if (Multiplayer::GetInstance()) {
+                previousId = Multiplayer::GetInstance()->GetLocalId();
+            }
+            destination = &static_cast<const VecFx32 &>(manager->GetCharacter(previousId)->GetPosition());
+        }
+        pos.Set(*destination);
+        SetMapPosition(this, pos);
+        game->mMode = 4;
+        localId     = 0;
+        if (Multiplayer::GetInstance()) {
+            localId = Multiplayer::GetInstance()->GetLocalId();
+        }
+        static_cast<cCell3DCharacter *>(manager->GetCharacter(localId))->func_0204e874(pos);
+        MenuManager::GetInstance()->mUnk_1017 = previous != type;
+        if (type == 74) {
+            WifiConnection::GetInstance()->SetDisconnecting(true);
+            game->mUnk_16D2 = Multiplayer::GetInstance()->GetAidBitmap();
+        }
+        if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
+            FadeManager::GetInstance()->FadeOut(true, previous != type, 0, 8);
+        }
+        MainEffect()->vfunc_58();
+        if (multi) {
+            multi->ResetTimers();
+            multi->ClearEvents();
+            multi->ClearActions();
+        }
+    }
+    character->vfunc_58(0);
+    character->ClearFlag(1 << 13);
+    if (!character->mStats.mSettings.mBits.mUnk_02) {
+        character->vfunc_74();
+    }
+    FieldCursor::GetInstance()->ClearTouch();
+    for (s32 i = 0; i < 3; ++i) {
+        cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        if (unit) {
+            if (Multiplayer::IsActive()) {
+                unit->mUnk_1408 = 4;
+            } else if (unit->mStats.mSettings.mBits.mUnk_02) {
+                unit->mBits.mHidden = 1;
+                unit->SetFlag(8);
+                unit->SetFlag(2);
+            }
+            unit->ClearFlag(1 << 11);
+        }
+    }
+}
+
+void FieldController::func_0207a414() {
+    GameData *game             = GetGameData();
+    cCharacterManager *manager = data_020ddb08;
+    game->mFlags->Clear(4000);
+    game->mFlags->Clear(4004);
+    game->mFlags->Clear(54);
+    mUnk_FB4 = true;
+    for (s32 i = 0; i < 3; ++i) {
+        cCharacter *character = manager->GetCharacter(i);
+        if (character) {
+            character->mStats.SetHp(manager->GetCharacter(i)->mStats.GetMaxHp());
+            character->mStats.SetSp(manager->GetCharacter(i)->mStats.mBase.mMaxSp);
+            character->mStats.func_02095aa8(false);
+        }
+    }
+}
+
+void FieldController::func_0207a4bc(bool fade) {
+    mAidBitmap   = Multiplayer::GetInstance()->GetAidBitmap();
+    mReadyBitmap = 0;
+    mUnk_FA8     = 0;
+    mWaitTime    = 501;
+    mWaitStart   = 0;
+    for (u32 i = 0; i < 3; ++i) {
+        cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        if (unit) {
+            unit->func_020a9110();
+        }
+    }
+    if (fade) {
+        FadeManager::GetInstance()->FadeOut(true, false, 0, 8);
+        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->func_ov054_0215eb08(false);
+    }
+}
+
+static inline void WaitForPeers(FieldController *field, u32 type) {
+    for (u32 i = 1; i < 3; ++i) {
+        if (Multiplayer::GetInstance()->IsConnected(i) && !(field->mReadyBitmap & (1 << i))) {
+            u32 packet = Network::GetInstance()->FindPacket(i, type, NULL);
+            if (packet) {
+                u16 ready;
+                if (type == 8) {
+                    ready = Network::GetInstance()->func_020a2948(packet);
+                } else if (type == 9) {
+                    ready = Network::GetInstance()->func_020a2a48(packet);
+                } else {
+                    ready = Network::GetInstance()->func_020a2b48(packet);
+                }
+                if (ready) {
+                    field->mReadyBitmap |= (1 << i) + 1;
+                }
+            }
+        }
+    }
+    if (field->mWaitTime == 501 && field->mReadyBitmap == field->mAidBitmap) {
+        field->mWaitTime  = 500;
+        field->mWaitStart = OS_GetTick();
+    }
+    if (field->mWaitTime < 501) {
+        OSTick elapsed   = OS_GetTick() - field->mWaitStart;
+        Network *network = Network::GetInstance();
+        network->func_020a1cfc(0, 500 - OS_TicksToMilliSeconds(elapsed));
+    }
+}
+
+static inline void ReceiveCountdown(FieldController *field) {
+    if (field->mReadyBitmap == field->mAidBitmap && field->mWaitTime == 501) {
+        u32 packet = Network::GetInstance()->FindPacket(0, 16, NULL);
+        if (packet) {
+            field->mWaitTime  = Network::GetInstance()->func_020a1d48(packet);
+            field->mWaitStart = OS_GetTick();
+        }
+    }
+}
+
+static inline bool CountdownFinished(FieldController *field) {
+    return field->mWaitTime < 501 && field->mWaitTime < OS_TicksToMilliSeconds(OS_GetTick() - field->mWaitStart);
+}
+
+static inline void NextPhase(FieldController *field, u8 phase) {
+    GetGameData()->func_02074c2c(phase);
+    field->mReadyBitmap = 0;
+    field->mUnk_FA8     = 0;
+    field->mWaitTime    = 501;
+    u16 id              = Multiplayer::GetLocalPlayerId();
+}
+
+void FieldController::func_0207a544() {
+    s8 areas[9];
+    u8 routes[9];
+    u32 values[4];
+    s8 floor, type, number, gimmick, start, goal;
+    if (Multiplayer::GetLocalPlayerId() == 0) {
+        WaitForPeers(this, 8);
+    } else if (mReadyBitmap == 0) {
+        u32 packet = Network::GetInstance()->FindPacket(0, 8, NULL);
+        if (packet) {
+            Network::GetInstance()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
+            GetGameData()->mFloor       = floor;
+            GetGameData()->mDungeonType = type;
+            GetGameData()->mDungeonNo   = number;
+            GetGameData()->mGimmick     = gimmick;
+            GetGameData()->mStart       = start;
+            GetGameData()->mGoal        = goal;
+            for (u32 i = 0; i < 9; ++i) {
+                areas[i]                        = Network::GetInstance()->func_020a2854(packet, i);
+                GetGameData()->mAreas[(s32) i]  = areas[i];
+                routes[i]                       = Network::GetInstance()->func_020a28a8(packet, i);
+                GetGameData()->mRoutes[(s32) i] = routes[i];
+                if (i < 4) {
+                    values[i]                         = Network::GetInstance()->func_020a2900(packet, i);
+                    GetGameData()->mUnk_1A78[(s32) i] = values[i];
+                }
+            }
+            mReadyBitmap = 1;
+        }
+    } else if (mReadyBitmap == 1) {
+        u32 packet = Network::GetInstance()->FindPacket(0, 8, NULL);
+        if (packet) {
+            bool same = true;
+            Network::GetInstance()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
+            if (floor != GetGameData()->mFloor) {
+                GetGameData()->mFloor = floor;
+                same                  = false;
+            }
+            if (type != GetGameData()->mDungeonType) {
+                GetGameData()->mDungeonType = type;
+                same                        = false;
+            }
+            if (number != GetGameData()->mDungeonNo) {
+                GetGameData()->mDungeonNo = number;
+                same                      = false;
+            }
+            if (gimmick != GetGameData()->mGimmick) {
+                GetGameData()->mGimmick = gimmick;
+                same                    = false;
+            }
+            if (start != GetGameData()->mStart) {
+                GetGameData()->mStart = start;
+                same                  = false;
+            }
+            if (goal != GetGameData()->mGoal) {
+                GetGameData()->mGoal = goal;
+                same                 = false;
+            }
+            for (u32 i = 0; i < 9; ++i) {
+                areas[i] = Network::GetInstance()->func_020a2854(packet, i);
+                if (areas[i] != GetGameData()->mAreas[(s32) i]) {
+                    GetGameData()->mAreas[(s32) i] = areas[i];
+                    same                           = false;
+                }
+                routes[i] = Network::GetInstance()->func_020a28a8(packet, i);
+                if (routes[i] != GetGameData()->mRoutes[(s32) i]) {
+                    GetGameData()->mRoutes[(s32) i] = routes[i];
+                    same                            = false;
+                }
+                if (i < 4) {
+                    values[i] = Network::GetInstance()->func_020a2900(packet, i);
+                    if (values[i] != GetGameData()->mUnk_1A78[(s32) i]) {
+                        GetGameData()->mUnk_1A78[(s32) i] = values[i];
+                        same                              = false;
+                    }
+                }
+            }
+            if (same) {
+                mReadyBitmap = mAidBitmap;
+            }
+        }
+    } else {
+        ReceiveCountdown(this);
+    }
+
+    GameData *game = GetGameData();
+    floor          = game->mFloor;
+    type           = game->mDungeonType;
+    number         = game->mDungeonNo;
+    gimmick        = game->mGimmick;
+    start          = game->mStart;
+    goal           = game->mGoal;
+    for (u32 i = 0; i < 9; ++i) {
+        areas[i]  = game->mAreas[(s32) i];
+        routes[i] = game->mRoutes[(s32) i];
+        if (i < 4) {
+            values[i] = game->mUnk_1A78[(s32) i];
+        }
+    }
+    u16 id           = Multiplayer::GetLocalPlayerId();
+    Network *network = Network::GetInstance();
+    network->func_020a25cc(id, floor, type, number, gimmick, start, goal, areas, routes, values, mReadyBitmap == mAidBitmap);
+    if (CountdownFinished(this)) {
+        NextPhase(this, 3);
+    }
+}
+
+template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *field) {
+    s16 enemies[Count][5];
+    u32 message = First == 0 ? 9 : 10;
+    if (Multiplayer::GetLocalPlayerId() == 0) {
+        WaitForPeers(field, message);
+    } else if (field->mReadyBitmap == 0) {
+        u32 packet = Network::GetInstance()->FindPacket(0, message, NULL);
+        if (packet) {
+            for (u32 i = 0; i < Count; ++i) {
+                for (u32 j = 0; j < 5; ++j) {
+                    if (First == 0) {
+                        enemies[i][j] = Network::GetInstance()->func_020a29fc(packet, i, j);
+                    } else {
+                        enemies[i][j] = Network::GetInstance()->func_020a2afc(packet, i, j);
+                    }
+                    GetGameData()->mEnemies[(s32) (i + First)][(s32) j] = enemies[i][j];
+                }
+            }
+            field->mReadyBitmap = 1;
+        }
+    } else if (field->mReadyBitmap == 1) {
+        u32 packet = Network::GetInstance()->FindPacket(0, message, NULL);
+        if (packet) {
+            bool same = true;
+            for (u32 i = 0; i < Count; ++i) {
+                for (u32 j = 0; j < 5; ++j) {
+                    if (First == 0) {
+                        enemies[i][j] = Network::GetInstance()->func_020a29fc(packet, i, j);
+                    } else {
+                        enemies[i][j] = Network::GetInstance()->func_020a2afc(packet, i, j);
+                    }
+                    if (enemies[i][j] != GetGameData()->mEnemies[(s32) (i + First)][(s32) j]) {
+                        GetGameData()->mEnemies[(s32) (i + First)][(s32) j] = enemies[i][j];
+                        same                                                = false;
+                    }
+                }
+            }
+            if (same) {
+                field->mReadyBitmap = field->mAidBitmap;
+            }
+        }
+    } else {
+        ReceiveCountdown(field);
+    }
+    GameData *game = GetGameData();
+    for (u32 i = 0; i < Count; ++i) {
+        for (u32 j = 0; j < 5; ++j) {
+            enemies[i][j] = game->mEnemies[(s32) (i + First)][(s32) j];
+        }
+    }
+    u16 id           = Multiplayer::GetLocalPlayerId();
+    Network *network = Network::GetInstance();
+    if (First == 0) {
+        network->func_020a2980(id, &enemies[0][0], field->mReadyBitmap == field->mAidBitmap);
+    } else {
+        network->func_020a2a80(id, &enemies[0][0], field->mReadyBitmap == field->mAidBitmap);
+    }
+}
+
+void FieldController::func_0207aa68() {
+    SyncEnemies<0, 5>(this);
+    if (CountdownFinished(this)) {
+        NextPhase(this, 4);
+    }
+}
+
+void FieldController::func_0207ad7c() {
+    SyncEnemies<5, 4>(this);
+    if (CountdownFinished(this)) {
+        NextPhase(this, 0);
+        GetGameData()->mFlags->SetRange(97, 3, false);
+        GetGameData()->mDungeonNo = GetGameData()->mStart;
+        GameData *dungeon         = GetGameData();
+        this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], 0, 0);
+        MenuManager::GetInstance()->GetMainMenu()->vfunc_58();
+    }
+}

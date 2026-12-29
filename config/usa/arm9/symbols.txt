@@ -2501,7 +2501,7 @@ func_020504d4 kind:function(thumb,size=0x144) addr:0x020504d4
 func_02050618 kind:function(thumb,size=0x88) addr:0x02050618
 _ZN17cCharacterManager13func_020506a0Ev kind:function(thumb,size=0x1c) addr:0x020506a0
 _ZN17cCharacterManager13func_020506bcEv kind:function(thumb,size=0x1a) addr:0x020506bc
-func_020506d8 kind:function(thumb,size=0x88) addr:0x020506d8
+_ZN17cCharacterManager9BuildListEv kind:function(thumb,size=0x88) addr:0x020506d8
 _ZN17cCharacterManager13func_02050760Ev kind:function(thumb,size=0x2d8) addr:0x02050760
 _ZN17cCharacterManager13func_02050a38Ehhtii kind:function(thumb,size=0x170) addr:0x02050a38
 _ZN10cSkillData8vfunc_14Ev kind:function(arm,size=0x8) addr:0x02050ba8
@@ -2524,7 +2524,7 @@ func_02052c04 kind:function(thumb,size=0x266) addr:0x02052c04
 _ZN10cSkillData16GetExecutionTypeEv kind:function(arm,size=0x8) addr:0x02052e6c
 func_02052e74 kind:function(thumb,size=0x606) addr:0x02052e74
 _ZN17cCharacterManager13func_0205347cEhhiisttssss kind:function(thumb,size=0x138) addr:0x0205347c
-func_020535b4 kind:function(thumb,size=0x8d0) addr:0x020535b4
+_ZN17cCharacterManager13func_020535b4Ehhiisssss kind:function(thumb,size=0x8d0) addr:0x020535b4
 _ZN5CFlag3SetEi kind:function(arm,size=0x34) addr:0x02053e84
 func_02053eb8 kind:function(thumb,size=0x754) addr:0x02053eb8
 func_0205460c kind:function(thumb,size=0xd2) addr:0x0205460c
@@ -2545,7 +2545,7 @@ _ZN17cCharacterManager13func_02055fa0Eh kind:function(thumb,size=0x24) addr:0x02
 _ZN17cCharacterManager13func_02055fc4EP14CharacterStats kind:function(thumb,size=0x408) addr:0x02055fc4
 _ZN17cCharacterManager6AddExpEhibb kind:function(thumb,size=0x2e4) addr:0x020563cc
 _ZN17cCharacterManager13func_020566b0EiiP11cChrAbility kind:function(thumb,size=0x114) addr:0x020566b0
-func_020567c4 kind:function(thumb,size=0x64) addr:0x020567c4
+_ZN17cCharacterManager13func_020567c4EiiP11cChrAbility kind:function(thumb,size=0x64) addr:0x020567c4
 _ZN17cCharacterManager9JobChangeEii kind:function(thumb,size=0x428) addr:0x02056828
 func_02056c50 kind:function(thumb,size=0x32) addr:0x02056c50
 _ZN17cCharacterManager15GenerateRecruitEP19CharacterAppearanceP9UnitStatsP12UnitSettingsP11cChrAbilityP7AbilityPii kind:function(thumb,size=0x24c) addr:0x02056c84
@@ -2558,7 +2558,7 @@ _ZN17cCharacterManager9FindEnemyEi kind:function(thumb,size=0x64) addr:0x020570f
 func_02057154 kind:function(thumb,size=0x80) addr:0x02057154
 _ZN17cCharacterManager14CopyConditionsEhh kind:function(thumb,size=0x8c) addr:0x020571d4
 _ZN17cCharacterManager13func_02057260Ei kind:function(thumb,size=0x20) addr:0x02057260
-func_02057280 kind:function(thumb,size=0x12) addr:0x02057280
+_ZN17cCharacterManager13func_02057280Ev kind:function(thumb,size=0x12) addr:0x02057280
 _ZN7cPlayerC2Eh19CharacterAppearance kind:function(arm,size=0x90) addr:0x02057294
 _ZN7cPlayerD1Ev kind:function(arm,size=0x14) addr:0x02057324
 _ZN7cPlayerD0Ev kind:function(arm,size=0x1c) addr:0x02057338
@@ -3454,51 +3454,51 @@ _ZN11FieldCursorC1Ev kind:function(thumb,size=0x14) addr:0x02076970
 _ZN11FieldCursor11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x02076984
 _ZN11FieldCursor4InitEv kind:function(thumb,size=0x4a) addr:0x020769b0
 _ZN11FieldCursor13InitAnimationEP8cG2DFileI18NNSG2dCellDataBankLm1313031506EEPS0_I18NNSG2dAnimBankDataLm1312902738EE kind:function(thumb,size=0x38) addr:0x020769fc
-_ZN11FieldCursor11SetPositionERK8cVecFx32ib kind:function(thumb,size=0x28) addr:0x02076a34
+_ZN11FieldCursor11SetPositionE8cVecFx32ib kind:function(thumb,size=0x28) addr:0x02076a34
 _ZN11FieldCursor7SetUnitEhib kind:function(thumb,size=0x18) addr:0x02076a5c
 _ZN11FieldCursor11SetPositionEhhi kind:function(thumb,size=0x1e) addr:0x02076a74
 _ZN11FieldCursor5ResetEv kind:function(thumb,size=0x1a) addr:0x02076a94
 _ZN11FieldCursor8SetTouchEhh kind:function(thumb,size=0x2a) addr:0x02076ab0
 _ZN11FieldCursor8GetTouchEPhS0_ kind:function(thumb,size=0x10) addr:0x02076adc
 _ZN11FieldCursor10ClearTouchEv kind:function(thumb,size=0x28) addr:0x02076aec
-func_02076b14 kind:function(thumb,size=0x70) addr:0x02076b14
+_ZN15FieldControllerC1Ev kind:function(thumb,size=0x70) addr:0x02076b14
 _ZN15FieldController11GetInstanceEv kind:function(thumb,size=0x30) addr:0x02076b84
 _ZN15FieldController13InitTransfersEv kind:function(thumb,size=0x20) addr:0x02076bb4
 _ZN15FieldController7GetUnitEv kind:function(thumb,size=0x24) addr:0x02076bd4
 _ZN15FieldController13func_02076bf8Eh kind:function(thumb,size=0xe) addr:0x02076bf8
 _ZN15FieldController13func_02076c08Ev kind:function(thumb,size=0x40) addr:0x02076c08
-_ZN15FieldController13PickCharacterEiiP10cCharacterb kind:function(thumb,size=0x34) addr:0x02076c48
-_ZN15FieldController14PickEnemyFirstEiiP10cCharacterb kind:function(thumb,size=0x54) addr:0x02076c7c
-func_02076cd0 kind:function(thumb,size=0x20c) addr:0x02076cd0
+_ZN15FieldController13PickCharacterEttP10cCharacterb kind:function(thumb,size=0x34) addr:0x02076c48
+_ZN15FieldController14PickEnemyFirstEttP10cCharacterb kind:function(thumb,size=0x54) addr:0x02076c7c
+_ZN15FieldController8PickSlotEtthb kind:function(thumb,size=0x20c) addr:0x02076cd0
 _ZN15FieldController13func_02076edcEiiP8cVecFx32t kind:function(thumb,size=0x1d0) addr:0x02076edc
 _ZN15FieldController13func_020770acEi kind:function(thumb,size=0x158) addr:0x020770ac
-func_02077204 kind:function(thumb,size=0x34) addr:0x02077204
+_ZN15FieldController13func_02077204EP10cCharacteri kind:function(thumb,size=0x34) addr:0x02077204
 _ZN15FieldController13func_02077238Ev kind:function(thumb,size=0x10b0) addr:0x02077238
 .L_020772b4 kind:label(thumb) addr:0x020772b4
 .L_02077b8a kind:label(thumb) addr:0x02077b8a
 _ZN15FieldController13func_020782e8Ev kind:function(thumb,size=0x90) addr:0x020782e8
 _ZN15FieldController13func_02078378Ev kind:function(thumb,size=0x298) addr:0x02078378
-func_02078610 kind:function(thumb,size=0x25c) addr:0x02078610
-func_0207886c kind:function(thumb,size=0xf0) addr:0x0207886c
-_ZN15FieldController13func_0207895cEiP9MenuTouch kind:function(thumb,size=0xb0) addr:0x0207895c
-func_02078a0c kind:function(thumb,size=0x3ec) addr:0x02078a0c
-func_02078df8 kind:function(thumb,size=0x568) addr:0x02078df8
-func_02079360 kind:function(thumb,size=0x94) addr:0x02079360
-func_020793f4 kind:function(thumb,size=0x28) addr:0x020793f4
-func_0207941c kind:function(thumb,size=0x1c0) addr:0x0207941c
-func_020795dc kind:function(thumb,size=0x94) addr:0x020795dc
-func_02079670 kind:function(thumb,size=0x180) addr:0x02079670
-func_020797f0 kind:function(thumb,size=0x4c) addr:0x020797f0
-func_0207983c kind:function(thumb,size=0x4c) addr:0x0207983c
-func_02079888 kind:function(thumb,size=0x104) addr:0x02079888
+_ZN15FieldController13func_02078610EP10cCharacter kind:function(thumb,size=0x25c) addr:0x02078610
+_ZN15FieldController13func_0207886cEP10cCharacter kind:function(thumb,size=0xf0) addr:0x0207886c
+_ZN15FieldController13func_0207895cEP10cCharacterP9MenuTouch kind:function(thumb,size=0xb0) addr:0x0207895c
+_ZN15FieldController13func_02078a0cEP10cCharacteri kind:function(thumb,size=0x3ec) addr:0x02078a0c
+_ZN15FieldController13func_02078df8EP10cCharacterP9MenuTouch kind:function(thumb,size=0x568) addr:0x02078df8
+_ZN15FieldController13func_02079360EP10cCharacterP9MenuTouch kind:function(thumb,size=0x94) addr:0x02079360
+_ZN15FieldController13func_020793f4EP10cCharacterP9MenuTouch kind:function(thumb,size=0x28) addr:0x020793f4
+_ZN15FieldController13func_0207941cEP10cCharacterP9MenuTouch kind:function(thumb,size=0x1c0) addr:0x0207941c
+_ZN15FieldController13func_020795dcEP10cCharacterP9MenuTouch kind:function(thumb,size=0x94) addr:0x020795dc
+_ZN15FieldController13func_02079670EP10cCharacterP9MenuTouch kind:function(thumb,size=0x180) addr:0x02079670
+_ZN15FieldController13func_020797f0EP10cCharacterP9MenuTouch kind:function(thumb,size=0x4c) addr:0x020797f0
+_ZN15FieldController13func_0207983cEP10cCharacterP9MenuTouch kind:function(thumb,size=0x4c) addr:0x0207983c
+_ZN15FieldController13func_02079888Ehh kind:function(thumb,size=0x104) addr:0x02079888
 _ZN15FieldController13func_0207998cEv kind:function(thumb,size=0x3ce) addr:0x0207998c
 _ZN15FieldController13func_02079d5cEv kind:function(thumb,size=0x54) addr:0x02079d5c
-_ZN15FieldController9ChangeMapEiiii kind:function(thumb,size=0x664) addr:0x02079db0
+_ZN15FieldController9ChangeMapEiiih kind:function(thumb,size=0x664) addr:0x02079db0
 _ZN15FieldController13func_0207a414Ev kind:function(thumb,size=0xa8) addr:0x0207a414
-func_0207a4bc kind:function(thumb,size=0x88) addr:0x0207a4bc
-func_0207a544 kind:function(thumb,size=0x524) addr:0x0207a544
-func_0207aa68 kind:function(thumb,size=0x314) addr:0x0207aa68
-func_0207ad7c kind:function(thumb,size=0x368) addr:0x0207ad7c
+_ZN15FieldController13func_0207a4bcEb kind:function(thumb,size=0x88) addr:0x0207a4bc
+_ZN15FieldController13func_0207a544Ev kind:function(thumb,size=0x524) addr:0x0207a544
+_ZN15FieldController13func_0207aa68Ev kind:function(thumb,size=0x314) addr:0x0207aa68
+_ZN15FieldController13func_0207ad7cEv kind:function(thumb,size=0x368) addr:0x0207ad7c
 _ZN9cTaskBaseC2Ev kind:function(thumb,size=0x38) addr:0x0207b0e4
 _ZN9cTaskBaseD1Ev kind:function(thumb,size=0xe) addr:0x0207b11c
 _ZN9cTaskBaseD0Ev kind:function(thumb,size=0x14) addr:0x0207b12c
@@ -5217,7 +5217,7 @@ func_020a8efc kind:function(thumb,size=0x88) addr:0x020a8efc
 _ZN7cAction8vfunc_88Ei kind:function(thumb,size=0xbc) addr:0x020a8f84
 _ZN7cAction8vfunc_A8Ei kind:function(thumb,size=0x40) addr:0x020a9040
 _ZN7cAction13func_020a9080Ev kind:function(thumb,size=0x90) addr:0x020a9080
-func_020a9110 kind:function(thumb,size=0x7c) addr:0x020a9110
+_ZN7cAction13func_020a9110Ev kind:function(thumb,size=0x7c) addr:0x020a9110
 _ZN7cAction13func_020a918cEiii kind:function(thumb,size=0x4e0) addr:0x020a918c
 func_020a966c kind:function(thumb,size=0x5c) addr:0x020a966c
 _ZN7cAction8vfunc_ECEi kind:function(thumb,size=0x10e4) addr:0x020a96c8
@@ -5227,13 +5227,13 @@ func_020aa82c kind:function(thumb,size=0x38) addr:0x020aa82c
 _ZN7cAction8SetThinkEh kind:function(thumb,size=0x18) addr:0x020aa864
 _ZN7cAction13func_020aa87cEh kind:function(thumb,size=0x14) addr:0x020aa87c
 _ZN7cAction4MoveE8cVecFx32ibbb kind:function(thumb,size=0x170) addr:0x020aa890
-func_020aaa00 kind:function(thumb,size=0x7c) addr:0x020aaa00
+_ZN7cAction13func_020aaa00E8cVecFx32i kind:function(thumb,size=0x7c) addr:0x020aaa00
 func_020aaa7c kind:function(thumb,size=0x24) addr:0x020aaa7c
 _ZN7cAction13func_020aaaa0Eiib kind:function(thumb,size=0xc) addr:0x020aaaa0
-func_020aaaac kind:function(thumb,size=0x104) addr:0x020aaaac
+_ZN7cAction13func_020aaaacEiiib kind:function(thumb,size=0x104) addr:0x020aaaac
 func_020aabb0 kind:function(thumb,size=0x58) addr:0x020aabb0
-func_020aac08 kind:function(thumb,size=0x5c) addr:0x020aac08
-func_020aac64 kind:function(thumb,size=0x40) addr:0x020aac64
+_ZN7cAction13func_020aac08Ehaihi kind:function(thumb,size=0x5c) addr:0x020aac08
+_ZN7cAction13func_020aac64Ehti kind:function(thumb,size=0x40) addr:0x020aac64
 func_020aaca4 kind:function(thumb,size=0x24) addr:0x020aaca4
 func_020aacc8 kind:function(thumb,size=0xac) addr:0x020aacc8
 func_020aad74 kind:function(thumb,size=0x58) addr:0x020aad74
@@ -5270,7 +5270,7 @@ func_020ad624 kind:function(thumb,size=0x130) addr:0x020ad624
 func_020ad754 kind:function(thumb,size=0x93c) addr:0x020ad754
 func_020ae090 kind:function(thumb,size=0xcc) addr:0x020ae090
 func_020ae15c kind:function(thumb,size=0xcc) addr:0x020ae15c
-func_020ae228 kind:function(thumb,size=0x14) addr:0x020ae228
+_ZN7cAction13func_020ae228Eh kind:function(thumb,size=0x14) addr:0x020ae228
 __sinit_HeapManager.cpp kind:function(thumb,size=0x20) addr:0x020ae23c local
 __sinit_Inventory.cpp kind:function(thumb,size=0x20) addr:0x020ae25c local
 FX_SinCosTable_ kind:data(any) addr:0x020ae27c
@@ -5937,9 +5937,9 @@ luaT_typenames kind:data(any) addr:0x020b7bc0
 luaT_eventname$353 kind:data(any) addr:0x020b7bec local
 sShopThresholds kind:data(any) addr:0x020b7c30 local
 sShopThresholds2 kind:data(any) addr:0x020b7c6c local
-data_020b7ca8 kind:data(any) addr:0x020b7ca8
-data_020b7cac kind:data(any) addr:0x020b7cac
-data_020b7cbc kind:data(any) addr:0x020b7cbc
+firstPeerUnit$18394 kind:data(any) addr:0x020b7ca8 local
+@18563 kind:data(any) addr:0x020b7cac local
+@18565 kind:data(any) addr:0x020b7cbc local
 sBgm kind:data(any) addr:0x020b7ccc local
 sSounds kind:data(any) addr:0x020b7db4 local
 sArenas kind:data(any) addr:0x020b8f7c local
@@ -6738,20 +6738,11 @@ sMessages kind:data(any) addr:0x020c44c0 local
 sRequests kind:data(any) addr:0x020c4554 local
 gCharacterNames kind:data(any) addr:0x020c45ec
 @stringBase0 kind:data(any) addr:0x020c4728 local
-data_020c4760 kind:data(any) addr:0x020c4760
-data_020c4764 kind:data(any) addr:0x020c4764
-data_020c4768 kind:data(any) addr:0x020c4768
-data_020c476c kind:data(any) addr:0x020c476c
-data_020c4770 kind:data(any) addr:0x020c4770
-data_020c4776 kind:data(any) addr:0x020c4776
-data_020c479b kind:data(any) addr:0x020c479b
-data_020c47a0 kind:data(any) addr:0x020c47a0
-data_020c47ad kind:data(any) addr:0x020c47ad
-data_020c47b5 kind:data(any) addr:0x020c47b5
-data_020c47bb kind:data(any) addr:0x020c47bb
-data_020c47c0 kind:data(any) addr:0x020c47c0
-data_020c47c5 kind:data(any) addr:0x020c47c5
-data_020c47ca kind:data(any) addr:0x020c47ca
+@18462 kind:data(any) addr:0x020c4760 local
+@18461 kind:data(any) addr:0x020c4764 local
+@18434 kind:data(any) addr:0x020c4768 local
+@18433 kind:data(any) addr:0x020c476c local
+@stringBase0 kind:data(any) addr:0x020c4770 local
 _ZTV9cTaskBase kind:data(any) addr:0x020c47e8
 _ZTI7cTaskID kind:data(any) addr:0x020c4818
 _ZTS7cTaskID kind:data(any) addr:0x020c4820

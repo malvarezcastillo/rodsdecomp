@@ -63,6 +63,7 @@ public:
                        cChrAbility *abilities);
     void func_0205347c(u8 source, u8 target, s32 arg3, s32 arg4, s16 amount, u16 arg6, u16 arg7, s16 condition, s16 duration,
                        s16 arg10, s16 arg11);
+    void func_020535b4(u8 source, u8 target, s32 arg3, s32 arg4, s16 amount, s16 arg6, s16 arg7, s16 condition, s16 duration);
     u8 LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *appearance);
     cCharacter *CreateCharacter(u8 slot, CharacterAppearance appearance, s32 arg, bool initialize);
     void DeleteCharacter(u8 slot);
@@ -76,6 +77,7 @@ public:
     void func_020559c8(u8 slot);
     void func_02055fc4(CharacterStats *stats);
     fx32 func_020566b0(s32 type, s32 person, cChrAbility *abilities);
+    fx32 func_020567c4(s32 type, s32 person, cChrAbility *abilities);
     cCharacter *FindEnemy(s32 job);
     void CopyConditions(u8 source, u8 target);
     void func_02057260(s32 arg);

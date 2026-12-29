@@ -135,8 +135,10 @@ public:
             u32 mUnk_08 : 1;
             u32 mCustomShadow : 1;
             u32 mUnk_10 : 1;
+            u32 mUnk_08 : 3;
             u32 mUnk_11 : 1;
-            u32 mUnk_12 : 2;
+            u32 mUnk_12 : 1;
+            u32 mUnk_13 : 1;
             u32 mFixMotion : 1;
             u32 mUnk_15 : 1;
             u32 mUnk_16 : 1;
@@ -224,6 +226,8 @@ public:
     virtual void SetDirection(u16 angle);
     virtual const ShadowSize *vfunc_84();
     virtual bool vfunc_88(fx32 elapsed);
+    virtual void vfunc_84();
+    virtual void vfunc_88();
     virtual void vfunc_8C(fx32 elapsed);
     virtual u8 vfunc_90();
     virtual bool vfunc_94();
@@ -241,6 +245,8 @@ public:
     virtual u8 GetAlpha();
     virtual inline bool vfunc_C8();
     virtual inline void vfunc_CC(fx32 elapsed);
+    virtual bool vfunc_C8();
+    virtual void vfunc_CC(fx32 elapsed);
     virtual void vfunc_D0(const fx32 &delay, const s32 &motion);
     virtual void SetSpeed(fx32 speed);
 

@@ -20,8 +20,8 @@ void FieldCursor::Init() {
     mSequence    = -1;
     mUnk_18      = 0;
     mUnk_1A      = 0;
-    mUnk_88      = true;
-    mUnk_8C      = 0;
+    mEnabled     = true;
+    mHoldTime    = 0;
     mTouchActive = false;
     mTouchX      = 0;
     mTouchY      = 0;
@@ -38,7 +38,7 @@ void FieldCursor::InitAnimation(MenuCells *cells, MenuAnimations *animations) {
     }
 }
 
-void FieldCursor::SetPosition(const cVecFx32 &position, s32 sequence, bool start) {
+void FieldCursor::SetPosition(cVecFx32 position, s32 sequence, bool start) {
     mPosition.Set(position);
     mSequence = sequence;
     mUnit     = 0xff;
@@ -70,7 +70,7 @@ void FieldCursor::Reset() {
 
 void FieldCursor::SetTouch(u8 x, u8 y) {
     mTouchActive = true;
-    mUnk_8C      = 0;
+    mHoldTime    = 0;
     mTouchX      = x;
     mTouchY      = y;
     mAnimation.SetSequence(1, true);
@@ -83,7 +83,7 @@ void FieldCursor::GetTouch(u8 *x, u8 *y) {
 
 void FieldCursor::ClearTouch() {
     mTouchActive = false;
-    mUnk_8C      = 0;
+    mHoldTime    = 0;
     mTouchX      = 0;
     mTouchY      = 0;
     mAnimation.SetSequence(0, true);

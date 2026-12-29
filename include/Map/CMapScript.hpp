@@ -15,7 +15,7 @@ public:
         /* 1C */ union {
             struct {
                 /* 1C */ u8 mMapType;
-                /* 1D */ s8 mMapNo;
+                /* 1D */ u8 mMapNo;
                 /* 1E */ s8 mPosNo;
             };
             char mScript[64];

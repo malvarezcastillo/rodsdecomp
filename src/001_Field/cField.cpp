@@ -859,7 +859,7 @@ void cField::ChangeMap() {
     GameData *game                = GetGameData();
     FieldController *field        = data_020ddbbc;
     cCharacterManager *characters = data_020ddb08;
-    u8 oldCategory                = gMapCategories[field->mUnk_F9C];
+    u8 oldCategory                = gMapCategories[field->mPreviousMapType];
     u8 category                   = gMapCategories[(u8) game->mMapType];
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 10 &&
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->mUnk_26) {

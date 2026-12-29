@@ -60,6 +60,8 @@ public:
     void func_0204e874(const cVecFx32 &value);
     cVecFx32 &GetCellOffset(s32 index);
     u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, u8 sound, u8 menu);
+    void func_0204e874(const cVecFx32 &value);
+    u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
     void func_0204fab8();
     void func_0204fce4();
 };
@@ -121,6 +123,7 @@ public:
     /* 1405 */ u8 mUnk_1405[3];
     /* 1408 */ s32 mUnk_1408;
     /* 140C */ u8 mUnk_140C[0xC];
+    /* 140C */ u8 mUnk_140C[0xc];
     /* 1418 */ cVecFx32 mUnk_1418;
     /* 1428 */ u8 mUnk_1428[0x10];
     /* 1438 */ s32 mUnk_1438;
@@ -139,6 +142,7 @@ public:
     cAction(u8 slot, CharacterAppearance appearance);
     virtual ~cAction();
     virtual bool vfunc_88(fx32 elapsed);
+    virtual void vfunc_88();
     virtual void vfunc_8C(fx32 elapsed);
     virtual bool vfunc_A8(fx32 elapsed);
     virtual void vfunc_CC(fx32 elapsed);
@@ -151,13 +155,19 @@ public:
 
     void func_020a8db4(u8 slot);
     void func_020a9080();
+    void func_020a9110();
     void func_020a918c(s32 arg1, s32 arg2, s32 arg3);
     void AddThreat(u8 slot, fx32 amount);
     void SetThreat(u8 slot, fx32 amount);
     s32 GetThreatTarget();
     void func_020ad184();
     void func_020aa87c(u8 arg);
+    void func_020aaa00(cVecFx32 pos, s32 speed);
     void func_020aaaa0(s32 target, fx32 speed, bool arg);
+    void func_020aaaac(s32 target, fx32 speed, fx32 arg, bool flag);
+    void func_020aac08(u8 type, s8 target, s32 arg, u8 flag, fx32 value);
+    void func_020aac64(u8 type, u16 arg, fx32 value);
     void SetThink(u8 value);
     void Move(cVecFx32 pos, fx32 speed, bool arg3, bool arg4, bool arg5);
+    void func_020ae228(u8 arg);
 };
