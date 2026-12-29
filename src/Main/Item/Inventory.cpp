@@ -906,7 +906,7 @@ s32 Inventory::MovableQuantity(s32 carried, ItemType type, s32 index, s32 *outId
 }
 
 // Not matching yet: at the start, the original writes `notify` back to its stack slot two instructions earlier. About 3,600
-// variants from decomp-permuter didn't change that.
+// variants from decomp-permuter didn't change that, and neither do narrower parameter types or constant copies.
 bool Inventory::AddItem(ItemType type, s32 id, s32 quantity, bool notify, s32 carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
@@ -1046,9 +1046,10 @@ bool Inventory::RemoveItem(ItemType type, s32 id, s32 quantity, s32 carried) {
     return true;
 }
 
-bool Inventory::MoveItem(s32 carried, ItemType type, s32 index, volatile s32 requested) {
-    // Fake match: the original loads and stores the quantity in the same argument slot before the switch.
-    requested = requested;
+bool Inventory::MoveItem(s32 carried, ItemType type, s32 index, s32 requested) {
+    // Fake match: the original loads and stores the quantity in the same argument slot before the switch. Without the cast,
+    // the compiler reads it from the slot only where it is used.
+    requested = (s32) requested;
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -1999,7 +2000,7 @@ s32 Inventory::GetEquipmentNameId(ItemType type, s32 id) {
     } else if (type >= ITEM_KNIFE && type <= ITEM_BOOK) {
         id = (u32) id / 5;
     }
-// Each group follows the names for every preceding item type.
+    // Each group follows the names for every preceding item type.
     switch (type) {
         case ITEM_ACCESSORY:
             id += 8;

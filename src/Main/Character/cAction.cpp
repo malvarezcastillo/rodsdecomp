@@ -1816,7 +1816,8 @@ bool cAction::ChooseEnemyAction(fx32 &elapsed) {
     return true;
 }
 
-// Not matching yet: r1 and r2 are swapped where the position is copied to the destination.
+// Not matching yet: r1 and r2 are swapped where the position is copied to the destination. A branch between that copy
+// and the assignment of mCurrentAction gives the right registers, but the original has no compare there.
 void cAction::UpdateTarget() {
     mTargetId = mCommandTarget;
     if (mTargetId == -1) {

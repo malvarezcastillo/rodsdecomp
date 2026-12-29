@@ -206,6 +206,7 @@ static u32 func_ov062_02163c7c(int bits) {
 
 // Not matching yet: the original keeps config->dns1[3] in r2, the compiler in ip. About 5,200 variants from decomp-permuter
 // didn't change that. If the first two bytes of dns1 are volatile, the register is right, but address[0] is loaded too late.
+// When registers are assigned, the original has already compared address[0] before it loads dns1[2]; the compiler compares later.
 static void func_ov062_02163cd0(DWCACWork *work) {
     DWCACConfigAp *config;
     SOCInAddr dns1;
