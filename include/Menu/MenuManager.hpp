@@ -71,7 +71,8 @@ public:
     /* 0ED1 */ u8 mUnk_ED1[3];
     /* 0ED4 */ s32 mUnk_ED4;
     /* 0ED8 */ bool mUnk_ED8;
-    /* 0ED9 */ u8 mUnk_ED9[4];
+    /* 0ED9 */ s8 mShopTown;
+    /* 0EDA */ u8 mUnk_EDA[3];
     /* 0EDD */ s8 mUnk_EDD;
     /* 0EDE */ u8 mUnk_EDE[2];
     /* 0EE0 */ ItemType mDetailItemType;

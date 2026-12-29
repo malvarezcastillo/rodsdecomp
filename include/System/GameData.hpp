@@ -117,6 +117,7 @@ struct GameData {
     bool func_02075458();
     bool func_020754b4();
     void SetShopGoodwill2(u8 town, u8 level, s32 amount);
+    void AddShopSpending(s32 town, s32 amount);
 };
 
 extern GameData *data_020ddb30;
