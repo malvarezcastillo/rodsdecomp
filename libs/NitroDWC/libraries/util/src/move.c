@@ -1,7 +1,7 @@
 #include <util_private.h>
 
 typedef struct MoveWork {
-    u8 work[0x1e280];
+    UtilMoveTransfer work;
     MBUserInfo child;
     UtilMoveCallback callback;
     UtilTask *task;
@@ -27,7 +27,7 @@ void func_ov062_021840c0(UtilMoveCallback callback) {
         config.title = func_ov062_0218407c(gUtilMessages, 0);
         config.description = func_ov062_0218407c(gUtilMessages, 1);
         config.language = func_ov062_02183f68();
-        func_ov062_02196e94(sMove->work, &config);
+        func_ov062_02196e94(&sMove->work, &config);
     }
     if (!func_ov062_021970e0()) {
         OS_Terminate();

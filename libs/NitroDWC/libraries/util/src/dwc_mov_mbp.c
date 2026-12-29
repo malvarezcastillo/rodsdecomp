@@ -1,27 +1,5 @@
 #include <util_private.h>
 
-typedef struct ParentStatus {
-    u16 state;
-    u16 connected;
-    u16 requested;
-    u16 waiting;
-    u16 sending;
-    u16 sent;
-    u16 booted;
-} ParentStatus;
-
-struct UtilMoveParent {
-    ParentStatus status;
-    UtilMoveChild children[1];
-    u8 segmentBuffer[MB_SEGMENT_BUFFER_MIN];
-    u8 padding_1002c[0x14];
-    u8 workBuffer[0xb100];
-    void *work;
-    void *segment;
-    u8 padding_1b148[0x18];
-    u8 wireless[0x2620];
-}; // size: 0x1d780
-
 static UtilMoveParent *sParent;
 
 // Group these word-aligned labels to keep the lookup table between the two runs of strings.
@@ -92,7 +70,7 @@ static int func_ov062_02195b50(u16 aid);
 
 void func_ov062_0219505c(UtilMoveParent *work) {
     sParent = work;
-    func_ov062_02195cf4((UtilMoveWireless *)work->wireless);
+    func_ov062_02195cf4(&work->wireless);
     sParent->work = NULL;
     sParent->segment = NULL;
 }
@@ -106,7 +84,7 @@ void func_ov062_0219509c(u32 ggid, u32 tgid) {
     MI_CpuCopy8(owner.nickName, user.name, owner.nickNameLength * sizeof(u16));
     user.playerNo = 0;
     {
-        ParentStatus status = {0};
+        UtilMoveParentStatus status = {0};
         sParent->status = status;
     }
     sParent->work = sParent->workBuffer;
@@ -250,7 +228,7 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
     const MBUserInfo *user;
     const WMStartParentCallback *parent = arg;
     OSIntrMode interrupts;
-    ParentStatus *status;
+    UtilMoveParentStatus *status;
     u8 *mac;
     switch (state) {
         case MB_COMM_PSTATE_INIT_COMPLETE:
@@ -362,7 +340,7 @@ u16 func_ov062_02195af8(int index) {
 }
 
 static int func_ov062_02195b50(u16 aid) {
-    ParentStatus status;
+    UtilMoveParentStatus status;
     OSIntrMode interrupts = OS_DisableInterrupts();
     u16 mask = 1 << aid;
     if (!(sParent->status.connected & mask)) {

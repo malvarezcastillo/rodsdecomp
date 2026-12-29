@@ -218,6 +218,107 @@ enum {
     DWCi_MOV_MBP_STATE_CANCEL, DWCi_MOV_MBP_STATE_ERROR
 };
 
+typedef BOOL (*UtilMoveAccept)(const WMStartParentCallback *child);
+
+enum {
+    DWCi_MOV_WH_SYSSTATE_STOP, DWCi_MOV_WH_SYSSTATE_IDLE, DWCi_MOV_WH_SYSSTATE_SCANNING,
+    DWCi_MOV_WH_SYSSTATE_BUSY, DWCi_MOV_WH_SYSSTATE_CONNECTED, DWCi_MOV_WH_SYSSTATE_DATASHARING,
+    DWCi_MOV_WH_SYSSTATE_KEYSHARING, DWCi_MOV_WH_SYSSTATE_MEASURECHANNEL,
+    DWCi_MOV_WH_SYSSTATE_CONNECT_FAIL, DWCi_MOV_WH_SYSSTATE_ERROR
+};
+
+struct UtilMoveWireless {
+    WMParentParam parent;
+    int state;
+    int mode;
+    int unk_48;
+    UtilMoveAccept accept;
+    u16 aid;
+    u16 connected;
+    int error;
+    u32 random;
+    u16 channel;
+    u16 minBusy;
+    u16 candidates;
+    u8 pad_62[0x1e];
+    u8 system[WM_SYSTEM_BUF_SIZE];
+    u16 send[0xe0 / 2];
+    u16 receive[0x240 / 2];
+    int sendSize;
+    int receiveSize;
+    u8 unk_12a8[0x100];
+    void *unk_13a8;
+    u16 (*keyHandler)(u16 *key, WMParentParam *param);
+    void *unk_13b0;
+    u8 pad_13b4[12];
+    u16 key[16];
+    WMDataSharingInfo sharing;
+    WMDataSet data;
+    WMKeySetBuf keys;
+}; // size: 0x2620
+
+typedef struct UtilMoveParentStatus {
+    u16 state;
+    u16 connected;
+    u16 requested;
+    u16 waiting;
+    u16 sending;
+    u16 sent;
+    u16 booted;
+} UtilMoveParentStatus;
+
+struct UtilMoveParent {
+    UtilMoveParentStatus status;
+    UtilMoveChild children[1];
+    u8 segmentBuffer[MB_SEGMENT_BUFFER_MIN];
+    u8 padding_1002c[0x14];
+    u8 workBuffer[0xb100];
+    void *work;
+    void *segment;
+    u8 padding_1b148[0x18];
+    UtilMoveWireless wireless;
+}; // size: 0x1d780
+
+
+typedef struct UtilMovePacket {
+    u16 command;
+    u16 index;
+    u8 data[64];
+} UtilMovePacket; // size: 0x44
+
+typedef struct UtilMoveTransfer {
+    u16 send[0x100 / sizeof(u16)];
+    union {
+        u8 receive[0x100];
+        UtilMovePacket packets[2];
+    };
+    u16 index;
+    u16 command;
+    u32 timeout;
+    BOOL received[WM_NUM_MAX_CHILD + 1];
+    u8 unk_248[0x400];
+    u16 tgid;
+    u16 channel;
+    DWCBackupPage backup[DWC_BACKUP_PAGE_MAX];
+    u8 unk_a4c[4];
+    u8 firstBlock[64];
+    u8 state;
+    u8 previous;
+    u8 language;
+    u8 ready;
+    u32 acknowledgements;
+    u32 entryFrames;
+    u32 endFrames;
+    const UtilMoveChild *child[1];
+    UtilPage *pages;
+    u8 unk_aa8[4];
+    u8 pending;
+    UtilMovePacket *out;
+    MBGameRegistry registry;
+    u8 padding_af0[0x10];
+    UtilMoveParent parent;
+} UtilMoveTransfer; // size: 0x1e280
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -307,9 +408,22 @@ u16 func_ov062_02195c4c(const u8 *mac);
 
 // dwc_mov_wh.c
 void func_ov062_02195cf4(UtilMoveWireless *work);
+void func_ov062_02196588(u32 ggid);
+u16 func_ov062_0219659c(void);
+int func_ov062_021965b0(void);
+BOOL func_ov062_021965c4(void);
+u16 func_ov062_02196830(void);
+BOOL func_ov062_02196990(void);
+BOOL func_ov062_02196ac4(int mode, u16 tgid, u16 channel);
+void func_ov062_02196c3c(UtilMoveAccept accept);
+u16 *func_ov062_02196c50(u16 aid);
+BOOL func_ov062_02196c78(const u16 *data);
+void func_ov062_02196d20(void);
+void func_ov062_02196d3c(void);
+BOOL func_ov062_02196e44(void);
 
 // dwc_moveid.c
-void func_ov062_02196e94(void *work, const UtilMoveConfig *config);
+void func_ov062_02196e94(UtilMoveTransfer *work, const UtilMoveConfig *config);
 BOOL func_ov062_02196f84(void);
 BOOL func_ov062_021970e0(void);
 BOOL func_ov062_02197128(void);
