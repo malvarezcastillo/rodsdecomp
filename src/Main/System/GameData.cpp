@@ -839,6 +839,17 @@ bool GameData::IsWifiSavePending() {
     return mWifiSavePending;
 }
 
+static inline bool ValidFriendSlot(GameData *game, u32 i) {
+    Multiplayer *multi = Multiplayer::GetInstance();
+    return multi->IsValidFriendData(&game->mFriends[i]);
+}
+
+static inline void CopyFriendName(GameData *game, s32 index, const char *name) {
+    if (name != NULL) {
+        STD_CopyString(game->mFriendNames[index], name);
+    }
+}
+
 bool GameData::UpdateFriend(const DWCFriendData *data, s32 action, const char *name) {
     bool updated = false;
     if (action == 1 && mFriendCount < 20) {
@@ -866,26 +877,28 @@ bool GameData::UpdateFriend(const DWCFriendData *data, s32 action, const char *n
             for (u32 i = 0; i < 20; ++i) {
                 if (Multiplayer::GetInstance()->GetWifi()->GetFriendDataType(&mFriends[i]) == DWC_ACC_FRIENDDATA_NODATA) {
                     MI_CpuCopy8(data, &mFriends[i], sizeof(DWCFriendData));
-                    MI_CpuFill8(mFriendNames[i], 0, sizeof(mFriendNames[i]));
+                    s32 slot = i;
+                    MI_CpuFill8(mFriendNames[slot], 0, sizeof(mFriendNames[slot]));
                     if (name) {
-                        STD_CopyString(mFriendNames[i], name);
+                        // The original tests name a second time before copying it.
+                        CopyFriendName(this, slot, name);
                     } else {
-                        u64 key             = Multiplayer::GetInstance()->GetWifi()->GetFriendKey(data);
-                        u32 high            = key / 1000000;
-                        u32 low             = key % 1000000;
-                        mFriendNames[i][0]  = 0;
-                        mFriendNames[i][1]  = high / 100000;
-                        mFriendNames[i][2]  = high % 100000 / 10000;
-                        mFriendNames[i][3]  = high % 10000 / 1000;
-                        mFriendNames[i][4]  = high % 1000 / 100;
-                        mFriendNames[i][5]  = high % 100 / 10;
-                        mFriendNames[i][6]  = high % 10;
-                        mFriendNames[i][7]  = low / 100000;
-                        mFriendNames[i][8]  = low % 100000 / 10000;
-                        mFriendNames[i][9]  = low % 10000 / 1000;
-                        mFriendNames[i][10] = low % 1000 / 100;
-                        mFriendNames[i][11] = low % 100 / 10;
-                        mFriendNames[i][12] = low % 10;
+                        u64 key                = Multiplayer::GetInstance()->GetWifi()->GetFriendKey(data);
+                        u32 high               = key / 1000000;
+                        u32 low                = key % 1000000;
+                        mFriendNames[slot][0]  = 0;
+                        mFriendNames[slot][1]  = high / 100000;
+                        mFriendNames[slot][2]  = high % 100000 / 10000;
+                        mFriendNames[slot][3]  = high % 10000 / 1000;
+                        mFriendNames[slot][4]  = high % 1000 / 100;
+                        mFriendNames[slot][5]  = high % 100 / 10;
+                        mFriendNames[slot][6]  = high % 10;
+                        mFriendNames[slot][7]  = low / 100000;
+                        mFriendNames[slot][8]  = low % 100000 / 10000;
+                        mFriendNames[slot][9]  = low % 10000 / 1000;
+                        mFriendNames[slot][10] = low % 1000 / 100;
+                        mFriendNames[slot][11] = low % 100 / 10;
+                        mFriendNames[slot][12] = low % 10;
                     }
                     ++mFriendCount;
                     updated = true;
@@ -905,7 +918,7 @@ bool GameData::UpdateFriend(const DWCFriendData *data, s32 action, const char *n
         }
         for (u32 i = index; i < 20; ++i) {
             u32 next = i + 1;
-            if (i == 19 || !Multiplayer::GetInstance()->IsValidFriendData(&mFriends[next])) {
+            if (i == 19 || !ValidFriendSlot(this, next)) {
                 MI_CpuFill8(&mFriends[i], 0, sizeof(DWCFriendData));
                 MI_CpuFill8(mFriendNames[i], 0, sizeof(mFriendNames[i]));
             } else {
