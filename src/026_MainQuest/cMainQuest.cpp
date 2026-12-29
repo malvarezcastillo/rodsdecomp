@@ -286,7 +286,7 @@ void cMainQuest::vfunc_08() {
     main = false;
     side = false;
     if (MenuManager::GetInstance()->GetMode() == 9) {
-        switch (menu->mQuestList) {
+        switch (menu->mQuestView) {
             case 1:
                 side           = true;
                 menu->mUnk_EBB = true;
@@ -321,11 +321,11 @@ void cMainQuest::vfunc_08() {
         this->CheckSideCompletion();
     } else {
         main             = true;
-        menu->mQuestList = 1;
+        menu->mQuestView = 1;
         mCount           = 99;
         side             = true;
         this->CheckSideCompletion();
-        menu->mQuestList = 0;
+        menu->mQuestView = 0;
         mCount           = 85;
         mPageCount       = (mCount - 1) / 6 + 1;
         menu->mUnk_EBB   = false;
@@ -337,7 +337,7 @@ void cMainQuest::vfunc_08() {
     if (side) {
         this->FindSideQuest();
     }
-    switch (menu->mQuestList) {
+    switch (menu->mQuestView) {
         case 0:
             mListPage = mMainPage;
             mRow      = mMainRow;
@@ -431,7 +431,7 @@ void cMainQuest::DrawText() {
     if (MenuManager::GetInstance()->GetMode() == 9) {
         title  = 102;
         notice = 277;
-        if (MenuManager::GetInstance()->mQuestList == 1) {
+        if (MenuManager::GetInstance()->mQuestView == 1) {
             MenuManager::GetInstance()->SetMenuMessage(192);
         } else {
             MenuManager::GetInstance()->SetMenuMessage(193);
@@ -461,7 +461,7 @@ void cMainQuest::DrawText() {
     DrawMainCell(&mCells, &mAnimations, 196, 25, mObjChars, mObjPalette, 2, 136, 0);
     MenuManager::GetInstance()->SetMenuMessage(notice);
     this->DrawMessage(mText, 32, color, &MenuManager::GetInstance()->mMenuMessage, false, 10, 178, 0, 0);
-    s32 list = MenuManager::GetInstance()->mQuestList;
+    s32 list = MenuManager::GetInstance()->mQuestView;
     char text[64];
     sprintf(text, "%2d/%d", mListPage + 1, mPageCount);
     this->DrawString(mText, 32, 1, text, 196, 27, 0, 0);
@@ -532,7 +532,7 @@ void cMainQuest::DrawButtons() {
     s32 visible;
     MenuManager *menu = MenuManager::GetInstance();
     data              = data_020ddb30;
-    s16 list          = menu->mQuestList;
+    s16 list          = menu->mQuestView;
     if (MenuManager::GetInstance()->GetMode() == 9) {
         u8 sequence = menu->GetButtonState(3) ? 14 : 13;
         u8 palette  = mObjPalette.mFirstPalette;
@@ -702,7 +702,7 @@ void cMainQuest::vfunc_58() {
 u8 cMainQuest::vfunc_5C(MenuTouch *touch, u8 result) {
     s32 i;
     MenuManager *menu = MenuManager::GetInstance();
-    s32 list          = menu->mQuestList;
+    s32 list          = menu->mQuestView;
     if (this->vfunc_60(touch, 0)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             menu->SetButtonState(0, 1, 1);
@@ -774,7 +774,7 @@ u8 cMainQuest::vfunc_5C(MenuTouch *touch, u8 result) {
                 menu->mUnk_EAC = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(1, 1, 0);
-                menu->mQuestList = 0;
+                menu->mQuestView = 0;
                 mCount           = 85;
                 mPageCount       = (mCount - 1) / 6 + 1;
                 mListPage        = mMainPage;
@@ -795,7 +795,7 @@ u8 cMainQuest::vfunc_5C(MenuTouch *touch, u8 result) {
                 menu->mUnk_EAC = 1;
                 menu->ClearButtons();
                 menu->SetButtonState(2, 1, 0);
-                menu->mQuestList = 1;
+                menu->mQuestView = 1;
                 mCount           = 99;
                 mPageCount       = (mCount - 1) / 6 + 1;
                 mListPage        = 0;
@@ -932,11 +932,11 @@ void cMainQuest::ConfirmQuest() {
 
 void cMainQuest::LoadPage() {
     cQuestInfo::GetInstance()->func_020a3220();
-    s16 list         = MenuManager::GetInstance()->mQuestList;
+    s16 list         = MenuManager::GetInstance()->mQuestView;
     cQuestInfo *info = cQuestInfo::GetInstance();
     info->Load(mListPage, list);
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-    if (MenuManager::GetInstance()->mQuestList != 0) {
+    if (MenuManager::GetInstance()->mQuestView != 0) {
         sViewedPages[mListPage] = true;
     }
 }
@@ -948,7 +948,7 @@ void cMainQuest::SelectFirstRow() {
 }
 
 void cMainQuest::MarkPagesViewed() {
-    s32 list = MenuManager::GetInstance()->mQuestList;
+    s32 list = MenuManager::GetInstance()->mQuestView;
     if (list == 0) {
         return;
     }
@@ -987,12 +987,12 @@ void cMainQuest::CheckMainCompletion() {
 
 void cMainQuest::CheckSideCompletion() {
     s32 count = 0;
-    if (MenuManager::GetInstance()->mQuestList == 1) {
+    if (MenuManager::GetInstance()->mQuestView == 1) {
         count = cGuildManager::GetInstance()->mClearQuestCount;
     } else {
         for (u32 i = 0; i < mCount; ++i) {
             if (i % 6 == 0) {
-                s32 list         = MenuManager::GetInstance()->mQuestList;
+                s32 list         = MenuManager::GetInstance()->mQuestView;
                 cQuestInfo *info = cQuestInfo::GetInstance();
                 info->Load(i / 6, list);
             }

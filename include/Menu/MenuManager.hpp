@@ -53,11 +53,14 @@ public:
     /* 0EBA */ bool mUnk_EBA;
     /* 0EBB */ bool mUnk_EBB;
     /* 0EBC */ bool mEquipped;
-    /* 0EBD */ u8 mUnk_EBD[0xC];
+    /* 0EBD */ u8 mUnk_EBD[3];
+    /* 0EC0 */ u8 mUnk_EC0[3];
+    /* 0EC3 */ u8 mUnk_EC3[3];
+    /* 0EC6 */ u8 mUnk_EC6[3];
     /* 0EC9 */ bool mUnk_EC9;
     /* 0ECA */ bool mUnk_ECA;
     /* 0ECB */ bool mUnk_ECB;
-    /* 0ECC */ u16 mQuestView;
+    /* 0ECC */ s16 mQuestView;
     /* 0ECE */ u8 mUnk_ECE;
     /* 0ECF */ bool mUnk_ECF;
     /* 0ED0 */ u8 mEditMessage;

@@ -446,7 +446,7 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
                     data_020ddbd8->PlaySound(1);
                     this->CancelRestart();
-                    Inventory::GetInstance()->func_02094860(0, 0);
+                    Inventory::GetInstance()->func_02094860(0, NULL);
                 }
             }
             break;

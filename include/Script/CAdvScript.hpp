@@ -54,7 +54,6 @@ public:
     void Reset();
     void Start(const char *file);
     void Update();
-    void Start(const char *file);
     void WaitDecide();
     void MoveCamera(fx32 duration, fx32 x, fx32 y, fx32 z);
     void ShakeCamera(fx32 duration, fx32 strength);

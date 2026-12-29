@@ -761,7 +761,7 @@ void cMainSetShortcut::SelectSkills() {
 void cMainSetShortcut::SelectItems() {
     MenuManager::GetInstance()->mUnk_EA0 = 0;
     mBackgroundLoaded                    = false;
-    mCount                               = Inventory::GetInstance()->GetItemCount(ITEM_CONSUMPTION, 1);
+    mCount                               = Inventory::GetInstance()->GetCount(ITEM_CONSUMPTION, 1);
     mPageCount                           = (mCount - 1) / 6 + 1;
     mListPage                            = 0;
     mRow                                 = 0;

@@ -471,7 +471,7 @@ int Lua_GuildPartyIn(lua_State *state) {
             s32 arg                        = cChrParam::GetInstance()->mUnk_34[index];
             s32 growth                     = cChrParam::GetInstance()->mGrowthIndices[index];
             Inventory::GetInstance()->CopyEquipment(id, i);
-            Inventory::GetInstance()->func_02094860(i, 0);
+            Inventory::GetInstance()->func_02094860(i, NULL);
             StatModifiers mods;
             ItemType left, right;
             memset(&mods, 0, sizeof(mods));

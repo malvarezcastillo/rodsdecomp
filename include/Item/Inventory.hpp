@@ -191,8 +191,6 @@ public:
     s32 FindEquipment(s32 carried, s32 slot, s32 index, bool dualWield, bool arrow);
     Equipment *GetEquippedData(s32 unit, s32 slot);
     bool AddCard(s32 id, s32 quantity, bool notify);
-    s32 GetItemCount(ItemType type, s32 storage);
-    void func_02094860(s32 unit, s32 arg);
     bool GetEquippedItem(s32 unit, EquipSlot slot, ItemType *type, s32 *id);
     s32 GetEquippedRefine(s32 unit, s32 slot);
     bool HasEmptyEquippedSlot(s32 unit, s32 slot);

@@ -2097,7 +2097,7 @@ int Lua_BreakUnitEquipment(lua_State *state) {
             appearance.mUnk_18 = 0xFFFF;
             break;
     }
-    Inventory::GetInstance()->func_02094860(id, 0);
+    Inventory::GetInstance()->func_02094860(id, NULL);
     data_020ddb30->GetUnit(id)->SetAppearance(appearance);
     return 0;
 }
