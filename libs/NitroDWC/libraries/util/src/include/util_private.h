@@ -456,6 +456,9 @@ void func_ov062_0218708c(void);
 // sceneoptmovwait.c
 void func_ov062_02187484(void);
 
+// scenesetaossbutton.c
+void func_ov062_0218787c(void);
+
 // scenesetaosscomplete.c
 void func_ov062_02187e18(void);
 
@@ -465,11 +468,20 @@ void func_ov062_0218b3ec(void);
 // scenesetlistsave.c
 void func_ov062_0218d8c8(void);
 
+// scenesetrakubutton.c
+void func_ov062_0218db08(void);
+
 // scenesetrakucomplete.c
 void func_ov062_0218e350(void);
 
+// scenesetrakuready.c
+void func_ov062_0218e578(void);
+
 // scenesetselectap.c
 void func_ov062_0218eed0(void);
+
+// scenesetselectway.c
+void func_ov062_0218fc10(void);
 
 // scenesettest.c
 void func_ov062_021903c8(void);
@@ -482,6 +494,9 @@ void func_ov062_02190a88(void);
 
 // scenesetusbcomplete.c
 void func_ov062_02190cdc(void);
+
+// scenesetusbready.c
+void func_ov062_02190ee8(void);
 
 // screen.c
 void func_ov062_02191870(const void *map);
@@ -569,6 +584,17 @@ void func_ov062_0219ac88(int list, UtilTask *task);
 void func_ov062_0219aca8(int list, UtilTask *task);
 void func_ov062_0219acb4(int list, UtilTask *task);
 void func_ov062_0219acf8(int list, BOOL enabled);
+
+// unk_0218df00.c
+void func_ov062_0218df20(void);
+
+// unk_02191274.c
+void func_ov062_02191294(void);
+
+// usbap.c
+BOOL func_ov062_02193e10(void (*callback)(int event));
+BOOL func_ov062_02193fc8(void);
+void func_ov062_021940ac(void (*callback)(int event));
 
 // window.c
 void func_ov062_021944f4(int message, int type, u8 dim, int index, int digit);

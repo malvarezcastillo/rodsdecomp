@@ -340,6 +340,12 @@ libs/NitroDWC/libraries/util/src/sceneoptmovwait.c:
     .data       start:0x021cbe10 end:0x021cbe24
     .bss        start:0x021d25a8 end:0x021d25ac
 
+libs/NitroDWC/libraries/util/src/scenesetaossbutton.c:
+    complete
+    .text       start:0x0218785c end:0x02187e18
+    .data       start:0x021cbe24 end:0x021cbe68
+    .bss        start:0x021d25ac end:0x021d25b4
+
 libs/NitroDWC/libraries/util/src/scenesetaosscomplete.c:
     complete
     .text       start:0x02187e18 end:0x0218800c
@@ -351,11 +357,29 @@ libs/NitroDWC/libraries/util/src/scenesetlistsave.c:
     .text       start:0x0218d8c8 end:0x0218dae8
     .data       start:0x021cc014 end:0x021cc058
 
+libs/NitroDWC/libraries/util/src/scenesetrakubutton.c:
+    complete
+    .text       start:0x0218dae8 end:0x0218df00
+    .data       start:0x021cc058 end:0x021cc06c
+    .bss        start:0x021d25d8 end:0x021d25dc
+
+libs/NitroDWC/libraries/util/src/unk_0218df00.c:
+    complete
+    .text       start:0x0218df00 end:0x0218e350
+    .data       start:0x021cc06c end:0x021cc080
+    .bss        start:0x021d25dc end:0x021d25e0
+
 libs/NitroDWC/libraries/util/src/scenesetrakucomplete.c:
     complete
     .text       start:0x0218e350 end:0x0218e558
     .data       start:0x021cc080 end:0x021cc094
     .bss        start:0x021d25e0 end:0x021d25e4
+
+libs/NitroDWC/libraries/util/src/scenesetrakuready.c:
+    complete
+    .text       start:0x0218e558 end:0x0218e9ec
+    .data       start:0x021cc094 end:0x021cc0d8
+    .bss        start:0x021d25e4 end:0x021d25e8
 
 libs/NitroDWC/libraries/util/src/scenesettestcomplete.c:
     complete
@@ -374,6 +398,18 @@ libs/NitroDWC/libraries/util/src/scenesetusbcomplete.c:
     .text       start:0x02190cdc end:0x02190ee8
     .data       start:0x021cc23c end:0x021cc250
     .bss        start:0x021d2608 end:0x021d260c
+
+libs/NitroDWC/libraries/util/src/scenesetusbready.c:
+    complete
+    .text       start:0x02190ee8 end:0x02191274
+    .data       start:0x021cc250 end:0x021cc294
+    .bss        start:0x021d260c end:0x021d2610
+
+libs/NitroDWC/libraries/util/src/unk_02191274.c:
+    complete
+    .text       start:0x02191274 end:0x02191870
+    .data       start:0x021cc294 end:0x021cc2d8
+    .bss        start:0x021d2610 end:0x021d2614
 
 libs/NitroDWC/libraries/util/src/screen.c:
     complete
