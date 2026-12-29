@@ -30,4 +30,6 @@ public:
     void Init(const NNSG2dCellDataBank *cells, const NNSG2dAnimBankData *animations, const Transfer *transfer);
     void Reset();
     void SetSequence(u16 index, bool restart);
+    const NNSG2dAnimSequence *GetSequence() const;
+    bool IsActive() const;
 };

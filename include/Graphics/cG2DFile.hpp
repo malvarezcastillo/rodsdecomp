@@ -30,3 +30,8 @@ public:
     virtual bool Load(const char *path);
     virtual void Free();
 };
+
+BOOL UnpackG2D(void *file, NNSG2dCellDataBank **data);
+BOOL UnpackG2D(void *file, NNSG2dAnimBankData **data);
+BOOL UnpackG2D(void *file, NNSG2dCharacterData **data);
+BOOL UnpackG2D(void *file, NNSG2dPaletteData **data);

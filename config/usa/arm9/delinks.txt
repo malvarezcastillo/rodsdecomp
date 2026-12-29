@@ -1108,6 +1108,21 @@ src/Main/System/Compression.cpp:
     complete
     .text       start:0x0204118c end:0x02041290
 
+src/Main/Graphics/cG2DCellAnim.cpp:
+    complete
+    .text       start:0x020415e4 end:0x02041778
+    .data       start:0x020c1b90 end:0x020c1bb8
+
+src/Main/Graphics/CellRenderer.cpp:
+    complete
+    .text       start:0x02041778 end:0x0204188c
+    .bss        start:0x020dd91c end:0x020dd920
+
+src/Main/Graphics/cG2DFile.cpp:
+    complete
+    .text       start:0x0204188c end:0x0204196c
+    .data       start:0x020c1bb8 end:0x020c1bec
+
 src/Main/System/cResource.cpp:
     complete
     .text       start:0x02043370 end:0x0204355c
