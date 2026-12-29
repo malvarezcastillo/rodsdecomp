@@ -12,11 +12,6 @@
 
 extern "C" void func_0207b974();
 
-struct PaletteTiming {
-    /* 00 */ u8 frames[8];
-    /* 08 */
-};
-
 static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
 
 static const MenuRect sButtons[] = {{64, 148, 112, 172}, {144, 148, 192, 172}};
@@ -24,7 +19,7 @@ static const MenuRect sButtons[] = {{64, 148, 112, 172}, {144, 148, 192, 172}};
 class cMainInterrupt : public cFieldMenuMode {
 public:
     /* 0020 */ u8 mUnk_20;
-    /* 0022 */ u16 mPreviousE93;
+    /* 0022 */ u16 mPreviousCharacter;
     /* 0024 */ u8 mPaletteFrame;
     /* 0026 */ u16 mFrameTimer;
     /* 0028 */ cMessage mMessage;
@@ -90,12 +85,12 @@ cMainInterrupt::cMainInterrupt() :
     mState                                      = 0;
     mUnk_20                                     = 0xFF;
     MenuManager::GetInstance()->mShowCharacters = false;
-    mPreviousE93                                = MenuManager::GetInstance()->func_02061d30();
-    MenuManager::GetInstance()->func_02061d24(0);
+    mPreviousCharacter                          = MenuManager::GetInstance()->GetCharacterSlot();
+    MenuManager::GetInstance()->SetCharacterSlot(0);
 }
 
 cMainInterrupt::~cMainInterrupt() {
-    MenuManager::GetInstance()->func_02061d24(mPreviousE93);
+    MenuManager::GetInstance()->SetCharacterSlot(mPreviousCharacter);
     this->vfunc_1C();
 }
 

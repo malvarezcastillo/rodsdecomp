@@ -4,6 +4,11 @@
 #include "Menu/MenuManager.hpp"
 #include "System/GameData.hpp"
 
+struct PaletteTiming {
+    /* 00 */ u8 frames[8];
+    /* 08 */
+};
+
 void LoadObjChars(cNtrObjChrVrmMngr *manager, cNtrObjChrVrmBlk *block, MenuCharacters *file);
 void LoadObjPalette(cNtrPltRamMngr *manager, cNtrPltRamBlk *block, MenuPalette *file);
 

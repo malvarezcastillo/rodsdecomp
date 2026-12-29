@@ -164,7 +164,7 @@ public:
 
 class Multiplayer {
 public:
-    /* 00 */ u8 mUnk_00[4];
+    /* 00 */ s32 mMode;
     /* 04 */ bool mUnk_04;
     /* 005 */ u8 mUnk_05[0x84B];
     /* 850 */
