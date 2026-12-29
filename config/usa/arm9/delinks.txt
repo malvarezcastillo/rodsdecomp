@@ -518,6 +518,10 @@ libs/NitroSDK/libraries/std/src/std_sprintf.c:
     complete
     .text       start:0x0201b090 end:0x0201c180
 
+libs/NitroSDK/libraries/std/src/std_unicode.c:
+    complete
+    .text       start:0x0201c180 end:0x0201c3b8
+
 libs/msl/src/MSL_C/abort_exit_arm.c:
     complete
     .text       start:0x0201c3b8 end:0x0201c550
@@ -785,6 +789,10 @@ libs/msl/src/MSL_Runtime/mwexception.cpp:
 libs/msl/src/MSL_Runtime/__nitro_eabi_init.cpp:
     complete
     .text       start:0x020285dc end:0x020285e8
+
+libs/msl/src/MSL_Runtime/clear.cpp:
+    complete
+    .text       start:0x020285e8 end:0x0202860c
 
 libs/NitroSystem/libraries/fnd/src/list_nnsfnd.c:
     complete
