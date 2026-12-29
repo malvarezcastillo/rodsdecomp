@@ -57,9 +57,9 @@ _ZN13cFieldDetails12GetSkillIconEt kind:function(thumb,size=0x8a) addr:0x0215f21
 _ZN13cFieldDetails13AllocateIconsEv kind:function(thumb,size=0x7c) addr:0x0215f29c
 _ZN13cFieldDetails9LoadIconsEi kind:function(thumb,size=0x100) addr:0x0215f318
 _ZN13cFieldDetails8IsFadingEv kind:function(thumb,size=0x10) addr:0x0215f418
-@17898 kind:data(any) addr:0x0215f428 local
-@18086 kind:data(any) addr:0x0215f432 local
-@18850 kind:data(any) addr:0x0215f43c local
+@18024 kind:data(any) addr:0x0215f428 local
+@18212 kind:data(any) addr:0x0215f432 local
+@18979 kind:data(any) addr:0x0215f43c local
 sSkillStride kind:data(any) addr:0x0215f460 local
 sNone kind:data(any) addr:0x0215f462 local
 sPlus2 kind:data(any) addr:0x0215f466 local

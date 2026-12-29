@@ -652,7 +652,7 @@ static inline void DrawRefinement(cFieldDetails *details, s32 refine) {
     }
 }
 
-static inline void DrawEquipmentStats(cFieldDetails *details, MenuManager *menu, ItemType type, s32 refine, s16 power,
+static inline void DrawEquipmentStats(cFieldDetails *details, MenuManager *menu, ItemType type, s32 refine, s16 &power,
                                       s16 secondary, s32 rank) {
     char text[8];
     if (type >= ITEM_KNIFE && type <= ITEM_ARROW) {
@@ -690,13 +690,16 @@ void cFieldDetails::DrawEquipment() {
     MenuManager *menu             = MenuManager::GetInstance();
     cItemDatabase *items          = cItemDatabase::GetInstance();
     cCharacterManager *characters = data_020ddb08;
-    Inventory *inventory          = Inventory::GetInstance();
+    s16 power, secondary;
+    s32 rank;
+    Inventory *inventory = Inventory::GetInstance();
     ItemType type;
     s32 id;
-    s16 power = 0, secondary = 0;
-    s32 rank = 0;
     s32 refine;
-    s32 mode = MenuManager::GetInstance()->GetMode();
+    power     = 0;
+    secondary = 0;
+    rank      = 0;
+    s32 mode  = MenuManager::GetInstance()->GetMode();
     if (mode == 2 || mode == 4) {
         type = menu->mDetailItemType;
         id   = menu->mDetailItemId;
@@ -934,8 +937,12 @@ void cFieldDetails::DrawSkill() {
         case 1: {
             u8 slot     = MenuManager::GetInstance()->GetCharacterSlot();
             cUnit *unit = data_020ddb30->GetUnit(slot);
-            if (UnitActive(unit) == false) {
-                return;
+            bool active = UnitActive(unit);
+            // Fake match: one check drops the second conditional branch before the ability search.
+            if (!active) {
+                if (active == false) {
+                    return;
+                }
             }
             Ability *ability = unit->mAbilities;
             s32 count        = unit->mAbilityCount;
