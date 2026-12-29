@@ -52,7 +52,7 @@ u8 CAdvMessage::func_02086468() {
     return MenuManager::GetInstance()->mMainMenu->mUnk_1F;
 }
 
-void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 arg, s32 arg2) {
+void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 offsetY, s32 offsetX) {
     u16 buffer[32];
     memset(buffer, 0, sizeof(buffer));
     u16 *dst = buffer;
@@ -75,13 +75,13 @@ void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 arg, s32 arg2)
     for (s32 i = 0; i < 16; ++i) {
         if (memcmp(mSpeakers[i].mName, buffer, sizeof(buffer)) == 0) {
             if (id != -1) {
-                mSpeakers[i].mId     = id;
-                mSpeakers[i].mUnk_04 = arg;
-                mSpeakers[i].mUnk_08 = arg2;
+                mSpeakers[i].mId      = id;
+                mSpeakers[i].mOffsetY = offsetY;
+                mSpeakers[i].mOffsetX = offsetX;
             } else {
-                mSpeakers[i].mId     = -1;
-                mSpeakers[i].mUnk_04 = 100 << 12;
-                mSpeakers[i].mUnk_08 = 0;
+                mSpeakers[i].mId      = -1;
+                mSpeakers[i].mOffsetY = 100 << 12;
+                mSpeakers[i].mOffsetX = 0;
                 memset(mSpeakers[i].mName, 0, sizeof(buffer));
             }
             return;
@@ -90,9 +90,9 @@ void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 arg, s32 arg2)
     if (id != -1) {
         for (s32 i = 0; i < 16; ++i) {
             if (mSpeakers[i].mId == -1) {
-                mSpeakers[i].mId     = id;
-                mSpeakers[i].mUnk_04 = arg;
-                mSpeakers[i].mUnk_08 = arg2;
+                mSpeakers[i].mId      = id;
+                mSpeakers[i].mOffsetY = offsetY;
+                mSpeakers[i].mOffsetX = offsetX;
                 memcpy(mSpeakers[i].mName, buffer, sizeof(buffer));
                 return;
             }
@@ -101,13 +101,13 @@ void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 arg, s32 arg2)
 }
 
 void CAdvMessage::ClearTalkInfo() {
-    mUnk_4C8   = 100 << 12;
-    mUnk_4CC   = 0;
+    mOffsetY   = 100 << 12;
+    mOffsetX   = 0;
     mSpeakerId = -1;
     for (s32 i = 0; i < 16; ++i) {
-        mSpeakers[i].mId     = -1;
-        mSpeakers[i].mUnk_04 = 100 << 12;
-        mSpeakers[i].mUnk_08 = 0;
+        mSpeakers[i].mId      = -1;
+        mSpeakers[i].mOffsetY = 100 << 12;
+        mSpeakers[i].mOffsetX = 0;
         memset(mSpeakers[i].mName, 0, sizeof(mSpeakers[i].mName));
     }
 }
@@ -130,8 +130,8 @@ void CAdvMessage::SelectSpeaker(const u16 *name) {
         for (s32 i = 0; i < 16; ++i) {
             if (memcmp(mSpeakers[i].mName, buffer, sizeof(buffer)) == 0) {
                 mSpeakerId = mSpeakers[i].mId;
-                mUnk_4C8   = mSpeakers[i].mUnk_04;
-                mUnk_4CC   = mSpeakers[i].mUnk_08;
+                mOffsetY   = mSpeakers[i].mOffsetY;
+                mOffsetX   = mSpeakers[i].mOffsetX;
                 return;
             }
         }

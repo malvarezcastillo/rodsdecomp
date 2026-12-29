@@ -467,7 +467,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                     Renderer::GetInstance()->DestroyInstance();
                     cTexPixVrmMngr::GetInstance()->DestroyInstance();
                     cTexPltVrmMngr::GetInstance()->DestroyInstance();
-                    data_020ddb30->mUnk_18 = 0;
+                    data_020ddb30->mFieldLoaded = 0;
                     // Destination buttons are numbered from one. The linker folds the -1 into the table address.
                     data_020ddb30->mMapType = *(sDestinations + mDestination - 1);
                     data_020ddb30->mMapNo   = 0;

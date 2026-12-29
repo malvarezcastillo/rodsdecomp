@@ -550,7 +550,7 @@ u8 cMainDataLoad::vfunc_5C(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                     data_020ddbbc->SetMode(0);
                     data_020ddb30->mMode = 0;
-                    Inventory::GetInstance()->func_02094860(0, NULL);
+                    Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 }
             }
             break;

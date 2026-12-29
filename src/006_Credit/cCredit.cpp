@@ -64,10 +64,10 @@ public:
     cCredit();
     virtual ~cCredit();
     virtual void WaitVBlank(s32 count);
-    virtual s32 vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual s32 vfunc_1C();
+    virtual s32 Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual s32 Exit();
 
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
     void DrawMessage(void *tiles, u16 stride, cMessage *message, u16 x, u16 y, u8 color, s32 font);
@@ -98,11 +98,11 @@ cCredit::~cCredit() {
     mObjects.Free();
 }
 
-s32 cCredit::vfunc_10() {
+s32 cCredit::Init() {
     this->MakeCurrent();
     this->InitGraphics();
-    this->vfunc_50();
-    this->vfunc_54();
+    this->InitScene();
+    this->LoadData();
     GX_SetPower(GX_POWER_ALL);
     DisableVramBanks();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
@@ -229,11 +229,11 @@ s32 cCredit::vfunc_10() {
     mHandle    = NULL;
     memset(mMembers, 0, sizeof(mMembers));
     memset(mColors, 0, sizeof(mColors));
-    cTaskManager::GetInstance()->mUnk_FA = false;
+    cTaskManager::GetInstance()->mHalfFrameRate = false;
     return 0;
 }
 
-s32 cCredit::vfunc_1C() {
+s32 cCredit::Exit() {
     return 0;
 }
 
@@ -241,7 +241,7 @@ void cCredit::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMainPalette(block, path);
 }
 
-void cCredit::vfunc_14() {
+void cCredit::Update() {
     MenuTouch touch;
     GetTouch(&touch);
     switch (mState) {
@@ -314,7 +314,7 @@ void cCredit::vfunc_14() {
                     data_020ddb30->mMapNo         = 0;
                     data_020ddb30->mPosNo         = 0;
                     cTaskID::GetInstance()->mNext = 2;
-                    mUnk_08                       = 0;
+                    mRunning                      = 0;
                     mState                        = 256;
                 }
             }
@@ -322,7 +322,7 @@ void cCredit::vfunc_14() {
     }
 }
 
-void cCredit::vfunc_18() {
+void cCredit::Draw() {
     MI_CpuClearFast(mText, sizeof(mText));
     if (mHandle) {
         mMessage.Format(mHandle);

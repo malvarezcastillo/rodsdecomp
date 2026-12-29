@@ -1170,7 +1170,7 @@ namespace TownMenu {
         Renderer::GetInstance()->DestroyInstance();
         cTexPixVrmMngr::GetInstance()->DestroyInstance();
         cTexPltVrmMngr::GetInstance()->DestroyInstance();
-        data_020ddb30->mUnk_18 = 0;
-        mLeaving               = false;
+        data_020ddb30->mFieldLoaded = 0;
+        mLeaving                    = false;
     }
 } // namespace TownMenu

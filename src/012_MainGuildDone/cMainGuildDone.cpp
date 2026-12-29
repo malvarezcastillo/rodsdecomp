@@ -149,7 +149,7 @@ void cMainGuildDone::vfunc_08() {
             MI_CpuFill16(&rates, 100, sizeof(rates));
             MenuManager *menu = MenuManager::GetInstance();
             Inventory *inv    = Inventory::GetInstance();
-            inv->func_02094860(menu->GetCharacterSlot(), NULL);
+            inv->UpdateBonuses(menu->GetCharacterSlot(), NULL);
             cChrParam *params = cChrParam::GetInstance();
             params->SetJobBonuses(&mods, job, stats.mJobLevel);
             menu   = MenuManager::GetInstance();
@@ -175,7 +175,7 @@ void cMainGuildDone::vfunc_08() {
             if (MenuManager::GetInstance()->GetMode() == 19) {
                 menu = MenuManager::GetInstance();
                 inv  = Inventory::GetInstance();
-                inv->func_020947bc(menu->GetCharacterSlot());
+                inv->RemoveBonuses(menu->GetCharacterSlot());
             }
             mMaxHp     = stats.mMaxHp;
             mMaxSp     = stats.mMaxSp;
@@ -576,7 +576,7 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
                     MenuManager::GetInstance()->func_0206170c(27);
                 }
-                Inventory::GetInstance()->func_02094860(0, NULL);
+                Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 data_020ddbd8->PlaySound(0);
                 break;
             case 39:

@@ -1180,7 +1180,7 @@ s32 Inventory::GetConsumptionEffect(s32 id) {
 
 s32 Inventory::GetConsumptionType(s32 id) {
     cConsumptionItem *item = static_cast<cConsumptionItem *>(cItemDatabase::GetInstance()->GetItem(ITEM_CONSUMPTION, id));
-    return item ? item->mUnk_0C : 14;
+    return item ? item->mConsumptionType : 14;
 }
 
 bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp) {
@@ -1614,12 +1614,12 @@ void Inventory::CopyEquipment(s32 src, s32 dst) {
 void Inventory::TransferEquipment(s32 unit, s32 dst) {
     CopyEquipmentSet(dst, unit);
     memset(&mEquipment[unit], 0, sizeof(EquipmentSet));
-    func_020947bc(unit);
+    RemoveBonuses(unit);
 }
 
 void Inventory::ClearEquipment(s32 unit) {
     memset(&mEquipment[unit], 0, sizeof(EquipmentSet));
-    func_020947bc(unit);
+    RemoveBonuses(unit);
 }
 
 bool Inventory::Unequip(s32 unit, s32 slot) {
@@ -1791,7 +1791,7 @@ s32 Inventory::GetRefineCost(s32 unit, s32 slot) {
     }
     ItemType type = (ItemType) equipment->mType;
     s32 id        = equipment->mId;
-    u8 group      = cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_54();
+    u8 group      = cItemDatabase::GetInstance()->GetItem(type, id)->GetGrade();
     if (group == 0) {
         return 0;
     }
@@ -1837,7 +1837,7 @@ bool Inventory::Refine(s32 smith, s32 unit, s32 slot) {
     }
     ItemType type = (ItemType) equipment->mType;
     s32 id        = equipment->mId;
-    u8 group      = cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_54();
+    u8 group      = cItemDatabase::GetInstance()->GetItem(type, id)->GetGrade();
     if (group == 0) {
         return false;
     }
@@ -2206,7 +2206,7 @@ s32 Inventory::ListCompatibleCards(ItemType type, s32 *indices) {
     return count;
 }
 
-bool Inventory::func_020947bc(s32 unit) {
+bool Inventory::RemoveBonuses(s32 unit) {
     for (s32 i = 0; i < 4; i++) {
         if (sBonuses[i].mUnit == unit) {
             sBonuses[i].mUnit = 19;
@@ -2242,7 +2242,7 @@ void Inventory::ClearInactiveBonuses() {
     }
 }
 
-bool Inventory::func_02094860(s32 unit, EquipmentSet *equipment) {
+bool Inventory::UpdateBonuses(s32 unit, EquipmentSet *equipment) {
     if ((u32) unit >= 19) {
         return true;
     }
@@ -2277,7 +2277,7 @@ bool Inventory::func_02094860(s32 unit, EquipmentSet *equipment) {
     for (i = 0; i < 8; i++) {
         Equipment *item = &equipment->mItems[i];
         if (InRange(item->mType, ITEM_KNIFE, ITEM_ACCESSORY)) {
-            u32 bonus = database->GetItem((ItemType) item->mType, item->mId)->vfunc_58();
+            u32 bonus = database->GetItem((ItemType) item->mType, item->mId)->GetBonusId();
             if (bonus) {
                 AddBonuses(index, bonus);
             }
@@ -2286,7 +2286,7 @@ bool Inventory::func_02094860(s32 unit, EquipmentSet *equipment) {
                 if (card == 0xff || card == 0xfe) {
                     continue;
                 }
-                bonus = database->GetItem(ITEM_CARD, card)->vfunc_58();
+                bonus = database->GetItem(ITEM_CARD, card)->GetBonusId();
                 if (bonus) {
                     AddBonuses(index, bonus);
                 }

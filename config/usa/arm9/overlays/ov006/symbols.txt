@@ -2,11 +2,11 @@ _Z12CreateCreditv kind:function(arm,size=0x38) addr:0x0214bb80
 _ZN7cCreditC1Ev kind:function(arm,size=0x11c) addr:0x0214bbb8
 _ZN7cCreditD1Ev kind:function(arm,size=0x1f4) addr:0x0214bcd4
 _ZN7cCreditD0Ev kind:function(arm,size=0x1fc) addr:0x0214bec8
-_ZN7cCredit8vfunc_10Ev kind:function(arm,size=0x974) addr:0x0214c0c4
-_ZN7cCredit8vfunc_1CEv kind:function(arm,size=0x8) addr:0x0214ca38
+_ZN7cCredit4InitEv kind:function(arm,size=0x974) addr:0x0214c0c4
+_ZN7cCredit4ExitEv kind:function(arm,size=0x8) addr:0x0214ca38
 _ZN7cCredit11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x90) addr:0x0214ca40
-_ZN7cCredit8vfunc_14Ev kind:function(arm,size=0x530) addr:0x0214cad0
-_ZN7cCredit8vfunc_18Ev kind:function(arm,size=0x188) addr:0x0214d000
+_ZN7cCredit6UpdateEv kind:function(arm,size=0x530) addr:0x0214cad0
+_ZN7cCredit4DrawEv kind:function(arm,size=0x188) addr:0x0214d000
 _ZN7cCredit10WaitVBlankEi kind:function(arm,size=0x9c) addr:0x0214d188
 _ZN7cCredit11DrawMessageEPvtP8cMessagetthi kind:function(arm,size=0xec) addr:0x0214d224
 _ZTS7cCredit kind:data(any) addr:0x0214d320

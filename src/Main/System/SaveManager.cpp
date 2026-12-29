@@ -80,13 +80,13 @@ void SaveManager::Update() {
 
 inline void SaveManager::Lock() {
     CARD_LockBackup(mLockId);
-    ++cTaskManager::GetInstance()->mUnk_DC;
-    ++cTaskManager::GetInstance()->mUnk_E0;
+    ++cTaskManager::GetInstance()->mResetLocks;
+    ++cTaskManager::GetInstance()->mSleepLocks;
 }
 
 inline void SaveManager::Finish() {
-    --cTaskManager::GetInstance()->mUnk_DC;
-    --cTaskManager::GetInstance()->mUnk_E0;
+    --cTaskManager::GetInstance()->mResetLocks;
+    --cTaskManager::GetInstance()->mSleepLocks;
     CARD_UnlockBackup(mLockId);
     if (mBuffer) {
         delete[] mBuffer;

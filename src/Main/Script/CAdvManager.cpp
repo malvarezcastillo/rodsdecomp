@@ -52,7 +52,7 @@ void CAdvManager::Init() {
     mMessage->Init();
     mPrimitive->Init();
     mScript->Init();
-    memset(mUnk_18, 0, sizeof(mUnk_18));
+    memset(mScriptFile, 0, sizeof(mScriptFile));
 }
 
 void CAdvManager::Update() {
@@ -73,9 +73,9 @@ void CAdvManager::Update() {
             }
         }
         if (cTaskID::GetInstance()->mCurrent == 2) {
-            cTaskManager::GetInstance()->mUnk_FA = true;
+            cTaskManager::GetInstance()->mHalfFrameRate = true;
         } else {
-            cTaskManager::GetInstance()->mUnk_FA = false;
+            cTaskManager::GetInstance()->mHalfFrameRate = false;
         }
         lua_gc(GetInstance()->mScript->mLua.mState, LUA_GCCOLLECT, 0);
         s32 initial        = GetInstance()->mScript->mInitialMemory;
@@ -86,6 +86,6 @@ void CAdvManager::Update() {
         }
         GetInstance()->mMessage->ClearTalkInfo();
         mUnk_08 = 0;
-        memset(mUnk_18, 0, sizeof(mUnk_18));
+        memset(mScriptFile, 0, sizeof(mScriptFile));
     }
 }

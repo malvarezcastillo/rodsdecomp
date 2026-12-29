@@ -677,7 +677,7 @@ void cFieldMenu::DrawStats() {
                 job        = appearance.mJob % 17;
                 memset(&oldBonuses, 0, sizeof(oldBonuses));
                 MI_CpuFill16(&rates, 100, sizeof(rates));
-                Inventory::GetInstance()->func_02094860(menu->GetCharacterSlot(), NULL);
+                Inventory::GetInstance()->UpdateBonuses(menu->GetCharacterSlot(), NULL);
                 params->SetJobBonuses(&oldBonuses, job, base.mJobLevel);
                 params->AddEquipmentBonuses(&oldBonuses, menu->GetCharacterSlot(), NULL);
                 params->AddEquipmentRates(&rates, menu->GetCharacterSlot(), NULL);

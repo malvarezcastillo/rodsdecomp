@@ -15,10 +15,10 @@ public:
 
     cNewGame();
     virtual ~cNewGame();
-    virtual s32 vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual s32 vfunc_1C();
+    virtual s32 Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual s32 Exit();
 };
 
 void CreateNewGame() {
@@ -31,22 +31,22 @@ cNewGame::~cNewGame() {
     mLua.Close();
 }
 
-s32 cNewGame::vfunc_10() {
+s32 cNewGame::Init() {
     this->MakeCurrent();
     this->InitGraphics();
-    this->vfunc_50();
-    this->vfunc_54();
+    this->InitScene();
+    this->LoadData();
     mLua.Open();
     lua_settop(mLua.mState, 0);
     mLua.RunFile("/script/event/dat_newgame.lbn");
     return 0;
 }
 
-s32 cNewGame::vfunc_1C() {
+s32 cNewGame::Exit() {
     return 0;
 }
 
-void cNewGame::vfunc_14() {
+void cNewGame::Update() {
     data_020ddb30->mPartyIds[0] = 0;
     data_020ddb30->mPartyIds[1] = -1;
     data_020ddb30->mPartyIds[2] = -1;
@@ -63,7 +63,7 @@ void cNewGame::vfunc_14() {
     data_020ddb30->mFlags->Set(4000);
     cTaskManager::GetInstance()->mFrameCount = 0;
     cTaskID::GetInstance()->mNext            = 2;
-    mUnk_08                                  = 0;
+    mRunning                                 = 0;
 }
 
-void cNewGame::vfunc_18() {}
+void cNewGame::Draw() {}

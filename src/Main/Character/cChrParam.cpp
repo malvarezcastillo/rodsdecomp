@@ -689,7 +689,7 @@ void cChrParam::AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet 
         if (type >= ITEM_KNIFE && type <= ITEM_ARROW) {
             cWeaponItem *weapon = static_cast<cWeaponItem *>(items->GetItem(type, id));
             int attack          = weapon->GetAttack();
-            grade               = weapon->vfunc_54();
+            grade               = weapon->GetGrade();
             if (dual) {
                 if (i == SLOT_RIGHT_HAND) {
                     attack = attack * rightRate / 100;
@@ -705,15 +705,15 @@ void cChrParam::AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet 
             cProtectorItem *armor = static_cast<cProtectorItem *>(items->GetItem(type, id));
             mods->mDefense += armor->mDefense;
             mods->mDefense += refine;
-            mods->mMagicDefense += armor->mUnk_12;
+            mods->mMagicDefense += armor->mMagicDefense;
         }
         if (type >= ITEM_KNIFE && type <= ITEM_ACCESSORY) {
-            mods->mStr += items->GetItem(type, id)->vfunc_30();
-            mods->mInt += items->GetItem(type, id)->vfunc_3C();
-            mods->mVit += items->GetItem(type, id)->vfunc_38();
-            mods->mAgi += items->GetItem(type, id)->vfunc_34();
-            mods->mDex += items->GetItem(type, id)->vfunc_40();
-            mods->mLuk += items->GetItem(type, id)->vfunc_44();
+            mods->mStr += items->GetItem(type, id)->GetStr();
+            mods->mInt += items->GetItem(type, id)->GetInt();
+            mods->mVit += items->GetItem(type, id)->GetVit();
+            mods->mAgi += items->GetItem(type, id)->GetAgi();
+            mods->mDex += items->GetItem(type, id)->GetDex();
+            mods->mLuk += items->GetItem(type, id)->GetLuk();
         }
     }
     bool preview = false;

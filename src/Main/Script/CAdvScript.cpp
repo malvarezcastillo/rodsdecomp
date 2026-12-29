@@ -347,7 +347,7 @@ void CAdvScript::Update() {
         return;
     }
     GameData *game = data_020ddb30;
-    s32 frames     = cTaskManager::GetInstance()->mUnk_FA ? 2 : 1;
+    s32 frames     = cTaskManager::GetInstance()->mHalfFrameRate ? 2 : 1;
     if (mCallback[0]) {
         mLua.Call(1, mCallback, NULL);
         if (mLua.GetInt(1) == 0) {
@@ -463,7 +463,7 @@ void CAdvScript::Update() {
                 Init();
             }
             mState = READY;
-            strcpy(CAdvManager::GetInstance()->mUnk_18, mFile);
+            strcpy(CAdvManager::GetInstance()->mScriptFile, mFile);
             mLua.LoadFile(mFile);
             return;
         case WAIT_MAP_MOTION: {
@@ -533,7 +533,7 @@ void CAdvScript::Update() {
 }
 
 void CAdvScript::Start(const char *file) {
-    cTaskManager::GetInstance()->mUnk_FA = false;
+    cTaskManager::GetInstance()->mHalfFrameRate = false;
     for (s32 i = 0; i < 3; i++) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character) {
@@ -553,7 +553,7 @@ void CAdvScript::Start(const char *file) {
     SkillManager::GetInstance()->StopAll();
     EffectManager::GetInstance()->RemoveSkillEffects();
     memset(mCallback, 0, sizeof(mCallback));
-    strcpy(CAdvManager::GetInstance()->mUnk_18, file);
+    strcpy(CAdvManager::GetInstance()->mScriptFile, file);
     mLua.LoadFile(file);
     mActive = 1;
     MenuManager::GetInstance()->func_020617a0(true);
@@ -676,10 +676,10 @@ int Lua_RegistTalkInfo(lua_State *state) {
     s32 count        = lua.GetCount();
     const char *name = lua.GetString(1);
     s32 id           = (s32) lua_tonumber(lua.mState, 2);
-    fx32 arg         = count < 3 ? FX32_CONST(104) : lua.GetFixed(3);
-    fx32 arg2        = count < 4 ? 0 : lua.GetFixed(4);
+    fx32 offsetY     = count < 3 ? FX32_CONST(104) : lua.GetFixed(3);
+    fx32 offsetX     = count < 4 ? 0 : lua.GetFixed(4);
 
-    CAdvManager::GetInstance()->mMessage->RegisterTalkInfo(name, id, arg, arg2);
+    CAdvManager::GetInstance()->mMessage->RegisterTalkInfo(name, id, offsetY, offsetX);
     return 0;
 }
 
@@ -691,11 +691,11 @@ int Lua_RegistTalkInfoL(lua_State *state) {
     names[1]             = lua.GetString(2);
     names[2]             = lua.GetString(3);
     s32 id               = lua.GetInt(4);
-    fx32 arg             = count < 5 ? FX32_CONST(104) : lua.GetFixed(5);
-    fx32 arg2            = count < 6 ? 0 : lua.GetFixed(6);
+    fx32 offsetY         = count < 5 ? FX32_CONST(104) : lua.GetFixed(5);
+    fx32 offsetX         = count < 6 ? 0 : lua.GetFixed(6);
     s32 language         = Language();
     CAdvManager *manager = CAdvManager::GetInstance();
-    manager->mMessage->RegisterTalkInfo(names[language], id, arg, arg2);
+    manager->mMessage->RegisterTalkInfo(names[language], id, offsetY, offsetX);
     return 0;
 }
 
@@ -1812,13 +1812,13 @@ int Lua_DeleteEffect(lua_State *state) {
 
 int Lua_SPF(lua_State *state) {
     LuaScript lua(state);
-    lua.PushFloat((1.0f / 60.0f) * (cTaskManager::GetInstance()->mUnk_FA ? 2.0f : 1.0f));
+    lua.PushFloat((1.0f / 60.0f) * (cTaskManager::GetInstance()->mHalfFrameRate ? 2.0f : 1.0f));
     return 1;
 }
 
 int Lua_VPF(lua_State *state) {
     LuaScript lua(state);
-    lua.PushFloat(cTaskManager::GetInstance()->mUnk_FA ? 2.0f : 1.0f);
+    lua.PushFloat(cTaskManager::GetInstance()->mHalfFrameRate ? 2.0f : 1.0f);
     return 1;
 }
 
@@ -2097,7 +2097,7 @@ int Lua_BreakUnitEquipment(lua_State *state) {
             appearance.mHeadgear = 0xFFFF;
             break;
     }
-    Inventory::GetInstance()->func_02094860(id, NULL);
+    Inventory::GetInstance()->UpdateBonuses(id, NULL);
     data_020ddb30->GetUnit(id)->SetAppearance(appearance);
     return 0;
 }

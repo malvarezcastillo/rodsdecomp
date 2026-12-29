@@ -59,7 +59,7 @@ void EquipmentPreview<Menu>::Preview(u8 slot, EquipSlot index, Equipment item, c
     }
 
     Inventory *inventory = Inventory::GetInstance();
-    inventory->func_02094860(unit, &set);
+    inventory->UpdateBonuses(unit, &set);
 
     u8 id                 = character->GetId();
     cChrParam *parameters = cChrParam::GetInstance();
@@ -111,7 +111,7 @@ template <class Menu> void EquipmentPreview<Menu>::Compare(u8 slot, EquipSlot in
     }
 
     Inventory *inventory = Inventory::GetInstance();
-    inventory->func_02094860(unit, &set);
+    inventory->UpdateBonuses(unit, &set);
     params->CalcBonuses(&newMods, character->GetId(), &set, false, true, true);
     params->CalcRates(&newRates, character->GetId(), &set, false);
     character->mStats.GetBase(&newBase);
@@ -296,7 +296,7 @@ template <class Menu> u16 EquipmentPreview<Menu>::PreviewAttack(u8 slot, EquipSl
     }
 
     Inventory *inventory = Inventory::GetInstance();
-    inventory->func_02094860(unit, &set);
+    inventory->UpdateBonuses(unit, &set);
 
     u8 id                 = character->GetId();
     cChrParam *parameters = cChrParam::GetInstance();

@@ -2,10 +2,10 @@ _Z13CreateNewGamev kind:function(arm,size=0x34) addr:0x0214bb80
 _ZN8cNewGameC1Ev kind:function(arm,size=0x28) addr:0x0214bbb4
 _ZN8cNewGameD1Ev kind:function(arm,size=0x34) addr:0x0214bbdc
 _ZN8cNewGameD0Ev kind:function(arm,size=0x3c) addr:0x0214bc10
-_ZN8cNewGame8vfunc_10Ev kind:function(arm,size=0x68) addr:0x0214bc4c
-_ZN8cNewGame8vfunc_1CEv kind:function(arm,size=0x8) addr:0x0214bcb4
-_ZN8cNewGame8vfunc_14Ev kind:function(arm,size=0x168) addr:0x0214bcbc
-_ZN8cNewGame8vfunc_18Ev kind:function(arm,size=0x4) addr:0x0214be24
+_ZN8cNewGame4InitEv kind:function(arm,size=0x68) addr:0x0214bc4c
+_ZN8cNewGame4ExitEv kind:function(arm,size=0x8) addr:0x0214bcb4
+_ZN8cNewGame6UpdateEv kind:function(arm,size=0x168) addr:0x0214bcbc
+_ZN8cNewGame4DrawEv kind:function(arm,size=0x4) addr:0x0214be24
 _ZTS8cNewGame kind:data(any) addr:0x0214be40
 _ZTI8cNewGame kind:data(any) addr:0x0214be4c
 _ZTV8cNewGame kind:data(any) addr:0x0214be58

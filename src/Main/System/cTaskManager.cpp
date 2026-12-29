@@ -24,11 +24,11 @@ cTaskManager::cTaskManager() {
     mUnk_D8        = 0;
     mWaiting       = false;
     mResetTicks    = false;
-    mUnk_FA        = false;
+    mHalfFrameRate = false;
     mUpdateCount   = 0;
     mUnk_E8        = 0;
-    mUnk_DC        = 0;
-    mUnk_E0        = 0;
+    mResetLocks    = 0;
+    mSleepLocks    = 0;
     mLcdOff        = false;
     mInputDisabled = false;
     mFrameCount    = 0;
@@ -45,7 +45,7 @@ cTaskManager *cTaskManager::GetInstance() {
 }
 
 void cTaskManager::Start() {
-    cTaskID::GetInstance()->func_0207b1dc();
+    cTaskID::GetInstance()->Reset();
     cTaskID::GetInstance()->LoadNext();
     this->StartThread(17, 1, 0x4000);
     mUnk_D4 = 1;
@@ -72,19 +72,19 @@ static inline void TurnOnLcd() {
 }
 
 void cTaskManager::EndFrame() {
-    mFrameCount += mUnk_FA ? 2 : 1;
+    mFrameCount += mHalfFrameRate ? 2 : 1;
     if (mFrameCount > 0xcdfe5ff) {
         mFrameCount = 0xcdfe5ff;
     }
     mTicks[mTickCount] = OS_GetTick();
     mTickCount++;
     mSampleCount   = 0;
-    int frameTicks = mUnk_FA ? 0x442e : 0x2217;
+    int frameTicks = mHalfFrameRate ? 0x442e : 0x2217;
     for (int i = 0; i < mTickCount - 1; i++) {
         mSamples[i] = ((mTicks[i + 1] - mTicks[i]) << FX32_SHIFT) / frameTicks;
         mSampleCount++;
     }
-    if (mUnk_FA) {
+    if (mHalfFrameRate) {
         while (OS_GetTick() - mTicks[0] <= 0x2d74) {
             OS_Sleep(2);
         }
@@ -95,7 +95,7 @@ void cTaskManager::EndFrame() {
     mResetTicks = true;
     mWaiting    = true;
     ++mUpdateCount;
-    if (!mUnk_E0) {
+    if (!mSleepLocks) {
         if (PAD_DetectFold()) {
             BOOL sleep;
             BOOL disableLcd;
@@ -167,19 +167,19 @@ void cTaskManager::SwapBuffersAndWaitVBlank() {
 }
 
 void cTaskManager::Update() {
-    if (mCurrentTask && !mCurrentTask->vfunc_24()) {
+    if (mCurrentTask && !mCurrentTask->Execute()) {
         OS_WakeupThreadDirect(&this->GetThread()->mThread);
     }
 }
 
-void cTaskManager::func_0207b760() {
+void cTaskManager::Draw() {
     if (mCurrentTask) {
-        mCurrentTask->vfunc_18();
+        mCurrentTask->Draw();
     }
 }
 
 void cTaskManager::CheckReset() {
-    if (mUnk_DC) {
+    if (mResetLocks) {
         return;
     }
     WifiConnection *wifi = WifiConnection::GetInstance();
@@ -211,26 +211,26 @@ void cTaskManager::CheckReset() {
 }
 
 void cTaskManager::Run() {
-    ++mUnk_DC;
+    ++mResetLocks;
     for (;;) {
         for (;;) {
-            bool wait = mNextTask->vfunc_10() != 0;
+            bool wait = mNextTask->Init() != 0;
             if (!wait) {
                 break;
             }
             this->GetThread()->Sleep();
         }
-        --mUnk_DC;
+        --mResetLocks;
         data_020ddb30->mChangingTask = false;
         OS_SetThreadPriority(&this->GetThread()->mThread, 1);
         mCurrentTask = mNextTask;
         OS_SleepThreadDirect(&this->GetThread()->mThread, NULL);
         mCurrentTask                 = NULL;
         data_020ddb30->mChangingTask = true;
-        ++mUnk_DC;
+        ++mResetLocks;
         OS_SetThreadPriority(&this->GetThread()->mThread, 17);
         for (;;) {
-            bool wait = mNextTask->vfunc_1C() != 0;
+            bool wait = mNextTask->Exit() != 0;
             if (!wait) {
                 break;
             }

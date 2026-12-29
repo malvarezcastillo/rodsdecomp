@@ -637,8 +637,8 @@ void cMainEffect::DrawSpeakerCursor() {
     cVecFx32 position = character->GetPosition();
     int x, y;
 
-    position.y += CAdvManager::GetInstance()->mMessage->mUnk_4C8 / 256;
-    position.x += CAdvManager::GetInstance()->mMessage->mUnk_4CC / 4096;
+    position.y += CAdvManager::GetInstance()->mMessage->mOffsetY / 256;
+    position.x += CAdvManager::GetInstance()->mMessage->mOffsetX / 4096;
     if (NNS_G3dWorldPosToScrPos(&position, &x, &y) != -1) {
         s32 priority           = mUnk_38 == 0 ? 2 : 3;
         cG2DCellAnim animation = cursor->GetAnimation();
@@ -1965,7 +1965,7 @@ void cMainEffect::func_ov008_021559b8() {
         menu->SetButtonState(28 + i, 1, 0);
     }
     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
-    data_020ddbd8->StopBgm(cTaskManager::GetInstance()->mUnk_FA ? 60 : 120);
+    data_020ddbd8->StopBgm(cTaskManager::GetInstance()->mHalfFrameRate ? 60 : 120);
     mMotion.MoveX(4, 2000, -12, 0, 4, true);
     mMotion.MoveX(4, 2256, -12, 0, 5, true);
 }

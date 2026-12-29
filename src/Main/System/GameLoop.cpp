@@ -71,7 +71,7 @@ void RunGameLoop() {
         OS_WakeupThread(&cTaskManager::GetInstance()->mQueue.mQueue);
         CAdvManager::GetInstance()->Update();
         cTaskManager::GetInstance()->Update();
-        cTaskManager::GetInstance()->func_0207b760();
+        cTaskManager::GetInstance()->Draw();
         cTaskManager::GetInstance()->CheckReset();
         cTaskManager::GetInstance()->EndFrame();
         FadeManager::GetInstance()->Update();

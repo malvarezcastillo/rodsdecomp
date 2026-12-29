@@ -220,7 +220,7 @@ GameData::GameData() :
     mCellPacks(128) {
     mMode            = 7;
     mMultiplayerMode = 0;
-    mUnk_18          = 0;
+    mFieldLoaded     = 0;
     mChangingTask    = true;
     mExitRequest     = 0;
     mFlags           = NULL;
@@ -255,11 +255,11 @@ GameData::GameData() :
     memset(mUnk_168C, 0, sizeof(mUnk_168C));
     memset(mScript, 0, sizeof(mScript));
     memset(mEnemyAnnihilationScript, 0, sizeof(mEnemyAnnihilationScript));
-    mUnk_19FE  = 0;
-    mSaveSlot  = 0;
-    mSaveData  = NULL;
-    mOptions   = 24;
-    mTextSpeed = 1;
+    mBackupFailed = 0;
+    mSaveSlot     = 0;
+    mSaveData     = NULL;
+    mOptions      = 24;
+    mTextSpeed    = 1;
     memset(mMemo, 0, sizeof(mMemo));
     memset(mQuickMessages, 0, sizeof(mQuickMessages));
     for (s32 i = 0; i < 12; ++i) {
@@ -358,7 +358,7 @@ void GameData::InitUnits() {
         s32 arg                        = args[index];
         const s32 *growthIndices       = cChrParam::GetInstance()->mGrowthIndices;
         s32 growth                     = growthIndices[index];
-        Inventory::GetInstance()->func_02094860(i, NULL);
+        Inventory::GetInstance()->UpdateBonuses(i, NULL);
         StatModifiers mods;
         ItemType left, right;
         memset(&mods, 0, sizeof(mods));
@@ -379,7 +379,7 @@ void GameData::InitUnits() {
         unit->mBonuses = mods;
         unit->SetAbilities(skills);
         strcpy(unit->mName, gCharacterNames[i + mLanguage * sNameCount]);
-        Inventory::GetInstance()->func_020947bc(i);
+        Inventory::GetInstance()->RemoveBonuses(i);
     }
 }
 
@@ -451,7 +451,7 @@ s32 GameData::GetRecruitCount() {
     return count;
 }
 
-s32 GameData::func_0207423c() {
+s32 GameData::GetMainMemberCount() {
     s32 count = 0;
     for (u32 i = 0; i < 5; ++i) {
         if ((this->GetUnit(i)->mFlags & 1) && !(this->GetUnit(i)->mFlags & 2)) {
@@ -476,7 +476,7 @@ s32 GameData::AddRecruit(s32 index) {
     appearance.mUnitId             = static_cast<CharacterAppearance::UnitId>(id);
     guild                          = cGuildManager::GetInstance();
     UnitStats stats                = guild->mRecruits[guild->mOrder[index]].mStats;
-    Inventory::GetInstance()->func_02094860(id, NULL);
+    Inventory::GetInstance()->UpdateBonuses(id, NULL);
     StatModifiers mods;
     ItemType left, right;
     memset(&mods, 0, sizeof(mods));
@@ -500,7 +500,7 @@ s32 GameData::AddRecruit(s32 index) {
     const char *name = "";
     strcpy(unit->mName, name);
     unit->mFlags |= 1;
-    Inventory::GetInstance()->func_020947bc(id);
+    Inventory::GetInstance()->RemoveBonuses(id);
     return id;
 }
 
@@ -1124,7 +1124,7 @@ void GameData::InitSaveRegions() {
         SaveManager::Result result = SaveManager::GetInstance()->mResult;
         if (result != SaveManager::SUCCESS) {
             if (result == SaveManager::NO_RESPONSE) {
-                mUnk_19FE = 1;
+                mBackupFailed = 1;
                 return;
             }
             SaveManager::GetInstance()->Start(17);

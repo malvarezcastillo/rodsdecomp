@@ -224,9 +224,9 @@ public:
     s32 GetCardQuantity(s32 id);
     bool InsertStoredCard(s32 cardIndex, s32 itemIndex);
     s32 ListCompatibleCards(ItemType type, s32 *indices);
-    bool func_020947bc(s32 unit);
+    bool RemoveBonuses(s32 unit);
     void ClearInactiveBonuses();
-    bool func_02094860(s32 unit, EquipmentSet *equipment);
+    bool UpdateBonuses(s32 unit, EquipmentSet *equipment);
     void AddBonuses(s32 index, s32 bonus);
     s32 GetEquipmentBonus(s32 unit, s32 type, bool preview);
     s32 RecoveryAmount(s32 rate, s32 id);

@@ -81,10 +81,10 @@ public:
     cTitle();
     virtual ~cTitle();
     virtual void WaitVBlank(s32 count);
-    virtual int vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual int vfunc_1C();
+    virtual int Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual int Exit();
 
     int ShowCardError();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -142,11 +142,11 @@ cTitle::~cTitle() {
     mObjects.Free();
 }
 
-int cTitle::vfunc_10() {
+int cTitle::Init() {
     MakeCurrent();
     InitGraphics();
-    vfunc_50();
-    vfunc_54();
+    InitScene();
+    LoadData();
     MenuManager::GetInstance()->LoadStatusMenus();
     GX_SetPower(GX_POWER_ALL);
     DisableVramBanks();
@@ -347,15 +347,15 @@ int cTitle::vfunc_10() {
             mState = 0;
         }
     }
-    mTimer                               = 0;
-    mIntroState                          = 0;
-    mIntroIndex                          = 0;
-    mScale                               = 1.0f;
-    mAlphaTime                           = 0;
-    mSelection                           = -1;
-    mSkip                                = FALSE;
-    mScroll                              = 0;
-    cTaskManager::GetInstance()->mUnk_FA = false;
+    mTimer                                      = 0;
+    mIntroState                                 = 0;
+    mIntroIndex                                 = 0;
+    mScale                                      = 1.0f;
+    mAlphaTime                                  = 0;
+    mSelection                                  = -1;
+    mSkip                                       = FALSE;
+    mScroll                                     = 0;
+    cTaskManager::GetInstance()->mHalfFrameRate = false;
     return 0;
 }
 
@@ -472,12 +472,12 @@ void cTitle::DrawMessage(void *tiles, u16 stride, cMessage *message, u16 x, u16 
     }
 }
 
-int cTitle::vfunc_1C() {
+int cTitle::Exit() {
     FadeManager::GetInstance()->FadeOut(true, true, 0, 30);
     return 0;
 }
 
-void cTitle::vfunc_14() {
+void cTitle::Update() {
     MenuTouch touch;
     GetTouch(&touch);
     switch (mState) {
@@ -992,7 +992,7 @@ void cTitle::vfunc_14() {
         case 0x122:
             mTimer -= FX32_ONE / 60;
             if (mTimer <= 0) {
-                mUnk_08 = 0;
+                mRunning = 0;
             }
             break;
     }
@@ -1091,7 +1091,7 @@ bool cTitle::UpdateIntro(int index) {
     return finished;
 }
 
-void cTitle::vfunc_18() {
+void cTitle::Draw() {
     MI_CpuClearFast(mText, sizeof(mText));
     if (mIntroState >= 0x10 && mIntroState < 0x20 && mScale > 0.0f) {
         MtxFx22 matrix, inverse;

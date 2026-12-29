@@ -27,7 +27,7 @@ cTaskID *cTaskID::GetInstance() {
     return sInstance;
 }
 
-void cTaskID::func_0207b1dc() {
+void cTaskID::Reset() {
     mNext = 0;
 }
 

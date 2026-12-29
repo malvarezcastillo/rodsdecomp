@@ -6,8 +6,8 @@
 
 static const GXLightId sLights[] = {GX_LIGHTID_0, GX_LIGHTID_1, GX_LIGHTID_2, GX_LIGHTID_3};
 
-void cBase3DScene::vfunc_50() {
-    cBaseScene::vfunc_50();
+void cBase3DScene::InitScene() {
+    cBaseScene::InitScene();
     NNS_G3dInit();
     G2_SetBG0Priority(3);
     G3X_SetHOffset(0);
@@ -18,7 +18,7 @@ void cBase3DScene::UpdateTasks() {
     cBaseScene::UpdateTasks();
 }
 
-void cBase3DScene::vfunc_58() {
+void cBase3DScene::SwapBuffers() {
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
 }
 

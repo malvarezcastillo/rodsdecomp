@@ -53,8 +53,8 @@ public:
     virtual ~cBase3DScene();
 
     virtual void UpdateTasks();
-    virtual void vfunc_50();
-    virtual void vfunc_58();
+    virtual void InitScene();
+    virtual void SwapBuffers();
 
     void InitTextureHeaps(u32 count, const u32 *sizes, const u32 *blockCounts);
     void InitPaletteHeaps(u32 count, const u32 *sizes, const u32 *blockCounts);

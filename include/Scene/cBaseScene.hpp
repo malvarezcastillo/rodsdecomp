@@ -21,17 +21,17 @@ public:
     virtual ~cBaseScene();
 
     virtual void UpdateTasks();
-    virtual int vfunc_10();
-    virtual void vfunc_18() = 0;
-    virtual int vfunc_1C();
+    virtual int Init();
+    virtual void Draw() = 0;
+    virtual int Exit();
     virtual void SetVramBanks();
     virtual void SetGraphicsPower();
-    virtual void vfunc_40();
+    virtual void SelectDisplay();
     virtual void SetGraphicsMode();
     virtual void vfunc_48();
     virtual void InitGraphics();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
+    virtual void InitScene();
+    virtual void LoadData();
 
     void MakeCurrent();
     static cBaseScene *GetCurrent();

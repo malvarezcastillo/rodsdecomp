@@ -25,7 +25,7 @@ extern u8 gMapCategories[];
 class cWorldMap : public cBase3DScene {
 public:
     enum State {
-        Init,
+        Starting,
         Idle,
         Scrolling,
         Scrolled,
@@ -84,18 +84,18 @@ public:
     cWorldMap();
     virtual ~cWorldMap();
     virtual void WaitVBlank(int count);
-    virtual int vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual int vfunc_1C();
+    virtual int Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual int Exit();
     virtual void SetVramBanks() {}
     virtual void SetGraphicsPower() {}
-    virtual void vfunc_40() {}
+    virtual void SelectDisplay() {}
     virtual void SetGraphicsMode() {}
     virtual void vfunc_48() {}
     virtual void InitGraphics();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
+    virtual void InitScene();
+    virtual void LoadData();
 
     void LoadBackground();
     void LoadObjects();
@@ -131,7 +131,7 @@ cWorldMap::cWorldMap() :
     mMessage(24 * GetGameData()->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
     mText(),
-    mState(Init),
+    mState(Starting),
     mUpper(),
     mLower(),
     mUpperOrigin(),
@@ -150,12 +150,12 @@ cWorldMap::cWorldMap() :
 
 cWorldMap::~cWorldMap() {}
 
-int cWorldMap::vfunc_10() {
+int cWorldMap::Init() {
     MakeCurrent();
     InitGraphics();
-    vfunc_50();
-    vfunc_54();
-    vfunc_18();
+    InitScene();
+    LoadData();
+    Draw();
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
     FadeManager::GetInstance()->FadeIn(true, true, 8);
     return 0;
@@ -197,8 +197,8 @@ void cWorldMap::InitGraphics() {
     GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
 }
 
-void cWorldMap::vfunc_50() {
-    cBase3DScene::vfunc_50();
+void cWorldMap::InitScene() {
+    cBase3DScene::InitScene();
     Renderer::GetInstance();
     cTexPixVrmMngr::GetInstance();
     cTexPltVrmMngr::GetInstance();
@@ -244,14 +244,14 @@ void cWorldMap::vfunc_50() {
     }
 }
 
-void cWorldMap::vfunc_54() {
+void cWorldMap::LoadData() {
     LoadBackground();
     LoadObjects();
     LoadModels();
     func_ov002_0214ce4c();
 }
 
-int cWorldMap::vfunc_1C() {
+int cWorldMap::Exit() {
     FreeModels();
     WorldMapData::GetInstance()->Unload();
     WorldMapData::GetInstance()->Destroy();
@@ -280,7 +280,7 @@ int cWorldMap::vfunc_1C() {
     return 0;
 }
 
-void cWorldMap::vfunc_14() {
+void cWorldMap::Update() {
     HandleTouch();
     UpdateMovement();
     ProjectPoints();
@@ -291,7 +291,7 @@ void cWorldMap::vfunc_14() {
     mMainMarker.Tick(FX32_ONE);
 }
 
-void cWorldMap::vfunc_18() {
+void cWorldMap::Draw() {
     if (mModels) {
         Renderer *renderer = Renderer::GetInstance();
         renderer->Add(mModels);
@@ -518,7 +518,7 @@ void cWorldMap::HandleTouch() {
 void cWorldMap::UpdateMovement() {
     cVecFx32 delta;
     switch (mState) {
-        case Init:
+        case Starting:
         case Idle:
         case Scrolling:
         case Scrolled:
@@ -627,7 +627,7 @@ void cWorldMap::ProjectPoints() {
         }
     }
     switch (mState) {
-        case Init:
+        case Starting:
         case Idle:
         case Scrolling:
         case Scrolled:
@@ -826,7 +826,7 @@ void cWorldMap::EnterField() {
     GetGameData()->mFlags->Clear(250 + mDestination);
     cTaskID::GetInstance()->mNext = 2;
     FadeManager::GetInstance()->FadeOut(true, true, 0, 8);
-    mUnk_08 = 0;
+    mRunning = 0;
 }
 
 void cWorldMap::DrawMessage(void *tiles, u16 stride, cMessage *message, bool single, u16 x, u16 y, int font, u8 spacing) {

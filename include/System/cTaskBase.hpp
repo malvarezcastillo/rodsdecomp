@@ -7,7 +7,7 @@ class cTaskBase {
 public:
     /* 00 (vtable) */
     /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 08 */ u32 mRunning;
     /* 0C */ bool mUnk_0C;
     /* 10 */ cTaskList mTasks;
     /* 28 */
@@ -17,10 +17,10 @@ public:
 
     virtual void UpdateTasks();
     virtual void WaitVBlank(int count);
-    virtual int vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual int vfunc_1C();
+    virtual int Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual int Exit();
     virtual void vfunc_20();
-    virtual u32 vfunc_24();
+    virtual u32 Execute();
 };

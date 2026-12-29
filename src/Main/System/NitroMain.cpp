@@ -44,7 +44,7 @@ extern "C" void NitroMain() {
         UpdatePad();
     } while (gPadHeld == (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT));
 
-    cOverlayManager::GetInstance()->func_020a2c10();
+    cOverlayManager::GetInstance()->Init();
     cOverlayManager::GetInstance()->Load(63);
     void *heap = GetOverlayHeap();
     u32 size   = GetOverlayHeapSize();

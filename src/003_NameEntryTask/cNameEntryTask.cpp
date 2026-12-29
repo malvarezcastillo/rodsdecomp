@@ -23,11 +23,11 @@ public:
     cNameEntryTask();
     virtual ~cNameEntryTask();
     virtual void WaitVBlank(s32 count);
-    virtual int vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual int vfunc_1C();
-    virtual void vfunc_50();
+    virtual int Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual int Exit();
+    virtual void InitScene();
 };
 
 static char sNameJp00[] = "\xE3\x82\xA2\xE3\x83\xAC\xE3\x82\xB9";
@@ -137,11 +137,11 @@ static inline const UnitStats *GetBaseStats(const cUnit *unit) {
     return &unit->mStats;
 }
 
-int cNameEntryTask::vfunc_10() {
+int cNameEntryTask::Init() {
     MakeCurrent();
     InitGraphics();
-    vfunc_50();
-    vfunc_54();
+    InitScene();
+    LoadData();
     char initial[48];
     initial[0] = 0;
     int capacity;
@@ -201,16 +201,16 @@ int cNameEntryTask::vfunc_10() {
             break;
     }
     FadeManager::GetInstance()->FadeIn(true, true, 8);
-    cTaskManager::GetInstance()->mUnk_FA = false;
+    cTaskManager::GetInstance()->mHalfFrameRate = false;
     return 0;
 }
 
-int cNameEntryTask::vfunc_1C() {
+int cNameEntryTask::Exit() {
     FadeManager::GetInstance()->FadeOut(true, true, 0, 8);
     return 0;
 }
 
-void cNameEntryTask::vfunc_14() {
+void cNameEntryTask::Update() {
     if (!FadeManager::GetInstance()->mFading) {
         if (mEntry->mState == 3) {
             switch (data_020ddb30->mNameEntryType) {
@@ -250,7 +250,7 @@ void cNameEntryTask::vfunc_14() {
                 data_020ddb30->mMode = 6;
                 data_020ddbbc->SetMode(2);
                 cTaskID::GetInstance()->mNext = 3;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
             } else if (data_020ddb30->mNameEntryType >= 4 && data_020ddb30->mNameEntryType <= 14) {
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 5;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
@@ -259,7 +259,7 @@ void cNameEntryTask::vfunc_14() {
                 MenuManager::GetInstance()->func_0206170c(20);
                 data_020ddb30->mMode          = 9;
                 cTaskID::GetInstance()->mNext = 3;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
             } else if (data_020ddb30->mNameEntryType == 1) {
                 MenuManager::GetInstance()->mFieldTextId           = 37;
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 7;
@@ -271,18 +271,18 @@ void cNameEntryTask::vfunc_14() {
                 MenuManager::GetInstance()->SetCharacterSlot(0);
                 data_020ddb08->AddPartyMember(0, 0, false);
                 cTaskID::GetInstance()->mNext = 3;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
             } else {
                 data_020ddb30->mMode          = 7;
                 cTaskID::GetInstance()->mNext = 2;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
             }
         } else if (mEntry->mState == 4) {
             data_020ddb30->mFlags->Set(4000);
             strcpy(data_020ddb30->mUnits[0].mName, sDefaultNames[0]);
             data_020ddb30->mMode          = 0;
             cTaskID::GetInstance()->mNext = 1;
-            mUnk_08                       = 0;
+            mRunning                      = 0;
         } else {
             mEntry->Update(FX32_ONE);
         }
@@ -290,11 +290,11 @@ void cNameEntryTask::vfunc_14() {
     cTaskManager::GetInstance()->mUnk_D8 = 1;
 }
 
-void cNameEntryTask::vfunc_18() {
+void cNameEntryTask::Draw() {
     mEntry->Draw(FX32_ONE);
 }
 
-void cNameEntryTask::vfunc_50() {}
+void cNameEntryTask::InitScene() {}
 
 void cNameEntryTask::WaitVBlank(s32 count) {
     OS_WaitVBlankIntr();

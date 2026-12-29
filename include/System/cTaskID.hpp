@@ -13,6 +13,6 @@ public:
     virtual ~cTaskID();
 
     static cTaskID *GetInstance();
-    void func_0207b1dc();
+    void Reset();
     void LoadNext();
 };

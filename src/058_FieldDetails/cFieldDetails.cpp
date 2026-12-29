@@ -731,13 +731,13 @@ void cFieldDetails::DrawEquipment() {
     if (type >= ITEM_KNIFE && type <= ITEM_ARROW) {
         cItemBase *item = items->GetItem(type, id);
         power           = item->GetAttack();
-        secondary       = item->vfunc_50();
-        rank            = item->vfunc_54();
+        secondary       = item->GetElement();
+        rank            = item->GetGrade();
     } else if (type >= ITEM_SHIELD && type <= ITEM_ACCESSORY) {
         cProtectorItem *item = static_cast<cProtectorItem *>(items->GetItem(type, id));
         power                = item->mDefense;
-        secondary            = item->mUnk_12;
-        rank                 = item->vfunc_54();
+        secondary            = item->mMagicDefense;
+        rank                 = item->GetGrade();
     }
     mEquipment.Format(inventory->GetItemName(type, id));
     this->DrawMessage(mText, 32, 1, &mEquipment, false, 20, 9, 0, 0);
@@ -892,15 +892,15 @@ void cFieldDetails::DrawShopItem() {
         this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 108, 30, 0, 0);
         cItemBase *item = items->GetItem(type, id);
         power           = item->GetAttack();
-        secondary       = item->vfunc_50();
-        rank            = item->vfunc_54();
+        secondary       = item->GetElement();
+        rank            = item->GetGrade();
     } else if (type >= ITEM_SHIELD && type <= ITEM_ACCESSORY) {
         menu->SetMenuMessage(292 + type);
         this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 108, 30, 0, 0);
         cProtectorItem *item = static_cast<cProtectorItem *>(items->GetItem(type, id));
         power                = item->mDefense;
-        secondary            = item->mUnk_12;
-        rank                 = item->vfunc_54();
+        secondary            = item->mMagicDefense;
+        rank                 = item->GetGrade();
     }
     menu->SetMenuMessage(285);
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 44, 30, 0, 0);

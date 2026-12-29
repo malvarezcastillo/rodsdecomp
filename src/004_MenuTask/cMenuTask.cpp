@@ -24,14 +24,14 @@ public:
     cMenuTask();
     virtual ~cMenuTask();
     virtual void WaitVBlank(s32 arg);
-    virtual s32 vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual s32 vfunc_1C();
+    virtual s32 Init();
+    virtual void Update();
+    virtual void Draw();
+    virtual s32 Exit();
     virtual void vfunc_20();
-    virtual void vfunc_50();
+    virtual void InitScene();
 
-    void Update();
+    void UpdateMenus();
 };
 
 cMenuTask::cMenuTask() {
@@ -86,7 +86,7 @@ cMenuTask::~cMenuTask() {
     }
 }
 
-s32 cMenuTask::vfunc_10() {
+s32 cMenuTask::Init() {
     this->MakeCurrent();
     if ((data_020ddb30->mMode != 9 && !MenuManager::GetInstance()->mUnk_ED8) ||
         MenuManager::GetInstance()->GetPreviousMode() == 26) {
@@ -97,12 +97,12 @@ s32 cMenuTask::vfunc_10() {
     MenuManager::GetInstance()->LoadMenu(false, next);
     MenuManager::GetInstance()->func_02060a70();
     MenuManager::GetInstance()->mUnk_E9C = 6;
-    this->vfunc_50();
-    cTaskManager::GetInstance()->mUnk_FA = false;
+    this->InitScene();
+    cTaskManager::GetInstance()->mHalfFrameRate = false;
     return 0;
 }
 
-void cMenuTask::vfunc_50() {
+void cMenuTask::InitScene() {
     Scene3DSettings settings = data_020b4580[0];
     settings.mClearAlpha     = 0;
     this->ApplySettings(&settings);
@@ -114,16 +114,16 @@ void cMenuTask::vfunc_50() {
     renderer->LookAt(target);
 }
 
-void cMenuTask::vfunc_14() {
+void cMenuTask::Update() {
     if (!FadeManager::GetInstance()->mFading) {
         switch (data_020ddb30->mMode) {
             case 7:
                 cTaskID::GetInstance()->mNext = 2;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
                 break;
             case 8:
                 cTaskID::GetInstance()->mNext = 5;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
                 break;
             case 2:
             case 6:
@@ -132,35 +132,35 @@ void cMenuTask::vfunc_14() {
             case 11:
             case 13:
                 MenuManager::GetInstance()->func_02061d60();
-                this->Update();
+                this->UpdateMenus();
                 break;
             case 0:
                 data_020ddb08->RemovePartyMember(0);
                 cTaskID::GetInstance()->mNext = 1;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
                 break;
             case 1:
                 data_020ddb08->RemovePartyMember(0);
                 if (MenuManager::GetInstance()->GetMainMenu()->mNextMenuId == 10) {
                     cTaskID::GetInstance()->mNext = 6;
-                    mUnk_08                       = 0;
+                    mRunning                      = 0;
                 } else if (MenuManager::GetInstance()->GetMainMenu()->mNextMenuId == 12) {
                     data_020ddb30->mNameEntryType = 1;
                     data_020ddb30->mMode          = 2;
                     cTaskID::GetInstance()->mNext = 5;
-                    mUnk_08                       = 0;
+                    mRunning                      = 0;
                 }
                 break;
             case 12:
                 cTaskID::GetInstance()->mNext = 2;
-                mUnk_08                       = 0;
+                mRunning                      = 0;
                 break;
         }
     }
     cTaskManager::GetInstance()->mUnk_D8 = 1;
 }
 
-void cMenuTask::Update() {
+void cMenuTask::UpdateMenus() {
     fx32 step = mFraction + FX32_ONE;
     mFraction = FX_Modf(step, &step);
     if (MenuManager::GetInstance()->mShowCharacters) {
@@ -184,7 +184,7 @@ void cMenuTask::Update() {
     data_020ddbbc->HandleTouch(0, &touch);
 }
 
-void cMenuTask::vfunc_18() {
+void cMenuTask::Draw() {
     if (MenuManager::GetInstance()->mShowCharacters) {
         for (s32 i = 0; i < 3; ++i) {
             cCharacter *character = data_020ddb08->GetCharacter(i + 29);
@@ -239,7 +239,7 @@ void cMenuTask::WaitVBlank(s32 arg) {
     MenuManager::GetInstance()->func_02061684(arg);
 }
 
-s32 cMenuTask::vfunc_1C() {
+s32 cMenuTask::Exit() {
     if ((MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 && MenuManager::GetInstance()->GetMode() != 26 &&
          MenuManager::GetInstance()->GetMainMenu()->mMenuId != 29 && data_020ddb30->mMode != 12) ||
         MenuManager::GetInstance()->mUnk_ED8) {

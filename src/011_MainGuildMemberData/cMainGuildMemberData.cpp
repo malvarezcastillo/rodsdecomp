@@ -237,7 +237,7 @@ void cMainGuildMemberData::vfunc_10() {
     // The game assumes preview creation succeeded here.
     preview->mStats.SetBase(&stats);
     if (IsSavedUnit(unit)) {
-        Inventory::GetInstance()->func_02094860(unit, NULL);
+        Inventory::GetInstance()->UpdateBonuses(unit, NULL);
     }
     MenuManager::GetInstance()->func_02061fd0(slot, unit, inParty);
     mUnitId = unit;

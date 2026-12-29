@@ -39,7 +39,7 @@ struct GameData {
     /* 0008 */ CellPackCache mCellPacks;
     /* 0010 */ s32 mMode;
     /* 0014 */ s32 mMultiplayerMode;
-    /* 0018 */ u8 mUnk_18;
+    /* 0018 */ u8 mFieldLoaded;
     /* 0019 */ bool mChangingTask;
     /* 001A */ u8 mUnk_1A[2];
     /* 001C */ s32 mExitRequest;
@@ -78,7 +78,7 @@ struct GameData {
     /* 1808 */ char mFriendNames[20][25];
     /* 19FC */ u8 mFriendCount;
     /* 19FD */ s8 mSaveSlot;
-    /* 19FE */ u8 mUnk_19FE;
+    /* 19FE */ u8 mBackupFailed;
     /* 1A00 */ SaveData *mSaveData;
     /* 1A04 */ s8 mFloor;
     /* 1A05 */ s8 mDungeonType;
@@ -133,7 +133,7 @@ struct GameData {
     s16 GetTextCapacityMultiplier();
     void InitFlags();
     s32 GetRecruitCount();
-    s32 func_0207423c();
+    s32 GetMainMemberCount();
     s32 AddRecruit(s32 index);
     void RemoveRecruit(s32 unit);
     void UpdateDay();

@@ -13,7 +13,7 @@ public:
     /* 0C */ CAdvMessage *mMessage;
     /* 10 */ CAdvPrimitive *mPrimitive;
     /* 14 */ CAdvScript *mScript;
-    /* 18 */ char mUnk_18[64];
+    /* 18 */ char mScriptFile[64];
     /* 58 */
 
     CAdvManager();

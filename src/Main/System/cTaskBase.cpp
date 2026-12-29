@@ -5,7 +5,7 @@
 
 cTaskBase::cTaskBase() :
     mUnk_04(0),
-    mUnk_08(1) {
+    mRunning(1) {
     mUnk_0C = false;
 }
 
@@ -17,21 +17,21 @@ void cTaskBase::UpdateTasks() {
     }
 }
 
-int cTaskBase::vfunc_10() {
+int cTaskBase::Init() {
     return 0;
 }
 
-void cTaskBase::vfunc_14() {}
+void cTaskBase::Update() {}
 
-void cTaskBase::vfunc_18() {}
+void cTaskBase::Draw() {}
 
-int cTaskBase::vfunc_1C() {
+int cTaskBase::Exit() {
     return 0;
 }
 
-u32 cTaskBase::vfunc_24() {
-    this->vfunc_14();
-    return mUnk_08;
+u32 cTaskBase::Execute() {
+    this->Update();
+    return mRunning;
 }
 
 void cTaskBase::vfunc_20() {}

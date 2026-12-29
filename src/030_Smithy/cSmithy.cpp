@@ -671,7 +671,7 @@ namespace Smithy {
         } else {
             this->BreakEquipment();
             menu->SetSmithyResult(2, type, id, level);
-            inventory->func_02094860(unit, NULL);
+            inventory->UpdateBonuses(unit, NULL);
         }
         cChrParam *params = cChrParam::GetInstance();
         character->mStats.GetBase(&stats);

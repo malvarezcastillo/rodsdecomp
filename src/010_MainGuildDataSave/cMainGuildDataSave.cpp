@@ -391,7 +391,7 @@ u8 cMainGuildDataSave::vfunc_5C(MenuTouch *touch, u8 result) {
                             data_020ddbd8->PlaySound(1);
                         }
                     }
-                    Inventory::GetInstance()->func_02094860(0, NULL);
+                    Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 }
                 break;
         }

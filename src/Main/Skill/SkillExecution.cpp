@@ -188,7 +188,7 @@ void SkillExecution::Execute() {
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     level            = data->GetLevel(mLevel);
     delay            = level->mDelay;
-    if (cTaskManager::GetInstance()->mUnk_FA) {
+    if (cTaskManager::GetInstance()->mHalfFrameRate) {
         delay /= 2;
     }
     u16 local = 0;

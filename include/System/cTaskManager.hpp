@@ -10,14 +10,14 @@ public:
     /* 0D0 */ cTaskBase *mNextTask;
     /* 0D4 */ s32 mUnk_D4;
     /* 0D8 */ s32 mUnk_D8;
-    /* 0DC */ s32 mUnk_DC;
-    /* 0E0 */ s32 mUnk_E0;
+    /* 0DC */ s32 mResetLocks;
+    /* 0E0 */ s32 mSleepLocks;
     /* 0E4 */ bool mLcdOff;
     /* 0E8 */ u32 mUnk_E8;
     /* 0EC */ cThreadQueue mQueue;
     /* 0F8 */ bool mWaiting;
     /* 0F9 */ bool mResetTicks;
-    /* 0FA */ bool mUnk_FA;
+    /* 0FA */ bool mHalfFrameRate;
     /* 0FC */ u32 mFrameCount;
     /* 100 */ u32 mSampleCount;
     /* 104 */ fx32 mSamples[2];
@@ -36,7 +36,7 @@ public:
     void WaitVBlank();
     void SwapBuffersAndWaitVBlank();
     void Update();
-    void func_0207b760();
+    void Draw();
     void CheckReset();
     virtual void Run();
     static void InitIrq();

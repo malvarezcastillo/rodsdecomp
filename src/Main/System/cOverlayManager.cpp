@@ -33,7 +33,7 @@ cOverlayManager *cOverlayManager::GetInstance() {
     return sInstance;
 }
 
-void cOverlayManager::func_020a2c10() {}
+void cOverlayManager::Init() {}
 
 void cOverlayManager::Load(u32 id) {
     s32 slot = this->GetSlot(id);

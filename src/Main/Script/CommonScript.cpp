@@ -475,7 +475,7 @@ int Lua_GuildPartyIn(lua_State *state) {
             const s32 *growthIndices       = cChrParam::GetInstance()->mGrowthIndices;
             s32 growth                     = growthIndices[index];
             Inventory::GetInstance()->CopyEquipment(id, i);
-            Inventory::GetInstance()->func_02094860(i, NULL);
+            Inventory::GetInstance()->UpdateBonuses(i, NULL);
             StatModifiers mods;
             ItemType left, right;
             memset(&mods, 0, sizeof(mods));
@@ -496,7 +496,7 @@ int Lua_GuildPartyIn(lua_State *state) {
             unit->SetAbilities(skills);
             strcpy(unit->mName, gCharacterNames[id + 26 * data_020ddb30->mLanguage]);
             unit->mFlags |= 4;
-            Inventory::GetInstance()->func_020947bc(i);
+            Inventory::GetInstance()->RemoveBonuses(i);
             id = i;
             break;
         }

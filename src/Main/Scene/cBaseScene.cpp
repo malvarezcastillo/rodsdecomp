@@ -17,7 +17,7 @@ void cBaseScene::SetGraphicsPower() {
     GX_SetPower(GX_POWER_ALL);
 }
 
-void cBaseScene::vfunc_40() {
+void cBaseScene::SelectDisplay() {
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
 }
 
@@ -40,19 +40,19 @@ void cBaseScene::InitGraphics() {
     this->vfunc_48();
 }
 
-void cBaseScene::vfunc_50() {}
-void cBaseScene::vfunc_54() {}
+void cBaseScene::InitScene() {}
+void cBaseScene::LoadData() {}
 
-int cBaseScene::vfunc_10() {
+int cBaseScene::Init() {
     this->MakeCurrent();
     this->InitGraphics();
-    this->vfunc_50();
-    this->vfunc_54();
+    this->InitScene();
+    this->LoadData();
     FadeManager::GetInstance()->FadeIn(true, true, 8);
     return 0;
 }
 
-int cBaseScene::vfunc_1C() {
+int cBaseScene::Exit() {
     FadeManager::GetInstance()->FadeOut(true, true, false, 8);
     return 0;
 }

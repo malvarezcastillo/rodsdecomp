@@ -497,7 +497,7 @@ void FieldController::ReceivePackets() {
                 if (characters->GetCharacter(peer)) {
                     if (characters->GetCharacter(peer)) {
                         Inventory *inventory = Inventory::GetInstance();
-                        inventory->func_020947bc(characters->GetCharacter(peer)->GetAppearance().mUnitId);
+                        inventory->RemoveBonuses(characters->GetCharacter(peer)->GetAppearance().mUnitId);
                     }
                     characters->DeleteCharacter(peer);
                     game->mPartyIds[(u8) peer] = -1;

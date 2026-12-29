@@ -960,10 +960,10 @@ void cCharacterManager::GetWeaponElements(int *right, int *left, u8 slot) {
     }
     if (equipped) {
         Equipment main = *Inventory::GetInstance()->GetEquippedData(unit, SLOT_RIGHT_HAND);
-        *right         = main.mType ? cItemDatabase::GetInstance()->GetItem((ItemType) main.mType, main.mId)->vfunc_50() : 0;
+        *right         = main.mType ? cItemDatabase::GetInstance()->GetItem((ItemType) main.mType, main.mId)->GetElement() : 0;
         Equipment sub  = *Inventory::GetInstance()->GetEquippedData(unit, SLOT_LEFT_HAND);
         if (sub.mType && sub.mType >= ITEM_KNIFE && sub.mType <= ITEM_ARROW) {
-            *left = cItemDatabase::GetInstance()->GetItem((ItemType) sub.mType, sub.mId)->vfunc_50();
+            *left = cItemDatabase::GetInstance()->GetItem((ItemType) sub.mType, sub.mId)->GetElement();
         }
         if (sub.mType == ITEM_ARROW) {
             if (*right != 6) {
@@ -2437,7 +2437,7 @@ void cCharacterManager::AddPartyMember(s32 characterId, u8 slot, bool initialize
         appearance.mHeadgear = gJobData.GetHeadgear(headId);
     }
     cAction *character = static_cast<cAction *>(ReplaceCharacter(appearance, slot, 5, initialize));
-    Inventory::GetInstance()->func_02094860(characterId, NULL);
+    Inventory::GetInstance()->UpdateBonuses(characterId, NULL);
     UnitStats base        = unit->GetStats();
     StatModifiers bonuses = unit->mBonuses;
     StatModifiers rates;
@@ -2565,7 +2565,7 @@ void cCharacterManager::CreateNetworkParty(s32 connected) {
             gJobData.SetWeaponAppearance(appearance.mJob, left, leftId, right, &appearance);
 
             cCharacter *character = ReplaceCharacter(appearance, i, 5, true);
-            Inventory::GetInstance()->func_02094860(i + CharacterAppearance::NETWORK_UNIT_BASE, NULL);
+            Inventory::GetInstance()->UpdateBonuses(i + CharacterAppearance::NETWORK_UNIT_BASE, NULL);
             UnitStats base        = unit.GetStats();
             StatModifiers bonuses = unit.mBonuses;
             StatModifiers rates;
@@ -2625,7 +2625,7 @@ void cCharacterManager::RemovePartyMember(u8 slot) {
     GetGameData()->SavePosition(slot);
     if (GetCharacter(slot)) {
         int unit = GetCharacter(slot)->GetAppearance().mUnitId;
-        Inventory::GetInstance()->func_020947bc(unit);
+        Inventory::GetInstance()->RemoveBonuses(unit);
     }
     SaveUnit(slot);
     DeleteCharacter(slot);

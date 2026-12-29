@@ -126,7 +126,7 @@ void MenuMotion::Update(fx32) {
             this->ClearSlot(i);
             continue;
         }
-        s16 steps = cTaskManager::GetInstance()->mUnk_FA ? 2 : 1;
+        s16 steps = cTaskManager::GetInstance()->mHalfFrameRate ? 2 : 1;
         motion->x += steps * motion->stepX;
         motion->y += steps * motion->stepY;
         if ((motion->targetX != 1024 || motion->targetY != 1024) && this->CheckTargets(i)) {

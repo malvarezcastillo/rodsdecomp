@@ -1116,7 +1116,7 @@ void cMainEquipSelect::RefreshCharacter(bool party, bool skipStats) {
 
     if (!skipStats) {
         s32 unit = character->GetAppearance().mUnitId;
-        Inventory::GetInstance()->func_02094860(unit, NULL);
+        Inventory::GetInstance()->UpdateBonuses(unit, NULL);
         MenuManager::GetInstance()->RecalculateStats(party);
         character->mStats.mConditions.RefreshStats();
     }

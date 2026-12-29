@@ -125,7 +125,7 @@ void cMainGuildConfirm::vfunc_08() {
             }
             MenuManager *menu = MenuManager::GetInstance();
             Inventory *inv    = Inventory::GetInstance();
-            inv->func_02094860(menu->GetCharacterSlot(), NULL);
+            inv->UpdateBonuses(menu->GetCharacterSlot(), NULL);
             cChrParam::GetInstance()->SetJobBonuses(&mods, job, stats.mJobLevel);
             menu              = MenuManager::GetInstance();
             cChrParam *params = cChrParam::GetInstance();
@@ -500,7 +500,7 @@ u8 cMainGuildConfirm::vfunc_5C(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                                 MenuManager::GetInstance()->func_0206170c(27);
                             }
-                            Inventory::GetInstance()->func_02094860(0, NULL);
+                            Inventory::GetInstance()->UpdateBonuses(0, NULL);
                             break;
                     }
                     data_020ddbd8->PlaySound(1);

@@ -3639,7 +3639,7 @@ void cMainHave::Equip() {
             break;
         }
     }
-    Inventory::GetInstance()->func_02094860(unit, NULL);
+    Inventory::GetInstance()->UpdateBonuses(unit, NULL);
     menu->RecalculateStats(true);
     character->mStats.mConditions.RefreshStats();
     menu->func_02061f24(true);

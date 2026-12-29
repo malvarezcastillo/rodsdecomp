@@ -65,7 +65,7 @@ public:
     virtual s32 GetMaxQuantity() {
         return 99;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -80,22 +80,22 @@ public:
     virtual s32 vfunc_2C() {
         return 0;
     }
-    virtual s8 vfunc_30() {
+    virtual s8 GetStr() {
         return 0;
     }
-    virtual s8 vfunc_34() {
+    virtual s8 GetAgi() {
         return 0;
     }
-    virtual s8 vfunc_38() {
+    virtual s8 GetVit() {
         return 0;
     }
-    virtual s8 vfunc_3C() {
+    virtual s8 GetInt() {
         return 0;
     }
-    virtual s8 vfunc_40() {
+    virtual s8 GetDex() {
         return 0;
     }
-    virtual s8 vfunc_44() {
+    virtual s8 GetLuk() {
         return 0;
     }
     virtual u8 GetCardSlots() {
@@ -104,13 +104,13 @@ public:
     virtual u32 GetJobMask() {
         return 0;
     }
-    virtual u8 vfunc_50() {
+    virtual u8 GetElement() {
         return 0;
     }
-    virtual u8 vfunc_54() {
+    virtual u8 GetGrade() {
         return 0;
     }
-    virtual u32 vfunc_58() {
+    virtual u32 GetBonusId() {
         return 0;
     }
     virtual u16 GetCardSlotType() {
@@ -134,7 +134,7 @@ public:
 
 class cConsumptionItem : public cItemBase {
 public:
-    /* 0C */ s32 mUnk_0C;
+    /* 0C */ s32 mConsumptionType;
     /* 10 */
 
     virtual ItemType GetType() {
@@ -151,15 +151,15 @@ public:
 
 class cCardItem : public cItemBase {
 public:
-    /* 0C */ u16 mUnk_0C;
+    /* 0C */ u16 mBonusId;
     /* 0E */ u16 mCardSlotType;
     /* 10 */
 
     virtual ItemType GetType() {
         return ITEM_CARD;
     }
-    virtual u32 vfunc_58() {
-        return mUnk_0C;
+    virtual u32 GetBonusId() {
+        return mBonusId;
     }
     virtual u16 GetCardSlotType() {
         return mCardSlotType;
@@ -181,38 +181,38 @@ public:
     /* 0C */ u32 mJobMask;
     /* 10 */ s16 mAttack;
     /* 12 */ u8 mUnk_12;
-    /* 13 */ s8 mUnk_13;
-    /* 14 */ s8 mUnk_14;
-    /* 15 */ s8 mUnk_15;
-    /* 16 */ s8 mUnk_16;
-    /* 17 */ s8 mUnk_17;
-    /* 18 */ s8 mUnk_18;
+    /* 13 */ s8 mStr;
+    /* 14 */ s8 mAgi;
+    /* 15 */ s8 mVit;
+    /* 16 */ s8 mInt;
+    /* 17 */ s8 mDex;
+    /* 18 */ s8 mLuk;
     /* 19 */ u8 mCardSlots;
-    /* 1A */ u8 mUnk_1A;
-    /* 1B */ u8 mUnk_1B;
-    /* 1C */ u32 mUnk_1C;
+    /* 1A */ u8 mElement;
+    /* 1B */ u8 mGrade;
+    /* 1C */ u32 mBonusId;
     /* 20 */
 
     virtual s16 GetAttack() {
         return mAttack;
     }
-    virtual s8 vfunc_30() {
-        return mUnk_13;
+    virtual s8 GetStr() {
+        return mStr;
     }
-    virtual s8 vfunc_34() {
-        return mUnk_14;
+    virtual s8 GetAgi() {
+        return mAgi;
     }
-    virtual s8 vfunc_38() {
-        return mUnk_15;
+    virtual s8 GetVit() {
+        return mVit;
     }
-    virtual s8 vfunc_3C() {
-        return mUnk_16;
+    virtual s8 GetInt() {
+        return mInt;
     }
-    virtual s8 vfunc_40() {
-        return mUnk_17;
+    virtual s8 GetDex() {
+        return mDex;
     }
-    virtual s8 vfunc_44() {
-        return mUnk_18;
+    virtual s8 GetLuk() {
+        return mLuk;
     }
     virtual u8 GetCardSlots() {
         return mCardSlots;
@@ -220,14 +220,14 @@ public:
     virtual u32 GetJobMask() {
         return mJobMask;
     }
-    virtual u8 vfunc_50() {
-        return mUnk_1A;
+    virtual u8 GetElement() {
+        return mElement;
     }
-    virtual u8 vfunc_54() {
-        return mUnk_1B;
+    virtual u8 GetGrade() {
+        return mGrade;
     }
-    virtual u32 vfunc_58() {
-        return mUnk_1C;
+    virtual u32 GetBonusId() {
+        return mBonusId;
     }
 };
 
@@ -236,7 +236,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_KNIFE;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -249,7 +249,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_1H_SWORD;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -262,7 +262,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_2H_SWORD;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -275,7 +275,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_1H_SPEAR;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 1;
     }
     virtual EquipKind GetEquipSlot() {
@@ -288,7 +288,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_2H_SPEAR;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 1;
     }
     virtual EquipKind GetEquipSlot() {
@@ -301,7 +301,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_1H_AX;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -314,7 +314,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_2H_AX;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -327,7 +327,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_CLUB;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 2;
     }
     virtual EquipKind GetEquipSlot() {
@@ -340,7 +340,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_ROD;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 2;
     }
     virtual EquipKind GetEquipSlot() {
@@ -353,7 +353,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_BOW;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 1;
     }
     virtual EquipKind GetEquipSlot() {
@@ -366,7 +366,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_KATAR;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 0;
     }
     virtual EquipKind GetEquipSlot() {
@@ -379,7 +379,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_BOOK;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 2;
     }
     virtual EquipKind GetEquipSlot() {
@@ -390,9 +390,9 @@ public:
 class cArrowItem : public cItemBase {
 public:
     /* 0C */ s16 mAttack;
-    /* 0E */ u8 mUnk_0E;
+    /* 0E */ u8 mElement;
     /* 0F */ u8 mUnk_0F;
-    /* 10 */ u32 mUnk_10;
+    /* 10 */ u32 mBonusId;
     /* 14 */
 
     cArrowItem() :
@@ -401,7 +401,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_ARROW;
     }
-    virtual s32 vfunc_1C() {
+    virtual s32 GetPhysicalType() {
         return 1;
     }
     virtual EquipKind GetEquipSlot() {
@@ -410,11 +410,11 @@ public:
     virtual s16 GetAttack() {
         return mAttack;
     }
-    virtual u8 vfunc_50() {
-        return mUnk_0E;
+    virtual u8 GetElement() {
+        return mElement;
     }
-    virtual u32 vfunc_58() {
-        return mUnk_10;
+    virtual u32 GetBonusId() {
+        return mBonusId;
     }
 };
 
@@ -422,35 +422,35 @@ class cProtectorItem : public cItemBase {
 public:
     /* 0C */ u32 mJobMask;
     /* 10 */ s16 mDefense;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s8 mUnk_14;
-    /* 15 */ s8 mUnk_15;
-    /* 16 */ s8 mUnk_16;
-    /* 17 */ s8 mUnk_17;
-    /* 18 */ s8 mUnk_18;
-    /* 19 */ s8 mUnk_19;
+    /* 12 */ s16 mMagicDefense;
+    /* 14 */ s8 mStr;
+    /* 15 */ s8 mAgi;
+    /* 16 */ s8 mVit;
+    /* 17 */ s8 mInt;
+    /* 18 */ s8 mDex;
+    /* 19 */ s8 mLuk;
     /* 1A */ u8 mCardSlots;
-    /* 1B */ u8 mUnk_1B;
-    /* 1C */ u32 mUnk_1C;
+    /* 1B */ u8 mGrade;
+    /* 1C */ u32 mBonusId;
     /* 20 */
 
-    virtual s8 vfunc_30() {
-        return mUnk_14;
+    virtual s8 GetStr() {
+        return mStr;
     }
-    virtual s8 vfunc_34() {
-        return mUnk_15;
+    virtual s8 GetAgi() {
+        return mAgi;
     }
-    virtual s8 vfunc_38() {
-        return mUnk_16;
+    virtual s8 GetVit() {
+        return mVit;
     }
-    virtual s8 vfunc_3C() {
-        return mUnk_17;
+    virtual s8 GetInt() {
+        return mInt;
     }
-    virtual s8 vfunc_40() {
-        return mUnk_18;
+    virtual s8 GetDex() {
+        return mDex;
     }
-    virtual s8 vfunc_44() {
-        return mUnk_19;
+    virtual s8 GetLuk() {
+        return mLuk;
     }
     virtual u8 GetCardSlots() {
         return mCardSlots;
@@ -458,11 +458,11 @@ public:
     virtual u32 GetJobMask() {
         return mJobMask;
     }
-    virtual u8 vfunc_54() {
-        return mUnk_1B;
+    virtual u8 GetGrade() {
+        return mGrade;
     }
-    virtual u32 vfunc_58() {
-        return mUnk_1C;
+    virtual u32 GetBonusId() {
+        return mBonusId;
     }
 };
 

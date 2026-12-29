@@ -1672,7 +1672,7 @@ void cMainCard::InsertCard() {
             slot = 1;
         }
         Inventory::GetInstance()->InsertEquippedCard(unit, slot, index);
-        Inventory::GetInstance()->func_02094860(unit, NULL);
+        Inventory::GetInstance()->UpdateBonuses(unit, NULL);
         UnitStats base;
         StatModifiers bonuses, rates;
         character->mStats.GetBase(&base);

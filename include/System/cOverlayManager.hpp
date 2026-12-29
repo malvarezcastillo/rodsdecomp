@@ -18,7 +18,7 @@ public:
 
     static cOverlayManager *GetInstance();
 
-    void func_020a2c10();
+    void Init();
     void Load(u32 id);
     void Unload(s32 slot);
     s32 GetSlot(u32 id);

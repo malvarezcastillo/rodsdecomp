@@ -83,7 +83,7 @@ void SkillTarget::Reset() {
 
 s32 SkillTarget::Update() {
     s32 result  = 7;
-    u16 elapsed = cTaskManager::GetInstance()->mUnk_FA ? 2 : 1;
+    u16 elapsed = cTaskManager::GetInstance()->mHalfFrameRate ? 2 : 1;
     switch (mType) {
         case 0:
             mSkill->mTarget = mSkill->mCaster;

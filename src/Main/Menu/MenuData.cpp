@@ -426,7 +426,7 @@ void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, St
         }
     }
     Inventory *inventory = (Inventory *) save->mInventory;
-    inventory->func_02094860(0, NULL);
+    inventory->UpdateBonuses(0, NULL);
     cChrParam::GetInstance()->SetJobBonuses(&bonuses, job, base.mJobLevel);
     cChrParam::GetInstance()->AddSkillBonuses(job, &bonuses, &abilities);
     this->AddSavedEquipmentBonuses(save, &bonuses);
@@ -493,7 +493,7 @@ void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *
         if (type >= ITEM_KNIFE && type <= ITEM_ARROW) {
             cWeaponItem *weapon = static_cast<cWeaponItem *>(cItemDatabase::GetInstance()->GetItem(type, id));
             s32 attack          = weapon->GetAttack();
-            s32 level           = weapon->vfunc_54();
+            s32 level           = weapon->GetGrade();
             if (dual) {
                 if (slot == SLOT_RIGHT_HAND) {
                     attack = attack * rightRate / 100;
@@ -509,15 +509,15 @@ void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *
             cProtectorItem *item = static_cast<cProtectorItem *>(cItemDatabase::GetInstance()->GetItem(type, id));
             modifiers->mDefense += item->mDefense;
             modifiers->mDefense += refine;
-            modifiers->mMagicDefense += item->mUnk_12;
+            modifiers->mMagicDefense += item->mMagicDefense;
         }
         if (type >= ITEM_KNIFE && type <= ITEM_ACCESSORY) {
-            modifiers->mStr += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_30();
-            modifiers->mInt += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_3C();
-            modifiers->mVit += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_38();
-            modifiers->mAgi += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_34();
-            modifiers->mDex += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_40();
-            modifiers->mLuk += cItemDatabase::GetInstance()->GetItem(type, id)->vfunc_44();
+            modifiers->mStr += cItemDatabase::GetInstance()->GetItem(type, id)->GetStr();
+            modifiers->mInt += cItemDatabase::GetInstance()->GetItem(type, id)->GetInt();
+            modifiers->mVit += cItemDatabase::GetInstance()->GetItem(type, id)->GetVit();
+            modifiers->mAgi += cItemDatabase::GetInstance()->GetItem(type, id)->GetAgi();
+            modifiers->mDex += cItemDatabase::GetInstance()->GetItem(type, id)->GetDex();
+            modifiers->mLuk += cItemDatabase::GetInstance()->GetItem(type, id)->GetLuk();
         }
     }
     modifiers->mStr += inventory->GetEquipmentBonus(0, 70, false);
