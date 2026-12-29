@@ -215,6 +215,9 @@ namespace MultiMenu {
             s32 y = MenuManager::GetInstance()->GetButtonState(first + 1) ? 151 : 150;
             menu.DrawMessage(menu.mText, 32, 0, &menu.mMessage, false, 150 + offset, y, 0, 0);
         }
+        u8 rightSequence;
+        u16 rightTile;
+        u8 rightPalette;
         {
             u16 tile;
             u8 palette;
@@ -226,13 +229,12 @@ namespace MultiMenu {
                                                                sequence, 0);
         }
         {
-            u8 sequence = MenuManager::GetInstance()->GetButtonState(first + 1) ? 18 : 17;
-            u16 tile;
-            u8 palette = menu.mObjPalette.mFirstPalette;
-            tile       = menu.mObjChars.mTileOffset;
-            s32 y      = MenuManager::GetInstance()->GetButtonState(first + 1) ? 145 : 144;
-            MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 144, y, tile, palette, 2,
-                                                               sequence, 0);
+            rightSequence = MenuManager::GetInstance()->GetButtonState(first + 1) ? 18 : 17;
+            rightPalette  = menu.mObjPalette.mFirstPalette;
+            rightTile     = menu.mObjChars.mTileOffset;
+            s32 y         = MenuManager::GetInstance()->GetButtonState(first + 1) ? 145 : 144;
+            MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 144, y, rightTile,
+                                                               rightPalette, 2, rightSequence, 0);
         }
     }
 } // namespace MultiMenu

@@ -796,7 +796,7 @@ namespace MultiMenu {
                 this->DrawMessage(mText, 32, 0, &names->mMenuMessage, false, left, top, 0, 0);
                 s32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
                 if (slots) {
-                    u16 sequence = data_020c4cc0[slots - 1][0];
+                    s32 sequence = data_020c4cc0[slots - 1][0];
                     u8 palette   = mObjPalette.mFirstPalette;
                     u16 tile     = mObjChars.mTileOffset;
                     MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, left + 142, top - 3, tile,
@@ -854,13 +854,16 @@ namespace MultiMenu {
         }
 
         {
-            u8 sequence = (u8) (mItems[mIndex].mState - LotinItem::ROLL_ONES) <= LotinItem::PASSING - LotinItem::ROLL_ONES ||
-                                  mAllDecided || done
+            u8 palette;
+            u16 tile;
+            u8 state    = mItems[mIndex].mState;
+            u8 sequence = state == LotinItem::ROLL_ONES || state == LotinItem::ROLL_TENS ||
+                                  state == LotinItem::ROLL_HUNDREDS || state == LotinItem::PASSING || mAllDecided || done
                               ? 145
                           : MenuManager::GetInstance()->GetButtonState(4) ? 92
                                                                           : 91;
-            u8 palette  = mObjPalette.mFirstPalette;
-            u16 tile    = mObjChars.mTileOffset;
+            palette     = mObjPalette.mFirstPalette;
+            tile        = mObjChars.mTileOffset;
             s32 y       = MenuManager::GetInstance()->GetButtonState(4) ? 169 : 168;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 80, y, tile, palette, 2, sequence, 0);
         }
@@ -888,8 +891,8 @@ namespace MultiMenu {
         }
 
         {
-            u8 x       = sButtons[mIndex % 2 + 8].left;
-            u8 y       = sButtons[mIndex % 2 + 8].top;
+            u16 x      = sButtons[mIndex % 2 + 8].left;
+            u16 y      = sButtons[mIndex % 2 + 8].top;
             u8 palette = mObjPalette.mFirstPalette;
             u16 tile   = mObjChars.mTileOffset;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, x, y, tile, palette, 0x402, 138, 0);
@@ -1041,7 +1044,7 @@ namespace MultiMenu {
                 this->SendCountdown(300);
             }
         } else if (mReceived == 0) {
-            u32 packet = Network::GetInstance()->FindPacket(0, 12, NULL);
+            s32 packet = Network::GetInstance()->FindPacket(0, 12, NULL);
             if (packet) {
                 mCount     = Network::GetInstance()->ReadLotinCount(packet);
                 mPageCount = (mCount - 1) / 2 + 1;
@@ -1055,7 +1058,7 @@ namespace MultiMenu {
                 mReceived            = 1;
             }
         } else if (mReceived == 1) {
-            u32 packet = Network::GetInstance()->FindPacket(0, 12, NULL);
+            s32 packet = Network::GetInstance()->FindPacket(0, 12, NULL);
             if (packet) {
                 same      = true;
                 u16 count = Network::GetInstance()->ReadLotinCount(packet);
@@ -1103,7 +1106,7 @@ namespace MultiMenu {
     }
 
     void cMultiLotin::ExchangeRolls() {
-        u32 receivedIndex;
+        u16 receivedIndex;
         if (MenuManager::GetInstance()->mUnk_EF8 == 0) {
             switch (mPage) {
                 case 0:
