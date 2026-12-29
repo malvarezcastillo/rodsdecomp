@@ -232,6 +232,13 @@ libs/NitroDWC/libraries/util/src/icon.c:
     .rodata     start:0x021c9090 end:0x021c909c
     .bss        start:0x021d2538 end:0x021d253c
 
+libs/NitroDWC/libraries/util/src/keyboard.c:
+    complete
+    .text       start:0x021805f0 end:0x0218229c
+    .rodata     start:0x021c909c end:0x021c9360
+    .data       start:0x021cb8ac end:0x021cba90
+    .bss        start:0x021d253c end:0x021d2540
+
 libs/NitroDWC/libraries/util/src/keyboard10.c:
     complete
     .text       start:0x0218229c end:0x021837f0
