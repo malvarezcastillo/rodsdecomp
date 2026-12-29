@@ -135,8 +135,8 @@ cAction::~cAction() {
 static inline void SendChoice(cAction *unit, bool timed) {
     u8 id            = unit->mId;
     Network *network = Network::GetInstance();
-    network->func_0207de70(id, unit->mChosenAction, unit->mChosenTarget, unit->mChosenSkill, unit->mChosenLevel,
-                           timed ? unit->mChoiceDuration : 0);
+    network->SendCommand(id, unit->mChosenAction, unit->mChosenTarget, unit->mChosenSkill, unit->mChosenLevel,
+                         timed ? unit->mChoiceDuration : 0);
     unit->mActionPending = 1;
     unit->mActionTimer   = FX32_CONST(10);
 }
@@ -266,11 +266,11 @@ void cAction::vfunc_8C(fx32 elapsed) {
                         if (mThink == 6) {
                             u8 id            = mId;
                             Network *network = Network::GetInstance();
-                            network->func_0207de70(id, mChosenAction, mOrderedTarget, mChosenSkill, mChosenLevel, 0);
+                            network->SendCommand(id, mChosenAction, mOrderedTarget, mChosenSkill, mChosenLevel, 0);
                         } else {
                             u8 id            = mId;
                             Network *network = Network::GetInstance();
-                            network->func_0207de70(id, mChosenAction, mChosenTarget, mChosenSkill, mChosenLevel, 0);
+                            network->SendCommand(id, mChosenAction, mChosenTarget, mChosenSkill, mChosenLevel, 0);
                         }
                         mActionPending = 1;
                         mActionTimer   = FX32_CONST(10);
@@ -1710,7 +1710,7 @@ bool cAction::ChooseIdleAction() {
             f32 frames       = (delay > 0 ? delay * FX32_ONE + 0.5f : delay * FX32_ONE - 0.5f);
             u8 id            = mId;
             Network *network = Network::GetInstance();
-            network->func_0207d454(id, frames);
+            network->SendIdle(id, frames);
             break;
         }
         case 1: {
@@ -1722,7 +1722,7 @@ bool cAction::ChooseIdleAction() {
             f32 frames       = (delay > 0 ? delay * FX32_ONE + 0.5f : delay * FX32_ONE - 0.5f);
             u8 id            = mId;
             Network *network = Network::GetInstance();
-            network->func_0207d5d8(id, angle, frames);
+            network->SendWalk(id, angle, frames);
             if (this->GetAppearance().mUnk_20 == 1 && !mSoundDelay) {
                 s32 job             = this->GetAppearance().mJob;
                 cEnemyData *enemies = cEnemyData::GetInstance();

@@ -57,7 +57,7 @@ LocalWireless::LocalWireless() :
     mCharacter(0xffff),
     mAidBitmap(),
     mReceived(),
-    mUnk_44() {
+    mError() {
     sReceive = NULL;
     sSend    = NULL;
 }
@@ -589,10 +589,10 @@ static void OnStartParent(void *arg) {
                 break;
             case WM_STATECODE_DISCONNECTED:
                 LocalWireless::GetInstance()->UpdateChild(callback->aid, callback->macAddress, callback->ssid, false);
-                LocalWireless::GetInstance()->func_020a462c(2);
+                LocalWireless::GetInstance()->SetError(2);
                 break;
             case WM_STATECODE_DISCONNECTED_FROM_MYSELF:
-                LocalWireless::GetInstance()->func_020a462c(2);
+                LocalWireless::GetInstance()->SetError(2);
                 break;
         }
     }
@@ -700,20 +700,20 @@ static void OnConnect(void *arg) {
                     LocalWireless::GetInstance()->AdvanceState(28);
                     LocalWireless::GetInstance()->ClearAllPending();
                 }
-                LocalWireless::GetInstance()->func_020a462c(2);
+                LocalWireless::GetInstance()->SetError(2);
                 break;
             case WM_STATECODE_DISCONNECTED_FROM_MYSELF:
-                LocalWireless::GetInstance()->func_020a462c(2);
+                LocalWireless::GetInstance()->SetError(2);
                 break;
         }
     } else if (callback->errcode == WM_ERRCODE_FAILED) {
-        LocalWireless::GetInstance()->func_020a403c(0);
+        LocalWireless::GetInstance()->Stop(0);
         LocalWireless::GetInstance()->ClearPending(LocalWireless::ConnectRequest);
         LocalWireless::GetInstance()->UpdateParentList(false, false);
         LocalWireless::GetInstance()->SetConnected(0, false);
     } else if (callback->errcode == WM_ERRCODE_OVER_MAX_ENTRY) {
-        LocalWireless::GetInstance()->func_020a462c(1);
-        LocalWireless::GetInstance()->func_020a403c(0);
+        LocalWireless::GetInstance()->SetError(1);
+        LocalWireless::GetInstance()->Stop(0);
         LocalWireless::GetInstance()->ClearPending(LocalWireless::ConnectRequest);
         LocalWireless::GetInstance()->UpdateParentList(false, false);
         LocalWireless::GetInstance()->SetConnected(0, false);

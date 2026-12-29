@@ -771,7 +771,7 @@ void cMainEffect::DrawControls() {
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 238, -5, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 0,
                                      sequence, 0);
     }
-    if (!game->mUnk_14) {
+    if (!game->mMultiplayerMode) {
         if (menu->IsButtonEnabled(12) || menu->IsButtonEnabled(13)) {
             u16 sequence = game->mFlags->Test(81) ? 40 : 19;
             menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 128, 96, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 1,
@@ -789,7 +789,7 @@ void cMainEffect::DrawControls() {
                                          sequence, 0);
         }
     }
-    if (!game->mUnk_14 && mUnk_26) {
+    if (!game->mMultiplayerMode && mUnk_26) {
         for (s32 i = 0; i < 4; i++) {
             u16 sequence = menu->GetButtonState(i + 14) ? 21 : 20;
             menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 0, 24 + i * 16, mObjChars.mTileOffset,
@@ -1027,7 +1027,7 @@ void cMainEffect::DrawShortcutInfo() {
 void cMainEffect::DrawFaces() {
     s32 i;
     MenuManager *menu = MenuManager::GetInstance();
-    if (data_020ddb30->mUnk_14 || menu->mTownIcons || data_020ddb30->mFlags->Test(81)) {
+    if (data_020ddb30->mMultiplayerMode || menu->mTownIcons || data_020ddb30->mFlags->Test(81)) {
         return;
     }
     if (MenuManager::GetInstance()->IsButtonEnabled(38)) {
@@ -1472,7 +1472,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
             data_020ddbd8->PlaySound(0);
         }
     }
-    if (!data_020ddb30->mUnk_14) {
+    if (!data_020ddb30->mMultiplayerMode) {
         if (this->TouchButton(touch, 12, &result, true)) {
             this->HideFaces();
             data_020ddbd8->PlaySound(0);

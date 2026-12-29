@@ -651,12 +651,12 @@ namespace MultiMenu {
                 break;
             case 7:
                 MenuManager::GetInstance()->mFieldTextId = 13;
-                if (game->mUnk_14 == 1) {
+                if (game->mMultiplayerMode == 1) {
                     Multiplayer::GetInstance()->mMode = 0;
-                    Multiplayer::GetInstance()->func_02080c60(0);
+                    Multiplayer::GetInstance()->StopLocal(0);
                     Rewards::OpenSave(47);
-                } else if (game->mUnk_14 == 2) {
-                    Multiplayer::GetInstance()->func_02080d78();
+                } else if (game->mMultiplayerMode == 2) {
+                    Multiplayer::GetInstance()->DisconnectWifi();
                     MenuManager::GetInstance()->mFieldTextId = 18;
                     MenuManager::GetInstance()->func_02061914(56, 7);
                 }
@@ -670,7 +670,7 @@ namespace MultiMenu {
                 mBackground                              = 0;
                 break;
             case 10:
-                if (game->mUnk_14 == 1) {
+                if (game->mMultiplayerMode == 1) {
                     ChangeMainMenu(45);
                 } else if (IsWifi()) {
                     ChangeMainMenu(56);
@@ -997,13 +997,13 @@ namespace MultiMenu {
         OSTick now       = this->Elapsed();
         OSTick elapsed   = now - mWaitStart;
         Network *network = Network::GetInstance();
-        network->func_020a1cfc(0, time - OS_TicksToMilliSeconds(elapsed));
+        network->SendCountdown(0, time - OS_TicksToMilliSeconds(elapsed));
     }
 
     inline void cMultiLotin::ReadCountdown() {
         u32 packet = Network::GetInstance()->FindPacket(0, 16, NULL);
         if (packet) {
-            mWait      = Network::GetInstance()->func_020a1d48(packet);
+            mWait      = Network::GetInstance()->ReadCountdown(packet);
             mWaitStart = this->Elapsed();
         }
     }
@@ -1017,7 +1017,7 @@ namespace MultiMenu {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReady & (1 << i))) {
                     u32 packet = Network::GetInstance()->FindPacket(i, Packet, NULL);
                     if (packet && (Packet == 14 ? Network::GetInstance()->ReadLotinRollsReady(packet)
-                                                : Network::GetInstance()->func_020a1cc4(packet))) {
+                                                : Network::GetInstance()->ReadVoteReady(packet))) {
                         mReady |= 1 << i;
                     }
                 }
@@ -1165,7 +1165,7 @@ namespace MultiMenu {
             }
         }
 
-        if (!Network::GetInstance()->func_0207cef4()) {
+        if (!Network::GetInstance()->WasSent()) {
             // The original leaves index unset when the sole item is still pending.
             // All ten LotinInfo tables yield eight items after the ItemGetNum cap.
             u32 index;
@@ -1202,7 +1202,7 @@ namespace MultiMenu {
             if (Multiplayer::GetInstance()->IsConnected(i) && i != mLocalId) {
                 u32 packet = Network::GetInstance()->FindPacket(i, 15, NULL);
                 if (packet) {
-                    mChoices[i] = Network::GetInstance()->func_020a1c8c(packet);
+                    mChoices[i] = Network::GetInstance()->ReadVote(packet);
                     if (!(mReceived & (1 << i))) {
                         mReceived |= 1 << i;
                     }
@@ -1219,7 +1219,7 @@ namespace MultiMenu {
         this->ReceiveVotes();
         if (mChoices[mLocalId] != 2) {
             Network *network = Network::GetInstance();
-            network->func_020a1c40(mLocalId, mChoices[mLocalId], mReceived == mPlayers);
+            network->SendVote(mLocalId, mChoices[mLocalId], mReceived == mPlayers);
         }
         if (mWait < WAITING) {
             this->ResolveVotes();
@@ -1235,7 +1235,7 @@ namespace MultiMenu {
         }
         this->CheckReady<15, 300>();
         this->ReceiveVotes();
-        Network::GetInstance()->func_020a1c40(mLocalId, 0, mReceived == mPlayers);
+        Network::GetInstance()->SendVote(mLocalId, 0, mReceived == mPlayers);
         if (mWait < WAITING && mWait < OS_TicksToMilliSeconds(this->Elapsed() - mWaitStart)) {
             mChoices[mLocalId] = 0;
             this->FinishVote();

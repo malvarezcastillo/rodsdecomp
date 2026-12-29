@@ -362,11 +362,11 @@ void MenuManager::func_020629ec() {
         }
         OSTick now     = OS_GetTick();
         OSTick elapsed = now < mStartTick ? now + mStartTick : now - mStartTick;
-        Network::GetInstance()->func_020a1ac8(0, 300 - OS_TicksToSeconds(elapsed));
+        Network::GetInstance()->SendMenuTimeLeft(0, 300 - OS_TicksToSeconds(elapsed));
     } else if (GetInstance()->mUnk_EF6 == 301) {
         u32 packet = Network::GetInstance()->FindPacket(0, 13, NULL);
         if (packet) {
-            u16 seconds             = Network::GetInstance()->func_020a1b08(packet);
+            u16 seconds             = Network::GetInstance()->ReadMenuTimeLeft(packet);
             GetInstance()->mUnk_EF6 = seconds;
             mStartTick              = OS_GetTick();
         }

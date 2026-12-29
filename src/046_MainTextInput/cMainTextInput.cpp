@@ -212,7 +212,7 @@ namespace TextInput {
                         Network *network   = Network::GetInstance();
                         Multiplayer *multi = Multiplayer::GetInstance();
                         u16 sender         = multi->GetLocalId();
-                        network->func_0207d3b8(sender, multi->GetCounters());
+                        network->SendMessageCounters(sender, multi->GetCounters());
                         data_020ddbbc->func_02077238();
                         break;
                     }
@@ -243,7 +243,7 @@ namespace TextInput {
                     multi->SetMessage(mTextInput);
                     u8 sender        = data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId())->GetId();
                     Network *network = Network::GetInstance();
-                    network->func_0207eba0(sender, true, multi->IncrementCounter(), mTextInput);
+                    network->SendMessage(sender, true, multi->IncrementCounter(), mTextInput);
                     mKeyboard.SetText("\0");
                     break;
                 }

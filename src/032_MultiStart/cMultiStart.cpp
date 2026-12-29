@@ -112,7 +112,7 @@ namespace MultiMenu {
         this->vfunc_10();
         Multiplayer::CreateLocal();
         LocalWireless::GetInstance()->mCharacter = 0xFFFF;
-        Multiplayer::GetInstance()->func_02080458(1);
+        Multiplayer::GetInstance()->ClearBuffers(1);
         u16 id                = Multiplayer::GetLocalPlayerId();
         Multiplayer *receiver = Multiplayer::GetInstance();
         Multiplayer *sender   = Multiplayer::GetInstance();
@@ -122,14 +122,14 @@ namespace MultiMenu {
         this->ResetPlayers();
         mDotTimer = 0;
         mLocalId  = Multiplayer::GetLocalPlayerId();
-        if (Multiplayer::GetInstance()->func_02080cf4() == 1) {
+        if (Multiplayer::GetInstance()->GetLocalError() == 1) {
             Multiplayer::GetInstance()->SetLocalError(0);
             MI_CpuClear8(data_020ddb30->GetUnit(16), sizeof(cUnit));
             MI_CpuClear8(data_020ddb30->GetUnit(17), sizeof(cUnit));
             MI_CpuClear8(data_020ddb30->GetUnit(18), sizeof(cUnit));
             this->SetPage(0);
         } else {
-            if (Multiplayer::GetInstance()->func_02080cf4() == 2) {
+            if (Multiplayer::GetInstance()->GetLocalError() == 2) {
                 Multiplayer::GetInstance()->SetLocalError(0);
             }
             this->SetPage(0);
@@ -184,7 +184,7 @@ namespace MultiMenu {
                         if (Multiplayer::GetInstance()->GetLocal()->IsSharing()) {
                             this->SetPage(3);
                             mLocalId = Multiplayer::GetLocalPlayerId();
-                        } else if (Multiplayer::GetInstance()->GetLocal()->func_020a47c0()) {
+                        } else if (Multiplayer::GetInstance()->GetLocal()->IsStopped()) {
                             this->SetPage(0);
                             this->ResetPlayers();
                         } else {
@@ -243,8 +243,8 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                         data_020ddbbc->SetMode(0);
-                        game->mMode   = 7;
-                        game->mUnk_14 = 0;
+                        game->mMode            = 7;
+                        game->mMultiplayerMode = 0;
                         Multiplayer::DestroyLocal();
                         Network::GetInstance()->Init(true, false, 0, NULL, NULL);
                         game->mFlags->Set(91);
@@ -255,7 +255,7 @@ namespace MultiMenu {
                     case 3:
                         if (mPage < 3) {
                             Multiplayer::GetInstance()->mMode = 0;
-                            Multiplayer::GetInstance()->func_02080c60(0);
+                            Multiplayer::GetInstance()->StopLocal(0);
                             EnableMenuButton(0);
                             this->SetPage(0);
                             this->ResetPlayers();
@@ -606,7 +606,7 @@ namespace MultiMenu {
             if (Multiplayer::GetInstance()->IsConnected(i)) {
                 if (offset) {
                     if (i == 0) {
-                        if (Network::GetInstance()->func_020a1700(offset)) {
+                        if (Network::GetInstance()->ReadStartRequested(offset)) {
                             this->SetPage(APPEARANCE);
                             Multiplayer::GetInstance()->SetLocalEntry(false);
                             u16 id = Multiplayer::GetLocalPlayerId();
@@ -616,7 +616,7 @@ namespace MultiMenu {
                             return;
                         }
                         if (Multiplayer::GetLocalPlayerId() != 0) {
-                            u16 players = Network::GetInstance()->func_020a1738(offset);
+                            u16 players = Network::GetInstance()->ReadAidBitmap(offset);
                             if (players != Multiplayer::GetInstance()->GetAidBitmap()) {
                                 Multiplayer::GetInstance()->GetLocal()->SetAidBitmap(players);
                             }
@@ -627,7 +627,7 @@ namespace MultiMenu {
                         }
                     } else {
                         char name[27];
-                        Network::GetInstance()->func_020a16b0(offset, name);
+                        Network::GetInstance()->ReadPlayerName(offset, name);
                         if (STD_CompareString(data_020ddb30->GetUnit(i + 16)->mName, name)) {
                             this->SetPlayerName(i, name, true);
                         }
@@ -640,7 +640,7 @@ namespace MultiMenu {
         u16 id             = Multiplayer::GetLocalPlayerId();
         Multiplayer *multi = Multiplayer::GetInstance();
         char *name         = data_020ddb30->mLoginName;
-        Network::GetInstance()->func_020a1658(id, name, multi->GetAidBitmap(), mStartRequested);
+        Network::GetInstance()->SendPlayer(id, name, multi->GetAidBitmap(), mStartRequested);
     }
 } // namespace MultiMenu
 

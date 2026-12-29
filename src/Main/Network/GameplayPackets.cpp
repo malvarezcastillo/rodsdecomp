@@ -3,62 +3,62 @@
 
 #pragma thumb on
 
-bool Network::func_0207cefc(u16 sender, s8 id, u16 arg, u32 first, u32 second) {
+bool Network::SendHpSp(u16 sender, s8 dungeonNo, u16 slot, u32 hp, u32 sp) {
     bool result = false;
     if (GetFreeWords() >= 7) {
         WriteWord(0, MakeHeader(sender, 17));
-        WriteWord(1, id);
-        WriteWord(2, arg);
-        WriteBytes(3, &first, sizeof(first));
-        WriteBytes(5, &second, sizeof(second));
+        WriteWord(1, dungeonNo);
+        WriteWord(2, slot);
+        WriteBytes(3, &hp, sizeof(hp));
+        WriteBytes(5, &sp, sizeof(sp));
         CommitPacket(7);
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207cf60(u32 offset, s8 *id, u16 *arg, u32 *first, u32 *second) {
+bool Network::ReadHpSp(u32 offset, s8 *dungeonNo, u16 *slot, u32 *hp, u32 *sp) {
     u16 *data   = mData;
     bool result = false;
-    if (id) {
-        *id = 0;
+    if (dungeonNo) {
+        *dungeonNo = 0;
     }
-    if (arg) {
-        *arg = 0;
+    if (slot) {
+        *slot = 0;
     }
-    if (first) {
-        *first = 0;
+    if (hp) {
+        *hp = 0;
     }
-    if (second) {
-        *second = 0;
+    if (sp) {
+        *sp = 0;
     }
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 17) {
-        if (id) {
-            *id = (data + offset)[1];
+        if (dungeonNo) {
+            *dungeonNo = (data + offset)[1];
         }
-        if (arg) {
-            *arg = (data + offset)[2];
+        if (slot) {
+            *slot = (data + offset)[2];
         }
-        if (first) {
-            MI_CpuCopy8(&data[offset + 3], first, sizeof(*first));
+        if (hp) {
+            MI_CpuCopy8(&data[offset + 3], hp, sizeof(*hp));
         }
-        if (second) {
-            MI_CpuCopy8(&data[offset + 5], second, sizeof(*second));
+        if (sp) {
+            MI_CpuCopy8(&data[offset + 5], sp, sizeof(*sp));
         }
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207d018(u16 sender, s8 id, u16 arg, cVecFx32 position) {
+bool Network::SendPosition(u16 sender, s8 dungeonNo, u16 slot, cVecFx32 position) {
     bool result = false;
     if (GetFreeWords() >= 11) {
         WriteWord(0, MakeHeader(sender, 18));
-        WriteWord(1, id);
-        WriteWord(2, arg);
+        WriteWord(1, dungeonNo);
+        WriteWord(2, slot);
         WriteBytes(3, &position, sizeof(position));
         CommitPacket(11);
         result = true;
@@ -66,14 +66,14 @@ bool Network::func_0207d018(u16 sender, s8 id, u16 arg, cVecFx32 position) {
     return result;
 }
 
-bool Network::func_0207d070(u32 offset, s8 *id, u16 *arg, cVecFx32 *position) {
+bool Network::ReadPosition(u32 offset, s8 *dungeonNo, u16 *slot, cVecFx32 *position) {
     u16 *data   = mData;
     bool result = false;
-    if (id) {
-        *id = 0;
+    if (dungeonNo) {
+        *dungeonNo = 0;
     }
-    if (arg) {
-        *arg = 0;
+    if (slot) {
+        *slot = 0;
     }
     if (position) {
         position->Set(0, 0, 0);
@@ -82,11 +82,11 @@ bool Network::func_0207d070(u32 offset, s8 *id, u16 *arg, cVecFx32 *position) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 18) {
-        if (id) {
-            *id = (data + offset)[1];
+        if (dungeonNo) {
+            *dungeonNo = (data + offset)[1];
         }
-        if (arg) {
-            *arg = (data + offset)[2];
+        if (slot) {
+            *slot = (data + offset)[2];
         }
         if (position) {
             MI_CpuCopy8(&data[offset + 3], position, sizeof(*position));
@@ -96,48 +96,48 @@ bool Network::func_0207d070(u32 offset, s8 *id, u16 *arg, cVecFx32 *position) {
     return result;
 }
 
-bool Network::func_0207d10c(u16 sender, s8 id, u16 arg) {
+bool Network::SendGimmickFlags(u16 sender, s8 dungeonNo, u16 flags) {
     bool result = false;
     if (GetFreeWords() >= 3) {
         WriteWord(0, MakeHeader(sender, 19));
-        WriteWord(1, id);
-        WriteWord(2, arg);
+        WriteWord(1, dungeonNo);
+        WriteWord(2, flags);
         CommitPacket(3);
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207d158(u32 offset, s8 *id, u16 *arg) {
+bool Network::ReadGimmickFlags(u32 offset, s8 *dungeonNo, u16 *flags) {
     u16 *data   = mData;
     bool result = false;
-    if (id) {
-        *id = 0;
+    if (dungeonNo) {
+        *dungeonNo = 0;
     }
-    if (arg) {
-        *arg = 0;
+    if (flags) {
+        *flags = 0;
     }
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 19) {
-        if (id) {
-            *id = (data + offset)[1];
+        if (dungeonNo) {
+            *dungeonNo = (data + offset)[1];
         }
-        if (arg) {
-            *arg = (data + offset)[2];
+        if (flags) {
+            *flags = (data + offset)[2];
         }
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207d1c4(u16 sender, s8 id, u16 arg, u32 value) {
+bool Network::SendGimmickData(u16 sender, s8 dungeonNo, u16 index, u32 value) {
     bool result = false;
     if (GetFreeWords() >= 5) {
         WriteWord(0, MakeHeader(sender, 20));
-        WriteWord(1, id);
-        WriteWord(2, arg);
+        WriteWord(1, dungeonNo);
+        WriteWord(2, index);
         WriteBytes(3, &value, sizeof(value));
         CommitPacket(5);
         result = true;
@@ -145,14 +145,14 @@ bool Network::func_0207d1c4(u16 sender, s8 id, u16 arg, u32 value) {
     return result;
 }
 
-bool Network::func_0207d21c(u32 offset, s8 *id, u16 *arg, u32 *value) {
+bool Network::ReadGimmickData(u32 offset, s8 *dungeonNo, u16 *index, u32 *value) {
     u16 *data   = mData;
     bool result = false;
-    if (id) {
-        *id = 0;
+    if (dungeonNo) {
+        *dungeonNo = 0;
     }
-    if (arg) {
-        *arg = 0;
+    if (index) {
+        *index = 0;
     }
     if (value) {
         *value = 0;
@@ -161,11 +161,11 @@ bool Network::func_0207d21c(u32 offset, s8 *id, u16 *arg, u32 *value) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 20) {
-        if (id) {
-            *id = (data + offset)[1];
+        if (dungeonNo) {
+            *dungeonNo = (data + offset)[1];
         }
-        if (arg) {
-            *arg = (data + offset)[2];
+        if (index) {
+            *index = (data + offset)[2];
         }
         if (value) {
             MI_CpuCopy8(&data[offset + 3], value, sizeof(*value));
@@ -175,14 +175,14 @@ bool Network::func_0207d21c(u32 offset, s8 *id, u16 *arg, u32 *value) {
     return result;
 }
 
-bool Network::func_0207d2b0(u16 sender, s8 id, u16 arg, s8 x, s8 y) {
+bool Network::SendLastMapChange(u16 sender, s8 dungeonNo, u16 mapCount, s8 number, s8 position) {
     bool result = false;
     if (GetFreeWords() >= 4) {
         WriteWord(0, MakeHeader(sender, 21));
-        WriteWord(1, id);
-        WriteWord(2, arg);
-        u16 packed = y;
-        packed |= x << 8;
+        WriteWord(1, dungeonNo);
+        WriteWord(2, mapCount);
+        u16 packed = position;
+        packed |= number << 8;
         WriteWord(3, packed);
         CommitPacket(4);
         result = true;
@@ -190,56 +190,56 @@ bool Network::func_0207d2b0(u16 sender, s8 id, u16 arg, s8 x, s8 y) {
     return result;
 }
 
-bool Network::func_0207d318(u32 offset, s8 *id, u16 *arg, s8 *x, s8 *y) {
+bool Network::ReadLastMapChange(u32 offset, s8 *dungeonNo, u16 *mapCount, s8 *number, s8 *position) {
     u16 *data   = mData;
     bool result = false;
-    if (id) {
-        *id = 0;
+    if (dungeonNo) {
+        *dungeonNo = 0;
     }
-    if (arg) {
-        *arg = 0;
+    if (mapCount) {
+        *mapCount = 0;
     }
-    if (x) {
-        *x = 0;
+    if (number) {
+        *number = 0;
     }
-    if (y) {
-        *y = 0;
+    if (position) {
+        *position = 0;
     }
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 21) {
-        if (id) {
-            *id = (data + offset)[1];
+        if (dungeonNo) {
+            *dungeonNo = (data + offset)[1];
         }
-        if (arg) {
-            *arg = (data + offset)[2];
+        if (mapCount) {
+            *mapCount = (data + offset)[2];
         }
-        if (x) {
-            *x = (data + offset)[3] >> 8;
+        if (number) {
+            *number = (data + offset)[3] >> 8;
         }
-        if (y) {
-            *y = (data + offset)[3];
+        if (position) {
+            *position = (data + offset)[3];
         }
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207d3b8(u16 sender, const u16 *values) {
+bool Network::SendMessageCounters(u16 sender, const u16 *counters) {
     bool result = false;
-    if (GetFreeWords() >= 4 && values) {
+    if (GetFreeWords() >= 4 && counters) {
         WriteWord(0, MakeHeader(sender, 22));
-        WriteWord(1, values[0]);
-        WriteWord(2, values[1]);
-        WriteWord(3, values[2]);
+        WriteWord(1, counters[0]);
+        WriteWord(2, counters[1]);
+        WriteWord(3, counters[2]);
         CommitPacket(4);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207d410(u32 offset, u16 index) {
+u16 Network::ReadMessageCounter(u32 offset, u16 index) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -251,18 +251,18 @@ u16 Network::func_0207d410(u32 offset, u16 index) {
     return result;
 }
 
-bool Network::func_0207d454(u16 sender, fx32 value) {
+bool Network::SendIdle(u16 sender, fx32 duration) {
     bool result = false;
     if (GetFreeWords() >= 2) {
         WriteWord(0, MakeHeader(sender, 23));
-        WriteWord(1, value >> FX32_SHIFT);
+        WriteWord(1, duration >> FX32_SHIFT);
         CommitPacket(2);
         result = true;
     }
     return result;
 }
 
-fx32 Network::func_0207d494(u32 offset) {
+fx32 Network::ReadIdleDuration(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -318,23 +318,23 @@ cVecFx32 Network::ReadMove(u32 offset) {
     return result;
 }
 
-bool Network::func_0207d5d8(u16 sender, u16 arg, fx32 value) {
+bool Network::SendWalk(u16 sender, u16 angle, fx32 duration) {
     bool result = false;
     if (GetFreeWords() >= 3) {
         WriteWord(0, MakeHeader(sender, 25));
-        WriteWord(1, arg);
-        WriteWord(2, value >> FX32_SHIFT);
+        WriteWord(1, angle);
+        WriteWord(2, duration >> FX32_SHIFT);
         CommitPacket(3);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207d624(u32 offset) {
+u16 Network::ReadWalkAngle(u32 offset) {
     return ReadWord(offset, 25, 1);
 }
 
-fx32 Network::func_0207d65c(u32 offset) {
+fx32 Network::ReadWalkDuration(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -346,32 +346,32 @@ fx32 Network::func_0207d65c(u32 offset) {
     return FX32_CONST(result);
 }
 
-bool Network::func_0207d6b8(u16 sender, u16 a, u16 b, u16 c) {
+bool Network::SendMapChange(u16 sender, u16 floor, u16 number, u16 position) {
     bool result = false;
     if (GetFreeWords() >= 4) {
         WriteWord(0, MakeHeader(sender, 26));
-        WriteWord(1, a);
-        WriteWord(2, b);
-        WriteWord(3, c);
+        WriteWord(1, floor);
+        WriteWord(2, number);
+        WriteWord(3, position);
         CommitPacket(4);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207d710(u32 offset) {
+u16 Network::ReadMapChangeFloor(u32 offset) {
     return ReadWord(offset, 26, 1);
 }
 
-u16 Network::func_0207d748(u32 offset) {
+u16 Network::ReadMapChangeNumber(u32 offset) {
     return ReadWord(offset, 26, 2);
 }
 
-u16 Network::func_0207d780(u32 offset) {
+u16 Network::ReadMapChangePosition(u32 offset) {
     return ReadWord(offset, 26, 3);
 }
 
-bool Network::func_0207d7b8(u16 sender) {
+bool Network::SendDungeonRequest(u16 sender) {
     bool result = false;
     if (GetFreeWords() >= 1) {
         WriteWord(0, MakeHeader(sender, 27));
@@ -381,58 +381,59 @@ bool Network::func_0207d7b8(u16 sender) {
     return result;
 }
 
-bool Network::func_0207d7ec(u16 sender, u16 a) {
+bool Network::SendInteract(u16 sender, u16 target) {
     bool result = false;
     if (GetFreeWords() >= 2) {
         WriteWord(0, MakeHeader(sender, 28));
-        WriteWord(1, a);
+        WriteWord(1, target);
         CommitPacket(2);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207d82c(u32 offset) {
+u16 Network::ReadInteractTarget(u32 offset) {
     return ReadWord(offset, 28, 1);
 }
 
-bool Network::func_0207d864(u16 sender, u16 a) {
+bool Network::SendAttack(u16 sender, u16 target) {
     bool result = false;
     if (GetFreeWords() >= 2) {
         WriteWord(0, MakeHeader(sender, 29));
-        WriteWord(1, a);
+        WriteWord(1, target);
         CommitPacket(2);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207d8a4(u32 offset) {
+u16 Network::ReadAttackTarget(u32 offset) {
     return ReadWord(offset, 29, 1);
 }
 
-bool Network::func_0207d8dc(u8 id, u16 sender, u16 a, s32 b, s32 c, s16 d, u16 e, u16 f, s16 g, s16 h, s16 i, s16 j) {
+bool Network::SendEvent(u8 sequence, u16 source, u16 target, s32 type, s32 flags, s16 amount, u16 direction, u16 distance,
+                        s16 condition, s16 duration, s16 hp, s16 sp) {
     bool result = false;
     if (GetFreeWords() >= 12) {
-        WriteWord(0, MakeHeader(sender, 30));
-        WriteWord(1, id);
-        WriteWord(2, a);
-        WriteWord(3, b);
-        WriteWord(4, c);
-        WriteWord(5, d);
-        WriteWord(6, e);
-        WriteWord(7, f);
-        WriteWord(8, g);
-        WriteWord(9, h);
-        WriteWord(10, i);
-        WriteWord(11, j);
+        WriteWord(0, MakeHeader(source, 30));
+        WriteWord(1, sequence);
+        WriteWord(2, target);
+        WriteWord(3, type);
+        WriteWord(4, flags);
+        WriteWord(5, amount);
+        WriteWord(6, direction);
+        WriteWord(7, distance);
+        WriteWord(8, condition);
+        WriteWord(9, duration);
+        WriteWord(10, hp);
+        WriteWord(11, sp);
         CommitPacket(12);
         result = true;
     }
     return result;
 }
 
-u8 Network::func_0207d998(u32 offset) {
+u8 Network::ReadEventSequence(u32 offset) {
     u16 *data = mData;
     u8 result = 0xff;
     if (mPerPeer) {
@@ -444,11 +445,11 @@ u8 Network::func_0207d998(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207d9d4(u32 offset) {
+u16 Network::ReadEventTarget(u32 offset) {
     return ReadWord(offset, 30, 2);
 }
 
-u16 Network::func_0207da0c(u32 offset) {
+u16 Network::ReadEventType(u32 offset) {
     u16 *data  = mData;
     u16 result = 9;
     if (mPerPeer) {
@@ -460,11 +461,11 @@ u16 Network::func_0207da0c(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207da44(u32 offset) {
+u16 Network::ReadEventFlags(u32 offset) {
     return ReadWord(offset, 30, 4);
 }
 
-s16 Network::func_0207da7c(u32 offset) {
+s16 Network::ReadEventAmount(u32 offset) {
     u16 *data  = mData;
     s16 result = 0;
     if (mPerPeer) {
@@ -476,15 +477,15 @@ s16 Network::func_0207da7c(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207dab4(u32 offset) {
+u16 Network::ReadEventDirection(u32 offset) {
     return ReadWord(offset, 30, 6);
 }
 
-u16 Network::func_0207daec(u32 offset) {
+u16 Network::ReadEventDistance(u32 offset) {
     return ReadWord(offset, 30, 7);
 }
 
-s16 Network::func_0207db24(u32 offset) {
+s16 Network::ReadEventCondition(u32 offset) {
     u16 *data  = mData;
     s16 result = 0;
     if (mPerPeer) {
@@ -496,7 +497,7 @@ s16 Network::func_0207db24(u32 offset) {
     return result;
 }
 
-s16 Network::func_0207db5c(u32 offset) {
+s16 Network::ReadEventDuration(u32 offset) {
     u16 *data  = mData;
     s16 result = 0;
     if (mPerPeer) {
@@ -508,7 +509,7 @@ s16 Network::func_0207db5c(u32 offset) {
     return result;
 }
 
-s16 Network::func_0207db94(u32 offset) {
+s16 Network::ReadEventHp(u32 offset) {
     u16 *data  = mData;
     s16 result = 0;
     if (mPerPeer) {
@@ -520,7 +521,7 @@ s16 Network::func_0207db94(u32 offset) {
     return result;
 }
 
-s16 Network::func_0207dbcc(u32 offset) {
+s16 Network::ReadEventSp(u32 offset) {
     u16 *data  = mData;
     s16 result = 0;
     if (mPerPeer) {
@@ -532,19 +533,19 @@ s16 Network::func_0207dbcc(u32 offset) {
     return result;
 }
 
-bool Network::func_0207dc04(u16 sender, u32 first, u32 second) {
+bool Network::SendRegen(u16 sender, u32 hp, u32 sp) {
     bool result = false;
     if (GetFreeWords() >= 5) {
         WriteWord(0, MakeHeader(sender, 31));
-        WriteBytes(1, &first, sizeof(first));
-        WriteBytes(3, &second, sizeof(second));
+        WriteBytes(1, &hp, sizeof(hp));
+        WriteBytes(3, &sp, sizeof(sp));
         CommitPacket(5);
         result = true;
     }
     return result;
 }
 
-u32 Network::func_0207dc58(u32 offset) {
+u32 Network::ReadRegenHp(u32 offset) {
     u16 *data  = mData;
     u32 result = 0;
     if (mPerPeer) {
@@ -556,7 +557,7 @@ u32 Network::func_0207dc58(u32 offset) {
     return result;
 }
 
-u32 Network::func_0207dca0(u32 offset) {
+u32 Network::ReadRegenSp(u32 offset) {
     u16 *data  = mData;
     u32 result = 0;
     if (mPerPeer) {
@@ -568,19 +569,19 @@ u32 Network::func_0207dca0(u32 offset) {
     return result;
 }
 
-bool Network::func_0207dce8(u16 sender, u16 a, u16 b) {
+bool Network::SendSpawn(u16 sender, u16 position, u16 enemy) {
     bool result = false;
     if (GetFreeWords() >= 3) {
         WriteWord(0, MakeHeader(sender, 32));
-        WriteWord(1, a);
-        WriteWord(2, b);
+        WriteWord(1, position);
+        WriteWord(2, enemy);
         CommitPacket(3);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207dd34(u32 offset) {
+u16 Network::ReadSpawnPosition(u32 offset) {
     u16 *data  = mData;
     u16 result = 0xffff;
     if (mPerPeer) {
@@ -592,7 +593,7 @@ u16 Network::func_0207dd34(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207dd70(u32 offset) {
+u16 Network::ReadSpawnEnemy(u32 offset) {
     u16 *data  = mData;
     u16 result = 0xffff;
     if (mPerPeer) {
@@ -604,19 +605,19 @@ u16 Network::func_0207dd70(u32 offset) {
     return result;
 }
 
-bool Network::func_0207ddac(u16 sender, u16 a, u16 b) {
+bool Network::SendSummon(u16 sender, u16 position, u16 enemy) {
     bool result = false;
     if (GetFreeWords() >= 3) {
         WriteWord(0, MakeHeader(sender, 33));
-        WriteWord(1, a);
-        WriteWord(2, b);
+        WriteWord(1, position);
+        WriteWord(2, enemy);
         CommitPacket(3);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207ddf8(u32 offset) {
+u16 Network::ReadSummonPosition(u32 offset) {
     u16 *data  = mData;
     u16 result = 0xffff;
     if (mPerPeer) {
@@ -628,7 +629,7 @@ u16 Network::func_0207ddf8(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207de34(u32 offset) {
+u16 Network::ReadSummonEnemy(u32 offset) {
     u16 *data  = mData;
     u16 result = 0xffff;
     if (mPerPeer) {
@@ -640,38 +641,38 @@ u16 Network::func_0207de34(u32 offset) {
     return result;
 }
 
-bool Network::func_0207de70(u16 sender, u16 a, u16 b, u16 c, u16 d, fx32 value) {
+bool Network::SendCommand(u16 sender, u16 type, u16 target, u16 skill, u16 level, fx32 duration) {
     bool result = false;
     if (GetFreeWords() >= 6) {
         WriteWord(0, MakeHeader(sender, 34));
-        WriteWord(1, a);
-        WriteWord(2, b);
-        WriteWord(3, c);
-        WriteWord(4, d);
-        WriteWord(5, value >> FX32_SHIFT);
+        WriteWord(1, type);
+        WriteWord(2, target);
+        WriteWord(3, skill);
+        WriteWord(4, level);
+        WriteWord(5, duration >> FX32_SHIFT);
         CommitPacket(6);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207dee0(u32 offset) {
+u16 Network::ReadCommandType(u32 offset) {
     return ReadWord(offset, 34, 1);
 }
 
-u16 Network::func_0207df18(u32 offset) {
+u16 Network::ReadCommandTarget(u32 offset) {
     return ReadWord(offset, 34, 2);
 }
 
-u16 Network::func_0207df50(u32 offset) {
+u16 Network::ReadCommandSkill(u32 offset) {
     return ReadWord(offset, 34, 3);
 }
 
-u16 Network::func_0207df88(u32 offset) {
+u16 Network::ReadCommandLevel(u32 offset) {
     return ReadWord(offset, 34, 4);
 }
 
-fx32 Network::func_0207dfc0(u32 offset) {
+fx32 Network::ReadCommandDuration(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -683,32 +684,33 @@ fx32 Network::func_0207dfc0(u32 offset) {
     return FX32_CONST(result);
 }
 
-bool Network::func_0207e01c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, u16 d, u16 e) {
+bool Network::SendTargetSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, u16 target, u16 charge) {
     bool result = false;
     if (GetFreeWords() >= 8) {
         WriteWord(0, MakeHeader(sender, 35));
-        WriteWord(1, id);
+        WriteWord(1, sequence);
         WriteWord(2, flag);
-        WriteWord(3, a);
-        WriteWord(4, b);
-        WriteWord(5, c);
-        WriteWord(6, d);
-        WriteWord(7, e);
+        WriteWord(3, skill);
+        WriteWord(4, level);
+        WriteWord(5, tier);
+        WriteWord(6, target);
+        WriteWord(7, charge);
         CommitPacket(8);
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207e0a4(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u16 arg) {
+bool Network::SendPositionSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, cVecFx32 pos,
+                                u16 charge) {
     bool result = false;
     if (GetFreeWords() >= 13) {
         WriteWord(0, MakeHeader(sender, 37));
-        WriteWord(1, id);
+        WriteWord(1, sequence);
         WriteWord(2, flag);
-        WriteWord(3, a);
-        WriteWord(4, b);
-        WriteWord(5, c);
+        WriteWord(3, skill);
+        WriteWord(4, level);
+        WriteWord(5, tier);
         u16 high, low;
         high = pos.x >> 16;
         low  = pos.x;
@@ -722,23 +724,23 @@ bool Network::func_0207e0a4(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, 
         low  = pos.z;
         WriteWord(10, high);
         WriteWord(11, low);
-        WriteWord(12, arg);
+        WriteWord(12, charge);
         CommitPacket(13);
         result = true;
     }
     return result;
 }
 
-bool Network::func_0207e17c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 first, cVecFx32 second,
-                            cVecFx32 third) {
+bool Network::SendLineSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, cVecFx32 first,
+                            cVecFx32 second, cVecFx32 third) {
     bool result = false;
     if (GetFreeWords() >= 24) {
         WriteWord(0, MakeHeader(sender, 39));
-        WriteWord(1, id);
+        WriteWord(1, sequence);
         WriteWord(2, flag);
-        WriteWord(3, a);
-        WriteWord(4, b);
-        WriteWord(5, c);
+        WriteWord(3, skill);
+        WriteWord(4, level);
+        WriteWord(5, tier);
         u16 high, low;
         high = first.x >> 16;
         low  = first.x;
@@ -782,7 +784,8 @@ bool Network::func_0207e17c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, 
     return result;
 }
 
-bool Network::func_0207e30c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, u16 count, const cVecFx32 *positions) {
+bool Network::SendPointsSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, u16 count,
+                              const cVecFx32 *positions) {
     bool result = false;
     if (count > 8) {
         count = 8;
@@ -790,11 +793,11 @@ bool Network::func_0207e30c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, 
     u32 words = 7 + 6 * count;
     if (words <= GetFreeWords()) {
         WriteWord(0, MakeHeader(sender, 40));
-        WriteWord(1, id);
+        WriteWord(1, sequence);
         WriteWord(2, flag);
-        WriteWord(3, a);
-        WriteWord(4, b);
-        WriteWord(5, c);
+        WriteWord(3, skill);
+        WriteWord(4, level);
+        WriteWord(5, tier);
         WriteWord(6, count);
         u32 start = 0;
         for (u32 i = 0; i < count; start += 6, ++i) {
@@ -818,36 +821,37 @@ bool Network::func_0207e30c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, 
     return result;
 }
 
-bool Network::func_0207e424(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, fx32 value) {
+bool Network::SendCircleSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, cVecFx32 center,
+                              fx32 radius) {
     bool result = false;
     if (GetFreeWords() >= 13) {
         WriteWord(0, MakeHeader(sender, 41));
-        WriteWord(1, id);
+        WriteWord(1, sequence);
         WriteWord(2, flag);
-        WriteWord(3, a);
-        WriteWord(4, b);
-        WriteWord(5, c);
+        WriteWord(3, skill);
+        WriteWord(4, level);
+        WriteWord(5, tier);
         u16 high, low;
-        high = pos.x >> 16;
-        low  = pos.x;
+        high = center.x >> 16;
+        low  = center.x;
         WriteWord(6, high);
         WriteWord(7, low);
-        high = pos.y >> 16;
-        low  = pos.y;
+        high = center.y >> 16;
+        low  = center.y;
         WriteWord(8, high);
         WriteWord(9, low);
-        high = pos.z >> 16;
-        low  = pos.z;
+        high = center.z >> 16;
+        low  = center.z;
         WriteWord(10, high);
         WriteWord(11, low);
-        WriteWord(12, value >> FX32_SHIFT);
+        WriteWord(12, radius >> FX32_SHIFT);
         CommitPacket(13);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207e500(u32 offset) {
+u16 Network::ReadSkillSequence(u32 offset) {
     u16 *data  = mData;
     u16 result = 0xffff;
     if (mPerPeer) {
@@ -897,7 +901,7 @@ bool Network::func_0207e578(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207e630(u32 offset) {
+u16 Network::ReadSkillId(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -930,7 +934,7 @@ u16 Network::func_0207e630(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207e6a8(u32 offset) {
+u16 Network::ReadSkillLevel(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -963,7 +967,7 @@ u16 Network::func_0207e6a8(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207e720(u32 offset) {
+u16 Network::ReadSkillTier(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -996,7 +1000,7 @@ u16 Network::func_0207e720(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207e798(u32 offset) {
+u16 Network::ReadSkillTarget(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -1011,7 +1015,7 @@ u16 Network::func_0207e798(u32 offset) {
     return result;
 }
 
-cVecFx32 Network::func_0207e7d8(u32 offset) {
+cVecFx32 Network::ReadSkillPosition(u32 offset) {
     u16 *data = mData;
     cVecFx32 result(0, 0, 0);
     u16 high, low;
@@ -1043,7 +1047,7 @@ cVecFx32 Network::func_0207e7d8(u32 offset) {
     return result;
 }
 
-u16 Network::func_0207e85c(u32 offset) {
+u16 Network::ReadSkillCharge(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -1058,7 +1062,7 @@ u16 Network::func_0207e85c(u32 offset) {
     return result;
 }
 
-cVecFx32 Network::func_0207e89c(u32 offset, u16 index) {
+cVecFx32 Network::ReadSkillLinePoint(u32 offset, u16 index) {
     u16 *data = mData;
     cVecFx32 result(0, 0, 0);
     u32 pos = 0;
@@ -1093,11 +1097,11 @@ cVecFx32 Network::func_0207e89c(u32 offset, u16 index) {
     return result;
 }
 
-u16 Network::func_0207e92c(u32 offset) {
+u16 Network::ReadSkillPointCount(u32 offset) {
     return ReadWord(offset, 40, 6);
 }
 
-cVecFx32 Network::func_0207e964(u32 offset, u16 index) {
+cVecFx32 Network::ReadSkillPoint(u32 offset, u16 index) {
     u16 *data = mData;
     cVecFx32 result(0, 0, 0);
     if (mPerPeer) {
@@ -1123,7 +1127,7 @@ cVecFx32 Network::func_0207e964(u32 offset, u16 index) {
     return result;
 }
 
-cVecFx32 Network::func_0207e9e4(u32 offset) {
+cVecFx32 Network::ReadSkillCenter(u32 offset) {
     u16 *data = mData;
     cVecFx32 result(0, 0, 0);
     if (mPerPeer) {
@@ -1145,7 +1149,7 @@ cVecFx32 Network::func_0207e9e4(u32 offset) {
     return result;
 }
 
-fx32 Network::func_0207ea44(u32 offset) {
+fx32 Network::ReadSkillRadius(u32 offset) {
     u16 *data  = mData;
     u16 result = 0;
     if (mPerPeer) {
@@ -1157,37 +1161,37 @@ fx32 Network::func_0207ea44(u32 offset) {
     return FX32_CONST(result);
 }
 
-bool Network::func_0207eaa0(u16 sender, u16 a, u16 b, u16 c) {
+bool Network::SendItemUse(u16 sender, u16 target, u16 item, u16 rate) {
     bool result = false;
     if (GetFreeWords() >= 4) {
         WriteWord(0, MakeHeader(sender, 42));
-        WriteWord(1, a);
-        WriteWord(2, b);
-        WriteWord(3, c);
+        WriteWord(1, target);
+        WriteWord(2, item);
+        WriteWord(3, rate);
         CommitPacket(4);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207eaf8(u32 offset) {
+u16 Network::ReadItemUseTarget(u32 offset) {
     return ReadWord(offset, 42, 1);
 }
 
-u16 Network::func_0207eb30(u32 offset) {
+u16 Network::ReadItemUseItem(u32 offset) {
     return ReadWord(offset, 42, 2);
 }
 
-u16 Network::func_0207eb68(u32 offset) {
+u16 Network::ReadItemUseRate(u32 offset) {
     return ReadWord(offset, 42, 3);
 }
 
-bool Network::func_0207eba0(u16 sender, bool flag, u16 id, const char *text) {
+bool Network::SendMessage(u16 sender, bool immediate, u16 counter, const char *text) {
     bool result = false;
     if (GetFreeWords() >= 39) {
         WriteWord(0, MakeHeader(sender, 43));
-        WriteWord(1, flag);
-        WriteWord(2, id);
+        WriteWord(1, immediate);
+        WriteWord(2, counter);
         WriteString(3, text, 36);
         CommitPacket(39);
         result = true;
@@ -1195,41 +1199,41 @@ bool Network::func_0207eba0(u16 sender, bool flag, u16 id, const char *text) {
     return result;
 }
 
-void Network::func_0207ebf8(u32 offset, bool *flag, u16 *id, char *text) {
+void Network::ReadMessage(u32 offset, bool *immediate, u16 *counter, char *text) {
     u16 *data = mData;
-    if (flag) {
-        *flag = false;
+    if (immediate) {
+        *immediate = false;
     }
-    if (id) {
-        *id = 0;
+    if (counter) {
+        *counter = 0;
     }
     MI_CpuClear8(text, 36);
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 43) {
-        if (flag) {
-            *flag = (data + offset)[1] != 0;
+        if (immediate) {
+            *immediate = (data + offset)[1] != 0;
         }
-        if (id) {
-            *id = (data + offset)[2];
+        if (counter) {
+            *counter = (data + offset)[2];
         }
         MI_CpuCopy8(&data[offset + 3], text, 36);
     }
 }
 
-bool Network::func_0207ec80(u16 sender, u16 a) {
+bool Network::SendGameOverTimeLeft(u16 sender, u16 time) {
     bool result = false;
     if (GetFreeWords() >= 2) {
         WriteWord(0, MakeHeader(sender, 44));
-        WriteWord(1, a);
+        WriteWord(1, time);
         CommitPacket(2);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_0207ecc0(u32 offset) {
+u16 Network::ReadGameOverTimeLeft(u32 offset) {
     u16 *data  = mData;
     u16 result = 0xffff;
     if (mPerPeer) {

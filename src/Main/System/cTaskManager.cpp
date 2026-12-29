@@ -56,12 +56,12 @@ void cTaskManager::Start() {
 }
 
 static inline void DisconnectLocal(Multiplayer *multiplayer) {
-    multiplayer->func_02080c60(1);
-    while (!LocalWireless::GetInstance()->func_020a47c0()) {
-        if (LocalWireless::GetInstance()->func_020a47d0()) {
-            multiplayer->func_02080c60(1);
+    multiplayer->StopLocal(1);
+    while (!LocalWireless::GetInstance()->IsStopped()) {
+        if (LocalWireless::GetInstance()->IsReady()) {
+            multiplayer->StopLocal(1);
         }
-        multiplayer->func_02080688();
+        multiplayer->UpdateLocal();
     }
 }
 
@@ -104,9 +104,9 @@ void cTaskManager::EndFrame() {
             sleep                = TRUE;
             disableLcd           = FALSE;
             if (local) {
-                if (!FadeManager::GetInstance()->IsFaded() && !local->func_020a464c()) {
+                if (!FadeManager::GetInstance()->IsFaded() && !local->IsBusy()) {
                     DisconnectLocal(Multiplayer::GetInstance());
-                    local->func_020a462c(2);
+                    local->SetError(2);
                 } else {
                     sleep      = FALSE;
                     disableLcd = FALSE;
@@ -114,7 +114,7 @@ void cTaskManager::EndFrame() {
             } else if (wifi) {
                 PMLEDPattern pattern;
                 PM_GetLEDPattern(&pattern);
-                if (pattern == PM_LED_PATTERN_WIRELESS || wifi->mUnk_EF3) {
+                if (pattern == PM_LED_PATTERN_WIRELESS || wifi->mLoggedIn) {
                     sleep      = FALSE;
                     disableLcd = TRUE;
                 }
@@ -186,7 +186,7 @@ void cTaskManager::CheckReset() {
     if (wifi) {
         PMLEDPattern pattern;
         PM_GetLEDPattern(&pattern);
-        if (pattern == PM_LED_PATTERN_WIRELESS || wifi->mUnk_EF3) {
+        if (pattern == PM_LED_PATTERN_WIRELESS || wifi->mLoggedIn) {
             return;
         }
     }
@@ -196,7 +196,7 @@ void cTaskManager::CheckReset() {
     if ((gPadHeld & buttons) == buttons && (gPadPressed & buttons)) {
         LocalWireless *local = LocalWireless::GetInstance();
         if (local) {
-            if (FadeManager::GetInstance()->IsFaded() || local->func_020a464c()) {
+            if (FadeManager::GetInstance()->IsFaded() || local->IsBusy()) {
                 return;
             }
             DisconnectLocal(Multiplayer::GetInstance());
@@ -282,7 +282,7 @@ static void VBlankIrq() {
 
 static BOOL OnCardPulledOut() {
     LocalWireless *local = LocalWireless::GetInstance();
-    if (local && !local->func_020a47c0()) {
+    if (local && !local->IsStopped()) {
         local->Reset();
     }
     return TRUE;

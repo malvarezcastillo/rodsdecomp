@@ -493,7 +493,7 @@ u8 cMainGuildConfirm::vfunc_5C(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->mReturnMenuId = 255;
                                 ReturnToFieldMenu(8);
                                 MenuManager::GetInstance()->func_0206170c(0);
-                                data_020ddb30->mUnk_14 = 0;
+                                data_020ddb30->mMultiplayerMode = 0;
                                 data_020ddb30->mFlags->Set(91);
                             } else {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;

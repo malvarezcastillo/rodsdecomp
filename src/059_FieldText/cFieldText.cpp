@@ -283,7 +283,7 @@ namespace FieldText {
                 this->ShowText(22, 92, 72);
                 break;
             case 10:
-                if (data_020ddb30->mUnk_14 == 0) {
+                if (data_020ddb30->mMultiplayerMode == 0) {
                     mMessage.SetMessage(18);
                 } else {
                     mMessage.SetMessage(17);
@@ -391,7 +391,7 @@ namespace FieldText {
     void cFieldText::DrawButtons() {
         if (MenuManager::GetInstance()->mShowLinkLevel) {
             u8 sequence = 0;
-            if (data_020ddb30->mUnk_14 == 2) {
+            if (data_020ddb30->mMultiplayerMode == 2) {
                 sequence = 4;
             }
             s32 level = 0;

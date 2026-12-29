@@ -1036,7 +1036,7 @@ bool SkillTarget::GetLinePoints() {
 }
 
 u8 SkillTarget::PickPartyMember() {
-    if (data_020ddb30->mUnk_14) {
+    if (data_020ddb30->mMultiplayerMode) {
         return 0;
     }
     if (data_020ddb30->mFlags->Test(4011)) {

@@ -498,7 +498,7 @@ void cFieldMenuMap::vfunc_08() {
     this->InitGraphics();
     this->vfunc_0C();
     this->vfunc_10();
-    if (data_020ddb30->mUnk_14 == 0) {
+    if (data_020ddb30->mMultiplayerMode == 0) {
         data_020ddbbc->mChoosingMessage = false;
     }
     mState = 6;

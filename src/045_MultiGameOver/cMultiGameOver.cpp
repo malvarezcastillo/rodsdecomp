@@ -266,7 +266,7 @@ namespace MultiMenu {
                 mScreen                                  = 0;
                 break;
             case 3:
-                if (data_020ddb30->mUnk_14 == 1) {
+                if (data_020ddb30->mMultiplayerMode == 1) {
                     ChangeMainMenu(45);
                 } else if (this->IsMode(2)) {
                     ChangeMainMenu(56);
@@ -459,9 +459,9 @@ namespace MultiMenu {
         MenuManager::GetInstance()->func_02061738();
         if (this->IsMode(1)) {
             Multiplayer::GetInstance()->mMode = 0;
-            Multiplayer::GetInstance()->func_02080c60(0);
+            Multiplayer::GetInstance()->StopLocal(0);
         } else if (this->IsMode(2)) {
-            Multiplayer::GetInstance()->func_02080d78();
+            Multiplayer::GetInstance()->DisconnectWifi();
         }
     }
 
@@ -484,7 +484,7 @@ namespace MultiMenu {
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReady & (1 << i))) {
                     u32 packet = Network::GetInstance()->FindPacket(i, 15, NULL);
-                    if (packet && Network::GetInstance()->func_020a1cc4(packet)) {
+                    if (packet && Network::GetInstance()->ReadVoteReady(packet)) {
                         mReady |= 1 << i;
                     }
                 }
@@ -496,12 +496,12 @@ namespace MultiMenu {
             }
             if (mDelay < 501) {
                 OSTick elapsed = this->Elapsed();
-                Network::GetInstance()->func_020a1cfc(0, 500 - OS_TicksToMilliSeconds(elapsed));
+                Network::GetInstance()->SendCountdown(0, 500 - OS_TicksToMilliSeconds(elapsed));
             }
         } else if ((mVoted & (1 << mLocalId)) && mDelay == 501) {
             u32 packet = Network::GetInstance()->FindPacket(0, 16, NULL);
             if (packet) {
-                mDelay     = Network::GetInstance()->func_020a1d48(packet);
+                mDelay     = Network::GetInstance()->ReadCountdown(packet);
                 mStartTime = OS_GetTick();
                 this->ResolveVotes();
             }
@@ -510,7 +510,7 @@ namespace MultiMenu {
             if (Multiplayer::GetInstance()->IsConnected(i) && i != mLocalId) {
                 u32 packet = Network::GetInstance()->FindPacket(i, 15, NULL);
                 if (packet) {
-                    mChoices[i] = Network::GetInstance()->func_020a1c8c(packet);
+                    mChoices[i] = Network::GetInstance()->ReadVote(packet);
                     if (!(mVoted & (1 << i))) {
                         mVoted |= 1 << i;
                     }
@@ -519,7 +519,7 @@ namespace MultiMenu {
         }
         if (mChoices[mLocalId] != 2) {
             Network *network = Network::GetInstance();
-            network->func_020a1c40(mLocalId, mChoices[mLocalId], mVoted == mPlayers);
+            network->SendVote(mLocalId, mChoices[mLocalId], mVoted == mPlayers);
         }
         if (mDelay < 501) {
             if (mDelay < OS_TicksToMilliSeconds(this->Elapsed())) {

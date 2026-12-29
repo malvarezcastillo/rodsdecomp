@@ -26,19 +26,19 @@ namespace MultiMenu {
                                 ready = Network::GetInstance()->ReadExchangeReady(offset);
                                 break;
                             case 3:
-                                ready = Network::GetInstance()->func_020a1f34(offset);
+                                ready = Network::GetInstance()->ReadAppearanceReady(offset);
                                 break;
                             case 4:
-                                ready = Network::GetInstance()->func_020a2158(offset);
+                                ready = Network::GetInstance()->ReadStatsReady(offset);
                                 break;
                             case 5:
-                                ready = Network::GetInstance()->func_020a22d0(offset);
+                                ready = Network::GetInstance()->ReadAbilitiesReady(offset);
                                 break;
                             case 6:
-                                ready = Network::GetInstance()->func_020a2430(offset);
+                                ready = Network::GetInstance()->ReadEquipmentFirstHalfReady(offset);
                                 break;
                             case 7:
-                                ready = Network::GetInstance()->func_020a2594(offset);
+                                ready = Network::GetInstance()->ReadEquipmentSecondHalfReady(offset);
                                 break;
                         }
                         if (ready) {
@@ -54,12 +54,12 @@ namespace MultiMenu {
             }
             if (menu.mDelay < WAITING) {
                 OSTick elapsed = menu.Elapsed();
-                Network::GetInstance()->func_020a1cfc(0, START_DELAY - OS_TicksToMilliSeconds(elapsed));
+                Network::GetInstance()->SendCountdown(0, START_DELAY - OS_TicksToMilliSeconds(elapsed));
             }
         } else if (menu.mReceived == menu.mPlayers && menu.mDelay == WAITING) {
             u32 offset = Network::GetInstance()->FindPacket(0, 16, NULL);
             if (offset) {
-                menu.mDelay     = Network::GetInstance()->func_020a1d48(offset);
+                menu.mDelay     = Network::GetInstance()->ReadCountdown(offset);
                 menu.mStartTime = OS_GetTick();
             }
         }
@@ -104,12 +104,12 @@ namespace MultiMenu {
                         char otherName[27];
                         CharacterAppearance other;
                         Network::GetInstance()->ReadAppearance(offset, i, &other);
-                        Network::GetInstance()->func_020a1ee4(offset, otherName);
+                        Network::GetInstance()->ReadAppearanceName(offset, otherName);
                         cUnit *player = data_020ddb30->GetUnit(16 + i);
                         player->SetAppearance(other);
                         strcpy(player->mName, otherName);
                         player->mFlags |= 1;
-                        if (Network::GetInstance()->func_020a1ea4(offset)) {
+                        if (Network::GetInstance()->ReadAppearanceOption(offset)) {
                             data_020ddb30->mOptions |= 1 << i;
                         } else {
                             data_020ddb30->mOptions &= ~(1 << i);

@@ -10,7 +10,7 @@ bool WifiConnection::Init() {
     return result;
 }
 
-bool WifiConnection::func_020a5edc(DWCUserData *user, DWCFriendData *friends, int count, u8 *buffer) {
+bool WifiConnection::Connect(DWCUserData *user, DWCFriendData *friends, int count, u8 *buffer) {
     SetState(3);
     mUser          = user;
     mFriends       = friends;
@@ -20,9 +20,9 @@ bool WifiConnection::func_020a5edc(DWCUserData *user, DWCFriendData *friends, in
     return true;
 }
 
-bool WifiConnection::func_020a5f1c(int mode) {
+bool WifiConnection::StartMatching(int mode) {
     bool result = false;
-    if (mUnk_EF3) {
+    if (mLoggedIn) {
         switch (mode) {
             case 0:
                 SetMatchMode(0);
@@ -39,7 +39,7 @@ bool WifiConnection::func_020a5f1c(int mode) {
     return result;
 }
 
-bool WifiConnection::func_020a5f84() {
+bool WifiConnection::Disconnect() {
     switch (GetState()) {
         case 9:
         case 10:
@@ -54,7 +54,7 @@ bool WifiConnection::func_020a5f84() {
     return false;
 }
 
-bool WifiConnection::func_020a5ffc() {
+bool WifiConnection::Close() {
     switch (GetState()) {
         case 0:
         case 1:
@@ -88,7 +88,7 @@ bool WifiConnection::func_020a5ffc() {
         case 23:
             if (mConnected) {
                 SetState(15);
-            } else if (mUnk_EF3) {
+            } else if (mLoggedIn) {
                 SetState(17);
             } else {
                 SetState(21);
@@ -213,7 +213,7 @@ void WifiConnection::ResetTimeout(u32 index) {
     }
 }
 
-void WifiConnection::func_020a63a4(u32 index, bool increment) {
+void WifiConnection::UpdateTimeouts(u32 index, bool increment) {
     if (increment) {
         if (mTimeouts[index] < 4) {
             ++mTimeouts[index];
@@ -229,7 +229,7 @@ void WifiConnection::func_020a63a4(u32 index, bool increment) {
     }
 }
 
-bool WifiConnection::func_020a6400() {
+bool WifiConnection::HasTimedOut() {
     return mTimedOut;
 }
 bool WifiConnection::HasFatalError() {

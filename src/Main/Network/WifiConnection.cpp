@@ -33,7 +33,7 @@ WifiConnection::WifiConnection() :
     mFriendCount(),
     mClosing(),
     mDisconnecting(),
-    mUnk_ECA(),
+    mIgnoreErrors(),
     mInitResult(DWC_INIT_RESULT_LAST),
     mInetStatus(),
     mUnk_ED4(),
@@ -44,7 +44,7 @@ WifiConnection::WifiConnection() :
     mSendCount(),
     mUnk_EF0(),
     mChanged(),
-    mUnk_EF3(),
+    mLoggedIn(),
     mConnected(),
     mTimeouts(),
     mTimedOut(),
@@ -103,25 +103,25 @@ void WifiConnection::SetErrorCode(int code) {
 }
 
 void WifiConnection::SetErrorIndex(int code) {
-    if (func_020a58ac(code)) {
+    if (IsConnectError(code)) {
         mErrorIndex = 0;
-    } else if (func_020a5980(code)) {
+    } else if (IsServiceBusyError(code)) {
         mErrorIndex = 1;
-    } else if (func_020a59c8(code)) {
+    } else if (IsRemovedIdError(code)) {
         mErrorIndex = 2;
-    } else if (func_020a59e0(code)) {
+    } else if (IsServiceEndedError(code)) {
         mErrorIndex = 3;
-    } else if (func_020a59f8(code)) {
+    } else if (IsAccessPointBusyError(code)) {
         mErrorIndex = 4;
-    } else if (func_020a5a24(code)) {
+    } else if (IsNoAccessPointError(code)) {
         mErrorIndex = 5;
-    } else if (func_020a5a58(code)) {
+    } else if (IsIncompatibleAccessPointError(code)) {
         mErrorIndex = 6;
     } else if (func_020a5ac0(code)) {
         mErrorIndex = 7;
     } else if (func_020a5ad8(code)) {
         mErrorIndex = 8;
-    } else if (func_020a5b38(code)) {
+    } else if (IsNoResponseError(code)) {
         mErrorIndex = 9;
     } else {
         mErrorIndex = GetErrorIndex(code);
@@ -135,7 +135,7 @@ void WifiConnection::SetChanged(bool value) {
     mChanged = value;
 }
 void WifiConnection::SetLoggedIn(bool value) {
-    mUnk_EF3 = value;
+    mLoggedIn = value;
 }
 void WifiConnection::SetConnected(bool value) {
     mConnected = value;
@@ -145,7 +145,7 @@ bool WifiConnection::IsDisconnecting() const {
 }
 
 void WifiConnection::CheckError() {
-    if (!mUnk_ECA) {
+    if (!mIgnoreErrors) {
         mError = DWC_GetLastErrorEx(&mErrorCode, &mErrorType);
         SetErrorCode(mErrorCode);
         SetErrorIndex(mErrorCode);
@@ -360,9 +360,9 @@ void WifiConnection::CleanupInet() {
         mDisconnecting = false;
         mNameCheck     = DWC_INGAMESN_NOT_CHECKED;
         mInitResult    = DWC_INIT_RESULT_LAST;
-        mUnk_EF3       = false;
+        mLoggedIn      = false;
         mConnected     = false;
-        mUnk_ECA       = false;
+        mIgnoreErrors  = false;
         mLocalId       = 0;
         mReceiveBuffer = NULL;
         mAidBitmap     = 0;
@@ -370,7 +370,7 @@ void WifiConnection::CleanupInet() {
     }
 }
 
-bool WifiConnection::func_020a58ac(int code) const {
+bool WifiConnection::IsConnectError(int code) const {
     bool result  = false;
     int lower    = code % 100;
     int thousand = code / 1000 * 1000;
@@ -389,7 +389,7 @@ bool WifiConnection::func_020a58ac(int code) const {
     return result;
 }
 
-bool WifiConnection::func_020a5980(int code) const {
+bool WifiConnection::IsServiceBusyError(int code) const {
     bool result  = false;
     int thousand = code / 1000 * 1000;
     if (code == 20101) {
@@ -399,35 +399,35 @@ bool WifiConnection::func_020a5980(int code) const {
     }
     return result;
 }
-bool WifiConnection::func_020a59c8(int code) const {
+bool WifiConnection::IsRemovedIdError(int code) const {
     bool result = false;
     if (code == 20108) {
         result = true;
     }
     return result;
 }
-bool WifiConnection::func_020a59e0(int code) const {
+bool WifiConnection::IsServiceEndedError(int code) const {
     bool result = false;
     if (code == 20110) {
         result = true;
     }
     return result;
 }
-bool WifiConnection::func_020a59f8(int code) const {
+bool WifiConnection::IsAccessPointBusyError(int code) const {
     bool result = false;
     if (code / 100 * 100 == 51200) {
         result = true;
     }
     return result;
 }
-bool WifiConnection::func_020a5a24(int code) const {
+bool WifiConnection::IsNoAccessPointError(int code) const {
     bool result = false;
     if (code / 100 * 100 == 50000) {
         result = true;
     }
     return result;
 }
-bool WifiConnection::func_020a5a58(int code) const {
+bool WifiConnection::IsIncompatibleAccessPointError(int code) const {
     bool result = false;
     int hundred = code / 100 * 100;
     if (hundred == 51000) {
@@ -453,7 +453,7 @@ bool WifiConnection::func_020a5ad8(int code) const {
     }
     return result;
 }
-bool WifiConnection::func_020a5b38(int code) const {
+bool WifiConnection::IsNoResponseError(int code) const {
     bool result = false;
     if (code == 80430) {
         result = true;
@@ -671,7 +671,7 @@ static void MatchedCallback(DWCError error, BOOL cancel, void *param) {
 }
 
 static void TimeoutCallback(u8 aid) {
-    WifiConnection::GetInstance()->func_020a63a4(aid, true);
+    WifiConnection::GetInstance()->UpdateTimeouts(aid, true);
 }
 static void SendCallback(int size, u8 aid) {}
 static void ReceiveCallback(u8 aid, u8 *data, int size) {

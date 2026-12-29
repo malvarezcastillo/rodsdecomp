@@ -32,7 +32,7 @@ public:
     /* 220 */ u32 mRead;
     /* 224 */ u32 mWrite;
     /* 228 */ u32 mPacketCount;
-    /* 22C */ u8 mUnk_22C;
+    /* 22C */ u8 mSent;
     /* 22D */ bool mRepeated;
     /* 22E */ bool mSkipped;
     /* 230 */ u16 mReceivedSequence[3];
@@ -46,133 +46,136 @@ public:
     static Network *GetInstance();
     void Update();
     void Init(bool single, bool local, u16 id, u8 *send, u8 *receive);
-    void func_0207c958();
+    void FillSendBuffer();
     void UpdateSequence(u32 peers);
     u32 FindPacket(u32 sender, u32 type, u32 *index);
     u32 FindPacket(u32 sender, u32 type) {
         return this->FindPacket(sender, type, NULL);
     }
-    bool func_0207cd3c(u32 sender, u32 *offset, u32 *type, bool *flag);
+    bool FindSkillPacket(u32 sender, u32 *offset, u32 *type, bool *flag);
     void SetLocalId(u16 id);
     u32 GetSendSize();
-    void func_0207ceec(u8 value);
+    void SetSent(u8 sent);
     u32 GetFreeWords();
     void WriteWord(u32 index, u16 value);
     void WriteBytes(u32 index, const void *data, u32 size);
     void WriteString(u32 index, const char *text, u32 size);
     void CommitPacket(u32 words);
     u16 *GetPeerBuffer(u16 id);
-    u8 func_0207cef4();
+    u8 WasSent();
     u16 MakeHeader(u16 sender, u16 type);
     u16 GetSender(u16 header);
     u16 GetPacketType(u16 header);
 
-    bool func_0207cefc(u16 sender, s8 id, u16 arg, u32 first, u32 second);
-    bool func_0207cf60(u32 offset, s8 *id, u16 *arg, u32 *first, u32 *second);
+    bool SendHpSp(u16 sender, s8 dungeonNo, u16 slot, u32 hp, u32 sp);
+    bool ReadHpSp(u32 offset, s8 *dungeonNo, u16 *slot, u32 *hp, u32 *sp);
 
-    bool func_0207d018(u16 sender, s8 id, u16 arg, cVecFx32 position);
-    bool func_0207d070(u32 offset, s8 *id, u16 *arg, cVecFx32 *position);
+    bool SendPosition(u16 sender, s8 dungeonNo, u16 slot, cVecFx32 position);
+    bool ReadPosition(u32 offset, s8 *dungeonNo, u16 *slot, cVecFx32 *position);
 
-    bool func_0207d10c(u16 sender, s8 id, u16 arg);
-    bool func_0207d158(u32 offset, s8 *id, u16 *arg);
+    bool SendGimmickFlags(u16 sender, s8 dungeonNo, u16 flags);
+    bool ReadGimmickFlags(u32 offset, s8 *dungeonNo, u16 *flags);
 
-    bool func_0207d1c4(u16 sender, s8 id, u16 arg, u32 value);
-    bool func_0207d21c(u32 offset, s8 *id, u16 *arg, u32 *value);
+    bool SendGimmickData(u16 sender, s8 dungeonNo, u16 index, u32 value);
+    bool ReadGimmickData(u32 offset, s8 *dungeonNo, u16 *index, u32 *value);
 
-    bool func_0207d2b0(u16 sender, s8 id, u16 arg, s8 x, s8 y);
-    bool func_0207d318(u32 offset, s8 *id, u16 *arg, s8 *x, s8 *y);
+    bool SendLastMapChange(u16 sender, s8 dungeonNo, u16 mapCount, s8 number, s8 position);
+    bool ReadLastMapChange(u32 offset, s8 *dungeonNo, u16 *mapCount, s8 *number, s8 *position);
 
-    bool func_0207d3b8(u16 sender, const u16 *values);
-    u16 func_0207d410(u32 offset, u16 index);
+    bool SendMessageCounters(u16 sender, const u16 *counters);
+    u16 ReadMessageCounter(u32 offset, u16 index);
 
-    bool func_0207d454(u16 sender, fx32 value);
-    fx32 func_0207d494(u32 offset);
+    bool SendIdle(u16 sender, fx32 duration);
+    fx32 ReadIdleDuration(u32 offset);
 
     bool SendMove(u16 sender, cVecFx32 pos);
     cVecFx32 ReadMove(u32 offset);
 
-    bool func_0207d5d8(u16 sender, u16 arg, fx32 value);
-    u16 func_0207d624(u32 offset);
-    fx32 func_0207d65c(u32 offset);
+    bool SendWalk(u16 sender, u16 angle, fx32 duration);
+    u16 ReadWalkAngle(u32 offset);
+    fx32 ReadWalkDuration(u32 offset);
 
-    bool func_0207d6b8(u16 sender, u16 a, u16 b, u16 c);
-    u16 func_0207d710(u32 offset);
-    u16 func_0207d748(u32 offset);
-    u16 func_0207d780(u32 offset);
+    bool SendMapChange(u16 sender, u16 floor, u16 number, u16 position);
+    u16 ReadMapChangeFloor(u32 offset);
+    u16 ReadMapChangeNumber(u32 offset);
+    u16 ReadMapChangePosition(u32 offset);
 
-    bool func_0207d7b8(u16 sender);
+    bool SendDungeonRequest(u16 sender);
 
-    bool func_0207d7ec(u16 sender, u16 a);
-    u16 func_0207d82c(u32 offset);
+    bool SendInteract(u16 sender, u16 target);
+    u16 ReadInteractTarget(u32 offset);
 
-    bool func_0207d864(u16 sender, u16 a);
-    u16 func_0207d8a4(u32 offset);
+    bool SendAttack(u16 sender, u16 target);
+    u16 ReadAttackTarget(u32 offset);
 
-    bool func_0207d8dc(u8 id, u16 sender, u16 a, s32 b, s32 c, s16 d, u16 e, u16 f, s16 g, s16 h, s16 i, s16 j);
-    u8 func_0207d998(u32 offset);
-    u16 func_0207d9d4(u32 offset);
-    u16 func_0207da0c(u32 offset);
-    u16 func_0207da44(u32 offset);
-    s16 func_0207da7c(u32 offset);
-    u16 func_0207dab4(u32 offset);
-    u16 func_0207daec(u32 offset);
-    s16 func_0207db24(u32 offset);
-    s16 func_0207db5c(u32 offset);
-    s16 func_0207db94(u32 offset);
-    s16 func_0207dbcc(u32 offset);
+    bool SendEvent(u8 sequence, u16 source, u16 target, s32 type, s32 flags, s16 amount, u16 direction, u16 distance,
+                   s16 condition, s16 duration, s16 hp, s16 sp);
+    u8 ReadEventSequence(u32 offset);
+    u16 ReadEventTarget(u32 offset);
+    u16 ReadEventType(u32 offset);
+    u16 ReadEventFlags(u32 offset);
+    s16 ReadEventAmount(u32 offset);
+    u16 ReadEventDirection(u32 offset);
+    u16 ReadEventDistance(u32 offset);
+    s16 ReadEventCondition(u32 offset);
+    s16 ReadEventDuration(u32 offset);
+    s16 ReadEventHp(u32 offset);
+    s16 ReadEventSp(u32 offset);
 
-    bool func_0207dc04(u16 sender, u32 first, u32 second);
-    u32 func_0207dc58(u32 offset);
-    u32 func_0207dca0(u32 offset);
+    bool SendRegen(u16 sender, u32 hp, u32 sp);
+    u32 ReadRegenHp(u32 offset);
+    u32 ReadRegenSp(u32 offset);
 
-    bool func_0207dce8(u16 sender, u16 a, u16 b);
-    u16 func_0207dd34(u32 offset);
-    u16 func_0207dd70(u32 offset);
+    bool SendSpawn(u16 sender, u16 position, u16 enemy);
+    u16 ReadSpawnPosition(u32 offset);
+    u16 ReadSpawnEnemy(u32 offset);
 
-    bool func_0207ddac(u16 sender, u16 a, u16 b);
-    u16 func_0207ddf8(u32 offset);
-    u16 func_0207de34(u32 offset);
+    bool SendSummon(u16 sender, u16 position, u16 enemy);
+    u16 ReadSummonPosition(u32 offset);
+    u16 ReadSummonEnemy(u32 offset);
 
-    bool func_0207de70(u16 sender, u16 a, u16 b, u16 c, u16 d, fx32 value);
-    u16 func_0207dee0(u32 offset);
-    u16 func_0207df18(u32 offset);
-    u16 func_0207df50(u32 offset);
-    u16 func_0207df88(u32 offset);
-    fx32 func_0207dfc0(u32 offset);
+    bool SendCommand(u16 sender, u16 type, u16 target, u16 skill, u16 level, fx32 duration);
+    u16 ReadCommandType(u32 offset);
+    u16 ReadCommandTarget(u32 offset);
+    u16 ReadCommandSkill(u32 offset);
+    u16 ReadCommandLevel(u32 offset);
+    fx32 ReadCommandDuration(u32 offset);
 
-    bool func_0207e01c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, u16 d, u16 e);
+    bool SendTargetSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, u16 target, u16 charge);
 
-    bool func_0207e0a4(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u16 arg);
+    bool SendPositionSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, cVecFx32 pos, u16 charge);
 
-    bool func_0207e17c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 first, cVecFx32 second, cVecFx32 third);
+    bool SendLineSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, cVecFx32 first, cVecFx32 second,
+                       cVecFx32 third);
 
-    bool func_0207e30c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, u16 count, const cVecFx32 *positions);
+    bool SendPointsSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, u16 count,
+                         const cVecFx32 *positions);
 
-    bool func_0207e424(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, fx32 value);
-    u16 func_0207e500(u32 offset);
+    bool SendCircleSkill(u16 sequence, u16 sender, bool flag, u16 skill, u16 level, u16 tier, cVecFx32 center, fx32 radius);
+    u16 ReadSkillSequence(u32 offset);
     bool func_0207e578(u32 offset);
-    u16 func_0207e630(u32 offset);
-    u16 func_0207e6a8(u32 offset);
-    u16 func_0207e720(u32 offset);
-    u16 func_0207e798(u32 offset);
-    cVecFx32 func_0207e7d8(u32 offset);
-    u16 func_0207e85c(u32 offset);
-    cVecFx32 func_0207e89c(u32 offset, u16 index);
-    u16 func_0207e92c(u32 offset);
-    cVecFx32 func_0207e964(u32 offset, u16 index);
-    cVecFx32 func_0207e9e4(u32 offset);
-    fx32 func_0207ea44(u32 offset);
+    u16 ReadSkillId(u32 offset);
+    u16 ReadSkillLevel(u32 offset);
+    u16 ReadSkillTier(u32 offset);
+    u16 ReadSkillTarget(u32 offset);
+    cVecFx32 ReadSkillPosition(u32 offset);
+    u16 ReadSkillCharge(u32 offset);
+    cVecFx32 ReadSkillLinePoint(u32 offset, u16 index);
+    u16 ReadSkillPointCount(u32 offset);
+    cVecFx32 ReadSkillPoint(u32 offset, u16 index);
+    cVecFx32 ReadSkillCenter(u32 offset);
+    fx32 ReadSkillRadius(u32 offset);
 
-    bool func_0207eaa0(u16 sender, u16 a, u16 b, u16 c);
-    u16 func_0207eaf8(u32 offset);
-    u16 func_0207eb30(u32 offset);
-    u16 func_0207eb68(u32 offset);
+    bool SendItemUse(u16 sender, u16 target, u16 item, u16 rate);
+    u16 ReadItemUseTarget(u32 offset);
+    u16 ReadItemUseItem(u32 offset);
+    u16 ReadItemUseRate(u32 offset);
 
-    bool func_0207eba0(u16 sender, bool flag, u16 id, const char *text);
-    void func_0207ebf8(u32 offset, bool *flag, u16 *id, char *text);
+    bool SendMessage(u16 sender, bool immediate, u16 counter, const char *text);
+    void ReadMessage(u32 offset, bool *immediate, u16 *counter, char *text);
 
-    bool func_0207ec80(u16 sender, u16 a);
-    u16 func_0207ecc0(u32 offset);
+    bool SendGameOverTimeLeft(u16 sender, u16 time);
+    u16 ReadGameOverTimeLeft(u32 offset);
 
     u16 ReadWord(u32 offset, u16 packet, u32 field) {
         u16 result = 0;
@@ -186,10 +189,10 @@ public:
         return result;
     }
 
-    bool func_020a1658(u16 sender, const char *text, u16 a, u16 b);
-    bool func_020a16b0(u32 offset, char *text);
-    u16 func_020a1700(u32 offset);
-    u16 func_020a1738(u32 offset);
+    bool SendPlayer(u16 sender, const char *name, u16 aidBitmap, u16 startRequested);
+    bool ReadPlayerName(u32 offset, char *name);
+    u16 ReadStartRequested(u32 offset);
+    u16 ReadAidBitmap(u32 offset);
 
     bool SendFloorVote(u16 sender, u16 lastFloorOption, u16 vote, u16 ready);
     u16 ReadFloorVote(u32 offset);
@@ -206,59 +209,59 @@ public:
     bool ReadLotinItem(u32 offset, u32 index, ItemType *type, u8 *id);
     u16 ReadLotinItemsReady(u32 offset);
 
-    bool func_020a1ac8(u16 sender, u16 a);
-    u16 func_020a1b08(u32 offset);
+    bool SendMenuTimeLeft(u16 sender, u16 seconds);
+    u16 ReadMenuTimeLeft(u32 offset);
 
     bool SendLotinRoll(u16 sender, u16 index, u16 roll, u16 ready);
     u16 ReadLotinRollIndex(u32 offset);
     u16 ReadLotinRoll(u32 offset);
     u16 ReadLotinRollsReady(u32 offset);
 
-    bool func_020a1c40(u16 sender, u16 a, u16 b);
-    u16 func_020a1c8c(u32 offset);
-    u16 func_020a1cc4(u32 offset);
+    bool SendVote(u16 sender, u16 choice, u16 ready);
+    u16 ReadVote(u32 offset);
+    u16 ReadVoteReady(u32 offset);
 
-    bool func_020a1cfc(u16 sender, u16 a);
-    u16 func_020a1d48(u32 offset);
+    bool SendCountdown(u16 sender, u16 time);
+    u16 ReadCountdown(u32 offset);
 
-    bool SendAppearance(u16 sender, CharacterAppearance appearance, s32 arg, bool flag, const char *text, u16 value);
+    bool SendAppearance(u16 sender, CharacterAppearance appearance, s32 job, bool option, const char *name, u16 ready);
     bool ReadAppearance(u32 offset, u16 id, CharacterAppearance *appearance);
-    bool func_020a1ea4(u32 offset);
-    bool func_020a1ee4(u32 offset, char *text);
-    u16 func_020a1f34(u32 offset);
+    bool ReadAppearanceOption(u32 offset);
+    bool ReadAppearanceName(u32 offset, char *name);
+    u16 ReadAppearanceReady(u32 offset);
 
-    bool SendStats(u16 sender, UnitStats stats, u16 value);
+    bool SendStats(u16 sender, UnitStats stats, u16 ready);
     bool ReadStats(u32 offset, UnitStats *stats);
-    u16 func_020a2158(u32 offset);
+    u16 ReadStatsReady(u32 offset);
 
-    bool SendAbilities(u16 sender, const s32 *ids, const u8 *levels, u16 count, u16 arg);
+    bool SendAbilities(u16 sender, const s32 *ids, const u8 *levels, u16 count, u16 ready);
     u16 GetAbilityCount(u32 offset);
     bool ReadAbility(u32 offset, u16 index, s32 *id, u8 *level);
-    u16 func_020a22d0(u32 offset);
+    u16 ReadAbilitiesReady(u32 offset);
 
-    bool SendEquipmentFirstHalf(u16 sender, const Equipment *items, u16 arg);
+    bool SendEquipmentFirstHalf(u16 sender, const Equipment *items, u16 ready);
     Equipment ReadEquipmentFirstHalf(u32 offset, s32 index);
-    u16 func_020a2430(u32 offset);
+    u16 ReadEquipmentFirstHalfReady(u32 offset);
 
-    bool SendEquipmentSecondHalf(u16 sender, const Equipment *items, u16 arg);
+    bool SendEquipmentSecondHalf(u16 sender, const Equipment *items, u16 ready);
     Equipment ReadEquipmentSecondHalf(u32 offset, s32 index);
-    u16 func_020a2594(u32 offset);
+    u16 ReadEquipmentSecondHalfReady(u32 offset);
 
-    bool func_020a25cc(u16 sender, s8 value0, s8 value1, s8 value2, s8 value3, s8 value4, s8 value5, const s8 *first,
-                       const u8 *second, const u32 *values, u16 arg);
-    bool func_020a2774(u32 offset, s8 *value0, s8 *value1, s8 *value2, s8 *value3, s8 *value4, s8 *value5);
-    s8 func_020a2854(u32 offset, u32 index);
-    u8 func_020a28a8(u32 offset, u32 index);
-    u32 func_020a2900(u32 offset, u32 index);
-    u16 func_020a2948(u32 offset);
+    bool SendDungeonLayout(u16 sender, s8 floor, s8 type, s8 number, s8 gimmick, s8 start, s8 goal, const s8 *areas,
+                           const u8 *routes, const u32 *gimmickData, u16 ready);
+    bool ReadDungeonLayout(u32 offset, s8 *floor, s8 *type, s8 *number, s8 *gimmick, s8 *start, s8 *goal);
+    s8 ReadDungeonArea(u32 offset, u32 index);
+    u8 ReadDungeonRoutes(u32 offset, u32 index);
+    u32 ReadDungeonGimmickData(u32 offset, u32 index);
+    u16 ReadDungeonLayoutReady(u32 offset);
 
-    bool func_020a2980(u16 sender, const s16 *values, u16 arg);
-    s16 func_020a29fc(u32 offset, u32 row, u32 column);
-    u16 func_020a2a48(u32 offset);
+    bool SendFirstEnemyBlock(u16 sender, const s16 *enemies, u16 ready);
+    s16 ReadFirstEnemyBlock(u32 offset, u32 row, u32 column);
+    u16 ReadFirstEnemyBlockReady(u32 offset);
 
-    bool func_020a2a80(u16 sender, const s16 *values, u16 arg);
-    s16 func_020a2afc(u32 offset, u32 row, u32 column);
-    u16 func_020a2b48(u32 offset);
+    bool SendSecondEnemyBlock(u16 sender, const s16 *enemies, u16 ready);
+    s16 ReadSecondEnemyBlock(u32 offset, u32 row, u32 column);
+    u16 ReadSecondEnemyBlockReady(u32 offset);
 };
 
 class LocalWireless {
@@ -303,7 +306,7 @@ public:
     /* 3C */ u16 mCharacter;
     /* 3E */ u16 mAidBitmap;
     /* 40 */ bool mReceived;
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s32 mError;
     /* 48 */
 
     LocalWireless();
@@ -363,13 +366,13 @@ public:
     void CreateFriendToken(const DWCUserData *user, DWCFriendData *token);
     bool IsEqualFriendData(const DWCFriendData *first, const DWCFriendData *second);
     bool IsValidFriendData(const DWCFriendData *data);
-    bool func_020a403c(s32 arg);
-    void func_020a462c(int value);
+    bool Stop(s32 force);
+    void SetError(int error);
     void Reset();
-    bool func_020a464c() const;
+    bool IsBusy() const;
     bool IsClosing() const;
-    bool func_020a47c0() const;
-    bool func_020a47d0() const;
+    bool IsStopped() const;
+    bool IsReady() const;
     bool IsParentFound(u32 index) const;
     WMBssDesc *GetParent(u32 index);
     void SetAidBitmap(u16 bitmap);
@@ -402,7 +405,7 @@ public:
     /* EC4 */ int mFriendCount;
     /* EC8 */ bool mClosing;
     /* EC9 */ bool mDisconnecting;
-    /* ECA */ bool mUnk_ECA;
+    /* ECA */ bool mIgnoreErrors;
     /* ECC */ s32 mInitResult;
     /* ED0 */ DWCInetResult mInetStatus;
     /* ED4 */ s32 mUnk_ED4;
@@ -415,7 +418,7 @@ public:
     /* EF0 */ bool mUnk_EF0;
     /* EF1 */ bool mChanged;
     /* EF2 */ u8 mUnk_EF2;
-    /* EF3 */ bool mUnk_EF3;
+    /* EF3 */ bool mLoggedIn;
     /* EF4 */ bool mConnected;
     /* EF5 */ u8 mTimeouts[3];
     /* EF8 */ bool mTimedOut;
@@ -466,24 +469,24 @@ public:
     void ShutdownFriendsMatch();
     void func_020a57f0();
     void CleanupInet();
-    bool func_020a58ac(int code) const;
-    bool func_020a5980(int code) const;
-    bool func_020a59c8(int code) const;
-    bool func_020a59e0(int code) const;
-    bool func_020a59f8(int code) const;
-    bool func_020a5a24(int code) const;
-    bool func_020a5a58(int code) const;
+    bool IsConnectError(int code) const;
+    bool IsServiceBusyError(int code) const;
+    bool IsRemovedIdError(int code) const;
+    bool IsServiceEndedError(int code) const;
+    bool IsAccessPointBusyError(int code) const;
+    bool IsNoAccessPointError(int code) const;
+    bool IsIncompatibleAccessPointError(int code) const;
     bool func_020a5ac0(int code) const;
     bool func_020a5ad8(int code) const;
-    bool func_020a5b38(int code) const;
+    bool IsNoResponseError(int code) const;
     u8 GetErrorIndex(int code) const;
     void ConvertLoginName(const char *src, char *dst);
 
     bool Init();
-    bool func_020a5edc(DWCUserData *user, DWCFriendData *friends, int count, u8 *buffer);
-    bool func_020a5f1c(int mode);
-    bool func_020a5f84();
-    bool func_020a5ffc();
+    bool Connect(DWCUserData *user, DWCFriendData *friends, int count, u8 *buffer);
+    bool StartMatching(int mode);
+    bool Disconnect();
+    bool Close();
     void Update();
     bool Send(const u8 *data, u32 size);
     void ClearError();
@@ -494,8 +497,8 @@ public:
     int GetLinkLevel() const;
     int GetNumConnectionHost();
     void ResetTimeout(u32 index);
-    void func_020a63a4(u32 index, bool increment);
-    bool func_020a6400();
+    void UpdateTimeouts(u32 index, bool increment);
+    bool HasTimedOut();
     bool HasFatalError();
     void CreateUserData(DWCUserData *user);
     bool CheckUserData(const DWCUserData *user);
@@ -523,17 +526,17 @@ public:
 
 struct MultiplayerEvent {
     /* 00 */ u16 sequence;
-    /* 02 */ u8 sender;
-    /* 03 */ u8 id;
-    /* 04 */ s32 value1;
-    /* 08 */ s32 value2;
-    /* 0C */ s16 arg1;
-    /* 0E */ u16 arg2;
-    /* 10 */ u16 arg3;
-    /* 12 */ s16 arg4;
-    /* 14 */ s16 arg5;
-    /* 16 */ s16 arg6;
-    /* 18 */ s16 arg7;
+    /* 02 */ u8 source;
+    /* 03 */ u8 target;
+    /* 04 */ s32 type;
+    /* 08 */ s32 flags;
+    /* 0C */ s16 amount;
+    /* 0E */ u16 direction;
+    /* 10 */ u16 distance;
+    /* 12 */ s16 condition;
+    /* 14 */ s16 duration;
+    /* 16 */ s16 hp;
+    /* 18 */ s16 sp;
     /* 1C */
 };
 
@@ -541,13 +544,13 @@ struct MultiplayerAction {
     /* 00 */ u8 sequence;
     /* 01 */ u8 type;
     /* 02 */ u8 caster;
-    /* 03 */ u8 id;
-    /* 04 */ u16 arg1;
-    /* 06 */ u16 arg2;
-    /* 08 */ u16 arg3;
-    /* 0A */ u16 arg4;
+    /* 03 */ u8 target;
+    /* 04 */ u16 skill;
+    /* 06 */ u16 level;
+    /* 08 */ u16 tier;
+    /* 0A */ u16 charge;
     /* 0C */ u8 count;
-    /* 10 */ fx32 value;
+    /* 10 */ fx32 radius;
     /* 14 */ cVecFx32 positions[3];
     /* 44 */
 };
@@ -555,7 +558,7 @@ struct MultiplayerAction {
 class Multiplayer {
 public:
     /* 000 */ s32 mMode;
-    /* 004 */ bool mUnk_04;
+    /* 004 */ bool mErrorReported;
     /* 006 */ u16 mCounters[3];
     /* 00C */ char mMessage[36];
     /* 030 */ u32 mDuration;
@@ -606,13 +609,13 @@ public:
         return active;
     }
 
-    void func_02080458(s32 mode);
+    void ClearBuffers(s32 mode);
     void Update();
     void CheckLocalError();
     void CheckWifiError();
-    void func_02080688();
-    void func_02080698();
-    void func_020806c0();
+    void UpdateLocal();
+    void StepSharing();
+    void SendWifi();
     u8 *GetReceiveBuffer(u32 index);
     u8 *GetSendBuffer();
     u16 GetLocalId();
@@ -646,27 +649,29 @@ public:
     int GetProfileId(const DWCUserData *user, const DWCFriendData *data);
     bool InitLocal();
     bool StartLocal(bool parent, const u16 *info);
-    void func_02080c60(int arg);
+    void StopLocal(int force);
     bool ConnectLocal(u32 parent, const u8 *ssid);
     bool SetLocalEntry(bool enabled);
     void SetLocalError(int error);
-    s32 func_02080cf4();
+    s32 GetLocalError();
     bool InitWifi();
-    bool func_02080d14(DWCUserData *user, DWCFriendData *friends, int count);
-    bool func_02080d60(int mode);
-    void func_02080d78();
-    void func_02080d88();
+    bool ConnectWifi(DWCUserData *user, DWCFriendData *friends, int count);
+    bool StartWifiMatching(int mode);
+    void DisconnectWifi();
+    void CloseWifi();
 
-    void AddEvent(u8 sender, u8 id, s32 value1, s32 value2, s16 a, u16 b, u16 c, s16 d, s16 e, s16 f, s16 g);
+    void AddEvent(u8 source, u8 target, s32 type, s32 flags, s16 amount, u16 direction, u16 distance, s16 condition,
+                  s16 duration, s16 hp, s16 sp);
     MultiplayerEvent *GetLastEvent();
     u8 GetEventSequence();
     bool RecordEvent(u32 sender, u16 sequence);
     void ClearEvents();
-    void func_02080f28(u8 caster, u16 a, u16 b, u16 c, u16 id, u16 d);
-    void func_02081008(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, u16 d);
-    void func_020810e8(u8 caster, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions);
-    void func_0208120c(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &first, const cVecFx32 &second, const cVecFx32 &third);
-    void func_020812e0(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, fx32 value);
+    void AddTargetAction(u8 caster, u16 skill, u16 level, u16 tier, u16 target, u16 charge);
+    void AddPositionAction(u8 caster, u16 skill, u16 level, u16 tier, const cVecFx32 &position, u16 charge);
+    void AddPointsAction(u8 caster, u16 skill, u16 level, u16 tier, u8 count, const cVecFx32 *positions);
+    void AddLineAction(u8 caster, u16 skill, u16 level, u16 tier, const cVecFx32 &first, const cVecFx32 &second,
+                       const cVecFx32 &third);
+    void AddCircleAction(u8 caster, u16 skill, u16 level, u16 tier, const cVecFx32 &center, fx32 radius);
     MultiplayerAction *GetLastAction();
     u8 GetActionSequence();
     bool RecordAction(u32 sender, u8 sequence);

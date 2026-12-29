@@ -1023,7 +1023,7 @@ void cCharacter::UpdateEvent(fx32 elapsed) {
                 }
                 u8 target        = mId;
                 Network *network = Network::GetInstance();
-                network->func_0207d8dc(sequence, mEventSource, target, mEventValue, 0, mEventAmount, 0, 0, 0, 0, 0, 0);
+                network->SendEvent(sequence, mEventSource, target, mEventValue, 0, mEventAmount, 0, 0, 0, 0, 0, 0);
             }
             mEventPending = false;
         }

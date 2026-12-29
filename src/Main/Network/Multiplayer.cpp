@@ -7,7 +7,7 @@ static Multiplayer *sInstance;
 
 Multiplayer::Multiplayer() :
     mMode(),
-    mUnk_04(),
+    mErrorReported(),
     mDuration(3100),
     mStartTime(),
     mDuration2(3100),
@@ -50,7 +50,7 @@ Multiplayer *Multiplayer::GetInstance() {
     return sInstance;
 }
 
-void Multiplayer::func_02080458(s32 mode) {
+void Multiplayer::ClearBuffers(s32 mode) {
     if (mode == 1) {
         MI_CpuClear8(mReceive, sizeof(mReceive));
         MI_CpuClear8(mSend, sizeof(mSend));
@@ -73,7 +73,7 @@ void Multiplayer::Update() {
 }
 
 void Multiplayer::CheckLocalError() {
-    if (FadeManager::GetInstance()->IsFaded() || mUnk_04) {
+    if (FadeManager::GetInstance()->IsFaded() || mErrorReported) {
         return;
     }
     if (mMode == 0) {
@@ -83,45 +83,45 @@ void Multiplayer::CheckLocalError() {
         CAdvManager::GetInstance()->mScript->Reset();
         CAdvManager::GetInstance()->mScript->Start("/script/event/multi_error.lbn");
         CAdvManager::GetInstance()->mScript->Update();
-        func_02080c60(0);
+        StopLocal(0);
         mMode = 0;
         Network::GetInstance()->Init(true, false, 0, NULL, NULL);
-        mUnk_04 = true;
+        mErrorReported = true;
     }
 }
 
 void Multiplayer::CheckWifiError() {
-    if (mUnk_04) {
+    if (mErrorReported) {
         return;
     }
-    if (GetInstance()->GetWifi()->mError || GetInstance()->GetWifi()->func_020a6400()) {
+    if (GetInstance()->GetWifi()->mError || GetInstance()->GetWifi()->HasTimedOut()) {
         if (!FadeManager::GetInstance()->IsFaded()) {
             CAdvManager::GetInstance()->mScript->Reset();
             CAdvManager::GetInstance()->mScript->Start("/script/event/multi_error.lbn");
             CAdvManager::GetInstance()->mScript->Update();
-            mUnk_04 = true;
+            mErrorReported = true;
         }
         if (WifiConnection::GetInstance()->mConnected) {
-            func_02080d78();
+            DisconnectWifi();
         }
     }
 }
 
-void Multiplayer::func_02080688() {
+void Multiplayer::UpdateLocal() {
     LocalWireless::GetInstance()->Update();
 }
 
-void Multiplayer::func_02080698() {
+void Multiplayer::StepSharing() {
     if (LocalWireless::GetInstance()) {
         LocalWireless::GetInstance()->StepSharing(mSend);
     }
 }
 
-void Multiplayer::func_020806c0() {
+void Multiplayer::SendWifi() {
     WifiConnection *wifi = WifiConnection::GetInstance();
     Network *net         = Network::GetInstance();
     if (wifi) {
-        net->func_0207ceec(wifi->Send(mSend, net->GetSendSize()));
+        net->SetSent(wifi->Send(mSend, net->GetSendSize()));
     }
 }
 
@@ -331,8 +331,8 @@ bool Multiplayer::InitLocal() {
 bool Multiplayer::StartLocal(bool parent, const u16 *info) {
     return LocalWireless::GetInstance()->Start(parent, info);
 }
-void Multiplayer::func_02080c60(int arg) {
-    LocalWireless::GetInstance()->func_020a403c(arg);
+void Multiplayer::StopLocal(int force) {
+    LocalWireless::GetInstance()->Stop(force);
 }
 bool Multiplayer::ConnectLocal(u32 parent, const u8 *ssid) {
     return LocalWireless::GetInstance()->ConnectToParent(parent, ssid);
@@ -349,42 +349,43 @@ bool Multiplayer::SetLocalEntry(bool enabled) {
 }
 
 void Multiplayer::SetLocalError(int error) {
-    LocalWireless::GetInstance()->func_020a462c(error);
+    LocalWireless::GetInstance()->SetError(error);
 }
-s32 Multiplayer::func_02080cf4() {
+s32 Multiplayer::GetLocalError() {
     return LocalWireless::GetInstance()->GetError();
 }
 bool Multiplayer::InitWifi() {
     return WifiConnection::GetInstance()->Init();
 }
-bool Multiplayer::func_02080d14(DWCUserData *user, DWCFriendData *friends, int count) {
-    return WifiConnection::GetInstance()->func_020a5edc(user, friends, count, GetReceiveBuffer(0));
+bool Multiplayer::ConnectWifi(DWCUserData *user, DWCFriendData *friends, int count) {
+    return WifiConnection::GetInstance()->Connect(user, friends, count, GetReceiveBuffer(0));
 }
-bool Multiplayer::func_02080d60(int mode) {
-    return WifiConnection::GetInstance()->func_020a5f1c(mode);
+bool Multiplayer::StartWifiMatching(int mode) {
+    return WifiConnection::GetInstance()->StartMatching(mode);
 }
-void Multiplayer::func_02080d78() {
-    WifiConnection::GetInstance()->func_020a5f84();
+void Multiplayer::DisconnectWifi() {
+    WifiConnection::GetInstance()->Disconnect();
 }
-void Multiplayer::func_02080d88() {
-    WifiConnection::GetInstance()->func_020a5ffc();
+void Multiplayer::CloseWifi() {
+    WifiConnection::GetInstance()->Close();
 }
 
-void Multiplayer::AddEvent(u8 sender, u8 id, s32 value1, s32 value2, s16 a, u16 b, u16 c, s16 d, s16 e, s16 f, s16 g) {
-    u16 index               = mEventSequence % 32;
-    mLastEvent              = index;
-    mEvents[index].sequence = mEventSequence;
-    mEvents[index].sender   = sender;
-    mEvents[index].id       = id;
-    mEvents[index].value1   = value1;
-    mEvents[index].value2   = value2;
-    mEvents[index].arg1     = a;
-    mEvents[index].arg2     = b;
-    mEvents[index].arg3     = c;
-    mEvents[index].arg4     = d;
-    mEvents[index].arg5     = e;
-    mEvents[index].arg6     = f;
-    mEvents[index].arg7     = g;
+void Multiplayer::AddEvent(u8 source, u8 target, s32 type, s32 flags, s16 amount, u16 direction, u16 distance, s16 condition,
+                           s16 duration, s16 hp, s16 sp) {
+    u16 index                = mEventSequence % 32;
+    mLastEvent               = index;
+    mEvents[index].sequence  = mEventSequence;
+    mEvents[index].source    = source;
+    mEvents[index].target    = target;
+    mEvents[index].type      = type;
+    mEvents[index].flags     = flags;
+    mEvents[index].amount    = amount;
+    mEvents[index].direction = direction;
+    mEvents[index].distance  = distance;
+    mEvents[index].condition = condition;
+    mEvents[index].duration  = duration;
+    mEvents[index].hp        = hp;
+    mEvents[index].sp        = sp;
     if (++mEventSequence == 224) {
         mEventSequence = 0;
     }
@@ -428,19 +429,19 @@ void Multiplayer::ClearEvents() {
     }
 }
 
-void Multiplayer::func_02080f28(u8 caster, u16 a, u16 b, u16 c, u16 id, u16 d) {
+void Multiplayer::AddTargetAction(u8 caster, u16 skill, u16 level, u16 tier, u16 target, u16 charge) {
     u8 index                 = mActionSequence % 4;
     mLastAction              = index;
     mActions[index].sequence = mActionSequence;
     mActions[index].type     = 0;
     mActions[index].caster   = caster;
-    mActions[index].id       = id;
-    mActions[index].arg1     = a;
-    mActions[index].arg2     = b;
-    mActions[index].arg3     = c;
-    mActions[index].arg4     = d;
+    mActions[index].target   = target;
+    mActions[index].skill    = skill;
+    mActions[index].level    = level;
+    mActions[index].tier     = tier;
+    mActions[index].charge   = charge;
     mActions[index].count    = 0;
-    mActions[index].value    = 0;
+    mActions[index].radius   = 0;
     mActions[index].positions[0].Set(0, 0, 0);
     mActions[index].positions[1].Set(0, 0, 0);
     mActions[index].positions[2].Set(0, 0, 0);
@@ -449,20 +450,20 @@ void Multiplayer::func_02080f28(u8 caster, u16 a, u16 b, u16 c, u16 id, u16 d) {
     }
 }
 
-void Multiplayer::func_02081008(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, u16 d) {
+void Multiplayer::AddPositionAction(u8 caster, u16 skill, u16 level, u16 tier, const cVecFx32 &position, u16 charge) {
     u8 index                     = mActionSequence % 4;
     mLastAction                  = index;
     mActions[index].sequence     = mActionSequence;
     mActions[index].type         = 1;
     mActions[index].caster       = caster;
-    mActions[index].id           = 255;
-    mActions[index].arg1         = a;
-    mActions[index].arg2         = b;
-    mActions[index].arg3         = c;
-    mActions[index].arg4         = d;
+    mActions[index].target       = 255;
+    mActions[index].skill        = skill;
+    mActions[index].level        = level;
+    mActions[index].tier         = tier;
+    mActions[index].charge       = charge;
     mActions[index].count        = 0;
-    mActions[index].value        = 0;
-    mActions[index].positions[0] = pos;
+    mActions[index].radius       = 0;
+    mActions[index].positions[0] = position;
     mActions[index].positions[1].Set(0, 0, 0);
     mActions[index].positions[2].Set(0, 0, 0);
     if (++mActionSequence == 252) {
@@ -470,20 +471,20 @@ void Multiplayer::func_02081008(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &
     }
 }
 
-void Multiplayer::func_020810e8(u8 caster, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions) {
+void Multiplayer::AddPointsAction(u8 caster, u16 skill, u16 level, u16 tier, u8 count, const cVecFx32 *positions) {
     u8 i;
     u8 index                 = mActionSequence % 4;
     mLastAction              = index;
     mActions[index].sequence = mActionSequence;
     mActions[index].type     = 2;
     mActions[index].caster   = caster;
-    mActions[index].id       = 255;
-    mActions[index].arg1     = a;
-    mActions[index].arg2     = b;
-    mActions[index].arg3     = c;
-    mActions[index].arg4     = 0;
+    mActions[index].target   = 255;
+    mActions[index].skill    = skill;
+    mActions[index].level    = level;
+    mActions[index].tier     = tier;
+    mActions[index].charge   = 0;
     mActions[index].count    = count;
-    mActions[index].value    = 0;
+    mActions[index].radius   = 0;
     mActions[index].positions[0].Set(0, 0, 0);
     mActions[index].positions[1].Set(0, 0, 0);
     mActions[index].positions[2].Set(0, 0, 0);
@@ -495,20 +496,20 @@ void Multiplayer::func_020810e8(u8 caster, u16 a, u16 b, u16 c, u8 count, const 
     }
 }
 
-void Multiplayer::func_0208120c(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &first, const cVecFx32 &second,
+void Multiplayer::AddLineAction(u8 caster, u16 skill, u16 level, u16 tier, const cVecFx32 &first, const cVecFx32 &second,
                                 const cVecFx32 &third) {
     u8 index                     = mActionSequence % 4;
     mLastAction                  = index;
     mActions[index].sequence     = mActionSequence;
     mActions[index].type         = 3;
     mActions[index].caster       = caster;
-    mActions[index].id           = 255;
-    mActions[index].arg1         = a;
-    mActions[index].arg2         = b;
-    mActions[index].arg3         = c;
-    mActions[index].arg4         = 0;
+    mActions[index].target       = 255;
+    mActions[index].skill        = skill;
+    mActions[index].level        = level;
+    mActions[index].tier         = tier;
+    mActions[index].charge       = 0;
     mActions[index].count        = 0;
-    mActions[index].value        = 0;
+    mActions[index].radius       = 0;
     mActions[index].positions[0] = first;
     mActions[index].positions[1] = second;
     mActions[index].positions[2] = third;
@@ -517,20 +518,20 @@ void Multiplayer::func_0208120c(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &
     }
 }
 
-void Multiplayer::func_020812e0(u8 caster, u16 a, u16 b, u16 c, const cVecFx32 &pos, fx32 value) {
+void Multiplayer::AddCircleAction(u8 caster, u16 skill, u16 level, u16 tier, const cVecFx32 &center, fx32 radius) {
     u8 index                     = mActionSequence % 4;
     mLastAction                  = index;
     mActions[index].sequence     = mActionSequence;
     mActions[index].type         = 4;
     mActions[index].caster       = caster;
-    mActions[index].id           = 255;
-    mActions[index].arg1         = a;
-    mActions[index].arg2         = b;
-    mActions[index].arg3         = c;
-    mActions[index].arg4         = 0;
+    mActions[index].target       = 255;
+    mActions[index].skill        = skill;
+    mActions[index].level        = level;
+    mActions[index].tier         = tier;
+    mActions[index].charge       = 0;
     mActions[index].count        = 0;
-    mActions[index].value        = value;
-    mActions[index].positions[0] = pos;
+    mActions[index].radius       = radius;
+    mActions[index].positions[0] = center;
     mActions[index].positions[1].Set(0, 0, 0);
     mActions[index].positions[2].Set(0, 0, 0);
     if (++mActionSequence == 252) {

@@ -90,9 +90,9 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
-                multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mCharge);
+                multi->AddTargetAction(mCaster, mSkillId, mLevel, mTier, mTarget, mCharge);
             }
-            sent = Network::GetInstance()->func_0207e01c(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mCharge);
+            sent = Network::GetInstance()->SendTargetSkill(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mCharge);
             break;
         }
         case 2: {
@@ -100,9 +100,10 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
-                multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mTapCount);
+                multi->AddTargetAction(mCaster, mSkillId, mLevel, mTier, mTarget, mTapCount);
             }
-            sent = Network::GetInstance()->func_0207e01c(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mTapCount);
+            sent =
+                Network::GetInstance()->SendTargetSkill(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mTapCount);
             break;
         }
         case 3: {
@@ -110,10 +111,10 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
-                multi->func_02081008(mCaster, mSkillId, mLevel, mTier, mPositions[0], mCharge);
+                multi->AddPositionAction(mCaster, mSkillId, mLevel, mTier, mPositions[0], mCharge);
             }
-            sent = Network::GetInstance()->func_0207e0a4(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0],
-                                                         mCharge);
+            sent = Network::GetInstance()->SendPositionSkill(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0],
+                                                             mCharge);
             break;
         }
         case 4: {
@@ -121,9 +122,9 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
-                multi->func_0208120c(mCaster, mSkillId, mLevel, mTier, mPositions[0], mPositions[1], mPositions[2]);
+                multi->AddLineAction(mCaster, mSkillId, mLevel, mTier, mPositions[0], mPositions[1], mPositions[2]);
             }
-            sent = Network::GetInstance()->func_0207e17c(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0],
+            sent = Network::GetInstance()->SendLineSkill(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0],
                                                          mPositions[1], mPositions[2]);
             break;
         }
@@ -132,10 +133,10 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
-                multi->func_020810e8(mCaster, mSkillId, mLevel, mTier, mPointCount, mPositions);
+                multi->AddPointsAction(mCaster, mSkillId, mLevel, mTier, mPointCount, mPositions);
             }
-            sent = Network::GetInstance()->func_0207e30c(sequence, mCaster, true, mSkillId, mLevel, mTier, mPointCount,
-                                                         mPositions);
+            sent = Network::GetInstance()->SendPointsSkill(sequence, mCaster, true, mSkillId, mLevel, mTier, mPointCount,
+                                                           mPositions);
             break;
         }
         case 6: {
@@ -144,10 +145,10 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (Multiplayer::IsActive()) {
                 sequence = multi->GetActionSequence();
-                multi->func_020812e0(mCaster, mSkillId, mLevel, mTier, mPositions[0], radius);
+                multi->AddCircleAction(mCaster, mSkillId, mLevel, mTier, mPositions[0], radius);
             }
-            sent =
-                Network::GetInstance()->func_0207e424(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0], radius);
+            sent    = Network::GetInstance()->SendCircleSkill(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0],
+                                                              radius);
             mRadius = FX_Div(radius, FX32_CONST(1000));
             break;
         }
@@ -471,11 +472,11 @@ bool cSkillObject::WaitForAction() {
     }
     u32 offset, type;
     bool flag;
-    if (!Network::GetInstance()->func_0207cd3c(mCaster, &offset, &type, &flag)) {
+    if (!Network::GetInstance()->FindSkillPacket(mCaster, &offset, &type, &flag)) {
         return true;
     }
     if (Multiplayer::IsActive()) {
-        u8 sequence = Network::GetInstance()->func_0207e500(offset);
+        u8 sequence = Network::GetInstance()->ReadSkillSequence(offset);
         Multiplayer::GetInstance()->RecordAction((u8) mCaster, sequence);
     }
     cVecFx32 pos(0, 0, 0);
@@ -483,28 +484,28 @@ bool cSkillObject::WaitForAction() {
         case 35:
             mTargetType = 1;
             {
-                s16 target = Network::GetInstance()->func_0207e798(offset);
+                s16 target = Network::GetInstance()->ReadSkillTarget(offset);
                 MoveCaster(target, pos);
             }
             break;
         case 37:
             mTargetType = 0;
-            pos         = Network::GetInstance()->func_0207e7d8(offset);
+            pos         = Network::GetInstance()->ReadSkillPosition(offset);
             MoveCaster(-1, pos);
             break;
         case 39:
             mTargetType = 0;
-            pos         = Network::GetInstance()->func_0207e89c(offset, 0);
+            pos         = Network::GetInstance()->ReadSkillLinePoint(offset, 0);
             MoveCaster(-1, pos);
             break;
         case 40:
             mTargetType = 0;
-            pos         = Network::GetInstance()->func_0207e964(offset, 0);
+            pos         = Network::GetInstance()->ReadSkillPoint(offset, 0);
             MoveCaster(-1, pos);
             break;
         case 41:
             mTargetType = 0;
-            pos         = Network::GetInstance()->func_0207e9e4(offset);
+            pos         = Network::GetInstance()->ReadSkillCenter(offset);
             MoveCaster(-1, pos);
             break;
     }

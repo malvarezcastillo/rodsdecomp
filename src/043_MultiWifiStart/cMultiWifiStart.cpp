@@ -193,7 +193,7 @@ namespace MultiMenu {
                 ChangeMainMenu(53);
             } else {
                 this->SetPage(0);
-                multi->func_02080d78();
+                multi->DisconnectWifi();
             }
             data_020ddbd8->PlaySound(1);
             return result;
@@ -201,14 +201,14 @@ namespace MultiMenu {
         if (mPage == 0 && this->CheckButton(touch, 4, &result)) {
             WifiConnection::GetInstance()->mCharacter = 0xFFFF;
             this->SetPage(1);
-            multi->func_02080d60(0);
+            multi->StartWifiMatching(0);
             data_020ddbd8->PlaySound(0);
             return result;
         }
         if (mPage == 0 && game->GetFriendCount() && this->CheckButton(touch, 5, &result)) {
             WifiConnection::GetInstance()->mCharacter = 0xFFFF;
             this->SetPage(2);
-            multi->func_02080d60(1);
+            multi->StartWifiMatching(1);
             data_020ddbd8->PlaySound(0);
             return result;
         }

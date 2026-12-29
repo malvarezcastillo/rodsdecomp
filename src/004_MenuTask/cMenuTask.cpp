@@ -211,9 +211,9 @@ void cMenuTask::WaitVBlank(s32 arg) {
     if (MenuManager::GetInstance()->mShowCharacters) {
         NNS_G2dUpdateCellTransferStateManager();
         cTaskManager::GetInstance()->SwapBuffersAndWaitVBlank();
-        Network::GetInstance()->func_0207c958();
+        Network::GetInstance()->FillSendBuffer();
         if (Multiplayer::GetInstance() != NULL) {
-            Multiplayer::GetInstance()->func_02080698();
+            Multiplayer::GetInstance()->StepSharing();
         }
         NNS_GfdDoVramTransfer();
         GX_BeginLoadTex();
@@ -224,16 +224,16 @@ void cMenuTask::WaitVBlank(s32 arg) {
         GX_EndLoadTex();
         GX_EndLoadTexPltt();
         if (Multiplayer::GetInstance() != NULL) {
-            Multiplayer::GetInstance()->func_020806c0();
+            Multiplayer::GetInstance()->SendWifi();
         }
     } else {
         cTaskManager::GetInstance()->WaitVBlank();
-        Network::GetInstance()->func_0207c958();
+        Network::GetInstance()->FillSendBuffer();
         if (Multiplayer::GetInstance() != NULL) {
-            Multiplayer::GetInstance()->func_02080698();
+            Multiplayer::GetInstance()->StepSharing();
         }
         if (Multiplayer::GetInstance() != NULL) {
-            Multiplayer::GetInstance()->func_020806c0();
+            Multiplayer::GetInstance()->SendWifi();
         }
     }
     MenuManager::GetInstance()->func_02061684(arg);

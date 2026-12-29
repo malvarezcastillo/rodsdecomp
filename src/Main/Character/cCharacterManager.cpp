@@ -1828,8 +1828,8 @@ void cCharacterManager::func_0205347c(u8 source, u8 target, s32 type, s32 flags,
             sequence           = multi->GetEventSequence();
             multi->AddEvent(source, target, type, flags, amount, direction, distance, condition, duration, hp, sp);
         }
-        Network::GetInstance()->func_0207d8dc(sequence, source, target, type, flags, amount, direction, distance, condition,
-                                              duration, hp, sp);
+        Network::GetInstance()->SendEvent(sequence, source, target, type, flags, amount, direction, distance, condition,
+                                          duration, hp, sp);
     }
 }
 
@@ -1973,7 +1973,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
             SkillManager::GetInstance()->StopDuplicates(0xff, 21, target);
             SkillManager::GetInstance()->StopDuplicates(0xff, 72, target);
         }
-        if (game->mMapType >= 67 && game->mMapType <= 69 && !game->mUnk_14) {
+        if (game->mMapType >= 67 && game->mMapType <= 69 && !game->mMultiplayerMode) {
             int alive = 0;
             for (int i = 0; i < 3; ++i) {
                 cCharacter *member = GetCharacter(i);
@@ -1991,7 +1991,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
                 }
                 static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_02155ce0();
             }
-        } else if (!game->mUnk_14 && defender->mId == 0) {
+        } else if (!game->mMultiplayerMode && defender->mId == 0) {
             static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->func_ov008_021559b8();
             SkillManager::GetInstance()->func_020998b4();
             EffectManager::GetInstance()->RemoveSkillEffects();
@@ -2064,7 +2064,7 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
                     if (!static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mUnk_40 &&
                         character->mScriptFile[0]) {
                         StopFieldMovement();
-                        if (!GetGameData()->mUnk_14) {
+                        if (!GetGameData()->mMultiplayerMode) {
                             CAdvManager::GetInstance()->mScript->Start(character->mScriptFile);
                         }
                         SkillManager::GetInstance()->func_020998b4();
@@ -2149,7 +2149,7 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
     bool recover;
     Network *network = Network::GetInstance();
     for (int i = 0; i < 3; ++i) {
-        if (GetGameData()->mUnk_14 && i != Multiplayer::GetLocalPlayerId()) {
+        if (GetGameData()->mMultiplayerMode && i != Multiplayer::GetLocalPlayerId()) {
             continue;
         }
         cCharacter *character = GetCharacter(i);
@@ -2183,7 +2183,7 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
             if (bonus > 0) {
                 sp = sp * (bonus + 100) / 100;
             }
-            network->func_0207dc04(i, 0, sp);
+            network->SendRegen(i, 0, sp);
             character->mSpRegenTime = 0;
             MenuManager::GetInstance()->RedrawFieldMenu();
         } else if (!stats->mConditions.IsActive(35) && !stats->mConditions.IsActive(31)) {
@@ -2224,7 +2224,7 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
                 int maximum = stats->GetMaxHp();
                 int regen   = vit / 5 + maximum / 100;
                 regen += hp;
-                network->func_0207dc04(i, regen, 0);
+                network->SendRegen(i, regen, 0);
                 character->mHpRegenTime = 0;
                 MenuManager::GetInstance()->RedrawFieldMenu();
             } else {
@@ -2593,7 +2593,7 @@ void cCharacterManager::func_0205540c(s32 connected) {
     }
     if (connected) {
         u16 slot = 0;
-        switch (GetGameData()->mUnk_14) {
+        switch (GetGameData()->mMultiplayerMode) {
             case 0:
                 break;
             case 1:

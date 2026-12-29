@@ -5,45 +5,45 @@
 
 #pragma thumb on
 
-bool Network::func_020a1658(u16 sender, const char *text, u16 a, u16 b) {
+bool Network::SendPlayer(u16 sender, const char *name, u16 aidBitmap, u16 startRequested) {
     bool result = false;
 
     if (GetFreeWords() >= 16) {
         WriteWord(0, MakeHeader(sender, 1));
-        WriteString(1, text, 27);
-        WriteWord(14, a);
-        WriteWord(15, b);
+        WriteString(1, name, 27);
+        WriteWord(14, aidBitmap);
+        WriteWord(15, startRequested);
         CommitPacket(16);
         result = true;
     }
     return result;
 }
 
-bool Network::func_020a16b0(u32 offset, char *text) {
+bool Network::ReadPlayerName(u32 offset, char *name) {
     u16 *data   = mData;
     bool result = false;
-    MI_CpuFill8(text, 0, 27);
+    MI_CpuFill8(name, 0, 27);
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 1) {
-        MI_CpuCopy8(&data[offset + 1], text, 27);
+        MI_CpuCopy8(&data[offset + 1], name, 27);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1700(u32 offset) {
+u16 Network::ReadStartRequested(u32 offset) {
     return ReadWord(offset, 1, 15);
 }
 
-u16 Network::func_020a1738(u32 offset) {
+u16 Network::ReadAidBitmap(u32 offset) {
     return ReadWord(offset, 1, 14);
 }
 
 bool Network::SendFloorVote(u16 sender, u16 lastFloorOption, u16 vote, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 4) {
@@ -67,7 +67,7 @@ u16 Network::ReadFloorReady(u32 offset) {
 
 bool Network::SendExchangeToken(u16 sender, DWCFriendData token, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 8) {
@@ -100,7 +100,7 @@ u16 Network::ReadExchangeReady(u32 offset) {
 
 bool Network::WriteLotinItem(u32 index, u16 type, u16 id) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 36) {
@@ -115,7 +115,7 @@ bool Network::WriteLotinItem(u32 index, u16 type, u16 id) {
 
 bool Network::SendLotinItems(u16 sender, u16 count, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 36) {
@@ -160,19 +160,19 @@ u16 Network::ReadLotinItemsReady(u32 offset) {
     return ReadWord(offset, 12, 2);
 }
 
-bool Network::func_020a1ac8(u16 sender, u16 a) {
+bool Network::SendMenuTimeLeft(u16 sender, u16 seconds) {
     bool result = false;
 
     if (GetFreeWords() >= 2) {
         WriteWord(0, MakeHeader(sender, 13));
-        WriteWord(1, a);
+        WriteWord(1, seconds);
         CommitPacket(2);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1b08(u32 offset) {
+u16 Network::ReadMenuTimeLeft(u32 offset) {
     return ReadWord(offset, 13, 1);
 }
 
@@ -202,48 +202,48 @@ u16 Network::ReadLotinRollsReady(u32 offset) {
     return ReadWord(offset, 14, 3);
 }
 
-bool Network::func_020a1c40(u16 sender, u16 a, u16 b) {
+bool Network::SendVote(u16 sender, u16 choice, u16 ready) {
     bool result = false;
 
     if (GetFreeWords() >= 3) {
         WriteWord(0, MakeHeader(sender, 15));
-        WriteWord(1, a);
-        WriteWord(2, b);
+        WriteWord(1, choice);
+        WriteWord(2, ready);
         CommitPacket(3);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1c8c(u32 offset) {
+u16 Network::ReadVote(u32 offset) {
     return ReadWord(offset, 15, 1);
 }
 
-u16 Network::func_020a1cc4(u32 offset) {
+u16 Network::ReadVoteReady(u32 offset) {
     return ReadWord(offset, 15, 2);
 }
 
-bool Network::func_020a1cfc(u16 sender, u16 a) {
+bool Network::SendCountdown(u16 sender, u16 time) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 2) {
         WriteWord(0, MakeHeader(sender, 16));
-        WriteWord(1, a);
+        WriteWord(1, time);
         CommitPacket(2);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1d48(u32 offset) {
+u16 Network::ReadCountdown(u32 offset) {
     return ReadWord(offset, 16, 1);
 }
 
-bool Network::SendAppearance(u16 sender, CharacterAppearance appearance, s32 arg, bool flag, const char *text, u16 value) {
+bool Network::SendAppearance(u16 sender, CharacterAppearance appearance, s32 job, bool option, const char *name, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 21) {
@@ -252,10 +252,10 @@ bool Network::SendAppearance(u16 sender, CharacterAppearance appearance, s32 arg
         WriteWord(2, appearance.mUnk_08);
         WriteWord(3, appearance.mUnk_0C);
         WriteWord(4, appearance.mUnk_18);
-        WriteWord(5, arg);
-        WriteWord(6, flag);
-        WriteString(7, text, 27);
-        WriteWord(20, value);
+        WriteWord(5, job);
+        WriteWord(6, option);
+        WriteString(7, name, 27);
+        WriteWord(20, ready);
         CommitPacket(21);
         result = true;
     }
@@ -282,7 +282,7 @@ bool Network::ReadAppearance(u32 offset, u16 id, CharacterAppearance *appearance
     return result;
 }
 
-bool Network::func_020a1ea4(u32 offset) {
+bool Network::ReadAppearanceOption(u32 offset) {
     u16 *data   = mData;
     bool result = false;
 
@@ -295,27 +295,27 @@ bool Network::func_020a1ea4(u32 offset) {
     return result;
 }
 
-bool Network::func_020a1ee4(u32 offset, char *text) {
+bool Network::ReadAppearanceName(u32 offset, char *name) {
     u16 *data   = mData;
     bool result = false;
-    MI_CpuFill8(text, 0, 27);
+    MI_CpuFill8(name, 0, 27);
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 3) {
-        MI_CpuCopy8(&data[offset + 7], text, 27);
+        MI_CpuCopy8(&data[offset + 7], name, 27);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1f34(u32 offset) {
+u16 Network::ReadAppearanceReady(u32 offset) {
     return ReadWord(offset, 3, 20);
 }
 
-bool Network::SendStats(u16 sender, UnitStats stats, u16 value) {
+bool Network::SendStats(u16 sender, UnitStats stats, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 20) {
@@ -347,7 +347,7 @@ bool Network::SendStats(u16 sender, UnitStats stats, u16 value) {
         WriteWord(16, stats.mAgi);
         WriteWord(17, stats.mDex);
         WriteWord(18, stats.mLuk);
-        WriteWord(19, value);
+        WriteWord(19, ready);
         CommitPacket(20);
         result = true;
     }
@@ -384,13 +384,13 @@ bool Network::ReadStats(u32 offset, UnitStats *stats) {
     return result;
 }
 
-u16 Network::func_020a2158(u32 offset) {
+u16 Network::ReadStatsReady(u32 offset) {
     return ReadWord(offset, 4, 19);
 }
 
-bool Network::SendAbilities(u16 sender, const s32 *ids, const u8 *levels, u16 count, u16 arg) {
+bool Network::SendAbilities(u16 sender, const s32 *ids, const u8 *levels, u16 count, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 11) {
@@ -404,7 +404,7 @@ bool Network::SendAbilities(u16 sender, const s32 *ids, const u8 *levels, u16 co
             pair |= (u16) ids[i] << 8;
             WriteWord(2 + i, pair);
         }
-        WriteWord(10, arg);
+        WriteWord(10, ready);
         CommitPacket(11);
         result = true;
     }
@@ -440,13 +440,13 @@ bool Network::ReadAbility(u32 offset, u16 index, s32 *id, u8 *level) {
     return result;
 }
 
-u16 Network::func_020a22d0(u32 offset) {
+u16 Network::ReadAbilitiesReady(u32 offset) {
     return ReadWord(offset, 5, 10);
 }
 
-bool Network::SendEquipmentFirstHalf(u16 sender, const Equipment *items, u16 arg) {
+bool Network::SendEquipmentFirstHalf(u16 sender, const Equipment *items, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 30) {
@@ -461,7 +461,7 @@ bool Network::SendEquipmentFirstHalf(u16 sender, const Equipment *items, u16 arg
             WriteWord(base + 6, items[i].mCards[2]);
             WriteWord(base + 7, items[i].mCards[3]);
         }
-        WriteWord(29, arg);
+        WriteWord(29, ready);
         CommitPacket(30);
         result = true;
     }
@@ -488,13 +488,13 @@ Equipment Network::ReadEquipmentFirstHalf(u32 offset, s32 index) {
     return result;
 }
 
-u16 Network::func_020a2430(u32 offset) {
+u16 Network::ReadEquipmentFirstHalfReady(u32 offset) {
     return ReadWord(offset, 6, 29);
 }
 
-bool Network::SendEquipmentSecondHalf(u16 sender, const Equipment *items, u16 arg) {
+bool Network::SendEquipmentSecondHalf(u16 sender, const Equipment *items, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 30) {
@@ -509,7 +509,7 @@ bool Network::SendEquipmentSecondHalf(u16 sender, const Equipment *items, u16 ar
             WriteWord(base + 6, items[i].mCards[2]);
             WriteWord(base + 7, items[i].mCards[3]);
         }
-        WriteWord(29, arg);
+        WriteWord(29, ready);
         CommitPacket(30);
         result = true;
     }
@@ -536,87 +536,87 @@ Equipment Network::ReadEquipmentSecondHalf(u32 offset, s32 index) {
     return result;
 }
 
-u16 Network::func_020a2594(u32 offset) {
+u16 Network::ReadEquipmentSecondHalfReady(u32 offset) {
     return ReadWord(offset, 7, 29);
 }
 
-bool Network::func_020a25cc(u16 sender, s8 value0, s8 value1, s8 value2, s8 value3, s8 value4, s8 value5, const s8 *first,
-                            const u8 *second, const u32 *values, u16 arg) {
+bool Network::SendDungeonLayout(u16 sender, s8 floor, s8 type, s8 number, s8 gimmick, s8 start, s8 goal, const s8 *areas,
+                                const u8 *routes, const u32 *gimmickData, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 23) {
         WriteWord(0, MakeHeader(sender, 8));
-        u16 pair = value0;
-        pair |= (u16) (value1 & 0xFF) << 8;
+        u16 pair = floor;
+        pair |= (u16) (type & 0xFF) << 8;
         WriteWord(1, pair);
-        pair = value2;
-        pair |= (u16) (value3 & 0xFF) << 8;
+        pair = number;
+        pair |= (u16) (gimmick & 0xFF) << 8;
         WriteWord(2, pair);
-        pair = value4;
-        pair |= (u16) (value5 & 0xFF) << 8;
+        pair = start;
+        pair |= (u16) (goal & 0xFF) << 8;
         WriteWord(3, pair);
-        pair = first[0];
-        pair |= (u16) (first[1] & 0xFF) << 8;
+        pair = areas[0];
+        pair |= (u16) (areas[1] & 0xFF) << 8;
         WriteWord(4, pair);
-        pair = first[2];
-        pair |= (u16) (first[3] & 0xFF) << 8;
+        pair = areas[2];
+        pair |= (u16) (areas[3] & 0xFF) << 8;
         WriteWord(5, pair);
-        pair = first[4];
-        pair |= (u16) (first[5] & 0xFF) << 8;
+        pair = areas[4];
+        pair |= (u16) (areas[5] & 0xFF) << 8;
         WriteWord(6, pair);
-        pair = first[6];
-        pair |= (u16) (first[7] & 0xFF) << 8;
+        pair = areas[6];
+        pair |= (u16) (areas[7] & 0xFF) << 8;
         WriteWord(7, pair);
-        WriteWord(8, first[8]);
-        pair = second[0];
-        pair |= (u16) (second[1] & 0xFF) << 8;
+        WriteWord(8, areas[8]);
+        pair = routes[0];
+        pair |= (u16) (routes[1] & 0xFF) << 8;
         WriteWord(9, pair);
-        pair = second[2];
-        pair |= (u16) (second[3] & 0xFF) << 8;
+        pair = routes[2];
+        pair |= (u16) (routes[3] & 0xFF) << 8;
         WriteWord(10, pair);
-        pair = second[4];
-        pair |= (u16) (second[5] & 0xFF) << 8;
+        pair = routes[4];
+        pair |= (u16) (routes[5] & 0xFF) << 8;
         WriteWord(11, pair);
-        pair = second[6];
-        pair |= (u16) (second[7] & 0xFF) << 8;
+        pair = routes[6];
+        pair |= (u16) (routes[7] & 0xFF) << 8;
         WriteWord(12, pair);
-        WriteWord(13, second[8]);
+        WriteWord(13, routes[8]);
         for (u32 i = 0; i < 4; i++) {
             u32 base = 14 + i * 2;
-            pair     = values[i] >> 16;
+            pair     = gimmickData[i] >> 16;
             WriteWord(base, pair);
-            pair = values[i];
+            pair = gimmickData[i];
             WriteWord(base + 1, pair);
         }
-        WriteWord(22, arg);
+        WriteWord(22, ready);
         CommitPacket(23);
         result = true;
     }
     return result;
 }
 
-bool Network::func_020a2774(u32 offset, s8 *value0, s8 *value1, s8 *value2, s8 *value3, s8 *value4, s8 *value5) {
+bool Network::ReadDungeonLayout(u32 offset, s8 *floor, s8 *type, s8 *number, s8 *gimmick, s8 *start, s8 *goal) {
     u16 *data  = mData;
     s32 result = false;
-    if (value0) {
-        *value0 = 0;
+    if (floor) {
+        *floor = 0;
     }
-    if (value1) {
-        *value1 = 0;
+    if (type) {
+        *type = 0;
     }
-    if (value2) {
-        *value2 = 0;
+    if (number) {
+        *number = 0;
     }
-    if (value3) {
-        *value3 = 0;
+    if (gimmick) {
+        *gimmick = 0;
     }
-    if (value4) {
-        *value4 = 0;
+    if (start) {
+        *start = 0;
     }
-    if (value5) {
-        *value5 = 0;
+    if (goal) {
+        *goal = 0;
     }
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
@@ -624,25 +624,25 @@ bool Network::func_020a2774(u32 offset, s8 *value0, s8 *value1, s8 *value2, s8 *
     if (GetPacketType(data[offset]) == 8) {
         u16 pair;
         pair = (data + offset)[1];
-        if (value0) {
-            *value0 = pair;
+        if (floor) {
+            *floor = pair;
         }
-        if (value1) {
-            *value1 = pair >> 8;
+        if (type) {
+            *type = pair >> 8;
         }
         pair = (data + offset)[2];
-        if (value2) {
-            *value2 = pair;
+        if (number) {
+            *number = pair;
         }
-        if (value3) {
-            *value3 = pair >> 8;
+        if (gimmick) {
+            *gimmick = pair >> 8;
         }
         pair = (data + offset)[3];
-        if (value4) {
-            *value4 = pair;
+        if (start) {
+            *start = pair;
         }
-        if (value5) {
-            *value5 = pair >> 8;
+        if (goal) {
+            *goal = pair >> 8;
         }
         result = true;
     }
@@ -650,7 +650,7 @@ bool Network::func_020a2774(u32 offset, s8 *value0, s8 *value1, s8 *value2, s8 *
 }
 
 // The indexed readers below also require a packet of the expected type.
-s8 Network::func_020a2854(u32 offset, u32 index) {
+s8 Network::ReadDungeonArea(u32 offset, u32 index) {
     s8 result;
     u16 *data = mData;
 
@@ -668,7 +668,7 @@ s8 Network::func_020a2854(u32 offset, u32 index) {
     return result;
 }
 
-u8 Network::func_020a28a8(u32 offset, u32 index) {
+u8 Network::ReadDungeonRoutes(u32 offset, u32 index) {
     s8 result;
     u16 *data = mData;
 
@@ -686,7 +686,7 @@ u8 Network::func_020a28a8(u32 offset, u32 index) {
     return result;
 }
 
-u32 Network::func_020a2900(u32 offset, u32 index) {
+u32 Network::ReadDungeonGimmickData(u32 offset, u32 index) {
     u32 result;
     u16 *data = mData;
 
@@ -700,13 +700,13 @@ u32 Network::func_020a2900(u32 offset, u32 index) {
     return result;
 }
 
-u16 Network::func_020a2948(u32 offset) {
+u16 Network::ReadDungeonLayoutReady(u32 offset) {
     return ReadWord(offset, 8, 22);
 }
 
-bool Network::func_020a2980(u16 sender, const s16 *values, u16 arg) {
+bool Network::SendFirstEnemyBlock(u16 sender, const s16 *enemies, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 27) {
@@ -714,17 +714,17 @@ bool Network::func_020a2980(u16 sender, const s16 *values, u16 arg) {
         for (u32 row = 0; row < 5; row++) {
             for (u32 col = 0; col < 5; col++) {
                 u32 index = col + row * 5;
-                WriteWord(index + 1, values[index]);
+                WriteWord(index + 1, enemies[index]);
             }
         }
-        WriteWord(26, arg);
+        WriteWord(26, ready);
         CommitPacket(27);
         result = true;
     }
     return result;
 }
 
-s16 Network::func_020a29fc(u32 offset, u32 row, u32 column) {
+s16 Network::ReadFirstEnemyBlock(u32 offset, u32 row, u32 column) {
     s16 result;
     u16 *data = mData;
 
@@ -737,13 +737,13 @@ s16 Network::func_020a29fc(u32 offset, u32 row, u32 column) {
     return result;
 }
 
-u16 Network::func_020a2a48(u32 offset) {
+u16 Network::ReadFirstEnemyBlockReady(u32 offset) {
     return ReadWord(offset, 9, 26);
 }
 
-bool Network::func_020a2a80(u16 sender, const s16 *values, u16 arg) {
+bool Network::SendSecondEnemyBlock(u16 sender, const s16 *enemies, u16 ready) {
     bool result = false;
-    if (func_0207cef4() == 1) {
+    if (WasSent() == 1) {
         return false;
     }
     if (GetFreeWords() >= 22) {
@@ -751,17 +751,17 @@ bool Network::func_020a2a80(u16 sender, const s16 *values, u16 arg) {
         for (u32 row = 0; row < 4; row++) {
             for (u32 col = 0; col < 5; col++) {
                 u32 index = col + row * 5;
-                WriteWord(index + 1, values[index]);
+                WriteWord(index + 1, enemies[index]);
             }
         }
-        WriteWord(21, arg);
+        WriteWord(21, ready);
         CommitPacket(22);
         result = true;
     }
     return result;
 }
 
-s16 Network::func_020a2afc(u32 offset, u32 row, u32 column) {
+s16 Network::ReadSecondEnemyBlock(u32 offset, u32 row, u32 column) {
     s16 result;
     u16 *data = mData;
 
@@ -774,6 +774,6 @@ s16 Network::func_020a2afc(u32 offset, u32 row, u32 column) {
     return result;
 }
 
-u16 Network::func_020a2b48(u32 offset) {
+u16 Network::ReadSecondEnemyBlockReady(u32 offset) {
     return ReadWord(offset, 10, 21);
 }

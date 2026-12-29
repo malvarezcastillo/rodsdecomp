@@ -452,7 +452,7 @@ void MenuManager::LoadMenu(bool sub, s32 id) {
             menu = new(0, NULL, 0) MultiMenu::cMultiStart();
             break;
         case 46:
-            if (GetGameData()->mUnk_14) {
+            if (GetGameData()->mMultiplayerMode) {
                 cOverlayManager::GetInstance()->Load(33);
                 menu = new(0, NULL, 0) MultiMenu::cMultiLobby();
             } else {
@@ -461,7 +461,7 @@ void MenuManager::LoadMenu(bool sub, s32 id) {
             }
             break;
         case 47:
-            if (GetGameData()->mUnk_14) {
+            if (GetGameData()->mMultiplayerMode) {
                 cOverlayManager::GetInstance()->Load(35);
                 menu = new(0, NULL, 0) MultiMenu::cMultiLotin();
             } else {
@@ -511,7 +511,7 @@ void MenuManager::LoadMenu(bool sub, s32 id) {
             break;
         case 59:
             cOverlayManager::GetInstance()->Load(45);
-            if (GetGameData()->mUnk_14) {
+            if (GetGameData()->mMultiplayerMode) {
                 menu = new(0, NULL, 0) MultiMenu::cMultiGameOver();
             } else {
                 menu = new(0, NULL, 0) MultiMenu::cMultiGameOverSingle();

@@ -5,7 +5,7 @@ bool LocalWireless::Init() {
     if (IsMode(0) && IsState(0)) {
         SetMode(1);
         SetState(1);
-        func_020a462c(0);
+        SetError(0);
         mClosing = false;
         result   = true;
     }
@@ -34,12 +34,12 @@ bool LocalWireless::Start(bool parent, const u16 *info) {
     return result;
 }
 
-bool LocalWireless::func_020a403c(s32 arg) {
+bool LocalWireless::Stop(s32 force) {
     bool result = false;
     if (mClosing) {
         return result;
     }
-    if (mPending && arg == 0) {
+    if (mPending && force == 0) {
         result         = true;
         mStopRequested = true;
     } else {
@@ -175,7 +175,7 @@ void LocalWireless::Update() {
         return;
     }
     if (mStopRequested) {
-        func_020a403c(0);
+        Stop(0);
     }
     switch (GetState()) {
         case 0:
@@ -263,7 +263,7 @@ void LocalWireless::StepSharing(u8 *data) {
         return;
     }
     mReceived = false;
-    if (mUnk_44 == 0) {
+    if (mError == 0) {
         WMErrCode result = WM_StepDataSharing(&gSharing, (u16 *) data, &gDataSet);
         if (result == WM_ERRCODE_SUCCESS) {
             mReceived = true;
@@ -273,17 +273,17 @@ void LocalWireless::StepSharing(u8 *data) {
     }
 }
 
-void LocalWireless::func_020a462c(int value) {
-    mUnk_44 = value;
+void LocalWireless::SetError(int error) {
+    mError = error;
 }
 int LocalWireless::GetError() const {
-    return mUnk_44;
+    return mError;
 }
 void LocalWireless::Reset() {
     WM_Reset(NULL);
 }
 
-bool LocalWireless::func_020a464c() const {
+bool LocalWireless::IsBusy() const {
     bool result = false;
     switch (mState) {
         case 0:
@@ -347,10 +347,10 @@ bool LocalWireless::IsSharing() const {
     return false;
 }
 
-bool LocalWireless::func_020a47c0() const {
+bool LocalWireless::IsStopped() const {
     return IsState(0);
 }
-bool LocalWireless::func_020a47d0() const {
+bool LocalWireless::IsReady() const {
     return IsState(3);
 }
 bool LocalWireless::IsParentFound(u32 index) const {

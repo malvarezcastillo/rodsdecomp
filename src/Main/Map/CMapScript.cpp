@@ -652,7 +652,7 @@ void CMapScript::func_0206506c() {
         u8 index         = RandomRangeInclusive(0, mEnemyCount - 1);
         u16 enemy        = mEnemies[index];
         Network *network = Network::GetInstance();
-        network->func_0207dce8(i, positions[i], enemy);
+        network->SendSpawn(i, positions[i], enemy);
         ++mSpawned;
     }
     if (positions) {
@@ -691,7 +691,7 @@ void CMapScript::func_0206511c() {
                 u8 index         = RandomRangeInclusive(0, count - 1);
                 u16 enemy        = mEnemies[index];
                 Network *network = Network::GetInstance();
-                network->func_0207dce8(0, positions[i], enemy);
+                network->SendSpawn(0, positions[i], enemy);
                 mLastSpawnPosition = positions[i];
                 ++mSpawned;
                 break;
@@ -714,7 +714,7 @@ void CMapScript::SummonEnemies(u32 count) {
         u8 index         = RandomRangeInclusive(0, mSummonEnemyCount - 1);
         u16 enemy        = mSummonEnemies[index];
         Network *network = Network::GetInstance();
-        network->func_0207ddac(i, positions[i], enemy);
+        network->SendSummon(i, positions[i], enemy);
         ++mSummoned;
     }
     if (positions) {

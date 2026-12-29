@@ -82,7 +82,7 @@ namespace MultiMenu {
         G2S_SetBG2Offset(0, 0);
 
         u16 slot = 0;
-        switch (data_020ddb30->mUnk_14) {
+        switch (data_020ddb30->mMultiplayerMode) {
             case 0:
                 break;
             case 1:
@@ -204,7 +204,7 @@ namespace MultiMenu {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
-        if (game->mUnk_14 == 2 && WifiConnection::GetInstance()->HasFatalError()) {
+        if (game->mMultiplayerMode == 2 && WifiConnection::GetInstance()->HasFatalError()) {
             data_020ddbd8->StopBgm(0);
             data_020ddbd8->StopSound(0, -1);
             for (i = 0; i < 20; ++i) {
@@ -215,20 +215,20 @@ namespace MultiMenu {
         }
 
         if (touch->flags & 4) {
-            if (game->mUnk_14 == 1) {
+            if (game->mMultiplayerMode == 1) {
                 ChangeMainMenu(45);
-            } else if (game->mUnk_14 == 2) {
-                if (WifiConnection::GetInstance()->func_020a6400()) {
-                    WifiConnection::GetInstance()->func_020a63a4(0, false);
+            } else if (game->mMultiplayerMode == 2) {
+                if (WifiConnection::GetInstance()->HasTimedOut()) {
+                    WifiConnection::GetInstance()->UpdateTimeouts(0, false);
                     ChangeMainMenu(56);
                 } else {
                     if (WifiConnection::GetInstance()->HasFatalError()) {
                         return result;
                     }
                     ChangeMainMenu(54);
-                    WifiConnection::GetInstance()->mUnk_ECA = true;
+                    WifiConnection::GetInstance()->mIgnoreErrors = true;
                 }
-                multi->func_02080d78();
+                multi->DisconnectWifi();
                 WifiConnection::GetInstance()->ClearError();
             }
             for (u32 i = 0; i < 3; ++i) {
@@ -239,8 +239,8 @@ namespace MultiMenu {
             }
             characters->func_020558bc(0);
             MenuManager::GetInstance()->func_02061738();
-            game->mFloor   = 0;
-            multi->mUnk_04 = false;
+            game->mFloor          = 0;
+            multi->mErrorReported = false;
         }
         return result;
     }
@@ -269,20 +269,20 @@ namespace MultiMenu {
     }
 
     void cMultiError::DrawText() {
-        if (data_020ddb30->mUnk_14 == 1) {
+        if (data_020ddb30->mMultiplayerMode == 1) {
             mMessage.SetMessage(183);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
-            if (Multiplayer::GetInstance()->func_02080cf4() == 1) {
+            if (Multiplayer::GetInstance()->GetLocalError() == 1) {
                 mMessage.SetMessage(57);
                 this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 43, 0, 0);
-            } else if (Multiplayer::GetInstance()->func_02080cf4() == 2) {
+            } else if (Multiplayer::GetInstance()->GetLocalError() == 2) {
                 mMessage.SetMessage(56);
                 this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 43, 0, 0);
             }
-        } else if (data_020ddb30->mUnk_14 == 2) {
+        } else if (data_020ddb30->mMultiplayerMode == 2) {
             mMessage.SetMessage(184);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
-            if (Multiplayer::GetInstance()->GetWifi()->func_020a6400()) {
+            if (Multiplayer::GetInstance()->GetWifi()->HasTimedOut()) {
                 mMessage.SetMessage(54);
                 this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 43, 0, 0);
             } else {
@@ -303,7 +303,7 @@ namespace MultiMenu {
 
     void cMultiError::DrawIcon() {
         bool visible = true;
-        if (data_020ddb30->mUnk_14 == 2 && Multiplayer::GetInstance()->GetWifi()->HasFatalError()) {
+        if (data_020ddb30->mMultiplayerMode == 2 && Multiplayer::GetInstance()->GetWifi()->HasFatalError()) {
             visible = false;
         }
         if (visible) {

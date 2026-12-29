@@ -540,8 +540,8 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                 if (MenuManager::GetInstance()->mReturnMenuId != 255 && MenuManager::GetInstance()->mReturnMenuId != 39) {
                     s32 next                                  = MenuManager::GetInstance()->mReturnMenuId;
                     MenuManager::GetInstance()->mReturnMenuId = 255;
-                    if (data_020ddb30->mUnk_14 && (next == 59 || next == 47)) {
-                        if (data_020ddb30->mUnk_14 == 1) {
+                    if (data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
+                        if (data_020ddb30->mMultiplayerMode == 1) {
                             ChangeMainMenu(45);
                             MenuManager::GetInstance()->func_0206170c(0);
                         } else {
@@ -554,7 +554,7 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->func_0206170c(0);
                             }
                         }
-                    } else if (!data_020ddb30->mUnk_14 && (next == 59 || next == 47)) {
+                    } else if (!data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
                         data_020ddb30->mFlags->Set(91);
                         ReturnToFieldMenu();
                     } else {

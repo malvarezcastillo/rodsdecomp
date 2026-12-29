@@ -445,7 +445,7 @@ void cFieldMenu::DrawIcons() {
     u8 index          = menu->GetCharacterSlot() % 3;
     if (menu->mShowLinkLevel) {
         u8 sequence = 17;
-        if (data_020ddb30->mUnk_14 == 2) {
+        if (data_020ddb30->mMultiplayerMode == 2) {
             sequence = 21;
         }
         int level = 0;

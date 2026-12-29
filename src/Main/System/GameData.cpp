@@ -218,22 +218,22 @@ GameData *GameData::GetInstance() {
 GameData::GameData() :
     mCellFiles(256),
     mCellPacks(128) {
-    mMode         = 7;
-    mUnk_14       = 0;
-    mUnk_18       = 0;
-    mChangingTask = true;
-    mUnk_1C       = 0;
-    mFlags        = NULL;
-    mProgress     = 0;
-    mMapFlags     = NULL;
-    mLanguage     = 1;
-    mUnk_2C       = 0;
-    mDay          = 0;
-    mUnk_1688     = 0;
-    mMapType      = 0;
-    mMapNo        = 0;
-    mUnk_3A       = 0;
-    mUnk_3C       = 21;
+    mMode            = 7;
+    mMultiplayerMode = 0;
+    mUnk_18          = 0;
+    mChangingTask    = true;
+    mUnk_1C          = 0;
+    mFlags           = NULL;
+    mProgress        = 0;
+    mMapFlags        = NULL;
+    mLanguage        = 1;
+    mUnk_2C          = 0;
+    mDay             = 0;
+    mUnk_1688        = 0;
+    mMapType         = 0;
+    mMapNo           = 0;
+    mUnk_3A          = 0;
+    mUnk_3C          = 21;
     for (s32 i = 0; i < 3; ++i) {
         mPartyPositions[i].x = 0;
         mPartyPositions[i].y = 0;
@@ -733,22 +733,22 @@ void GameData::ResetMultiDungeon() {
     memset(mEnemies, -1, sizeof(mEnemies));
     memset(mGimmickData, 0, sizeof(mGimmickData));
     mGimmickRemaining = 0;
-    mUnk_1A88         = 0;
-    mUnk_1A89         = 0;
-    mUnk_1A8C         = 0;
+    mNextDungeonNo    = 0;
+    mNextPosition     = 0;
+    mMapCount         = 0;
 }
 
-void GameData::func_02074bfc(s8 value) {
-    mUnk_1A88 = value;
+void GameData::SetNextDungeonNo(s8 value) {
+    mNextDungeonNo = value;
 }
-s8 GameData::func_02074c08() {
-    return mUnk_1A88;
+s8 GameData::GetNextDungeonNo() {
+    return mNextDungeonNo;
 }
-void GameData::func_02074c14(s8 value) {
-    mUnk_1A89 = value;
+void GameData::SetNextPosition(s8 value) {
+    mNextPosition = value;
 }
-s8 GameData::func_02074c20() {
-    return mUnk_1A89;
+s8 GameData::GetNextPosition() {
+    return mNextPosition;
 }
 void GameData::SetDungeonSyncPhase(u8 phase) {
     mDungeonSyncPhase = phase;
@@ -756,11 +756,11 @@ void GameData::SetDungeonSyncPhase(u8 phase) {
 u8 GameData::GetDungeonSyncPhase() {
     return mDungeonSyncPhase;
 }
-void GameData::func_02074c44() {
-    ++mUnk_1A8C;
+void GameData::IncrementMapCount() {
+    ++mMapCount;
 }
-s32 GameData::func_02074c54() {
-    return mUnk_1A8C;
+s32 GameData::GetMapCount() {
+    return mMapCount;
 }
 
 s32 GameData::GetLastFloorOption() {

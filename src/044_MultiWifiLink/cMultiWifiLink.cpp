@@ -91,7 +91,7 @@ namespace MultiMenu {
             GameData *data     = data_020ddb30;
             Multiplayer *multi = Multiplayer::GetInstance();
             DWCUserData *user  = data->GetWifiUser();
-            multi->func_02080d14(user, data->GetFriends(), 20);
+            multi->ConnectWifi(user, data->GetFriends(), 20);
         }
     };
 
@@ -104,7 +104,7 @@ namespace MultiMenu {
             mStep = 22;
         } else if (mode == 2) {
             mStep = 14;
-            Multiplayer::GetInstance()->func_02080d88();
+            Multiplayer::GetInstance()->CloseWifi();
         }
         mSaveError  = 0;
         mMenuId     = 55;
@@ -278,7 +278,7 @@ namespace MultiMenu {
                     break;
                 case 13:
                     this->SetStep(14);
-                    Multiplayer::GetInstance()->func_02080d88();
+                    Multiplayer::GetInstance()->CloseWifi();
                     break;
                 case 15:
                     if (Multiplayer::GetInstance()->GetWifi()->mChanged || IsProfileDirty(data_020ddb30->GetWifiUser())) {
@@ -316,7 +316,7 @@ namespace MultiMenu {
                         break;
                     case 22:
                         this->SetStep(14);
-                        Multiplayer::GetInstance()->func_02080d88();
+                        Multiplayer::GetInstance()->CloseWifi();
                         break;
                 }
                 data_020ddbd8->PlaySound(0);
@@ -327,7 +327,7 @@ namespace MultiMenu {
                     case 19:
                     case 20:
                         ChangeMainMenu(51);
-                        Multiplayer::GetInstance()->func_02080d88();
+                        Multiplayer::GetInstance()->CloseWifi();
                         break;
                     case 21:
                         this->SetStep(11);
@@ -588,7 +588,7 @@ namespace MultiMenu {
     }
 
     void cMultiWifiLink::WaitForLink() {
-        if (Multiplayer::GetInstance()->GetWifi()->mUnk_EF3) {
+        if (Multiplayer::GetInstance()->GetWifi()->mLoggedIn) {
             if (data_020ddb30->IsWifiSavePending()) {
                 data_020ddb30->SetWifiSavePending(false);
                 this->SetStep(4);
@@ -602,7 +602,7 @@ namespace MultiMenu {
     }
 
     void cMultiWifiLink::WaitForDisconnect() {
-        if (!Multiplayer::GetInstance()->GetWifi()->mUnk_EF3) {
+        if (!Multiplayer::GetInstance()->GetWifi()->mLoggedIn) {
             data_020ddb30->CompactFriends();
             this->SetStep(15);
         }

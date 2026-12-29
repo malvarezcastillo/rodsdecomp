@@ -957,12 +957,12 @@ int Lua_MultiStart(lua_State *state) {
         case 0:
             game->mFloor = 0;
             MenuManager::GetInstance()->func_02061914(45, 7);
-            game->mUnk_14 = 1;
+            game->mMultiplayerMode = 1;
             game->CopyPartyIds();
             break;
         case 1: {
-            game->mFloor  = 0;
-            game->mUnk_14 = 2;
+            game->mFloor           = 0;
+            game->mMultiplayerMode = 2;
             game->CopyPartyIds();
             u8 slot = game->mSaveSlot;
             // The game pairs scalar new here with array delete on both exit paths.
@@ -1046,7 +1046,7 @@ int Lua_ExitChatMultiDungeon(lua_State *state) {
     s32 id                = LocalId();
     data_020ddb08->func_020558bc(id);
     MenuManager::GetInstance()->func_02061738();
-    Multiplayer::GetInstance()->func_02080d78();
+    Multiplayer::GetInstance()->DisconnectWifi();
     MenuManager::GetInstance()->mFieldTextId = 18;
     MenuManager::GetInstance()->func_02061914(56, 7);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MULTI_START;

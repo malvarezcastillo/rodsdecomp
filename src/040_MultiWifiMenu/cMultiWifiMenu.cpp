@@ -79,7 +79,7 @@ namespace MultiMenu {
         this->vfunc_0C();
         this->vfunc_10();
         if (Multiplayer::CreateWifi()) {
-            Multiplayer::GetInstance()->func_02080458(2);
+            Multiplayer::GetInstance()->ClearBuffers(2);
             u16 id                = Multiplayer::GetLocalPlayerId();
             Multiplayer *receiver = Multiplayer::GetInstance();
             Multiplayer *sender   = Multiplayer::GetInstance();
@@ -192,7 +192,7 @@ namespace MultiMenu {
             MenuManager::GetInstance()->mShowLinkLevel = false;
             ReturnToFieldMenu();
             data_020ddbd8->PlaySound(1);
-            data_020ddb30->mUnk_14 = 0;
+            data_020ddb30->mMultiplayerMode = 0;
             Multiplayer::DestroyWifi();
             Network::GetInstance()->Init(true, false, 0, NULL, NULL);
             data_020ddb30->mFlags->Set(91);

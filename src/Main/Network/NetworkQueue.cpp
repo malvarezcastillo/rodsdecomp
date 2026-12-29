@@ -21,7 +21,7 @@ Network::Network() :
     mRead(),
     mWrite(),
     mPacketCount(),
-    mUnk_22C(),
+    mSent(),
     mRepeated(),
     mSkipped(),
     mReceivedSequence(),
@@ -75,7 +75,7 @@ void Network::Init(bool single, bool local, u16 id, u8 *send, u8 *receive) {
         mSequence[i] = 1;
     }
     mSendWords = 2;
-    mUnk_22C   = 0;
+    mSent      = 0;
 }
 
 u32 Network::GetFreeWords() {
@@ -127,7 +127,7 @@ void Network::CommitPacket(u32 words) {
     ++mPacketCount;
 }
 
-void Network::func_0207c958() {
+void Network::FillSendBuffer() {
     u16 *send  = mSend;
     u32 pos    = mRead;
     u32 left   = mPacketCount;
@@ -141,7 +141,7 @@ void Network::func_0207c958() {
     send[0]    = mSequence[mLocalId];
     send[1]    = 0;
     mSendWords = 2;
-    if (left && func_0207cef4() != 1) {
+    if (left && WasSent() != 1) {
         while (left) {
             u32 type  = GetPacketType(mQueue[pos]);
             u32 words = type == 40 ? mQueue[(pos + 6) & 255] * 6 + 7 : sPacketWords[type];
@@ -298,7 +298,7 @@ u32 Network::FindPacket(u32 sender, u32 type, u32 *index) {
     return result;
 }
 
-bool Network::func_0207cd3c(u32 sender, u32 *offset, u32 *type, bool *flag) {
+bool Network::FindSkillPacket(u32 sender, u32 *offset, u32 *type, bool *flag) {
     bool result = false;
     if (offset) {
         *offset = 0;
@@ -381,7 +381,7 @@ void Network::SetLocalId(u16 id) {
 }
 
 u16 *Network::GetPeerBuffer(u16 id) {
-    if (mLocalId == id && data_020ddb30->mUnk_14 == 2) {
+    if (mLocalId == id && data_020ddb30->mMultiplayerMode == 2) {
         return mLocalData;
     }
     return (u16 *) ((u8 *) mData + 168 * id);
@@ -391,10 +391,10 @@ u32 Network::GetSendSize() {
     return mSendWords * 2;
 }
 
-void Network::func_0207ceec(u8 value) {
-    mUnk_22C = value;
+void Network::SetSent(u8 sent) {
+    mSent = sent;
 }
 
-u8 Network::func_0207cef4() {
-    return mUnk_22C;
+u8 Network::WasSent() {
+    return mSent;
 }

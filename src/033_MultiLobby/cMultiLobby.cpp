@@ -142,14 +142,14 @@ namespace MultiMenu {
             }
             if (mDelay < WAITING) {
                 OSTick elapsed = this->Elapsed();
-                Network::GetInstance()->func_020a1cfc(0, START_DELAY - OS_TicksToMilliSeconds(elapsed));
+                Network::GetInstance()->SendCountdown(0, START_DELAY - OS_TicksToMilliSeconds(elapsed));
             }
         }
         void ReadCountdown() {
             if (mReceived == mPlayers && mDelay == WAITING) {
                 u32 offset = Network::GetInstance()->FindPacket(0, 16, NULL);
                 if (offset) {
-                    mDelay     = Network::GetInstance()->func_020a1d48(offset);
+                    mDelay     = Network::GetInstance()->ReadCountdown(offset);
                     mStartTime = OS_GetTick();
                 }
             }
@@ -602,7 +602,7 @@ namespace MultiMenu {
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReceived & (1 << i))) {
                     offset = Network::GetInstance()->FindPacket(i, 8, NULL);
-                    if (offset && Network::GetInstance()->func_020a2948(offset)) {
+                    if (offset && Network::GetInstance()->ReadDungeonLayoutReady(offset)) {
                         mReceived |= (1 << i) + 1;
                     }
                 }
@@ -611,7 +611,7 @@ namespace MultiMenu {
         } else if (mReceived == 0) {
             offset = Network::GetInstance()->FindPacket(0, 8, NULL);
             if (offset) {
-                Network::GetInstance()->func_020a2774(offset, &floor, &type, &number, &gimmick, &start, &goal);
+                Network::GetInstance()->ReadDungeonLayout(offset, &floor, &type, &number, &gimmick, &start, &goal);
                 data_020ddb30->mFloor       = floor;
                 data_020ddb30->mDungeonType = type;
                 data_020ddb30->mDungeonNo   = number;
@@ -619,12 +619,12 @@ namespace MultiMenu {
                 data_020ddb30->mStart       = start;
                 data_020ddb30->mGoal        = goal;
                 for (u32 i = 0; i < 9; ++i) {
-                    areas[i]                        = Network::GetInstance()->func_020a2854(offset, i);
+                    areas[i]                        = Network::GetInstance()->ReadDungeonArea(offset, i);
                     data_020ddb30->mAreas[(s32) i]  = areas[i];
-                    routes[i]                       = Network::GetInstance()->func_020a28a8(offset, i);
+                    routes[i]                       = Network::GetInstance()->ReadDungeonRoutes(offset, i);
                     data_020ddb30->mRoutes[(s32) i] = routes[i];
                     if (i < 4) {
-                        values[i]                            = Network::GetInstance()->func_020a2900(offset, i);
+                        values[i]                            = Network::GetInstance()->ReadDungeonGimmickData(offset, i);
                         data_020ddb30->mGimmickData[(s32) i] = values[i];
                     }
                 }
@@ -634,7 +634,7 @@ namespace MultiMenu {
             offset = Network::GetInstance()->FindPacket(0, 8, NULL);
             if (offset) {
                 bool same = true;
-                Network::GetInstance()->func_020a2774(offset, &floor, &type, &number, &gimmick, &start, &goal);
+                Network::GetInstance()->ReadDungeonLayout(offset, &floor, &type, &number, &gimmick, &start, &goal);
                 CheckDungeonField(floor, &GameData::mFloor, same);
                 CheckDungeonField(type, &GameData::mDungeonType, same);
                 CheckDungeonField(number, &GameData::mDungeonNo, same);
@@ -642,12 +642,12 @@ namespace MultiMenu {
                 CheckDungeonField(start, &GameData::mStart, same);
                 CheckDungeonField(goal, &GameData::mGoal, same);
                 for (u32 i = 0; i < 9; ++i) {
-                    areas[i] = Network::GetInstance()->func_020a2854(offset, i);
+                    areas[i] = Network::GetInstance()->ReadDungeonArea(offset, i);
                     CheckDungeonEntry(areas[i], &GameData::mAreas, i, same);
-                    routes[i] = Network::GetInstance()->func_020a28a8(offset, i);
+                    routes[i] = Network::GetInstance()->ReadDungeonRoutes(offset, i);
                     CheckDungeonEntry(routes[i], &GameData::mRoutes, i, same);
                     if (i < 4) {
-                        values[i] = Network::GetInstance()->func_020a2900(offset, i);
+                        values[i] = Network::GetInstance()->ReadDungeonGimmickData(offset, i);
                         CheckDungeonEntry(values[i], &GameData::mGimmickData, i, same);
                     }
                 }
@@ -672,8 +672,8 @@ namespace MultiMenu {
                 values[i] = game->mGimmickData[(s32) i];
             }
         }
-        Network::GetInstance()->func_020a25cc(mLocalId, floor, type, number, gimmick, start, goal, areas, routes, values,
-                                              mReceived == mPlayers);
+        Network::GetInstance()->SendDungeonLayout(mLocalId, floor, type, number, gimmick, start, goal, areas, routes, values,
+                                                  mReceived == mPlayers);
         if (mDelay < WAITING && mDelay < OS_TicksToMilliSeconds(this->Elapsed())) {
             this->SetPage(8);
             ResetExchange(*this);
@@ -692,8 +692,8 @@ namespace MultiMenu {
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReceived & (1 << i))) {
                     offset = Network::GetInstance()->FindPacket(i, PACKET, NULL);
-                    if (offset && (FirstArea == 0 ? Network::GetInstance()->func_020a2a48(offset)
-                                                  : Network::GetInstance()->func_020a2b48(offset))) {
+                    if (offset && (FirstArea == 0 ? Network::GetInstance()->ReadFirstEnemyBlockReady(offset)
+                                                  : Network::GetInstance()->ReadSecondEnemyBlockReady(offset))) {
                         mReceived |= (1 << i) + 1;
                     }
                 }
@@ -704,8 +704,8 @@ namespace MultiMenu {
             if (offset) {
                 for (u32 i = 0; i < COUNT; ++i) {
                     for (u32 j = 0; j < 5; ++j) {
-                        enemies[i][j] = FirstArea == 0 ? Network::GetInstance()->func_020a29fc(offset, i, j)
-                                                       : Network::GetInstance()->func_020a2afc(offset, i, j);
+                        enemies[i][j] = FirstArea == 0 ? Network::GetInstance()->ReadFirstEnemyBlock(offset, i, j)
+                                                       : Network::GetInstance()->ReadSecondEnemyBlock(offset, i, j);
                         data_020ddb30->mEnemies[(s32) (i + FirstArea)][(s32) j] = enemies[i][j];
                     }
                 }
@@ -717,8 +717,8 @@ namespace MultiMenu {
                 bool same = true;
                 for (u32 i = 0; i < COUNT; ++i) {
                     for (u32 j = 0; j < 5; ++j) {
-                        enemies[i][j] = FirstArea == 0 ? Network::GetInstance()->func_020a29fc(offset, i, j)
-                                                       : Network::GetInstance()->func_020a2afc(offset, i, j);
+                        enemies[i][j] = FirstArea == 0 ? Network::GetInstance()->ReadFirstEnemyBlock(offset, i, j)
+                                                       : Network::GetInstance()->ReadSecondEnemyBlock(offset, i, j);
                         CheckEnemy(enemies[i][j], i + FirstArea, j, same);
                     }
                 }
@@ -735,9 +735,9 @@ namespace MultiMenu {
             }
         }
         if (FirstArea == 0) {
-            Network::GetInstance()->func_020a2980(mLocalId, &enemies[0][0], mReceived == mPlayers);
+            Network::GetInstance()->SendFirstEnemyBlock(mLocalId, &enemies[0][0], mReceived == mPlayers);
         } else {
-            Network::GetInstance()->func_020a2a80(mLocalId, &enemies[0][0], mReceived == mPlayers);
+            Network::GetInstance()->SendSecondEnemyBlock(mLocalId, &enemies[0][0], mReceived == mPlayers);
         }
         if (mDelay < WAITING && mDelay < OS_TicksToMilliSeconds(this->Elapsed())) {
             if (FirstArea == 0) {

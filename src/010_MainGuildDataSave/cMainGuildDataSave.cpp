@@ -375,7 +375,7 @@ u8 cMainGuildDataSave::vfunc_5C(MenuTouch *touch, u8 result) {
                             data_020ddb30->mMode = 7;
                             MenuManager::GetInstance()->func_0206170c(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
-                            data_020ddb30->mUnk_14                    = 0;
+                            data_020ddb30->mMultiplayerMode           = 0;
                             data_020ddb30->mFlags->Set(91);
                             data_020ddbd8->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId != 255) {

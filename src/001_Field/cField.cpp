@@ -232,7 +232,7 @@ void cField::vfunc_54() {
         data_020ddbbc->SetUnitSlot(GetLocalId());
         data_020ddbbc->ResetOffset();
         cCharacterManager *characters = data_020ddb08;
-        if (!GetGameData()->mUnk_14) {
+        if (!GetGameData()->mMultiplayerMode) {
             characters->func_02054b28(0, 0, true);
             characters->func_02054b28(GetGameData()->mPartyIds[1], 1, true);
             characters->func_02054b28(GetGameData()->mPartyIds[2], 2, true);
@@ -608,9 +608,9 @@ void cField::CharacterSize::Draw(DisplayList *manager) {
 void cField::WaitVBlank(int count) {
     NNS_G2dUpdateCellTransferStateManager();
     cTaskManager::GetInstance()->SwapBuffersAndWaitVBlank();
-    Network::GetInstance()->func_0207c958();
+    Network::GetInstance()->FillSendBuffer();
     if (Multiplayer::GetInstance()) {
-        Multiplayer::GetInstance()->func_02080698();
+        Multiplayer::GetInstance()->StepSharing();
     }
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
@@ -624,7 +624,7 @@ void cField::WaitVBlank(int count) {
     cModelResourceManager::ClearAllPending(true);
     cPartikun::ClearPending(true);
     if (Multiplayer::GetInstance()) {
-        Multiplayer::GetInstance()->func_020806c0();
+        Multiplayer::GetInstance()->SendWifi();
     }
     MenuManager::GetInstance()->func_02061684(count);
 }
@@ -679,7 +679,7 @@ void cField::UpdateTimers(bool multiplayer) {
     if (CAdvManager::GetInstance()->mScript->IsRunning()) {
         return;
     }
-    if (multiplayer && !network->func_0207cef4()) {
+    if (multiplayer && !network->WasSent()) {
         Multiplayer *multi            = Multiplayer::GetInstance();
         GameData *game                = GetGameData();
         cCharacterManager *characters = data_020ddb08;
@@ -705,13 +705,13 @@ void cField::UpdateTimers(bool multiplayer) {
                 }
                 u32 packet = network->FindPacket(j, 44, NULL);
                 if (packet) {
-                    multi->SetTimer(0, network->func_0207ecc0(packet));
+                    multi->SetTimer(0, network->ReadGameOverTimeLeft(packet));
                 }
             }
         }
         if (multi->IsTimerActive(0)) {
             id = GetLocalId();
-            network->func_0207ec80(id, multi->GetTimeLeft(0));
+            network->SendGameOverTimeLeft(id, multi->GetTimeLeft(0));
             if (multi->CheckTimeout(0)) {
                 CAdvManager::GetInstance()->mScript->Start("/script/event/multi_gameover.lbn");
             }
@@ -730,7 +730,7 @@ static u32 sNetworkFrame;
 
 void cField::UpdateNetwork(bool local, bool wifi) {
     Network *network = Network::GetInstance();
-    if ((!local && !wifi) || network->func_0207cef4()) {
+    if ((!local && !wifi) || network->WasSent()) {
         return;
     }
     u32 cycle;
@@ -748,20 +748,20 @@ void cField::UpdateNetwork(bool local, bool wifi) {
     u32 phase = sNetworkFrame % 15;
     cycle     = sNetworkFrame / 15;
     if (wifi && dungeon && phase == 0) {
-        value = game->func_02074c54();
-        s8 x  = game->func_02074c08();
-        s8 y  = game->func_02074c20();
-        network->func_0207d2b0(multi->GetLocalId(), id, value, x, y);
+        value           = game->GetMapCount();
+        s8 number       = game->GetNextDungeonNo();
+        s8 nextPosition = game->GetNextPosition();
+        network->SendLastMapChange(multi->GetLocalId(), id, value, number, nextPosition);
     } else if (dungeon && phase == 1) {
         CFlag *flags = game->mFlags;
         u16 bits     = (flags->Test(99) << 2) | (flags->Test(97) | (flags->Test(98) << 1));
-        network->func_0207d10c(multi->GetLocalId(), id, bits);
+        network->SendGimmickFlags(multi->GetLocalId(), id, bits);
     } else if (dungeon && phase >= 2 && phase <= 5) {
         u32 index = phase - 2;
-        network->func_0207d1c4(multi->GetLocalId(), id, index, game->mGimmickData[index]);
+        network->SendGimmickData(multi->GetLocalId(), id, index, game->mGimmickData[index]);
     } else if (phase == 6) {
         u16 sender = multi->GetLocalId();
-        network->func_0207d3b8(sender, multi->GetCounters());
+        network->SendMessageCounters(sender, multi->GetCounters());
     } else if (phase >= 12 && phase < 15) {
         u16 slot              = phase - 12;
         cCharacter *character = characters->GetCharacter(slot);
@@ -773,11 +773,11 @@ void cField::UpdateNetwork(bool local, bool wifi) {
             if (slot == player) {
                 if (!(cycle & 1)) {
                     u16 sender = multi->GetLocalId();
-                    network->func_0207cefc(sender, id, slot, character->mStats.GetHp(), character->mStats.mBase.mSp);
+                    network->SendHpSp(sender, id, slot, character->mStats.GetHp(), character->mStats.mBase.mSp);
                 // The original uses OR here, so every movement state qualifies.
                 } else if (character->mEventMoveState != 1 || character->mEventMoveState != 7) {
                     cVecFx32 position = character->GetPosition();
-                    network->func_0207d018(multi->GetLocalId(), id, slot, position);
+                    network->SendPosition(multi->GetLocalId(), id, slot, position);
                 }
             }
         }
@@ -795,39 +795,39 @@ void cField::UpdateNetwork(bool local, bool wifi) {
             position = character->GetPosition();
         }
         if (!(cycle & 1)) {
-            network->func_0207cefc(multi->GetLocalId(), id, slot, hp, sp);
+            network->SendHpSp(multi->GetLocalId(), id, slot, hp, sp);
         } else {
-            network->func_0207d018(multi->GetLocalId(), id, slot, position);
+            network->SendPosition(multi->GetLocalId(), id, slot, position);
         }
     }
     if (sNetworkFrame % 5 == 0) {
         MultiplayerEvent *event = Multiplayer::GetInstance()->GetLastEvent();
         if (event) {
-            network->func_0207d8dc(event->sequence, event->sender, event->id, event->value1, event->value2, event->arg1,
-                                   event->arg2, event->arg3, event->arg4, event->arg5, event->arg6, event->arg7);
+            network->SendEvent(event->sequence, event->source, event->target, event->type, event->flags, event->amount,
+                               event->direction, event->distance, event->condition, event->duration, event->hp, event->sp);
         }
         MultiplayerAction *action = Multiplayer::GetInstance()->GetLastAction();
         if (action) {
             switch (action->type) {
                 case 0:
-                    network->func_0207e01c(action->sequence, action->caster, true, action->arg1, action->arg2, action->arg3,
-                                           action->id, action->arg4);
+                    network->SendTargetSkill(action->sequence, action->caster, true, action->skill, action->level,
+                                             action->tier, action->target, action->charge);
                     break;
                 case 1:
-                    network->func_0207e0a4(action->sequence, action->caster, true, action->arg1, action->arg2, action->arg3,
-                                           action->positions[0], action->arg4);
+                    network->SendPositionSkill(action->sequence, action->caster, true, action->skill, action->level,
+                                               action->tier, action->positions[0], action->charge);
                     break;
                 case 2:
-                    network->func_0207e30c(action->sequence, action->caster, true, action->arg1, action->arg2, action->arg3,
-                                           action->count, action->positions);
+                    network->SendPointsSkill(action->sequence, action->caster, true, action->skill, action->level,
+                                             action->tier, action->count, action->positions);
                     break;
                 case 3:
-                    network->func_0207e17c(action->sequence, action->caster, true, action->arg1, action->arg2, action->arg3,
+                    network->SendLineSkill(action->sequence, action->caster, true, action->skill, action->level, action->tier,
                                            action->positions[0], action->positions[1], action->positions[2]);
                     break;
                 case 4:
-                    network->func_0207e424(action->sequence, action->caster, true, action->arg1, action->arg2, action->arg3,
-                                           action->positions[0], action->value);
+                    network->SendCircleSkill(action->sequence, action->caster, true, action->skill, action->level,
+                                             action->tier, action->positions[0], action->radius);
                     break;
             }
         }
@@ -1007,7 +1007,7 @@ void cField::ChangeMap() {
             }
         }
     }
-    game.func_02074c44();
+    game.IncrementMapCount();
     game.mMode         = 3;
     game.mChangingTask = false;
     game.mUnk_1C       = 0;
