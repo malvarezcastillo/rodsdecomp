@@ -508,6 +508,8 @@ static inline void SetPhysicalRates(CharacterStats::Values4 &values, const u16 (
     values.mValues[3] = physical[3];
 }
 
+// Not matching yet: 154 bytes differ. The original keeps the defender in r6, the skill in r7 and the damage in r5, the
+// compiler uses r5, r6 and r7. Two loads of the target's unit ID also use another stack slot.
 bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 attack, u8 forceCritical, Damage *damage) {
     int amount;
     int targetUnit;

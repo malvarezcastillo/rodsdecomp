@@ -3,6 +3,7 @@
 - [Add a source file](#add-a-source-file)
 - [Match its functions](#match-its-functions)
 - [Mark it as complete](#mark-it-as-complete)
+- [Functions that don't match yet](#functions-that-dont-match-yet)
 - [Fake matches](#fake-matches)
 - [ARM and Thumb](#arm-and-thumb)
 - [Classes](#classes)
@@ -49,12 +50,22 @@ When every function and all of the data match, add `complete` below the file's n
 
 If only symbol names differ, `ninja apply` copies the names from your code to `symbols.txt`. It can't choose between a static variable and its section when both have the same address. In that case, rename the symbol by hand and add `local` at the end of its line.
 
+## Functions that don't match yet
+
+Nearly all of the game has source code, but some functions still differ from the original. A comment that starts with `Not matching yet` marks each of them and says what the difference is. Most are a pair of swapped registers or instructions. This command lists them:
+
+```shell
+git grep -n -A1 'Not matching yet' -- src libs
+```
+
+The build links the original code of a file until all of its functions match. Remove the comment when a function matches.
+
 ## Fake matches
 
 Some functions only match with code that the original programmers surely didn't write, such as an optimization pragma around a single function or `volatile` on an ordinary variable. The bytes are right, so their files count as complete, but the real source is still unknown. A comment that starts with `Fake match:` marks each of these places. This command lists them:
 
 ```shell
-git grep -n 'Fake match:' -- src libs
+git grep -n 'Fake match:' -- src include libs
 ```
 
 Only add one when nothing natural works, and say in the comment what the original does. Finding the real source of one is a welcome contribution.
@@ -99,12 +110,17 @@ The compiler generates the functions in `.init` to construct global objects and 
 
 The compiler chooses registers and stack slots from the form of the source. These rules come from small test files and from functions that match now:
 
-- Values that are in use at the same time get their registers in the order of their first assignments. The order of the declarations doesn't matter.
+- Values that are in use at the same time get their registers in the order of their first assignments. The order of the declarations rarely matters. `cMainGuild::DrawButtons` is an exception.
 - Local variables whose address is taken are on the stack in reverse order of their declarations.
 - When there are not enough registers, the order in which values are computed decides which stack slot each one gets. A name for a repeated expression, declared early, can swap two slots. `cCondition::Update` has an example.
 - `start += count` and a new variable `tailStart = start + count` lead to different registers in the whole function, from its first instruction on. `CFlag::SetRange` has an example.
 - `*dst++ = ch;` and `*dst = ch; ++dst;` give the same instructions with other registers. So do `x = (a ? b : c) - d;` and an `if` with two complete assignments. `cMessage.cpp` has examples of both.
 - The operands of a multiplication change places if a factor gets its own variable or the calculation moves into an inline function, as in `cApfBin::IntersectWalls`.
+- An inline function that returns a global variable gives other registers than the variable itself. `cMultiStart::vfunc_5C` only matches with `GetGameData()`, not with `data_020ddb30`.
+- The type of a local variable matters even when its value stays the same. In `LotinDraw.hpp`, `s32 sequence` instead of `u16 sequence` moves another load. An enum type instead of `s32` can change where a value is loaded, as with `CharacterAppearance::UnitId` in `cMainEquipSelect::CompareEquipment`.
+- `a ? 0 : 1` and the same expression with two enumerators give `movne` and `moveq` in the opposite order. `cMultiCharMake::SetPage` has an example.
+- `Equipment item; item = *source;` copies member by member and leaves out the members that nothing uses. `Equipment item = *source;` copies the whole structure. `cMainCard::DrawDialogText` has an example.
+- In `Inventory::GetInstance()->Add(x)`, the compiler may load `x` after the call to `GetInstance`. If the original loads it first, store the instance in a pointer, as in `cMainHave::DrawDiscardButtons`.
 
 ## Order of data
 
@@ -117,6 +133,11 @@ The compiler sorts the static data of a file by size, so its order in the ROM is
 In a file with classes, the type info takes part too. Put it in front of the reversed list: for each class in the order of declaration, including the base classes from headers, its type info, its name and its vtable. Compare the exact sizes, without padding, and sort `.data` and `.rodata` together. For `cNtrVrm.cpp`, this predicts the order of all 14 classes, including the copies that the linker drops.
 
 If variables of the same size are in the wrong order, change the order of their declarations. A missing variable, for example one that only an unused function needs, also changes the result. `hash2.c` in NitroSDK has such a case.
+
+Two more rules decide which data exists at all:
+
+- A string in an `inline` function becomes an object of its own. All other strings of a file share one, `@stringBase0`.
+- The compiler drops a static variable of a file if nothing uses it, but it keeps an unused static variable of a function. `cMainEffect::DrawGauges` has an example.
 
 ## Useful commands
 

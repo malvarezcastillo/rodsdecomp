@@ -204,6 +204,8 @@ static u32 func_ov062_02163c7c(int bits) {
     return SOC_HtoNl(mask);
 }
 
+// Not matching yet: the original keeps config->dns1[3] in r2, the compiler in ip. About 5,200 variants from decomp-permuter
+// didn't change that.
 static void func_ov062_02163cd0(DWCACWork *work) {
     DWCACConfigAp *config;
     SOCInAddr dns1;

@@ -905,6 +905,8 @@ s32 Inventory::MovableQuantity(s32 carried, ItemType type, s32 index, s32 *outId
     return result;
 }
 
+// Not matching yet: at the start, the original writes `notify` back to its stack slot two instructions earlier. About 3,600
+// variants from decomp-permuter didn't change that.
 bool Inventory::AddItem(ItemType type, s32 id, s32 quantity, bool notify, s32 carried) {
     switch (type) {
         case ITEM_CONSUMPTION:

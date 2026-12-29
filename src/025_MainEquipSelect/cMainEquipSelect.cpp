@@ -508,6 +508,7 @@ void cMainEquipSelect::DrawNotice() {
     this->DrawMessage(mText, 32, color, &menu->mMenuMessage, false, 10, 178, 0, 0);
 }
 
+// Not matching yet: two registers are swapped. The original keeps the palette of the details button in r7 and a zero in r6.
 void cMainEquipSelect::DrawButtons() {
     if (MenuManager::GetInstance()->mItemId != 0xff && mCanEquip) {
         MenuButtonSequence sequence = GetButtonSequence(2, ACTION_BUTTON, ACTION_BUTTON_DOWN);

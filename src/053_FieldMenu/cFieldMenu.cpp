@@ -86,6 +86,7 @@ void cFieldMenu::vfunc_0C() {
     mRedraw = true;
 }
 
+// Not matching yet: two instructions in front of the call that gets the tile offset of BG1 are in the other order.
 void cFieldMenu::vfunc_10() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
@@ -406,6 +407,7 @@ void cFieldMenu::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadSubPalette(block, path);
 }
 
+// Not matching yet: the original saves the stride on the stack before it loads the bonus, the compiler after.
 void cFieldMenu::DrawAttribute(void *tiles, u16 stride, u16 value, s32 bonus, s32 color, s32 bonusColor, u16 x, u16 y,
                                s32 font, bool zero) {
     char text[8];

@@ -13,7 +13,7 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The full build links every module and reproduces the ROM. Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
+The full build links every module and reproduces the ROM. Whatever has no matching source yet is taken from your ROM at build time. These parts are built from source:
 
 - NitroSDK (except the BIOS calls) and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
@@ -22,7 +22,9 @@ The full build links every module and reproduces the ROM. Code that has not been
 - The Metrowerks C library and C++ runtime (`libs/msl`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
-- Most of the game itself: memory, files, resources, fonts, graphics, sound, wireless play, scripts, items, skills, quests, maps, characters, effects, and most scenes and menus (`src`)
+- The game itself (`src`), except the files with [functions that don't match yet](docs/decompiling.md#functions-that-dont-match-yet)
+
+Some data also comes from the ROM: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service.
 
 Run `ninja report` to get the current progress figures.
 

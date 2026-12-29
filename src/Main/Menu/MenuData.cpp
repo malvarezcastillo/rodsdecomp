@@ -229,6 +229,8 @@ void MenuManager::ApplyStats() {
     data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.SetBase(&mStats);
 }
 
+// Not matching yet: for the last copies, the original keeps the offsets 0x1e and 0x20 in registers, the compiler 0x1c and
+// 0x1e.
 void MenuManager::RecalculateStats(bool useParty) {
     StatModifiers bonuses, rates;
     cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
@@ -457,6 +459,8 @@ void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, St
     *modifiers = bonuses;
 }
 
+// Not matching yet: after GetEquippedRefine, the original stores the result before it loads the next item type, the
+// compiler after.
 void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *modifiers) {
     Refinements refineBonus = sRefinements;
     const cUnit *unit       = (const cUnit *) save->mUnits[0];

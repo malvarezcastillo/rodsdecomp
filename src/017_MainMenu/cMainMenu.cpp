@@ -592,6 +592,7 @@ void cMainMenu::DrawText() {
     }
 }
 
+// Not matching yet: the original keeps the priority in r7, the compiler in r5. Other values change places with it.
 void cMainMenu::DrawButtons() {
     s16 offset   = this->GetPanelOffset();
     s32 priority = 3;

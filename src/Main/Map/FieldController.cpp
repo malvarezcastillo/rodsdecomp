@@ -351,6 +351,7 @@ static inline void UpdateAttackInterval(cAction *unit, AttackIntervals normal, A
     unit->mUnk_3F0 = duration;
 }
 
+// Not matching yet: stack slots, registers and some branches differ in the whole function.
 void FieldController::func_02077238() {
     const u32 firstPeerUnit = 16;
     cCharacterManager::Node *node;
@@ -1763,6 +1764,7 @@ static inline void CheckEnemy(const s16 &enemy, s32 area, s32 index, bool &same)
     }
 }
 
+// Not matching yet: the original loads the GameData pointer before it stores a received gimmick value, the compiler after.
 void FieldController::SyncDungeonLayout() {
     s8 areas[9];
     u8 routes[9];
@@ -1852,6 +1854,8 @@ void FieldController::SyncDungeonLayout() {
     }
 }
 
+// Not matching yet, in both functions that use it: the original loads the GameData pointer before it stores a received
+// enemy, the compiler after. The registers of the two counters in the last loop are swapped.
 template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *field) {
     s16 enemies[Count][5];
     u32 message = First == 0 ? 9 : 10;

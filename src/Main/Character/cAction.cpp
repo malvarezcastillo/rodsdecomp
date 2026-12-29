@@ -579,6 +579,8 @@ static inline void AttackMotion(cAction *unit, s32 fallback) {
     }
 }
 
+// Not matching yet: the original reads the two tables of rates through the address of data_020badb0, which is 12 bytes in
+// front of them. The compiler uses the address of the first table.
 void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
     switch (action) {
         case 8:
@@ -726,6 +728,7 @@ static inline void AdvanceGimmick(cCharacter *target, u32 step) {
     }
 }
 
+// Not matching yet: the loads of the item type and of the dungeon room are in another order, and some stack slots differ.
 bool cAction::vfunc_EC(fx32 &elapsed) {
     if (this->IsDead() == true) {
         return true;
@@ -1448,6 +1451,7 @@ static inline bool ChooseRuleAction(cAction *unit, const cThinkData::Rule *rule,
     return true;
 }
 
+// Not matching yet: the original keeps `i` in r7 and `level` on the stack, the compiler does the opposite.
 bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
     if (mActionPending) {
         return false;
@@ -1817,6 +1821,7 @@ bool cAction::ChooseEnemyAction(fx32 &elapsed) {
     return true;
 }
 
+// Not matching yet: r1 and r2 are swapped where the position is copied to the destination.
 void cAction::UpdateTarget() {
     mTargetId = mCommandTarget;
     if (mTargetId == -1) {
@@ -2310,6 +2315,7 @@ static inline fx32 LeaderDistance(cCharacter *leader, cCharacter *character) {
     return VEC_Distance(&leader->GetPosition(), pos);
 }
 
+// Not matching yet: the first instructions, which save the arguments, are in another order.
 s8 cAction::FindTargetByStats(s32 rule, u32 first, u32 last) {
     s8 target            = -1;
     CharacterStats *best = NULL;

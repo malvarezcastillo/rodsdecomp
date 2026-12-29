@@ -513,6 +513,8 @@ void cMainEquip::DrawNotice() {
     this->DrawMessage(mText, 32, color, &menu->mMenuMessage, false, 10, 178, 0, 0);
 }
 
+// Not matching yet: two pairs of registers are swapped. The original keeps the palette of the details button in r6 and a
+// zero in r5, and later the priority of the cursor in r4 and its y in r5.
 void cMainEquip::DrawButtons() {
     s32 back = MenuManager::GetInstance()->GetButtonState(0);
     DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 0, (u8) back, 0);

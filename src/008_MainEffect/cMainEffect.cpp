@@ -434,6 +434,8 @@ s32 cMainEffect::vfunc_30() {
     return 0;
 }
 
+// Not matching yet: the original converts the effect ID 25 to u16 before the loop and keeps it on the stack. The compiler
+// loads the constant where it is needed.
 void cMainEffect::DrawDamageNumbers() {
     for (s32 i = 0; i < 32; i++) {
         cCharacter *character = data_020ddb08->GetCharacter(i);
@@ -1847,6 +1849,8 @@ void cMainEffect::ShowTreasure(ItemType type, s32 id, s32 quantity) {
     mUnk_1F      = 1;
 }
 
+// Not matching yet: the original compares the slot with SLOT_HELMET after it has the character, the compiler before. It
+// matches with the optimization `opt_rebuildconditionals` off.
 void cMainEffect::SetSmithyMes() {
     MenuManager *menu = MenuManager::GetInstance();
     ItemType type     = (ItemType) menu->mSmithyItemType;

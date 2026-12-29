@@ -725,6 +725,8 @@ void cMainHave::vfunc_08() {
     this->UpdateButtons();
 }
 
+// Not matching yet: in state 10, the original clears r0 and then copies it to r7. The compiler clears r7 directly, and the
+// registers after that differ.
 s32 cMainHave::vfunc_2C(fx32 step) {
     MenuManager *menu = MenuManager::GetInstance();
     switch (mState) {
@@ -1340,6 +1342,8 @@ void cMainHave::DrawConsumables() {
     }
 }
 
+// Not matching yet: the original compares the number of card slots with 0 after copying it. The compiler uses the flags of
+// the copy instead.
 void cMainHave::DrawEquipment() {
     char text[64];
     sprintf(text, "%2d/%2d", mListPage + 1, mPageCount);
