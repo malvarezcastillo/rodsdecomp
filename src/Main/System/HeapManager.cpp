@@ -1,7 +1,5 @@
 #include "System/HeapManager.hpp"
 
-#include <nitro/os/common/arena.h>
-
 extern "C" {
 mspace create_mspace_with_base(void *base, size_t size, int locked);
 size_t destroy_mspace(mspace space);

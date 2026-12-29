@@ -7674,7 +7674,7 @@ data_0214b080 kind:bss addr:0x0214b080
 data_0214b280 kind:bss addr:0x0214b280
 malloc_corruption_error_count kind:bss addr:0x0214b284
 _gm_ kind:bss addr:0x0214b2a0 local
-@644 kind:bss addr:0x0214b468 local
+@8437 kind:bss addr:0x0214b468 local
 gHeapManager kind:bss addr:0x0214b474
 data_0214b51c kind:bss addr:0x0214b51c
 data_0214b520 kind:bss addr:0x0214b520

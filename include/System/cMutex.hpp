@@ -1,9 +1,6 @@
 #pragma once
 
-#define SDK_ARM9
-#include <stddef.h>
-
-#include <nitro/os/common/mutex.h>
+#include "System/Nitro.hpp"
 
 class cMutex {
 public:
