@@ -1,15 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "System/Touch.hpp"
 
 class cMessage;
-
-struct MenuTouch {
-    /* 00 */ u32 flags;
-    /* 04 */ u16 x;
-    /* 06 */ u16 y;
-    /* 08 */
-};
 
 class cFieldMenuMode {
 public:

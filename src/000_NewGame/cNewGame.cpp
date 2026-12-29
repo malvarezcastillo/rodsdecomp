@@ -47,10 +47,10 @@ s32 cNewGame::vfunc_1C() {
 }
 
 void cNewGame::vfunc_14() {
-    data_020ddb30->mUnk_F0 = 0;
-    data_020ddb30->mUnk_F1 = -1;
-    data_020ddb30->mUnk_F2 = -1;
-    data_020ddb30->mUnk_2C = 0;
+    data_020ddb30->mPartyIds[0] = 0;
+    data_020ddb30->mPartyIds[1] = -1;
+    data_020ddb30->mPartyIds[2] = -1;
+    data_020ddb30->mUnk_2C      = 0;
     strcpy(data_020ddb30->mScript, mLua.GetStringField("%s%s", "NEWGAME_INFO", "FirstScript"));
     data_020ddb30->mMapType  = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapType");
     data_020ddb30->mMapNo    = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapNo");

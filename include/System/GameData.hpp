@@ -1,12 +1,15 @@
 #pragma once
 
+#include "Graphics/cVecFx32.hpp"
 #include "types.h"
 
 class CFlag;
 class cUnit;
 
 struct GameData {
-    /* 00 */ u8 mUnk_00[0x20];
+    /* 00 */ u8 mUnk_00[0x10];
+    /* 10 */ s32 mMode;
+    /* 14 */ u8 mUnk_14[0xC];
     /* 20 */ s32 mLanguage;
     /* 24 */ s32 mUnk_24;
     /* 28 */ s32 mTextSpeed;
@@ -22,10 +25,12 @@ struct GameData {
     /* E4 */ CFlag *mUnk_E4;
     /* E8 */ u8 mUnk_E8[4];
     /* EC */ cUnit *mUnits;
-    /* F0 */ u8 mUnk_F0;
-    /* F1 */ s8 mUnk_F1;
-    /* F2 */ s8 mUnk_F2;
-    /* F3 ... */
+    /* F0 */ s8 mPartyIds[3];
+    /* F3 */ u8 mUnk_F3[0x1B7D];
+    /* 1C70 */ u8 mUnk_1C70;
+    /* 1C71 */ u8 mUnk_1C71[0x37];
+    /* 1CA8 */ cVecFx32 mCameraTarget;
+    /* 1CB8 ... */
 
     const char *GetLanguageSuffix(s32 language);
     const char *GetLocalizedPath(const char *name, s32 directory);

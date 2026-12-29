@@ -13,8 +13,10 @@ public:
     /* 0DF8 */ u8 mUnk_DF8[0xA4];
     /* 0E9C */ s32 mUnk_E9C;
     /* 0EA0 */ u8 mUnk_EA0[0x18];
-    /* 0EB8 */ u8 mUnk_EB8;
-    /* 0EB9 */ u8 mUnk_EB9[0x17F];
+    /* 0EB8 */ bool mShowCharacters;
+    /* 0EB9 */ u8 mUnk_EB9[0x1F];
+    /* 0ED8 */ bool mUnk_ED8;
+    /* 0ED9 */ u8 mUnk_ED9[0x15F];
     /* 1038 */ cFieldMenuMode *mSubMenu;
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */
@@ -29,6 +31,15 @@ public:
         return mSubMenu;
     }
 
+    void func_02060a70();
+    void ReleaseMenus(bool sub, bool main);
+    void LoadMenu(bool sub, s32 id);
+    void Draw();
+    void Update(fx32 step);
+    void func_02061684(s32 arg);
+    s32 GetMode();
+    s32 GetPreviousMode();
+    void func_02061d60();
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void SetMenuMessage(s32 id);
     void func_020628ec(s32 index, u8 arg2, u8 arg3);
