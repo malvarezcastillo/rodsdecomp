@@ -11,5 +11,6 @@ src/046_MainTextInput/cMainTextInput.cpp:
     .data       start:0x021555a0 end:0x02155790
 
 src/046_MainTextInput/TextKeyboard.cpp:
+    complete
     .text       start:0x0215274c end:0x0215557c
     .data       start:0x02155790 end:0x02155de0

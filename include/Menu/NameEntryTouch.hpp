@@ -45,6 +45,19 @@ public:
         }
         return down;
     }
+    u16 GetHeight() const {
+        return mHeight;
+    }
+    s32 GetWidth() const {
+        return mWidth;
+    }
+    u16 GetY() const {
+        return mY;
+    }
+    u16 GetX() const {
+        return mX;
+    }
+
     void Select(u16 x, u16 y, u16 width, u16 height, u16 button) {
         mX      = x;
         mY      = y;

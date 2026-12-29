@@ -438,36 +438,36 @@ void Keyboard::DrawText(void *tiles) {
 }
 
 void Keyboard::DrawObjects() {
+    u16 key;
+    u16 x, y;
     u16 sequence;
-    u16 touchY, touchX;
-    u16 height = mTouch.mHeight;
-    u16 width  = mTouch.mWidth;
-    touchY     = mTouch.mY;
-    touchX     = mTouch.mX;
-    u32 held   = mTouch.mTouch.flags & MenuTouch::Down;
-    if (mTouch.InButton(touchX, touchY, width, height, held)) {
-        if (mTouch.mButton == 4) {
+    u16 height = mTouch.GetHeight();
+    u16 width  = mTouch.GetWidth();
+    y          = mTouch.GetY();
+    x          = mTouch.GetX();
+    if (mTouch.InButton(x, y, width, height, mTouch.mTouch.flags & MenuTouch::Down)) {
+        key = mTouch.mButton;
+        if (key == 4) {
             sequence = 9;
-        } else if (mTouch.mButton == 5) {
+        } else if (key == 5) {
             sequence = 10;
-        } else if (mTouch.mButton == 8) {
+        } else if (key == 8) {
             sequence = 1;
         } else if (width == 16) {
             sequence = 5;
         } else if (width == 32) {
             sequence = 4;
         }
-        int top = touchY;
-        if (mTouch.InButton(touchX, touchY, width, height, held) && mTouch.mButton == 8) {
+        int top = y;
+        if (mTouch.InButton(x, y, width, height, mTouch.mTouch.flags & MenuTouch::Down) && key == 8) {
             ++top;
         }
-        DrawMainCell(&mCells, &mAnimations, touchX, (u16) top, mChars, mPalette, 2, sequence, 0);
+        DrawMainCell(&mCells, &mAnimations, x, (u16) top, mChars, mPalette, 2, sequence, 0);
     }
     if (!mTouch.Held() || mTouch.mButton != 8) {
         DrawMainCell(&mCells, &mAnimations, 104, 160, mChars, mPalette, 2, 0, 0);
     }
 
-    u16 x, y;
     if (data_020ddb30->mLanguage == 1) {
         u8 button = (mPage == 2 || mPage == 3) ? 3 : 2;
         DrawMainCell(&mCells, &mAnimations, 28, 60, mChars, mPalette, 2, button, 0);
