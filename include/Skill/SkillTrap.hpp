@@ -1,17 +1,8 @@
 #pragma once
 
-#include "Graphics/cVecFx32.hpp"
+#include "Map/Collision.hpp"
 
 class cSkillObject;
-
-struct Cylinder {
-    /* 00 */ VecFx32 mPosition;
-    /* 0C */ fx32 mRadius;
-    /* 10 */ fx32 mHeight;
-    /* 14 */
-
-    bool Intersects(const Cylinder &other) const;
-};
 
 class SkillTrap {
 public:

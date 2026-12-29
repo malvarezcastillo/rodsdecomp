@@ -1229,6 +1229,10 @@ src/Main/Graphics/cModel.cpp:
     .data       start:0x020c21b0 end:0x020c23a8
     .bss        start:0x020dd994 end:0x020ddb04
 
+src/Main/Map/Collision.cpp:
+    complete
+    .text       start:0x020494c8 end:0x020497fc
+
 libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540
