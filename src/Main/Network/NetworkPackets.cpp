@@ -5,18 +5,6 @@
 
 #pragma thumb on
 
-inline u16 Network::ReadWord(u32 offset, u16 packet, u32 field) {
-    u16 result = 0;
-    u16 *data  = mData;
-    if (mPerPeer) {
-        data = GetPeerBuffer(mPeer);
-    }
-    if (GetPacketType(data[offset]) == packet) {
-        result = (data + offset)[field];
-    }
-    return result;
-}
-
 bool Network::func_020a1658(u16 sender, const char *text, u16 a, u16 b) {
     bool result = false;
 

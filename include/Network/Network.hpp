@@ -5,6 +5,7 @@
 struct CharacterAppearance;
 struct UnitStats;
 struct Equipment;
+class cVecFx32;
 
 class Network {
 public:
@@ -51,7 +52,125 @@ public:
     u16 MakeHeader(u16 sender, u16 type);
     u16 GetSender(u16 header);
     u16 GetPacketType(u16 header);
-    inline u16 ReadWord(u32 offset, u16 packet, u32 field);
+
+    bool func_0207cefc(u16 sender, s8 id, u16 arg, u32 first, u32 second);
+    bool func_0207cf60(u32 offset, s8 *id, u16 *arg, u32 *first, u32 *second);
+
+    bool func_0207d018(u16 sender, s8 id, u16 arg, cVecFx32 position);
+    bool func_0207d070(u32 offset, s8 *id, u16 *arg, cVecFx32 *position);
+
+    bool func_0207d10c(u16 sender, s8 id, u16 arg);
+    bool func_0207d158(u32 offset, s8 *id, u16 *arg);
+
+    bool func_0207d1c4(u16 sender, s8 id, u16 arg, u32 value);
+    bool func_0207d21c(u32 offset, s8 *id, u16 *arg, u32 *value);
+
+    bool func_0207d2b0(u16 sender, s8 id, u16 arg, s8 x, s8 y);
+    bool func_0207d318(u32 offset, s8 *id, u16 *arg, s8 *x, s8 *y);
+
+    bool func_0207d3b8(u16 sender, const u16 *values);
+    u16 func_0207d410(u32 offset, u16 index);
+
+    bool func_0207d454(u16 sender, fx32 value);
+    fx32 func_0207d494(u32 offset);
+
+    bool SendMove(u16 sender, cVecFx32 pos);
+    cVecFx32 ReadMove(u32 offset);
+
+    bool func_0207d5d8(u16 sender, u16 arg, fx32 value);
+    u16 func_0207d624(u32 offset);
+    fx32 func_0207d65c(u32 offset);
+
+    bool func_0207d6b8(u16 sender, u16 a, u16 b, u16 c);
+    u16 func_0207d710(u32 offset);
+    u16 func_0207d748(u32 offset);
+    u16 func_0207d780(u32 offset);
+
+    bool func_0207d7b8(u16 sender);
+
+    bool func_0207d7ec(u16 sender, u16 a);
+    u16 func_0207d82c(u32 offset);
+
+    bool func_0207d864(u16 sender, u16 a);
+    u16 func_0207d8a4(u32 offset);
+
+    bool func_0207d8dc(u8 id, u16 sender, u16 a, s32 b, s32 c, s16 d, u16 e, u16 f, s16 g, s16 h, s16 i, s16 j);
+    u8 func_0207d998(u32 offset);
+    u16 func_0207d9d4(u32 offset);
+    u16 func_0207da0c(u32 offset);
+    u16 func_0207da44(u32 offset);
+    s16 func_0207da7c(u32 offset);
+    u16 func_0207dab4(u32 offset);
+    u16 func_0207daec(u32 offset);
+    s16 func_0207db24(u32 offset);
+    s16 func_0207db5c(u32 offset);
+    s16 func_0207db94(u32 offset);
+    s16 func_0207dbcc(u32 offset);
+
+    bool func_0207dc04(u16 sender, u32 first, u32 second);
+    u32 func_0207dc58(u32 offset);
+    u32 func_0207dca0(u32 offset);
+
+    bool func_0207dce8(u16 sender, u16 a, u16 b);
+    u16 func_0207dd34(u32 offset);
+    u16 func_0207dd70(u32 offset);
+
+    bool func_0207ddac(u16 sender, u16 a, u16 b);
+    u16 func_0207ddf8(u32 offset);
+    u16 func_0207de34(u32 offset);
+
+    bool func_0207de70(u16 sender, u16 a, u16 b, u16 c, u16 d, fx32 value);
+    u16 func_0207dee0(u32 offset);
+    u16 func_0207df18(u32 offset);
+    u16 func_0207df50(u32 offset);
+    u16 func_0207df88(u32 offset);
+    fx32 func_0207dfc0(u32 offset);
+
+    bool func_0207e01c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, u16 d, u16 e);
+
+    bool func_0207e0a4(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u16 arg);
+
+    bool func_0207e17c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 first, cVecFx32 second, cVecFx32 third);
+
+    bool func_0207e30c(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, u16 count, const cVecFx32 *positions);
+
+    bool func_0207e424(u16 id, u16 sender, bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, fx32 value);
+    u16 func_0207e500(u32 offset);
+    bool func_0207e578(u32 offset);
+    u16 func_0207e630(u32 offset);
+    u16 func_0207e6a8(u32 offset);
+    u16 func_0207e720(u32 offset);
+    u16 func_0207e798(u32 offset);
+    cVecFx32 func_0207e7d8(u32 offset);
+    u16 func_0207e85c(u32 offset);
+    cVecFx32 func_0207e89c(u32 offset, u16 index);
+    u16 func_0207e92c(u32 offset);
+    cVecFx32 func_0207e964(u32 offset, u16 index);
+    cVecFx32 func_0207e9e4(u32 offset);
+    fx32 func_0207ea44(u32 offset);
+
+    bool func_0207eaa0(u16 sender, u16 a, u16 b, u16 c);
+    u16 func_0207eaf8(u32 offset);
+    u16 func_0207eb30(u32 offset);
+    u16 func_0207eb68(u32 offset);
+
+    bool func_0207eba0(u16 sender, bool flag, u16 id, const char *text);
+    void func_0207ebf8(u32 offset, bool *flag, u16 *id, char *text);
+
+    bool func_0207ec80(u16 sender, u16 a);
+    u16 func_0207ecc0(u32 offset);
+
+    u16 ReadWord(u32 offset, u16 packet, u32 field) {
+        u16 result = 0;
+        u16 *data  = mData;
+        if (mPerPeer) {
+            data = GetPeerBuffer(mPeer);
+        }
+        if (GetPacketType(data[offset]) == packet) {
+            result = (data + offset)[field];
+        }
+        return result;
+    }
 
     bool func_020a1658(u16 sender, const char *text, u16 a, u16 b);
     bool func_020a16b0(u32 offset, char *text);
