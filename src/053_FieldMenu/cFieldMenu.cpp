@@ -145,7 +145,7 @@ void cFieldMenu::vfunc_10() {
     cBuffer buffer(0);
     u16 palette;
     u16 height, width, stride;
-    void *dst;
+    u16 *dst;
     {
         buffer.Load("sis1500_menu_bg_ncl.bin");
         cNcl file(buffer.mData);
@@ -162,7 +162,7 @@ void cFieldMenu::vfunc_10() {
         height   = file.mData->mHeight;
         width    = file.mData->mWidth;
         stride   = mBg1.mWidth;
-        dst      = mBg1.GetAddress();
+        dst      = (u16 *) mBg1.GetAddress();
         u16 tile = mBgChars.GetTileOffset(1);
         file.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, mBgPalette.mFirstPalette);
     }
@@ -324,14 +324,15 @@ s32 cFieldMenu::vfunc_30() {
 }
 
 void cFieldMenu::DrawBar(u8 *tiles, u32 value, u32 max, u8 color, cNtrPltRamBlk *palette) {
+    s32 i;
     s32 index = color * 2;
     index     = (u8) (index + (palette->mFirstColor - 1));
     union {
         u8 bytes[3][80];
-        u32 words[3][20];
+        u64 words[3][10];
     } rows;
-    fx64c scale = FX_DivFx64c(80, max);
-    s32 length  = (FX_Mul32x64cInline(FX32_CONST(value), scale) + FX32_ONE - 1) >> FX32_SHIFT;
+    u64 scale  = FX_DivFx64c(80, max);
+    s32 length = (FX_Mul32x64cInline(FX32_CONST(value), scale) + FX32_ONE - 1) >> FX32_SHIFT;
     if (length > 80) {
         length = 80;
     }
@@ -348,45 +349,43 @@ void cFieldMenu::DrawBar(u8 *tiles, u32 value, u32 max, u8 color, cNtrPltRamBlk 
         first = other;
         last  = length;
     }
-    for (s32 i = 0; i < first; i++) {
+    for (i = 0; i < first; ++i) {
         rows.bytes[0][i] = index;
-        rows.bytes[1][i] = index + 1;
-        rows.bytes[2][i] = index + 1;
+        rows.bytes[1][i] = index + 1u;
+        rows.bytes[2][i] = index + 1u;
     }
-    for (s32 i = first; i < last; i++) {
+    for (i = first; i < last; ++i) {
         rows.bytes[0][i] = index;
-        rows.bytes[1][i] = index + 1;
-        rows.bytes[2][i] = index + 1;
+        rows.bytes[1][i] = index + 1u;
+        rows.bytes[2][i] = index + 1u;
     }
-    for (s32 i = last; i < 80; i++) {
+    for (i = last; i < 80; i++) {
         rows.bytes[0][i] = 0;
         rows.bytes[1][i] = 0;
         rows.bytes[2][i] = 0;
     }
-    u32 *dst          = (u32 *) (tiles + 24);
-    const u32 *middle = rows.words[1];
-    const u32 *bottom = rows.words[2];
-    const u32 *top    = rows.words[0];
-    for (s32 i = 0; i < 10; i++) {
-        u32 middleLeft = middle[0], middleRight = middle[1];
-        u32 bottomLeft = bottom[0], bottomRight = bottom[1];
-        u32 topLeft = top[0], topRight = top[1];
-        dst[0] = topLeft;
-        dst[1] = topRight;
-        dst[2] = middleLeft;
-        dst[3] = middleRight;
-        dst[4] = bottomLeft;
-        dst[5] = bottomRight;
-        top += 2;
-        middle += 2;
-        bottom += 2;
-        dst += 16;
+    // Each tile takes eight pixels from each row, starting three rows into the tile.
+    u64 *dst          = (u64 *) (tiles + 24);
+    i                 = 0;
+    const u64 *middle = rows.words[1], *bottom = rows.words[2], *top = rows.words[0];
+    for (; i < 10; i++) {
+        u64 middleRow = middle[0];
+        u64 bottomRow = bottom[0];
+        u64 topRow    = top[0];
+        dst[0]        = topRow;
+        dst[1]        = middleRow;
+        dst[2]        = bottomRow;
+        middle++;
+        bottom++;
+        top++;
+        dst += 8;
     }
 }
 
-void cFieldMenu::DrawNumber(s32 value, s32 x, s16 y, s32 color) {
+void cFieldMenu::DrawNumber(s32 value, s16 x, s16 y, s32 color) {
     s8 leading = 4;
     s32 n      = value;
+    s32 left   = x;
     while (n > 0) {
         n /= 10;
         leading--;
@@ -405,10 +404,10 @@ void cFieldMenu::DrawNumber(s32 value, s32 x, s16 y, s32 color) {
             start    = 32 + style * 10;
             palette  = mGaugePalette.mFirstPalette;
             tile     = mGaugeChars.mTileOffset;
-            MenuManager::GetInstance()->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, x, y, tile, palette, 0,
+            MenuManager::GetInstance()->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, left, y, tile, palette, 0,
                                                               start + digit, 0);
         }
-        x += 8;
+        left += 8;
         i++;
         value %= divisor;
         divisor /= 10;
@@ -526,11 +525,20 @@ static inline u16 ClampStat(s32 value, s32 minimum, s32 maximum) {
 
 void cFieldMenu::DrawStats() {
     s32 rank;
+    Inventory *inventory;
+    cMainGuildDataSave *save;
+    cMainGuildDone *done;
+    cMainGuildConfirm *confirm;
+    bool live;
+    u32 slot;
+    s32 menuId;
+    s32 attrIndex, statIndex;
     cChrParam *params;
     StatModifiers *bonuses;
+    s8 party;
     s32 hpChange, spChange;
     s16 strChange, agiChange, vitChange, intChange, dexChange, lukChange;
-    s16 hp, sp;
+    s32 hp, sp;
     s32 job;
     MenuManager *menu = MenuManager::GetInstance();
     params            = cChrParam::GetInstance();
@@ -559,8 +567,8 @@ void cFieldMenu::DrawStats() {
             appearance           = guild->mRecruits[guild->mOrder[slot]].mAppearance;
             job                  = appearance.mJob % 17;
             MI_CpuFill16(&rates, 100, sizeof(rates));
-            hp = stats->mHp;
-            sp = stats->mSp;
+            hp = (s16) stats->mHp;
+            sp = (s16) stats->mSp;
             break;
         }
         case 27:
@@ -569,11 +577,10 @@ void cFieldMenu::DrawStats() {
         case 30:
         case 31:
         case 32: {
-            Inventory *inventory;
             s32 id = MenuManager::GetInstance()->GetMainMenu()->mMenuId;
             cUnit unit;
             if (id == 28) {
-                cMainGuildDataSave *save = static_cast<cMainGuildDataSave *>(MenuManager::GetInstance()->GetMainMenu());
+                save = static_cast<cMainGuildDataSave *>(MenuManager::GetInstance()->GetMainMenu());
                 if (save->mResults[menu->mItemId] != SaveManager::SUCCESS) {
                     return;
                 }
@@ -581,7 +588,7 @@ void cFieldMenu::DrawStats() {
                 unit                 = *preview;
                 inventory            = (Inventory *) save->mSaves[menu->mItemId]->mInventory;
             } else if (id == 26) {
-                cMainGuildDone *done = static_cast<cMainGuildDone *>(MenuManager::GetInstance()->GetMainMenu());
+                done = static_cast<cMainGuildDone *>(MenuManager::GetInstance()->GetMainMenu());
                 if (done->mResult != SaveManager::SUCCESS) {
                     return;
                 }
@@ -589,7 +596,7 @@ void cFieldMenu::DrawStats() {
                 unit                 = *preview;
                 inventory            = (Inventory *) done->mSave->mInventory;
             } else if (id == 25) {
-                cMainGuildConfirm *confirm = static_cast<cMainGuildConfirm *>(MenuManager::GetInstance()->GetMainMenu());
+                confirm = static_cast<cMainGuildConfirm *>(MenuManager::GetInstance()->GetMainMenu());
                 if (confirm->mResults[menu->mItemId] != SaveManager::SUCCESS) {
                     return;
                 }
@@ -604,13 +611,13 @@ void cFieldMenu::DrawStats() {
             memcpy(stats, &base, sizeof(base));
             memcpy(bonuses, &oldBonuses, sizeof(oldBonuses));
             rank = (s16) unit.mSettings.mUnk_2C;
-            hp   = stats->mHp;
-            sp   = stats->mSp;
+            hp   = (s16) stats->mHp;
+            sp   = (s16) stats->mSp;
             break;
         }
         default: {
-            bool live = false;
-            u32 slot  = 3;
+            live = false;
+            slot = 3;
             switch (MenuManager::GetInstance()->mCharacterSource) {
                 case 0:
                 default:
@@ -619,7 +626,7 @@ void cFieldMenu::DrawStats() {
                     break;
                 case 1:
                     for (u32 i = 0; i < 3; i++) {
-                        s8 party = data_020ddb30->mPartyIds[(u8) i];
+                        party = data_020ddb30->mPartyIds[(u8) i];
                         if (party == menu->GetCharacterSlot()) {
                             live = true;
                             slot = i;
@@ -635,13 +642,13 @@ void cFieldMenu::DrawStats() {
                 if (!character) {
                     return;
                 }
-                s32 id = MenuManager::GetInstance()->GetMainMenu()->mMenuId;
-                if (id == 33 || id == 34) {
+                menuId = MenuManager::GetInstance()->GetMainMenu()->mMenuId;
+                if (menuId == 33 || menuId == 34) {
                     memcpy(&base, stats, sizeof(base));
                     memcpy(&oldBonuses, bonuses, sizeof(oldBonuses));
                     job = character->mJob;
-                    hp  = base.mHp;
-                    sp  = base.mSp;
+                    hp  = (s16) base.mHp;
+                    sp  = (s16) base.mSp;
                     break;
                 }
                 job = character->mJob;
@@ -651,26 +658,26 @@ void cFieldMenu::DrawStats() {
                 character->mStats.GetRates(&rates);
                 character->mStats.GetSettings(&settings);
                 params->func_0205cdb8(&oldBonuses, character->GetId(), NULL, false, true, true);
-                if (id == 18 || id == 12 || (id >= 40 && id <= 43) || (id == 13 && menu->mUnk_EA0 == 1)) {
+                if (menuId == 18 || menuId == 12 || (menuId >= 40 && menuId <= 43) || (menuId == 13 && menu->mUnk_EA0 == 1)) {
                     params->func_0205da28(&extra, character->GetId(), NULL, false);
                     params->func_0205dae0(&base, &oldBonuses, &extra, &oldExtra);
-                    if (id == 12) {
+                    if (menuId == 12) {
                         memcpy(&extra, &oldExtra, sizeof(extra));
                     } else {
                         StatModifiers preview = menu->mRates;
                         params->func_0205dae0(stats, bonuses, &preview, &extra);
                     }
                     params->func_0205cbd4(&base, &oldBonuses, &rates, character->GetId(), character->IsType4(), false);
-                    hp = base.mHp;
-                    sp = base.mSp;
+                    hp = (s16) base.mHp;
+                    sp = (s16) base.mSp;
                 } else {
                     params->func_0205da28(&extra, character->GetId(), NULL, false);
                     params->func_0205dae0(&base, &oldBonuses, &extra, &oldExtra);
                     params->func_0205da28(&rates, character->GetId(), NULL, true);
                     params->func_0205dae0(&base, &oldBonuses, &rates, &extra);
                     params->func_0205cbd4(&base, &oldBonuses, &rates, character->GetId(), character->IsType4(), false);
-                    hp = character->mStats.GetHp();
-                    sp = character->mStats.mBase.mSp;
+                    hp = (s16) character->mStats.GetHp();
+                    sp = (s16) character->mStats.mBase.mSp;
                 }
                 rank = (s16) settings.mUnk_2C;
             } else {
@@ -692,8 +699,8 @@ void cFieldMenu::DrawStats() {
                 memcpy(stats, &base, sizeof(base));
                 memcpy(bonuses, &oldBonuses, sizeof(oldBonuses));
                 memcpy(&extra, &oldExtra, sizeof(extra));
-                hp = base.mHp;
-                sp = base.mSp;
+                hp = (s16) base.mHp;
+                sp = (s16) base.mSp;
             }
             break;
         }
@@ -771,7 +778,7 @@ void cFieldMenu::DrawStats() {
         s32 color = menu->GetStatColor(changes[8]);
         this->DrawStat(
             mText, 32,
-            ClampStat(((u32) (stats->mUnk_34 + bonuses->mUnk_16 + stats->mUnk_32 + bonuses->mUnk_14) / 2) + extra.mUnk_14, 0,
+            ClampStat(((u32) ((stats->mUnk_34 + extra.mUnk_16) + (stats->mUnk_32 + extra.mUnk_14)) / 2) + bonuses->mUnk_14, 0,
                       999),
             0, color, 203, 118, 1);
     }
@@ -835,17 +842,31 @@ void cFieldMenu::DrawStats() {
     this->DrawBar(mBars[3], percent, 100, 2, &mGaugePalette);
 
     if (!mFade.mLayers[3].mFrames) {
-        for (s32 i = 0; i < 6; i++) {
-            if (changes[i] != 0) {
-                s32 sign = changes[i] == 0 ? 2 : changes[i] > 0 ? 1 : 0;
-                menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 92, 114 + i * 12, mGaugeChars.mTileOffset,
+        for (attrIndex = 0; attrIndex < 6; attrIndex++) {
+            if (changes[attrIndex] != 0) {
+                s32 sign;
+                if (changes[attrIndex] == 0) {
+                    sign = 2;
+                } else if (changes[attrIndex] <= 0) {
+                    sign = 1;
+                } else {
+                    sign = 0;
+                }
+                menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 92, 114 + attrIndex * 12, mGaugeChars.mTileOffset,
                                             mGaugePalette.mFirstPalette, 0, sChangeIcons[sign], 0);
             }
         }
-        for (s32 i = 0; i < 8; i++) {
-            if (changes[i + 6] != 0) {
-                s32 sign = changes[i + 6] == 0 ? 2 : changes[i + 6] > 0 ? 1 : 0;
-                menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 232, 90 + i * 12, mGaugeChars.mTileOffset,
+        for (statIndex = 0; statIndex < 8; statIndex++) {
+            if (changes[statIndex + 6] != 0) {
+                s32 sign;
+                if (changes[statIndex + 6] == 0) {
+                    sign = 2;
+                } else if (changes[statIndex + 6] <= 0) {
+                    sign = 1;
+                } else {
+                    sign = 0;
+                }
+                menu->GetSubOam()->DrawCell(&mGaugeCells, &mGaugeAnimations, 232, 90 + statIndex * 12, mGaugeChars.mTileOffset,
                                             mGaugePalette.mFirstPalette, 0, sChangeIcons[sign], 0);
             }
         }
