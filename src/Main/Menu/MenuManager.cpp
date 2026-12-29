@@ -6,6 +6,7 @@
 #include "012_MainGuildDone/cMainGuildDone.hpp"
 #include "013_MainGuildConfirm/cMainGuildConfirm.hpp"
 #include "051_MainButterfly/cMainButterfly.hpp"
+#include "052_MainPassword/cMainPassword.hpp"
 #include "053_FieldMenu/cFieldMenu.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
 #include "061_FieldButterfly/cFieldButterfly.hpp"
@@ -49,7 +50,6 @@ DECLARE_MENU(cMainGuild, 0x65EC, void);
 DECLARE_MENU(cMainRestart, 0x671C, void);
 DECLARE_MENU(cMainDataLoad, 0x69B0, void);
 DECLARE_MENU(cMainMemo, 0x74DC, void);
-DECLARE_MENU(cMainPassword, 0x6384, void);
 DECLARE_MENU(cFieldShortcut, 0x61F4, void);
 DECLARE_MENU(cFieldQuest, 0x62D8, void);
 DECLARE_MENU(cFieldGuild, 0x61FC, void);
@@ -659,7 +659,7 @@ void MenuManager::func_02061914(s32 menu, s32 arg) {
 bool MenuManager::IsFieldMenuFading() {
     if (mSubMenu->mMenuId == 6) {
         cFieldDetails *details = dynamic_cast<cFieldDetails *>(mSubMenu);
-        if (details && details->func_ov058_0215f418()) {
+        if (details && details->IsFading()) {
             return true;
         }
     } else if (mSubMenu->mMenuId == 1) {

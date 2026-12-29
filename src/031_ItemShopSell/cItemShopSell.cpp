@@ -449,7 +449,7 @@ namespace ItemShopSell {
                 if (menu->mUnk_EA0 != 0) {
                     this->ChangeSubMenu(6);
                     this->ShowConsumables();
-                    this->GetDetails()->func_ov058_0215ecec(0);
+                    this->GetDetails()->LoadBackground(0);
                     this->CheckCards();
                     this->UpdateDetails();
                     data_020ddbd8->PlaySound(0);
@@ -468,7 +468,7 @@ namespace ItemShopSell {
                 if (menu->mUnk_EA0 != 1) {
                     this->CycleCharacter(0);
                     this->ShowEquipment();
-                    this->GetDetails()->func_ov058_0215ecec(1);
+                    this->GetDetails()->LoadBackground(1);
                     this->CheckCards();
                     this->UpdateDetails();
                     data_020ddbd8->PlaySound(0);
@@ -487,7 +487,7 @@ namespace ItemShopSell {
                 if (menu->mUnk_EA0 != 2) {
                     this->ChangeSubMenu(6);
                     this->ShowSundries();
-                    this->GetDetails()->func_ov058_0215ecec(2);
+                    this->GetDetails()->LoadBackground(2);
                     this->CheckCards();
                     this->UpdateDetails();
                 }

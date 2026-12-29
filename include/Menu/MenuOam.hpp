@@ -7,6 +7,15 @@ typedef cG2DFile<NNSG2dPaletteData, NNS_G2D_BINFILE_SIG_PALETTEDATA> MenuPalette
 typedef cG2DFile<NNSG2dCellDataBank, NNS_G2D_BINFILE_SIG_CELL> MenuCells;
 typedef cG2DFile<NNSG2dAnimBankData, NNS_G2D_BINFILE_SIG_CELLANIM> MenuAnimations;
 
+struct MenuStatusPalette {
+    /* 00 */ u8 mFrame;
+    /* 01 */ u8 mLastFrame;
+    /* 02 */ u16 mTimer;
+    /* 04 */ u16 *mColors;
+    /* 08 */ MenuPalette mPalette;
+    /* 20 */
+};
+
 class cG2DCellAnim;
 
 class MenuOam {

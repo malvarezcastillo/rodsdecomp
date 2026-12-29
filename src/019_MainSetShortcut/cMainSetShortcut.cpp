@@ -277,8 +277,8 @@ s32 cMainSetShortcut::vfunc_2C(fx32 step) {
                 if (id != 0xFF) {
                     this->SelectEntry(id);
                 }
-                this->GetDetails()->func_ov058_0215f29c();
-                this->GetDetails()->func_ov058_0215e94c();
+                this->GetDetails()->AllocateIcons();
+                this->GetDetails()->LoadSkillBackground();
                 this->UpdateDetails(false);
             } else {
                 this->LoadItemBackground();
@@ -286,9 +286,9 @@ s32 cMainSetShortcut::vfunc_2C(fx32 step) {
                 if (id != 0xFF) {
                     this->SelectEntry(id);
                 }
-                this->GetDetails()->func_ov058_0215f29c();
-                this->GetDetails()->func_ov058_0215e648();
-                this->GetDetails()->func_ov058_0215f318(2);
+                this->GetDetails()->AllocateIcons();
+                this->GetDetails()->LoadItemBackground();
+                this->GetDetails()->LoadIcons(2);
                 this->UpdateDetails(false);
             }
             break;
@@ -551,7 +551,7 @@ u8 cMainSetShortcut::vfunc_5C(MenuTouch *touch, u8 result) {
         return result;
     }
 
-    if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6 && this->GetDetails()->func_ov058_0215f418()) {
+    if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6 && this->GetDetails()->IsFading()) {
         return result;
     }
     if (this->vfunc_60(touch, 0)) {
@@ -860,7 +860,7 @@ void cMainSetShortcut::UpdateDetails(bool changeTab) {
     }
     if (changeTab) {
         s32 mode = MenuManager::GetInstance()->mUnk_EA0;
-        this->GetDetails()->func_ov058_0215eabc(mode == 0);
+        this->GetDetails()->ShowShortcut(mode == 0);
     } else {
         this->GetDetails()->mRedraw = true;
         this->GetDetails()->Refresh();

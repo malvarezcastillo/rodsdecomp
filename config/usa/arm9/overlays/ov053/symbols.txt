@@ -32,8 +32,8 @@ _ZN10cFieldMenu10UploadFaceEv kind:function(thumb,size=0x68) addr:0x0215e5cc
 _ZN10cFieldMenu9FreeFacesEv kind:function(thumb,size=0xac) addr:0x0215e634
 _ZN10cFieldMenu13UpdatePaletteEhh kind:function(thumb,size=0x58) addr:0x0215e6e0
 _ZN10cFieldMenu8IsFadingEv kind:function(thumb,size=0x10) addr:0x0215e738
-@18208 kind:data(any) addr:0x0215e748 local
-@17542 kind:data(any) addr:0x0215e752 local
+@18218 kind:data(any) addr:0x0215e748 local
+@17552 kind:data(any) addr:0x0215e752 local
 sChangeIcons kind:data(any) addr:0x0215e75c local
 sLabels kind:data(any) addr:0x0215e768 local
 sBars kind:data(any) addr:0x0215e788 local

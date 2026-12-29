@@ -1049,11 +1049,11 @@ void cMainSkill::UpdateSkill() {
 
 void cMainSkill::RefreshDetails() {
     if (MenuManager::GetInstance()->mSkillId == 0xFF) {
-        this->GetDetails()->func_ov058_0215ec0c(7);
+        this->GetDetails()->ShowSkill(7);
     } else if (mKnown || mAvailable) {
-        this->GetDetails()->func_ov058_0215ec0c(7);
+        this->GetDetails()->ShowSkill(7);
     } else {
-        this->GetDetails()->func_ov058_0215ec0c(6);
+        this->GetDetails()->ShowSkill(6);
     }
 }
 
@@ -1140,7 +1140,7 @@ void cMainSkill::LearnSkill() {
     if (level == 0xFF) {
         level = 0;
         this->GetDetails()->SetSkillLevel(0);
-        this->GetDetails()->func_ov058_0215ec0c(7);
+        this->GetDetails()->ShowSkill(7);
     }
     s32 job           = character->mJob;
     s32 person        = character->mPerson;
@@ -1202,7 +1202,7 @@ void cMainSkill::ShowUnlock() {
     s32 id                               = mUnlocked[mUnlockIndex];
     MenuManager::GetInstance()->mSkillId = id;
     this->GetDetails()->SetSkillLevel(0xEF);
-    this->GetDetails()->func_ov058_0215ec0c(7);
+    this->GetDetails()->ShowSkill(7);
     data_020ddbd8->PlaySound(61);
 }
 

@@ -10,14 +10,7 @@ class cFieldMenu : public cFieldMenuMode {
     struct Face : MenuFace {};
 
 public:
-    struct StatusPalette {
-        /* 00 */ u8 mFrame;
-        /* 01 */ u8 mLastFrame;
-        /* 02 */ u16 mTimer;
-        /* 04 */ u16 *mColors;
-        /* 08 */ MenuPalette mPalette;
-        /* 20 */
-    };
+    struct StatusPalette : MenuStatusPalette {};
 
     /* 0020 */ cFieldMenu *mSelf;
     /* 0024 */ cNtrObjChrVrmBlk mBarChars;
