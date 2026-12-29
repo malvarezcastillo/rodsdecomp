@@ -33,6 +33,11 @@ static const JobOffsets sJobOffsets = {{
 
 static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
 
+struct MenuPanelState {
+    s16 offset;
+    s32 priority;
+};
+
 class cMainMenu : public cFieldMenuMode {
 public:
     /* 0020 */ cMainMenu *mSelf;
@@ -592,97 +597,77 @@ void cMainMenu::DrawText() {
     }
 }
 
-// Not matching yet: the original keeps the priority in r7, the compiler in r5. Other values change places with it.
 void cMainMenu::DrawButtons() {
-    s16 offset   = this->GetPanelOffset();
-    s32 priority = 3;
+    MenuPanelState panel;
+    panel.offset   = this->GetPanelOffset();
+    panel.priority = 3;
     MenuButtonSequence sequence;
     s16 yOffset;
     u8 optionSequence;
     switch (MenuManager::GetInstance()->GetMainPage()) {
         case 0: {
-            this->DrawPanel(offset);
-            priority = 2;
-            sequence = GetButtonSequence(0, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-            this->DrawPanelButton(0, offset, 60, sequence);
+            this->DrawPanel(panel.offset);
+            panel.priority = 2;
+            sequence       = GetButtonSequence(0, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(0, panel.offset, 60, sequence);
             sequence = GetButtonSequence(1, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-            this->DrawPanelButton(1, offset, 92, sequence);
+            this->DrawPanelButton(1, panel.offset, 92, sequence);
             sequence = GetButtonSequence(2, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-            this->DrawPanelButton(2, offset, 124, sequence);
+            this->DrawPanelButton(2, panel.offset, 124, sequence);
             break;
         }
         case 1: {
-            this->DrawPanel(offset);
-            priority    = 2;
-            bool remote = this->IsRemote();
-            {
-                this->GetItemButton(3, remote, optionSequence, yOffset);
-                u8 palette = mObjPalette.mFirstPalette;
-                u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 60 + yOffset, tile,
-                                                                   palette, 2, optionSequence, 0);
-            }
-            {
-                this->GetItemButton(4, remote, optionSequence, yOffset);
-                u8 palette = mObjPalette.mFirstPalette;
-                u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + yOffset, tile,
-                                                                   palette, 2, optionSequence, 0);
-            }
-            {
-                this->GetItemButton(5, remote, optionSequence, yOffset);
-                u8 palette = mObjPalette.mFirstPalette;
-                u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 124 + yOffset, tile,
-                                                                   palette, 2, optionSequence, 0);
-            }
+            this->DrawPanel(panel.offset);
+            panel.priority = 2;
+            bool remote    = this->IsRemote();
+            this->GetItemButton(3, remote, optionSequence, yOffset);
+            DrawMainCell(&mCells, &mAnimations, 160 + panel.offset, 60 + yOffset, mObjChars, mObjPalette, 2, optionSequence,
+                         0);
+            this->GetItemButton(4, remote, optionSequence, yOffset);
+            DrawMainCell(&mCells, &mAnimations, 160 + panel.offset, 92 + yOffset, mObjChars, mObjPalette, 2, optionSequence,
+                         0);
+            this->GetItemButton(5, remote, optionSequence, yOffset);
+            DrawMainCell(&mCells, &mAnimations, 160 + panel.offset, 124 + yOffset, mObjChars, mObjPalette, 2, optionSequence,
+                         0);
             break;
         }
         case 2: {
-            this->DrawPanel(offset);
-            priority = 2;
-            sequence = GetButtonSequence(6, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-            this->DrawPanelButton(6, offset, 60, sequence);
-            {
-                if (data_020ddb30->mProgress >= 500) {
-                    optionSequence = GetButtonSequence(7, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    yOffset        = MenuManager::GetInstance()->GetButtonState(7);
-                } else {
-                    optionSequence = MAIN_MENU_BUTTON_DISABLED;
-                    yOffset        = 0;
-                }
-                u8 palette = mObjPalette.mFirstPalette;
-                u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + yOffset, tile,
-                                                                   palette, 2, optionSequence, 0);
+            this->DrawPanel(panel.offset);
+            panel.priority = 2;
+            sequence       = GetButtonSequence(6, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(6, panel.offset, 60, sequence);
+            if (data_020ddb30->mProgress >= 500) {
+                optionSequence = GetButtonSequence(7, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+                yOffset        = MenuManager::GetInstance()->GetButtonState(7);
+            } else {
+                optionSequence = MAIN_MENU_BUTTON_DISABLED;
+                yOffset        = 0;
             }
+            DrawMainCell(&mCells, &mAnimations, 160 + panel.offset, 92 + yOffset, mObjChars, mObjPalette, 2, optionSequence,
+                         0);
             sequence = GetButtonSequence(8, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-            this->DrawPanelButton(8, offset, 124, sequence);
+            this->DrawPanelButton(8, panel.offset, 124, sequence);
             break;
         }
         case 3: {
-            this->DrawPanel(offset);
-            priority = 2;
-            sequence = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-            this->DrawPanelButton(9, offset, 60, sequence);
-            {
-                if (data_020ddb30->mFlags->Test(4007)) {
-                    optionSequence = MAIN_MENU_BUTTON_DISABLED;
-                    yOffset        = 0;
-                } else {
-                    optionSequence = GetButtonSequence(10, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                    yOffset        = MenuManager::GetInstance()->GetButtonState(10);
-                }
-                u8 palette = mObjPalette.mFirstPalette;
-                u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + yOffset, tile,
-                                                                   palette, 2, optionSequence, 0);
+            this->DrawPanel(panel.offset);
+            panel.priority = 2;
+            sequence       = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(9, panel.offset, 60, sequence);
+            if (data_020ddb30->mFlags->Test(4007)) {
+                optionSequence = MAIN_MENU_BUTTON_DISABLED;
+                yOffset        = 0;
+            } else {
+                optionSequence = GetButtonSequence(10, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+                yOffset        = MenuManager::GetInstance()->GetButtonState(10);
             }
+            DrawMainCell(&mCells, &mAnimations, 160 + panel.offset, 92 + yOffset, mObjChars, mObjPalette, 2, optionSequence,
+                         0);
             break;
         }
     }
     s32 back = MenuManager::GetInstance()->GetButtonState(11) ? 7 : 6;
-    DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, priority, (u8) back, 0);
+    DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, panel.priority, (u8) back, 0);
     if (mShowNotices) {
         this->DrawNotices(MenuManager::GetInstance()->GetMainPage());
     }
