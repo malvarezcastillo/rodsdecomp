@@ -214,7 +214,7 @@ void SkillManager::Update() {
             shake.x     = FX_MulInline(shake.x, FX32_CONST(0.25));
             shake.z     = FX_MulInline(shake.z, FX32_CONST(0.1));
         }
-        data_020ddb30->mCameraShake.Set(shake);
+        data_020ddb30->mCamera.mShake.Set(shake);
     }
 }
 

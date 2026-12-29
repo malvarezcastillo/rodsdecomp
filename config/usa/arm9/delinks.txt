@@ -1418,6 +1418,12 @@ libs/lua/src/lzio.c:
     complete
     .text       start:0x020734e8 end:0x0207366c
 
+src/Main/System/GameData.cpp:
+    .text       start:0x0207366c end:0x0207647c
+    .rodata     start:0x020b7c30 end:0x020b7ca8
+    .data       start:0x020c4068 end:0x020c4760
+    .bss        start:0x020ddb24 end:0x020ddbb4
+
 src/Main/Menu/ShortcutManager.cpp:
     complete
     .text       start:0x0207647c end:0x02076970

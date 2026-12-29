@@ -20,6 +20,21 @@ struct GameData {
         /* 284 */
     };
 
+    struct Camera {
+        /* 00 */ u8 mChangingDistance;
+        /* 04 */ s32 mDirection;
+        /* 08 */ fx32 mBaseDistance;
+        /* 0C */ u16 mDistance;
+        /* 0E */ u8 mUnk_0E[2];
+        /* 10 */ cVecFx32 mTarget;
+        /* 20 */ cVecFx32 mPosition;
+        /* 30 */ cVecFx32 mShake;
+        /* 40 */ fx32 mStep;
+        /* 44 */ u8 mUnit;
+        /* 48 */ s32 mMode;
+        /* 4C */
+    };
+
     /* 0000 */ CellFileCache mCellFiles;
     /* 0008 */ CellPackCache mCellPacks;
     /* 0010 */ s32 mMode;
@@ -35,7 +50,7 @@ struct GameData {
     /* 0030 */ CFlag *mFlags;
     /* 0034 */ s32 mProgress;
     /* 0038 */ s8 mMapType;
-    /* 0039 */ u8 mMapNo;
+    /* 0039 */ s8 mMapNo;
     /* 003A */ s8 mUnk_3A;
     /* 003B */ u8 mUnk_3B;
     /* 003C */ s32 mUnk_3C;
@@ -85,19 +100,9 @@ struct GameData {
     /* 1C5C */ s32 mShopSpending[5];
     /* 1C70 */ u8 mUnk_1C70;
     /* 1C74 */ VecFx32 mSavedPositions[3];
-    /* 1C98 */ u8 mChangingDistance;
-    /* 1C9C */ fx32 mUnk_1C9C;
-    /* 1CA0 */ fx32 mBaseDistance;
-    /* 1CA4 */ u16 mCameraDistance;
-    /* 1CA6 */ u8 mUnk_1CA6[2];
-    /* 1CA8 */ cVecFx32 mCameraTarget;
-    /* 1CB8 */ cVecFx32 mCameraPosition;
-    /* 1CC8 */ cVecFx32 mCameraShake;
-    /* 1CD8 */ s32 mUnk_1CD8;
-    /* 1CDC */ u8 mCameraUnit;
-    /* 1CE0 */ s32 mCameraMode;
+    /* 1C98 */ Camera mCamera;
     /* 1CE4 */ float mWork[8];
-    /* 1D04 */ u8 mContinueTown;
+    /* 1D04 */ s8 mContinueTown;
     /* 1D05 */ u8 mMessageButtons[4];
     /* 1D09 */ bool mLoadUnitExtra;
     /* 1D0C */ s32 mUnk_1D0C;
@@ -129,7 +134,8 @@ struct GameData {
     void InitFlags();
     s32 func_02074208();
     s32 func_0207423c();
-    s32 func_02074278();
+    s32 AddRecruit(s32 index);
+    void RemoveRecruit(s32 unit);
     void UpdateDay();
     bool func_020749a8();
     void func_02074bfc(s8 value);
@@ -165,6 +171,8 @@ struct GameData {
     DWCUserData *GetWifiUser();
     void SetWifiSavePending(bool pending);
     bool IsWifiSavePending();
+    bool UpdateFriend(const DWCFriendData *data, s32 action, const char *name);
+    bool UpdateFriendName(const DWCFriendData *data, const char *name);
     void CompactFriends();
     DWCFriendData GetFriend(s32 index);
     DWCFriendData *GetFriends();

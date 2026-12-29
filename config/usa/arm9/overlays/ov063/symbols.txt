@@ -1,5 +1,5 @@
-func_ov063_02161380 kind:function(arm,size=0xc) addr:0x02161380
-func_ov063_0216138c kind:function(arm,size=0xc) addr:0x0216138c
+_Z14GetOverlayHeapv kind:function(arm,size=0xc) addr:0x02161380
+_Z18GetOverlayHeapSizev kind:function(arm,size=0xc) addr:0x0216138c
 data_ov063_021613a0 kind:bss addr:0x021613a0
 data_ov063_02164fe8 kind:bss addr:0x02164fe8 ambiguous
 data_ov063_0216505c kind:bss addr:0x0216505c ambiguous

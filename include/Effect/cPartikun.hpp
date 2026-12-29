@@ -25,6 +25,7 @@ public:
         /* 5C */
 
         explicit ParticleManager(u16 capacity);
+        static void Create(u16 capacity);
         virtual ~ParticleManager();
         Particle *Allocate();
         void Free(Particle *particle);

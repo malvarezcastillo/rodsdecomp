@@ -109,7 +109,7 @@ void cMenuTask::vfunc_50() {
     u16 percent                              = MenuManager::GetInstance()->GetMainMenu()->mMenuId == 49 ? 100 : 136;
     fx32 distance                            = (fx32) (35712.0f * (percent / 100.0f));
     Renderer::GetInstance()->mCameraDistance = distance;
-    const VecFx32 &target                    = data_020ddb30->mCameraTarget;
+    const VecFx32 &target                    = data_020ddb30->mCamera.mTarget;
     Renderer *renderer                       = Renderer::GetInstance();
     renderer->LookAt(target);
 }

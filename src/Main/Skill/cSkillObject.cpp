@@ -1132,7 +1132,7 @@ bool cSkillObject::SnapToGround(cVecFx32 &position) {
     } else {
         return false;
     }
-    fx32 height = point.y - data_020ddb30->mCameraTarget.y;
+    fx32 height = point.y - data_020ddb30->mCamera.mTarget.y;
     if (height < FX32_CONST(-0.45) || height > FX32_CONST(0.45)) {
         return false;
     }

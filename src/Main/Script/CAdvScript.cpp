@@ -365,7 +365,7 @@ void CAdvScript::Update() {
         position.x = mCameraPath[0].x + FX_MulInline(mCameraPath[1].x - mCameraPath[0].x, t);
         position.y = mCameraPath[0].y + FX_MulInline(mCameraPath[1].y - mCameraPath[0].y, t);
         position.z = mCameraPath[0].z + FX_MulInline(mCameraPath[1].z - mCameraPath[0].z, t);
-        data_020ddb30->mCameraPosition.Set(position);
+        data_020ddb30->mCamera.mPosition.Set(position);
     }
     if (mShakeTime > 0) {
         cVecFx32 shake;
@@ -396,7 +396,7 @@ void CAdvScript::Update() {
             shake.x     = FX_MulInline(shake.x, FX32_CONST(0.25));
             shake.z     = FX_MulInline(shake.z, FX32_CONST(0.1));
         }
-        data_020ddb30->mCameraShake.Set(shake);
+        data_020ddb30->mCamera.mShake.Set(shake);
     }
     bool resume = false;
     switch (mState) {
@@ -430,7 +430,7 @@ void CAdvScript::Update() {
             }
             break;
         case WAIT_CAMERA_DISTANCE:
-            if (!data_020ddb30->mChangingDistance) {
+            if (!data_020ddb30->mCamera.mChangingDistance) {
                 resume = true;
             }
             break;
@@ -566,7 +566,7 @@ void CAdvScript::WaitDecide() {
 void CAdvScript::MoveCamera(fx32 duration, fx32 x, fx32 y, fx32 z) {
     mMoveDuration = duration;
     mMoveTime     = mMoveDuration;
-    mCameraPath[0].Set(data_020ddb30->mCameraPosition);
+    mCameraPath[0].Set(data_020ddb30->mCamera.mPosition);
     mCameraPath[1].Set(x, y, z);
 }
 
@@ -906,8 +906,8 @@ int Lua_EnterMultiDungeon(lua_State *state) {
         if (game->mFlags->Test(91)) {
             field->func_02076bf8(0);
             field->func_02076c08();
-            game->mCameraUnit = 0;
-            game->mCameraMode = 0;
+            game->mCamera.mUnit = 0;
+            game->mCamera.mMode = 0;
             game->ResetMultiDungeon();
             cVecFx32 origin(0, 0, 0);
             data_020ddb08->GetCharacter(0)->vfunc_14(origin);
@@ -926,8 +926,8 @@ int Lua_EnterMultiDungeon(lua_State *state) {
     } else {
         field->func_02076bf8(LocalId());
         field->func_02076c08();
-        game->mCameraUnit = LocalId();
-        game->mCameraMode = 0;
+        game->mCamera.mUnit = LocalId();
+        game->mCamera.mMode = 0;
         data_020ddb08->func_0205540c(1);
         ChangeDungeonMap(game, field);
     }
@@ -1055,14 +1055,14 @@ int Lua_ExitChatMultiDungeon(lua_State *state) {
 
 int Lua_EventCameraMode(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mCameraMode = 1;
+    data_020ddb30->mCamera.mMode = 1;
     return 0;
 }
 
 int Lua_CharCameraMode(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mCameraUnit = lua.GetInt(1);
-    data_020ddb30->mCameraMode = 0;
+    data_020ddb30->mCamera.mUnit = lua.GetInt(1);
+    data_020ddb30->mCamera.mMode = 0;
     return 0;
 }
 
@@ -1072,13 +1072,13 @@ int Lua_SetCameraPos(lua_State *state) {
     pos.x = lua.GetFixed(1);
     pos.y = lua.GetFixed(2);
     pos.z = lua.GetFixed(3);
-    data_020ddb30->mCameraPosition.Set(pos);
+    data_020ddb30->mCamera.mPosition.Set(pos);
     return 0;
 }
 
 int Lua_GetCameraPos(lua_State *state) {
     LuaScript lua(state);
-    VecFx32 pos = data_020ddb30->mCameraPosition;
+    VecFx32 pos = data_020ddb30->mCamera.mPosition;
     lua.PushFloat(FX_FX32_TO_F32(pos.x));
     lua.PushFloat(FX_FX32_TO_F32(pos.y));
     lua.PushFloat(FX_FX32_TO_F32(pos.z));
@@ -1101,7 +1101,7 @@ int Lua_ChangeCameraDist(lua_State *state) {
 
 int Lua_GetCameraDist(lua_State *state) {
     LuaScript lua(state);
-    lua.PushInt(data_020ddb30->mCameraDistance);
+    lua.PushInt(data_020ddb30->mCamera.mDistance);
     return 1;
 }
 
@@ -1120,7 +1120,7 @@ int Lua_MoveCamera(lua_State *state) {
     fx32 z        = lua.GetFixed(4);
     bool relative = count == 4 ? false : lua.GetBool(5);
     if (relative) {
-        VecFx32 pos = data_020ddb30->mCameraPosition;
+        VecFx32 pos = data_020ddb30->mCamera.mPosition;
         x += pos.x;
         y += pos.y;
         z += pos.z;
