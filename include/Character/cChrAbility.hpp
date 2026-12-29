@@ -35,7 +35,7 @@ public:
     void Free();
     void AddSkill(s32 skillId, u8 level, u8 order, s32 index, s32 job, u16 uses);
     void Clear();
-    s32 GetSkillLevel(s32 skillId);
+    u8 GetSkillLevel(s32 skillId);
     u16 GetSkillUses(s32 skillId);
     void IncrementUses(s32 skillId);
     s32 func_02085478(s32 skillId);

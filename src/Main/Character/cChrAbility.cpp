@@ -141,8 +141,8 @@ inline cAbilityList *cChrAbility::GetList(s32 skillId) {
     return cSkillDatabase::GetInstance()->GetSkill(skillId)->vfunc_14() != 11 ? mLists[0] : mLists[1];
 }
 
-s32 cChrAbility::GetSkillLevel(s32 skillId) {
-    s32 result         = 255;
+u8 cChrAbility::GetSkillLevel(s32 skillId) {
+    u8 result          = 255;
     cAbilityList *node = GetList(skillId);
     while (node) {
         if (skillId == node->mSkillId) {

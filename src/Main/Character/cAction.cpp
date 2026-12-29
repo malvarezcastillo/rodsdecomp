@@ -1423,7 +1423,7 @@ s8 cAction::FindEnemyNearLeader(bool requireThreat) {
     return result;
 }
 
-static inline bool ChooseRuleAction(cAction *unit, const cThinkData::Rule *rule, s32 level, bool delay) {
+static inline bool ChooseRuleAction(cAction *unit, const cThinkData::Rule *rule, u8 level, bool delay) {
     switch (rule->mAction) {
         case 0:
             unit->mChosenAction = 2;
@@ -1446,7 +1446,6 @@ static inline bool ChooseRuleAction(cAction *unit, const cThinkData::Rule *rule,
     return true;
 }
 
-// Not matching yet: the original keeps `i` in r7 and `level` on the stack, the compiler does the opposite.
 bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
     if (mActionPending) {
         return false;
@@ -1459,6 +1458,7 @@ bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
     }
     bool useSkills = true;
     bool earlyHeal = false;
+    u8 level;
     const cThinkData::Rule *rules;
     s32 count;
     if (enemy == 1) {
@@ -1483,9 +1483,9 @@ bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
     if (mSkillDelay) {
         useSkills = false;
     }
-    for (s32 i = 0; i < count; i++) {
-        const cThinkData::Rule *rule = &rules[i];
-        s32 level                    = 0;
+    const cThinkData::Rule *rule = rules;
+    for (s32 i = 0; i < count; i++, rule++) {
+        level = 0;
         if (rule->mSkill) {
             if (!useSkills) {
                 continue;
@@ -1502,7 +1502,7 @@ bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
                 continue;
             }
             level = mAbilities.GetSkillLevel(rule->mSkill);
-            if (!level || (u32) level > 8) {
+            if (!level || level > 8) {
                 continue;
             }
         }
@@ -2310,8 +2310,7 @@ static inline fx32 LeaderDistance(cCharacter *leader, cCharacter *character) {
     return VEC_Distance(&leader->GetPosition(), pos);
 }
 
-// Not matching yet: the first instructions, which save the arguments, are in another order.
-s8 cAction::FindTargetByStats(s32 rule, u32 first, u32 last) {
+s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
     s8 target            = -1;
     CharacterStats *best = NULL;
     cCharacter *leader   = data_020ddb08->GetCharacter(0);
