@@ -54,6 +54,8 @@ DWCError DWC_GetLastErrorEx(int *errorCode, DWCErrorType *errorType) {
             break;
         case DWC_ERROR_SVL_ANY:
         case DWC_ERROR_PROF_ANY:
+        case DWC_ERROR_20:
+        case DWC_ERROR_21:
             *errorType = DWC_ETYPE_SHOW_ERROR;
             break;
         case DWC_ERROR_NONE:

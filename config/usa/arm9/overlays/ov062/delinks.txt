@@ -4,10 +4,270 @@
     .data       start:0x021c9dc0 end:0x021cf5a0 kind:data align:32
     .bss        start:0x021cf5a0 end:0x021d4fa0 kind:bss align:32
 
+libs/NitroDWC/libraries/ac/src/dwc_ac.c:
+    complete
+    .text       start:0x02161380 end:0x02161cd4
+    .bss        start:0x021cf5a0 end:0x021cf5b4
+
+libs/NitroDWC/libraries/ac/src/beacon.c:
+    complete
+    .text       start:0x02161cd4 end:0x02162250
+
+libs/NitroDWC/libraries/ac/src/callback.c:
+    complete
+    .text       start:0x02162250 end:0x021622dc
+
+libs/NitroDWC/libraries/ac/src/connect.c:
+    complete
+    .text       start:0x021622dc end:0x02162814
+
+libs/NitroDWC/libraries/ac/src/close.c:
+    complete
+    .text       start:0x02162814 end:0x02162974
+
+libs/NitroDWC/libraries/ac/src/error.c:
+    complete
+    .text       start:0x02162974 end:0x02162b60
+
+libs/NitroDWC/libraries/ac/src/makelist.c:
+    complete
+    .text       start:0x02162b60 end:0x02162f68
+    .rodata     start:0x021c66b0 end:0x021c66cc
+    .data       start:0x021c9dc0 end:0x021c9dcc
+
+libs/NitroDWC/libraries/ac/src/retry.c:
+    complete
+    .text       start:0x02162f68 end:0x02163044
+
+libs/NitroDWC/libraries/ac/src/search_dwcac.c:
+    complete
+    .text       start:0x02163044 end:0x02163814
+    .rodata     start:0x021c66cc end:0x021c6700
+
+libs/NitroDWC/libraries/ac/src/start.c:
+    complete
+    .text       start:0x02163814 end:0x0216389c
+
+libs/NitroDWC/libraries/ac/src/test.c:
+    .text       start:0x0216389c end:0x02163d58
+    .rodata     start:0x021c6700 end:0x021c6758
+    .data       start:0x021c9dcc end:0x021c9dd8
+
+libs/NitroDWC/libraries/ac/src/shop_usb.c:
+    complete
+    .text       start:0x02163d58 end:0x0216430c
+    .rodata     start:0x021c6758 end:0x021c6794
+    .data       start:0x021c9dd8 end:0x021c9e58
+
+libs/NitroDWC/libraries/ac/src/wds.c:
+    complete
+    .text       start:0x0216430c end:0x02164930
+    .rodata     start:0x021c6794 end:0x021c6798
+    .bss        start:0x021cf5b4 end:0x021cf5b8
+
+libs/NitroDWC/libraries/ac/src/nintendospot.c:
+    complete
+    .text       start:0x02164930 end:0x02164de8
+    .bss        start:0x021cf5b8 end:0x021cf5c4
+
+libs/NitroDWC/libraries/account/src/dwc_init.c:
+    complete
+    .text       start:0x02164de8 end:0x02164e74
+
+libs/NitroDWC/libraries/account/src/dwc_account.c:
+    complete
+    .text       start:0x02164e74 end:0x02165a3c
+    .data       start:0x021c9e58 end:0x021c9e94
+
+libs/NitroDWC/libraries/auth/src/dwc_auth.c:
+    complete
+    .text       start:0x02165a3c end:0x02166870
+    .data       start:0x021c9e94 end:0x021c9fc4
+    .bss        start:0x021cf5c4 end:0x021cf5e4
+
+libs/NitroDWC/libraries/auth/src/dwc_cal.c:
+    complete
+    .text       start:0x02166870 end:0x02166e94
+    .data       start:0x021c9fc4 end:0x021ca0c4
+
+libs/NitroDWC/libraries/auth/src/dwc_http.c:
+    complete
+    .text       start:0x02166e94 end:0x02168234
+    .data       start:0x021ca0c4 end:0x021ca350
+    .bss        start:0x021cf5e4 end:0x021cf5e8
+
+libs/NitroDWC/libraries/auth/src/dwc_netcheck.c:
+    complete
+    .text       start:0x02168234 end:0x021694ac
+    .data       start:0x021ca350 end:0x021ca504
+    .bss        start:0x021cf5e8 end:0x021cf61c
+
+libs/NitroDWC/libraries/auth/src/dwc_nastime.c:
+    complete
+    .text       start:0x021694ac end:0x021696c8
+    .data       start:0x021ca504 end:0x021ca584
+    .bss        start:0x021cf664 end:0x021cf678
+
+libs/NitroDWC/libraries/auth/src/util_base64.c:
+    complete
+    .text       start:0x021696c8 end:0x021699b8
+    .data       start:0x021ca584 end:0x021ca5cc
+
+libs/NitroDWC/libraries/base/src/dwc_error.c:
+    complete
+    .text       start:0x021699b8 end:0x02169b08
+    .bss        start:0x021cf678 end:0x021cf680
+
 libs/NitroDWC/libraries/base/src/dwc_memfunc.c:
     complete
     .text       start:0x02169b08 end:0x02169ca8
     .bss        start:0x021cf680 end:0x021cf688
+
+libs/NitroDWC/libraries/base/src/dwc_connectinet.c:
+    complete
+    .text       start:0x02169ca8 end:0x0216a514
+    .data       start:0x021cb314 end:0x021cb380
+    .bss        start:0x021cf688 end:0x021cf690
+
+libs/NitroDWC/libraries/base/src/dwc_nasfunc.c:
+    complete
+    .text       start:0x0216a514 end:0x0216a524
+
+libs/NitroDWC/libraries/base/src/dwc_common.c:
+    complete
+    .text       start:0x0216a524 end:0x0216a7e4
+    .data       start:0x021cb380 end:0x021cb38c
+    .bss        start:0x021cf690 end:0x021cf6a8
+
+libs/NitroDWC/libraries/base/src/dwc_main.c:
+    complete
+    .text       start:0x0216a7e4 end:0x0216c200
+    .data       start:0x021cb38c end:0x021cb39c
+    .bss        start:0x021cf6a8 end:0x021cf830
+
+libs/NitroDWC/libraries/base/src/dwc_login.c:
+    complete
+    .text       start:0x0216c200 end:0x0216cca8
+    .data       start:0x021cb39c end:0x021cb3a0
+    .bss        start:0x021cf830 end:0x021cf83c
+
+libs/NitroDWC/libraries/base/src/dwc_friend.c:
+    complete
+    .text       start:0x0216cca8 end:0x0216e764
+    .data       start:0x021cb3a0 end:0x021cb3b8
+    .bss        start:0x021cf83c end:0x021cf850
+
+libs/NitroDWC/libraries/base/src/dwc_match.c:
+    complete
+    .text       start:0x0216e764 end:0x021769b8
+    .rodata     start:0x021c6798 end:0x021c67b0
+    .data       start:0x021cb3b8 end:0x021cb4f0
+    .bss        start:0x021cf850 end:0x021cffc8
+
+libs/NitroDWC/libraries/base/src/unk_021769b8.c:
+    complete
+    .text       start:0x021769b8 end:0x02176c34
+    .bss        start:0x021cffc8 end:0x021cffd0
+
+libs/NitroDWC/libraries/base/src/dwc_transport.c:
+    complete
+    .text       start:0x02176c34 end:0x021777bc
+    .data       start:0x021cb4f0 end:0x021cb4f4
+    .bss        start:0x021cffd0 end:0x021cffd4
+
+libs/NitroDWC/libraries/bm/src/dwc_backup.c:
+    complete
+    .text       start:0x021777bc end:0x02178398
+    .rodata     start:0x021c67b0 end:0x021c67b4
+    .bss        start:0x021cffd4 end:0x021d0020
+
+libs/NitroDWC/libraries/bm/src/dwc_bm_init.c:
+    complete
+    .text       start:0x02178398 end:0x0217884c
+
+libs/NitroDWC/libraries/bm/src/util_wifiidtool.c:
+    complete
+    .text       start:0x0217884c end:0x02178e84
+    .rodata     start:0x021c67b4 end:0x021c67cc
+
+libs/NitroDWC/libraries/util/src/archive.c:
+    complete
+    .text       start:0x02197cec end:0x02198164
+    .rodata     start:0x021c9a8c end:0x021c9a90
+    .data       start:0x021cc9cc end:0x021cc9f8
+    .bss        start:0x021d2650 end:0x021d2654
+
+libs/NitroDWC/libraries/util/src/cell.c:
+    complete
+    .text       start:0x02198164 end:0x02198720
+    .bss        start:0x021d2654 end:0x021d2658
+
+libs/NitroDWC/libraries/util/src/cellinfo.c:
+    complete
+    .text       start:0x02198720 end:0x02198880
+    .bss        start:0x021d2658 end:0x021d2660
+
+libs/NitroDWC/libraries/util/src/deque.c:
+    complete
+    .text       start:0x02198880 end:0x021989c0
+
+libs/NitroDWC/libraries/util/src/effect.c:
+    complete
+    .text       start:0x021989c0 end:0x02198cd0
+    .rodata     start:0x021c9a90 end:0x021c9a9c
+    .bss        start:0x021d2660 end:0x021d2664
+
+libs/NitroDWC/libraries/util/src/foundation.c:
+    complete
+    .text       start:0x021994d8 end:0x02199530
+
+libs/NitroDWC/libraries/util/src/graphics.c:
+    complete
+    .text       start:0x02199530 end:0x02199864
+
+libs/NitroDWC/libraries/util/src/heap_dwcutil.c:
+    complete
+    .text       start:0x02199864 end:0x021999b8
+    .bss        start:0x021d2668 end:0x021d266c
+
+libs/NitroDWC/libraries/util/src/input.c:
+    complete
+    .text       start:0x021999b8 end:0x0219a148
+    .bss        start:0x021d266c end:0x021d2684
+
+libs/NitroDWC/libraries/util/src/interrupt.c:
+    complete
+    .text       start:0x0219a148 end:0x0219a220
+    .bss        start:0x021d2684 end:0x021d268c
+
+libs/NitroDWC/libraries/util/src/list_dwcutil.c:
+    complete
+    .text       start:0x0219a220 end:0x0219a2f0
+
+libs/NitroDWC/libraries/util/src/obj.c:
+    complete
+    .text       start:0x0219a2f0 end:0x0219a484
+    .bss        start:0x021d268c end:0x021d2690
+
+libs/NitroDWC/libraries/util/src/objvram.c:
+    complete
+    .text       start:0x0219a484 end:0x0219a6fc
+    .bss        start:0x021d2690 end:0x021d2694
+
+libs/NitroDWC/libraries/util/src/str.c:
+    complete
+    .text       start:0x0219a6fc end:0x0219a770
+
+libs/NitroDWC/libraries/util/src/sub.c:
+    complete
+    .text       start:0x0219a770 end:0x0219a9d4
+    .bss        start:0x021d2694 end:0x021d26c8
+
+libs/NitroDWC/libraries/util/src/task.c:
+    complete
+    .text       start:0x0219a9d4 end:0x0219ad10
+    .rodata     start:0x021c9ab0 end:0x021c9ab4
+    .bss        start:0x021d26c8 end:0x021d26cc
 
 libs/gamespy/src/darray.c:
     complete
@@ -341,6 +601,58 @@ libs/libcrypto/src/rc4s-arm4cw.c:
     complete
     .text       start:0x021c6638 end:0x021c66b0
 
+libs/NitroDWC/libraries/auth/src/unk_021ca5cc.c:
+    complete
+    .data       start:0x021ca5cc end:0x021ca718
+
+libs/NitroDWC/libraries/auth/src/unk_021ca718.c:
+    complete
+    .data       start:0x021ca718 end:0x021ca868
+
+libs/NitroDWC/libraries/auth/src/unk_021ca868.c:
+    complete
+    .data       start:0x021ca868 end:0x021ca950
+
+libs/NitroDWC/libraries/auth/src/unk_021ca950.c:
+    complete
+    .data       start:0x021ca950 end:0x021caa14
+
+libs/NitroDWC/libraries/auth/src/dwc_ca_nas_self.c:
+    complete
+    .data       start:0x021caa14 end:0x021caafc
+
+libs/NitroDWC/libraries/auth/src/dwc_ca_thawte_premiumserver.c:
+    complete
+    .data       start:0x021caafc end:0x021cac1c
+
+libs/NitroDWC/libraries/auth/src/dwc_ca_thawte_server.c:
+    complete
+    .data       start:0x021cac1c end:0x021cad34
+
+libs/NitroDWC/libraries/auth/src/unk_021cad34.c:
+    complete
+    .data       start:0x021cad34 end:0x021cae60
+
+libs/NitroDWC/libraries/auth/src/unk_021cae60.c:
+    complete
+    .data       start:0x021cae60 end:0x021cb014
+
+libs/NitroDWC/libraries/auth/src/unk_021cb014.c:
+    complete
+    .data       start:0x021cb014 end:0x021cb0f0
+
+libs/NitroDWC/libraries/auth/src/unk_021cb0f0.c:
+    complete
+    .data       start:0x021cb0f0 end:0x021cb1cc
+
+libs/NitroDWC/libraries/auth/src/dwc_ca_globalsign.c:
+    complete
+    .data       start:0x021cb1cc end:0x021cb314
+
 libs/NitroWiFi/libraries/soc/src/socl_const.c:
     complete
     .data       start:0x021cf304 end:0x021cf34c
+
+libs/NitroDWC/libraries/auth/src/unk_021cf61c.c:
+    complete
+    .bss        start:0x021cf61c end:0x021cf664

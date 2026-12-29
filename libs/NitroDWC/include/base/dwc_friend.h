@@ -79,6 +79,7 @@ typedef struct DWCstFriendControl {
     void * persLoginParam;
     DWCSaveToServerCallback saveCallback;
     DWCLoadFromServerCallback loadCallback;
+    GPProfile * reverseBuddyList;
 } DWCFriendControl;
 
 extern u8 DWC_GetFriendStatus(const DWCFriendData * friendData, char * statusString);
@@ -110,7 +111,7 @@ extern void DWCi_UpdateServersAsync(const char * authToken, const char * partner
 extern void DWCi_StopFriendProcess(DWCError error, int errorCode);
 extern void DWCi_GPGetInfoCallback(GPConnection * connection, GPGetInfoResponseArg * arg, void * param);
 extern void DWCi_GPRecvBuddyRequestCallback(GPConnection * connection, GPRecvBuddyRequestArg * arg, void * param);
-extern BOOL DWCi_GPRecvBuddyAuthCallback(GPConnection * connection, GPRecvBuddyMessageArg * arg, void * param);
+extern void DWCi_GPRecvBuddyAuthCallback(GPConnection * connection, GPRecvBuddyAuthArg * arg, void * param);
 extern void DWCi_GPRecvBuddyStatusCallback(GPConnection * connection, GPRecvBuddyStatusArg * arg, void * param);
 extern DWCFriendData * DWCi_GetFriendList(void);
 extern int DWCi_GetFriendListLen(void);
@@ -121,6 +122,8 @@ extern GPResult DWCi_SetGPStatus(int status, const char * statusString, const ch
 extern BOOL DWCi_GetGPStatus(int * status, char * statusString, char * locationString);
 extern void DWCi_CallBuddyFriendCallback(int index);
 extern void DWCi_ShutdownFriend(void);
+extern void func_ov062_0216e554(void);
+extern void func_ov062_0216e568(void);
 
 inline BOOL DWC_SetGsStatusString (const char * statusString)
 {

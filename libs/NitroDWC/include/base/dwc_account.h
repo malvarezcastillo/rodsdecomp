@@ -27,6 +27,12 @@ extern "C" {
 #define DWC_ACC_FRIENDDATA_MASK 3
 #define DWC_ACC_FRIENDDATA_ISBUDDY (1u << 2)
 #define DWC_ACC_FRIENDDATA_ISBUDDY_MASK (1u << 2)
+#define DWC_ACC_FRIENDDATA_FLAG_3 (1u << 3)
+#define DWC_ACC_FRIENDDATA_FLAG_4 (1u << 4)
+#define DWC_ACC_FRIENDDATA_FLAG_5 (1u << 5)
+#define DWC_ACC_FRIENDKEY_CRC8 0
+#define DWC_ACC_FRIENDKEY_MD5 1
+#define DWC_ACC_FRIENDKEY_TYPE_NUM 2
 #define DWC_ACC_USERDATA_DIRTY (1u)
 #define DWC_ACC_USERDATA_DIRTY_MASK (1u)
 #define DWC_FRIENDDATA_NODATA DWC_ACC_FRIENDDATA_NODATA
@@ -105,8 +111,8 @@ u64 DWC_StringToFriendKey(const char * string);
 void DWC_FriendKeyToString(char * string, u64 friendKey);
 void DWCi_Acc_CreateUserData(DWCAccUserData * userdata, u32 gamecode);
 void DWCi_Acc_CreateTempLoginId(DWCAccLoginId * loginid);
-BOOL DWC_Acc_CheckFriendKey(u64 friendkey, u32 gamecode);
-u64 DWC_Acc_CreateFriendKey(int gs_profile_id, u32 gamecode);
+BOOL DWC_Acc_CheckFriendKey(u64 friendkey, u32 gamecode, int type);
+u64 DWC_Acc_CreateFriendKey(int gs_profile_id, u32 gamecode, int type);
 int DWC_Acc_FriendKeyToGsProfileId(u64 friendkey, u32 gamecode);
 u64 DWCi_Acc_GetUserId(const DWCAccLoginId * data);
 u32 DWCi_Acc_GetPlayerId(const DWCAccLoginId * data);
@@ -126,6 +132,12 @@ BOOL DWCi_Acc_IsAuthentic(const DWCAccUserData * userdata);
 BOOL DWCi_Acc_IsValidFriendData(const DWCAccFriendData * frienddata);
 void DWCi_SetBuddyFriendData(DWCAccFriendData * frienddata);
 void DWCi_Acc_TestFlagFunc(void);
+BOOL func_ov062_02164f78(const DWCAccFriendData * frienddata);
+BOOL func_ov062_02164fb0(const DWCAccFriendData * frienddata);
+BOOL func_ov062_02164fcc(const DWCAccFriendData * frienddata);
+void func_ov062_0216507c(DWCAccFriendData * frienddata, BOOL set);
+void func_ov062_021650ac(DWCAccFriendData * frienddata, BOOL set);
+void func_ov062_021650dc(DWCAccFriendData * frienddata, BOOL set);
 
 #ifdef __cplusplus
 }

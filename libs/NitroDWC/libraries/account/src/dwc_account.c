@@ -63,6 +63,13 @@ static u32 DWCi_Acc_GetFlag_DataType (const DWCAccFlag * userdata) {
 }
 
 BOOL DWC_IsBuddyFriendData (const DWCAccFriendData * frienddata) {
+    if (func_ov062_02164f78(frienddata) && func_ov062_02164fb0(frienddata)) {
+        return TRUE;
+    }
+    return FALSE;
+}
+
+BOOL func_ov062_02164f78 (const DWCAccFriendData * frienddata) {
     if (DWCi_Acc_GetFlag_DataType(&frienddata->flags) == DWC_ACC_FRIENDDATA_GS_PROFILE_ID) {
         u32 type;
         type = DWCi_Acc_GetFlags(&frienddata->flags);
@@ -70,6 +77,20 @@ BOOL DWC_IsBuddyFriendData (const DWCAccFriendData * frienddata) {
         return (DWCi_CHECK_FLAG(type, DWC_ACC_FRIENDDATA_ISBUDDY)) ? TRUE : FALSE;
     }
     return FALSE;
+}
+
+BOOL func_ov062_02164fb0 (const DWCAccFriendData * frienddata) {
+    u32 type;
+    type = DWCi_Acc_GetFlags(&frienddata->flags);
+
+    return (DWCi_CHECK_FLAG(type, DWC_ACC_FRIENDDATA_FLAG_3)) ? TRUE : FALSE;
+}
+
+BOOL func_ov062_02164fcc (const DWCAccFriendData * frienddata) {
+    u32 type;
+    type = DWCi_Acc_GetFlags(&frienddata->flags);
+
+    return (DWCi_CHECK_FLAG(type, DWC_ACC_FRIENDDATA_FLAG_5)) ? TRUE : FALSE;
 }
 
 int DWC_GetFriendDataType (const DWCAccFriendData * frienddata) {
@@ -99,59 +120,110 @@ void DWCi_SetBuddyFriendData (DWCAccFriendData * frienddata) {
 }
 
 void DWC_ClearBuddyFlagFriendData (DWCAccFriendData * frienddata) {
-    if (DWCi_Acc_GetFlag_DataType(&frienddata->flags) == DWC_ACC_FRIENDDATA_GS_PROFILE_ID) {
-        u32 flags;
-        flags = DWCi_Acc_GetFlags(&frienddata->flags);
-        flags &= ~DWC_ACC_FRIENDDATA_ISBUDDY_MASK;
+    u32 flags;
+    flags = DWCi_Acc_GetFlags(&frienddata->flags);
+    flags &= ~(DWC_ACC_FRIENDDATA_ISBUDDY_MASK | DWC_ACC_FRIENDDATA_FLAG_3 | DWC_ACC_FRIENDDATA_FLAG_4 | DWC_ACC_FRIENDDATA_FLAG_5);
 
-        DWCi_Acc_SetFlags(&frienddata->flags, flags);
-    }
+    DWCi_Acc_SetFlags(&frienddata->flags, flags);
 }
 
-u64 DWC_Acc_CreateFriendKey (int gs_profile_id, u32 gamecode) {
-    MATHCRC8Table table;
+void func_ov062_0216507c (DWCAccFriendData * frienddata, BOOL set) {
+    u32 flags;
+
+    if (set) {
+        flags = DWCi_Acc_GetFlags(&frienddata->flags);
+        flags |= DWC_ACC_FRIENDDATA_FLAG_3;
+    } else {
+        flags = DWCi_Acc_GetFlags(&frienddata->flags);
+        flags &= ~DWC_ACC_FRIENDDATA_FLAG_3;
+    }
+
+    DWCi_Acc_SetFlags(&frienddata->flags, flags);
+}
+
+void func_ov062_021650ac (DWCAccFriendData * frienddata, BOOL set) {
+    u32 flags;
+
+    if (set) {
+        flags = DWCi_Acc_GetFlags(&frienddata->flags);
+        flags |= DWC_ACC_FRIENDDATA_FLAG_4;
+    } else {
+        flags = DWCi_Acc_GetFlags(&frienddata->flags);
+        flags &= ~DWC_ACC_FRIENDDATA_FLAG_4;
+    }
+
+    DWCi_Acc_SetFlags(&frienddata->flags, flags);
+}
+
+void func_ov062_021650dc (DWCAccFriendData * frienddata, BOOL set) {
+    u32 flags;
+
+    if (set) {
+        flags = DWCi_Acc_GetFlags(&frienddata->flags);
+        flags |= DWC_ACC_FRIENDDATA_FLAG_5;
+    } else {
+        flags = DWCi_Acc_GetFlags(&frienddata->flags);
+        flags &= ~DWC_ACC_FRIENDDATA_FLAG_5;
+    }
+
+    DWCi_Acc_SetFlags(&frienddata->flags, flags);
+}
+
+u64 DWC_Acc_CreateFriendKey (int gs_profile_id, u32 gamecode, int type) {
     u32 code[2];
-    int crc;
+    int check;
 
     code[0] = (u32)gs_profile_id;
     code[1] = gamecode;
 
-    MATH_CRC8InitTable(&table);
-    crc = MATH_CalcCRC8(&table, code, sizeof(code)) & 0x7f;
+    switch (type) {
+    case DWC_ACC_FRIENDKEY_CRC8:
+    {
+        MATHCRC8Table table;
 
-    return ((u64)crc << 32) | (u32)gs_profile_id;
+        MATH_CRC8InitTable(&table);
+        check = MATH_CalcCRC8(&table, code, sizeof(code)) & 0x7f;
+        break;
+    }
+    case DWC_ACC_FRIENDKEY_MD5:
+    default:
+    {
+        DGTHash1Context context;
+        u8 digest[DGT_HASH1_DIGEST_SIZE];
+
+        DGT_Hash1Reset(&context);
+        DGT_Hash1SetSource(&context, (u8 *)code, sizeof(code));
+        DGT_Hash1GetDigest_R(digest, &context);
+        check = (digest[0] >> 1) & 0x7f;
+        break;
+    }
+    }
+
+    return ((u64)check << 32) | (u32)gs_profile_id;
 }
 
 BOOL DWC_CheckFriendKey (const DWCAccUserData * userdata, u64 friendkey) {
-    return DWC_Acc_CheckFriendKey(friendkey, userdata->gamecode);
+    return DWC_Acc_CheckFriendKey(friendkey, userdata->gamecode, DWC_ACC_FRIENDKEY_MD5);
 }
 
-BOOL DWC_Acc_CheckFriendKey (u64 friendkey, u32 gamecode) {
-    MATHCRC8Table table;
-    u32 code[2];
-    int crc;
+BOOL DWC_Acc_CheckFriendKey (u64 friendkey, u32 gamecode, int type) {
+    int gs_profile_id = (int)(friendkey & 0xffffffff);
 
-    if (friendkey & 0x80000000) {
+    if (gs_profile_id <= 0) {
         return FALSE;
     }
-
-    code[0] = (u32)friendkey;
-    code[1] = gamecode;
-
-    MATH_CRC8InitTable(&table);
-    crc = MATH_CalcCRC8(&table, code, sizeof(code)) & 0x7f;
-
-    if (crc != (friendkey >> 32)) {
-        return FALSE;
-    }
-    return TRUE;
+    return (friendkey == DWC_Acc_CreateFriendKey(gs_profile_id, gamecode, type)) ? TRUE : FALSE;
 }
 
 int DWC_Acc_FriendKeyToGsProfileId (u64 friendkey, u32 gamecode) {
-    if (!DWC_Acc_CheckFriendKey(friendkey, gamecode)) {
-        return 0;
+    int i;
+
+    for (i = 0; i < DWC_ACC_FRIENDKEY_TYPE_NUM; i++) {
+        if (DWC_Acc_CheckFriendKey(friendkey, gamecode, i)) {
+            return (int)(friendkey & 0xffffffff);
+        }
     }
-    return (int)(friendkey & 0xffffffff);
+    return 0;
 }
 
 void DWC_FriendKeyToString (char * string, u64 friendKey) {
@@ -382,11 +454,7 @@ int DWC_GetGsProfileId (const DWCAccUserData * userdata, const DWCAccFriendData 
     {
         u64 friend_key = DWCi_Acc_GetFriendKey(&frienddata->friend_key);
 
-        if (DWC_Acc_CheckFriendKey(friend_key, userdata->gamecode)) {
-            return DWC_Acc_FriendKeyToGsProfileId(friend_key, userdata->gamecode);
-        }
-
-        return 0;
+        return DWC_Acc_FriendKeyToGsProfileId(friend_key, userdata->gamecode);
     }
     break;
     case DWC_ACC_FRIENDDATA_GS_PROFILE_ID:
@@ -405,7 +473,7 @@ u64 DWC_CreateFriendKey (const DWCAccUserData * userdata) {
     u64 ret = 0;
 
     if (userdata->gs_profile_id != 0) {
-        ret = DWC_Acc_CreateFriendKey(userdata->gs_profile_id, userdata->gamecode);
+        ret = DWC_Acc_CreateFriendKey(userdata->gs_profile_id, userdata->gamecode, DWC_ACC_FRIENDKEY_MD5);
     }
     return ret;
 }

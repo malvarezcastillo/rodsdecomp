@@ -83,7 +83,7 @@ SDK_CC_FLAGS = " ".join([
 ])
 NITRO_CC_FLAGS = f"{SDK_CC_FLAGS} -include nitro.h"
 # In C99, string.h declares strcpy with restrict, and the compiler then doesn't expand strcpy(s, "")
-GAMESPY_CC_FLAGS = NITRO_CC_FLAGS.replace("-lang=c99", "-lang=c")
+NITRO_C90_CC_FLAGS = NITRO_CC_FLAGS.replace("-lang=c99", "-lang=c")
 MSL_CC_FLAGS = f"{SDK_CC_FLAGS} -include PREFIX_NITRO.h"
 MSL_RUNTIME_CC_FLAGS = f"{MSL_CC_FLAGS} -lang=c++ -Cpp_exceptions on -RTTI on -char unsigned"
 AS_FLAGS = " ".join([
@@ -99,8 +99,8 @@ DIR_CC_FLAGS = {
     "libs/NitroSDK": NITRO_CC_FLAGS,
     "libs/NitroSystem": NITRO_CC_FLAGS,
     "libs/NitroWiFi": NITRO_CC_FLAGS,
-    "libs/NitroDWC": NITRO_CC_FLAGS,
-    "libs/gamespy": GAMESPY_CC_FLAGS,
+    "libs/NitroDWC": NITRO_C90_CC_FLAGS,
+    "libs/gamespy": NITRO_C90_CC_FLAGS,
     "libs/msl": MSL_CC_FLAGS,
     "libs/msl/src/MSL_Runtime": MSL_RUNTIME_CC_FLAGS,
     "libs/libcrypto": CRYPTO_CC_FLAGS,

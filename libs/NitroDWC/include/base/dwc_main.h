@@ -11,6 +11,8 @@ extern "C" {
 #define DWC_GP_COMMAND_MATCH_STRING "MAT"
 #define DWC_DNS_ERROR_RETRY_MAX 5
 #define DWC_MAX_PLAYER_NAME 26
+#define DWC_GP_NAMESPACE_ID 16
+#define DWC_GP_PARTNER_ID 11
 #define DWC_SetupGameServerAsync DWC_SetupGameServer
 
 typedef enum {
@@ -89,6 +91,7 @@ extern GT2Connection * DWCi_GetGT2ConnectionByIdx(int index);
 extern GT2Connection * DWCi_GetGT2ConnectionByProfileID(int profileID, int numHost);
 extern DWCConnectionInfo * DWCi_GetConnectionInfoByIdx(int index);
 extern BOOL DWCi_IsValidAID(u8 aid);
+extern void func_ov062_0216b804(void);
 
 #ifdef __cplusplus
 }

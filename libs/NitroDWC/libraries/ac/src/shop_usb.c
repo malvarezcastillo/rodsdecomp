@@ -1,0 +1,195 @@
+#include <nitro.h>
+#include <string.h>
+#include <ac/dwc_ac_private.h>
+
+#define WEP_KEY_SIZE 13
+#define DECODED_SIZE 24
+
+static const u8 data_ov062_021c6784[16] = {10, 13, 14, 8, 9, 3, 6, 0, 12, 5, 2, 7, 11, 1, 15, 4};
+static const char *data_ov062_021c9de0 = "952uybjnpmu903bia@bk5m[-";
+static const char *data_ov062_021c9dd8 = "38g6zxjk20gvmv]6^=j&%vY1";
+static const u8 data_ov062_021c6774[WEP_KEY_SIZE] = {5, 1, 12, 4, 2, 3, 10, 0, 11, 7, 9, 8, 6};
+static const char *data_ov062_021c9ddc = "gwi'6&fs=0Nf~";
+static const char *data_ov062_021c9de4 = "%(egEr)ag(s&m";
+
+static void func_ov062_02163e38(const u8 *ssid, u8 *data);
+static void func_ov062_02163f3c(const u8 *data, u8 *key);
+static void func_ov062_02163f88(const u8 *id, u8 *key);
+static int func_ov062_02164134(u8 c);
+static int func_ov062_021641a4(const u8 *src, u8 *dest, u32 srcSize, u32 destSize);
+
+BOOL func_ov062_02163d58(const u8 *ssid) {
+    u8 data[DECODED_SIZE];
+
+    func_ov062_02163e38(ssid, data);
+    return memcmp(data, "NDWCSHAP", 8) == 0 ? TRUE : FALSE;
+}
+
+void func_ov062_02163d90(const u8 *ssid, u8 *key) {
+    u8 data[DECODED_SIZE];
+
+    func_ov062_02163e38(ssid, data);
+    func_ov062_02163f3c(data, key);
+}
+
+void func_ov062_02163db8(const u8 *ssid, char *apSpotInfo) {
+    u8 data[DECODED_SIZE];
+
+    func_ov062_02163e38(ssid, data);
+    if (memcmp(data, "NDWCSHAP", 8) != 0) {
+        return;
+    }
+    MI_CpuCopy8(&data[8], apSpotInfo, 10);
+}
+
+BOOL func_ov062_02163e04(const u8 *ssid) {
+    return memcmp(ssid, "NWCUSBAP", 8) == 0 ? TRUE : FALSE;
+}
+
+void func_ov062_02163e28(const u8 *ssid, u8 *key) {
+    func_ov062_02163f88(&ssid[12], key);
+}
+
+static void func_ov062_02163e38(const u8 *ssid, u8 *data) {
+    u8 order[DECODED_SIZE] = {23, 20, 17, 13, 11, 6, 15, 14, 9, 21, 12, 4, 2, 1, 18, 16, 5, 3, 19, 10, 7, 8, 0, 22};
+    u8 unused[3] = {'a', 'a', 'a'}; // Never read, but its value is in the ROM
+    int i;
+
+    func_ov062_021641a4(ssid, data, WCM_ESSID_SIZE, DECODED_SIZE);
+
+    for (i = 0; i < DECODED_SIZE; i++) {
+        data[i] ^= data_ov062_021c9de0[i];
+    }
+
+    for (i = 0; i < DECODED_SIZE; i++) {
+        u8 last = i;
+        u8 index = last;
+        u8 value = data[i];
+
+        while (order[last] != 0xff) {
+            u8 *entry = &order[index];
+            u8 tmp;
+
+            index = *entry;
+            tmp = data[index];
+            data[order[last]] = value;
+            *entry = 0xff;
+            last = index;
+            value = tmp;
+        }
+    }
+
+    for (i = 0; i < DECODED_SIZE; i++) {
+        data[i] ^= data_ov062_021c9dd8[i];
+    }
+}
+
+static void func_ov062_02163f3c(const u8 *data, u8 *key) {
+    DGTHash1Context context;
+    u8 digest[DGT_HASH_DIGEST_SIZE_MAX];
+
+    DGT_Hash1Reset(&context);
+    DGT_Hash1SetSource(&context, data, DECODED_SIZE);
+    DGT_Hash1GetDigest_R(digest, &context);
+    MI_CpuCopy8(&digest[3], key, WEP_KEY_SIZE);
+}
+
+static void func_ov062_02163f88(const u8 *id, u8 *key) {
+    int i;
+    u8 tmp[WEP_KEY_SIZE];
+
+    for (i = 0; i < WEP_KEY_SIZE; i++) {
+        key[i] = id[i] ^ id[WEP_KEY_SIZE + i % 7];
+    }
+    for (i = 0; i < 7; i++) {
+        key[i + 3] ^= id[WEP_KEY_SIZE + i];
+    }
+    for (i = 0; i < WEP_KEY_SIZE; i++) {
+        key[i] ^= data_ov062_021c9ddc[i];
+    }
+
+    MI_CpuCopy8(key, tmp, WEP_KEY_SIZE);
+    for (i = 0; i < WEP_KEY_SIZE; i++) {
+        key[data_ov062_021c6774[i]] = tmp[i];
+    }
+
+    for (i = 0; i < WEP_KEY_SIZE; i++) {
+        key[i] ^= data_ov062_021c9de4[i];
+    }
+    for (i = 0; i < WEP_KEY_SIZE; i++) {
+        key[i] = (data_ov062_021c6784[(key[i] >> 4) & 0xf] << 4) | data_ov062_021c6784[key[i] & 0xf];
+    }
+    for (i = 0; i < 3; i++) {
+        key[i] ^= key[i + 6];
+        key[i + 3] ^= key[i + 9];
+        key[i + 6] ^= key[i + 3];
+        key[i + 9] ^= key[i];
+        key[12] ^= key[i];
+    }
+}
+
+static int func_ov062_02164134(u8 c) {
+    if (c >= 'A' && c <= 'Z') {
+        return c - 'A';
+    }
+    if (c >= 'a' && c <= 'z') {
+        return (u32)(c - 'a') + 26;
+    }
+    if (c >= '0' && c <= '9') {
+        return (u32)(c - '0') + 52;
+    }
+    if (c == '+') {
+        return 62;
+    }
+    if (c == '/') {
+        return 63;
+    }
+    if (c == '=') {
+        return 0;
+    }
+    return -1;
+}
+
+static int func_ov062_021641a4(const u8 *src, u8 *dest, u32 srcSize, u32 destSize) {
+    int rest;
+    int blocks;
+    u32 size;
+    u32 bits;
+    int i;
+    int j;
+
+    size = srcSize * 3 / 4;
+    if (destSize >= size) {
+        rest = srcSize % 4;
+        blocks = srcSize - rest;
+    } else {
+        return -1;
+    }
+
+    for (i = 0; i < blocks; i += 4) {
+        u32 value;
+
+        bits = 0;
+        for (j = 0; j < 4; j++) {
+            bits |= func_ov062_02164134(src[i + j]) << ((3 - j) * 6);
+        }
+        value = bits;
+        for (j = 0; j < 3; j++) {
+            dest[i / 4 * 3 + j] = ((u8 *)&value)[2 - j];
+        }
+    }
+
+    if (rest != 0) {
+        u32 value = 0;
+
+        bits = 0;
+        for (j = 0; j < rest; j++) {
+            bits |= func_ov062_02164134(src[blocks + j]) << ((3 - j) * 6);
+            value |= bits;
+        }
+        for (j = 0; j < rest; j++) {
+            dest[blocks * 3 / 4 + j] = ((u8 *)&value)[2 - j];
+        }
+    }
+    return size;
+}

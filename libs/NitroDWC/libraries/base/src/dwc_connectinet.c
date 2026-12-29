@@ -187,6 +187,8 @@ void DWC_ProcessInet(void) {
         return;
     case DWC_WDS_STATE_ERROR:
         return;
+    case DWC_WDS_STATE_CANCELING:
+        return;
     default:
         break;
     }
@@ -233,6 +235,8 @@ DWCInetResult DWC_GetInetStatus(void) {
         result = DWC_CONNECTINET_STATE_ERROR;
 
         return result;
+    case DWC_WDS_STATE_CANCELING:
+        return DWC_CONNECTINET_STATE_DISCONNECTING;
     default:
         break;
     }
@@ -253,6 +257,7 @@ DWCInetResult DWC_GetInetStatus(void) {
     }
     else if (state < 0) {
         if (state >= -10) {
+            stpInetCntl->wontExecuteWDS = TRUE;
             DWCi_SetError(DWC_ERROR_FATAL, -50199);
 
             result = DWC_CONNECTINET_STATE_FATAL_ERROR;
@@ -267,7 +272,7 @@ DWCInetResult DWC_GetInetStatus(void) {
 
             DWC_CleanupInet();
             DWC_InitInetEx(stepInetCntlTemp, dmaNoTemp, DWC_CONNECTINET_POWERMODE_ACTIVE, (u16)ssl_priority_Temp);
-            DWC_AC_StartupGetWDSInfo(&(stpInetCntl->nspotInfo));
+            DWC_AC_StartupGetWDSInfo(&(stpInetCntl->nspotInfo), DWC_CONNECTINET_POWERMODE_ACTIVE);
 
             stpInetCntl->processWDSstate = DWC_WDS_STATE_PROCESS;
             result = DWC_CONNECTINET_STATE_OPERATING;
@@ -300,6 +305,18 @@ void DWC_CleanupInet(void) {
     }
 
     if (stpInetCntl->state == DWC_CONNECTINET_STATE_IDLE) {
+        if (stpInetCntl->processWDSstate == DWC_WDS_STATE_PROCESS) {
+            DWCWDSState wdsState;
+
+            func_ov062_02164cd8();
+
+            do {
+                wdsState = DWC_AC_ProcessGetWDSInfo();
+            } while (!(wdsState == DWC_WDS_STATE_COMPLETED || wdsState == DWC_WDS_STATE_FAILED || wdsState == DWC_WDS_STATE_ERROR));
+
+            DWC_AC_CleanupGetWDSInfo();
+        }
+
         stpInetCntl = NULL;
         return;
     }
@@ -321,10 +338,27 @@ BOOL DWC_CleanupInetAsync(void) {
 
     if (stpInetCntl->state == DWC_CONNECTINET_STATE_FATAL_ERROR) {
         DWC_Printf(DWC_REPORTFLAG_DEBUG, "CleanupInet Status: FATAL ERROR.\n");
-        return FALSE;
+        return TRUE;
     }
     else if (stpInetCntl->state == DWC_CONNECTINET_STATE_IDLE) {
         DWC_Printf(DWC_REPORTFLAG_DEBUG, "CleanupInet Status: %d\n", stpInetCntl->state);
+
+        if (stpInetCntl->processWDSstate == DWC_WDS_STATE_PROCESS) {
+            func_ov062_02164cd8();
+            stpInetCntl->processWDSstate = DWC_WDS_STATE_CANCELING;
+            return FALSE;
+        }
+        else if (stpInetCntl->processWDSstate == DWC_WDS_STATE_CANCELING) {
+            DWCWDSState wdsState = DWC_AC_ProcessGetWDSInfo();
+
+            if (wdsState == DWC_WDS_STATE_PROCESS) {
+                return FALSE;
+            }
+            else if (wdsState == DWC_WDS_STATE_COMPLETED || wdsState == DWC_WDS_STATE_FAILED || wdsState == DWC_WDS_STATE_ERROR) {
+                DWC_AC_CleanupGetWDSInfo();
+            }
+        }
+
         stpInetCntl = NULL;
         return TRUE;
     }
@@ -449,7 +483,12 @@ BOOL DWC_UpdateConnection(void) {
             aptype = DWC_AC_AP_TYPE_UNKNOWN;
         }
 
-        DWCi_SetError(DWC_ERROR_DISCONNECTED, -54000 - aptype);
+        if (WCM_GetPhase() == WCM_PHASE_FATAL_ERROR) {
+            DWCi_SetError(DWC_ERROR_FATAL, -54900 - aptype);
+        }
+        else {
+            DWCi_SetError(DWC_ERROR_DISCONNECTED, -54000 - aptype);
+        }
         DWC_Printf(DWC_REPORTFLAG_DEBUG, "Detected DCF shutdown.\n");
 
         return TRUE;

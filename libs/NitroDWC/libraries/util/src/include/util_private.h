@@ -1,0 +1,194 @@
+#ifndef DWC_UTIL_PRIVATE_H_
+#define DWC_UTIL_PRIVATE_H_
+
+#include <nitro.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define UTIL_SCREEN_MAX 2
+
+#define UTIL_TASK_PRIORITY_MAX 0xff
+#define UTIL_TASK_PRIORITY_VRAM 200
+
+typedef struct UtilPoint {
+    u16 x;
+    u16 y;
+} UtilPoint;
+
+typedef struct UtilRect {
+    u16 left;
+    u16 top;
+    u16 right;
+    u16 bottom;
+} UtilRect;
+
+// Ring buffer of pointers
+typedef struct UtilDeque {
+    u16 size;
+    u8 first;
+    u8 end;
+    void *items[1];
+} UtilDeque; // size: 0x8
+
+typedef struct UtilListNode {
+    struct UtilListNode *prev;
+    struct UtilListNode *next;
+} UtilListNode; // size: 0x8
+
+typedef struct UtilList {
+    UtilListNode head;
+    UtilListNode tail;
+} UtilList; // size: 0x10
+
+typedef struct UtilTask UtilTask;
+typedef void (*UtilTaskFunc)(UtilTask *task, void *arg);
+
+struct UtilTask {
+    UtilListNode node;
+    UtilTaskFunc func;
+    void *arg;
+    u8 priority;
+    u8 freeArg;
+}; // size: 0x14
+
+// Sprites that are next to each other in the OAM
+typedef struct UtilCell {
+    UtilListNode node;
+    GXOamAttr *oam;
+    u8 count;
+} UtilCell; // size: 0x10
+
+// Part of the VRAM for sprites
+typedef struct UtilObjVram {
+    UtilListNode node;
+    u16 offset;
+    u16 size;
+} UtilObjVram; // size: 0xc
+
+// archive.c
+void func_ov062_02197cec(void);
+void func_ov062_02197e9c(void);
+void *func_ov062_02197fe4(const char *path, u32 *size, int align);
+void func_ov062_021980d8(void *data);
+
+// cell.c
+void func_ov062_02198164(void);
+void func_ov062_02198238(void);
+UtilCell *func_ov062_0219828c(int screen, int count, BOOL front);
+void func_ov062_021983e8(UtilCell *cell);
+GXOamAttr *func_ov062_02198468(UtilCell *cell, int index);
+int func_ov062_02198474(UtilCell *cell);
+void func_ov062_0219847c(UtilCell *cell, int index, GXOamEffect effect, int rsParam);
+void func_ov062_02198520(UtilCell *cell, int index, GXOamMode mode, int cParam);
+void func_ov062_021985a0(UtilCell *cell, int index, int x, int y);
+void func_ov062_02198690(UtilCell *cell, int index, int priority);
+void func_ov062_021986f0(UtilCell *cell, int index, int *x, int *y);
+
+// cellinfo.c
+void func_ov062_02198720(int screen, const char *path);
+void func_ov062_02198750(int screen);
+void func_ov062_02198778(int screen, int index, GXOamAttr *oam);
+GXOamAttr *func_ov062_0219880c(int screen, int index);
+UtilCell *func_ov062_02198838(int screen, int index, BOOL front);
+
+// deque.c
+UtilDeque *func_ov062_02198880(int count);
+UtilDeque *func_ov062_021988b4(int count, void *items, int itemSize);
+void func_ov062_021988f4(UtilDeque *deque);
+void func_ov062_02198910(UtilDeque *deque, void *item);
+void *func_ov062_02198968(UtilDeque *deque);
+
+// effect.c
+void func_ov062_021989c0(void);
+void func_ov062_02198a08(void);
+u8 func_ov062_02198a1c(int screen);
+BOOL func_ov062_02198a40(int type, int screen, int planes, int duration);
+BOOL func_ov062_02198c40(int duration);
+
+// foundation.c
+void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point);
+void func_ov062_021994e4(u16 left, u16 top, u16 right, u16 bottom, UtilRect *rect);
+void func_ov062_021994fc(const UtilPoint *position, const UtilPoint *size, UtilRect *rect);
+
+// graphics.c
+void func_ov062_02199530(int screen, int planes);
+void func_ov062_02199584(int screen, int planes);
+void func_ov062_021995e0(int screen, int window, const UtilRect *rect);
+void func_ov062_021996f8(int screen, int window, int planes, BOOL effect);
+
+// heap_dwcutil.c
+void func_ov062_02199864(void *work);
+void func_ov062_021998a4(void);
+void *func_ov062_021998c8(u32 size, int align);
+void *func_ov062_02199914(u32 size, int align);
+void func_ov062_02199938(void *pointer);
+void func_ov062_0219997c(void *memory);
+
+// input.c
+void func_ov062_021999b8(void);
+void func_ov062_02199a34(void);
+void func_ov062_02199a6c(void);
+BOOL func_ov062_02199d1c(int buttons);
+BOOL func_ov062_02199d5c(int buttons);
+BOOL func_ov062_02199d9c(int buttons);
+BOOL func_ov062_02199ddc(const UtilRect *rect);
+BOOL func_ov062_02199e64(const UtilRect *rect);
+BOOL func_ov062_02199eec(const UtilRect *rect);
+BOOL func_ov062_02199f74(const UtilRect *rect);
+BOOL func_ov062_02199ffc(const UtilPoint *box);
+BOOL func_ov062_0219a064(UtilPoint *point);
+void func_ov062_0219a0cc(void);
+
+// interrupt.c
+void func_ov062_0219a148(void);
+void func_ov062_0219a1bc(void);
+
+// list_dwcutil.c
+UtilList *func_ov062_0219a220(void);
+void func_ov062_0219a24c(UtilList *list);
+void func_ov062_0219a268(void *node);
+void func_ov062_0219a2a0(void *next, void *node);
+void func_ov062_0219a2d0(UtilList *list, void *node);
+void func_ov062_0219a2e0(UtilList *list, void *node);
+
+// obj.c
+void func_ov062_0219a2f0(void);
+void func_ov062_0219a3d4(void);
+GXOamAttr *func_ov062_0219a400(int screen);
+void func_ov062_0219a420(GXOamAttr *oam);
+GXOamAttr *func_ov062_0219a46c(int screen, int index);
+
+// objvram.c
+void func_ov062_0219a484(void);
+UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset);
+void func_ov062_0219a6bc(UtilObjVram *vram);
+
+// str.c
+int func_ov062_0219a6fc(const u8 *str, int max);
+int func_ov062_0219a728(u16 *dest, const u8 *src, int size);
+
+// sub.c
+void func_ov062_0219a770(void);
+void func_ov062_0219a824(void);
+void func_ov062_0219a998(void);
+void func_ov062_0219a9c4(void);
+
+// task.c
+void func_ov062_0219a9d4(void);
+void func_ov062_0219aae8(void);
+void func_ov062_0219ab30(int list);
+UtilTask *func_ov062_0219abe0(int list, UtilTaskFunc func, void *arg, u8 priority);
+UtilTask *func_ov062_0219abf4(int list, UtilTaskFunc func, void *arg, u8 priority, u8 freeArg);
+void func_ov062_0219ac80(UtilTask *task, UtilTaskFunc func);
+void func_ov062_0219ac88(int list, UtilTask *task);
+void func_ov062_0219aca8(int list, UtilTask *task);
+void func_ov062_0219acb4(int list, UtilTask *task);
+void func_ov062_0219acf8(int list, BOOL enabled);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
