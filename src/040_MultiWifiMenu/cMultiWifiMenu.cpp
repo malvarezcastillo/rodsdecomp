@@ -80,10 +80,7 @@ namespace MultiMenu {
         this->vfunc_10();
         if (Multiplayer::CreateWifi()) {
             Multiplayer::GetInstance()->func_02080458(2);
-            u16 id = 0;
-            if (Multiplayer::GetInstance()) {
-                id = Multiplayer::GetInstance()->GetLocalId();
-            }
+            u16 id                = Multiplayer::GetLocalPlayerId();
             Multiplayer *receiver = Multiplayer::GetInstance();
             Multiplayer *sender   = Multiplayer::GetInstance();
             Network::GetInstance()->Init(false, false, id, sender->GetSendBuffer(), receiver->GetReceiveBuffer(0));

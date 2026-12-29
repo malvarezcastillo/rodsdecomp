@@ -102,6 +102,7 @@ struct GameData {
     }
     bool IsInParty(u8 unit);
     void SavePartyPositions();
+    s32 GetLastFloorOption();
     void ResetMultiDungeon();
     s32 LoadSaveData(const SaveData *save);
     void CopyPartyIds() {

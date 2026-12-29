@@ -609,6 +609,13 @@ public:
     u8 *GetReceiveBuffer(u32 index);
     u8 *GetSendBuffer();
     u16 GetLocalId();
+    static u16 GetLocalPlayerId() {
+        u16 id = 0;
+        if (GetInstance()) {
+            id = GetInstance()->GetLocalId();
+        }
+        return id;
+    }
     u16 GetAidBitmap();
     bool IsConnected(u16 aid);
     int GetLinkLevel();
