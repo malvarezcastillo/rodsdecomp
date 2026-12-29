@@ -4,6 +4,7 @@
     .bss        start:0x021510c0 end:0x021510c0 kind:bss align:32
 
 src/003_NameEntryTask/NameEntry.cpp:
+    complete
     .text       start:0x0214bb80 end:0x0214dd60
     .data       start:0x02150340 end:0x02150668
 

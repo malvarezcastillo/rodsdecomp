@@ -440,12 +440,14 @@ void NameEntry::UpdateError() {
 }
 
 static inline void CopyDialog(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &chars, u32 palette) {
-    u16 stride, width, height;
-    height    = map.mData->mHeight;
-    width     = map.mData->mWidth;
-    stride    = screen.mWidth;
-    void *dst = screen.GetAddress();
-    u16 tile  = chars.GetTileOffset(2);
+    u16 stride, width;
+    u16 *dst;
+    u16 height;
+    height   = map.mData->mHeight;
+    width    = map.mData->mWidth;
+    stride   = screen.mWidth;
+    dst      = (u16 *) screen.GetAddress();
+    u16 tile = chars.GetTileOffset(2);
     map.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, palette);
 }
 
