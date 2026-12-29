@@ -1376,6 +1376,12 @@ src/Main/Script/CFlag.cpp:
     .text       start:0x0208c330 end:0x0208c4b8
     .data       start:0x020c78fc end:0x020c7940
 
+src/Main/Character/cEnemyData.cpp:
+    .text       start:0x0208c4b8 end:0x0208ce60
+    .rodata     start:0x020b8fcc end:0x020b901c
+    .data       start:0x020c7940 end:0x020c7984
+    .bss        start:0x0214b528 end:0x0214b52c
+
 src/Main/Text/CFontManager.cpp:
     complete
     .text       start:0x0208ce60 end:0x0208cfa8

@@ -164,7 +164,7 @@ u8 CharacterStats::GetBaseLevel() {
     return mBase.mBaseLevel;
 }
 
-void CharacterStats::SetBaseLevel(s8 value) {
+void CharacterStats::SetBaseLevel(u8 value) {
     mBase.mBaseLevel = value;
     if (mBase.mBaseLevel < 1) {
         mBase.mBaseLevel = 1;
@@ -310,63 +310,63 @@ u8 CharacterStats::AddSkillPoints(s8 amount) {
     return mBase.mSkillPoints;
 }
 
-void CharacterStats::SetStr(u16 value) {
+void CharacterStats::SetStr(s16 value) {
     mBase.mStr = value;
     if (mBase.mStr > 99) {
         mBase.mStr = 99;
     }
 }
 
-void CharacterStats::SetAgi(u16 value) {
+void CharacterStats::SetAgi(s16 value) {
     mBase.mAgi = value;
     if (mBase.mAgi > 99) {
         mBase.mAgi = 99;
     }
 }
 
-void CharacterStats::SetVit(u16 value) {
+void CharacterStats::SetVit(s16 value) {
     mBase.mVit = value;
     if (mBase.mVit > 99) {
         mBase.mVit = 99;
     }
 }
 
-void CharacterStats::SetInt(u16 value) {
+void CharacterStats::SetInt(s16 value) {
     mBase.mInt = value;
     if (mBase.mInt > 99) {
         mBase.mInt = 99;
     }
 }
 
-void CharacterStats::SetDex(u16 value) {
+void CharacterStats::SetDex(s16 value) {
     mBase.mDex = value;
     if (mBase.mDex > 99) {
         mBase.mDex = 99;
     }
 }
 
-void CharacterStats::SetLuk(u16 value) {
+void CharacterStats::SetLuk(s16 value) {
     mBase.mLuk = value;
     if (mBase.mLuk > 99) {
         mBase.mLuk = 99;
     }
 }
 
-void CharacterStats::func_02095980(u16 value) {
+void CharacterStats::func_02095980(s16 value) {
     mBase.mUnk_2C = value;
     if (mBase.mUnk_2C > 999) {
         mBase.mUnk_2C = 999;
     }
 }
 
-void CharacterStats::func_02095994(u16 value) {
+void CharacterStats::func_02095994(s16 value) {
     mBase.mUnk_2E = value;
     if (mBase.mUnk_2E > 999) {
         mBase.mUnk_2E = 999;
     }
 }
 
-void CharacterStats::func_020959a8(u16 value) {
+void CharacterStats::func_020959a8(s16 value) {
     mBase.mUnk_30 = value;
     if (mBase.mUnk_30 > 99) {
         mBase.mUnk_30 = 99;
@@ -387,7 +387,7 @@ void CharacterStats::func_020959cc(u16 value) {
     }
 }
 
-void CharacterStats::func_020959e0(u16 value) {
+void CharacterStats::func_020959e0(s16 value) {
     mBase.mUnk_36 = value;
     if (mBase.mUnk_36 > 999) {
         mBase.mUnk_36 = 999;

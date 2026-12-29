@@ -2791,7 +2791,7 @@ func_0205c930 kind:function(thumb,size=0x194) addr:0x0205c930
 func_0205cac4 kind:function(thumb,size=0x110) addr:0x0205cac4
 func_0205cbd4 kind:function(thumb,size=0x108) addr:0x0205cbd4
 func_0205ccdc kind:function(thumb,size=0x9a) addr:0x0205ccdc
-func_0205cd78 kind:function(thumb,size=0x40) addr:0x0205cd78
+_ZN9cChrParam13func_0205cd78EP9UnitStatsP13StatModifiersii kind:function(thumb,size=0x40) addr:0x0205cd78
 func_0205cdb8 kind:function(thumb,size=0x244) addr:0x0205cdb8
 func_0205cffc kind:function(thumb,size=0x1a0) addr:0x0205cffc
 func_0205d19c kind:function(thumb,size=0x18c) addr:0x0205d19c
@@ -3376,7 +3376,7 @@ func_02074c08 kind:function(thumb,size=0xc) addr:0x02074c08
 func_02074c14 kind:function(thumb,size=0xc) addr:0x02074c14
 func_02074c20 kind:function(thumb,size=0xc) addr:0x02074c20
 func_02074c2c kind:function(thumb,size=0xc) addr:0x02074c2c
-func_02074c38 kind:function(thumb,size=0xc) addr:0x02074c38
+_ZN8GameData13func_02074c38Ev kind:function(thumb,size=0xc) addr:0x02074c38
 func_02074c44 kind:function(thumb,size=0x10) addr:0x02074c44
 func_02074c54 kind:function(thumb,size=0xc) addr:0x02074c54
 func_02074c60 kind:function(thumb,size=0x22) addr:0x02074c60
@@ -4090,16 +4090,16 @@ _ZN5CFlagD0Ev kind:function(thumb,size=0x24) addr:0x0208c38c
 _ZN5CFlag8SetRangeEiib kind:function(thumb,size=0xca) addr:0x0208c3b0
 _ZN5CFlag11GetBitCountEv kind:function(arm,size=0x8) addr:0x0208c47c
 _ZN5CFlag6ToggleEi kind:function(arm,size=0x34) addr:0x0208c484
-func_0208c4b8 kind:function(thumb,size=0x20) addr:0x0208c4b8
+_ZN10cEnemyDataC1Ev kind:function(thumb,size=0x20) addr:0x0208c4b8
 _ZN10cEnemyDataD1Ev kind:function(thumb,size=0x1c) addr:0x0208c4d8
 _ZN10cEnemyDataD0Ev kind:function(thumb,size=0x20) addr:0x0208c4f4
-func_0208c514 kind:function(thumb,size=0x2c) addr:0x0208c514
-func_0208c540 kind:function(thumb,size=0x80) addr:0x0208c540
-func_0208c5c0 kind:function(thumb,size=0x4ac) addr:0x0208c5c0
-func_0208ca6c kind:function(thumb,size=0xc0) addr:0x0208ca6c
-func_0208cb2c kind:function(thumb,size=0x1b8) addr:0x0208cb2c
-func_0208cce4 kind:function(thumb,size=0x160) addr:0x0208cce4
-func_0208ce44 kind:function(thumb,size=0x1a) addr:0x0208ce44
+_ZN10cEnemyData11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x0208c514
+_ZN10cEnemyData4LoadEv kind:function(thumb,size=0x80) addr:0x0208c540
+_ZN10cEnemyData5ApplyEhi kind:function(thumb,size=0x4ac) addr:0x0208c5c0
+_ZN10cEnemyData9PlaySoundEii kind:function(thumb,size=0xc0) addr:0x0208ca6c
+_ZN10cEnemyData8DropItemEiii kind:function(thumb,size=0x1b8) addr:0x0208cb2c
+_ZN10cEnemyData9StealItemEi kind:function(thumb,size=0x160) addr:0x0208cce4
+_ZN10cEnemyData4FreeEv kind:function(thumb,size=0x1a) addr:0x0208ce44
 _ZN12CFontManagerC1Ev kind:function(thumb,size=0x3c) addr:0x0208ce60
 _ZN12CFontManagerD1Ev kind:function(thumb,size=0x34) addr:0x0208ce9c
 _ZN12CFontManagerD0Ev kind:function(thumb,size=0x38) addr:0x0208ced0
@@ -4468,7 +4468,7 @@ func_020924e0 kind:function(thumb,size=0xa8) addr:0x020924e0
 func_02092588 kind:function(thumb,size=0x74) addr:0x02092588
 func_020925fc kind:function(thumb,size=0x188) addr:0x020925fc
 func_02092784 kind:function(thumb,size=0x16c) addr:0x02092784
-func_020928f0 kind:function(thumb,size=0x170) addr:0x020928f0
+_ZN9Inventory7AddItemE8ItemTypeiibb kind:function(thumb,size=0x170) addr:0x020928f0
 func_02092a60 kind:function(thumb,size=0x104) addr:0x02092a60
 func_02092b64 kind:function(thumb,size=0x128) addr:0x02092b64
 func_02092c8c kind:function(thumb,size=0x94) addr:0x02092c8c
@@ -4483,7 +4483,7 @@ func_02092f50 kind:function(thumb,size=0x10) addr:0x02092f50
 func_02092f60 kind:function(thumb,size=0x20) addr:0x02092f60
 func_02092f80 kind:function(thumb,size=0x71c) addr:0x02092f80
 func_0209369c kind:function(thumb,size=0x38) addr:0x0209369c
-func_020936d4 kind:function(thumb,size=0x70) addr:0x020936d4
+_ZN9Inventory12AddEquipmentE8ItemTypeib kind:function(thumb,size=0x70) addr:0x020936d4
 func_02093744 kind:function(thumb,size=0x98) addr:0x02093744
 func_020937dc kind:function(thumb,size=0x54) addr:0x020937dc
 func_02093830 kind:function(thumb,size=0x84) addr:0x02093830
@@ -4531,7 +4531,7 @@ func_020944c4 kind:function(thumb,size=0x26) addr:0x020944c4
 func_020944ec kind:function(thumb,size=0x4c) addr:0x020944ec
 func_02094538 kind:function(thumb,size=0x4c) addr:0x02094538
 func_02094584 kind:function(thumb,size=0x50) addr:0x02094584
-func_020945d4 kind:function(thumb,size=0x6c) addr:0x020945d4
+_ZN9Inventory7AddCardEiib kind:function(thumb,size=0x6c) addr:0x020945d4
 func_02094640 kind:function(thumb,size=0x38) addr:0x02094640
 func_02094678 kind:function(thumb,size=0x1c) addr:0x02094678
 func_02094694 kind:function(thumb,size=0x10) addr:0x02094694
@@ -4581,7 +4581,7 @@ _ZN14CharacterStats5SetSpEi kind:function(thumb,size=0x16) addr:0x020954d4
 _ZN14CharacterStats5AddSpEi kind:function(thumb,size=0x1a) addr:0x020954ec
 _ZN14CharacterStats8SetMaxSpEi kind:function(thumb,size=0x30) addr:0x02095508
 _ZN14CharacterStats12GetBaseLevelEv kind:function(thumb,size=0x4) addr:0x02095538
-_ZN14CharacterStats12SetBaseLevelEa kind:function(thumb,size=0x18) addr:0x0209553c
+_ZN14CharacterStats12SetBaseLevelEh kind:function(thumb,size=0x18) addr:0x0209553c
 _ZN14CharacterStats12AddBaseLevelEa kind:function(thumb,size=0x1e) addr:0x02095554
 _ZN14CharacterStats11GetJobLevelEv kind:function(thumb,size=0x4) addr:0x02095574
 _ZN14CharacterStats11SetJobLevelEa kind:function(thumb,size=0x1a) addr:0x02095578
@@ -4594,18 +4594,18 @@ _ZN14CharacterStats15SetStatusPointsEt kind:function(thumb,size=0x14) addr:0x020
 _ZN14CharacterStats15AddStatusPointsEs kind:function(thumb,size=0x18) addr:0x020958d8
 _ZN14CharacterStats14SetSkillPointsEh kind:function(thumb,size=0x14) addr:0x020958f0
 _ZN14CharacterStats14AddSkillPointsEa kind:function(thumb,size=0x1c) addr:0x02095904
-_ZN14CharacterStats6SetStrEt kind:function(thumb,size=0xe) addr:0x02095920
-_ZN14CharacterStats6SetAgiEt kind:function(thumb,size=0xe) addr:0x02095930
-_ZN14CharacterStats6SetVitEt kind:function(thumb,size=0xe) addr:0x02095940
-_ZN14CharacterStats6SetIntEt kind:function(thumb,size=0xe) addr:0x02095950
-_ZN14CharacterStats6SetDexEt kind:function(thumb,size=0xe) addr:0x02095960
-_ZN14CharacterStats6SetLukEt kind:function(thumb,size=0xe) addr:0x02095970
-_ZN14CharacterStats13func_02095980Et kind:function(thumb,size=0x14) addr:0x02095980
-_ZN14CharacterStats13func_02095994Et kind:function(thumb,size=0x14) addr:0x02095994
-_ZN14CharacterStats13func_020959a8Et kind:function(thumb,size=0xe) addr:0x020959a8
+_ZN14CharacterStats6SetStrEs kind:function(thumb,size=0xe) addr:0x02095920
+_ZN14CharacterStats6SetAgiEs kind:function(thumb,size=0xe) addr:0x02095930
+_ZN14CharacterStats6SetVitEs kind:function(thumb,size=0xe) addr:0x02095940
+_ZN14CharacterStats6SetIntEs kind:function(thumb,size=0xe) addr:0x02095950
+_ZN14CharacterStats6SetDexEs kind:function(thumb,size=0xe) addr:0x02095960
+_ZN14CharacterStats6SetLukEs kind:function(thumb,size=0xe) addr:0x02095970
+_ZN14CharacterStats13func_02095980Es kind:function(thumb,size=0x14) addr:0x02095980
+_ZN14CharacterStats13func_02095994Es kind:function(thumb,size=0x14) addr:0x02095994
+_ZN14CharacterStats13func_020959a8Es kind:function(thumb,size=0xe) addr:0x020959a8
 _ZN14CharacterStats13func_020959b8Et kind:function(thumb,size=0x14) addr:0x020959b8
 _ZN14CharacterStats13func_020959ccEt kind:function(thumb,size=0x14) addr:0x020959cc
-_ZN14CharacterStats13func_020959e0Et kind:function(thumb,size=0x14) addr:0x020959e0
+_ZN14CharacterStats13func_020959e0Es kind:function(thumb,size=0x14) addr:0x020959e0
 _ZN14CharacterStats13func_020959f4Et kind:function(thumb,size=0x14) addr:0x020959f4
 _ZN14CharacterStats13func_02095a08Et kind:function(thumb,size=0x14) addr:0x02095a08
 _ZN14CharacterStats13func_02095a1cEt kind:function(thumb,size=0xe) addr:0x02095a1c
@@ -5945,7 +5945,7 @@ data_020b7db4 kind:data(any) addr:0x020b7db4
 data_020b7db8 kind:data(any) addr:0x020b7db8
 sArenas kind:data(any) addr:0x020b8f7c local
 data_020b8f80 kind:data(any) addr:0x020b8f80
-data_020b8fcc kind:data(any) addr:0x020b8fcc
+@11817 kind:data(any) addr:0x020b8fcc local
 data_020b901c kind:data(any) addr:0x020b901c
 data_020b9088 kind:data(any) addr:0x020b9088
 data_020b9090 kind:data(any) addr:0x020b9090
@@ -7080,7 +7080,7 @@ _ZTV5CFlag kind:data(any) addr:0x020c790c
 _ZTI10cEnemyData kind:data(any) addr:0x020c7940
 _ZTS10cEnemyData kind:data(any) addr:0x020c7948
 _ZTV10cEnemyData kind:data(any) addr:0x020c7958
-data_020c7968 kind:data(any) addr:0x020c7968
+@stringBase0 kind:data(any) addr:0x020c7968 local
 _ZTI12CFontManager kind:data(any) addr:0x020c7984
 @8415 kind:data(any) addr:0x020c798c local
 @8416 kind:data(any) addr:0x020c7997 local
@@ -7642,7 +7642,7 @@ gHeapManager kind:bss addr:0x0214b474
 sInstance kind:bss addr:0x0214b51c local
 gJobData kind:bss addr:0x0214b520
 sInstance kind:bss addr:0x0214b524 local
-data_0214b528 kind:bss addr:0x0214b528
+sInstance kind:bss addr:0x0214b528 local
 sInstance kind:bss addr:0x0214b52c local
 data_0214b530 kind:bss addr:0x0214b530
 sInstance kind:bss addr:0x0214b534 local

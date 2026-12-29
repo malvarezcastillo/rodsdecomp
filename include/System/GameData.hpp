@@ -31,7 +31,9 @@ struct GameData {
     /* F0 */ s8 mPartyIds[3];
     /* F3 */ u8 mUnk_F3[0x190A];
     /* 19FD */ u8 mUnk_19FD;
-    /* 19FE */ u8 mUnk_19FE[0x272];
+    /* 19FE */ u8 mUnk_19FE[6];
+    /* 1A04 */ s8 mFloor;
+    /* 1A05 */ u8 mUnk_1A05[0x26B];
     /* 1C70 */ u8 mUnk_1C70;
     /* 1C71 */ u8 mUnk_1C71[0x37];
     /* 1CA8 */ cVecFx32 mCameraTarget;
@@ -44,6 +46,7 @@ struct GameData {
     void InitFlags();
     s32 func_02074208();
     s32 func_0207423c();
+    bool func_02074c38();
     void RestoreConditions(u8 id);
 };
 

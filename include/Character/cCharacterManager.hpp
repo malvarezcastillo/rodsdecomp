@@ -14,8 +14,12 @@ struct CharacterAppearance {
     /* 04 */ s32 mJob;
     /* 08 */ s32 mUnk_08;
     /* 0C */ s32 mUnk_0C;
-    /* 10 */ s32 mUnk_10[3];
-    /* 1C */ s32 mUnk_1C[3];
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ s32 mUnk_18;
+    /* 1C */ s32 mUnk_1C;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
     /* 28 */
 };
 

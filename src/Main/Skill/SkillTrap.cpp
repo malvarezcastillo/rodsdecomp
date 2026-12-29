@@ -33,14 +33,10 @@ void SkillTrap::Start(cSkillObject *skill, const cVecFx32 &position, s16 skillId
     mArea.mHeight   = 0x100;
 
     // The effect's local position is constructed but the call uses the supplied position.
-    struct {
-        /* 00 */ cVecFx32 position;
-        /* 10 */ EffectParams params;
-        /* 2C */
-    } effect;
-    effect.params.mId     = 161;
-    effect.params.mUnk_10 = 0x19a;
-    mEffectId             = EffectManager::GetInstance()->CreateEffect(&effect.params, position, false);
+    EffectSpawn effect;
+    effect.mParams.mId     = 161;
+    effect.mParams.mUnk_10 = 0x19a;
+    mEffectId              = EffectManager::GetInstance()->CreateEffect(&effect.mParams, position, false);
 }
 
 void SkillTrap::Stop() {
@@ -117,7 +113,7 @@ void SkillTrap::Trigger() {
     attackData            = manager->GetAttackData(data->vfunc_34(), id);
     cAttack *attack       = AttackManager::GetInstance()->CreateAttack(attackData, position, 0, false, 0);
     if (attack) {
-        attack->mUnk_50 = caster->mUnk_1B0;
+        attack->mUnk_50 = caster->mId;
         attack->mUnk_54 = mSkill->mUnk_1EC;
         attack->func_0205f55c((data->vfunc_30() << 12) / 100);
         attack->mUnk_38 = data->vfunc_48() << 12;

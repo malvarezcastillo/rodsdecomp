@@ -19,6 +19,12 @@ struct EffectParams {
     EffectParams();
 };
 
+struct EffectSpawn {
+    /* 00 */ cVecFx32 mPosition;
+    /* 10 */ EffectParams mParams;
+    /* 2C */
+};
+
 class EffectManager {
 public:
     static EffectManager *GetInstance();

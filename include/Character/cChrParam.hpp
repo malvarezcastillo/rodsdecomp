@@ -27,6 +27,7 @@ public:
     virtual ~cChrParam();
     static cChrParam *GetInstance();
     s16 func_0205c310(s32 index, ElementRates values);
+    void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, s32 arg3, s32 arg4);
     s32 GetTrustLevel(u16 trust);
 
     u8 GetMaxBaseLevel() {

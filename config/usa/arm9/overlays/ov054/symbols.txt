@@ -39,7 +39,7 @@ func_ov054_0215f1b0 kind:function(arm,size=0x28) addr:0x0215f1b0
 func_ov054_0215f1d8 kind:function(arm,size=0x60) addr:0x0215f1d8
 func_ov054_0215f238 kind:function(arm,size=0x484) addr:0x0215f238
 func_ov054_0215f6bc kind:function(arm,size=0x13c) addr:0x0215f6bc
-func_ov054_0215f7f8 kind:function(arm,size=0x3b0) addr:0x0215f7f8
+_ZN13cFieldMenuMap11ShowMessageEiPKci kind:function(arm,size=0x3b0) addr:0x0215f7f8
 func_ov054_0215fba8 kind:function(arm,size=0x20) addr:0x0215fba8
 func_ov054_0215fbc8 kind:function(arm,size=0x8c) addr:0x0215fbc8
 data_ov054_0215fc54 kind:data(any) addr:0x0215fc54

@@ -75,7 +75,7 @@ public:
     void SetMaxSp(s32 value);
 
     u8 GetBaseLevel();
-    void SetBaseLevel(s8 value);
+    void SetBaseLevel(u8 value);
     u8 AddBaseLevel(s8 amount);
     u8 GetJobLevel();
     void SetJobLevel(s8 value);
@@ -89,18 +89,18 @@ public:
 
     void SetSkillPoints(u8 value);
     u8 AddSkillPoints(s8 amount);
-    void SetStr(u16 value);
-    void SetAgi(u16 value);
-    void SetVit(u16 value);
-    void SetInt(u16 value);
-    void SetDex(u16 value);
-    void SetLuk(u16 value);
-    void func_02095980(u16 value);
-    void func_02095994(u16 value);
-    void func_020959a8(u16 value);
+    void SetStr(s16 value);
+    void SetAgi(s16 value);
+    void SetVit(s16 value);
+    void SetInt(s16 value);
+    void SetDex(s16 value);
+    void SetLuk(s16 value);
+    void func_02095980(s16 value);
+    void func_02095994(s16 value);
+    void func_020959a8(s16 value);
     void func_020959b8(u16 value);
     void func_020959cc(u16 value);
-    void func_020959e0(u16 value);
+    void func_020959e0(s16 value);
     void func_020959f4(u16 value);
     void func_02095a08(u16 value);
     void func_02095a1c(u16 value);
