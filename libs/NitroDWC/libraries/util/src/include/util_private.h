@@ -184,7 +184,7 @@ typedef struct UtilAossName {
 } UtilAossName; // size: 0x104
 
 typedef struct UtilAossWork {
-    u16 unk_00;
+    u16 profileMask;
     UtilAossName name;
     s16 options[5];
     u8 mac[6];

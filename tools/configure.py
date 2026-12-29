@@ -111,6 +111,7 @@ DIR_MWCC_VERSIONS = {
     "libs/NitroSystem": "2.0/sp1p6",
     "libs/msl": "2.0/sp2p3",
     "libs/NitroWiFi": "2.0/sp1p2",
+    "libs/NitroDWC/libraries/util": "2.0/sp1p5",
     "libs/gamespy": "2.0/sp2p3",
     "libs/libcrypto": "1.2/sp2p3",
 }

@@ -16,7 +16,7 @@ void func_ov062_021837f0(void) {
     name.type = 0x50;
     name.length = sizeof(sName);
     MI_CpuCopy8(sName, name.name, sizeof(sName));
-    sAoss->unk_00 = 3;
+    sAoss->profileMask = 3;
     sAoss->name = name;
     sAoss->options[0] = 1;
     sAoss->options[1] = -1;

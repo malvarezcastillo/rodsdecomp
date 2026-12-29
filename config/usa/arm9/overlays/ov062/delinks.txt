@@ -190,6 +190,13 @@ libs/NitroDWC/libraries/bm/src/util_wifiidtool.c:
     .text       start:0x0217884c end:0x02178e84
     .rodata     start:0x021c67b4 end:0x021c67cc
 
+libs/NitroDWC/libraries/util/src/aoss.c:
+    complete
+    .text       start:0x02178e84 end:0x0217b0d0
+    .rodata     start:0x021c67cc end:0x021c67d0
+    .data       start:0x021cb4f4 end:0x021cb56c
+    .bss        start:0x021d0020 end:0x021d0e00
+
 libs/NitroDWC/libraries/util/src/aosslink.c:
     complete
     .text       start:0x0217b0d0 end:0x0217b6b0
