@@ -120,13 +120,13 @@ public:
     /* E26 */ u8 mRefineIndex;
     /* E28 */
 
-    s32 Capacity(s32 carried) const {
+    s32 Capacity(bool carried) const {
         return carried ? 100 : 200;
     }
-    bool IsFull(s32 carried) const {
+    bool IsFull(bool carried) const {
         return carried ? ItemCount() >= 100 : StorageCount() >= 200;
     }
-    s32 StackLimit(s32 carried) const {
+    s32 StackLimit(bool carried) const {
         return carried ? mStackLimit : 99;
     }
     s32 ItemCount() const {
@@ -148,32 +148,32 @@ public:
     void DecrementCount(ItemType type);
     void IncrementStorageCount(ItemType type);
     void DecrementStorageCount(ItemType type);
-    s32 GetStartIndex(s32 carried, ItemType type);
-    void GetItems(s32 carried, InventoryEntry **items, s32 *count);
+    s32 GetStartIndex(bool carried, ItemType type);
+    void GetItems(bool carried, InventoryEntry **items, s32 *count);
     bool FitsSlot(ItemType type, s32 slot, bool dualWield, bool arrow);
-    s32 GetCount(ItemType type, s32 carried);
-    s32 CheckItemAdd(ItemType type, s32 id, s32 quantity, s32 *excess, s32 carried);
-    s32 MovableQuantity(s32 carried, ItemType type, s32 index, s32 *outId, s32 *outCount);
-    bool AddItem(ItemType type, s32 id, s32 quantity, bool notify, s32 carried);
-    bool RemoveAt(ItemType type, s32 index, s32 quantity, s32 carried);
-    bool RemoveItem(ItemType type, s32 id, s32 quantity, s32 carried);
-    bool MoveItem(s32 carried, ItemType type, s32 index, s32 requested);
-    s32 GetItemId(ItemType type, s32 index, s32 carried);
-    s32 GetItemCount(ItemType type, s32 index, s32 carried);
-    s32 GetQuantity(ItemType type, s32 id, s32 carried);
+    s32 GetCount(ItemType type, bool carried);
+    s32 CheckItemAdd(ItemType type, s32 id, s32 quantity, s32 *excess, bool carried);
+    s32 MovableQuantity(bool carried, ItemType type, s32 index, s32 *outId, s32 *outCount);
+    bool AddItem(ItemType type, s32 id, s32 quantity, bool notify, bool carried);
+    bool RemoveAt(ItemType type, s32 index, s32 quantity, bool carried);
+    bool RemoveItem(ItemType type, s32 id, s32 quantity, bool carried);
+    bool MoveItem(bool carried, ItemType type, s32 index, s32 requested);
+    s32 GetItemId(ItemType type, s32 index, bool carried);
+    s32 GetItemCount(ItemType type, s32 index, bool carried);
+    s32 GetQuantity(ItemType type, s32 id, bool carried);
     s32 GetNameId(ItemType type, s32 id);
     s32 GetPrice(ItemType type, s32 id);
     s32 GetSellPrice(ItemType type, s32 id);
-    s32 GetMaxQuantity(ItemType type, s32 id, s32 carried);
+    s32 GetMaxQuantity(ItemType type, s32 id, bool carried);
     s32 GetConsumptionEffect(s32 id);
     s32 GetConsumptionType(s32 id);
     bool UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp);
-    InventoryEntry *GetEquipmentEntry(s32 carried, s32 index);
+    InventoryEntry *GetEquipmentEntry(bool carried, s32 index);
     bool AddEquipment(ItemType type, s32 id, bool notify);
-    bool AddEquipment(const Equipment *equipment, s32 carried);
-    bool RemoveEquipment(s32 carried, s32 index);
-    bool MoveEquipment(s32 carried, s32 index);
-    s32 CountEquipment(s32 carried, s32 slot, bool dualWield, bool arrow);
+    bool AddEquipment(const Equipment *equipment, bool carried);
+    bool RemoveEquipment(bool carried, s32 index);
+    bool MoveEquipment(bool carried, s32 index);
+    s32 CountEquipment(bool carried, s32 slot, bool dualWield, bool arrow);
     bool CanEquipType(s32 slot, s32 job, ItemType type, s32 id, bool arrow);
     bool CanEquip(s32 unit, s32 slot, s32 job, ItemType type, s32 id);
     bool Equip(s32 unit, EquipSlot slot, s32 job, s32 index);
@@ -184,14 +184,14 @@ public:
     void TransferEquipment(s32 unit, s32 dst);
     void ClearEquipment(s32 unit);
     bool Unequip(s32 unit, s32 slot);
-    Equipment *GetEquipmentData(s32 carried, s32 index);
-    bool GetEquipment(s32 carried, s32 index, ItemType *type, s32 *id);
-    s32 GetRefine(s32 carried, s32 index);
-    s32 GetEquipmentSlotCount(s32 carried, s32 index);
-    s32 GetEquipmentCard(s32 carried, s32 index, s32 slot);
-    s32 CountEquipmentCards(s32 carried, s32 index);
-    bool HasEmptySlot(s32 carried, s32 index);
-    s32 FindEquipment(s32 carried, s32 slot, s32 index, bool dualWield, bool arrow);
+    Equipment *GetEquipmentData(bool carried, s32 index);
+    bool GetEquipment(bool carried, s32 index, ItemType *type, s32 *id);
+    s32 GetRefine(bool carried, s32 index);
+    s32 GetEquipmentSlotCount(bool carried, s32 index);
+    s32 GetEquipmentCard(bool carried, s32 index, s32 slot);
+    s32 CountEquipmentCards(bool carried, s32 index);
+    bool HasEmptySlot(bool carried, s32 index);
+    s32 FindEquipment(bool carried, s32 slot, s32 index, bool dualWield, bool arrow);
     Equipment *GetEquippedData(s32 unit, s32 slot);
     bool AddCard(s32 id, s32 quantity, bool notify);
     bool GetEquippedItem(s32 unit, EquipSlot slot, ItemType *type, s32 *id);

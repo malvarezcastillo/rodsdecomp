@@ -764,7 +764,7 @@ namespace ItemShop {
         s32 total = price * mQuantity;
         Inventory::GetInstance()->SubtractMoney(total);
         Inventory *inventory = Inventory::GetInstance();
-        inventory->AddItem(mItems[mIndex].mType, mItems[mIndex].mId, mQuantity, true, 1);
+        inventory->AddItem(mItems[mIndex].mType, mItems[mIndex].mId, mQuantity, true, true);
         switch (data_020ddb30->mMapType) {
             case 37:
                 data_020ddb30->AddShopSpending(0, total);

@@ -1840,7 +1840,7 @@ void cMainEffect::ShowTreasure(ItemType type, s32 id, s32 quantity) {
     MenuManager::GetInstance()->SetButtonState(1, 0, 0);
 
     if (Inventory::GetInstance()->GetQuantity(type, id, 1) <= 99 - quantity) {
-        Inventory::GetInstance()->AddItem(type, id, quantity, true, 1);
+        Inventory::GetInstance()->AddItem(type, id, quantity, true, true);
         cItemBase *item = cItemDatabase::GetInstance()->GetItem(type, id);
         s32 lang        = data_020ddb30->mLanguage;
         mMessage.Format(sTreasureNames[sTreasureCount * lang], item->GetName(), quantity);

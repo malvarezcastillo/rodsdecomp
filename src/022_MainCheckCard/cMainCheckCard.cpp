@@ -18,7 +18,7 @@ public:
     /* 0020 */ cMainCheckCard *mSelf;
     /* 0024 */ u8 mUnk_24[8];
     /* 002C */ u8 mSelection;
-    /* 002D */ u8 mStorage;
+    /* 002D */ bool mStorage;
     /* 002E */ bool mShowButton;
     /* 002F */ u8 mUnk_2F;
     /* 0030 */ bool mFull;
@@ -124,11 +124,11 @@ cMainCheckCard::cMainCheckCard() :
     switch (MenuManager::GetInstance()->GetMode()) {
         case 4:
         case 6:
-            mStorage = 0;
+            mStorage = false;
             break;
         case 2:
         default:
-            mStorage = 1;
+            mStorage = true;
             break;
     }
     mPaletteFrame                               = 0;

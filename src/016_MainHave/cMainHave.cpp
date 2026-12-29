@@ -910,7 +910,7 @@ void cMainHave::DrawMoveText() {
     menu->SetMenuMessage(mCarried ? 419 : 418);
     this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 162, 2, 0, 0);
 
-    s32 carried    = !mCarried;
+    bool carried   = !mCarried;
     Inventory *bag = Inventory::GetInstance();
     s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
     sprintf(text, "%3d", freeSlots);
@@ -961,7 +961,7 @@ void cMainHave::DrawQuantityText() {
     menu->SetMenuMessage(mCarried ? 419 : 418);
     this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 162, 2, 0, 0);
 
-    s32 carried    = !mCarried;
+    bool carried   = !mCarried;
     Inventory *bag = Inventory::GetInstance();
     s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
     sprintf(text, "%3d", freeSlots);

@@ -133,11 +133,11 @@ namespace ItemShopSell {
         cFieldDetails *GetDetails() {
             return static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu());
         }
-        s32 Carried() const {
-            return mCarried ? 1 : 0;
+        bool Carried() const {
+            return mCarried;
         }
         s32 GetCount(s32 group) const {
-            s32 carried          = this->Carried();
+            bool carried         = this->Carried();
             Inventory *inventory = Inventory::GetInstance();
             return carried ? inventory->mCounts[group] : inventory->mStorageCounts[group];
         }
@@ -704,7 +704,7 @@ namespace ItemShopSell {
 
     void cItemShopSell::DrawInventory() {
         char text[12];
-        s32 carried    = this->Carried();
+        bool carried   = this->Carried();
         Inventory *bag = Inventory::GetInstance();
         s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
         carried        = this->Carried();
@@ -731,7 +731,7 @@ namespace ItemShopSell {
                 this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
                 Inventory *inventory = Inventory::GetInstance();
                 s32 count            = inventory->GetItemCount(type, index, this->Carried());
-                s32 carried          = this->Carried();
+                bool carried         = this->Carried();
                 s32 limit            = Inventory::GetInstance()->StackLimit(carried);
                 sprintf(text, "%2d", count);
                 MenuManager *menu = MenuManager::GetInstance();
@@ -757,7 +757,7 @@ namespace ItemShopSell {
                 this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
                 Inventory *inventory = Inventory::GetInstance();
                 s32 count            = inventory->GetItemCount(type, index, this->Carried());
-                s32 carried          = this->Carried();
+                bool carried         = this->Carried();
                 s32 limit            = Inventory::GetInstance()->StackLimit(carried);
                 sprintf(text, "%2d", count);
                 MenuManager *menu = MenuManager::GetInstance();
@@ -1321,7 +1321,7 @@ namespace ItemShopSell {
         s32 label = mCarried ? 195 : 419;
         MenuManager::GetInstance()->SetMenuMessage(label);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 162, 2, 0, 0);
-        s32 carried    = this->Carried();
+        bool carried   = this->Carried();
         Inventory *bag = Inventory::GetInstance();
         s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
         carried        = this->Carried();
@@ -1398,7 +1398,7 @@ namespace ItemShopSell {
         s32 label = mCarried ? 195 : 419;
         MenuManager::GetInstance()->SetMenuMessage(label);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 162, 2, 0, 0);
-        s32 carried    = this->Carried();
+        bool carried   = this->Carried();
         Inventory *bag = Inventory::GetInstance();
         s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
         carried        = this->Carried();

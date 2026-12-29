@@ -697,7 +697,7 @@ void Inventory::DecrementStorageCount(ItemType type) {
     }
 }
 
-s32 Inventory::GetStartIndex(s32 carried, ItemType type) {
+s32 Inventory::GetStartIndex(bool carried, ItemType type) {
     switch (type) {
         case ITEM_CONSUMPTION:
             return 0;
@@ -715,7 +715,7 @@ s32 Inventory::GetStartIndex(s32 carried, ItemType type) {
     }
 }
 
-void Inventory::GetItems(s32 carried, InventoryEntry **items, s32 *count) {
+void Inventory::GetItems(bool carried, InventoryEntry **items, s32 *count) {
     if (carried) {
         *items = mItems;
         *count = ItemCount();
@@ -787,7 +787,7 @@ bool Inventory::FitsSlot(ItemType type, s32 slot, bool dualWield, bool arrow) {
     return fits;
 }
 
-s32 Inventory::GetCount(ItemType type, s32 carried) {
+s32 Inventory::GetCount(ItemType type, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
             return carried ? mCounts[0] : mStorageCounts[0];
@@ -802,7 +802,7 @@ s32 Inventory::GetCount(ItemType type, s32 carried) {
     }
 }
 
-s32 Inventory::CheckItemAdd(ItemType type, s32 id, s32 quantity, s32 *excess, s32 carried) {
+s32 Inventory::CheckItemAdd(ItemType type, s32 id, s32 quantity, s32 *excess, bool carried) {
     *excess = 0;
     switch (type) {
         case ITEM_CONSUMPTION:
@@ -859,11 +859,11 @@ s32 Inventory::CheckItemAdd(ItemType type, s32 id, s32 quantity, s32 *excess, s3
     return 0;
 }
 
-s32 Inventory::MovableQuantity(s32 carried, ItemType type, s32 index, s32 *outId, s32 *outCount) {
+s32 Inventory::MovableQuantity(bool carried, ItemType type, s32 index, s32 *outId, s32 *outCount) {
     if (outCount) {
         *outCount = 0;
     }
-    s32 dest = carried == 0 ? 1 : 0;
+    bool dest = !carried;
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -905,9 +905,7 @@ s32 Inventory::MovableQuantity(s32 carried, ItemType type, s32 index, s32 *outId
     return result;
 }
 
-// Not matching yet: at the start, the original writes `notify` back to its stack slot two instructions earlier. About 3,600
-// variants from decomp-permuter didn't change that, and neither do narrower parameter types or constant copies.
-bool Inventory::AddItem(ItemType type, s32 id, s32 quantity, bool notify, s32 carried) {
+bool Inventory::AddItem(ItemType type, s32 id, s32 quantity, bool notify, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -956,7 +954,7 @@ bool Inventory::AddItem(ItemType type, s32 id, s32 quantity, bool notify, s32 ca
     return true;
 }
 
-bool Inventory::RemoveAt(ItemType type, s32 index, s32 quantity, s32 carried) {
+bool Inventory::RemoveAt(ItemType type, s32 index, s32 quantity, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -999,7 +997,7 @@ bool Inventory::RemoveAt(ItemType type, s32 index, s32 quantity, s32 carried) {
     return true;
 }
 
-bool Inventory::RemoveItem(ItemType type, s32 id, s32 quantity, s32 carried) {
+bool Inventory::RemoveItem(ItemType type, s32 id, s32 quantity, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -1046,7 +1044,7 @@ bool Inventory::RemoveItem(ItemType type, s32 id, s32 quantity, s32 carried) {
     return true;
 }
 
-bool Inventory::MoveItem(s32 carried, ItemType type, s32 index, s32 requested) {
+bool Inventory::MoveItem(bool carried, ItemType type, s32 index, s32 requested) {
     // Fake match: the original loads and stores the quantity in the same argument slot before the switch. Without the cast,
     // the compiler reads it from the slot only where it is used.
     requested = (s32) requested;
@@ -1071,7 +1069,7 @@ bool Inventory::MoveItem(s32 carried, ItemType type, s32 index, s32 requested) {
     return true;
 }
 
-s32 Inventory::GetItemId(ItemType type, s32 index, s32 carried) {
+s32 Inventory::GetItemId(ItemType type, s32 index, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -1092,7 +1090,7 @@ s32 Inventory::GetItemId(ItemType type, s32 index, s32 carried) {
     return entry->mStack.mId;
 }
 
-s32 Inventory::GetItemCount(ItemType type, s32 index, s32 carried) {
+s32 Inventory::GetItemCount(ItemType type, s32 index, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -1113,7 +1111,7 @@ s32 Inventory::GetItemCount(ItemType type, s32 index, s32 carried) {
     return entry->mStack.mQuantity;
 }
 
-s32 Inventory::GetQuantity(ItemType type, s32 id, s32 carried) {
+s32 Inventory::GetQuantity(ItemType type, s32 id, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -1162,7 +1160,7 @@ s32 Inventory::GetSellPrice(ItemType type, s32 id) {
     return cItemDatabase::GetInstance()->GetItem(type, id)->GetSellPrice();
 }
 
-s32 Inventory::GetMaxQuantity(ItemType type, s32 id, s32 carried) {
+s32 Inventory::GetMaxQuantity(ItemType type, s32 id, bool carried) {
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
@@ -1447,7 +1445,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
     return result;
 }
 
-InventoryEntry *Inventory::GetEquipmentEntry(s32 carried, s32 index) {
+InventoryEntry *Inventory::GetEquipmentEntry(bool carried, s32 index) {
     InventoryEntry *items;
     s32 count;
     GetItems(carried, &items, &count);
@@ -1475,7 +1473,7 @@ bool Inventory::AddEquipment(ItemType type, s32 id, bool notify) {
     return true;
 }
 
-bool Inventory::AddEquipment(const Equipment *equipment, s32 carried) {
+bool Inventory::AddEquipment(const Equipment *equipment, bool carried) {
     ItemType type = (ItemType) equipment->mType;
     if (IsFull(carried)) {
         return false;
@@ -1494,7 +1492,7 @@ bool Inventory::AddEquipment(const Equipment *equipment, s32 carried) {
     return true;
 }
 
-bool Inventory::RemoveEquipment(s32 carried, s32 index) {
+bool Inventory::RemoveEquipment(bool carried, s32 index) {
     InventoryEntry *items;
     s32 count;
     GetItems(carried, &items, &count);
@@ -1512,8 +1510,8 @@ bool Inventory::RemoveEquipment(s32 carried, s32 index) {
     return true;
 }
 
-bool Inventory::MoveEquipment(s32 carried, s32 index) {
-    s32 dest = carried == 0 ? 1 : 0;
+bool Inventory::MoveEquipment(bool carried, s32 index) {
+    bool dest = !carried;
     if (IsFull(dest)) {
         return false;
     }
@@ -1526,7 +1524,7 @@ bool Inventory::MoveEquipment(s32 carried, s32 index) {
     return true;
 }
 
-s32 Inventory::CountEquipment(s32 carried, s32 slot, bool dualWield, bool arrow) {
+s32 Inventory::CountEquipment(bool carried, s32 slot, bool dualWield, bool arrow) {
     s32 size = carried ? mCounts[2] : mStorageCounts[2];
     if (slot == 8) {
         return size;
@@ -1636,12 +1634,12 @@ bool Inventory::Unequip(s32 unit, s32 slot) {
     return true;
 }
 
-Equipment *Inventory::GetEquipmentData(s32 carried, s32 index) {
+Equipment *Inventory::GetEquipmentData(bool carried, s32 index) {
     InventoryEntry *entry = GetEquipmentEntry(carried, index);
     return entry == NULL ? &sEmptyEquipment : &entry->mEquipment;
 }
 
-bool Inventory::GetEquipment(s32 carried, s32 index, ItemType *type, s32 *id) {
+bool Inventory::GetEquipment(bool carried, s32 index, ItemType *type, s32 *id) {
     if (type) {
         *type = ITEM_TYPE_COUNT;
     }
@@ -1661,17 +1659,17 @@ bool Inventory::GetEquipment(s32 carried, s32 index, ItemType *type, s32 *id) {
     return true;
 }
 
-s32 Inventory::GetRefine(s32 carried, s32 index) {
+s32 Inventory::GetRefine(bool carried, s32 index) {
     InventoryEntry *entry = GetEquipmentEntry(carried, index);
     return entry == NULL ? 0 : entry->mEquipment.mRefine;
 }
 
-s32 Inventory::GetEquipmentSlotCount(s32 carried, s32 index) {
+s32 Inventory::GetEquipmentSlotCount(bool carried, s32 index) {
     InventoryEntry *entry = GetEquipmentEntry(carried, index);
     return entry == NULL ? 0 : GetCardSlotCount((ItemType) entry->mEquipment.mType, entry->mEquipment.mId);
 }
 
-s32 Inventory::GetEquipmentCard(s32 carried, s32 index, s32 slot) {
+s32 Inventory::GetEquipmentCard(bool carried, s32 index, s32 slot) {
     InventoryEntry *entry = GetEquipmentEntry(carried, index);
     if (!entry) {
         return 0;
@@ -1683,17 +1681,17 @@ s32 Inventory::GetEquipmentCard(s32 carried, s32 index, s32 slot) {
     return card;
 }
 
-s32 Inventory::CountEquipmentCards(s32 carried, s32 index) {
+s32 Inventory::CountEquipmentCards(bool carried, s32 index) {
     InventoryEntry *entry = GetEquipmentEntry(carried, index);
     return entry == NULL ? 0 : entry->mEquipment.CountCards();
 }
 
-bool Inventory::HasEmptySlot(s32 carried, s32 index) {
+bool Inventory::HasEmptySlot(bool carried, s32 index) {
     InventoryEntry *entry = GetEquipmentEntry(carried, index);
     return entry == NULL ? false : entry->mEquipment.HasEmptySlot();
 }
 
-s32 Inventory::FindEquipment(s32 carried, s32 slot, s32 index, bool dualWield, bool arrow) {
+s32 Inventory::FindEquipment(bool carried, s32 slot, s32 index, bool dualWield, bool arrow) {
     InventoryEntry *items;
     s32 count;
     GetItems(carried, &items, &count);
