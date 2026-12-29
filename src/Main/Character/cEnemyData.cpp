@@ -52,7 +52,7 @@ void cEnemyData::Load() {
     }
 }
 
-void cEnemyData::Apply(u8 slot, s32 id) {
+void cEnemyData::Apply(u8 slot, u8 id) {
     const fx32 rates[10][2] = {
         {FX32_CONST(1.5), FX32_CONST(1.2)}, {FX32_CONST(1.5), FX32_CONST(1.2)}, {FX32_CONST(1.5), FX32_CONST(1.2)},
         {FX32_CONST(1.5), FX32_CONST(1.2)}, {FX32_CONST(1.5), FX32_CONST(1.5)}, {FX32_CONST(2), FX32_CONST(1.5)},
@@ -104,9 +104,10 @@ void cEnemyData::Apply(u8 slot, s32 id) {
     character->SetAppearance(appearance);
     strcpy(character->mName, enemy->mName);
     character->mStats.SetBaseLevel(enemy->mLevel);
-    s32 hp = FX_MulInline(FX32_CONST(enemy->mHp), hpRate) >> 12;
-    character->mStats.SetMaxHp(hp, character->GetAppearance().mUnk_20 == 1);
-    character->mStats.SetHp(hp);
+    s32 hp = enemy->mHp;
+    hp     = FX_MulInline(FX32_CONST(hp), hpRate);
+    character->mStats.SetMaxHp(hp >> FX32_SHIFT, character->GetAppearance().mUnk_20 == 1);
+    character->mStats.SetHp(hp >> FX32_SHIFT);
     character->mStats.SetSp(10000);
     character->mStats.SetMaxSp(10000);
     character->mStats.SetStr(enemy->mStr);

@@ -4094,7 +4094,7 @@ _ZN10cEnemyDataD1Ev kind:function(thumb,size=0x1c) addr:0x0208c4d8
 _ZN10cEnemyDataD0Ev kind:function(thumb,size=0x20) addr:0x0208c4f4
 _ZN10cEnemyData11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x0208c514
 _ZN10cEnemyData4LoadEv kind:function(thumb,size=0x80) addr:0x0208c540
-_ZN10cEnemyData5ApplyEhi kind:function(thumb,size=0x4ac) addr:0x0208c5c0
+_ZN10cEnemyData5ApplyEhh kind:function(thumb,size=0x4ac) addr:0x0208c5c0
 _ZN10cEnemyData9PlaySoundEii kind:function(thumb,size=0xc0) addr:0x0208ca6c
 _ZN10cEnemyData8DropItemEiii kind:function(thumb,size=0x1b8) addr:0x0208cb2c
 _ZN10cEnemyData9StealItemEi kind:function(thumb,size=0x160) addr:0x0208cce4
@@ -5948,7 +5948,7 @@ sBgm kind:data(any) addr:0x020b7ccc local
 sSounds kind:data(any) addr:0x020b7db4 local
 sArenas kind:data(any) addr:0x020b8f7c local
 @13666 kind:data(any) addr:0x020b8f80 local
-@11817 kind:data(any) addr:0x020b8fcc local
+@12708 kind:data(any) addr:0x020b8fcc local
 colors$15478 kind:data(any) addr:0x020b901c local
 sStackLimits kind:data(any) addr:0x020b9088 local
 sRules kind:data(any) addr:0x020b9090 local

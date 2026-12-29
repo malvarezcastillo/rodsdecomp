@@ -67,7 +67,7 @@ public:
     virtual ~cEnemyData();
     static cEnemyData *GetInstance();
     void Load();
-    void Apply(u8 slot, s32 id);
+    void Apply(u8 slot, u8 id);
     void PlaySound(s32 event, s32 id);
     bool DropItem(s32 id, s32 bonus, s32 slot);
     bool StealItem(s32 id);
