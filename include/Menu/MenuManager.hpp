@@ -23,7 +23,9 @@ public:
     /* 0DD0 */ cMessage mMenuMessage;
     /* 0DF8 */ u8 mUnk_DF8[0xA4];
     /* 0E9C */ s32 mUnk_E9C;
-    /* 0EA0 */ u8 mUnk_EA0[0x18];
+    /* 0EA0 */ u8 mUnk_EA0[8];
+    /* 0EA8 */ s32 mUnk_EA8;
+    /* 0EAC */ u8 mUnk_EAC[0xC];
     /* 0EB8 */ bool mShowCharacters;
     /* 0EB9 */ bool mUnk_EB9;
     /* 0EBA */ u8 mUnk_EBA[0x14];
@@ -107,4 +109,5 @@ public:
     void SetMenuMessage(s32 id);
     void SetButtonState(u8 index, u8 enabled, u8 pressed);
     s32 GetButtonState(u8 index);
+    void func_020617c8(s32 arg);
 };

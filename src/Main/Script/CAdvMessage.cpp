@@ -1,5 +1,6 @@
 #include "Script/CAdvMessage.hpp"
 #include "Character/cUnit.hpp"
+#include "Map/FieldCursor.hpp"
 #include "Menu/MenuManager.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "System/GameData.hpp"
@@ -9,8 +10,6 @@
 #pragma thumb on
 
 extern "C" {
-void *func_02076984();
-void func_02076a94(void *obj);
 s32 DecodeUtf8(u16 *out, const char *src);
 void func_ov008_02155518(cFieldMenuMode *window, const char *file);
 void func_ov008_0215554c(cFieldMenuMode *window);
@@ -49,7 +48,7 @@ void CAdvMessage::SetMes(s32 id, s32 arg) {
 }
 
 void CAdvMessage::ClearMes() {
-    func_02076a94(func_02076984());
+    FieldCursor::GetInstance()->Reset();
     func_ov008_02155820(MenuManager::GetInstance()->mMainMenu, 0);
 }
 

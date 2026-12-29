@@ -54,6 +54,8 @@ public:
     void func_02057260(s32 arg);
     void func_02054b28(s32 characterId, s32 slot, bool arg3);
     void func_0204ff1c();
+    void func_020559a4(u8 slot);
+    void DeleteAllCharacters();
 };
 
 extern cCharacterManager *data_020ddb08;

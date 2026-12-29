@@ -45,4 +45,5 @@ public:
     void RemoveEffect(u16 id);
     void UpdateEffect(s32 id, fx32 step);
     void func_0205bd10(s32 arg);
+    void func_0205bbdc();
 };
