@@ -53,7 +53,7 @@ public:
     bool SelectHighestWeight();
     bool SelectHighestSpCost();
     bool SelectLowestSpCost();
-    bool func_02085e08();
+    bool SelectUltimateSkill();
     bool SelectHighestPower();
     bool func_02085f10();
 

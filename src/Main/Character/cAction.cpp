@@ -2183,7 +2183,7 @@ s32 cAction::ChooseSkill(s32 rule) {
             }
             break;
         case 8:
-            if (abilities->func_02085e08()) {
+            if (abilities->SelectUltimateSkill()) {
                 skill = SelectSkill(this, abilities);
             }
             break;

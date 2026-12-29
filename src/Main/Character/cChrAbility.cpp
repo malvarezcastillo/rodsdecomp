@@ -695,7 +695,7 @@ bool cChrAbility::SelectLowestSpCost() {
     return found;
 }
 
-bool cChrAbility::func_02085e08() {
+bool cChrAbility::SelectUltimateSkill() {
     bool found = false;
     ClearSelection();
     cAbilityList *node = mLists[0];
