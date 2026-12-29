@@ -74,12 +74,6 @@ public:
     void SetPaletteFrame(u8 frame);
     void UpdateSelection();
 
-    s32 GetCharacterId() const {
-        u8 slot                               = MenuManager::GetInstance()->GetCharacterSlot();
-        const CharacterAppearance &appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
-        return appearance.mUnk_00;
-    }
-
     s32 GetEquipmentIndex() const {
         bool special = false;
         if (MenuManager::GetInstance()->mUnk_EEC != 0) {
@@ -96,8 +90,8 @@ public:
     s32 GetEquipment(ItemType *type, s32 *id) const {
         s32 index = 0;
         if (MenuManager::GetInstance()->mEquipped) {
-            s32 character        = this->GetCharacterId();
-            Inventory *inventory = Inventory::GetInstance();
+            CharacterAppearance::UnitId character = GetMenuUnitId();
+            Inventory *inventory                  = Inventory::GetInstance();
             inventory->GetEquippedItem(character, static_cast<EquipSlot>(mSlot), type, id);
         } else {
             index = this->GetEquipmentIndex();
@@ -108,8 +102,8 @@ public:
 
     s32 GetCard(s32 index, s32 cardSlot) const {
         if (MenuManager::GetInstance()->mEquipped) {
-            s32 character        = this->GetCharacterId();
-            Inventory *inventory = Inventory::GetInstance();
+            CharacterAppearance::UnitId character = GetMenuUnitId();
+            Inventory *inventory                  = Inventory::GetInstance();
             return inventory->GetEquippedCard(character, mSlot, cardSlot);
         }
         return Inventory::GetInstance()->GetEquipmentCard(mStorage, index, cardSlot);
@@ -263,8 +257,8 @@ void cMainCheckCard::vfunc_08() {
     }
     mFull = false;
     if (MenuManager::GetInstance()->mEquipped) {
-        s32 character        = this->GetCharacterId();
-        Inventory *inventory = Inventory::GetInstance();
+        CharacterAppearance::UnitId character = GetMenuUnitId();
+        Inventory *inventory                  = Inventory::GetInstance();
         if (!inventory->HasEmptyEquippedSlot(character, mSlot)) {
             mFull = true;
         }
@@ -339,9 +333,6 @@ void cMainCheckCard::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMainPalette(block, path);
 }
 
-// Fake match: the default optimizer moves the appearance ID loads past the inventory calls in both draw methods.
-#pragma push
-#pragma opt_dead_assignments off
 void cMainCheckCard::DrawText() {
     s32 title = 71;
     switch (MenuManager::GetInstance()->mPreviousMainMenuId) {
@@ -475,7 +466,6 @@ void cMainCheckCard::DrawButtons() {
         }
     }
 }
-#pragma pop
 
 void cMainCheckCard::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
@@ -643,17 +633,14 @@ bool cMainCheckCard::vfunc_64(MenuTouch *touch, u8 index) {
     return CancelMenuButton(*this, sButtons, touch, index);
 }
 
-// Fake match: the original reads the character ID before each inventory lookup.
-#pragma push
-#pragma opt_dead_assignments off
 void cMainCheckCard::ConfirmSlot() {
     if (mFull) {
         data_020ddbd8->PlaySound(2);
         return;
     }
     if (MenuManager::GetInstance()->mEquipped) {
-        s32 character        = this->GetCharacterId();
-        Inventory *inventory = Inventory::GetInstance();
+        CharacterAppearance::UnitId character = GetMenuUnitId();
+        Inventory *inventory                  = Inventory::GetInstance();
         if (inventory->GetEquippedCard(character, mSlot, mSelection) != 66) {
             data_020ddbd8->PlaySound(2);
             return;
@@ -682,8 +669,8 @@ void cMainCheckCard::ConfirmSlot() {
             ItemType type = ITEM_CONSUMPTION;
             s32 id        = 0;
             if (MenuManager::GetInstance()->mEquipped) {
-                s32 character        = this->GetCharacterId();
-                Inventory *inventory = Inventory::GetInstance();
+                CharacterAppearance::UnitId character = GetMenuUnitId();
+                Inventory *inventory                  = Inventory::GetInstance();
                 inventory->GetEquippedItem(character, static_cast<EquipSlot>(mSlot), &type, &id);
             } else {
                 u8 slot              = MenuManager::GetInstance()->GetCharacterSlot();
@@ -706,7 +693,6 @@ void cMainCheckCard::ConfirmSlot() {
     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 20;
     MenuManager::GetInstance()->mMainMenu->vfunc_48();
 }
-#pragma pop
 
 void cMainCheckCard::SetPaletteFrame(u8 frame) {
     if (mCurrentPalette != frame) {
@@ -715,9 +701,6 @@ void cMainCheckCard::SetPaletteFrame(u8 frame) {
     }
 }
 
-// Fake match: the original keeps the ID in r6 across the inventory lookup and copies the appearance with ip and lr.
-#pragma push
-#pragma opt_dead_assignments off
 void cMainCheckCard::UpdateSelection() {
     ItemType type = ITEM_CONSUMPTION;
     s32 id        = 0;
@@ -726,9 +709,9 @@ void cMainCheckCard::UpdateSelection() {
     if (mSelection < count) {
         s32 card;
         if (MenuManager::GetInstance()->mEquipped) {
-            s32 character        = this->GetCharacterId();
-            Inventory *inventory = Inventory::GetInstance();
-            card                 = inventory->GetEquippedCard(character, mSlot, mSelection);
+            CharacterAppearance::UnitId character = GetMenuUnitId();
+            Inventory *inventory                  = Inventory::GetInstance();
+            card                                  = inventory->GetEquippedCard(character, mSlot, mSelection);
         } else {
             card = Inventory::GetInstance()->GetEquipmentCard(mStorage, index, mSelection);
         }
@@ -743,4 +726,3 @@ void cMainCheckCard::UpdateSelection() {
         mValidSelection = false;
     }
 }
-#pragma pop

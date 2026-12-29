@@ -1,9 +1,16 @@
 #pragma once
 
+#include "Character/cCharacter.hpp"
 #include "Map/FieldController.hpp"
 #include "Menu/MenuManager.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "System/GameData.hpp"
+
+inline CharacterAppearance::UnitId GetMenuUnitId() {
+    u8 slot                               = MenuManager::GetInstance()->GetCharacterSlot();
+    const CharacterAppearance &appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
+    return appearance.mUnk_00;
+}
 
 inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {
     MenuManager::GetInstance()->mUnk_E9C                   = transition;
