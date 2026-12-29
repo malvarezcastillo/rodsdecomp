@@ -1804,7 +1804,7 @@ _Z13GetRandomSeedv kind:function(arm,size=0xa4) addr:0x0203e614
 func_0203e6b8 kind:function(arm,size=0x10) addr:0x0203e6b8
 func_0203e6c8 kind:function(arm,size=0x60) addr:0x0203e6c8
 RandomInclusive kind:function(arm,size=0x54) addr:0x0203e728
-func_0203e77c kind:function(arm,size=0x70) addr:0x0203e77c
+RandomRangeInclusive kind:function(arm,size=0x70) addr:0x0203e77c
 _ZN11cMBFadeTask5StartEit kind:function(arm,size=0x14) addr:0x0203e7ec
 _ZN11cMBFadeTask6UpdateEv kind:function(arm,size=0xdc) addr:0x0203e800
 _ZN11cMBFadeTaskD1Ev kind:function(arm,size=0x14) addr:0x0203e8dc
@@ -3869,19 +3869,19 @@ _ZdaPv kind:function(arm,size=0x18) addr:0x02084774
 _ZN6Memory12AllocAlignedEmimPKci kind:function(arm,size=0x30) addr:0x0208478c
 _ZnwmiPKci kind:function(arm,size=0x30) addr:0x020847bc
 _ZnamiPKci kind:function(arm,size=0x30) addr:0x020847ec
-func_0208481c kind:function(thumb,size=0x5c) addr:0x0208481c
+_ZN10cThinkDataC1Ev kind:function(thumb,size=0x5c) addr:0x0208481c
 _ZN10cThinkDataD1Ev kind:function(thumb,size=0x30) addr:0x02084878
 _ZN10cThinkDataD0Ev kind:function(thumb,size=0x38) addr:0x020848a8
-func_020848e0 kind:function(thumb,size=0x30) addr:0x020848e0
-func_02084910 kind:function(thumb,size=0x84) addr:0x02084910
-func_02084994 kind:function(thumb,size=0x78) addr:0x02084994
-func_02084a0c kind:function(thumb,size=0x44) addr:0x02084a0c
-func_02084a50 kind:function(thumb,size=0x56) addr:0x02084a50
-func_02084aa8 kind:function(thumb,size=0x7e) addr:0x02084aa8
-func_02084b28 kind:function(thumb,size=0x5c) addr:0x02084b28
-func_02084b84 kind:function(thumb,size=0x5a) addr:0x02084b84
-func_02084be0 kind:function(thumb,size=0x5a) addr:0x02084be0
-func_02084c3c kind:function(thumb,size=0x52) addr:0x02084c3c
+_ZN10cThinkData11GetInstanceEv kind:function(thumb,size=0x30) addr:0x020848e0
+_ZN10cThinkData14LoadCharactersEPKci kind:function(thumb,size=0x84) addr:0x02084910
+_ZN10cThinkData11LoadEnemiesEPKc kind:function(thumb,size=0x78) addr:0x02084994
+_ZN10cThinkData4FreeEv kind:function(thumb,size=0x44) addr:0x02084a0c
+_ZN10cThinkData13func_02084a50Ehh kind:function(thumb,size=0x56) addr:0x02084a50
+_ZN10cThinkData13func_02084aa8Ehhb kind:function(thumb,size=0x7e) addr:0x02084aa8
+_ZN10cThinkData13func_02084b28Ehhh kind:function(thumb,size=0x5c) addr:0x02084b28
+_ZN10cThinkData13func_02084b84Eib kind:function(thumb,size=0x5a) addr:0x02084b84
+_ZN10cThinkData13func_02084be0Eib kind:function(thumb,size=0x5a) addr:0x02084be0
+_ZN10cThinkData13func_02084c3cEi kind:function(thumb,size=0x52) addr:0x02084c3c
 func_02084c90 kind:function(thumb,size=0x200) addr:0x02084c90
 func_02084e90 kind:function(thumb,size=0x10) addr:0x02084e90
 func_02084ea0 kind:function(thumb,size=0x9c) addr:0x02084ea0
@@ -6901,7 +6901,7 @@ _ZTV6cMutex kind:data(any) addr:0x020c49f8
 _ZTI10cThinkData kind:data(any) addr:0x020c4a08
 _ZTS10cThinkData kind:data(any) addr:0x020c4a10
 _ZTV10cThinkData kind:data(any) addr:0x020c4a20
-data_020c4a30 kind:data(any) addr:0x020c4a30
+@stringBase0 kind:data(any) addr:0x020c4a30 local
 data_020c4a44 kind:data(any) addr:0x020c4a44
 data_020c4a46 kind:data(any) addr:0x020c4a46
 data_020c4a55 kind:data(any) addr:0x020c4a55
@@ -7657,7 +7657,7 @@ malloc_corruption_error_count kind:bss addr:0x0214b284
 _gm_ kind:bss addr:0x0214b2a0 local
 @8437 kind:bss addr:0x0214b468 local
 gHeapManager kind:bss addr:0x0214b474
-data_0214b51c kind:bss addr:0x0214b51c
+sInstance kind:bss addr:0x0214b51c local
 gJobData kind:bss addr:0x0214b520
 sInstance kind:bss addr:0x0214b524 local
 data_0214b528 kind:bss addr:0x0214b528
