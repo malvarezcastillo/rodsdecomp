@@ -55,8 +55,8 @@ s32 cAbilityList::GetTier() {
 s32 cAbilityList::CalcTier(s32 skillId, s32 uses) {
     cSkillData *skill = &cSkillDatabase::GetInstance()->mSkills[skillId];
     switch (skill->GetCategory()) {
-        case 12:
-        case 13:
+        case cSkillData::CATEGORY_PHYSICAL:
+        case cSkillData::CATEGORY_PHYSICAL_ULTIMATE:
             if (uses == 255) {
                 return 0;
             }
@@ -70,12 +70,12 @@ s32 cAbilityList::CalcTier(s32 skillId, s32 uses) {
                 return 3;
             }
             return 4;
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 14:
-        case 15:
+        case cSkillData::CATEGORY_HP:
+        case cSkillData::CATEGORY_SP:
+        case cSkillData::CATEGORY_CURE:
+        case cSkillData::CATEGORY_REVIVE:
+        case cSkillData::CATEGORY_MAGIC:
+        case cSkillData::CATEGORY_MAGIC_ULTIMATE:
             if (uses == 255) {
                 return 0;
             }

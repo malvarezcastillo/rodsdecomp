@@ -47,6 +47,7 @@ public:
     /* 0E99 */ u8 mShortcutSlot;
     /* 0E9A */ u8 mUnk_E9A[2];
     /* 0E9C */ s32 mTransition;
+    // 0 consumption, 1 equipment, 2 sundries, 3 event item, 4 shop item, 5 card, 6 skill of the shortcut, 7 skill, 8 status.
     /* 0EA0 */ s32 mDetailCategory;
     /* 0EA4 */ s16 mSkillId;
     /* 0EA6 */ u8 mUnk_EA6[2];

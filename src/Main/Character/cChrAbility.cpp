@@ -67,7 +67,7 @@ void cChrAbility::Free() {
 
 void cChrAbility::AddSkill(s32 skillId, u8 level, u8 order, s32 index, s32 job, u16 uses) {
     cAbilityList *node;
-    if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != 11) {
+    if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != cSkillData::CATEGORY_PASSIVE) {
         node = mLists[0];
         ++mCounts[0];
     } else {
@@ -92,7 +92,7 @@ void cChrAbility::AddSkill(s32 skillId, u8 level, u8 order, s32 index, s32 job, 
             node->mLevel   = level;
             node->mWeight  = weight;
             node->mUses    = uses;
-            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != 11) {
+            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != cSkillData::CATEGORY_PASSIVE) {
                 --mCounts[0];
             } else {
                 --mCounts[1];
@@ -104,7 +104,7 @@ void cChrAbility::AddSkill(s32 skillId, u8 level, u8 order, s32 index, s32 job, 
         }
         if (node->mOrder > order) {
             node->InsertBefore(added);
-            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != 11) {
+            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != cSkillData::CATEGORY_PASSIVE) {
                 mTotalWeight += added->mWeight;
                 if (node == mLists[0]) {
                     mLists[0] = added;
@@ -118,14 +118,14 @@ void cChrAbility::AddSkill(s32 skillId, u8 level, u8 order, s32 index, s32 job, 
         }
         if (!node->mNext) {
             node->InsertAfter(added);
-            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != 11) {
+            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != cSkillData::CATEGORY_PASSIVE) {
                 mTotalWeight += added->mWeight;
             }
             return;
         }
         node = node->mNext;
     }
-    if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != 11) {
+    if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != cSkillData::CATEGORY_PASSIVE) {
         mLists[0] = added;
         mTotalWeight += added->mWeight;
     } else {
@@ -138,7 +138,8 @@ void cChrAbility::Clear() {
 }
 
 inline cAbilityList *cChrAbility::GetList(s32 skillId) {
-    return cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != 11 ? mLists[0] : mLists[1];
+    return cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() != cSkillData::CATEGORY_PASSIVE ? mLists[0]
+                                                                                                           : mLists[1];
 }
 
 u8 cChrAbility::GetSkillLevel(s32 skillId) {
@@ -253,7 +254,7 @@ bool cChrAbility::SelectAttackSkill() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type < 12) {
+        if (type < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -278,7 +279,7 @@ bool cChrAbility::SelectElementalSkill() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type < 12) {
+        if (type < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -308,7 +309,7 @@ bool cChrAbility::SelectSupportSkill() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type < 4 || type > 8) {
+        if (type < cSkillData::CATEGORY_PHYSICAL_BUFF || type > cSkillData::CATEGORY_BARRIER) {
             node = node->mNext;
             continue;
         }
@@ -333,7 +334,7 @@ bool cChrAbility::SelectTrap() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type != 9) {
+        if (type != cSkillData::CATEGORY_TRAP) {
             node = node->mNext;
             continue;
         }
@@ -358,7 +359,7 @@ bool cChrAbility::SelectBarrier() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type != 8) {
+        if (type != cSkillData::CATEGORY_BARRIER) {
             node = node->mNext;
             continue;
         }
@@ -401,7 +402,7 @@ bool cChrAbility::SelectHighestPriority() {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -447,7 +448,7 @@ bool cChrAbility::SelectElement(s32 element) {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -497,7 +498,7 @@ bool cChrAbility::SelectEffectiveElement(ElementRates rates) {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -528,7 +529,7 @@ bool cChrAbility::SelectStrongestEffective(ElementRates rates) {
         s32 element;
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -564,7 +565,7 @@ bool cChrAbility::SelectStrongestOfElement(ElementRates rates, s32 element) {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -594,7 +595,7 @@ bool cChrAbility::SelectHighestWeight() {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -627,7 +628,7 @@ bool cChrAbility::SelectHighestSpCost() {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -665,7 +666,7 @@ bool cChrAbility::SelectLowestSpCost() {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 14) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_MAGIC) {
             node = node->mNext;
             continue;
         }
@@ -703,7 +704,7 @@ bool cChrAbility::func_02085e08() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type != 13 && type != 15) {
+        if (type != cSkillData::CATEGORY_PHYSICAL_ULTIMATE && type != cSkillData::CATEGORY_MAGIC_ULTIMATE) {
             node = node->mNext;
             continue;
         }
@@ -728,7 +729,7 @@ bool cChrAbility::SelectHighestPower() {
     while (node) {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
-        if (skill->GetCategory() < 12) {
+        if (skill->GetCategory() < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }
@@ -762,7 +763,7 @@ bool cChrAbility::func_02085f10() {
         s32 skillId       = node->mSkillId;
         cSkillData *skill = cSkillDatabase::GetInstance()->GetSkill(skillId);
         u8 type           = skill->GetCategory();
-        if (type < 12) {
+        if (type < cSkillData::CATEGORY_PHYSICAL) {
             node = node->mNext;
             continue;
         }

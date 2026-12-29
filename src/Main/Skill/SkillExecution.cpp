@@ -70,115 +70,115 @@ void SkillExecution::Execute() {
         caster->SetDirection(FX_Atan2Idx(position.x - origin.x, position.z - origin.z));
     }
     switch (mType) {
-        case 0:
+        case cSkillData::EXECUTION_HEAL:
             Heal();
             break;
-        case 1:
+        case cSkillData::EXECUTION_REVIVE:
             Revive();
             break;
-        case 2:
+        case cSkillData::EXECUTION_CURE:
             CureConditions();
             break;
-        case 3:
+        case cSkillData::EXECUTION_SANCTUARY:
             CastSanctuary();
             break;
-        case 4:
+        case cSkillData::EXECUTION_RESTORE_HP:
             RestoreHp();
             break;
-        case 5:
+        case cSkillData::EXECUTION_RESTORE_SP:
             RestoreSp();
             break;
-        case 6:
+        case cSkillData::EXECUTION_CONDITION:
             ApplyCondition();
             break;
-        case 7:
+        case cSkillData::EXECUTION_AREA_CONDITION:
             ApplyAreaCondition();
             break;
-        case 8:
+        case cSkillData::EXECUTION_ENCHANT_WEAPON:
             EnchantWeapon();
             break;
-        case 9:
+        case cSkillData::EXECUTION_BOLTS:
             CastBolts();
             break;
-        case 10:
+        case cSkillData::EXECUTION_WALL:
             CreateWall();
             break;
-        case 11:
+        case cSkillData::EXECUTION_POSITIONS:
             StrikePositions();
             break;
-        case 12:
+        case cSkillData::EXECUTION_LINE:
             StrikeLine();
             break;
-        case 13:
+        case cSkillData::EXECUTION_HEAVENS_DRIVE:
             CastHeavensDrive();
             break;
-        case 14:
+        case cSkillData::EXECUTION_AREA_MAGIC:
             CastAreaMagic();
             break;
-        case 15:
+        case cSkillData::EXECUTION_MAGIC_SHOT:
             ShootMagic();
             break;
-        case 16:
+        case cSkillData::EXECUTION_FIRE_PILLAR:
             CastFirePillar();
             break;
-        case 17:
+        case cSkillData::EXECUTION_MAGNUS_EXORCISMUS:
             CastMagnusExorcismus();
             break;
-        case 18:
+        case cSkillData::EXECUTION_TARGET:
             StrikeTarget();
             break;
-        case 19:
+        case cSkillData::EXECUTION_ATTACK:
             Attack();
             break;
-        case 20:
+        case cSkillData::EXECUTION_REPEATED_ATTACK:
             AttackRepeatedly();
             break;
-        case 21:
+        case cSkillData::EXECUTION_AREA_ATTACK:
             AttackArea();
             break;
-        case 22:
+        case cSkillData::EXECUTION_SHOT:
             Shoot();
             break;
-        case 23:
+        case cSkillData::EXECUTION_KNOCK_BACK:
             AttackWithKnockBack();
             break;
-        case 24:
+        case cSkillData::EXECUTION_CHARGE:
             ChargeAttack();
             break;
-        case 25:
+        case cSkillData::EXECUTION_BLITZ_BEAT:
             CastBlitzBeat();
             break;
-        case 26:
+        case cSkillData::EXECUTION_FALCON_ARROW:
             CastFalconArrow();
             break;
-        case 27:
+        case cSkillData::EXECUTION_DAMAGE_TRAP:
             SetDamageTrap();
             break;
-        case 28:
+        case cSkillData::EXECUTION_CONDITION_TRAP:
             SetConditionTrap();
             break;
-        case 29:
+        case cSkillData::EXECUTION_REMOVE_TRAP:
             RemoveTrap();
             break;
-        case 30:
+        case cSkillData::EXECUTION_SPRING_TRAP:
             SpringTrap();
             break;
-        case 31:
+        case cSkillData::EXECUTION_MONSTER_PROPERTY:
             ShowMonsterProperty();
             break;
-        case 32:
+        case cSkillData::EXECUTION_STEAL:
             StealItem();
             break;
-        case 33:
+        case cSkillData::EXECUTION_TELEPORT:
             Teleport();
             break;
-        case 34:
+        case cSkillData::EXECUTION_REVEAL_HIDDEN:
             RevealHidden();
             break;
-        case 35:
+        case cSkillData::EXECUTION_PROTECTION:
             CreateProtection();
             break;
-        case 36:
+        case cSkillData::EXECUTION_ELEMENT_RATE:
             RaiseElementRate();
             break;
     }
@@ -202,7 +202,7 @@ void SkillExecution::Execute() {
     }
     MenuManager::GetInstance()->mSubMenu->mRedraw = true;
     CAdvScript *script                            = CAdvManager::GetInstance()->mScript;
-    if (!script->IsRunning() && !FadeManager::GetInstance()->mFading && data->GetCategory() != 9) {
+    if (!script->IsRunning() && !FadeManager::GetInstance()->mFading && data->GetCategory() != cSkillData::CATEGORY_TRAP) {
         if (caster->GetAppearance().mKind == 1 && data->GetSoundId() == 0xffff) {
             cEnemyData::GetInstance()->PlaySound(0, (u8) caster->GetAppearance().mJob);
         } else if (data->GetSoundId()) {

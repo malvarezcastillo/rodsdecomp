@@ -470,7 +470,7 @@ bool cCharacterManager::HitCharacter(u8 target, u8 source, u16 index, u8 attack,
         if (skill == -1) {
             return 0;
         }
-        magic = cSkillDatabase::GetInstance()->GetSkill(skill)->GetCategory() >= 14;
+        magic = cSkillDatabase::GetInstance()->GetSkill(skill)->GetCategory() >= cSkillData::CATEGORY_MAGIC;
     }
     bool hit;
     if (defender->mStats.mSettings.mEnemyFlags & 0x80) {
@@ -1533,7 +1533,8 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
         if (index != 0xff) {
             int skill        = SkillManager::GetInstance()->mSkills[index].mSkillId;
             cSkillData *data = cSkillDatabase::GetInstance()->mSkills;
-            if (data[skill].GetExecutionType() == 22 || data[skill].GetExecutionType() == 25) {
+            if (data[skill].GetExecutionType() == cSkillData::EXECUTION_SHOT ||
+                data[skill].GetExecutionType() == cSkillData::EXECUTION_BLITZ_BEAT) {
                 melee = false;
             }
         } else if (attacker->mAppearance.mWeaponType == 4) {
@@ -1553,7 +1554,7 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
                 if (data[skill].GetElement() == 2) {
                     valid = true;
                 }
-                if (data[skill].GetExecutionType() == 34) {
+                if (data[skill].GetExecutionType() == cSkillData::EXECUTION_REVEAL_HIDDEN) {
                     valid = true;
                 }
                 if (skill == 113) {
@@ -1576,7 +1577,7 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
         }
         int skill        = SkillManager::GetInstance()->mSkills[index].mSkillId;
         cSkillData *data = cSkillDatabase::GetInstance()->mSkills;
-        if (data[skill].GetElement() != 2 && data[skill].GetExecutionType() != 34) {
+        if (data[skill].GetElement() != 2 && data[skill].GetExecutionType() != cSkillData::EXECUTION_REVEAL_HIDDEN) {
             rate = 0;
         }
     }

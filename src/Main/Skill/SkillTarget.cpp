@@ -85,58 +85,58 @@ s32 SkillTarget::Update() {
     s32 result  = 7;
     u16 elapsed = cTaskManager::GetInstance()->mHalfFrameRate ? 2 : 1;
     switch (mType) {
-        case 0:
+        case cSkillData::EXECUTION_HEAL:
             mSkill->mTarget = mSkill->mCaster;
             result          = 1;
             break;
-        case 1:
-        case 18:
+        case cSkillData::EXECUTION_REVIVE:
+        case cSkillData::EXECUTION_TARGET:
             result = TraceLine(elapsed);
             break;
-        case 2:
+        case cSkillData::EXECUTION_CURE:
             result = CountTaps(elapsed);
             break;
-        case 3:
+        case cSkillData::EXECUTION_SANCTUARY:
             result = SelectPoints(elapsed);
             break;
-        case 4:
+        case cSkillData::EXECUTION_RESTORE_HP:
             result = SelectCharacter(elapsed);
             break;
-        case 5:
+        case cSkillData::EXECUTION_RESTORE_SP:
             result = SelectAlly(elapsed);
             break;
-        case 6:
+        case cSkillData::EXECUTION_CONDITION:
             result = SelectEnemy(elapsed);
             break;
-        case 7:
+        case cSkillData::EXECUTION_AREA_CONDITION:
             result = SelectSelf(elapsed);
             break;
-        case 8:
-        case 19:
+        case cSkillData::EXECUTION_ENCHANT_WEAPON:
+        case cSkillData::EXECUTION_ATTACK:
             result = ChargeSelf(elapsed);
             break;
-        case 9:
+        case cSkillData::EXECUTION_BOLTS:
             result = ChargePosition(elapsed);
             break;
-        case 10:
-        case 11:
-        case 12:
-        case 13:
+        case cSkillData::EXECUTION_WALL:
+        case cSkillData::EXECUTION_POSITIONS:
+        case cSkillData::EXECUTION_LINE:
+        case cSkillData::EXECUTION_HEAVENS_DRIVE:
             result = ChargePoint(elapsed);
             break;
-        case 14:
+        case cSkillData::EXECUTION_AREA_MAGIC:
             result = DrawLine(elapsed);
             break;
-        case 15:
+        case cSkillData::EXECUTION_MAGIC_SHOT:
             result = DrawCircle(elapsed);
             break;
-        case 16:
+        case cSkillData::EXECUTION_FIRE_PILLAR:
             result = SelectPosition(elapsed);
             break;
-        case 17:
+        case cSkillData::EXECUTION_MAGNUS_EXORCISMUS:
             result = SelectTrap(elapsed);
             break;
-        case 20:
+        case cSkillData::EXECUTION_REPEATED_ATTACK:
             result = SelectLevel(elapsed);
             break;
     }
@@ -315,7 +315,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
         cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
         if (target) {
             if (!target->mBits.mHidden) {
-                if (data->GetExecutionType() == 1 && !CanRevive(target->GetId())) {
+                if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(target->GetId())) {
                     return 7;
                 }
                 if ((u32) target->GetAppearance().mKind <= 1) {
@@ -326,7 +326,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
         } else {
             u8 slot = PickPartyMember();
             if (slot) {
-                if (data->GetExecutionType() == 1 && !CanRevive(slot)) {
+                if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(slot)) {
                     return 7;
                 }
                 cCharacter *character = data_020ddb08->GetCharacter(slot);
@@ -335,7 +335,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
                 }
                 mSkill->mTarget = slot;
                 result          = 1;
-                if (data->GetExecutionType() == 1 && character->mBits.mHidden) {
+                if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && character->mBits.mHidden) {
                     PositionAlly(slot);
                 }
             }
@@ -362,7 +362,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
         cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && target->GetAppearance().mKind == 0) {
             if (!target->mBits.mHidden) {
-                if (data->GetExecutionType() == 1 && !CanRevive(target->GetId())) {
+                if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(target->GetId())) {
                     return 7;
                 }
                 mSkill->mTarget = target->GetId();
@@ -371,7 +371,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
         } else {
             u8 slot = PickPartyMember();
             if (slot) {
-                if (data->GetExecutionType() == 1 && !CanRevive(slot)) {
+                if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(slot)) {
                     return 7;
                 }
                 cCharacter *character = data_020ddb08->GetCharacter(slot);
@@ -380,7 +380,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
                 }
                 mSkill->mTarget = slot;
                 result          = 1;
-                if (data->GetExecutionType() == 1 && character->mBits.mHidden) {
+                if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && character->mBits.mHidden) {
                     PositionAlly(slot);
                 }
             }
@@ -843,7 +843,7 @@ s32 SkillTarget::SelectPosition(u16 elapsed) {
         s16 id           = mSkillId;
         cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
         result           = 7;
-        if (data->GetCategory() != 9 || !SkillManager::GetInstance()->FindTrap(touch.x, touch.y)) {
+        if (data->GetCategory() != cSkillData::CATEGORY_TRAP || !SkillManager::GetInstance()->FindTrap(touch.x, touch.y)) {
             cVecFx32 pos;
             data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
             if (mSkill->SnapToGround(pos)) {

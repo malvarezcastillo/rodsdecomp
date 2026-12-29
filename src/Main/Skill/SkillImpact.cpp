@@ -50,55 +50,55 @@ void SkillImpact::Apply(s16 target, s16 attack, bool flag) {
     AttackManager::GetInstance()->GetAttack(attack);
     mCooldown[target] = 9999;
     switch (mType) {
-        case 3:
+        case cSkillData::EXECUTION_SANCTUARY:
             Heal(target, attack, flag);
             break;
-        case 7:
+        case cSkillData::EXECUTION_AREA_CONDITION:
             ApplyCondition(target, attack, flag);
             break;
-        case 10:
+        case cSkillData::EXECUTION_WALL:
             HitWall(target, attack, flag);
             break;
-        case 11:
+        case cSkillData::EXECUTION_POSITIONS:
             HitPosition(target, attack, flag);
             break;
-        case 14:
+        case cSkillData::EXECUTION_AREA_MAGIC:
             HitAreaMagic(target, attack, flag);
             break;
-        case 15:
+        case cSkillData::EXECUTION_MAGIC_SHOT:
             HitMagicShot(target, attack, flag);
             break;
-        case 16:
+        case cSkillData::EXECUTION_FIRE_PILLAR:
             HitFirePillar(target, attack, flag);
             break;
-        case 17:
+        case cSkillData::EXECUTION_MAGNUS_EXORCISMUS:
             HitMagnusExorcismus(target, attack, flag);
             break;
-        case 20:
+        case cSkillData::EXECUTION_REPEATED_ATTACK:
             HitRepeatedly(target, attack, flag);
             break;
-        case 21:
+        case cSkillData::EXECUTION_AREA_ATTACK:
             HitArea(target, attack, flag);
             break;
-        case 22:
+        case cSkillData::EXECUTION_SHOT:
             HitShot(target, attack, flag);
             break;
-        case 23:
+        case cSkillData::EXECUTION_KNOCK_BACK:
             HitWithKnockBack(target, attack, flag);
             break;
-        case 25:
+        case cSkillData::EXECUTION_BLITZ_BEAT:
             HitBlitzBeat(target, attack, flag);
             break;
-        case 28:
+        case cSkillData::EXECUTION_CONDITION_TRAP:
             HitConditionTrap(target, attack, flag);
             break;
-        case 34:
+        case cSkillData::EXECUTION_REVEAL_HIDDEN:
             RevealHidden(target, attack, flag);
             break;
-        case 35:
+        case cSkillData::EXECUTION_PROTECTION:
             ApplyProtection(target, attack, flag);
             break;
-        case 9:
+        case cSkillData::EXECUTION_BOLTS:
             HitBolt(target, attack, flag);
             break;
         default:
@@ -161,7 +161,9 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
     if (character->GetAppearance().mKind == 1 && (character->mStats.mSettings.mEnemyFlags & 0x10)) {
         return;
     }
-    if ((data->GetCategory() == 6 || data->GetCategory() == 7) && conditions->IsActive(31)) {
+    if ((data->GetCategory() == cSkillData::CATEGORY_PHYSICAL_DEBUFF ||
+         data->GetCategory() == cSkillData::CATEGORY_MAGIC_DEBUFF) &&
+        conditions->IsActive(31)) {
         return;
     }
     if (mSkillId == 121 || mSkillId == 125) {

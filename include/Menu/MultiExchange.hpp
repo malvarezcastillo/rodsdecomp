@@ -178,7 +178,7 @@ namespace MultiMenu {
         for (i = 0; i < total; ++i) {
             Ability &ability = abilities[i];
             skillId          = ability.mSkillId;
-            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() == 11 && count < 8) {
+            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->GetCategory() == cSkillData::CATEGORY_PASSIVE && count < 8) {
                 ids[count]    = ability.mSkillId;
                 levels[count] = ability.mLevel;
                 ++count;

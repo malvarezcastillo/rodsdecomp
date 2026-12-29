@@ -4,6 +4,65 @@
 
 class cSkillData {
 public:
+    enum ExecutionType {
+        EXECUTION_HEAL, // also passive skills
+        EXECUTION_REVIVE,
+        EXECUTION_CURE,
+        EXECUTION_SANCTUARY,
+        EXECUTION_RESTORE_HP,
+        EXECUTION_RESTORE_SP,
+        EXECUTION_CONDITION,
+        EXECUTION_AREA_CONDITION,
+        EXECUTION_ENCHANT_WEAPON,
+        EXECUTION_BOLTS,
+        EXECUTION_WALL,
+        EXECUTION_POSITIONS,
+        EXECUTION_LINE,
+        EXECUTION_HEAVENS_DRIVE,
+        EXECUTION_AREA_MAGIC,
+        EXECUTION_MAGIC_SHOT,
+        EXECUTION_FIRE_PILLAR,
+        EXECUTION_MAGNUS_EXORCISMUS,
+        EXECUTION_TARGET, // one hit of magic
+        EXECUTION_ATTACK,
+        EXECUTION_REPEATED_ATTACK,
+        EXECUTION_AREA_ATTACK,
+        EXECUTION_SHOT,
+        EXECUTION_KNOCK_BACK,
+        EXECUTION_CHARGE,
+        EXECUTION_BLITZ_BEAT,
+        EXECUTION_FALCON_ARROW,
+        EXECUTION_DAMAGE_TRAP,
+        EXECUTION_CONDITION_TRAP,
+        EXECUTION_REMOVE_TRAP,
+        EXECUTION_SPRING_TRAP,
+        EXECUTION_MONSTER_PROPERTY,
+        EXECUTION_STEAL,
+        EXECUTION_TELEPORT,
+        EXECUTION_REVEAL_HIDDEN,
+        EXECUTION_PROTECTION,
+        EXECUTION_ELEMENT_RATE
+    };
+
+    enum Category {
+        CATEGORY_HP,
+        CATEGORY_SP,
+        CATEGORY_CURE,
+        CATEGORY_REVIVE,
+        CATEGORY_PHYSICAL_BUFF, // of the physical classes
+        CATEGORY_MAGIC_BUFF, // of the magic classes
+        CATEGORY_PHYSICAL_DEBUFF,
+        CATEGORY_MAGIC_DEBUFF,
+        CATEGORY_BARRIER,
+        CATEGORY_TRAP,
+        CATEGORY_OTHER,
+        CATEGORY_PASSIVE,
+        CATEGORY_PHYSICAL,
+        CATEGORY_PHYSICAL_ULTIMATE,
+        CATEGORY_MAGIC,
+        CATEGORY_MAGIC_ULTIMATE
+    };
+
     struct Level {
         /* 00 */ u16 mChargedValue;
         /* 02 */ u16 mChargedPower;
@@ -28,8 +87,6 @@ public:
     /* 08 */ Level mLevels[8];
     /* C8 */ u8 mTargetType;
     /* C9 */ u8 mExecutionType;
-    // 0 HP, 1 SP, 2 cure, 3 revival, 4 own condition, 5 helpful condition, 6 and 7 harmful condition, 8 protection,
-    // 9 trap, 10 other, 11 passive, 12 and 13 physical attack, 14 and 15 magic.
     /* CA */ u8 mCategory;
     /* CB */ u8 mElement;
     /* CC */ u16 mInitialEffect;

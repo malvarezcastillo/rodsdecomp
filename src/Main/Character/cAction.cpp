@@ -2201,7 +2201,8 @@ s32 cAction::ChooseSkill(s32 rule) {
             return -1;
         }
         s32 type = cSkillDatabase::GetInstance()->GetSkill(skill)->GetCategory();
-        if (type == 4 || type == 5 || type == 8) {
+        if (type == cSkillData::CATEGORY_PHYSICAL_BUFF || type == cSkillData::CATEGORY_MAGIC_BUFF ||
+            type == cSkillData::CATEGORY_BARRIER) {
             s32 slot = this->FindBuffTarget(skill);
             if (slot == -1) {
                 return -1;

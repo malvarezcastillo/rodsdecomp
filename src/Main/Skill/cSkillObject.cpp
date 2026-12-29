@@ -435,7 +435,8 @@ void cSkillObject::Stop() {
         mEffects[i].Stop();
     }
     s16 id = mSkillId;
-    if (id != -1 && cSkillDatabase::GetInstance()->GetSkill(id)->GetExecutionType() == 35 && mState == 7) {
+    if (id != -1 && cSkillDatabase::GetInstance()->GetSkill(id)->GetExecutionType() == cSkillData::EXECUTION_PROTECTION &&
+        mState == 7) {
         SkillManager::GetInstance()->SetAttack((u8) mCaster, 0xff, 0xff);
     }
     if (mState == 1) {
@@ -583,8 +584,8 @@ bool cSkillObject::WaitForCastEffect() {
             mDuration = FX32_CONST(10);
         } else {
             u8 type = data->GetCategory();
-            if (type != 12 && type != 13 && mSkillId != 186) {
-                params.mId        = type <= 2 ? 24 : 254;
+            if (type != cSkillData::CATEGORY_PHYSICAL && type != cSkillData::CATEGORY_PHYSICAL_ULTIMATE && mSkillId != 186) {
+                params.mId        = type <= cSkillData::CATEGORY_CURE ? 24 : 254;
                 cVecFx32 position = character->GetPosition();
                 if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob != 75 &&
                     character->GetAppearance().mJob != 81 && character->GetAppearance().mJob != 125) {
@@ -656,7 +657,7 @@ bool cSkillObject::UpdateExecution() {
     }
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (data->GetExecutionType() == 24 && mMoveFrames && UpdateMovement()) {
+    if (data->GetExecutionType() == cSkillData::EXECUTION_CHARGE && mMoveFrames && UpdateMovement()) {
         return true;
     }
     if (mSkillId == 34) {
@@ -714,7 +715,7 @@ bool cSkillObject::StartCast() {
             }
         }
     }
-    if (data->GetCategory() >= 14) {
+    if (data->GetCategory() >= cSkillData::CATEGORY_MAGIC) {
         EffectParams params;
         params.Init();
         params.mId        = 23;
@@ -802,7 +803,7 @@ void cSkillObject::StartMovement(const cVecFx32 &step, u8 frames, u8 attack) {
 bool cSkillObject::IsTargetedMagic() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (data->GetCategory() >= 14 && data->GetTargetType() != 9) {
+    if (data->GetCategory() >= cSkillData::CATEGORY_MAGIC && data->GetTargetType() != 9) {
         return true;
     }
     return false;
@@ -816,10 +817,10 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
     cSkillData *data           = cSkillDatabase::GetInstance()->GetSkill(id);
     fx32 speed;
     switch (data->GetExecutionType()) {
-        case 19:
-        case 20:
-        case 23:
-        case 32: {
+        case cSkillData::EXECUTION_ATTACK:
+        case cSkillData::EXECUTION_REPEATED_ATTACK:
+        case cSkillData::EXECUTION_KNOCK_BACK:
+        case cSkillData::EXECUTION_STEAL: {
             s32 type = character->GetAppearance().mWeaponType;
             if (type == 4) {
                 type = 1;
@@ -827,15 +828,15 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
             speed = manager->GetAttackRange(type, character->mPerson, &character->mAbilities);
             break;
         }
-        case 21:
+        case cSkillData::EXECUTION_AREA_ATTACK:
             if (mSkillId == 131) {
                 speed = FX32_CONST(10);
             } else {
                 speed = manager->GetAttackRange(12, character->mPerson, &character->mAbilities);
             }
             break;
-        case 29:
-        case 30:
+        case cSkillData::EXECUTION_REMOVE_TRAP:
+        case cSkillData::EXECUTION_SPRING_TRAP:
             speed = manager->GetAttackRange(1, character->mPerson, &character->mAbilities);
             speed = FX_MulInline(speed, FX32_CONST(data->GetLevel(mLevel)->mValue));
             break;
@@ -844,7 +845,7 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
             break;
     }
     flag = false;
-    if (mSource == 1 && data->GetCategory() >= 14 && !character->GetAppearance().mKind) {
+    if (mSource == 1 && data->GetCategory() >= cSkillData::CATEGORY_MAGIC && !character->GetAppearance().mKind) {
         flag  = true;
         speed = FX_Div(speed, FX32_CONST(1.5));
     }
@@ -883,7 +884,7 @@ bool cSkillObject::IsCanceled() {
             if (!target) {
                 return true;
             }
-            if (data->GetExecutionType() != 1 && !target->mStats.GetHp()) {
+            if (data->GetExecutionType() != cSkillData::EXECUTION_REVIVE && !target->mStats.GetHp()) {
                 return true;
             }
         } else {
