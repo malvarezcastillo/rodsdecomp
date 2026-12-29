@@ -3,3 +3,7 @@
     .ctor       start:0x021560b8 end:0x021560b8 kind:rodata align:4
     .data       start:0x021560c0 end:0x02156300 kind:data align:32
     .bss        start:0x02156300 end:0x02156300 kind:bss align:32
+
+src/015_MainEquip/MainEquipPreview.cpp:
+    complete
+    .text       start:0x021510c0 end:0x02151fa0

@@ -3,6 +3,8 @@
 #include "Character/CharacterStats.hpp"
 #include "types.h"
 
+struct EquipmentSet;
+
 class cChrParam {
 public:
     /* 000 (vtable) */
@@ -41,12 +43,13 @@ public:
     void func_0205cbd4(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, u8 slot, bool arg5, s32 arg6);
     void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
     void func_0205cdb8(StatModifiers *bonuses, s32 slot, s32 arg3, bool arg4, bool arg5, bool arg6);
+    void func_0205cdb8(StatModifiers *bonuses, s32 slot, EquipmentSet *equipment, bool arg4, bool arg5, bool arg6);
     void func_0205d954(StatModifiers *rates, u32 id, s32 arg3);
-    void func_0205da28(StatModifiers *rates, s32 slot, s32 arg, bool useParty);
+    void func_0205da28(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty);
+    void func_0205dae0(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out);
     void func_0205dc98(UnitStats *stats, UnitStats *base, s32 arg3, u8 slot);
     void func_0205cffc(StatModifiers *mods, s32 job, s8 jobLevel);
     void func_0205d19c(s32 job, StatModifiers *mods, cChrAbility *abilities);
-    void func_0205dae0(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, StatModifiers *out);
     void func_0205d328(StatModifiers *mods, s32 unit, s32 arg);
     void func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right, bool special,
                        bool arg);

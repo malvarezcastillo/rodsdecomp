@@ -1,10 +1,10 @@
-func_ov029_021510c0 kind:function(arm,size=0xcc) addr:0x021510c0
-func_ov029_0215118c kind:function(arm,size=0x260) addr:0x0215118c
-func_ov029_021513ec kind:function(arm,size=0x7b4) addr:0x021513ec
-func_ov029_02151ba0 kind:function(arm,size=0xd8) addr:0x02151ba0
-func_ov029_02151c78 kind:function(arm,size=0x348) addr:0x02151c78
-func_ov029_02151fc0 kind:function(arm,size=0x8) addr:0x02151fc0
-func_ov029_02151fc8 kind:function(arm,size=0x240) addr:0x02151fc8
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE8CanEquipEh8ItemTypeh kind:function(arm,size=0xcc) addr:0x021510c0
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE7PreviewEh9EquipSlot9EquipmentPK12EquipmentSet kind:function(arm,size=0x260) addr:0x0215118c
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE7CompareEh9EquipSlot9EquipmentPbS5_ kind:function(arm,size=0x7b4) addr:0x021513ec
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE10IsEquippedEh8ItemTypeh kind:function(arm,size=0xd8) addr:0x02151ba0
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE10ChooseSlotEh8ItemType kind:function(arm,size=0x348) addr:0x02151c78
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE10CanPreviewEh8ItemType kind:function(arm,size=0x8) addr:0x02151fc0
+_ZN16EquipmentPreviewIN10WeaponShop11cWeaponShopEE13PreviewAttackEh9EquipSlot9Equipment kind:function(arm,size=0x240) addr:0x02151fc8
 _ZN10WeaponShop11cWeaponShopC1Ev kind:function(arm,size=0x2d8) addr:0x02152208
 func_ov029_021524e0 kind:function(arm,size=0x2c) addr:0x021524e0
 func_ov029_0215250c kind:function(arm,size=0x30) addr:0x0215250c

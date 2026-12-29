@@ -1,8 +1,8 @@
-func_ov015_021510c0 kind:function(arm,size=0xcc) addr:0x021510c0
-func_ov015_0215118c kind:function(arm,size=0x7b4) addr:0x0215118c
-func_ov015_02151940 kind:function(arm,size=0xd8) addr:0x02151940
-func_ov015_02151a18 kind:function(arm,size=0x348) addr:0x02151a18
-func_ov015_02151d60 kind:function(arm,size=0x240) addr:0x02151d60
+_ZN16EquipmentPreviewI10cMainEquipE8CanEquipEh8ItemTypeh kind:function(arm,size=0xcc) addr:0x021510c0
+_ZN16EquipmentPreviewI10cMainEquipE7CompareEh9EquipSlot9EquipmentPbS4_ kind:function(arm,size=0x7b4) addr:0x0215118c
+_ZN16EquipmentPreviewI10cMainEquipE10IsEquippedEh8ItemTypeh kind:function(arm,size=0xd8) addr:0x02151940
+_ZN16EquipmentPreviewI10cMainEquipE10ChooseSlotEh8ItemType kind:function(arm,size=0x348) addr:0x02151a18
+_ZN16EquipmentPreviewI10cMainEquipE13PreviewAttackEh9EquipSlot9Equipment kind:function(arm,size=0x240) addr:0x02151d60
 func_ov015_02151fa0 kind:function(arm,size=0x10) addr:0x02151fa0
 func_ov015_02151fb0 kind:function(arm,size=0x4c) addr:0x02151fb0
 _ZN10cMainEquipC1Ev kind:function(arm,size=0x160) addr:0x02151ffc
