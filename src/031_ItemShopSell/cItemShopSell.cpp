@@ -122,6 +122,11 @@ namespace ItemShopSell {
         void CycleCharacter(s32 direction);
         void ChangeSubMenu(s32 id);
         void SelectCharacter();
+        static bool CanPreviewItem(const Equipment &item, ItemType &currentType) {
+            MenuManager *current = MenuManager::GetInstance();
+            currentType          = (ItemType) item.mType;
+            return Preview::CanPreview(current->GetCharacterSlot(), currentType);
+        }
         void PreviewEquipment();
         void CompareEquipment();
 
@@ -716,15 +721,16 @@ namespace ItemShopSell {
             if (i >= mCount) {
                 break;
             }
+            u32 index = i;
             ItemType type;
             s32 id;
             u8 refine = 0;
-            this->GetItem(i, &type, &id, &refine);
+            this->GetItem(index, &type, &id, &refine);
             if (MenuManager::GetInstance()->mUnk_EA0 == 0) {
                 mItemMessage.SetMessage(id);
                 this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
                 Inventory *inventory = Inventory::GetInstance();
-                s32 count            = inventory->GetItemCount(type, i, this->Carried());
+                s32 count            = inventory->GetItemCount(type, index, this->Carried());
                 s32 carried          = this->Carried();
                 s32 limit            = Inventory::GetInstance()->StackLimit(carried);
                 sprintf(text, "%2d", count);
@@ -735,14 +741,14 @@ namespace ItemShopSell {
                 ItemType equipmentType = ITEM_CONSUMPTION;
                 s32 equipmentId        = 0;
                 Inventory *inventory   = Inventory::GetInstance();
-                inventory->GetEquipment(this->Carried(), i, &equipmentType, &equipmentId);
+                inventory->GetEquipment(this->Carried(), index, &equipmentType, &equipmentId);
                 mItemMessage.SetMessage(Inventory::GetInstance()->GetEquipmentNameId(equipmentType, equipmentId));
                 s32 color = GetRefineColor(refine);
                 this->DrawMessage(mText, 32, color, &mItemMessage, false, 16, 51 + i % 6 * 16, 0, 0);
                 u32 slots = Inventory::GetInstance()->GetCardSlotCount(equipmentType, equipmentId);
                 if (slots) {
                     inventory    = Inventory::GetInstance();
-                    s32 count    = inventory->CountEquipmentCards(this->Carried(), i);
+                    s32 count    = inventory->CountEquipmentCards(this->Carried(), index);
                     u16 sequence = data_020c4cc0[slots - 1][count];
                     DrawMainCell(&mCells, &mAnimations, 191, 48 + i % 6 * 16, mObjChars, mObjPalette, 1, sequence, 0);
                 }
@@ -750,7 +756,7 @@ namespace ItemShopSell {
                 mItemMessage.SetMessage(id);
                 this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
                 Inventory *inventory = Inventory::GetInstance();
-                s32 count            = inventory->GetItemCount(type, i, this->Carried());
+                s32 count            = inventory->GetItemCount(type, index, this->Carried());
                 s32 carried          = this->Carried();
                 s32 limit            = Inventory::GetInstance()->StackLimit(carried);
                 sprintf(text, "%2d", count);
@@ -758,7 +764,7 @@ namespace ItemShopSell {
                 s32 color         = menu->GetQuantityColor(count, (s16) limit);
                 this->DrawString(mText, 32, color, text, 191, 51 + i % 6 * 16, 0, 0);
             }
-            sprintf(text, "%5dz", this->GetPrice(i));
+            sprintf(text, "%5dz", this->GetPrice(index));
             this->DrawString(mText, 32, 0, text, 207, 53 + i % 6 * 16, 1, 0);
         }
     }
@@ -1016,8 +1022,9 @@ namespace ItemShopSell {
             item                 = *inventory->GetEquipmentData(this->Carried(), index);
         }
         EquipSlot equip;
-        if (canEquip && Preview::CanPreview(MenuManager::GetInstance()->GetCharacterSlot(), (ItemType) item.mType)) {
-            equip = Preview::ChooseSlot(MenuManager::GetInstance()->GetCharacterSlot(), (ItemType) item.mType);
+        ItemType currentType;
+        if (canEquip && CanPreviewItem(item, currentType)) {
+            equip = Preview::ChooseSlot(MenuManager::GetInstance()->GetCharacterSlot(), currentType);
         } else {
             item  = set.mItems[0];
             equip = SLOT_RIGHT_HAND;
