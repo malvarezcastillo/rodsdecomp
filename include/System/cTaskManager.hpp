@@ -27,6 +27,7 @@ public:
 
     virtual ~cTaskManager();
     static cTaskManager *GetInstance();
+    static bool IsInputDisabled();
     void WaitVBlank();
     void SwapBuffersAndWaitVBlank();
 };

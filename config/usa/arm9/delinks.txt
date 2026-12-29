@@ -1133,9 +1133,19 @@ src/Main/System/cTask.cpp:
     .text       start:0x02040e74 end:0x02040ff0
     .data       start:0x020c1b50 end:0x020c1b90
 
+src/Main/System/Pad.cpp:
+    complete
+    .text       start:0x02040ff0 end:0x0204118c
+    .bss        start:0x020dd8fc end:0x020dd910
+
 src/Main/System/Compression.cpp:
     complete
     .text       start:0x0204118c end:0x02041290
+
+src/Main/System/Touch.cpp:
+    complete
+    .text       start:0x02041454 end:0x020415e4
+    .bss        start:0x020dd910 end:0x020dd91c
 
 src/Main/Graphics/cG2DCellAnim.cpp:
     complete

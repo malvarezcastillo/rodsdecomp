@@ -2001,20 +2001,20 @@ _ZN9cTaskList6UpdateEv kind:function(arm,size=0x5c) addr:0x02040f14
 _ZN9cTaskList6AppendEP5cTask kind:function(arm,size=0x20) addr:0x02040f70
 _ZN9cTaskList6RemoveEP5cTask kind:function(arm,size=0x44) addr:0x02040f90
 _ZN9cTaskListD0Ev kind:function(arm,size=0x1c) addr:0x02040fd4
-func_02040ff0 kind:function(arm,size=0x2c) addr:0x02040ff0
-func_0204101c kind:function(arm,size=0x68) addr:0x0204101c
-func_02041084 kind:function(arm,size=0x14) addr:0x02041084
-func_02041098 kind:function(arm,size=0xf4) addr:0x02041098
+_Z7InitPadv kind:function(arm,size=0x2c) addr:0x02040ff0
+_Z9UpdatePadv kind:function(arm,size=0x68) addr:0x0204101c
+_ZN8PadState5ClearEv kind:function(arm,size=0x14) addr:0x02041084
+_ZN8PadState6UpdateEt kind:function(arm,size=0xf4) addr:0x02041098
 _ZN11Compression7GetTypeEPKv kind:function(arm,size=0x18) addr:0x0204118c
 _ZN11Compression7GetSizeEPKv kind:function(arm,size=0x20) addr:0x020411a4
 _ZN11Compression10DecompressEPvPKv kind:function(arm,size=0x94) addr:0x020411c4
 _ZN11Compression10DecompressEPKv kind:function(arm,size=0x38) addr:0x02041258
 func_02041290 kind:function(arm,size=0x1c4) addr:0x02041290
-func_02041454 kind:function(arm,size=0x30) addr:0x02041454
-func_02041484 kind:function(arm,size=0x14) addr:0x02041484
-func_02041498 kind:function(arm,size=0x14) addr:0x02041498
-func_020414ac kind:function(arm,size=0x8c) addr:0x020414ac
-func_02041538 kind:function(arm,size=0x7c) addr:0x02041538
+_Z9InitTouchv kind:function(arm,size=0x30) addr:0x02041454
+_Z10ClearTouchP9MenuTouch kind:function(arm,size=0x14) addr:0x02041484 local
+_Z10ResetTouchv kind:function(arm,size=0x14) addr:0x02041498
+_Z9ReadTouchP9MenuTouchPK6TPData kind:function(arm,size=0x8c) addr:0x020414ac local
+_Z11UpdateTouchP9MenuTouch kind:function(arm,size=0x7c) addr:0x02041538
 _Z8GetTouchP9MenuTouch kind:function(arm,size=0x30) addr:0x020415b4
 _ZN12cG2DCellAnimC1Ev kind:function(arm,size=0x20) addr:0x020415e4
 _ZN12cG2DCellAnimD1Ev kind:function(arm,size=0x4) addr:0x02041604
@@ -3536,7 +3536,7 @@ func_0207b974 kind:function(thumb,size=0x68) addr:0x0207b974
 func_0207b9dc kind:function(thumb,size=0x38) addr:0x0207b9dc
 func_0207ba14 kind:function(thumb,size=0x20) addr:0x0207ba14
 func_0207ba34 kind:function(thumb,size=0x1c) addr:0x0207ba34
-func_0207ba50 kind:function(thumb,size=0xe) addr:0x0207ba50
+_ZN12cTaskManager15IsInputDisabledEv kind:function(thumb,size=0xe) addr:0x0207ba50
 _ZN12cThreadQueueD0Ev kind:function(arm,size=0x14) addr:0x0207ba60
 func_0207ba74 kind:function(thumb,size=0x58) addr:0x0207ba74
 func_0207bacc kind:function(thumb,size=0x44) addr:0x0207bacc
@@ -7585,11 +7585,11 @@ sPixInstance kind:bss addr:0x020db8ec local
 sCurrent kind:bss addr:0x020db8f0 local
 data_020db8f4 kind:bss addr:0x020db8f4
 sReadBuffers kind:bss addr:0x020db8fc local
-data_020dd8fc kind:bss addr:0x020dd8fc
-data_020dd8fe kind:bss addr:0x020dd8fe
-data_020dd900 kind:bss addr:0x020dd900
-data_020dd902 kind:bss addr:0x020dd902
-data_020dd910 kind:bss addr:0x020dd910
+gPadPressed kind:bss addr:0x020dd8fc
+gPadRepeat kind:bss addr:0x020dd8fe
+gPadHeld kind:bss addr:0x020dd900
+sPad kind:bss addr:0x020dd902 local
+sTouch kind:bss addr:0x020dd910 local
 sRenderer kind:bss addr:0x020dd91c local
 data_020dd920 kind:bss addr:0x020dd920
 sSlope kind:bss addr:0x020dd924 local
