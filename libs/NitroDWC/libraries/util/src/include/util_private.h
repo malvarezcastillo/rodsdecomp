@@ -88,6 +88,10 @@ typedef struct UtilCanvas {
 
 typedef struct UtilMessage UtilMessage;
 
+// anime.c
+void func_ov062_0217f4f4(int type);
+void func_ov062_0217f5c4(void);
+
 // archive.c
 void func_ov062_02197cec(void);
 void func_ov062_02197e9c(void);
@@ -128,6 +132,13 @@ u8 func_ov062_02198a1c(int screen);
 BOOL func_ov062_02198a40(int type, int screen, int planes, int duration);
 BOOL func_ov062_02198c40(int duration);
 
+// focus.c
+void func_ov062_021800d0(void);
+void func_ov062_021800f0(void);
+void func_ov062_02180108(int type, int left, int right, int y);
+void func_ov062_021801c4(int left, int right, int top, int bottom);
+void func_ov062_021802b4(void);
+
 // font.c
 void func_ov062_02198cd0(void);
 void func_ov062_02198dd4(void);
@@ -163,6 +174,10 @@ void *func_ov062_021998c8(u32 size, int align);
 void *func_ov062_02199914(u32 size, int align);
 void func_ov062_02199938(void *pointer);
 void func_ov062_0219997c(void *memory);
+
+// icon.c
+void func_ov062_0218044c(int type);
+void func_ov062_02180504(void);
 
 // input.c
 void func_ov062_021999b8(void);

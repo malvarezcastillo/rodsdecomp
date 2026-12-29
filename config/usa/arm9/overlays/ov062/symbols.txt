@@ -674,7 +674,7 @@ func_ov062_0217f4c4 kind:function(thumb,size=0x14) addr:0x0217f4c4
 func_ov062_0217f4d8 kind:function(thumb,size=0x1c) addr:0x0217f4d8
 func_ov062_0217f4f4 kind:function(arm,size=0xd0) addr:0x0217f4f4
 func_ov062_0217f5c4 kind:function(arm,size=0x3c) addr:0x0217f5c4
-func_ov062_0217f600 kind:function(arm,size=0xcc) addr:0x0217f600
+func_ov062_0217f600 kind:function(arm,size=0xcc) addr:0x0217f600 local
 func_ov062_0217f6cc kind:function(arm,size=0xf8) addr:0x0217f6cc
 func_ov062_0217f7c4 kind:function(arm,size=0x30) addr:0x0217f7c4
 func_ov062_0217f7f4 kind:function(arm,size=0x14) addr:0x0217f7f4
@@ -713,7 +713,7 @@ func_ov062_021803f4 kind:function(arm,size=0x18) addr:0x021803f4
 func_ov062_0218040c kind:function(arm,size=0x40) addr:0x0218040c
 func_ov062_0218044c kind:function(arm,size=0xb8) addr:0x0218044c
 func_ov062_02180504 kind:function(arm,size=0x44) addr:0x02180504
-func_ov062_02180548 kind:function(arm,size=0xa8) addr:0x02180548
+func_ov062_02180548 kind:function(arm,size=0xa8) addr:0x02180548 local
 func_ov062_021805f0 kind:function(arm,size=0x364) addr:0x021805f0
 func_ov062_02180954 kind:function(arm,size=0x34) addr:0x02180954
 func_ov062_02180988 kind:function(arm,size=0x14) addr:0x02180988
@@ -2637,7 +2637,8 @@ data_ov062_021c8000 kind:data(any) addr:0x021c8000
 data_ov062_021c8400 kind:data(any) addr:0x021c8400
 data_ov062_021c8800 kind:data(any) addr:0x021c8800
 data_ov062_021c8c00 kind:data(any) addr:0x021c8c00
-data_ov062_021c9000 kind:data(any) addr:0x021c9000
+sPalettes kind:data(any) addr:0x021c9000 local
+data_ov062_021c9004 kind:data(any) addr:0x021c9004
 data_ov062_021c9008 kind:data(any) addr:0x021c9008
 data_ov062_021c900c kind:data(any) addr:0x021c900c
 data_ov062_021c900e kind:data(any) addr:0x021c900e
@@ -2648,8 +2649,9 @@ data_ov062_021c9048 kind:data(any) addr:0x021c9048
 data_ov062_021c9064 kind:data(any) addr:0x021c9064
 data_ov062_021c9066 kind:data(any) addr:0x021c9066
 data_ov062_021c9080 kind:data(any) addr:0x021c9080
-data_ov062_021c9088 kind:data(any) addr:0x021c9088
-data_ov062_021c9094 kind:data(any) addr:0x021c9094
+sMarkers kind:data(any) addr:0x021c9088 local
+sPosition kind:data(any) addr:0x021c9090 local
+sLinkIcons kind:data(any) addr:0x021c9094 local
 data_ov062_021c909c kind:data(any) addr:0x021c909c
 data_ov062_021c90a0 kind:data(any) addr:0x021c90a0
 data_ov062_021c90a4 kind:data(any) addr:0x021c90a4
@@ -3823,13 +3825,13 @@ data_ov062_021d14c0 kind:bss addr:0x021d14c0
 data_ov062_021d14e4 kind:bss addr:0x021d14e4
 data_ov062_021d14ec kind:bss addr:0x021d14ec
 data_ov062_021d1ce4 kind:bss addr:0x021d1ce4
-data_ov062_021d24e4 kind:bss addr:0x021d24e4
+sAnime kind:bss addr:0x021d24e4 local
 data_ov062_021d24e8 kind:bss addr:0x021d24e8
 data_ov062_021d24ec kind:bss addr:0x021d24ec
 data_ov062_021d24f0 kind:bss addr:0x021d24f0
-data_ov062_021d2530 kind:bss addr:0x021d2530
+sFocus kind:bss addr:0x021d2530 local
 data_ov062_021d2534 kind:bss addr:0x021d2534
-data_ov062_021d2538 kind:bss addr:0x021d2538
+sIcon kind:bss addr:0x021d2538 local
 data_ov062_021d253c kind:bss addr:0x021d253c
 data_ov062_021d2540 kind:bss addr:0x021d2540
 data_ov062_021d2544 kind:bss addr:0x021d2544

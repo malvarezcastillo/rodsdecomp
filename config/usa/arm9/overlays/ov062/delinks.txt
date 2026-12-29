@@ -190,6 +190,24 @@ libs/NitroDWC/libraries/bm/src/util_wifiidtool.c:
     .text       start:0x0217884c end:0x02178e84
     .rodata     start:0x021c67b4 end:0x021c67cc
 
+libs/NitroDWC/libraries/util/src/anime.c:
+    complete
+    .text       start:0x0217f4f4 end:0x0217f6cc
+    .rodata     start:0x021c9000 end:0x021c9004
+    .bss        start:0x021d24e4 end:0x021d24e8
+
+libs/NitroDWC/libraries/util/src/focus.c:
+    complete
+    .text       start:0x021800d0 end:0x021802f4
+    .rodata     start:0x021c9088 end:0x021c9090
+    .bss        start:0x021d2530 end:0x021d2534
+
+libs/NitroDWC/libraries/util/src/icon.c:
+    complete
+    .text       start:0x0218044c end:0x021805f0
+    .rodata     start:0x021c9090 end:0x021c909c
+    .bss        start:0x021d2538 end:0x021d253c
+
 libs/NitroDWC/libraries/util/src/message.c:
     complete
     .text       start:0x02183fa8 end:0x021840c0
