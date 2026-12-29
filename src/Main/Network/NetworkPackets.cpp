@@ -41,48 +41,48 @@ u16 Network::func_020a1738(u32 offset) {
     return ReadWord(offset, 1, 14);
 }
 
-bool Network::func_020a1770(u16 sender, u16 a, u16 b, u16 c) {
+bool Network::SendFloorVote(u16 sender, u16 lastFloorOption, u16 vote, u16 ready) {
     bool result = false;
     if (func_0207cef4() == 1) {
         return false;
     }
     if (GetFreeWords() >= 4) {
         WriteWord(0, MakeHeader(sender, 2));
-        WriteWord(1, a);
-        WriteWord(2, b);
-        WriteWord(3, c);
+        WriteWord(1, lastFloorOption);
+        WriteWord(2, vote);
+        WriteWord(3, ready);
         CommitPacket(4);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a17d4(u32 offset) {
+u16 Network::ReadFloorVote(u32 offset) {
     return ReadWord(offset, 2, 2);
 }
 
-u16 Network::func_020a180c(u32 offset) {
+u16 Network::ReadFloorReady(u32 offset) {
     return ReadWord(offset, 2, 3);
 }
 
-bool Network::func_020a1844(u16 sender, VecFx32 position, u16 arg) {
+bool Network::SendExchangeToken(u16 sender, DWCFriendData token, u16 ready) {
     bool result = false;
     if (func_0207cef4() == 1) {
         return false;
     }
     if (GetFreeWords() >= 8) {
         WriteWord(0, MakeHeader(sender, 11));
-        WriteBytes(1, &position, sizeof(position));
-        WriteWord(7, arg);
+        WriteBytes(1, &token, sizeof(token));
+        WriteWord(7, ready);
         CommitPacket(8);
         result = true;
     }
     return result;
 }
 
-// The caller must check the packet type before reading the vector.
-VecFx32 Network::func_020a18ac(u32 offset) {
-    VecFx32 result;
+// The caller must check the packet type before reading the token.
+DWCFriendData Network::ReadExchangeToken(u32 offset) {
+    DWCFriendData result;
     u16 *data = mData;
 
     if (mPerPeer) {
@@ -94,7 +94,7 @@ VecFx32 Network::func_020a18ac(u32 offset) {
     return result;
 }
 
-u16 Network::func_020a18fc(u32 offset) {
+u16 Network::ReadExchangeReady(u32 offset) {
     return ReadWord(offset, 11, 7);
 }
 

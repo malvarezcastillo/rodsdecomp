@@ -187,13 +187,13 @@ public:
     u16 func_020a1700(u32 offset);
     u16 func_020a1738(u32 offset);
 
-    bool func_020a1770(u16 sender, u16 a, u16 b, u16 c);
-    u16 func_020a17d4(u32 offset);
-    u16 func_020a180c(u32 offset);
+    bool SendFloorVote(u16 sender, u16 lastFloorOption, u16 vote, u16 ready);
+    u16 ReadFloorVote(u32 offset);
+    u16 ReadFloorReady(u32 offset);
 
-    bool func_020a1844(u16 sender, VecFx32 position, u16 arg);
-    VecFx32 func_020a18ac(u32 offset);
-    u16 func_020a18fc(u32 offset);
+    bool SendExchangeToken(u16 sender, DWCFriendData token, u16 ready);
+    DWCFriendData ReadExchangeToken(u32 offset);
+    u16 ReadExchangeReady(u32 offset);
 
     bool func_020a1934(u32 index, u16 id, u16 level);
 
