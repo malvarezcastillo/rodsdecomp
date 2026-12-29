@@ -121,19 +121,21 @@ u32 cNtrBgVrmMngr::GetScreenOffset(u32 base) const {
 }
 
 bool cNtrBgVrmMngr::ReserveScreen(cNtrBgScrVrmBlk *block, u32 offset) {
-    u32 width    = block->mWidth;
-    u32 startRow = block->mFirstRow;
-    u32 endRow   = block->mEndRow;
+    u16 width    = block->mWidth;
     u32 rowBytes = width * block->mUnitSize;
+    u32 size;
+    u16 startRow = block->mFirstRow;
+    u16 endRow   = block->mEndRow;
     u32 first    = startRow * rowBytes;
     u32 base     = offset + mStart;
-    u32 size;
     if (block->mType != 0 || width != 64) {
         size = rowBytes * (endRow - startRow);
     } else {
-        size = (rowBytes * (block->mHeight + (endRow - startRow))) >> 1;
+        size = endRow - startRow;
+        size += block->mHeight;
+        size = (rowBytes * size) >> 1;
     }
-    return this->func_0203fcfc(block, base + first, size);
+    return this->func_0203fcfc(block, first + base, size);
 }
 
 bool cNtrBgVrmMngr::vfunc_10() const {
