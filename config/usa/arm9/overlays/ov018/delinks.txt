@@ -5,6 +5,7 @@
     .bss        start:0x02153cc0 end:0x02153cc0 kind:bss align:32
 
 src/018_MainShortcut/cMainShortcut.cpp:
+    complete
     .text       start:0x021510c0 end:0x021539c0
     .rodata     start:0x021539c0 end:0x02153a04
     .data       start:0x02153a20 end:0x02153cc0

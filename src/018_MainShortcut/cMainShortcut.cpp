@@ -15,13 +15,23 @@
 extern u16 data_020c515c[];
 extern u16 data_020c4ce8[];
 
+static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
+
+static char sBackground2[] = "sis1519_sck2_bg1";
+static char sBackground1[] = "sis1518_sck1_bg1";
+static char sBackground3[] = "sis151a_sck3_bg1";
+
 static const MenuRect sButtons[] = {
     {224, 176, 255, 192}, {6, 100, 53, 123},    {202, 100, 249, 123}, {88, 96, 111, 119},   {112, 96, 135, 119},
     {136, 96, 159, 119},  {160, 96, 183, 119},  {28, 140, 51, 163},   {52, 140, 75, 163},   {76, 140, 99, 163},
     {100, 140, 123, 163}, {148, 140, 171, 163}, {172, 140, 195, 163}, {196, 140, 219, 163}, {220, 140, 243, 163},
 };
 
-static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
+static const char *sBackgrounds[] = {
+    sBackground1,
+    sBackground2,
+    sBackground3,
+};
 
 class cMainShortcut : public cFieldMenuMode {
 public:
@@ -153,12 +163,6 @@ void cMainShortcut::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
     mRedraw = true;
 }
-
-static const char *sBackgrounds[] = {
-    "sis1518_sck1_bg1",
-    "sis1519_sck2_bg1",
-    "sis151a_sck3_bg1",
-};
 
 void cMainShortcut::vfunc_10() {
     MenuManager *menu = MenuManager::GetInstance();
@@ -384,11 +388,15 @@ void cMainShortcut::DrawNotice() {
     }
 }
 
+// Level 3 keeps the byte conversion before the second button state lookup.
+#pragma push
+#pragma optimization_level 3
 void cMainShortcut::DrawButtons() {
     s32 back = MenuManager::GetInstance()->GetButtonState(0);
     DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 2, (u8) back, 0);
+    u8 seq;
     {
-        u8 seq     = MenuManager::GetInstance()->GetButtonState(1) ? 8 : 7;
+        seq        = MenuManager::GetInstance()->GetButtonState(1) ? 8 : 7;
         s32 y      = MenuManager::GetInstance()->GetButtonState(1);
         u8 palette = mObjPalette.mFirstPalette;
         u16 tile   = mObjChars.mTileOffset;
@@ -397,7 +405,7 @@ void cMainShortcut::DrawButtons() {
                                                            0);
     }
     {
-        u8 seq     = MenuManager::GetInstance()->GetButtonState(2) ? 8 : 7;
+        seq        = MenuManager::GetInstance()->GetButtonState(2) ? 8 : 7;
         s32 y      = MenuManager::GetInstance()->GetButtonState(2);
         u8 palette = mObjPalette.mFirstPalette;
         u16 tile   = mObjChars.mTileOffset;
@@ -406,7 +414,7 @@ void cMainShortcut::DrawButtons() {
                                                            0);
     }
     this->DrawCursor();
-    s32 x, y;
+    u32 x, y;
     for (s32 row = 0; row < 3; ++row) {
         if (row == 0) {
             x = 84;
@@ -421,25 +429,24 @@ void cMainShortcut::DrawButtons() {
         ShortcutManager *shortcuts = ShortcutManager::GetInstance();
         u8 page                    = (row + shortcuts->GetCurrentPage()) % 3;
         for (s32 slot = 0; slot < 4; ++slot) {
-            s32 offset = slot * 24;
             if (shortcuts->GetType(page, slot) == 3) {
                 continue;
             }
-            DrawMainCell(&mIcons[row][slot].mCells, &mIcons[row][slot].mAnimations, x + offset, y, mIcons[row][slot].mChars,
+            DrawMainCell(&mIcons[row][slot].mCells, &mIcons[row][slot].mAnimations, x + slot * 24, y, mIcons[row][slot].mChars,
                          mIcons[row][slot].mPalette, 1, 0, 0);
             if (shortcuts->GetType(page, slot) == 1) {
-                s32 count = shortcuts->GetCount(page, slot);
-                s32 tens  = count / 10;
-                if (tens > 0) {
-                    DrawMainCell(&mDigitCells, &mDigitAnimations, x + 17 + offset, y + 22, mDigitChars, mDigitPalette, 0, tens,
-                                 0);
+                u8 count = shortcuts->GetCount(page, slot);
+                if (count / 10 > 0) {
+                    DrawMainCell(&mDigitCells, &mDigitAnimations, x + 17 + slot * 24, y + 22, mDigitChars, mDigitPalette, 0,
+                                 count / 10, 0);
                 }
-                DrawMainCell(&mDigitCells, &mDigitAnimations, x + 24 + offset, y + 22, mDigitChars, mDigitPalette, 0,
+                DrawMainCell(&mDigitCells, &mDigitAnimations, x + 24 + slot * 24, y + 22, mDigitChars, mDigitPalette, 0,
                              count % 10, 0);
             }
         }
     }
 }
+#pragma pop
 
 void cMainShortcut::DrawCursor() {
     u8 x = 0, y = 192;
