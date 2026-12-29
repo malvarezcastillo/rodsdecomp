@@ -115,7 +115,8 @@ namespace MultiMenu {
                             data_020ddb30->mOptions &= ~(1 << i);
                         }
                         if (T::MULTIPLAYER_LOBBY) {
-                            characters->GetCharacter(i)->SetAppearance(other);
+                            cCharacter *character = characters->GetCharacter(i);
+                            character->SetAppearance(other);
                         }
                         menu.mReceived |= 1 << i;
                     }
