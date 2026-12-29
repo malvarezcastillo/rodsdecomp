@@ -256,6 +256,7 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
             return;
     }
 
+    // Fake match: with a constant or an integer as the limit, the compiler removes the loop.
     QuestPages pages = QUEST_PAGE_COUNT;
     for (s32 page = 0; page < pages; page++) {
         cQuestInfo::GetInstance()->Load(page, (s16) list);

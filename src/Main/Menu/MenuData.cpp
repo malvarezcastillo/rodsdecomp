@@ -458,8 +458,6 @@ void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, St
     *modifiers = bonuses;
 }
 
-// Not matching yet: after GetEquippedRefine, the original stores the result before it loads the next item type, the
-// compiler after. It matches when Inventory::GetEquippedRefine returns u8 and `refine` is u8.
 void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *modifiers) {
     Refinements refineBonus = sRefinements;
     const cUnit *unit       = (const cUnit *) save->mUnits[0];
@@ -491,11 +489,11 @@ void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *
         type = ITEM_TYPE_COUNT;
         id   = 0;
         inventory->GetEquippedItem(0, (EquipSlot) slot, &type, &id);
-        s32 refine = inventory->GetEquippedRefine(0, slot);
+        u8 refine = inventory->GetEquippedRefine(0, slot);
         if (type >= ITEM_KNIFE && type <= ITEM_ARROW) {
-            cItemBase *item = cItemDatabase::GetInstance()->GetItem(type, id);
-            s32 attack      = item->GetAttack();
-            s32 level       = item->vfunc_54();
+            cWeaponItem *weapon = static_cast<cWeaponItem *>(cItemDatabase::GetInstance()->GetItem(type, id));
+            s32 attack          = weapon->GetAttack();
+            s32 level           = weapon->vfunc_54();
             if (dual) {
                 if (slot == SLOT_RIGHT_HAND) {
                     attack = attack * rightRate / 100;

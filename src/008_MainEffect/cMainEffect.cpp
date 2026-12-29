@@ -495,6 +495,7 @@ void cMainEffect::DrawDamageNumbers() {
                 }
                 if ((character->mDamageNumbers[j].mType == 4 || character->mDamageNumbers[j].mType == 5) &&
                     character->mDamageNumbers[j].mEffectId == 0xff) {
+                    // Fake match: with the constant 25, the compiler does not keep the ID on the stack during the loop.
                     DamageEffectId effect = DAMAGE_EFFECT_CRITICAL;
                     EffectParams params;
                     params.Init();
@@ -1888,6 +1889,7 @@ void cMainEffect::SetSmithyMes() {
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
         if (slot == SLOT_HELMET) {
+            // Fake match: with the constant 2, the compiler compares the slot before it gets the character.
             CharacterPart part = PART_HELMET;
             character->LoadParts(0xffff, part);
         }

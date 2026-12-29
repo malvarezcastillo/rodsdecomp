@@ -195,7 +195,7 @@ public:
     Equipment *GetEquippedData(s32 unit, s32 slot);
     bool AddCard(s32 id, s32 quantity, bool notify);
     bool GetEquippedItem(s32 unit, EquipSlot slot, ItemType *type, s32 *id);
-    s32 GetEquippedRefine(s32 unit, s32 slot);
+    u8 GetEquippedRefine(s32 unit, s32 slot);
     bool HasEmptyEquippedSlot(s32 unit, s32 slot);
     s32 GetEquippedCard(s32 unit, s32 slot, s32 index);
     s32 CountEquippedCards(s32 unit, s32 slot);

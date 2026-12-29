@@ -1736,7 +1736,7 @@ bool Inventory::GetEquippedItem(s32 unit, EquipSlot slot, ItemType *type, s32 *i
     return false;
 }
 
-s32 Inventory::GetEquippedRefine(s32 unit, s32 slot) {
+u8 Inventory::GetEquippedRefine(s32 unit, s32 slot) {
     Equipment *equipment = &mEquipment[unit].mItems[slot];
     if (InRange(equipment->mType, ITEM_KNIFE, ITEM_ACCESSORY)) {
         return equipment->mRefine;

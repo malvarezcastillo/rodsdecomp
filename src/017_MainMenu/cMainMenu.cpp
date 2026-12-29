@@ -598,6 +598,7 @@ void cMainMenu::DrawText() {
 }
 
 void cMainMenu::DrawButtons() {
+    // Fake match: with a plain variable for the priority, the compiler uses r5 instead of r7.
     MenuPanelState panel;
     panel.offset   = this->GetPanelOffset();
     panel.priority = 3;
