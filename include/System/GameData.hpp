@@ -38,11 +38,15 @@ struct GameData {
     /* F6 */ u8 mMemo[16][28][8];
     /* EF6 */ u8 mUnk_EF6[0xB0E];
     /* 1A04 */ bool mUnk_1A04;
-    /* 1A05 */ u8 mUnk_1A05[0x26B];
+    /* 1A05 */ u8 mUnk_1A05[0x8C];
+    /* 1A91 */ char mQuickMessages[12][36];
+    /* 1C41 */ u8 mUnk_1C41[0x2F];
     /* 1C70 */ u8 mUnk_1C70;
     /* 1C71 */ u8 mUnk_1C71[0x37];
     /* 1CA8 */ cVecFx32 mCameraTarget;
-    /* 1CB8 ... */
+    /* 1CB8 */ u8 mUnk_1CB8[0x4D];
+    /* 1D05 */ u8 mMessageButtons[4];
+    /* 1D09 ... */
 
     bool IsOptionEnabled(s32 mask) const {
         return (mOptions & mask) != 0;

@@ -48,10 +48,7 @@ namespace MultiMenu {
         }
     }
 
-    template <class T> inline void FreeMainGraphics(T &menu) {
-        if (!menu.mObjChars.IsAllocated()) {
-            return;
-        }
+    template <class T> inline void ReleaseMainResources(T &menu) {
         menu.ClearText();
         MI_CpuCopyFast(menu.mText, menu.mTextChars.GetAddress(), sizeof(menu.mText));
         menu.mMessageBuffer.Free();
@@ -69,7 +66,13 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->FreeScreen(&menu.mBg1);
         MenuManager::GetInstance()->GetMainBg()->FreeScreen(&menu.mBg2);
         MenuManager::GetInstance()->GetMainBg()->FreeScreen(&menu.mBg3);
-        GX_SetVisiblePlane(GX_PLANEMASK_NONE);
+    }
+
+    template <class T> inline void FreeMainGraphics(T &menu) {
+        if (menu.mObjChars.IsAllocated()) {
+            ReleaseMainResources(menu);
+            GX_SetVisiblePlane(GX_PLANEMASK_NONE);
+        }
     }
 
 } // namespace MultiMenu

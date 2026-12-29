@@ -29,12 +29,18 @@ public:
     /* 0EBA */ u8 mUnk_EBA[0x14];
     /* 0ECE */ u8 mUnk_ECE;
     /* 0ECF */ bool mUnk_ECF;
-    /* 0ED0 */ u8 mUnk_ED0[8];
+    /* 0ED0 */ u8 mEditMessage;
+    /* 0ED1 */ u8 mUnk_ED1[7];
     /* 0ED8 */ bool mUnk_ED8;
     /* 0ED9 */ u8 mUnk_ED9[0x139];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
-    /* 1014 */ u8 mUnk_1014[0x24];
+    /* 1014 */ u8 mUnk_1014[0xC];
+    /* 1020 */ s32 mPreviousSubMenuId;
+    /* 1024 */ s32 mPreviousMainMenuId;
+    /* 1028 */ s32 mPreviousMode;
+    /* 102C */ s32 mMode;
+    /* 1030 */ u8 mUnk_1030[8];
     /* 1038 */ cFieldMenuMode *mSubMenu;
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */
