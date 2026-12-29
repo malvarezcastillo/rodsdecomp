@@ -1364,6 +1364,10 @@ src/Main/Character/CharacterStats.cpp:
     complete
     .text       start:0x02094eec end:0x02096020
 
+src/Main/Network/NetworkPackets.cpp:
+    complete
+    .text       start:0x020a1658 end:0x020a2b80
+
 src/Main/System/cOverlayManager.cpp:
     complete
     .text       start:0x020a2b80 end:0x020a2cd4

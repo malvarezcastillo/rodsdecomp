@@ -1,9 +1,120 @@
 #pragma once
 
+#include "System/Nitro.hpp"
+
+struct CharacterAppearance;
+struct UnitStats;
+struct Equipment;
+
 class Network {
 public:
+    /* 000 */ bool mPerPeer;
+    /* 002 */ u16 mLocalId;
+    /* 004 */ u32 mUnk_04;
+    /* 008 */ u16 *mData;
+    /* 00C */ u32 mUnk_0C;
+    /* 010 */ u16 *mLocalData;
+    /* 014 */ u16 mUnk_14[3];
+    /* 01C */ u32 mUnk_1C;
+    /* 020 */ u16 mQueue[256];
+    /* 220 */ u32 mRead;
+    /* 224 */ u32 mWrite;
+    /* 228 */ u32 mPacketCount;
+    /* 22C */ u8 mUnk_22C;
+    /* 22D */ u8 mUnk_22D;
+    /* 22E */ u8 mUnk_22E;
+    /* 230 */ u16 mUnk_230[3];
+    /* 238 */ u32 mUnk_238;
+    /* 23C */ u32 mPeer;
+    /* 240 */ u8 mUnk_240[0x80];
+    /* 2C0 */
+
     static Network *GetInstance();
     void func_0207c958();
+    u32 GetFreeWords();
+    void WriteWord(u32 index, u16 value);
+    void WriteBytes(u32 index, const void *data, u32 size);
+    void WriteString(u32 index, const char *text, u32 size);
+    void CommitPacket(u32 words);
+    u16 *GetPeerBuffer(u16 id);
+    u8 func_0207cef4();
+    u16 MakeHeader(u16 sender, u16 type);
+    u16 GetPacketType(u16 header);
+    inline u16 ReadWord(u32 offset, u16 packet, u32 field);
+
+    bool func_020a1658(u16 sender, const char *text, u16 a, u16 b);
+    bool func_020a16b0(u32 offset, char *text);
+    u16 func_020a1700(u32 offset);
+    u16 func_020a1738(u32 offset);
+
+    bool func_020a1770(u16 sender, u16 a, u16 b, u16 c);
+    u16 func_020a17d4(u32 offset);
+    u16 func_020a180c(u32 offset);
+
+    bool func_020a1844(u16 sender, VecFx32 position, u16 arg);
+    VecFx32 func_020a18ac(u32 offset);
+    u16 func_020a18fc(u32 offset);
+
+    bool func_020a1934(u32 index, u16 id, u16 level);
+
+    bool func_020a1974(u16 sender, u16 count, u16 arg);
+    u16 func_020a19cc(u32 offset);
+    bool func_020a1a04(u32 offset, u32 index, s32 *id, u8 *level);
+    u16 func_020a1a90(u32 offset);
+
+    bool func_020a1ac8(u16 sender, u16 a);
+    u16 func_020a1b08(u32 offset);
+
+    bool func_020a1b40(u16 sender, u16 a, u16 b, u16 c);
+    u16 func_020a1b98(u32 offset);
+    u16 func_020a1bd0(u32 offset);
+    u16 func_020a1c08(u32 offset);
+
+    bool func_020a1c40(u16 sender, u16 a, u16 b);
+    u16 func_020a1c8c(u32 offset);
+    u16 func_020a1cc4(u32 offset);
+
+    bool func_020a1cfc(u16 sender, u16 a);
+    u16 func_020a1d48(u32 offset);
+
+    bool SendAppearance(u16 sender, CharacterAppearance appearance, s32 arg, bool flag, const char *text, u16 value);
+    bool ReadAppearance(u32 offset, u16 id, CharacterAppearance *appearance);
+    bool func_020a1ea4(u32 offset);
+    bool func_020a1ee4(u32 offset, char *text);
+    u16 func_020a1f34(u32 offset);
+
+    bool SendStats(u16 sender, UnitStats stats, u16 value);
+    bool ReadStats(u32 offset, UnitStats *stats);
+    u16 func_020a2158(u32 offset);
+
+    bool SendAbilities(u16 sender, const s32 *ids, const u8 *levels, u16 count, u16 arg);
+    u16 GetAbilityCount(u32 offset);
+    bool ReadAbility(u32 offset, u16 index, s32 *id, u8 *level);
+    u16 func_020a22d0(u32 offset);
+
+    bool SendEquipmentFirstHalf(u16 sender, const Equipment *items, u16 arg);
+    Equipment ReadEquipmentFirstHalf(u32 offset, s32 index);
+    u16 func_020a2430(u32 offset);
+
+    bool SendEquipmentSecondHalf(u16 sender, const Equipment *items, u16 arg);
+    Equipment ReadEquipmentSecondHalf(u32 offset, s32 index);
+    u16 func_020a2594(u32 offset);
+
+    bool func_020a25cc(u16 sender, s8 value0, s8 value1, s8 value2, s8 value3, s8 value4, s8 value5, const s8 *first,
+                       const u8 *second, const u32 *values, u16 arg);
+    bool func_020a2774(u32 offset, s8 *value0, s8 *value1, s8 *value2, s8 *value3, s8 *value4, s8 *value5);
+    s8 func_020a2854(u32 offset, u32 index);
+    u8 func_020a28a8(u32 offset, u32 index);
+    u32 func_020a2900(u32 offset, u32 index);
+    u16 func_020a2948(u32 offset);
+
+    bool func_020a2980(u16 sender, const s16 *values, u16 arg);
+    s16 func_020a29fc(u32 offset, u32 row, u32 column);
+    u16 func_020a2a48(u32 offset);
+
+    bool func_020a2a80(u16 sender, const s16 *values, u16 arg);
+    s16 func_020a2afc(u32 offset, u32 row, u32 column);
+    u16 func_020a2b48(u32 offset);
 };
 
 class Multiplayer {
