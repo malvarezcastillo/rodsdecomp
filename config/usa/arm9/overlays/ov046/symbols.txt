@@ -1,93 +1,76 @@
 _ZN9TextInput14cMainTextInputC1Ev kind:function(arm,size=0xfc) addr:0x021510c0
 _ZN9TextInput14cMainTextInputD1Ev kind:function(arm,size=0xc8) addr:0x021511bc
 _ZN9TextInput14cMainTextInputD0Ev kind:function(arm,size=0xd0) addr:0x02151284
-func_ov046_02151354 kind:function(arm,size=0x158) addr:0x02151354
-func_ov046_021514ac kind:function(arm,size=0xf0) addr:0x021514ac
-func_ov046_0215159c kind:function(arm,size=0xc0) addr:0x0215159c
-func_ov046_0215165c kind:function(arm,size=0x454) addr:0x0215165c
-func_ov046_02151ab0 kind:function(arm,size=0xec) addr:0x02151ab0
-func_ov046_02151b9c kind:function(arm,size=0x398) addr:0x02151b9c
-func_ov046_02151f34 kind:function(arm,size=0x68) addr:0x02151f34
-func_ov046_02151f9c kind:function(arm,size=0x198) addr:0x02151f9c
-func_ov046_02152134 kind:function(arm,size=0x12c) addr:0x02152134
-func_ov046_02152260 kind:function(arm,size=0x50) addr:0x02152260
-func_ov046_021522b0 kind:function(arm,size=0x60) addr:0x021522b0
-func_ov046_02152310 kind:function(arm,size=0x130) addr:0x02152310
-func_ov046_02152440 kind:function(arm,size=0x18) addr:0x02152440
-func_ov046_02152458 kind:function(arm,size=0x6c) addr:0x02152458
-func_ov046_021524c4 kind:function(arm,size=0xa4) addr:0x021524c4
-func_ov046_02152568 kind:function(arm,size=0x8c) addr:0x02152568
-func_ov046_021525f4 kind:function(arm,size=0x90) addr:0x021525f4
-func_ov046_02152684 kind:function(arm,size=0x54) addr:0x02152684
-func_ov046_021526d8 kind:function(arm,size=0x74) addr:0x021526d8
-func_ov046_0215274c kind:function(arm,size=0xd0) addr:0x0215274c
-func_ov046_0215281c kind:function(arm,size=0xfc) addr:0x0215281c
-func_ov046_02152918 kind:function(arm,size=0xe4) addr:0x02152918
-func_ov046_021529fc kind:function(arm,size=0xa4) addr:0x021529fc
-func_ov046_02152aa0 kind:function(arm,size=0xf0) addr:0x02152aa0
-func_ov046_02152b90 kind:function(arm,size=0x4c) addr:0x02152b90
-func_ov046_02152bdc kind:function(arm,size=0x14) addr:0x02152bdc
-func_ov046_02152bf0 kind:function(arm,size=0x20) addr:0x02152bf0
-func_ov046_02152c10 kind:function(arm,size=0x13c) addr:0x02152c10
-func_ov046_02152d4c kind:function(arm,size=0x140) addr:0x02152d4c
-func_ov046_02152e8c kind:function(arm,size=0x170) addr:0x02152e8c
-func_ov046_02152ffc kind:function(arm,size=0x5c) addr:0x02152ffc
-func_ov046_02153058 kind:function(arm,size=0x1024) addr:0x02153058
-func_ov046_0215407c kind:function(arm,size=0x70) addr:0x0215407c
-func_ov046_021540ec kind:function(arm,size=0x2dc) addr:0x021540ec
-func_ov046_021543c8 kind:function(arm,size=0x30) addr:0x021543c8
-func_ov046_021543f8 kind:function(arm,size=0x4c) addr:0x021543f8
-func_ov046_02154444 kind:function(arm,size=0x14c) addr:0x02154444
-func_ov046_02154590 kind:function(arm,size=0xec) addr:0x02154590
-func_ov046_0215467c kind:function(arm,size=0xb8) addr:0x0215467c
-func_ov046_02154734 kind:function(arm,size=0xb8) addr:0x02154734
-func_ov046_021547ec kind:function(arm,size=0xb8) addr:0x021547ec
-func_ov046_021548a4 kind:function(arm,size=0x570) addr:0x021548a4
-func_ov046_02154e14 kind:function(arm,size=0x734) addr:0x02154e14
-func_ov046_02155548 kind:function(arm,size=0x24) addr:0x02155548
-func_ov046_0215556c kind:function(arm,size=0x10) addr:0x0215556c
-data_ov046_0215557c kind:data(any) addr:0x0215557c
-data_ov046_0215557d kind:data(any) addr:0x0215557d
-data_ov046_0215557e kind:data(any) addr:0x0215557e
-data_ov046_0215557f kind:data(any) addr:0x0215557f
+_ZN9TextInput14cMainTextInput8vfunc_08Ev kind:function(arm,size=0x158) addr:0x02151354
+_ZN9TextInput14cMainTextInput12InitGraphicsEv kind:function(arm,size=0xf0) addr:0x021514ac
+_ZN9TextInput14cMainTextInput8vfunc_0CEv kind:function(arm,size=0xc0) addr:0x0215159c
+_ZN9TextInput14cMainTextInput8vfunc_10Ev kind:function(arm,size=0x454) addr:0x0215165c
+_ZN9TextInput14cMainTextInput8vfunc_2CEi kind:function(arm,size=0xec) addr:0x02151ab0
+_ZN9TextInput14cMainTextInput8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x398) addr:0x02151b9c
+_ZN9TextInput14cMainTextInput8vfunc_30Ev kind:function(arm,size=0x68) addr:0x02151f34
+_ZN9TextInput14cMainTextInput8DrawTextEv kind:function(arm,size=0x198) addr:0x02151f9c
+_ZN9TextInput14cMainTextInput11DrawButtonsEv kind:function(arm,size=0x12c) addr:0x02152134
+_ZN9TextInput14cMainTextInput8vfunc_20Ei kind:function(arm,size=0x50) addr:0x02152260
+_ZN9TextInput14cMainTextInput8vfunc_1CEv kind:function(arm,size=0x60) addr:0x021522b0
+_ZN9TextInput14cMainTextInput8vfunc_18Ev kind:function(arm,size=0x130) addr:0x02152310
+_ZN9TextInput14cMainTextInput9ClearTextEv kind:function(arm,size=0x18) addr:0x02152440
+_ZN9TextInput14cMainTextInput8vfunc_60EP9MenuTouchh kind:function(arm,size=0x6c) addr:0x02152458
+_ZN9TextInput14cMainTextInput11CheckButtonEP9MenuTouchhPh kind:function(arm,size=0xa4) addr:0x021524c4
+_ZN9TextInput14cMainTextInput8vfunc_64EP9MenuTouchh kind:function(arm,size=0x8c) addr:0x02152568
+_ZN9TextInput14cMainTextInput11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x90) addr:0x021525f4
+_ZN9TextInput14cMainTextInput8vfunc_58Ev kind:function(arm,size=0x54) addr:0x02152684
+_ZN9TextInput14cMainTextInput7SetPageENS0_4PageE kind:function(arm,size=0x74) addr:0x021526d8
+_Z9DrawLabeliPvP8cMessagettih kind:function(arm,size=0xd0) addr:0x0215274c local
+_Z8DrawKeysPKcPvP8cMessagett kind:function(arm,size=0xfc) addr:0x0215281c local
+_Z9DrawInputPKcPvP8cMessagettb kind:function(arm,size=0xe4) addr:0x02152918 local
+_Z11ReplaceKanaPcPKcS1_ kind:function(arm,size=0xa4) addr:0x021529fc local
+_ZN9TextInput12TextKeyboardC1EPchPKc kind:function(arm,size=0xf0) addr:0x02152aa0
+_ZN9TextInput12TextKeyboardD1Ev kind:function(arm,size=0x4c) addr:0x02152b90
+_ZN9TextInput12TextKeyboard5StartEhPKc kind:function(arm,size=0x14) addr:0x02152bdc
+_ZN9TextInput12TextKeyboard5StartEPKc kind:function(arm,size=0x20) addr:0x02152bf0
+_ZN9TextInput12TextKeyboard5ResetEv kind:function(arm,size=0x13c) addr:0x02152c10
+_ZN9TextInput12TextKeyboard7SetTextEPKc kind:function(arm,size=0x140) addr:0x02152d4c
+_ZN9TextInput12TextKeyboard4LoadEv kind:function(arm,size=0x170) addr:0x02152e8c
+_ZN9TextInput12TextKeyboard6UpdateEi kind:function(arm,size=0x5c) addr:0x02152ffc
+_ZN9TextInput12TextKeyboard11HandleTouchEv kind:function(arm,size=0x1024) addr:0x02153058
+_ZN9TextInput12TextKeyboard7HasTextEv kind:function(arm,size=0x70) addr:0x0215407c
+_ZN9TextInput12TextKeyboard6InsertEt kind:function(arm,size=0x2dc) addr:0x021540ec
+_ZN9TextInput12TextKeyboard8MoveLeftEv kind:function(arm,size=0x30) addr:0x021543c8
+_ZN9TextInput12TextKeyboard9MoveRightEv kind:function(arm,size=0x4c) addr:0x021543f8
+_ZN9TextInput12TextKeyboard9BackspaceEv kind:function(arm,size=0x14c) addr:0x02154444
+_ZN9TextInput12TextKeyboard6DeleteEv kind:function(arm,size=0xec) addr:0x02154590
+_ZN9TextInput12TextKeyboard11ToggleSmallEv kind:function(arm,size=0xb8) addr:0x0215467c
+_ZN9TextInput12TextKeyboard13ToggleVoicingEv kind:function(arm,size=0xb8) addr:0x02154734
+_ZN9TextInput12TextKeyboard17ToggleSemiVoicingEv kind:function(arm,size=0xb8) addr:0x021547ec
+_ZN9TextInput12TextKeyboard8DrawTextEPv kind:function(arm,size=0x570) addr:0x021548a4
+_ZN9TextInput12TextKeyboard11DrawObjectsEv kind:function(arm,size=0x734) addr:0x02154e14
+_ZN9TextInput12TextKeyboard6AcceptEv kind:function(arm,size=0x24) addr:0x02155548
+_ZN9TextInput12TextKeyboard6UnloadEv kind:function(arm,size=0x10) addr:0x0215556c
+_ZN9TextInput8sButtonsE kind:data(any) addr:0x0215557c local
 _ZTIN9TextInput14cMainTextInputE kind:data(any) addr:0x021555a0
 _ZTSN9TextInput14cMainTextInputE kind:data(any) addr:0x021555ac
 _ZTVN9TextInput14cMainTextInputE kind:data(any) addr:0x021555cc
-data_ov046_02155644 kind:data(any) addr:0x02155644
-data_ov046_02155646 kind:data(any) addr:0x02155646
-data_ov046_0215566b kind:data(any) addr:0x0215566b
-data_ov046_02155690 kind:data(any) addr:0x02155690
-data_ov046_021556b5 kind:data(any) addr:0x021556b5
-data_ov046_021556da kind:data(any) addr:0x021556da
-data_ov046_02155700 kind:data(any) addr:0x02155700
-data_ov046_02155726 kind:data(any) addr:0x02155726
-data_ov046_0215574d kind:data(any) addr:0x0215574d
-data_ov046_02155774 kind:data(any) addr:0x02155774
-data_ov046_0215577e kind:data(any) addr:0x0215577e
-data_ov046_02155790 kind:data(any) addr:0x02155790
-data_ov046_021557a0 kind:data(any) addr:0x021557a0
-data_ov046_021557b0 kind:data(any) addr:0x021557b0
-data_ov046_021557c0 kind:data(any) addr:0x021557c0
-data_ov046_021557d0 kind:data(any) addr:0x021557d0
-data_ov046_021557e0 kind:data(any) addr:0x021557e0
-data_ov046_021557ff kind:data(any) addr:0x021557ff
-data_ov046_0215581e kind:data(any) addr:0x0215581e
-data_ov046_0215583d kind:data(any) addr:0x0215583d
-data_ov046_0215585c kind:data(any) addr:0x0215585c
-data_ov046_0215588f kind:data(any) addr:0x0215588f
-data_ov046_021558c2 kind:data(any) addr:0x021558c2
-data_ov046_021558f5 kind:data(any) addr:0x021558f5
-data_ov046_02155935 kind:data(any) addr:0x02155935
-data_ov046_02155975 kind:data(any) addr:0x02155975
-data_ov046_021559b5 kind:data(any) addr:0x021559b5
-data_ov046_021559f8 kind:data(any) addr:0x021559f8
-data_ov046_02155a40 kind:data(any) addr:0x02155a40
-data_ov046_02155ad7 kind:data(any) addr:0x02155ad7
-data_ov046_02155b6e kind:data(any) addr:0x02155b6e
-data_ov046_02155c05 kind:data(any) addr:0x02155c05
-data_ov046_02155c9c kind:data(any) addr:0x02155c9c
-data_ov046_02155d34 kind:data(any) addr:0x02155d34
-data_ov046_02155d59 kind:data(any) addr:0x02155d59
-data_ov046_02155d7e kind:data(any) addr:0x02155d7e
-data_ov046_02155da3 kind:data(any) addr:0x02155da3
-data_ov046_02155dc8 kind:data(any) addr:0x02155dc8
+@stringBase0 kind:data(any) addr:0x02155644 local
+sPlainKatakanaH kind:data(any) addr:0x02155790 local
+sSemiVoicedKatakana kind:data(any) addr:0x021557a0 local
+sAsciiKeys kind:data(any) addr:0x021557b0 local
+sPlainHiraganaH kind:data(any) addr:0x021557c0 local
+sSemiVoicedHiragana kind:data(any) addr:0x021557d0 local
+sSmallKatakana kind:data(any) addr:0x021557e0 local
+sLargeHiragana kind:data(any) addr:0x021557ff local
+sLargeKatakana kind:data(any) addr:0x0215581e local
+sSmallHiragana kind:data(any) addr:0x0215583d local
+sAsciiSymbols kind:data(any) addr:0x0215585c local
+sAsciiUppercase kind:data(any) addr:0x0215588f local
+sAsciiLowercase kind:data(any) addr:0x021558c2 local
+sUnvoicedHiragana kind:data(any) addr:0x021558f5 local
+sUnvoicedKatakana kind:data(any) addr:0x02155935 local
+sVoicedHiragana kind:data(any) addr:0x02155975 local
+sVoicedKatakana kind:data(any) addr:0x021559b5 local
+sWideKeys kind:data(any) addr:0x021559f8 local
+sSymbols kind:data(any) addr:0x02155a40 local
+sUppercase kind:data(any) addr:0x02155ad7 local
+sLowercase kind:data(any) addr:0x02155b6e local
+sHiragana kind:data(any) addr:0x02155c05 local
+sKatakana kind:data(any) addr:0x02155c9c local
+@stringBase0 kind:data(any) addr:0x02155d34 local
