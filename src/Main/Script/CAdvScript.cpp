@@ -980,17 +980,17 @@ int Lua_MultiStart(lua_State *state) {
             } else if (result == SaveManager::EMPTY) {
                 MenuManager::GetInstance()->func_0206170c(29);
             } else {
-                MenuManager::GetInstance()->mUnk_ED4     = 51;
-                MenuManager::GetInstance()->mFieldTextId = 17;
+                MenuManager::GetInstance()->mReturnMenuId = 51;
+                MenuManager::GetInstance()->mFieldTextId  = 17;
                 if (buffer) {
                     delete[] buffer;
                 }
                 MenuManager::GetInstance()->func_02061914(28, 7);
                 break;
             }
-            MenuManager::GetInstance()->mItemId      = slot;
-            MenuManager::GetInstance()->mUnk_ED4     = 51;
-            MenuManager::GetInstance()->mFieldTextId = 17;
+            MenuManager::GetInstance()->mItemId       = slot;
+            MenuManager::GetInstance()->mReturnMenuId = 51;
+            MenuManager::GetInstance()->mFieldTextId  = 17;
             if (buffer) {
                 delete[] buffer;
             }

@@ -70,7 +70,7 @@ public:
     /* 0ECF */ bool mShowLinkLevel;
     /* 0ED0 */ u8 mEditMessage;
     /* 0ED1 */ u8 mUnk_ED1[3];
-    /* 0ED4 */ s32 mUnk_ED4;
+    /* 0ED4 */ s32 mReturnMenuId;
     /* 0ED8 */ bool mUnk_ED8;
     /* 0ED9 */ s8 mShopTown;
     /* 0EDA */ u8 mUnk_EDA[3];
@@ -194,6 +194,7 @@ public:
     }
     void SetCharacterSlot(u8 value);
     u8 GetCharacterSlot();
+    void SetJobMessage(s32 id);
     void SetMenuMessage(s32 id);
     void PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 dex, u16 luk);
     void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
