@@ -20,6 +20,6 @@ args = parser.parse_args()
 
 if args.output_dir.exists():
     shutil.rmtree(args.output_dir)
-shutil.copytree(args.extracted_dir, args.output_dir, copy_function=link, ignore=shutil.ignore_patterns("*.lbn"))
+shutil.copytree(args.extracted_dir, args.output_dir, copy_function=link, ignore=shutil.ignore_patterns("*.lbn", "*.ldb"))
 shutil.copytree(args.script_dir, args.output_dir / "script", copy_function=link, dirs_exist_ok=True)
 args.stamp.touch()

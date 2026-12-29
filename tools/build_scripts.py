@@ -10,6 +10,8 @@ from dataclasses import dataclass, field
 from functools import cache, partial
 from pathlib import Path
 
+from script_tables import TableBuilder
+
 
 # Lua 5.1, little-endian, with 32-bit int and size_t and 8-byte numbers
 HEADER = b"\x1bLua\x51\x00\x01\x04\x04\x04\x08\x00"
@@ -158,24 +160,30 @@ def compress(data: bytes) -> bytes:
     return bytes(out)
 
 
+def write_compressed(path: Path, data: bytes) -> str:
+    """Returns the SHA-1"""
+    data = compress(data)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return hashlib.sha1(data).hexdigest()
+
+
 def build(source_dir: Path, output_dir: Path, name: str) -> tuple[str, str]:
     """Returns the SHA-1 and an error message"""
     try:
-        data = compress(compile_script((source_dir / name).with_suffix(".lua").read_bytes()))
+        data = compile_script((source_dir / name).with_suffix(".lua").read_bytes())
     except Exception as e:
         return "", str(e)
-    output = output_dir / name
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_bytes(data)
-    return hashlib.sha1(data).hexdigest(), ""
+    return write_compressed(output_dir / name, data), ""
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compiles and compresses the Lua scripts, and compares them with the SHA-1 digests of the original files")
+    parser = argparse.ArgumentParser(description="Compiles and compresses the Lua scripts, builds the data tables from them, and compares both with the SHA-1 digests of the original files")
     parser.add_argument("source_dir", type=Path)
     parser.add_argument("output_dir", type=Path)
     parser.add_argument("-c", type=Path, dest="checksum_file", required=True, help="Checksum file")
-    parser.add_argument("--stamp", type=Path, help="File to write if all scripts match")
+    parser.add_argument("--padding", type=Path, required=True, help="Contents of the unused bytes in the data tables")
+    parser.add_argument("--stamp", type=Path, help="File to write if all files match")
     args = parser.parse_args()
 
     expected = {name: sha1 for sha1, name in (line.split() for line in args.checksum_file.read_text("utf-8").splitlines())}
@@ -184,12 +192,17 @@ def main():
         shutil.rmtree(args.output_dir)
     with ProcessPoolExecutor() as executor:
         results = dict(zip(names, executor.map(partial(build, args.source_dir, args.output_dir), names, chunksize=8)))
+    try:
+        for name, data in TableBuilder(args.source_dir, args.padding).build().items():
+            results[f"dbs/{name}.ldb"] = write_compressed(args.output_dir / "dbs" / f"{name}.ldb", data), ""
+    except Exception as e:
+        results["dbs"] = "", f"could not build the data tables: {e!r}"
 
     errors = [f"{name}: {error}" for name, (_, error) in results.items() if error]
     errors += [f"{name}: {'differs from the original' if name in expected else 'not in the ROM'}"
                for name, (sha1, error) in results.items() if not error and sha1 != expected.get(name)]
     errors += [f"{name}: no source" for name in expected if name not in results]
-    print("\n".join([*errors, f"{len(expected) - len(errors)} of {len(expected)} scripts match"]), file=sys.stderr)
+    print("\n".join([*errors, f"{len(expected) - len(errors)} of {len(expected)} scripts and tables match"]), file=sys.stderr)
     if errors:
         exit(1)
     if args.stamp:

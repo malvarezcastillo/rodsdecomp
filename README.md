@@ -23,7 +23,7 @@ The build reproduces the whole ROM. The programs of both processors of the DS ar
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
 - The game itself (`src`)
-- The 2,020 Lua scripts that control maps, events, quests and shops (`script`). See [Scripts](docs/scripts.md).
+- The 2,020 Lua scripts that control maps, events, quests and shops (`script`), and the tables of items, skills and enemies that are built from them. See [Scripts](docs/scripts.md).
 - The program of the ARM7, the second processor (`arm7`). It is a standard component of NitroSDK, not code of the game.
 
 Some functions only match with a trick, and some functions and members don't have a real name yet. See [Fake matches](docs/decompiling.md#fake-matches) and [CONTRIBUTING.md](CONTRIBUTING.md#names).

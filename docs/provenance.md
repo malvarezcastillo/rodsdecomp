@@ -133,6 +133,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 | Classes, inheritance, vtables, type info | Verified. RTTI in the ROM. See [classes.md](classes.md). |
 | Destructors (`D0`, `D1`) | Verified. Usually the first entries of a vtable, checked by the call to `operator delete`. |
 | `Lua_*` | Verified. The name each function is registered with. See [scripts.md](scripts.md). |
+| Helper functions in the Lua scripts, such as `MoveCameraToUnit` | Chosen for this project, from what the code does. All of them are in `tools/script_helpers.lua`. |
 | Lua, dlmalloc and the GameSpy SDK | Verified. Compiled from source. |
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
 | Everything else, such as the methods of `cOverlayManager` | Chosen for this project, from what the code does. Some are [guesses](#guesses). |

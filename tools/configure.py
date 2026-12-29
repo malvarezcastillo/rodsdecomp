@@ -542,7 +542,7 @@ def main():
 
         n.rule(
             name="scripts",
-            command=f"{PYTHON} tools/build_scripts.py {script_path.name} $output_path -c $sha1_file --stamp $out",
+            command=f"{PYTHON} tools/build_scripts.py {script_path.name} $output_path -c $sha1_file --padding $padding_file --stamp $out",
         )
         n.newline()
 
@@ -795,14 +795,16 @@ def add_arm7_builds(n: ninja_syntax.Writer, project: Project):
 
 def add_script_builds(n: ninja_syntax.Writer, project: Project):
     sha1_file = str(project.game_config / "script.sha1")
+    padding_file = str(project.game_config / "script_padding.json")
     n.build(
         inputs=sorted(str(path) for path in script_path.rglob("*.lua")),
-        implicit=["tools/build_scripts.py", sha1_file],
+        implicit=["tools/build_scripts.py", "tools/script_tables.py", sha1_file, padding_file],
         rule="scripts",
         outputs=str(project.scripts_stamp()),
         variables={
             "output_path": str(project.scripts_dir()),
             "sha1_file": sha1_file,
+            "padding_file": padding_file,
         },
     )
     n.newline()
