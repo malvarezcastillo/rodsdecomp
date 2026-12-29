@@ -17,29 +17,29 @@ static const WMScanExParam sScan = {
     NULL, WM_SIZE_SCAN_EX_BUF, 0x3fff, 0, {0xff, 0xff, 0xff, 0xff, 0xff, 0xff}, WM_SCANTYPE_ACTIVE};
 static SearchWork *sSearch;
 
-static BOOL func_ov062_0219227c(void);
-static void func_ov062_021923a8(void *arg);
-static void func_ov062_0219240c(WMStartScanExCallback *result);
+static BOOL UtilSearch_StartScan(void);
+static void UtilSearch_WmCallback(void *arg);
+static void UtilSearch_AddAccessPoints(WMStartScanExCallback *result);
 
-void func_ov062_02192148(void) {
+void UtilSearch_Init(void) {
     if (sSearch != NULL) {
         return;
     }
-    sSearch = func_ov062_02199914(sizeof(SearchWork), 32);
+    sSearch = UtilHeap_AllocClear(sizeof(SearchWork), 32);
 }
 
-void func_ov062_0219217c(void) {
+void UtilSearch_Destroy(void) {
     if (sSearch == NULL) {
         return;
     }
     while (WM_GetAllowedChannel() != 0x8000) {
     }
-    func_ov062_02199938(&sSearch);
+    UtilHeap_FreeAndClear(&sSearch);
 }
 
-BOOL func_ov062_021921b0(void) {
+BOOL UtilSearch_Start(void) {
     MI_CpuClear16(sSearch->aps, sizeof(sSearch->aps));
-    if (WM_Initialize(sSearch->system, func_ov062_021923a8, 3) != WM_ERRCODE_OPERATING) {
+    if (WM_Initialize(sSearch->system, UtilSearch_WmCallback, 3) != WM_ERRCODE_OPERATING) {
         return FALSE;
     }
     do {
@@ -48,34 +48,34 @@ BOOL func_ov062_021921b0(void) {
     sSearch->scan = sScan;
     sSearch->scan.scanBuf = (WMBssDesc *)sSearch->scanBuf;
     sSearch->scan.maxChannelTime = WM_GetDispersionScanPeriod();
-    if (!func_ov062_0219227c()) {
+    if (!UtilSearch_StartScan()) {
         return FALSE;
     }
     return TRUE;
 }
 
-static BOOL func_ov062_0219227c(void) {
-    return WM_StartScanEx(func_ov062_021923a8, &sSearch->scan) == WM_ERRCODE_OPERATING;
+static BOOL UtilSearch_StartScan(void) {
+    return WM_StartScanEx(UtilSearch_WmCallback, &sSearch->scan) == WM_ERRCODE_OPERATING;
 }
 
-BOOL func_ov062_021922b0(void) {
+BOOL UtilSearch_Stop(void) {
     sSearch->closing = TRUE;
     WM_ReadStatus(&sSearch->status);
     if (sSearch->status.state != WM_STATE_IDLE) {
-        if (WM_Reset(func_ov062_021923a8) != WM_ERRCODE_OPERATING) {
+        if (WM_Reset(UtilSearch_WmCallback) != WM_ERRCODE_OPERATING) {
             return FALSE;
         }
         do {
             WM_ReadStatus(&sSearch->status);
         } while (sSearch->status.state != WM_STATE_IDLE);
     }
-    if (WM_End(func_ov062_021923a8) != WM_ERRCODE_OPERATING) {
+    if (WM_End(UtilSearch_WmCallback) != WM_ERRCODE_OPERATING) {
         return FALSE;
     }
     return TRUE;
 }
 
-int func_ov062_0219234c(UtilAccessPoint **list) {
+int UtilSearch_GetApList(UtilAccessPoint **list) {
     int count = 0;
     int i;
     UtilAccessPoint *aps = sSearch->aps;
@@ -89,7 +89,7 @@ int func_ov062_0219234c(UtilAccessPoint **list) {
     return count;
 }
 
-static void func_ov062_021923a8(void *arg) {
+static void UtilSearch_WmCallback(void *arg) {
     WMStartScanExCallback *result = arg;
 
     if (result->errcode != WM_ERRCODE_SUCCESS) {
@@ -100,18 +100,18 @@ static void func_ov062_021923a8(void *arg) {
     }
     switch (result->state) {
         case WM_STATECODE_PARENT_FOUND:
-            func_ov062_0219240c(result);
-            func_ov062_0219227c();
+            UtilSearch_AddAccessPoints(result);
+            UtilSearch_StartScan();
             break;
         case WM_STATECODE_PARENT_NOT_FOUND:
-            func_ov062_0219227c();
+            UtilSearch_StartScan();
             break;
         default:
             OS_Terminate();
     }
 }
 
-static void func_ov062_0219240c(WMStartScanExCallback *result) {
+static void UtilSearch_AddAccessPoints(WMStartScanExCallback *result) {
     UtilAccessPoint *aps = sSearch->aps;
     WMBssDesc *desc;
     int j;

@@ -3,35 +3,35 @@
 #include <string.h>
 #include <ac/dwc_ac_private.h>
 
-static u8 func_ov062_02162320(DWCACWork *work);
-static u8 func_ov062_02162418(DWCACWork *work);
-static u8 func_ov062_02162554(DWCACWork *work);
-static u32 func_ov062_021626f0(DWCACWork *work);
-static u32 func_ov062_0216270c(DWCACWork *work);
-static BOOL func_ov062_02162728(DWCACWork *work, u8 type, WCMWepDesc *wep);
+static u8 DWCi_AC_StartConnect(DWCACWork *work);
+static u8 DWCi_AC_UpdateConnect(DWCACWork *work);
+static u8 DWCi_AC_GetFoundApType(DWCACWork *work);
+static u32 DWCi_AC_GetPowerOption(DWCACWork *work);
+static u32 DWCi_AC_GetAuthOption(DWCACWork *work);
+static BOOL DWCi_AC_GetWepKey(DWCACWork *work, u8 type, WCMWepDesc *wep);
 
-u8 func_ov062_021622dc(void) {
-    u8 phase = func_ov062_02161af0();
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+u8 DWCi_AC_ProcessConnect(void) {
+    u8 phase = DWCi_AC_GetPhase();
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     switch (phase) {
         case DWC_AC_PHASE_CONNECT_START:
-            phase = func_ov062_02162320(work);
+            phase = DWCi_AC_StartConnect(work);
             break;
         case DWC_AC_PHASE_CONNECT:
-            phase = func_ov062_02162418(work);
+            phase = DWCi_AC_UpdateConnect(work);
             break;
     }
     return phase;
 }
 
-static u8 func_ov062_02162320(DWCACWork *work) {
+static u8 DWCi_AC_StartConnect(DWCACWork *work) {
     WMBssDesc *bss = &work->bss[work->foundIndex];
 
-    work->apType = func_ov062_02162554(work);
+    work->apType = DWCi_AC_GetFoundApType(work);
     MI_CpuClear8(&work->wep, sizeof(work->wep));
 
-    if (func_ov062_02162728(work, work->apType, &work->wep)) {
+    if (DWCi_AC_GetWepKey(work, work->apType, &work->wep)) {
         work->authMode = 1;
         if (!((bss->capaInfo >> 4) & 1)) {
             work->found[work->foundIndex].result = DWC_AC_FOUND_WRONG_KEY;
@@ -54,12 +54,12 @@ static u8 func_ov062_02162320(DWCACWork *work) {
     return DWC_AC_PHASE_CONNECT;
 }
 
-static u8 func_ov062_02162418(DWCACWork *work) {
+static u8 DWCi_AC_UpdateConnect(DWCACWork *work) {
     s32 wcmPhase = WCM_GetPhase();
     WMBssDesc *bss = &work->bss[work->foundIndex];
 
     if (wcmPhase == WCM_PHASE_IDLE) {
-        u32 option = func_ov062_021626f0(work);
+        u32 option = DWCi_AC_GetPowerOption(work);
 
         work->retryCount++;
         if (work->retryCount > 3) {
@@ -82,7 +82,7 @@ static u8 func_ov062_02162418(DWCACWork *work) {
                 work->authMode = 0;
             }
         }
-        WCM_ConnectAsync(bss, &work->wep, option | func_ov062_0216270c(work));
+        WCM_ConnectAsync(bss, &work->wep, option | DWCi_AC_GetAuthOption(work));
     } else if (wcmPhase == WCM_PHASE_DCF) {
         work->retryCount = 0;
         work->tick = OS_GetTick();
@@ -91,7 +91,7 @@ static u8 func_ov062_02162418(DWCACWork *work) {
     return DWC_AC_PHASE_CONNECT;
 }
 
-static u8 func_ov062_02162554(DWCACWork *work) {
+static u8 DWCi_AC_GetFoundApType(DWCACWork *work) {
     WMBssDesc *bss = &work->bss[work->foundIndex];
     int type = 0;
     int i;
@@ -101,14 +101,14 @@ static u8 func_ov062_02162554(DWCACWork *work) {
         count = 0;
 
         if (bss->ssidLength == WCM_ESSID_SIZE) {
-            type = func_ov062_02161e40(bss);
+            type = DWCi_AC_GetUsbOrShopType(bss);
             if (type > 0) {
                 count++;
             } else {
                 type = 0;
             }
         } else if (bss->ssidLength == 8) {
-            type = func_ov062_02162bf4(bss);
+            type = DWCi_AC_GetFreespotType(bss);
             if (type != 0) {
                 count++;
             } else {
@@ -144,15 +144,15 @@ static u8 func_ov062_02162554(DWCACWork *work) {
     return type;
 }
 
-static u32 func_ov062_021626f0(DWCACWork *work) {
+static u32 DWCi_AC_GetPowerOption(DWCACWork *work) {
     return work->powerMode == 1 ? WCM_OPTION_POWER_ACTIVE : WCM_OPTION_POWER_SAVE;
 }
 
-static u32 func_ov062_0216270c(DWCACWork *work) {
+static u32 DWCi_AC_GetAuthOption(DWCACWork *work) {
     return work->authMode == 1 ? WCM_OPTION_AUTH_SHAREDKEY : WCM_OPTION_AUTH_OPENSYSTEM;
 }
 
-static BOOL func_ov062_02162728(DWCACWork *work, u8 type, WCMWepDesc *wep) {
+static BOOL DWCi_AC_GetWepKey(DWCACWork *work, u8 type, WCMWepDesc *wep) {
     DWCACConfigAp *config = work->config;
 
     switch (type) {
@@ -176,12 +176,12 @@ static BOOL func_ov062_02162728(DWCACWork *work, u8 type, WCMWepDesc *wep) {
 
         case DWC_AC_TYPE_USB:
             wep->mode = WCM_WEPMODE_104;
-            func_ov062_02163e28(work->bss[work->foundIndex].ssid, wep->key);
+            DWCi_AC_GetUsbWepKey(work->bss[work->foundIndex].ssid, wep->key);
             break;
 
         case DWC_AC_TYPE_SHOP:
             wep->mode = WCM_WEPMODE_104;
-            func_ov062_02163d90(work->bss[work->foundIndex].ssid, wep->key);
+            DWCi_AC_GetShopWepKey(work->bss[work->foundIndex].ssid, wep->key);
             break;
 
         case DWC_AC_TYPE_FREESPOT:

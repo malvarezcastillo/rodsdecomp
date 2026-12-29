@@ -8,8 +8,8 @@
 #define WIFI_ID_RAND_MUL 1566083941
 #define WIFI_ID_RAND_ADD 2531011
 
-static const u8 data_ov062_021c67bc[16] = {5, 9, 1, 14, 12, 2, 10, 0, 11, 13, 3, 4, 8, 6, 15, 7};
-static const u8 data_ov062_021c67b4[8] = {1, 2, 0, 4, 3, 5, 6, 7};
+static const u8 sWiFiIdSubstitution[16] = {5, 9, 1, 14, 12, 2, 10, 0, 11, 13, 3, 4, 8, 6, 15, 7};
+static const u8 sWiFiIdByteOrder[8] = {1, 2, 0, 4, 3, 5, 6, 7};
 
 // Makes a 43-bit ID
 u64 DWCi_Util_WiFiId_scrambleUid(u16 random, u32 macAddress, u8 isOther, u8 version) {
@@ -27,12 +27,12 @@ u64 DWCi_Util_WiFiId_scrambleUid(u16 random, u32 macAddress, u8 isOther, u8 vers
         id.bytes[i] ^= 0xd6;
     }
     for (i = 0; i < 5; i++) {
-        id.bytes[i] = (data_ov062_021c67bc[(id.bytes[i] >> 4) & 0xf] << 4) | data_ov062_021c67bc[id.bytes[i] & 0xf];
+        id.bytes[i] = (sWiFiIdSubstitution[(id.bytes[i] >> 4) & 0xf] << 4) | sWiFiIdSubstitution[id.bytes[i] & 0xf];
     }
 
     MI_CpuCopy8(&id.value, copy, sizeof(copy));
     for (i = 0; i < 5; i++) {
-        id.bytes[data_ov062_021c67b4[i]] = copy[i];
+        id.bytes[sWiFiIdByteOrder[i]] = copy[i];
     }
     id.bytes[7] = 0;
     id.bytes[6] = 0;

@@ -1,6 +1,6 @@
 #include <util_private.h>
 
-void func_ov062_02199530(int screen, int planes) {
+void UtilGraphics_ShowPlanes(int screen, int planes) {
     if (screen == 1) {
         GXS_SetVisiblePlane(GXS_GetVisiblePlane() | planes);
     } else {
@@ -8,7 +8,7 @@ void func_ov062_02199530(int screen, int planes) {
     }
 }
 
-void func_ov062_02199584(int screen, int planes) {
+void UtilGraphics_HidePlanes(int screen, int planes) {
     if (screen == 1) {
         GXS_SetVisiblePlane(GXS_GetVisiblePlane() & ~planes);
     } else {
@@ -16,7 +16,7 @@ void func_ov062_02199584(int screen, int planes) {
     }
 }
 
-void func_ov062_021995e0(int screen, int window, const UtilRect *rect) {
+void UtilGraphics_SetWindowPosition(int screen, int window, const UtilRect *rect) {
     if (screen == 1) {
         if (window == 0) {
             G2S_SetWnd0Position(rect->left, rect->top, rect->right, rect->bottom);
@@ -32,7 +32,7 @@ void func_ov062_021995e0(int screen, int window, const UtilRect *rect) {
     }
 }
 
-void func_ov062_021996f8(int screen, int window, int planes, BOOL effect) {
+void UtilGraphics_SetWindowPlanes(int screen, int window, int planes, BOOL effect) {
     switch (window) {
         case 0:
             if (screen == 1) {

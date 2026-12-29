@@ -27,7 +27,7 @@ typedef struct DWCBackupPage {
     u8 unk_d1[0x16];
     u8 state;
     u8 unk_e8[7];
-    u8 connected; // One bit for each access point
+    u8 configured; // One bit for each access point
     u8 wifiId[DWC_BACKUP_WIFI_ID_SIZE];
     u16 crc;
 } DWCBackupPage; // size: 0x100
@@ -38,7 +38,7 @@ typedef struct DWCBackupWork {
     MATHCRC16Table crcTable;
 } DWCBackupWork; // size: 0x700
 
-extern const u8 data_ov062_021c67b0[4];
+extern const u8 gBackupZeroAddress[4];
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, void *work);
 BOOL DWCi_BACKUPlInit(void *work);

@@ -61,7 +61,7 @@ BOOL DWCi_IsSendableReliable(u8 aid, u16 type) {
         return FALSE;
     }
 
-    return func_ov062_02176a38() ? TRUE : FALSE;
+    return DWCi_IsSendQueueAvailable() ? TRUE : FALSE;
 }
 
 BOOL DWC_SendReliable(u8 aid, const void *buffer, int size) {
@@ -488,7 +488,7 @@ void DWCi_InitTransport(DWCTransportInfo *info) {
     sTransInfo->delayedRecv = ArrayNew(sizeof(DWCDelayedMessage), 10, DWCs_DelayedMessageFree);
 #endif
 
-    func_ov062_021769b8();
+    DWCi_InitSendQueue();
 }
 
 void DWCi_RecvCallback(GT2Connection connection, GT2Byte *message, int size, GT2Bool reliable) {
@@ -534,7 +534,7 @@ void DWCi_TransportProcess(void) {
 
         aid = aidList[i];
 
-        func_ov062_02176a54();
+        DWCi_FlushSendQueue();
 
         if (DWC_IsValidAID(aid)) {
             DWCTransportConnection *transConnection;
@@ -656,7 +656,7 @@ void DWCi_ShutdownTransport(void) {
 
     sTransInfo = NULL;
 
-    func_ov062_021769d0();
+    DWCi_ShutdownSendQueue();
 }
 
 static DWCTransportConnection*DWCs_GetTransConnection(u8 aid) {
@@ -676,13 +676,13 @@ static void DWCs_Send(u8 aid, const u8 *buffer, int size, BOOL reliable) {
     GT2Connection connection = DWCi_GetGT2Connection(aid);
 
     if (reliable) {
-        if (func_ov062_02176a54()) {
+        if (DWCi_FlushSendQueue()) {
             if (gt2Send(connection, buffer, size, reliable) == GT2Success) {
                 return;
             }
         }
 
-        if (!func_ov062_02176b48(connection, buffer, size)) {
+        if (!DWCi_AddToSendQueue(connection, buffer, size)) {
             DWCi_SetError(DWC_ERROR_NETWORK, DWC_ECODE_SEQ_ETC + DWC_ECODE_GS_GT2 - 630);
         }
     }

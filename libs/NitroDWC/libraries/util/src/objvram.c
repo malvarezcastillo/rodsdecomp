@@ -14,25 +14,25 @@ typedef struct ObjVramWork {
     ObjVramScreen screens[UTIL_SCREEN_MAX];
 } ObjVramWork; // size: 0x340
 
-static ObjVramWork *data_ov062_021d2690;
+static ObjVramWork *sObjVramWork;
 
-void func_ov062_0219a484(void) {
+void UtilObjVram_Init(void) {
     int i;
 
-    data_ov062_021d2690 = func_ov062_02199914(sizeof(ObjVramWork), 4);
+    sObjVramWork = UtilHeap_AllocClear(sizeof(ObjVramWork), 4);
     for (i = 0; i < UTIL_SCREEN_MAX; i++) {
-        data_ov062_021d2690->screens[i].freeBlocks =
-            func_ov062_021988b4(OBJ_VRAM_BLOCK_MAX, data_ov062_021d2690->screens[i].blocks, sizeof(UtilObjVram));
-        data_ov062_021d2690->screens[i].list = func_ov062_0219a220();
-        data_ov062_021d2690->screens[i].first.offset = 0x300;
-        data_ov062_021d2690->screens[i].last.offset = 0x400;
-        func_ov062_0219a2e0(data_ov062_021d2690->screens[i].list, &data_ov062_021d2690->screens[i].first);
-        func_ov062_0219a2d0(data_ov062_021d2690->screens[i].list, &data_ov062_021d2690->screens[i].last);
+        sObjVramWork->screens[i].freeBlocks =
+            UtilDeque_CreateFromArray(OBJ_VRAM_BLOCK_MAX, sObjVramWork->screens[i].blocks, sizeof(UtilObjVram));
+        sObjVramWork->screens[i].list = UtilList_Create();
+        sObjVramWork->screens[i].first.offset = 0x300;
+        sObjVramWork->screens[i].last.offset = 0x400;
+        UtilList_AddFirst(sObjVramWork->screens[i].list, &sObjVramWork->screens[i].first);
+        UtilList_AddLast(sObjVramWork->screens[i].list, &sObjVramWork->screens[i].last);
     }
 }
 
 // Allocates characters, from the start or from the end of the free area
-UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset) {
+UtilObjVram *UtilObjVram_Alloc(int screen, int count, BOOL front, int *offset) {
     UtilObjVram *block;
     UtilObjVram *vram;
     OSIntrMode enabled;
@@ -41,37 +41,37 @@ UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset)
     UtilObjVram *prev;
     int start;
 
-    vram = func_ov062_02198968(data_ov062_021d2690->screens[screen].freeBlocks);
+    vram = UtilDeque_Pop(sObjVramWork->screens[screen].freeBlocks);
     size = MATH_ROUNDUP(count, 4) >> 2;
     vram->size = size;
 
     enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
     if (front) {
-        for (block = &data_ov062_021d2690->screens[screen].first; block != &data_ov062_021d2690->screens[screen].last;
+        for (block = &sObjVramWork->screens[screen].first; block != &sObjVramWork->screens[screen].last;
              block = (UtilObjVram *)block->node.next) {
             next = (UtilObjVram *)block->node.next;
             start = block->offset + block->size;
             if (start + size <= next->offset) {
                 vram->offset = start;
-                func_ov062_0219a2a0(next, vram);
+                UtilList_InsertBefore(next, vram);
                 break;
             }
         }
-        if (block == &data_ov062_021d2690->screens[screen].last) {
+        if (block == &sObjVramWork->screens[screen].last) {
             OS_Terminate();
         }
     } else {
-        for (block = &data_ov062_021d2690->screens[screen].last; block != &data_ov062_021d2690->screens[screen].first;
+        for (block = &sObjVramWork->screens[screen].last; block != &sObjVramWork->screens[screen].first;
              block = (UtilObjVram *)block->node.prev) {
             prev = (UtilObjVram *)block->node.prev;
             start = block->offset - size;
             if (start >= prev->offset + prev->size) {
                 vram->offset = start;
-                func_ov062_0219a2a0(block, vram);
+                UtilList_InsertBefore(block, vram);
                 break;
             }
         }
-        if (block == &data_ov062_021d2690->screens[screen].first) {
+        if (block == &sObjVramWork->screens[screen].first) {
             OS_Terminate();
         }
     }
@@ -80,12 +80,12 @@ UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset)
     return vram;
 }
 
-void func_ov062_0219a6bc(UtilObjVram *vram) {
+void UtilObjVram_Free(UtilObjVram *vram) {
     int screen = 0;
 
-    func_ov062_0219a268(vram);
-    if (vram >= data_ov062_021d2690->screens[1].blocks) {
+    UtilList_Remove(vram);
+    if (vram >= sObjVramWork->screens[1].blocks) {
         screen = 1;
     }
-    func_ov062_02198910(data_ov062_021d2690->screens[screen].freeBlocks, vram);
+    UtilDeque_Push(sObjVramWork->screens[screen].freeBlocks, vram);
 }

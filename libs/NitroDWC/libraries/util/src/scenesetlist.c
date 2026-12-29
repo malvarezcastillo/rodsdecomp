@@ -66,104 +66,104 @@ static u8 sSelection;
 static u16 sOffset;
 static SettingList *sList;
 
-static void func_ov062_0218b5e8(void);
-static void func_ov062_0218b7fc(void);
-static void func_ov062_0218b838(void);
-static void func_ov062_0218b88c(void);
-static void func_ov062_0218b8c0(void);
-static void func_ov062_0218b8d0(void);
-static BOOL func_ov062_0218bb50(void);
-static void func_ov062_0218bbd4(int field);
-static void func_ov062_0218bd54(BOOL automatic);
-static void func_ov062_0218bdc0(BOOL automatic);
-static void func_ov062_0218bdf8(void);
-static void func_ov062_0218c054(void);
-static void func_ov062_0218c074(void);
-static void func_ov062_0218c0c0(void);
-static void func_ov062_0218c3b4(void);
-static void func_ov062_0218c474(int index, int row);
-static void func_ov062_0218c610(int index, int row);
-static BOOL func_ov062_0218c764(int field);
-static void func_ov062_0218c7f8(int type, int state, int row);
-static void func_ov062_0218c8fc(const u8 *str, int row);
-static void func_ov062_0218ca50(const u8 *address, int row);
-static void func_ov062_0218cae8(void);
-static int func_ov062_0218ccf8(void);
-static int func_ov062_0218cf6c(int index);
-static int func_ov062_0218cfb0(int row);
-static void func_ov062_0218cfd4(UtilTask *task, void *arg);
-static void func_ov062_0218d09c(UtilTask *task, void *arg);
-static void func_ov062_0218d140(UtilTask *task, void *arg);
-static void func_ov062_0218d1c4(void);
-static void func_ov062_0218d29c(void);
-static void func_ov062_0218d34c(int field);
-static void func_ov062_0218d37c(int direction);
-static void func_ov062_0218d66c(void);
-static void func_ov062_0218d6a0(UtilTask *task, void *arg);
-static void func_ov062_0218d6f4(void);
-static BOOL func_ov062_0218d7b8(void);
-static void func_ov062_0218d858(void);
-static void func_ov062_0218d898(void);
+static void UtilSceneSetList_LoadGraphics(void);
+static void UtilSceneSetList_ResetSelection(void);
+static void UtilSceneSetList_FadeIn(void);
+static void UtilSceneSetList_WaitFadeIn(void);
+static void UtilSceneSetList_Update(void);
+static void UtilSceneSetList_UpdateInput(void);
+static BOOL UtilSceneSetList_UpdateTouch(void);
+static void UtilSceneSetList_ActivateField(int field);
+static void UtilSceneSetList_SetAutoIp(BOOL automatic);
+static void UtilSceneSetList_SetAutoDns(BOOL automatic);
+static void UtilSceneSetList_UpdateScrollbar(void);
+static void UtilSceneSetList_StartCloseDelay(void);
+static void UtilSceneSetList_FadeOut(void);
+static void UtilSceneSetList_WaitFadeOut(void);
+static void UtilSceneSetList_DrawRows(void);
+static void UtilSceneSetList_DrawRowText(int index, int row);
+static void UtilSceneSetList_SetRowButtons(int index, int row);
+static BOOL UtilSceneSetList_IsFieldEnabled(int field);
+static void UtilSceneSetList_SetButton(int type, int state, int row);
+static void UtilSceneSetList_DrawText(const u8 *str, int row);
+static void UtilSceneSetList_DrawAddress(const u8 *address, int row);
+static void UtilSceneSetList_UpdateObjPositions(void);
+static int UtilSceneSetList_GetTouchedField(void);
+static int UtilSceneSetList_GetRowOfIndex(int index);
+static int UtilSceneSetList_GetIndexOfRow(int row);
+static void UtilSceneSetList_ScrollUp(UtilTask *task, void *arg);
+static void UtilSceneSetList_ScrollDown(UtilTask *task, void *arg);
+static void UtilSceneSetList_SetBgOffsetVBlank(UtilTask *task, void *arg);
+static void UtilSceneSetList_ShowFocus(void);
+static void UtilSceneSetList_SelectCurrentRow(void);
+static void UtilSceneSetList_SelectField(int field);
+static void UtilSceneSetList_MoveSelection(int direction);
+static void UtilSceneSetList_HighlightSelection(void);
+static void UtilSceneSetList_UpdateHighlight(UtilTask *task, void *arg);
+static void UtilSceneSetList_StartHighlight(void);
+static BOOL UtilSceneSetList_IsSettingValid(void);
+static void UtilSceneSetList_WaitErrorWindow(void);
+static void UtilSceneSetList_WaitErrorWindowClose(void);
 
-void func_ov062_0218b3ec(void) {
-    UtilSetting *setting = func_ov062_02192638();
+void UtilSceneSetList_Start(void) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     int i;
-    sList = func_ov062_02199914(sizeof(SettingList), 4);
+    sList = UtilHeap_AllocClear(sizeof(SettingList), 4);
     sList->autoDns = setting->autoDns;
     sList->lastButton = FIELD_SAVE;
-    func_ov062_0218b7fc();
-    func_ov062_0218b5e8();
+    UtilSceneSetList_ResetSelection();
+    UtilSceneSetList_LoadGraphics();
     if (!sManual) {
-        func_ov062_0217fd54(48, sSlotDigits[func_ov062_02183f10()], setting->slot + 1);
+        UtilComment_Show(48, sSlotDigits[UtilMain_GetLanguage()], setting->slot + 1);
     } else {
-        func_ov062_0217fd54(69, -1, 0);
+        UtilComment_Show(69, -1, 0);
     }
-    func_ov062_0217ff00(1);
-    func_ov062_021803f4();
-    func_ov062_02191a84(2, 85, 241, 65, sOffset * THUMB_RANGE / MAX_OFFSET);
-    sList->canvas = func_ov062_02198f28(0, 1);
+    UtilCommon_ShowStep(1);
+    UtilHeadline_LoadSlotList();
+    UtilScrollbar_Create(2, 85, 241, 65, sOffset * THUMB_RANGE / MAX_OFFSET);
+    sList->canvas = UtilFont_CreateBgCanvas(0, 1);
     for (i = 0; i < 7; i++) {
-        sList->buttons[i] = func_ov062_0219880c(0, 41);
+        sList->buttons[i] = UtilCellInfo_CreateObj(0, 41);
     }
     switch (setting->profile.state) {
         case 1:
-            sList->icon = func_ov062_0219880c(0, 80);
+            sList->icon = UtilCellInfo_CreateObj(0, 80);
             G2_SetOBJPriority(sList->icon, 3);
             break;
         case 2:
-            sList->icon = func_ov062_0219880c(0, 81);
+            sList->icon = UtilCellInfo_CreateObj(0, 81);
             G2_SetOBJPriority(sList->icon, 3);
             break;
     }
-    sList->vblank = func_ov062_0219abe0(1, func_ov062_0218d140, NULL, 110);
-    sList->highlightTask = func_ov062_0219abe0(0, func_ov062_0218d6a0, NULL, UTIL_TASK_PRIORITY_UI);
-    func_ov062_0218c3b4();
-    func_ov062_0218d1c4();
-    func_ov062_02183e88(func_ov062_0218b838);
+    sList->vblank = UtilTask_Add(1, UtilSceneSetList_SetBgOffsetVBlank, NULL, 110);
+    sList->highlightTask = UtilTask_Add(0, UtilSceneSetList_UpdateHighlight, NULL, UTIL_TASK_PRIORITY_UI);
+    UtilSceneSetList_DrawRows();
+    UtilSceneSetList_ShowFocus();
+    UtilMain_SetScene(UtilSceneSetList_FadeIn);
 }
 
-static void func_ov062_0218b5e8(void) {
+static void UtilSceneSetList_LoadGraphics(void) {
     char map[] = "char/jb3ListBack.nsc.l";
     char palette[] = "char/ybBgStep2.ncl.l";
     char buttons[] = "char/ybBgStep21.ncl.l";
     void *data;
     const char *path;
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000, GX_BG_CHARBASE_0x18000);
-    func_ov062_0217fec0("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
-    func_ov062_0217fec0("char/jbBgStep2.ncg.l", GX_LoadBG3Char);
-    func_ov062_0217fec0("char/jbBgStep21.ncg.l", GX_LoadBG2Char);
-    func_ov062_0217fec0(palette, GX_LoadBGPltt);
-    func_ov062_0217fec0("char/jb3List.nsc.l", GX_LoadBG3Scr);
-    path = func_ov062_0217fe60(map);
-    data = func_ov062_02197fe4(path, NULL, 4);
+    UtilCommon_LoadGraphics("char/ybObjKb.ncl.l", GX_LoadOBJPltt);
+    UtilCommon_LoadGraphics("char/jbBgStep2.ncg.l", GX_LoadBG3Char);
+    UtilCommon_LoadGraphics("char/jbBgStep21.ncg.l", GX_LoadBG2Char);
+    UtilCommon_LoadGraphics(palette, GX_LoadBGPltt);
+    UtilCommon_LoadGraphics("char/jb3List.nsc.l", GX_LoadBG3Scr);
+    path = UtilCommon_GetLocalizedPath(map);
+    data = UtilArchive_LoadFile(path, NULL, 4);
     sList->map = data;
-    func_ov062_02191870(sList->map);
-    func_ov062_021918fc();
-    path = func_ov062_0217fe60(palette);
-    data = func_ov062_02197fe4(path, NULL, 4);
+    UtilScreen_Init(sList->map);
+    UtilScreen_SetMapDirty();
+    path = UtilCommon_GetLocalizedPath(palette);
+    data = UtilArchive_LoadFile(path, NULL, 4);
     sList->palette[0] = data;
-    path = func_ov062_0217fe60(buttons);
-    data = func_ov062_02197fe4(path, NULL, 4);
+    path = UtilCommon_GetLocalizedPath(buttons);
+    data = UtilArchive_LoadFile(path, NULL, 4);
     sList->palette[1] = data;
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
@@ -173,10 +173,10 @@ static void func_ov062_0218b5e8(void) {
     G2_SetBG3Priority(2);
 }
 
-static void func_ov062_0218b7fc(void) {
+static void UtilSceneSetList_ResetSelection(void) {
     int resume;
-    func_ov062_02192638();
-    func_ov062_02183ee8(NULL, &resume);
+    UtilSetting_GetCurrent();
+    UtilMain_GetSceneArgs(NULL, &resume);
     if (resume) {
         return;
     }
@@ -185,174 +185,174 @@ static void func_ov062_0218b7fc(void) {
     sRow = 0;
 }
 
-static void func_ov062_0218b838(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3), 8);
-    func_ov062_02199530(1, GX_PLANEMASK_BG0);
-    func_ov062_02199530(0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3));
-    func_ov062_02183e88(func_ov062_0218b88c);
+static void UtilSceneSetList_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3), 8);
+    UtilGraphics_ShowPlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_ShowPlanes(0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3));
+    UtilMain_SetScene(UtilSceneSetList_WaitFadeIn);
 }
 
-static void func_ov062_0218b88c(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetList_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_02183e88(func_ov062_0218b8c0);
+    UtilMain_SetScene(UtilSceneSetList_Update);
 }
 
-static void func_ov062_0218b8c0(void) {
-    func_ov062_0218b8d0();
-    func_ov062_0218bdf8();
+static void UtilSceneSetList_Update(void) {
+    UtilSceneSetList_UpdateInput();
+    UtilSceneSetList_UpdateScrollbar();
 }
 
-static void func_ov062_0218b8d0(void) {
+static void UtilSceneSetList_UpdateInput(void) {
     if (sList->scroll || sList->dragging) {
         return;
     }
-    if (func_ov062_0218bb50()) {
+    if (UtilSceneSetList_UpdateTouch()) {
         return;
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_A)) {
-        func_ov062_0218bbd4(sSelection);
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_A)) {
+        UtilSceneSetList_ActivateField(sSelection);
         return;
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_B)) {
-        func_ov062_02193240(7);
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_B)) {
+        UtilSound_Play(7);
         sList->action = FIELD_BACK;
-        func_ov062_02183e88(func_ov062_0218c054);
+        UtilMain_SetScene(UtilSceneSetList_StartCloseDelay);
         return;
     }
-    if (func_ov062_02199d5c(PAD_BUTTON_L)) {
+    if (UtilInput_IsButtonRepeated(PAD_BUTTON_L)) {
         if (sOffset == MAX_OFFSET) {
             if (sList->buttonError) {
                 return;
             }
-            func_ov062_02193240(9);
+            UtilSound_Play(9);
             sList->buttonError = TRUE;
             return;
         }
-        func_ov062_02193240(19);
-        sList->scroll = func_ov062_0219abe0(0, func_ov062_0218d09c, NULL, UTIL_TASK_PRIORITY_UI);
+        UtilSound_Play(19);
+        sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollDown, NULL, UTIL_TASK_PRIORITY_UI);
         return;
     }
-    if (func_ov062_02199d9c(PAD_BUTTON_L)) {
+    if (UtilInput_IsButtonReleased(PAD_BUTTON_L)) {
         sList->buttonError = FALSE;
         return;
     }
-    if (func_ov062_02199d5c(PAD_BUTTON_R)) {
+    if (UtilInput_IsButtonRepeated(PAD_BUTTON_R)) {
         if (!sOffset) {
             if (sList->buttonError) {
                 return;
             }
-            func_ov062_02193240(9);
+            UtilSound_Play(9);
             sList->buttonError = TRUE;
             return;
         }
-        func_ov062_02193240(19);
-        sList->scroll = func_ov062_0219abe0(0, func_ov062_0218cfd4, NULL, UTIL_TASK_PRIORITY_UI);
+        UtilSound_Play(19);
+        sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollUp, NULL, UTIL_TASK_PRIORITY_UI);
         return;
     }
-    if (func_ov062_02199d9c(PAD_BUTTON_R)) {
+    if (UtilInput_IsButtonReleased(PAD_BUTTON_R)) {
         sList->buttonError = FALSE;
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_UP)) {
-        func_ov062_0218d37c(1);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_UP)) {
+        UtilSceneSetList_MoveSelection(1);
         return;
     }
-    if (func_ov062_02199d9c(PAD_KEY_UP)) {
+    if (UtilInput_IsButtonReleased(PAD_KEY_UP)) {
         sList->buttonError = FALSE;
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_DOWN)) {
-        func_ov062_0218d37c(3);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_DOWN)) {
+        UtilSceneSetList_MoveSelection(3);
         return;
     }
-    if (func_ov062_02199d9c(PAD_KEY_DOWN)) {
+    if (UtilInput_IsButtonReleased(PAD_KEY_DOWN)) {
         sList->buttonError = FALSE;
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_LEFT)) {
-        func_ov062_0218d37c(0);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_LEFT)) {
+        UtilSceneSetList_MoveSelection(0);
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_RIGHT)) {
-        func_ov062_0218d37c(2);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_RIGHT)) {
+        UtilSceneSetList_MoveSelection(2);
     }
 }
 
-static BOOL func_ov062_0218bb50(void) {
+static BOOL UtilSceneSetList_UpdateTouch(void) {
     int field;
-    func_ov062_02192638();
-    field = func_ov062_0218ccf8();
+    UtilSetting_GetCurrent();
+    field = UtilSceneSetList_GetTouchedField();
     if (field == FIELD_NONE) {
         return FALSE;
     }
-    if (!func_ov062_0218c764(field)) {
-        func_ov062_02193240(9);
+    if (!UtilSceneSetList_IsFieldEnabled(field)) {
+        UtilSound_Play(9);
         return TRUE;
     }
-    func_ov062_0218d34c(field);
+    UtilSceneSetList_SelectField(field);
     switch (field) {
         case FIELD_IP_AUTO:
         case FIELD_IP_MANUAL:
         case FIELD_DNS_AUTO:
         case FIELD_DNS_MANUAL:
-            func_ov062_0218d6f4();
+            UtilSceneSetList_StartHighlight();
             break;
     }
-    func_ov062_0218bbd4(field);
+    UtilSceneSetList_ActivateField(field);
     return TRUE;
 }
 
-static void func_ov062_0218bbd4(int field) {
-    if (!func_ov062_0218c764(field)) {
-        func_ov062_02193240(9);
+static void UtilSceneSetList_ActivateField(int field) {
+    if (!UtilSceneSetList_IsFieldEnabled(field)) {
+        UtilSound_Play(9);
         return;
     }
     switch (field) {
         case FIELD_IP_AUTO:
         case FIELD_IP_MANUAL:
-            func_ov062_02193240(6);
-            func_ov062_0218bd54(((field - FIELD_IP_AUTO) ^ 1) != 0);
+            UtilSound_Play(6);
+            UtilSceneSetList_SetAutoIp(((field - FIELD_IP_AUTO) ^ 1) != 0);
             return;
         case FIELD_DNS_AUTO:
         case FIELD_DNS_MANUAL:
-            func_ov062_02193240(6);
-            func_ov062_0218bdc0(((field - FIELD_DNS_AUTO) ^ 1) != 0);
+            UtilSound_Play(6);
+            UtilSceneSetList_SetAutoDns(((field - FIELD_DNS_AUTO) ^ 1) != 0);
             return;
     }
     sList->action = field;
     if (field == FIELD_TEST || field == FIELD_SAVE) {
-        func_ov062_0218d66c();
-        if (!func_ov062_0218d7b8()) {
-            func_ov062_02193240(9);
-            func_ov062_021944f4(6, 1, 1, -1, 0);
-            func_ov062_02183e88(func_ov062_0218d858);
+        UtilSceneSetList_HighlightSelection();
+        if (!UtilSceneSetList_IsSettingValid()) {
+            UtilSound_Play(9);
+            UtilWindow_Open(6, 1, 1, -1, 0);
+            UtilMain_SetScene(UtilSceneSetList_WaitErrorWindow);
             return;
         }
         if (field == FIELD_TEST) {
-            func_ov062_02193240(6);
+            UtilSound_Play(6);
         } else {
-            func_ov062_02193240(14);
+            UtilSound_Play(14);
         }
     } else if (field == FIELD_BACK) {
-        func_ov062_0218d66c();
-        func_ov062_02193240(7);
+        UtilSceneSetList_HighlightSelection();
+        UtilSound_Play(7);
     } else {
-        func_ov062_02193240(6);
-        func_ov062_0218c7f8(0, 1, func_ov062_0218cf6c(sFieldRows[field]));
-        func_ov062_0218cae8();
+        UtilSound_Play(6);
+        UtilSceneSetList_SetButton(0, 1, UtilSceneSetList_GetRowOfIndex(sFieldRows[field]));
+        UtilSceneSetList_UpdateObjPositions();
     }
-    func_ov062_02191be4();
-    func_ov062_02183e88(func_ov062_0218c054);
+    UtilScrollbar_Disable();
+    UtilMain_SetScene(UtilSceneSetList_StartCloseDelay);
 }
 
-static void func_ov062_0218bd54(BOOL automatic) {
-    UtilSetting *setting = func_ov062_02192638();
+static void UtilSceneSetList_SetAutoIp(BOOL automatic) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     BOOL dns;
     if (setting->autoIp == automatic) {
         return;
@@ -363,22 +363,22 @@ static void func_ov062_0218bd54(BOOL automatic) {
         sList->autoDns = setting->autoDns;
         dns = FALSE;
     }
-    func_ov062_0219264c(automatic);
-    func_ov062_02192660(dns);
-    func_ov062_0218c3b4();
+    UtilSetting_SetAutoIp(automatic);
+    UtilSetting_SetAutoDns(dns);
+    UtilSceneSetList_DrawRows();
 }
 
-static void func_ov062_0218bdc0(BOOL automatic) {
-    UtilSetting *setting = func_ov062_02192638();
+static void UtilSceneSetList_SetAutoDns(BOOL automatic) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     if (setting->autoDns == automatic) {
         return;
     }
     sList->autoDns = automatic;
-    func_ov062_02192660(automatic);
-    func_ov062_0218c3b4();
+    UtilSetting_SetAutoDns(automatic);
+    UtilSceneSetList_DrawRows();
 }
 
-static void func_ov062_0218bdf8(void) {
+static void UtilSceneSetList_UpdateScrollbar(void) {
     int rest;
     if (sList->scroll) {
         return;
@@ -386,7 +386,7 @@ static void func_ov062_0218bdf8(void) {
     if (sList->dragDelay) {
         sList->dragDelay--;
     }
-    switch (func_ov062_02191bac()) {
+    switch (UtilScrollbar_GetEvent()) {
         case 1:
             sList->dragging = TRUE;
             return;
@@ -394,26 +394,26 @@ static void func_ov062_0218bdf8(void) {
             if (sList->dragDelay) {
                 return;
             }
-            func_ov062_021802b4();
-            sOffset = func_ov062_02191b98() * MAX_OFFSET / THUMB_RANGE;
-            func_ov062_0218c3b4();
+            UtilFocus_Hide();
+            sOffset = UtilScrollbar_GetOffset() * MAX_OFFSET / THUMB_RANGE;
+            UtilSceneSetList_DrawRows();
             sList->dragDelay = 4;
             return;
         case 3:
             sList->dragging = FALSE;
-            sOffset = func_ov062_02191b98() * MAX_OFFSET / THUMB_RANGE;
-            func_ov062_02193240(19);
-            func_ov062_0218c3b4();
+            sOffset = UtilScrollbar_GetOffset() * MAX_OFFSET / THUMB_RANGE;
+            UtilSound_Play(19);
+            UtilSceneSetList_DrawRows();
             rest = FX_ModS32(sOffset, ROW_HEIGHT);
             if (!rest) {
-                func_ov062_0218d29c();
+                UtilSceneSetList_SelectCurrentRow();
                 return;
             }
             if (rest < 16) {
-                sList->scroll = func_ov062_0219abe0(0, func_ov062_0218cfd4, NULL, UTIL_TASK_PRIORITY_UI);
+                sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollUp, NULL, UTIL_TASK_PRIORITY_UI);
                 return;
             } else {
-                sList->scroll = func_ov062_0219abe0(0, func_ov062_0218d09c, NULL, UTIL_TASK_PRIORITY_UI);
+                sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollDown, NULL, UTIL_TASK_PRIORITY_UI);
             }
             return;
         case 4:
@@ -421,24 +421,24 @@ static void func_ov062_0218bdf8(void) {
                 if (sList->touchError) {
                     return;
                 }
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 sList->touchError = TRUE;
                 return;
             }
-            func_ov062_02193240(19);
-            sList->scroll = func_ov062_0219abe0(0, func_ov062_0218cfd4, NULL, UTIL_TASK_PRIORITY_UI);
+            UtilSound_Play(19);
+            sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollUp, NULL, UTIL_TASK_PRIORITY_UI);
             return;
         case 6:
             if (sOffset == MAX_OFFSET) {
                 if (sList->touchError) {
                     return;
                 }
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 sList->touchError = TRUE;
                 return;
             }
-            func_ov062_02193240(19);
-            sList->scroll = func_ov062_0219abe0(0, func_ov062_0218d09c, NULL, UTIL_TASK_PRIORITY_UI);
+            UtilSound_Play(19);
+            sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollDown, NULL, UTIL_TASK_PRIORITY_UI);
             return;
         case 5:
         case 7:
@@ -449,61 +449,61 @@ static void func_ov062_0218bdf8(void) {
     }
 }
 
-static void func_ov062_0218c054(void) {
-    func_ov062_02191be4();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_0218c074);
+static void UtilSceneSetList_StartCloseDelay(void) {
+    UtilScrollbar_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneSetList_FadeOut);
 }
 
-static void func_ov062_0218c074(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetList_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3), 8);
-    func_ov062_02183e88(func_ov062_0218c0c0);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3), 8);
+    UtilMain_SetScene(UtilSceneSetList_WaitFadeOut);
 }
 
-static void func_ov062_0218c0c0(void) {
+static void UtilSceneSetList_WaitFadeOut(void) {
     int i, address;
     UtilSetting *setting;
-    if (func_ov062_02198a1c(1)) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0219aca8(0, sList->highlightTask);
-    func_ov062_0219aca8(1, sList->vblank);
+    UtilTask_Remove(0, sList->highlightTask);
+    UtilTask_Remove(1, sList->vblank);
     for (i = 0; i < 7; i++) {
-        func_ov062_0219a420(sList->buttons[i]);
+        UtilObj_FreeOam(sList->buttons[i]);
     }
     if (sList->icon) {
-        func_ov062_0219a420(sList->icon);
+        UtilObj_FreeOam(sList->icon);
     }
-    func_ov062_02191b5c();
-    func_ov062_0219918c(0);
-    func_ov062_021802b4();
+    UtilScrollbar_Delete();
+    UtilFont_DeleteBgCanvasOfScreen(0);
+    UtilFocus_Hide();
     if (sList->action != FIELD_SAVE) {
-        func_ov062_0217fe28();
+        UtilComment_Hide();
     }
-    func_ov062_021918d0();
-    func_ov062_021980d8(sList->map);
+    UtilScreen_Destroy();
+    UtilArchive_UnloadFile(sList->map);
     for (i = 0; i < 2; i++) {
-        func_ov062_021980d8(sList->palette[i]);
+        UtilArchive_UnloadFile(sList->palette[i]);
     }
-    func_ov062_0217fec0("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
-    func_ov062_02199584(1, GX_PLANEMASK_BG0);
-    func_ov062_02199584(0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3));
+    UtilCommon_LoadGraphics("char/ybObjMain.ncl.l", GX_LoadOBJPltt);
+    UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_HidePlanes(0, (UTIL_SCENE_PLANES | GX_PLANEMASK_BG3));
     G2_SetBG0Offset(0, 0);
     G2_SetBG2Offset(0, 0);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000, GX_BG_CHARBASE_0x10000);
     switch (sList->action) {
         case FIELD_SSID:
         case FIELD_WEP:
-            func_ov062_02183ed4(sList->action, 0);
-            func_ov062_02183e98(2, 0);
-            func_ov062_02183e88(func_ov062_021895a8);
+            UtilMain_SetSceneArgs(sList->action, 0);
+            UtilMain_SetStepButtonModes(2, 0);
+            UtilMain_SetScene(UtilSceneSetEdit32_Start);
             break;
         case FIELD_IP:
         case FIELD_MASK:
@@ -514,12 +514,12 @@ static void func_ov062_0218c0c0(void) {
             if (sList->action >= FIELD_DNS1) {
                 address -= 2;
             }
-            func_ov062_02183e98(2, 0);
-            func_ov062_02183ed4(address, 0);
-            func_ov062_02183e88(func_ov062_0218a0e8);
+            UtilMain_SetStepButtonModes(2, 0);
+            UtilMain_SetSceneArgs(address, 0);
+            UtilMain_SetScene(UtilSceneSetEditAddress_Start);
             break;
         case FIELD_TEST:
-            setting = func_ov062_02192638();
+            setting = UtilSetting_GetCurrent();
             setting->profile.netmaskBits = DWCi_BACKUPlConvMaskCidr(setting->netmask);
             if (setting->autoIp) {
                 MI_CpuClear8(setting->profile.address, 4);
@@ -530,55 +530,55 @@ static void func_ov062_0218c0c0(void) {
             if (setting->autoDns) {
                 MI_CpuClear8(setting->profile.dns1, 8);
             }
-            func_ov062_02183e98(2, 0);
-            func_ov062_02183ed4(0, 0);
-            func_ov062_02183e88(func_ov062_021903c8);
+            UtilMain_SetStepButtonModes(2, 0);
+            UtilMain_SetSceneArgs(0, 0);
+            UtilMain_SetScene(UtilSceneSetTest_Start);
             break;
         case FIELD_SAVE:
-            func_ov062_02183e98(0, 0);
-            func_ov062_02183e88(func_ov062_0218d8c8);
+            UtilMain_SetStepButtonModes(0, 0);
+            UtilMain_SetScene(UtilSceneSetListSave_Start);
             break;
         case FIELD_BACK:
             if (!sManual) {
-                func_ov062_02183e98(2, 1);
-                func_ov062_02183e88(func_ov062_0218eed0);
+                UtilMain_SetStepButtonModes(2, 1);
+                UtilMain_SetScene(UtilSceneSetSelectAp_Start);
             } else {
-                func_ov062_02192a5c(func_ov062_02192638()->slot);
-                func_ov062_02183e98(0, 1);
-                func_ov062_02183e88(func_ov062_0218fc10);
+                UtilSetting_SelectSlot(UtilSetting_GetCurrent()->slot);
+                UtilMain_SetStepButtonModes(0, 1);
+                UtilMain_SetScene(UtilSceneSetSelectWay_Start);
             }
             break;
     }
-    func_ov062_02199938(&sList);
+    UtilHeap_FreeAndClear(&sList);
 }
 
-static void func_ov062_0218c3b4(void) {
+static void UtilSceneSetList_DrawRows(void) {
     int start = FX_DivS32(sOffset, ROW_HEIGHT);
     int index, i;
-    func_ov062_02199408(sList->canvas, 0);
+    UtilFont_ClearCanvas(sList->canvas, 0);
     index = start;
     for (i = 0; i < BUFFER_ROWS; i++) {
-        func_ov062_0218c474(index, i);
+        UtilSceneSetList_DrawRowText(index, i);
         index++;
     }
-    func_ov062_02191914(&sList->map[sMapOffsets[start]], 0, 30, 19);
+    UtilScreen_CopyToMap(&sList->map[sMapOffsets[start]], 0, 30, 19);
     index = start;
     for (i = 0; i < BUFFER_ROWS; i++) {
-        func_ov062_0218c610(index, i);
+        UtilSceneSetList_SetRowButtons(index, i);
         index++;
     }
-    func_ov062_021918fc();
-    func_ov062_021994b4(sList->canvas);
-    func_ov062_0218cae8();
+    UtilScreen_SetMapDirty();
+    UtilFont_SetCanvasDirty(sList->canvas);
+    UtilSceneSetList_UpdateObjPositions();
 }
 
-static void func_ov062_0218c474(int index, int row) {
-    UtilSetting *setting = func_ov062_02192638();
+static void UtilSceneSetList_DrawRowText(int index, int row) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     u8 hidden[33];
     int length;
     switch (index) {
         case 0:
-            func_ov062_0218c8fc(setting->profile.ssid, row);
+            UtilSceneSetList_DrawText(setting->profile.ssid, row);
             return;
         case 1:
             switch (setting->profile.wepMode) {
@@ -599,43 +599,43 @@ static void func_ov062_0218c474(int index, int row) {
             }
             MI_CpuClear8(hidden, sizeof(hidden));
             memset(hidden, '*', length);
-            func_ov062_0218c8fc(hidden, row);
+            UtilSceneSetList_DrawText(hidden, row);
             return;
         case 3:
             if (setting->autoIp) {
                 return;
             }
-            func_ov062_0218ca50(setting->profile.address, row);
+            UtilSceneSetList_DrawAddress(setting->profile.address, row);
             return;
         case 4:
             if (setting->autoIp) {
                 return;
             }
-            func_ov062_0218ca50(setting->netmask, row);
+            UtilSceneSetList_DrawAddress(setting->netmask, row);
             return;
         case 5:
             if (setting->autoIp) {
                 return;
             }
-            func_ov062_0218ca50(setting->profile.router, row);
+            UtilSceneSetList_DrawAddress(setting->profile.router, row);
             return;
         case 7:
             if (setting->autoDns) {
                 return;
             }
-            func_ov062_0218ca50(setting->profile.dns1, row);
+            UtilSceneSetList_DrawAddress(setting->profile.dns1, row);
             return;
         case 8:
             if (setting->autoDns) {
                 return;
             }
-            func_ov062_0218ca50(setting->profile.dns2, row);
+            UtilSceneSetList_DrawAddress(setting->profile.dns2, row);
             return;
     }
 }
 
-static void func_ov062_0218c610(int index, int row) {
-    UtilSetting *setting = func_ov062_02192638();
+static void UtilSceneSetList_SetRowButtons(int index, int row) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     int type, state;
     int manual, pressed;
     switch (index) {
@@ -643,7 +643,7 @@ static void func_ov062_0218c610(int index, int row) {
         case 1:
             type = 0;
             state = 0;
-            if (!func_ov062_0218c764(0)) {
+            if (!UtilSceneSetList_IsFieldEnabled(0)) {
                 state = 2;
             }
             break;
@@ -663,7 +663,7 @@ static void func_ov062_0218c610(int index, int row) {
             if (sList->highlight[1]) {
                 pressed = 1;
             }
-            func_ov062_0218c7f8(manual, pressed, row);
+            UtilSceneSetList_SetButton(manual, pressed, row);
             break;
         case 3:
         case 4:
@@ -694,7 +694,7 @@ static void func_ov062_0218c610(int index, int row) {
             if (sList->highlight[3]) {
                 pressed = 1;
             }
-            func_ov062_0218c7f8(manual, pressed, row);
+            UtilSceneSetList_SetButton(manual, pressed, row);
             break;
         case 7:
         case 8:
@@ -710,11 +710,11 @@ static void func_ov062_0218c610(int index, int row) {
             state = 2;
             break;
     }
-    func_ov062_0218c7f8(type, state, row);
+    UtilSceneSetList_SetButton(type, state, row);
 }
 
-static BOOL func_ov062_0218c764(int field) {
-    UtilSetting *setting = func_ov062_02192638();
+static BOOL UtilSceneSetList_IsFieldEnabled(int field) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     BOOL enabled = TRUE;
     switch (field) {
         case FIELD_DNS_AUTO:
@@ -745,7 +745,7 @@ static BOOL func_ov062_0218c764(int field) {
     return enabled;
 }
 
-static void func_ov062_0218c7f8(int type, int state, int row) {
+static void UtilSceneSetList_SetButton(int type, int state, int row) {
     GXOamAttr **obj;
     u16 x[5];
     int cell;
@@ -756,7 +756,7 @@ static void func_ov062_0218c7f8(int type, int state, int row) {
     x[4] = 143;
     obj = &sList->buttons[row];
     if (type == 1 || type == 2) {
-        if (func_ov062_0218cfb0(row) == 2) {
+        if (UtilSceneSetList_GetIndexOfRow(row) == 2) {
             obj = &sList->buttons[5];
         } else {
             obj = &sList->buttons[6];
@@ -764,7 +764,7 @@ static void func_ov062_0218c7f8(int type, int state, int row) {
     }
     cell = sButtonCells[type][state];
     if (cell) {
-        func_ov062_02198778(0, cell, *obj);
+        UtilCellInfo_CopyAttributes(0, cell, *obj);
         G2_SetOBJPosition(*obj, x[type], 0);
         G2_SetOBJPriority(*obj, 3);
     } else {
@@ -772,11 +772,11 @@ static void func_ov062_0218c7f8(int type, int state, int row) {
     }
 }
 
-static void func_ov062_0218c8fc(const u8 *str, int row) {
+static void UtilSceneSetList_DrawText(const u8 *str, int row) {
     u16 text[17];
     int length, count, i, y;
     MI_CpuClear8(text, sizeof(text));
-    length = func_ov062_0219a6fc(str, WM_SIZE_SSID);
+    length = UtilStr_GetLength(str, WM_SIZE_SSID);
     count = length <= 16 ? length : 16;
     for (i = 0; i < count; i++) {
         if (str[i] == ' ') {
@@ -789,7 +789,7 @@ static void func_ov062_0218c8fc(const u8 *str, int row) {
     if (length <= 16) {
         y += 5;
     }
-    func_ov062_0219929c(sList->canvas, 72, y, 2, 8, text, 1);
+    UtilFont_DrawTextFixedWidth(sList->canvas, 72, y, 2, 8, text, 1);
     if (length <= 16) {
         return;
     }
@@ -802,18 +802,18 @@ static void func_ov062_0218c8fc(const u8 *str, int row) {
             text[i] = str[i + 16];
         }
     }
-    func_ov062_0219929c(sList->canvas, 72, y + 12, 2, 8, text, 1);
+    UtilFont_DrawTextFixedWidth(sList->canvas, 72, y + 12, 2, 8, text, 1);
 }
 
-static void func_ov062_0218ca50(const u8 *address, int row) {
+static void UtilSceneSetList_DrawAddress(const u8 *address, int row) {
     u16 text[16];
     char buffer[16];
     OS_SNPrintf(buffer, sizeof(buffer), "%3d.%3d.%3d.%3d", address[0], address[1], address[2], address[3]);
-    func_ov062_0219a728(text, (const u8 *)buffer, 16);
-    func_ov062_0219929c(sList->canvas, 95, row * ROW_HEIGHT + 8, 2, 7, text, 1);
+    UtilStr_CopyToUtf16(text, (const u8 *)buffer, 16);
+    UtilFont_DrawTextFixedWidth(sList->canvas, 95, row * ROW_HEIGHT + 8, 2, 7, text, 1);
 }
 
-static void func_ov062_0218cae8(void) {
+static void UtilSceneSetList_UpdateObjPositions(void) {
     int start = FX_DivS32(sOffset, ROW_HEIGHT);
     int top = 52 - FX_ModS32(sOffset, ROW_HEIGHT);
     int x, y, pos, i;
@@ -846,17 +846,17 @@ static void func_ov062_0218cae8(void) {
     sList->dirty = TRUE;
 }
 
-static int func_ov062_0218ccf8(void) {
+static int UtilSceneSetList_GetTouchedField(void) {
     UtilPoint box[2];
     int index, i;
-    if (!func_ov062_02199e64(&gUtilScreenRect)) {
+    if (!UtilInput_IsTouchPressed(&gUtilScreenRect)) {
         return FIELD_NONE;
     }
     index = FX_DivS32(sOffset, ROW_HEIGHT);
     box[0] = sEditBox[0];
     box[1] = sEditBox[1];
     for (i = 0; i < VISIBLE_ROWS; i++, index++) {
-        if (index != 2 && index != 6 && func_ov062_02199ffc(box)) {
+        if (index != 2 && index != 6 && UtilInput_IsTouchPressedInBox(box)) {
             return sRowFields[index];
         }
         box[0].y += ROW_HEIGHT;
@@ -870,13 +870,13 @@ static int func_ov062_0218ccf8(void) {
         box[0] = sAutoBox[0];
         box[1] = sAutoBox[1];
         box[0].y += i * ROW_HEIGHT;
-        if (func_ov062_02199ffc(box)) {
+        if (UtilInput_IsTouchPressedInBox(box)) {
             return FIELD_IP_AUTO;
         }
         box[0] = sManualBox[0];
         box[1] = sManualBox[1];
         box[0].y += i * ROW_HEIGHT;
-        if (func_ov062_02199ffc(box)) {
+        if (UtilInput_IsTouchPressedInBox(box)) {
             return FIELD_IP_MANUAL;
         }
         break;
@@ -890,27 +890,27 @@ static int func_ov062_0218ccf8(void) {
         box[0] = sAutoBox[0];
         box[1] = sAutoBox[1];
         box[0].y += i * ROW_HEIGHT;
-        if (func_ov062_02199ffc(box)) {
+        if (UtilInput_IsTouchPressedInBox(box)) {
             return FIELD_DNS_AUTO;
         }
         box[0] = sManualBox[0];
         box[1] = sManualBox[1];
         box[0].y += i * ROW_HEIGHT;
-        if (func_ov062_02199ffc(box)) {
+        if (UtilInput_IsTouchPressedInBox(box)) {
             return FIELD_DNS_MANUAL;
         }
         break;
     }
 
     for (i = 0; i < 3; i++) {
-        if (func_ov062_02199e64(&sTouchRects[i])) {
+        if (UtilInput_IsTouchPressed(&sTouchRects[i])) {
             return i + FIELD_TEST;
         }
     }
     return FIELD_NONE;
 }
 
-static int func_ov062_0218cf6c(int index) {
+static int UtilSceneSetList_GetRowOfIndex(int index) {
     int start = FX_DivS32(sOffset, ROW_HEIGHT);
     int i;
     for (i = 0; i < VISIBLE_ROWS; i++, start++) {
@@ -921,15 +921,15 @@ static int func_ov062_0218cf6c(int index) {
     return -1;
 }
 
-static int func_ov062_0218cfb0(int row) {
+static int UtilSceneSetList_GetIndexOfRow(int row) {
     int start = FX_DivS32(sOffset, ROW_HEIGHT);
     return start + row;
 }
 
-static void func_ov062_0218cfd4(UtilTask *task, void *arg) {
+static void UtilSceneSetList_ScrollUp(UtilTask *task, void *arg) {
     int rest;
-    func_ov062_02191be4();
-    func_ov062_021802b4();
+    UtilScrollbar_Disable();
+    UtilFocus_Hide();
     if (sOffset > 6) {
         sOffset -= 6;
     } else {
@@ -937,44 +937,44 @@ static void func_ov062_0218cfd4(UtilTask *task, void *arg) {
     }
     rest = FX_ModS32(sOffset, ROW_HEIGHT);
     if (rest == ROW_HEIGHT - 6) {
-        func_ov062_0218c3b4();
+        UtilSceneSetList_DrawRows();
         return;
     }
     if (rest > ROW_HEIGHT - 6) {
         sOffset += ROW_HEIGHT - rest;
         rest = 0;
     }
-    func_ov062_0218cae8();
+    UtilSceneSetList_UpdateObjPositions();
     if (rest) {
         return;
     }
-    func_ov062_02191bc0(sOffset * THUMB_RANGE / MAX_OFFSET);
-    func_ov062_02191bcc();
-    func_ov062_0218d29c();
+    UtilScrollbar_SetOffset(sOffset * THUMB_RANGE / MAX_OFFSET);
+    UtilScrollbar_Enable();
+    UtilSceneSetList_SelectCurrentRow();
     sList->scroll = NULL;
-    func_ov062_0219ac88(0, task);
+    UtilTask_RemoveLater(0, task);
 }
 
-static void func_ov062_0218d09c(UtilTask *task, void *arg) {
+static void UtilSceneSetList_ScrollDown(UtilTask *task, void *arg) {
     int rest;
-    func_ov062_02191be4();
-    func_ov062_021802b4();
+    UtilScrollbar_Disable();
+    UtilFocus_Hide();
     sOffset += 6;
     rest = FX_ModS32(sOffset, ROW_HEIGHT);
     if (rest >= 6) {
-        func_ov062_0218cae8();
+        UtilSceneSetList_UpdateObjPositions();
         return;
     }
     sOffset -= rest;
-    func_ov062_0218c3b4();
-    func_ov062_02191bc0(sOffset * THUMB_RANGE / MAX_OFFSET);
-    func_ov062_02191bcc();
-    func_ov062_0218d29c();
+    UtilSceneSetList_DrawRows();
+    UtilScrollbar_SetOffset(sOffset * THUMB_RANGE / MAX_OFFSET);
+    UtilScrollbar_Enable();
+    UtilSceneSetList_SelectCurrentRow();
     sList->scroll = NULL;
-    func_ov062_0219ac88(0, task);
+    UtilTask_RemoveLater(0, task);
 }
 
-static void func_ov062_0218d140(UtilTask *task, void *arg) {
+static void UtilSceneSetList_SetBgOffsetVBlank(UtilTask *task, void *arg) {
     int start, y;
     if (!sList->dirty) {
         return;
@@ -986,27 +986,27 @@ static void func_ov062_0218d140(UtilTask *task, void *arg) {
     sList->dirty = FALSE;
 }
 
-static void func_ov062_0218d1c4(void) {
+static void UtilSceneSetList_ShowFocus(void) {
     u8 focus[] = {0, 0, 1, 2, 0, 0, 0, 1, 2, 0, 0, 3, 4, 5};
     UtilRect rect;
     int index = focus[sSelection];
     if (index >= 3) {
-        func_ov062_02180108(3, sFocusRects[index].left, sFocusRects[index].right, sFocusRects[index].top);
+        UtilFocus_ShowSides(3, sFocusRects[index].left, sFocusRects[index].right, sFocusRects[index].top);
         return;
     }
     rect = sFocusRects[index];
     rect.top += sRow * ROW_HEIGHT;
-    func_ov062_02180108(1, rect.left, rect.right, rect.top);
+    UtilFocus_ShowSides(1, rect.left, rect.right, rect.top);
 }
 
-static void func_ov062_0218d29c(void) {
+static void UtilSceneSetList_SelectCurrentRow(void) {
     UtilSetting *setting;
     int index;
     if (sSelection == FIELD_TEST || sSelection == FIELD_SAVE || sSelection == FIELD_BACK) {
-        func_ov062_0218d1c4();
+        UtilSceneSetList_ShowFocus();
         return;
     }
-    setting = func_ov062_02192638();
+    setting = UtilSetting_GetCurrent();
     index = sRow + FX_DivS32(sOffset, ROW_HEIGHT);
     switch (index) {
         case 2:
@@ -1027,18 +1027,18 @@ static void func_ov062_0218d29c(void) {
             sSelection = sRowFields[index];
             break;
     }
-    func_ov062_0218d1c4();
+    UtilSceneSetList_ShowFocus();
 }
 
-static void func_ov062_0218d34c(int field) {
+static void UtilSceneSetList_SelectField(int field) {
     sSelection = field;
     // The original also looks up the three fixed buttons here. Their focus rectangles ignore the row.
-    sRow = func_ov062_0218cf6c(sFieldRows[field]);
-    func_ov062_0218d1c4();
+    sRow = UtilSceneSetList_GetRowOfIndex(sFieldRows[field]);
+    UtilSceneSetList_ShowFocus();
 }
 
-static void func_ov062_0218d37c(int direction) {
-    UtilSetting *setting = func_ov062_02192638();
+static void UtilSceneSetList_MoveSelection(int direction) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     int result = 0;
     int field = sSelection;
     if (sSelection == FIELD_DNS_MANUAL && !setting->autoIp && (direction == 0 || direction == 2)) {
@@ -1068,15 +1068,15 @@ static void func_ov062_0218d37c(int direction) {
                 if (sList->buttonError) {
                     return;
                 }
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 sList->buttonError = TRUE;
                 return;
             } else if (direction == 3) {
                 sSelection = FIELD_SSID;
                 sRow = 0;
                 sOffset = 0;
-                func_ov062_0218c3b4();
-                func_ov062_02191bc0(0);
+                UtilSceneSetList_DrawRows();
+                UtilScrollbar_SetOffset(0);
             } else {
                 result = 2;
             }
@@ -1088,13 +1088,13 @@ static void func_ov062_0218d37c(int direction) {
                 sSelection = FIELD_DNS2;
                 sRow = 3;
                 sOffset = MAX_OFFSET;
-                func_ov062_0218c3b4();
-                func_ov062_02191bc0(THUMB_RANGE);
+                UtilSceneSetList_DrawRows();
+                UtilScrollbar_SetOffset(THUMB_RANGE);
             } else if (direction == 3) {
                 if (sList->buttonError) {
                     return;
                 }
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 sList->buttonError = TRUE;
                 return;
             } else if (field == FIELD_SAVE) {
@@ -1108,16 +1108,16 @@ static void func_ov062_0218d37c(int direction) {
                 if (sRow) {
                     sRow--;
                 } else {
-                    func_ov062_02193240(19);
-                    sList->scroll = func_ov062_0219abe0(0, func_ov062_0218cfd4, NULL, UTIL_TASK_PRIORITY_UI);
+                    UtilSound_Play(19);
+                    sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollUp, NULL, UTIL_TASK_PRIORITY_UI);
                     return;
                 }
             } else if (direction == 3) {
                 if (sRow < 3) {
                     sRow++;
                 } else {
-                    func_ov062_02193240(19);
-                    sList->scroll = func_ov062_0219abe0(0, func_ov062_0218d09c, NULL, UTIL_TASK_PRIORITY_UI);
+                    UtilSound_Play(19);
+                    sList->scroll = UtilTask_Add(0, UtilSceneSetList_ScrollDown, NULL, UTIL_TASK_PRIORITY_UI);
                     return;
                 }
             } else {
@@ -1133,38 +1133,38 @@ static void func_ov062_0218d37c(int direction) {
                 } else {
                     break;
                 }
-                func_ov062_02193240(8);
-                func_ov062_0218d1c4();
+                UtilSound_Play(8);
+                UtilSceneSetList_ShowFocus();
             }
             break;
     }
     if (result == 2) {
         return;
     }
-    func_ov062_02193240(8);
+    UtilSound_Play(8);
     if (!result) {
-        func_ov062_0218d29c();
+        UtilSceneSetList_SelectCurrentRow();
     }
 }
 
-static void func_ov062_0218d66c(void) {
-    func_ov062_021919c0(sList->palette[1], sButtonColors[sSelection - FIELD_TEST],
-                        sButtonColors[sSelection - FIELD_TEST]);
+static void UtilSceneSetList_HighlightSelection(void) {
+    UtilScreen_LoadPalette(sList->palette[1], sButtonColors[sSelection - FIELD_TEST],
+                           sButtonColors[sSelection - FIELD_TEST]);
 }
 
-static void func_ov062_0218d6a0(UtilTask *task, void *arg) {
+static void UtilSceneSetList_UpdateHighlight(UtilTask *task, void *arg) {
     int i;
     for (i = 0; i < 4; i++) {
         if (sList->highlight[i]) {
             sList->highlight[i]--;
             if (!sList->highlight[i]) {
-                func_ov062_0218c3b4();
+                UtilSceneSetList_DrawRows();
             }
         }
     }
 }
 
-static void func_ov062_0218d6f4(void) {
+static void UtilSceneSetList_StartHighlight(void) {
     u8 fields[] = {FIELD_IP_AUTO, FIELD_IP_MANUAL, FIELD_DNS_AUTO, FIELD_DNS_MANUAL};
     int i;
     for (i = 0; i < 4; i++) {
@@ -1181,8 +1181,8 @@ static void func_ov062_0218d6f4(void) {
     }
 }
 
-static BOOL func_ov062_0218d7b8(void) {
-    UtilSetting *setting = func_ov062_02192638();
+static BOOL UtilSceneSetList_IsSettingValid(void) {
+    UtilSetting *setting = UtilSetting_GetCurrent();
     if (!setting->profile.ssid[0]) {
         return FALSE;
     }
@@ -1204,23 +1204,23 @@ static BOOL func_ov062_0218d7b8(void) {
     return TRUE;
 }
 
-static void func_ov062_0218d858(void) {
-    if (func_ov062_02194864()) {
+static void UtilSceneSetList_WaitErrorWindow(void) {
+    if (UtilWindow_GetSelection()) {
         return;
     }
-    func_ov062_02193240(6);
-    func_ov062_02194820();
-    func_ov062_02191a28(sList->palette[0]);
-    func_ov062_02183e88(func_ov062_0218d898);
+    UtilSound_Play(6);
+    UtilWindow_Close();
+    UtilScreen_LoadAllPalettes(sList->palette[0]);
+    UtilMain_SetScene(UtilSceneSetList_WaitErrorWindowClose);
 }
 
-static void func_ov062_0218d898(void) {
-    if (func_ov062_02194878()) {
+static void UtilSceneSetList_WaitErrorWindowClose(void) {
+    if (UtilWindow_IsOpen()) {
         return;
     }
-    func_ov062_02183e88(func_ov062_0218b8c0);
+    UtilMain_SetScene(UtilSceneSetList_Update);
 }
 
-void func_ov062_0218d8b8(BOOL manual) {
+void UtilSceneSetList_SetManual(BOOL manual) {
     sManual = manual;
 }

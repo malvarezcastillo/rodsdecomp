@@ -46,13 +46,13 @@ typedef struct WDSWork {
     CRYPTORC4Context rc4Context;
 } WDSWork; // size: 0x1d9c
 
-int func_ov062_0216460c(void);
-int func_ov062_02164618(void *work, WMCallbackFunc callback, u16 dmaNo, BOOL blink);
-int func_ov062_021646b0(WMCallbackFunc callback);
-int func_ov062_021646f0(WMCallbackFunc callback);
-int func_ov062_021647b8(WMCallbackFunc callback);
-int func_ov062_021647f0(int index, WDSBriefApInfo *info);
-int func_ov062_0216488c(WDSBriefApInfo *info);
+int WDS_GetWorkSize(void);
+int WDS_Init(void *work, WMCallbackFunc callback, u16 dmaNo, BOOL blink);
+int WDS_End(WMCallbackFunc callback);
+int WDS_StartScan(WMCallbackFunc callback);
+int WDS_EndScan(WMCallbackFunc callback);
+int WDS_GetApInfo(int index, WDSBriefApInfo *info);
+int WDS_GetAllApInfo(WDSBriefApInfo *info);
 
 #ifdef __cplusplus
 }

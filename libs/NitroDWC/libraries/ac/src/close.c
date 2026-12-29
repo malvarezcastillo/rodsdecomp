@@ -3,12 +3,12 @@
 #include <ac/dwc_ac_private.h>
 #include <auth/dwc_netcheck.h>
 
-static int func_ov062_0216289c(void);
-static BOOL func_ov062_0216292c(void);
+static int DWCi_AC_CloseWcm(void);
+static BOOL DWCi_AC_CloseSoc(void);
 
-BOOL func_ov062_02162814(u8 *phase) {
+BOOL DWCi_AC_UpdateClose(u8 *phase) {
     if (*phase <= DWC_AC_PHASE_SOC_START) {
-        int result = func_ov062_0216289c();
+        int result = DWCi_AC_CloseWcm();
 
         if (result == 1) {
             *phase = DWC_AC_PHASE_NULL;
@@ -23,14 +23,14 @@ BOOL func_ov062_02162814(u8 *phase) {
         DWC_Netcheck_Destroy();
         *phase = DWC_AC_PHASE_SOC_WAIT;
     } else if (*phase < DWC_AC_PHASE_ERROR) {
-        if (func_ov062_0216292c() == TRUE) {
+        if (DWCi_AC_CloseSoc() == TRUE) {
             *phase = DWC_AC_PHASE_SOC_START;
         }
     }
     return FALSE;
 }
 
-static int func_ov062_0216289c(void) {
+static int DWCi_AC_CloseWcm(void) {
     switch (WCM_GetPhase()) {
         case WCM_PHASE_NULL:
             return 1;
@@ -50,13 +50,13 @@ static int func_ov062_0216289c(void) {
             WCM_TerminateAsync();
             break;
         case WCM_PHASE_FATAL_ERROR:
-            func_ov062_02161b0c(0);
+            DWCi_AC_SetError(0);
             return -1;
     }
     return 0;
 }
 
-static BOOL func_ov062_0216292c(void) {
+static BOOL DWCi_AC_CloseSoc(void) {
     int result;
 
     if (SOCLiConfigPtr == NULL) {

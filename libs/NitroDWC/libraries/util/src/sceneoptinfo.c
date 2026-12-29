@@ -1,28 +1,28 @@
 #include <util_private.h>
 
-static void func_ov062_021855a8(void);
-static void func_ov062_02185628(void);
-static void func_ov062_0218582c(void);
-static void func_ov062_02185880(void);
-static void func_ov062_021858bc(void);
-static void func_ov062_021858e4(void);
-static void func_ov062_021858f8(void);
-static void func_ov062_02185918(void);
-static void func_ov062_0218591c(void);
-static void func_ov062_02185944(void);
-static void func_ov062_02185964(void);
-static void func_ov062_021859b4(void);
+static void UtilSceneOptInfo_LoadGraphics(void);
+static void UtilSceneOptInfo_DrawInfo(void);
+static void UtilSceneOptInfo_FadeIn(void);
+static void UtilSceneOptInfo_WaitFadeIn(void);
+static void UtilSceneOptInfo_WaitButtonOpen(void);
+static void UtilSceneOptInfo_Update(void);
+static void UtilSceneOptInfo_UpdateInput(void);
+static void UtilSceneOptInfo_UpdateAfterInput(void);
+static void UtilSceneOptInfo_HandleSelection(void);
+static void UtilSceneOptInfo_StartCloseDelay(void);
+static void UtilSceneOptInfo_FadeOut(void);
+static void UtilSceneOptInfo_WaitFadeOut(void);
 
-void func_ov062_02185574(void) {
-    func_ov062_021855a8();
-    func_ov062_02180380(17);
-    func_ov062_0217fd54(58, -1, 0);
-    func_ov062_02185628();
-    func_ov062_02183e88(func_ov062_0218582c);
+void UtilSceneOptInfo_Start(void) {
+    UtilSceneOptInfo_LoadGraphics();
+    UtilHeadline_Load(17);
+    UtilComment_Show(58, -1, 0);
+    UtilSceneOptInfo_DrawInfo();
+    UtilMain_SetScene(UtilSceneOptInfo_FadeIn);
 }
 
-static void func_ov062_021855a8(void) {
-    func_ov062_0217fec0("char/jb5Info.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneOptInfo_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/jb5Info.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -30,8 +30,8 @@ static void func_ov062_021855a8(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_02185628(void) {
-    UtilCanvas *canvas = func_ov062_02198f28(0, 0);
+static void UtilSceneOptInfo_DrawInfo(void) {
+    UtilCanvas *canvas = UtilFont_CreateBgCanvas(0, 0);
     DWCWiFiInfo info;
     u32 groups[4];
     u16 text[20];
@@ -43,8 +43,9 @@ static void func_ov062_02185628(void) {
     OS_GetMacAddress(mac);
     OS_SNPrintf((char *)ascii, sizeof(ascii), "%02X-%02X-%02X-%02X-%02X-%02X", mac[0], mac[1], mac[2], mac[3], mac[4],
                 mac[5]);
-    func_ov062_0219a728(text, ascii, 20);
-    func_ov062_02199348(canvas, 8, 64, 240, 28, 2, NNS_G2D_HORIZONTALALIGN_CENTER | NNS_G2D_VERTICALALIGN_MIDDLE, text);
+    UtilStr_CopyToUtf16(text, ascii, 20);
+    UtilFont_DrawTextRect(canvas, 8, 64, 240, 28, 2, NNS_G2D_HORIZONTALALIGN_CENTER | NNS_G2D_VERTICALALIGN_MIDDLE,
+                          text);
 
     DWCi_BM_GetWiFiInfo(&info);
     id = info.attestedUserId;
@@ -56,95 +57,95 @@ static void func_ov062_02185628(void) {
             id /= 10000;
         }
         OS_SNPrintf((char *)ascii, sizeof(ascii), "%04d-%04d-%04d-%04d", groups[0], groups[1], groups[2], groups[3]);
-        func_ov062_0219a728(text, ascii, 20);
+        UtilStr_CopyToUtf16(text, ascii, 20);
     } else {
         OS_SNPrintf((char *)ascii, sizeof(ascii), "-------------------");
-        func_ov062_0219a728(text, ascii, 20);
+        UtilStr_CopyToUtf16(text, ascii, 20);
     }
-    func_ov062_02199348(canvas, 8, 120, 240, 28, 2, NNS_G2D_HORIZONTALALIGN_CENTER | NNS_G2D_VERTICALALIGN_MIDDLE,
-                        text);
-    func_ov062_021994b4(canvas);
+    UtilFont_DrawTextRect(canvas, 8, 120, 240, 28, 2, NNS_G2D_HORIZONTALALIGN_CENTER | NNS_G2D_VERTICALALIGN_MIDDLE,
+                          text);
+    UtilFont_SetCanvasDirty(canvas);
 }
 
-static void func_ov062_0218582c(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(1, GX_PLANEMASK_BG0);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_02185880);
+static void UtilSceneOptInfo_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneOptInfo_WaitFadeIn);
 }
 
-static void func_ov062_02185880(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneOptInfo_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217ff50(2);
-    func_ov062_02183e88(func_ov062_021858bc);
+    UtilCommon_OpenButton(2);
+    UtilMain_SetScene(UtilSceneOptInfo_WaitButtonOpen);
 }
 
-static void func_ov062_021858bc(void) {
-    if (func_ov062_0217f7f4() == -2) {
+static void UtilSceneOptInfo_WaitButtonOpen(void) {
+    if (UtilButton_GetSelection() == -2) {
         return;
     }
-    func_ov062_0217f868();
-    func_ov062_02183e88(func_ov062_021858e4);
+    UtilButton_Enable();
+    UtilMain_SetScene(UtilSceneOptInfo_Update);
 }
 
-static void func_ov062_021858e4(void) {
-    func_ov062_021858f8();
-    func_ov062_02185918();
-    func_ov062_0218591c();
+static void UtilSceneOptInfo_Update(void) {
+    UtilSceneOptInfo_UpdateInput();
+    UtilSceneOptInfo_UpdateAfterInput();
+    UtilSceneOptInfo_HandleSelection();
 }
 
-static void func_ov062_021858f8(void) {
-    if (func_ov062_02199d1c(PAD_BUTTON_B)) {
-        func_ov062_0217f808(0);
+static void UtilSceneOptInfo_UpdateInput(void) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_B)) {
+        UtilButton_SelectIfNone(0);
     }
 }
 
-static void func_ov062_02185918(void) {}
+static void UtilSceneOptInfo_UpdateAfterInput(void) {}
 
-static void func_ov062_0218591c(void) {
-    if (func_ov062_0217f7f4() != 0) {
+static void UtilSceneOptInfo_HandleSelection(void) {
+    if (UtilButton_GetSelection() != 0) {
         return;
     }
-    func_ov062_02193240(7);
-    func_ov062_02183e88(func_ov062_02185944);
+    UtilSound_Play(7);
+    UtilMain_SetScene(UtilSceneOptInfo_StartCloseDelay);
 }
 
-static void func_ov062_02185944(void) {
-    func_ov062_0217f880();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_02185964);
+static void UtilSceneOptInfo_StartCloseDelay(void) {
+    UtilButton_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneOptInfo_FadeOut);
 }
 
-static void func_ov062_02185964(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneOptInfo_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    func_ov062_0217f7c4();
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_021859b4);
+    UtilButton_Close();
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneOptInfo_WaitFadeOut);
 }
 
-static void func_ov062_021859b4(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneOptInfo_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    if (!func_ov062_0217f83c()) {
+    if (!UtilButton_IsNotClosing()) {
         return;
     }
-    func_ov062_0219918c(0);
-    func_ov062_0217fe28();
-    func_ov062_02199584(1, GX_PLANEMASK_BG0);
-    func_ov062_02199584(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e98(0, 1);
-    func_ov062_02183e88(func_ov062_02185a24);
+    UtilFont_DeleteBgCanvasOfScreen(0);
+    UtilComment_Hide();
+    UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_HidePlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetStepButtonModes(0, 1);
+    UtilMain_SetScene(UtilSceneOptMenu_Start);
 }

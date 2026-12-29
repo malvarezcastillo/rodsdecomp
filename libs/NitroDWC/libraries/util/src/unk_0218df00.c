@@ -2,37 +2,37 @@
 
 static u8 sSecondPress;
 
-static BOOL func_ov062_0218df00(void);
-static void func_ov062_0218df5c(void);
-static void func_ov062_0218dfdc(void);
-static void func_ov062_0218e010(void);
-static void func_ov062_0218e03c(void);
-static void func_ov062_0218e064(void);
-static void func_ov062_0218e084(void);
-static void func_ov062_0218e0bc(void);
-static void func_ov062_0218e0c0(void);
-static void func_ov062_0218e0ec(void);
-static void func_ov062_0218e10c(void);
-static void func_ov062_0218e170(void);
-static void func_ov062_0218e22c(void);
-static void func_ov062_0218e304(void);
-static void func_ov062_0218e330(void);
+static BOOL UtilSceneSetRakuButton2_IsFolded(void);
+static void UtilSceneSetRakuButton2_LoadGraphics(void);
+static void UtilSceneSetRakuButton2_FadeIn(void);
+static void UtilSceneSetRakuButton2_WaitFadeIn(void);
+static void UtilSceneSetRakuButton2_WaitButtonOpen(void);
+static void UtilSceneSetRakuButton2_Update(void);
+static void UtilSceneSetRakuButton2_UpdateInput(void);
+static void UtilSceneSetRakuButton2_UpdateAfterInput(void);
+static void UtilSceneSetRakuButton2_HandleSelection(void);
+static void UtilSceneSetRakuButton2_StartCloseDelay(void);
+static void UtilSceneSetRakuButton2_FadeOut(void);
+static void UtilSceneSetRakuButton2_WaitFadeOut(void);
+static void UtilSceneSetRakuButton2_UpdateStatus(void);
+static void UtilSceneSetRakuButton2_WaitErrorWindow(void);
+static void UtilSceneSetRakuButton2_WaitErrorWindowClose(void);
 
-static BOOL func_ov062_0218df00(void) {
+static BOOL UtilSceneSetRakuButton2_IsFolded(void) {
     return PAD_DetectFold() != 0;
 }
 
-void func_ov062_0218df20(void) {
+void UtilSceneSetRakuButton2_Start(void) {
     sSecondPress = FALSE;
-    func_ov062_0218df5c();
-    func_ov062_021803dc();
-    func_ov062_0217ff88(42);
-    func_ov062_0217f4f4(2);
-    func_ov062_02183e88(func_ov062_0218dfdc);
+    UtilSceneSetRakuButton2_LoadGraphics();
+    UtilHeadline_LoadSlotSetting();
+    UtilCommon_DrawMessage(42);
+    UtilAnime_Create(2);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_FadeIn);
 }
 
-static void func_ov062_0218df5c(void) {
-    func_ov062_0217fec0("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneSetRakuButton2_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -40,140 +40,140 @@ static void func_ov062_0218df5c(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_0218dfdc(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_0218e010);
+static void UtilSceneSetRakuButton2_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_WaitFadeIn);
 }
 
-static void func_ov062_0218e010(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneSetRakuButton2_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217ff50(1);
-    func_ov062_02183e88(func_ov062_0218e03c);
+    UtilCommon_OpenButton(1);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_WaitButtonOpen);
 }
 
-static void func_ov062_0218e03c(void) {
-    if (func_ov062_0217f7f4() == -2) {
+static void UtilSceneSetRakuButton2_WaitButtonOpen(void) {
+    if (UtilButton_GetSelection() == -2) {
         return;
     }
-    func_ov062_0217f868();
-    func_ov062_02183e88(func_ov062_0218e064);
+    UtilButton_Enable();
+    UtilMain_SetScene(UtilSceneSetRakuButton2_Update);
 }
 
-static void func_ov062_0218e064(void) {
+static void UtilSceneSetRakuButton2_Update(void) {
     OS_Sleep(10);
-    func_ov062_0218e22c();
-    func_ov062_0218e084();
-    func_ov062_0218e0bc();
-    func_ov062_0218e0c0();
+    UtilSceneSetRakuButton2_UpdateStatus();
+    UtilSceneSetRakuButton2_UpdateInput();
+    UtilSceneSetRakuButton2_UpdateAfterInput();
+    UtilSceneSetRakuButton2_HandleSelection();
 }
 
-static void func_ov062_0218e084(void) {
-    if (func_ov062_02199d1c(PAD_BUTTON_B)) {
-        func_ov062_0217f808(0);
+static void UtilSceneSetRakuButton2_UpdateInput(void) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_B)) {
+        UtilButton_SelectIfNone(0);
         return;
     }
-    if (func_ov062_0218df00()) {
-        func_ov062_0217f808(0);
+    if (UtilSceneSetRakuButton2_IsFolded()) {
+        UtilButton_SelectIfNone(0);
     }
 }
 
-static void func_ov062_0218e0bc(void) {}
+static void UtilSceneSetRakuButton2_UpdateAfterInput(void) {}
 
-static void func_ov062_0218e0c0(void) {
-    if (func_ov062_0217f7f4() != 0) {
+static void UtilSceneSetRakuButton2_HandleSelection(void) {
+    if (UtilButton_GetSelection() != 0) {
         return;
     }
-    func_ov062_021932a8();
-    func_ov062_02193240(7);
-    func_ov062_02183e88(func_ov062_0218e0ec);
+    UtilSound_Stop();
+    UtilSound_Play(7);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_StartCloseDelay);
 }
 
-static void func_ov062_0218e0ec(void) {
-    func_ov062_0217f880();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_0218e10c);
+static void UtilSceneSetRakuButton2_StartCloseDelay(void) {
+    UtilButton_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_FadeOut);
 }
 
-static void func_ov062_0218e10c(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetRakuButton2_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    func_ov062_0217f7c4();
+    UtilButton_Close();
     if (!sSecondPress) {
-        func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+        UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
     }
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_0218e170);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_WaitFadeOut);
 }
 
-static void func_ov062_0218e170(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneSetRakuButton2_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    if (!sSecondPress && func_ov062_02198a1c(1)) {
+    if (!sSecondPress && UtilEffect_IsActive(1)) {
         return;
     }
-    if (!func_ov062_0217f83c()) {
+    if (!UtilButton_IsNotClosing()) {
         return;
     }
-    func_ov062_0217f5c4();
-    func_ov062_0219918c(0);
+    UtilAnime_Delete();
+    UtilFont_DeleteBgCanvasOfScreen(0);
     if (!sSecondPress) {
-        func_ov062_0217fe28();
-        func_ov062_02199584(1, GX_PLANEMASK_BG0);
+        UtilComment_Hide();
+        UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
     }
-    func_ov062_0218456c();
+    UtilRaku_Destroy();
     if (!sSecondPress) {
-        func_ov062_02183e98(2, 1);
-        func_ov062_02183e88(func_ov062_0218fc10);
+        UtilMain_SetStepButtonModes(2, 1);
+        UtilMain_SetScene(UtilSceneSetSelectWay_Start);
     } else {
-        func_ov062_02183e98(0, 0);
-        func_ov062_02183e88(func_ov062_0218e350);
+        UtilMain_SetStepButtonModes(0, 0);
+        UtilMain_SetScene(UtilSceneSetRakuComplete_Start);
     }
 }
 
-static void func_ov062_0218e22c(void) {
-    switch (func_ov062_02184590()) {
+static void UtilSceneSetRakuButton2_UpdateStatus(void) {
+    switch (UtilRaku_GetState()) {
         case 3:
             sSecondPress = TRUE;
-            func_ov062_021932a8();
-            func_ov062_0218464c();
-            func_ov062_02183e88(func_ov062_0218e0ec);
+            UtilSound_Stop();
+            UtilRaku_SaveResult();
+            UtilMain_SetScene(UtilSceneSetRakuButton2_StartCloseDelay);
             break;
         case 4:
             sSecondPress = FALSE;
-            func_ov062_021932a8();
-            func_ov062_02193240(9);
-            func_ov062_021944f4(13, 1, TRUE, -1, 0);
-            func_ov062_0217f880();
-            func_ov062_02183e88(func_ov062_0218e304);
+            UtilSound_Stop();
+            UtilSound_Play(9);
+            UtilWindow_Open(13, 1, TRUE, -1, 0);
+            UtilButton_Disable();
+            UtilMain_SetScene(UtilSceneSetRakuButton2_WaitErrorWindow);
             break;
         case 5:
             sSecondPress = FALSE;
-            func_ov062_021932a8();
-            func_ov062_02193240(18);
-            func_ov062_021944f4(14, 1, TRUE, -1, 0);
-            func_ov062_0217f880();
-            func_ov062_02183e88(func_ov062_0218e304);
+            UtilSound_Stop();
+            UtilSound_Play(18);
+            UtilWindow_Open(14, 1, TRUE, -1, 0);
+            UtilButton_Disable();
+            UtilMain_SetScene(UtilSceneSetRakuButton2_WaitErrorWindow);
             break;
     }
 }
 
-static void func_ov062_0218e304(void) {
-    if (func_ov062_02194864() != 0) {
+static void UtilSceneSetRakuButton2_WaitErrorWindow(void) {
+    if (UtilWindow_GetSelection() != 0) {
         return;
     }
-    func_ov062_02193240(6);
-    func_ov062_02194820();
-    func_ov062_02183e88(func_ov062_0218e330);
+    UtilSound_Play(6);
+    UtilWindow_Close();
+    UtilMain_SetScene(UtilSceneSetRakuButton2_WaitErrorWindowClose);
 }
 
-static void func_ov062_0218e330(void) {
-    if (func_ov062_02194878()) {
+static void UtilSceneSetRakuButton2_WaitErrorWindowClose(void) {
+    if (UtilWindow_IsOpen()) {
         return;
     }
-    func_ov062_02183e88(func_ov062_0218e0ec);
+    UtilMain_SetScene(UtilSceneSetRakuButton2_StartCloseDelay);
 }

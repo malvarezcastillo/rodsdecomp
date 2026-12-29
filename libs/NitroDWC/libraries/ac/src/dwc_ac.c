@@ -7,11 +7,11 @@
 
 extern u8 *WCM_GetApEssid(u16 *length);
 
-static DWCACControl *data_ov062_021cf5ac = NULL;
-static DWCNetcheckParam *data_ov062_021cf5a8 = NULL;
-static SOCConfig *data_ov062_021cf5a4 = NULL;
-static u8 *data_ov062_021cf5a0 = NULL;
-static DWCACWork *data_ov062_021cf5b0 = NULL;
+static DWCACControl *sAcControl = NULL;
+static DWCNetcheckParam *sAcNetcheckParam = NULL;
+static SOCConfig *sAcSocConfig = NULL;
+static u8 *sAcWcmWork = NULL;
+static DWCACWork *sAcWork = NULL;
 
 BOOL DWC_AC_Create(DWCACConfig *config) {
     DWCACControl *control;
@@ -19,31 +19,31 @@ BOOL DWC_AC_Create(DWCACConfig *config) {
     DWCNetcheckParam *netcheck;
     s32 result;
 
-    data_ov062_021cf5ac = config->alloc(DWC_AC_WORK_CONTROL, sizeof(DWCACControl));
-    MI_CpuClear32(data_ov062_021cf5ac, sizeof(DWCACControl));
+    sAcControl = config->alloc(DWC_AC_WORK_CONTROL, sizeof(DWCACControl));
+    MI_CpuClear32(sAcControl, sizeof(DWCACControl));
 
-    control = data_ov062_021cf5ac;
+    control = sAcControl;
     control->alloc = config->alloc;
     control->free = config->free;
     control->phase = DWC_AC_PHASE_STARTUP;
     control->lastPhase = DWC_AC_PHASE_STARTUP;
     control->allocated = DWC_AC_WORK_CONTROL;
 
-    data_ov062_021cf5b0 = func_ov062_02161870(DWC_AC_WORK_MAIN, sizeof(DWCACWork));
-    data_ov062_021cf5a0 = func_ov062_02161870(DWC_AC_WORK_WCM, WCM_WORK_SIZE);
-    data_ov062_021cf5a4 = func_ov062_02161870(DWC_AC_WORK_SOC, sizeof(SOCConfig));
-    data_ov062_021cf5a8 = func_ov062_02161870(DWC_AC_WORK_NETCHECK, sizeof(DWCNetcheckParam));
+    sAcWork = DWCi_AC_AllocWork(DWC_AC_WORK_MAIN, sizeof(DWCACWork));
+    sAcWcmWork = DWCi_AC_AllocWork(DWC_AC_WORK_WCM, WCM_WORK_SIZE);
+    sAcSocConfig = DWCi_AC_AllocWork(DWC_AC_WORK_SOC, sizeof(SOCConfig));
+    sAcNetcheckParam = DWCi_AC_AllocWork(DWC_AC_WORK_NETCHECK, sizeof(DWCNetcheckParam));
 
-    MI_CpuClear32(data_ov062_021cf5b0, sizeof(DWCACWork));
-    MI_CpuClear32(data_ov062_021cf5a0, WCM_WORK_SIZE);
-    MI_CpuClear32(data_ov062_021cf5a4, sizeof(SOCConfig));
-    MI_CpuClear32(data_ov062_021cf5a8, sizeof(DWCNetcheckParam));
+    MI_CpuClear32(sAcWork, sizeof(DWCACWork));
+    MI_CpuClear32(sAcWcmWork, WCM_WORK_SIZE);
+    MI_CpuClear32(sAcSocConfig, sizeof(SOCConfig));
+    MI_CpuClear32(sAcNetcheckParam, sizeof(DWCNetcheckParam));
 
-    work = data_ov062_021cf5b0;
+    work = sAcWork;
     work->dmaNo = config->dmaNo;
     work->powerMode = config->powerMode;
 
-    netcheck = data_ov062_021cf5a8;
+    netcheck = sAcNetcheckParam;
     netcheck->alloc = (DWCAuthAlloc)config->alloc;
     netcheck->free = (DWCAuthFree)config->free;
     netcheck->bmworkarea = NULL;
@@ -53,51 +53,51 @@ BOOL DWC_AC_Create(DWCACConfig *config) {
 
     DWCi_BM_GetApInfo(work);
 
-    result = WCM_Init(data_ov062_021cf5a0, WCM_WORK_SIZE);
+    result = WCM_Init(sAcWcmWork, WCM_WORK_SIZE);
     if (result == WCM_RESULT_FAILURE || result > WCM_RESULT_REJECT) {
-        func_ov062_02161914();
+        DWCi_AC_FreeAllWork();
         return FALSE;
     }
     return TRUE;
 }
 
 int DWC_AC_Process(void) {
-    u8 phase = func_ov062_02161af0();
+    u8 phase = DWCi_AC_GetPhase();
     int result;
 
     if (phase == DWC_AC_PHASE_STARTUP) {
-        phase = func_ov062_02163814();
+        phase = DWCi_AC_ProcessStartup();
     } else if (phase < DWC_AC_PHASE_CONNECT_START) {
         OSIntrMode enabled = OS_DisableInterrupts();
-        phase = func_ov062_02163044();
-        func_ov062_02161a90(phase);
+        phase = DWCi_AC_ProcessSearch();
+        DWCi_AC_SetPhase(phase);
         OS_RestoreInterrupts(enabled);
     } else if (phase < DWC_AC_PHASE_RETRY) {
-        phase = func_ov062_021622dc();
+        phase = DWCi_AC_ProcessConnect();
     } else if (phase < DWC_AC_PHASE_SOC_START) {
-        phase = func_ov062_02162f68();
+        phase = DWCi_AC_ProcessRetry();
     } else if (phase < DWC_AC_PHASE_COMPLETE) {
-        phase = func_ov062_0216389c();
+        phase = DWCi_AC_ProcessTest();
     } else if (phase == DWC_AC_PHASE_CLOSE) {
-        phase = func_ov062_02162974();
+        phase = DWCi_AC_ProcessClose();
     }
 
-    func_ov062_02161a90(phase);
+    DWCi_AC_SetPhase(phase);
 
     if (phase == DWC_AC_PHASE_COMPLETE) {
-        result = func_ov062_02161c34();
-        func_ov062_02161bfc();
+        result = DWCi_AC_GetCompleteResult();
+        DWCi_AC_FreeConnectWork();
         return result;
     }
     if (phase == DWC_AC_PHASE_ERROR) {
-        func_ov062_02161bfc();
+        DWCi_AC_FreeConnectWork();
         return -1;
     }
     return 0;
 }
 
 int DWC_AC_GetStatus(void) {
-    u8 phase = func_ov062_02161af0();
+    u8 phase = DWCi_AC_GetPhase();
 
     if (phase <= DWC_AC_PHASE_STARTUP) {
         return DWC_AC_STATE_NULL;
@@ -123,27 +123,27 @@ int DWC_AC_GetStatus(void) {
     if (phase == DWC_AC_PHASE_CLOSE) {
         return DWC_AC_STATE_RETRY;
     }
-    return func_ov062_02162998();
+    return DWCi_AC_GetErrorStatus();
 }
 
 u8 DWC_AC_GetApType(void) {
     u8 type = DWC_AC_AP_TYPE_FALSE;
-    u8 phase = func_ov062_02161af0();
+    u8 phase = DWCi_AC_GetPhase();
 
     if (phase >= DWC_AC_PHASE_SOC_START && phase <= DWC_AC_PHASE_COMPLETE) {
-        type = data_ov062_021cf5ac->resultApType;
+        type = sAcControl->resultApType;
     }
     return type;
 }
 
 BOOL DWC_AC_GetApSpotInfo(u8 *apSpotInfo) {
     BOOL result = FALSE;
-    u8 phase = func_ov062_02161af0();
+    u8 phase = DWCi_AC_GetPhase();
 
     if (phase >= DWC_AC_PHASE_SOC_START && phase <= DWC_AC_PHASE_COMPLETE) {
-        if (data_ov062_021cf5ac->resultApType == DWC_AC_AP_TYPE_SHOP ||
-            data_ov062_021cf5ac->resultApType == DWC_AC_AP_TYPE_NINTENDOSPOT) {
-            MI_CpuCopy8(data_ov062_021cf5ac->apSpotInfo, apSpotInfo, sizeof(data_ov062_021cf5ac->apSpotInfo));
+        if (sAcControl->resultApType == DWC_AC_AP_TYPE_SHOP ||
+            sAcControl->resultApType == DWC_AC_AP_TYPE_NINTENDOSPOT) {
+            MI_CpuCopy8(sAcControl->apSpotInfo, apSpotInfo, sizeof(sAcControl->apSpotInfo));
             result = TRUE;
         }
     }
@@ -151,19 +151,19 @@ BOOL DWC_AC_GetApSpotInfo(u8 *apSpotInfo) {
 }
 
 BOOL DWC_AC_Destroy(void) {
-    u8 phase = func_ov062_02161af0();
+    u8 phase = DWCi_AC_GetPhase();
 
     if (phase == DWC_AC_PHASE_NULL || phase == DWC_AC_PHASE_ERROR) {
-        func_ov062_02161914();
+        DWCi_AC_FreeAllWork();
         return TRUE;
     }
-    func_ov062_02162814(&phase);
-    func_ov062_02161a90(phase);
+    DWCi_AC_UpdateClose(&phase);
+    DWCi_AC_SetPhase(phase);
     return FALSE;
 }
 
 void DWC_AC_SetSpecifyApEx(const void *ssid, const void *wep, int wepMode, const char *apSpotInfo, int overrideType) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
 
     if (apSpotInfo != NULL) {
         MI_CpuCopy8(apSpotInfo, control->apSpotInfo, sizeof(control->apSpotInfo));
@@ -175,7 +175,7 @@ void DWC_AC_SetSpecifyApEx(const void *ssid, const void *wep, int wepMode, const
 }
 
 void DWC_AC_SetSpecifyAp(const void *ssid, const void *wep, int wepMode) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
     int i;
     int length;
     const u8 *src = ssid;
@@ -206,14 +206,14 @@ void DWC_AC_SetSpecifyAp(const void *ssid, const void *wep, int wepMode) {
     work->config[0].wepMode = (u8)wepMode;
 }
 
-void func_ov062_02161844(int index, const void *config) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+void DWCi_AC_SetConfig(int index, const void *config) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     MI_CpuCopy32(config, &work->config[index], 0xf0);
 }
 
-void *func_ov062_02161870(u32 name, u32 size) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+void *DWCi_AC_AllocWork(u32 name, u32 size) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
 
     if (control->allocated & name) {
         return NULL;
@@ -222,8 +222,8 @@ void *func_ov062_02161870(u32 name, u32 size) {
     return control->alloc(name, size);
 }
 
-void func_ov062_021618b0(u32 name, void *ptr, u32 size) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+void DWCi_AC_FreeWork(u32 name, void *ptr, u32 size) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
 
     if (control == NULL) {
         return;
@@ -232,67 +232,67 @@ void func_ov062_021618b0(u32 name, void *ptr, u32 size) {
         control->allocated &= ~name;
         control->free(name, ptr, size);
         if (name == DWC_AC_WORK_CONTROL) {
-            data_ov062_021cf5ac = NULL;
+            sAcControl = NULL;
         }
     }
 }
 
-void func_ov062_02161914(void) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+void DWCi_AC_FreeAllWork(void) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
     void *work;
 
     if (control == NULL) {
         return;
     }
     if (control->allocated & DWC_AC_WORK_MAIN) {
-        work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+        work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
         control->allocated &= ~DWC_AC_WORK_MAIN;
         control->free(DWC_AC_WORK_MAIN, work, sizeof(DWCACWork));
     }
     if (control->allocated & DWC_AC_WORK_NETCHECK) {
-        work = func_ov062_02161a38(DWC_AC_WORK_NETCHECK);
+        work = DWCi_AC_GetWork(DWC_AC_WORK_NETCHECK);
         control->allocated &= ~DWC_AC_WORK_NETCHECK;
         control->free(DWC_AC_WORK_NETCHECK, work, sizeof(DWCNetcheckParam));
     }
     if (control->allocated & DWC_AC_WORK_SOC) {
-        work = func_ov062_02161a38(DWC_AC_WORK_SOC);
+        work = DWCi_AC_GetWork(DWC_AC_WORK_SOC);
         control->allocated &= ~DWC_AC_WORK_SOC;
         control->free(DWC_AC_WORK_SOC, work, sizeof(SOCConfig));
     }
     if (control->allocated & DWC_AC_WORK_WCM) {
-        work = func_ov062_02161a38(DWC_AC_WORK_WCM);
+        work = DWCi_AC_GetWork(DWC_AC_WORK_WCM);
         control->allocated &= ~DWC_AC_WORK_WCM;
         control->free(DWC_AC_WORK_WCM, work, WCM_WORK_SIZE);
     }
     if (control->allocated & DWC_AC_WORK_CONTROL) {
         control->allocated &= ~DWC_AC_WORK_CONTROL;
         control->free(DWC_AC_WORK_CONTROL, control, sizeof(DWCACControl));
-        data_ov062_021cf5ac = NULL;
+        sAcControl = NULL;
     }
 }
 
-void *func_ov062_02161a38(u32 name) {
+void *DWCi_AC_GetWork(u32 name) {
     if (name & DWC_AC_WORK_CONTROL) {
-        return data_ov062_021cf5ac;
+        return sAcControl;
     }
     if (name & DWC_AC_WORK_WCM) {
-        return data_ov062_021cf5a0;
+        return sAcWcmWork;
     }
     if (name & DWC_AC_WORK_SOC) {
-        return data_ov062_021cf5a4;
+        return sAcSocConfig;
     }
     if (name & DWC_AC_WORK_NETCHECK) {
-        return data_ov062_021cf5a8;
+        return sAcNetcheckParam;
     }
     if (name & DWC_AC_WORK_MAIN) {
-        return data_ov062_021cf5b0;
+        return sAcWork;
     }
     return NULL;
 }
 
-void func_ov062_02161a90(u8 phase) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+void DWCi_AC_SetPhase(u8 phase) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     control->phase = phase;
     if (phase >= DWC_AC_PHASE_COMPLETE) {
@@ -301,65 +301,64 @@ void func_ov062_02161a90(u8 phase) {
     if (phase > control->lastPhase) {
         control->lastPhase = phase;
         if (phase > DWC_AC_PHASE_CONNECT_START) {
-            control->apType = func_ov062_02161bec(work->apType);
+            control->apType = DWCi_AC_ConvertApType(work->apType);
             control->foundResult = work->found[work->foundIndex].result;
         }
     }
 }
 
-u8 func_ov062_02161af0(void) {
-    if (data_ov062_021cf5ac != NULL) {
-        return data_ov062_021cf5ac->phase;
+u8 DWCi_AC_GetPhase(void) {
+    if (sAcControl != NULL) {
+        return sAcControl->phase;
     }
     return DWC_AC_PHASE_NULL;
 }
 
-void func_ov062_02161b0c(int error) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+void DWCi_AC_SetError(int error) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
 
     control->error = error;
-    control->closePhase = func_ov062_02161af0();
+    control->closePhase = DWCi_AC_GetPhase();
 }
 
-int func_ov062_02161b30(void) {
-    return data_ov062_021cf5ac->error;
+int DWCi_AC_GetError(void) {
+    return sAcControl->error;
 }
 
-void func_ov062_02161b44(u8 type) {
+void DWCi_AC_SetResultAp(u8 type) {
     u8 *essid;
     int i;
 
-    data_ov062_021cf5ac->resultApType =
-        data_ov062_021cf5ac->overrideApType ? data_ov062_021cf5ac->overrideApType : func_ov062_02161bec(type);
+    sAcControl->resultApType = sAcControl->overrideApType ? sAcControl->overrideApType : DWCi_AC_ConvertApType(type);
 
     essid = WCM_GetApEssid(NULL);
     if (essid != NULL) {
         DC_InvalidateRange(essid, WCM_ESSID_SIZE);
-        func_ov062_02163db8(essid, data_ov062_021cf5ac->apSpotInfo);
+        DWCi_AC_GetShopApSpotInfo(essid, sAcControl->apSpotInfo);
     }
 
     for (i = 0; i < 10; i++) {
-        if (data_ov062_021cf5ac->apSpotInfo[i] < 0x20 || data_ov062_021cf5ac->apSpotInfo[i] > 0x7e) {
-            MI_CpuClear8(data_ov062_021cf5ac->apSpotInfo, sizeof(data_ov062_021cf5ac->apSpotInfo));
+        if (sAcControl->apSpotInfo[i] < 0x20 || sAcControl->apSpotInfo[i] > 0x7e) {
+            MI_CpuClear8(sAcControl->apSpotInfo, sizeof(sAcControl->apSpotInfo));
             break;
         }
     }
 }
 
-u8 func_ov062_02161bec(u8 type) {
+u8 DWCi_AC_ConvertApType(u8 type) {
     if (type > 2) {
         type -= DWC_AC_TYPE_USER_AOSS;
     }
     return type;
 }
 
-void func_ov062_02161bfc(void) {
-    func_ov062_021618b0(DWC_AC_WORK_NETCHECK, data_ov062_021cf5a8, sizeof(DWCNetcheckParam));
-    func_ov062_021618b0(DWC_AC_WORK_MAIN, data_ov062_021cf5b0, sizeof(DWCACWork));
+void DWCi_AC_FreeConnectWork(void) {
+    DWCi_AC_FreeWork(DWC_AC_WORK_NETCHECK, sAcNetcheckParam, sizeof(DWCNetcheckParam));
+    DWCi_AC_FreeWork(DWC_AC_WORK_MAIN, sAcWork, sizeof(DWCACWork));
 }
 
-int func_ov062_02161c34(void) {
-    DWCACWork *work = data_ov062_021cf5b0;
+int DWCi_AC_GetCompleteResult(void) {
+    DWCACWork *work = sAcWork;
     u8 i;
     u8 index = work->foundIndex;
     char *bssid = (char *)work->bss[index].bssid;

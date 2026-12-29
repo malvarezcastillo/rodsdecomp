@@ -91,7 +91,7 @@ extern GT2Connection * DWCi_GetGT2ConnectionByIdx(int index);
 extern GT2Connection * DWCi_GetGT2ConnectionByProfileID(int profileID, int numHost);
 extern DWCConnectionInfo * DWCi_GetConnectionInfoByIdx(int index);
 extern BOOL DWCi_IsValidAID(u8 aid);
-extern void func_ov062_0216b804(void);
+extern void DWCi_ResetMyAID(void);
 
 #ifdef __cplusplus
 }

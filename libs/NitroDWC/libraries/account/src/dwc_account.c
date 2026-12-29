@@ -63,13 +63,13 @@ static u32 DWCi_Acc_GetFlag_DataType (const DWCAccFlag * userdata) {
 }
 
 BOOL DWC_IsBuddyFriendData (const DWCAccFriendData * frienddata) {
-    if (func_ov062_02164f78(frienddata) && func_ov062_02164fb0(frienddata)) {
+    if (DWCi_Acc_IsBuddy(frienddata) && DWCi_Acc_IsReverseBuddy(frienddata)) {
         return TRUE;
     }
     return FALSE;
 }
 
-BOOL func_ov062_02164f78 (const DWCAccFriendData * frienddata) {
+BOOL DWCi_Acc_IsBuddy(const DWCAccFriendData *frienddata) {
     if (DWCi_Acc_GetFlag_DataType(&frienddata->flags) == DWC_ACC_FRIENDDATA_GS_PROFILE_ID) {
         u32 type;
         type = DWCi_Acc_GetFlags(&frienddata->flags);
@@ -79,14 +79,14 @@ BOOL func_ov062_02164f78 (const DWCAccFriendData * frienddata) {
     return FALSE;
 }
 
-BOOL func_ov062_02164fb0 (const DWCAccFriendData * frienddata) {
+BOOL DWCi_Acc_IsReverseBuddy(const DWCAccFriendData *frienddata) {
     u32 type;
     type = DWCi_Acc_GetFlags(&frienddata->flags);
 
     return (DWCi_CHECK_FLAG(type, DWC_ACC_FRIENDDATA_FLAG_3)) ? TRUE : FALSE;
 }
 
-BOOL func_ov062_02164fcc (const DWCAccFriendData * frienddata) {
+BOOL DWCi_Acc_IsBuddyRequestSent(const DWCAccFriendData *frienddata) {
     u32 type;
     type = DWCi_Acc_GetFlags(&frienddata->flags);
 
@@ -127,7 +127,7 @@ void DWC_ClearBuddyFlagFriendData (DWCAccFriendData * frienddata) {
     DWCi_Acc_SetFlags(&frienddata->flags, flags);
 }
 
-void func_ov062_0216507c (DWCAccFriendData * frienddata, BOOL set) {
+void DWCi_Acc_SetReverseBuddy(DWCAccFriendData *frienddata, BOOL set) {
     u32 flags;
 
     if (set) {
@@ -141,7 +141,7 @@ void func_ov062_0216507c (DWCAccFriendData * frienddata, BOOL set) {
     DWCi_Acc_SetFlags(&frienddata->flags, flags);
 }
 
-void func_ov062_021650ac (DWCAccFriendData * frienddata, BOOL set) {
+void DWCi_Acc_SetMutualBuddy(DWCAccFriendData *frienddata, BOOL set) {
     u32 flags;
 
     if (set) {
@@ -155,7 +155,7 @@ void func_ov062_021650ac (DWCAccFriendData * frienddata, BOOL set) {
     DWCi_Acc_SetFlags(&frienddata->flags, flags);
 }
 
-void func_ov062_021650dc (DWCAccFriendData * frienddata, BOOL set) {
+void DWCi_Acc_SetBuddyRequestSent(DWCAccFriendData *frienddata, BOOL set) {
     u32 flags;
 
     if (set) {

@@ -24,24 +24,24 @@ typedef struct NintendoSpotWork {
     BOOL powerMode;
 } NintendoSpotWork; // size: 0x794
 
-static void *data_ov062_021cf5bc = NULL;
-static NintendoSpotWork *data_ov062_021cf5b8 = NULL;
-static int data_ov062_021cf5c0 = WDS_PHASE_STARTUP;
+static void *sNintendoSpotWdsWork = NULL;
+static NintendoSpotWork *sNintendoSpotWork = NULL;
+static int sNintendoSpotPhase = WDS_PHASE_STARTUP;
 
-static BOOL func_ov062_02164d50(const u8 *str);
-static void func_ov062_02164d84(void *arg);
-static void func_ov062_02164d98(void *arg);
-static void func_ov062_02164dac(void *arg);
-static void func_ov062_02164dc0(void *arg);
-static void func_ov062_02164dd4(void *arg);
+static BOOL DWCi_AC_IsPrintable(const u8 *str);
+static void DWCi_AC_WdsInitCallback(void *arg);
+static void DWCi_AC_WdsScanCallback(void *arg);
+static void DWCi_AC_WdsEndScanCallback(void *arg);
+static void DWCi_AC_WdsEndCallback(void *arg);
+static void DWCi_AC_WdsErrorEndCallback(void *arg);
 
 BOOL DWC_AC_StartupGetWDSInfo(DWCWDSData *nspotInfo, u16 powerMode) {
-    data_ov062_021cf5bc = DWC_Alloc(DWC_ALLOCTYPE_AC, func_ov062_0216460c());
-    data_ov062_021cf5b8 = DWC_Alloc(DWC_ALLOCTYPE_AC, sizeof(NintendoSpotWork));
-    MI_CpuClear8(data_ov062_021cf5b8, sizeof(NintendoSpotWork));
-    data_ov062_021cf5b8->nspotInfo = nspotInfo;
-    data_ov062_021cf5b8->powerMode = powerMode;
-    data_ov062_021cf5c0 = WDS_PHASE_STARTUP;
+    sNintendoSpotWdsWork = DWC_Alloc(DWC_ALLOCTYPE_AC, WDS_GetWorkSize());
+    sNintendoSpotWork = DWC_Alloc(DWC_ALLOCTYPE_AC, sizeof(NintendoSpotWork));
+    MI_CpuClear8(sNintendoSpotWork, sizeof(NintendoSpotWork));
+    sNintendoSpotWork->nspotInfo = nspotInfo;
+    sNintendoSpotWork->powerMode = powerMode;
+    sNintendoSpotPhase = WDS_PHASE_STARTUP;
     return TRUE;
 }
 
@@ -50,87 +50,86 @@ DWCWDSState DWC_AC_ProcessGetWDSInfo(void) {
     u16 rssi;
     DWCWDSState state;
 
-    if (data_ov062_021cf5bc == NULL || data_ov062_021cf5b8 == NULL) {
+    if (sNintendoSpotWdsWork == NULL || sNintendoSpotWork == NULL) {
         return DWC_WDS_STATE_FAILED;
     }
 
     state = DWC_WDS_STATE_PROCESS;
-    switch (data_ov062_021cf5c0) {
+    switch (sNintendoSpotPhase) {
         case WDS_PHASE_STARTUP:
-            data_ov062_021cf5c0 = WDS_PHASE_STARTUP_WAIT;
-            if (func_ov062_02164618(data_ov062_021cf5bc, func_ov062_02164d84, 0, data_ov062_021cf5b8->powerMode) != 0) {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR;
+            sNintendoSpotPhase = WDS_PHASE_STARTUP_WAIT;
+            if (WDS_Init(sNintendoSpotWdsWork, DWCi_AC_WdsInitCallback, 0, sNintendoSpotWork->powerMode) != 0) {
+                sNintendoSpotPhase = WDS_PHASE_ERROR;
             }
             break;
 
         case WDS_PHASE_SCAN:
-            data_ov062_021cf5c0 = WDS_PHASE_SCAN_WAIT;
-            if (func_ov062_021646f0(func_ov062_02164d98) == 0) {
-                if (data_ov062_021cf5b8->startTick == 0) {
-                    data_ov062_021cf5b8->startTick = OS_GetTick();
+            sNintendoSpotPhase = WDS_PHASE_SCAN_WAIT;
+            if (WDS_StartScan(DWCi_AC_WdsScanCallback) == 0) {
+                if (sNintendoSpotWork->startTick == 0) {
+                    sNintendoSpotWork->startTick = OS_GetTick();
                 }
             } else {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR_END;
+                sNintendoSpotPhase = WDS_PHASE_ERROR_END;
             }
             break;
 
         case WDS_PHASE_SCAN_END:
-            if (OS_TicksToMilliSeconds(OS_GetTick() - data_ov062_021cf5b8->startTick) < 3000) {
-                data_ov062_021cf5c0 = WDS_PHASE_SCAN;
+            if (OS_TicksToMilliSeconds(OS_GetTick() - sNintendoSpotWork->startTick) < 3000) {
+                sNintendoSpotPhase = WDS_PHASE_SCAN;
             } else {
-                data_ov062_021cf5c0 = WDS_PHASE_STOP;
+                sNintendoSpotPhase = WDS_PHASE_STOP;
             }
             break;
 
         case WDS_PHASE_STOP:
-            data_ov062_021cf5c0 = WDS_PHASE_STOP_WAIT;
-            if (func_ov062_021647b8(func_ov062_02164dac) != 0) {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR_END;
+            sNintendoSpotPhase = WDS_PHASE_STOP_WAIT;
+            if (WDS_EndScan(DWCi_AC_WdsEndScanCallback) != 0) {
+                sNintendoSpotPhase = WDS_PHASE_ERROR_END;
             }
             break;
 
         case WDS_PHASE_SELECT:
-            if (func_ov062_0216488c(data_ov062_021cf5b8->info) != 0) {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR_END;
+            if (WDS_GetAllApInfo(sNintendoSpotWork->info) != 0) {
+                sNintendoSpotPhase = WDS_PHASE_ERROR_END;
             }
             i = 0;
             rssi = 0;
-            data_ov062_021cf5b8->index = -1;
+            sNintendoSpotWork->index = -1;
             for (; i < WDS_AP_MAX; i++) {
-                if (data_ov062_021cf5b8->info[i].isValid && (data_ov062_021cf5b8->info[i].info.flags & 2) &&
-                    data_ov062_021cf5b8->info[i].info.wepMode <= 3 &&
-                    func_ov062_02164d50(data_ov062_021cf5b8->info[i].info.apnum) &&
-                    data_ov062_021cf5b8->info[i].rssi >= rssi) {
-                    data_ov062_021cf5b8->index = i;
-                    rssi = data_ov062_021cf5b8->info[i].rssi;
+                if (sNintendoSpotWork->info[i].isValid && (sNintendoSpotWork->info[i].info.flags & 2) &&
+                    sNintendoSpotWork->info[i].info.wepMode <= 3 &&
+                    DWCi_AC_IsPrintable(sNintendoSpotWork->info[i].info.apnum) &&
+                    sNintendoSpotWork->info[i].rssi >= rssi) {
+                    sNintendoSpotWork->index = i;
+                    rssi = sNintendoSpotWork->info[i].rssi;
                 }
             }
-            data_ov062_021cf5c0 = WDS_PHASE_END_WAIT;
-            if (func_ov062_021646b0(func_ov062_02164dc0) != 0) {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR;
+            sNintendoSpotPhase = WDS_PHASE_END_WAIT;
+            if (WDS_End(DWCi_AC_WdsEndCallback) != 0) {
+                sNintendoSpotPhase = WDS_PHASE_ERROR;
             }
             break;
 
         case WDS_PHASE_COMPLETE:
-            if (data_ov062_021cf5b8->index < 0) {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR;
+            if (sNintendoSpotWork->index < 0) {
+                sNintendoSpotPhase = WDS_PHASE_ERROR;
                 break;
             }
-            MI_CpuCopy8(data_ov062_021cf5b8->info[data_ov062_021cf5b8->index].info.ssid,
-                        data_ov062_021cf5b8->nspotInfo->ssid, DWC_WDS_SSID_BUF_SIZE);
-            MI_CpuCopy8(data_ov062_021cf5b8->info[data_ov062_021cf5b8->index].info.wep,
-                        data_ov062_021cf5b8->nspotInfo->wep, DWC_WDS_WEPKEY_BUF_SIZE);
-            data_ov062_021cf5b8->nspotInfo->wepMode =
-                data_ov062_021cf5b8->info[data_ov062_021cf5b8->index].info.wepMode;
-            MI_CpuCopy8(data_ov062_021cf5b8->info[data_ov062_021cf5b8->index].info.apnum,
-                        data_ov062_021cf5b8->nspotInfo->apnum, sizeof(data_ov062_021cf5b8->nspotInfo->apnum));
+            MI_CpuCopy8(sNintendoSpotWork->info[sNintendoSpotWork->index].info.ssid, sNintendoSpotWork->nspotInfo->ssid,
+                        DWC_WDS_SSID_BUF_SIZE);
+            MI_CpuCopy8(sNintendoSpotWork->info[sNintendoSpotWork->index].info.wep, sNintendoSpotWork->nspotInfo->wep,
+                        DWC_WDS_WEPKEY_BUF_SIZE);
+            sNintendoSpotWork->nspotInfo->wepMode = sNintendoSpotWork->info[sNintendoSpotWork->index].info.wepMode;
+            MI_CpuCopy8(sNintendoSpotWork->info[sNintendoSpotWork->index].info.apnum,
+                        sNintendoSpotWork->nspotInfo->apnum, sizeof(sNintendoSpotWork->nspotInfo->apnum));
             state = DWC_WDS_STATE_COMPLETED;
             break;
 
         case WDS_PHASE_ERROR_END:
-            data_ov062_021cf5c0 = WDS_PHASE_END_WAIT;
-            if (func_ov062_021646b0(func_ov062_02164dd4) != 0) {
-                data_ov062_021cf5c0 = WDS_PHASE_ERROR;
+            sNintendoSpotPhase = WDS_PHASE_END_WAIT;
+            if (WDS_End(DWCi_AC_WdsErrorEndCallback) != 0) {
+                sNintendoSpotPhase = WDS_PHASE_ERROR;
             }
             break;
 
@@ -141,24 +140,24 @@ DWCWDSState DWC_AC_ProcessGetWDSInfo(void) {
     return state;
 }
 
-void func_ov062_02164cd8(void) {
-    if (data_ov062_021cf5c0 == WDS_PHASE_SCAN_END) {
-        data_ov062_021cf5c0 = WDS_PHASE_STOP;
+void DWC_AC_StopGetWDSInfo(void) {
+    if (sNintendoSpotPhase == WDS_PHASE_SCAN_END) {
+        sNintendoSpotPhase = WDS_PHASE_STOP;
     }
 }
 
 void DWC_AC_CleanupGetWDSInfo(void) {
-    if (data_ov062_021cf5bc != NULL) {
-        DWC_Free(DWC_ALLOCTYPE_AC, data_ov062_021cf5bc, 0);
-        data_ov062_021cf5bc = NULL;
+    if (sNintendoSpotWdsWork != NULL) {
+        DWC_Free(DWC_ALLOCTYPE_AC, sNintendoSpotWdsWork, 0);
+        sNintendoSpotWdsWork = NULL;
     }
-    if (data_ov062_021cf5b8 != NULL) {
-        DWC_Free(DWC_ALLOCTYPE_AC, data_ov062_021cf5b8, 0);
-        data_ov062_021cf5b8 = NULL;
+    if (sNintendoSpotWork != NULL) {
+        DWC_Free(DWC_ALLOCTYPE_AC, sNintendoSpotWork, 0);
+        sNintendoSpotWork = NULL;
     }
 }
 
-static BOOL func_ov062_02164d50(const u8 *str) {
+static BOOL DWCi_AC_IsPrintable(const u8 *str) {
     int i;
 
     for (i = 0; i < 10; i++) {
@@ -169,22 +168,22 @@ static BOOL func_ov062_02164d50(const u8 *str) {
     return TRUE;
 }
 
-static void func_ov062_02164d84(void *arg) {
-    data_ov062_021cf5c0 = WDS_PHASE_SCAN;
+static void DWCi_AC_WdsInitCallback(void *arg) {
+    sNintendoSpotPhase = WDS_PHASE_SCAN;
 }
 
-static void func_ov062_02164d98(void *arg) {
-    data_ov062_021cf5c0 = WDS_PHASE_SCAN_END;
+static void DWCi_AC_WdsScanCallback(void *arg) {
+    sNintendoSpotPhase = WDS_PHASE_SCAN_END;
 }
 
-static void func_ov062_02164dac(void *arg) {
-    data_ov062_021cf5c0 = WDS_PHASE_SELECT;
+static void DWCi_AC_WdsEndScanCallback(void *arg) {
+    sNintendoSpotPhase = WDS_PHASE_SELECT;
 }
 
-static void func_ov062_02164dc0(void *arg) {
-    data_ov062_021cf5c0 = WDS_PHASE_COMPLETE;
+static void DWCi_AC_WdsEndCallback(void *arg) {
+    sNintendoSpotPhase = WDS_PHASE_COMPLETE;
 }
 
-static void func_ov062_02164dd4(void *arg) {
-    data_ov062_021cf5c0 = WDS_PHASE_ERROR;
+static void DWCi_AC_WdsErrorEndCallback(void *arg) {
+    sNintendoSpotPhase = WDS_PHASE_ERROR;
 }

@@ -4,13 +4,13 @@ static const char sName[] = "NINTENDO-DS";
 static u8 sSuccess;
 static UtilAossWork *sAoss;
 
-static void *func_ov062_021839b0(u32 size);
-static void func_ov062_021839c0(void *memory);
+static void *UtilLibAoss_Alloc(u32 size);
+static void UtilLibAoss_Free(void *memory);
 
-void func_ov062_021837f0(void) {
+void UtilLibAoss_Init(void) {
     UtilAossName name;
 
-    sAoss = func_ov062_02199914(sizeof(UtilAossWork), 4);
+    sAoss = UtilHeap_AllocClear(sizeof(UtilAossWork), 4);
     sSuccess = FALSE;
     MI_CpuClear16(&name, sizeof(name));
     name.type = 0x50;
@@ -24,21 +24,21 @@ void func_ov062_021837f0(void) {
     sAoss->options[3] = -1;
     sAoss->options[4] = -1;
     OS_GetMacAddress(sAoss->mac);
-    if (func_ov062_0217b1b8(func_ov062_021839b0, func_ov062_021839c0) != 0) {
+    if (UtilAossLink_Init(UtilLibAoss_Alloc, UtilLibAoss_Free) != 0) {
         OS_Terminate();
     }
 }
 
-void func_ov062_02183900(BOOL save) {
-    func_ov062_0217b27c();
+void UtilLibAoss_Destroy(BOOL save) {
+    UtilAossLink_Destroy();
     if (save && sAoss->status == 0 && sSuccess == TRUE) {
-        func_ov062_02192d2c(&sAoss->config);
+        UtilSetting_SaveAoss(&sAoss->config);
     }
-    func_ov062_02199938(&sAoss);
+    UtilHeap_FreeAndClear(&sAoss);
 }
 
-int func_ov062_02183950(void) {
-    if (func_ov062_02178ea4(sAoss) == 0) {
+int UtilLibAoss_Run(void) {
+    if (UtilAoss_Run(sAoss) == 0) {
         sSuccess = TRUE;
         return 1;
     }
@@ -48,10 +48,10 @@ int func_ov062_02183950(void) {
     return 2;
 }
 
-static void *func_ov062_021839b0(u32 size) {
-    return func_ov062_02199914(size, 32);
+static void *UtilLibAoss_Alloc(u32 size) {
+    return UtilHeap_AllocClear(size, 32);
 }
 
-static void func_ov062_021839c0(void *memory) {
-    func_ov062_0219997c(memory);
+static void UtilLibAoss_Free(void *memory) {
+    UtilHeap_Free(memory);
 }

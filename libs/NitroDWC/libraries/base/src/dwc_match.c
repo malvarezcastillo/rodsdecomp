@@ -1704,7 +1704,7 @@ static void DWCi_ResetMatchParam(DWCMatchResetLevel level) {
         DWCi_GetMatchCnt()->priorProfileID = 0;
         DWCi_GetMatchCnt()->validAidBitmap = 0;
 
-        func_ov062_0216b804();
+        DWCi_ResetMyAID();
 
         MI_CpuClear32(DWCi_GetMatchCnt()->qr2IPList, sizeof(DWCi_GetMatchCnt()->qr2IPList));
         MI_CpuClear16(DWCi_GetMatchCnt()->qr2PortList, sizeof(DWCi_GetMatchCnt()->qr2PortList));

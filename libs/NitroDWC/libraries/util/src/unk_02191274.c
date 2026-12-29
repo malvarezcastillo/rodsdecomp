@@ -2,50 +2,50 @@
 
 static u8 sResult;
 
-static BOOL func_ov062_02191274(void);
-static void func_ov062_02191328(void);
-static void func_ov062_021913d0(void);
-static void func_ov062_02191404(void);
-static void func_ov062_02191430(void);
-static void func_ov062_02191458(void);
-static void func_ov062_0219146c(void);
-static void func_ov062_021914a4(void);
-static void func_ov062_021914a8(void);
-static void func_ov062_021914f4(void);
-static void func_ov062_02191514(void);
-static void func_ov062_02191580(void);
-static void func_ov062_02191674(int event);
-static void func_ov062_02191760(void);
-static void func_ov062_0219178c(void);
-static void func_ov062_021917ac(void);
-static void func_ov062_02191808(void);
+static BOOL UtilSceneSetUsbRegistration_IsFolded(void);
+static void UtilSceneSetUsbRegistration_LoadGraphics(void);
+static void UtilSceneSetUsbRegistration_FadeIn(void);
+static void UtilSceneSetUsbRegistration_WaitFadeIn(void);
+static void UtilSceneSetUsbRegistration_WaitButtonOpen(void);
+static void UtilSceneSetUsbRegistration_Update(void);
+static void UtilSceneSetUsbRegistration_UpdateInput(void);
+static void UtilSceneSetUsbRegistration_UpdateAfterInput(void);
+static void UtilSceneSetUsbRegistration_HandleSelection(void);
+static void UtilSceneSetUsbRegistration_StartCloseDelay(void);
+static void UtilSceneSetUsbRegistration_FadeOut(void);
+static void UtilSceneSetUsbRegistration_WaitFadeOut(void);
+static void UtilSceneSetUsbRegistration_HandleUsbEvent(int event);
+static void UtilSceneSetUsbRegistration_WaitErrorWindow(void);
+static void UtilSceneSetUsbRegistration_WaitErrorWindowClose(void);
+static void UtilSceneSetUsbRegistration_WaitConfirmWindow(void);
+static void UtilSceneSetUsbRegistration_WaitConfirmWindowClose(void);
 
-static BOOL func_ov062_02191274(void) {
+static BOOL UtilSceneSetUsbRegistration_IsFolded(void) {
     return PAD_DetectFold() != 0;
 }
 
-void func_ov062_02191294(void) {
+void UtilSceneSetUsbRegistration_Start(void) {
     OSOwnerInfo owner;
     u16 name[OS_OWNERINFO_NICKNAME_MAX + 1];
 
     sResult = 0;
-    func_ov062_02191328();
-    func_ov062_02180380(8);
-    func_ov062_0217ff00(2);
+    UtilSceneSetUsbRegistration_LoadGraphics();
+    UtilHeadline_Load(8);
+    UtilCommon_ShowStep(2);
     OS_GetOwnerInfo(&owner);
     MI_CpuClear16(name, sizeof(name));
     MI_CpuCopy16(owner.nickName, name, owner.nickNameLength * sizeof(u16));
-    func_ov062_0217fffc(name, 40);
-    func_ov062_0217f4f4(0);
-    func_ov062_02193e10(func_ov062_02191674);
-    func_ov062_02193240(11);
-    func_ov062_02183e88(func_ov062_021913d0);
+    UtilCommon_DrawMessageWithCaption(name, 40);
+    UtilAnime_Create(0);
+    UtilUsbAp_Init(UtilSceneSetUsbRegistration_HandleUsbEvent);
+    UtilSound_Play(11);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_FadeIn);
 }
 
-static void func_ov062_02191328(void) {
-    func_ov062_0217fec0("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
-    func_ov062_0217fec0("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    func_ov062_0217fec0("char/jb4Usb.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneSetUsbRegistration_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
+    UtilCommon_LoadGraphics("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    UtilCommon_LoadGraphics("char/jb4Usb.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -53,185 +53,185 @@ static void func_ov062_02191328(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_021913d0(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_02191404);
+static void UtilSceneSetUsbRegistration_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitFadeIn);
 }
 
-static void func_ov062_02191404(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneSetUsbRegistration_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217ff50(2);
-    func_ov062_02183e88(func_ov062_02191430);
+    UtilCommon_OpenButton(2);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitButtonOpen);
 }
 
-static void func_ov062_02191430(void) {
-    if (func_ov062_0217f7f4() == -2) {
+static void UtilSceneSetUsbRegistration_WaitButtonOpen(void) {
+    if (UtilButton_GetSelection() == -2) {
         return;
     }
-    func_ov062_0217f868();
-    func_ov062_02183e88(func_ov062_02191458);
+    UtilButton_Enable();
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_Update);
 }
 
-static void func_ov062_02191458(void) {
-    func_ov062_0219146c();
-    func_ov062_021914a4();
-    func_ov062_021914a8();
+static void UtilSceneSetUsbRegistration_Update(void) {
+    UtilSceneSetUsbRegistration_UpdateInput();
+    UtilSceneSetUsbRegistration_UpdateAfterInput();
+    UtilSceneSetUsbRegistration_HandleSelection();
 }
 
-static void func_ov062_0219146c(void) {
-    if (func_ov062_02199d1c(PAD_BUTTON_B)) {
-        func_ov062_0217f808(0);
+static void UtilSceneSetUsbRegistration_UpdateInput(void) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_B)) {
+        UtilButton_SelectIfNone(0);
         return;
     }
-    if (func_ov062_02191274()) {
-        func_ov062_0217f808(0);
+    if (UtilSceneSetUsbRegistration_IsFolded()) {
+        UtilButton_SelectIfNone(0);
     }
 }
 
-static void func_ov062_021914a4(void) {}
+static void UtilSceneSetUsbRegistration_UpdateAfterInput(void) {}
 
-static void func_ov062_021914a8(void) {
+static void UtilSceneSetUsbRegistration_HandleSelection(void) {
     if (sResult != 0) {
         return;
     }
-    if (func_ov062_0217f7f4() != 0) {
+    if (UtilButton_GetSelection() != 0) {
         return;
     }
     sResult = 2;
-    func_ov062_021932a8();
-    func_ov062_02193240(7);
-    func_ov062_02183e88(func_ov062_021914f4);
+    UtilSound_Stop();
+    UtilSound_Play(7);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_StartCloseDelay);
 }
 
-static void func_ov062_021914f4(void) {
-    func_ov062_0217f880();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_02191514);
+static void UtilSceneSetUsbRegistration_StartCloseDelay(void) {
+    UtilButton_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_FadeOut);
 }
 
-static void func_ov062_02191514(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetUsbRegistration_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    func_ov062_0217f7c4();
+    UtilButton_Close();
     if (sResult == 2 || sResult == 3) {
-        func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+        UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
     }
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_02191580);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitFadeOut);
 }
 
-static void func_ov062_02191580(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneSetUsbRegistration_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    if (sResult == 2 && func_ov062_02198a1c(1)) {
+    if (sResult == 2 && UtilEffect_IsActive(1)) {
         return;
     }
-    if (!func_ov062_0217f83c()) {
+    if (!UtilButton_IsNotClosing()) {
         return;
     }
-    func_ov062_02193fc8();
-    func_ov062_0217f5c4();
-    func_ov062_0219918c(0);
+    UtilUsbAp_Destroy();
+    UtilAnime_Delete();
+    UtilFont_DeleteBgCanvasOfScreen(0);
     if (sResult == 2 || sResult == 3) {
-        func_ov062_0217fe28();
-        func_ov062_02199584(1, GX_PLANEMASK_BG0);
+        UtilComment_Hide();
+        UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
     }
-    func_ov062_02199584(0, UTIL_SCENE_PLANES);
+    UtilGraphics_HidePlanes(0, UTIL_SCENE_PLANES);
     if (sResult == 2) {
-        func_ov062_02183e98(2, 1);
-        func_ov062_02183e88(func_ov062_0218eed0);
+        UtilMain_SetStepButtonModes(2, 1);
+        UtilMain_SetScene(UtilSceneSetSelectAp_Start);
     } else if (sResult == 3) {
-        func_ov062_02183e98(2, 1);
-        func_ov062_02183e88(func_ov062_02190ee8);
+        UtilMain_SetStepButtonModes(2, 1);
+        UtilMain_SetScene(UtilSceneSetUsbReady_Start);
     } else {
-        func_ov062_02183e98(0, 0);
-        func_ov062_02183e88(func_ov062_02190cdc);
+        UtilMain_SetStepButtonModes(0, 0);
+        UtilMain_SetScene(UtilSceneSetUsbComplete_Start);
     }
 }
 
-static void func_ov062_02191674(int event) {
+static void UtilSceneSetUsbRegistration_HandleUsbEvent(int event) {
     if (sResult != 0) {
         return;
     }
     switch (event) {
         case 0:
             sResult = 3;
-            func_ov062_021932a8();
-            func_ov062_02193240(18);
-            func_ov062_021944f4(16, 1, TRUE, -1, 0);
-            func_ov062_0217f880();
-            func_ov062_02183e88(func_ov062_02191760);
+            UtilSound_Stop();
+            UtilSound_Play(18);
+            UtilWindow_Open(16, 1, TRUE, -1, 0);
+            UtilButton_Disable();
+            UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitErrorWindow);
             break;
         case 1:
             sResult = 1;
-            func_ov062_021932a8();
-            func_ov062_02183e88(func_ov062_021914f4);
+            UtilSound_Stop();
+            UtilMain_SetScene(UtilSceneSetUsbRegistration_StartCloseDelay);
             break;
         case 2:
-            func_ov062_021932a8();
-            func_ov062_021940ac(NULL);
-            func_ov062_021944f4(17, 0, TRUE, -1, 0);
-            func_ov062_0217f880();
-            func_ov062_02183e88(func_ov062_021917ac);
+            UtilSound_Stop();
+            UtilUsbAp_SetCallback(NULL);
+            UtilWindow_Open(17, 0, TRUE, -1, 0);
+            UtilButton_Disable();
+            UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitConfirmWindow);
             break;
         case 3:
             sResult = 2;
-            func_ov062_021932a8();
-            func_ov062_02193240(9);
-            func_ov062_02183e88(func_ov062_021914f4);
+            UtilSound_Stop();
+            UtilSound_Play(9);
+            UtilMain_SetScene(UtilSceneSetUsbRegistration_StartCloseDelay);
             break;
     }
 }
 
-static void func_ov062_02191760(void) {
-    if (func_ov062_02194864() != 0) {
+static void UtilSceneSetUsbRegistration_WaitErrorWindow(void) {
+    if (UtilWindow_GetSelection() != 0) {
         return;
     }
-    func_ov062_02193240(6);
-    func_ov062_02194820();
-    func_ov062_02183e88(func_ov062_0219178c);
+    UtilSound_Play(6);
+    UtilWindow_Close();
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitErrorWindowClose);
 }
 
-static void func_ov062_0219178c(void) {
-    if (func_ov062_02194878()) {
+static void UtilSceneSetUsbRegistration_WaitErrorWindowClose(void) {
+    if (UtilWindow_IsOpen()) {
         return;
     }
-    func_ov062_02183e88(func_ov062_021914f4);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_StartCloseDelay);
 }
 
-static void func_ov062_021917ac(void) {
-    switch (func_ov062_02194864()) {
+static void UtilSceneSetUsbRegistration_WaitConfirmWindow(void) {
+    switch (UtilWindow_GetSelection()) {
         case 1:
             sResult = 3;
-            func_ov062_02193240(6);
+            UtilSound_Play(6);
             break;
         case 0:
             sResult = 1;
-            func_ov062_02193240(7);
+            UtilSound_Play(7);
             break;
         default:
             return;
     }
-    func_ov062_02194820();
-    func_ov062_02183e88(func_ov062_02191808);
+    UtilWindow_Close();
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_WaitConfirmWindowClose);
 }
 
-static void func_ov062_02191808(void) {
-    if (func_ov062_02194878()) {
+static void UtilSceneSetUsbRegistration_WaitConfirmWindowClose(void) {
+    if (UtilWindow_IsOpen()) {
         return;
     }
     if (sResult == 1) {
-        func_ov062_02183e88(func_ov062_021914f4);
+        UtilMain_SetScene(UtilSceneSetUsbRegistration_StartCloseDelay);
         return;
     }
-    func_ov062_02193240(11);
-    func_ov062_0217f868();
+    UtilSound_Play(11);
+    UtilButton_Enable();
     sResult = 0;
-    func_ov062_021940ac(func_ov062_02191674);
-    func_ov062_02183e88(func_ov062_02191458);
+    UtilUsbAp_SetCallback(UtilSceneSetUsbRegistration_HandleUsbEvent);
+    UtilMain_SetScene(UtilSceneSetUsbRegistration_Update);
 }

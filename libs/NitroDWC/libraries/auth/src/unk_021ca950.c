@@ -14,10 +14,6 @@ static u8 modulus[] = {
     0xc0, 0x1e, 0x91, 0x27, 0x4a, 0xb5, 0x6d, 0x06, 0x80, 0x63, 0x39, 0xc4, 0xa2, 0x5e, 0x38, 0x03,
 };
 
-CPSCaInfo data_ov062_021ca954 = {
-    "US, GTE Corporation, GTE CyberTrust Root",
-    sizeof(modulus),
-    modulus,
-    sizeof(exponent),
-    exponent,
+CPSCaInfo gCaGteCyberTrust = {
+    "US, GTE Corporation, GTE CyberTrust Root", sizeof(modulus), modulus, sizeof(exponent), exponent,
 };

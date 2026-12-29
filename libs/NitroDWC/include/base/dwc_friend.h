@@ -122,8 +122,8 @@ extern GPResult DWCi_SetGPStatus(int status, const char * statusString, const ch
 extern BOOL DWCi_GetGPStatus(int * status, char * statusString, char * locationString);
 extern void DWCi_CallBuddyFriendCallback(int index);
 extern void DWCi_ShutdownFriend(void);
-extern void func_ov062_0216e554(void);
-extern void func_ov062_0216e568(void);
+extern void DWCi_BeginCloseStatsConnection(void);
+extern void DWCi_EndCloseStatsConnection(void);
 
 inline BOOL DWC_SetGsStatusString (const char * statusString)
 {

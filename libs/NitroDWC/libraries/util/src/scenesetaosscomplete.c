@@ -2,77 +2,77 @@
 
 static u8 sTimer;
 
-static void func_ov062_02187e54(void);
-static void func_ov062_02187ec0(void);
-static void func_ov062_02187ef4(void);
-static void func_ov062_02187f18(void);
+static void UtilSceneSetAossComplete_LoadGraphics(void);
+static void UtilSceneSetAossComplete_FadeIn(void);
+static void UtilSceneSetAossComplete_WaitFadeIn(void);
+static void UtilSceneSetAossComplete_Update(void);
 static void func_ov062_02187f28(void);
-static void func_ov062_02187f2c(void);
-static void func_ov062_02187f68(void);
-static void func_ov062_02187fd8(void);
+static void UtilSceneSetAossComplete_FadeOut(void);
+static void UtilSceneSetAossComplete_WaitFadeOut(void);
+static void UtilSceneSetAossComplete_UpdateTimer(void);
 
-void func_ov062_02187e18(void) {
+void UtilSceneSetAossComplete_Start(void) {
     sTimer = 0;
-    func_ov062_02187e54();
-    func_ov062_021803dc();
-    func_ov062_0217ff88(35);
-    func_ov062_02193240(16);
-    func_ov062_02183e88(func_ov062_02187ec0);
+    UtilSceneSetAossComplete_LoadGraphics();
+    UtilHeadline_LoadSlotSetting();
+    UtilCommon_DrawMessage(35);
+    UtilSound_Play(16);
+    UtilMain_SetScene(UtilSceneSetAossComplete_FadeIn);
 }
 
-static void func_ov062_02187e54(void) {
-    func_ov062_0217fec0("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneSetAossComplete_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG1Priority(3);
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_02187ec0(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_02187ef4);
+static void UtilSceneSetAossComplete_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneSetAossComplete_WaitFadeIn);
 }
 
-static void func_ov062_02187ef4(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneSetAossComplete_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_02183e88(func_ov062_02187f18);
+    UtilMain_SetScene(UtilSceneSetAossComplete_Update);
 }
 
-static void func_ov062_02187f18(void) {
-    func_ov062_02187fd8();
+static void UtilSceneSetAossComplete_Update(void) {
+    UtilSceneSetAossComplete_UpdateTimer();
     func_ov062_02187f28();
 }
 
 static void func_ov062_02187f28(void) {}
 
-static void func_ov062_02187f2c(void) {
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_02187f68);
+static void UtilSceneSetAossComplete_FadeOut(void) {
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneSetAossComplete_WaitFadeOut);
 }
 
-static void func_ov062_02187f68(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetAossComplete_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0219918c(0);
-    func_ov062_0217fe28();
-    func_ov062_02199584(1, GX_PLANEMASK_BG0);
-    func_ov062_02199584(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e98(0, 0);
-    func_ov062_02183ed4(0, 1);
-    func_ov062_02183e88(func_ov062_02190a88);
+    UtilFont_DeleteBgCanvasOfScreen(0);
+    UtilComment_Hide();
+    UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_HidePlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetStepButtonModes(0, 0);
+    UtilMain_SetSceneArgs(0, 1);
+    UtilMain_SetScene(UtilSceneSetTestConfirm_Start);
 }
 
-static void func_ov062_02187fd8(void) {
+static void UtilSceneSetAossComplete_UpdateTimer(void) {
     if (++sTimer < 120) {
         return;
     }
-    func_ov062_02183e88(func_ov062_02187f2c);
+    UtilMain_SetScene(UtilSceneSetAossComplete_FadeOut);
 }

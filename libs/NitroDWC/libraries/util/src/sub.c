@@ -17,46 +17,46 @@ typedef struct SubVramBanks {
     GXVRamLCDC lcdc;
 } SubVramBanks; // size: 0x34
 
-static SubVramBanks data_ov062_021d2694;
+static SubVramBanks sSubVramBanks;
 
-static void func_ov062_0219a914(void);
+static void UtilSub_ClearVram(void);
 
-void func_ov062_0219a770(void) {
-    data_ov062_021d2694.bg = GX_DisableBankForBG();
-    data_ov062_021d2694.obj = GX_DisableBankForOBJ();
-    data_ov062_021d2694.bgExtPltt = GX_DisableBankForBGExtPltt();
-    data_ov062_021d2694.objExtPltt = GX_DisableBankForOBJExtPltt();
-    data_ov062_021d2694.tex = GX_DisableBankForTex();
-    data_ov062_021d2694.texPltt = GX_DisableBankForTexPltt();
-    data_ov062_021d2694.clearImage = GX_DisableBankForClearImage();
-    data_ov062_021d2694.subBg = GX_DisableBankForSubBG();
-    data_ov062_021d2694.subObj = GX_DisableBankForSubOBJ();
-    data_ov062_021d2694.subBgExtPltt = GX_DisableBankForSubBGExtPltt();
-    data_ov062_021d2694.subObjExtPltt = GX_DisableBankForSubOBJExtPltt();
-    data_ov062_021d2694.arm7 = GX_DisableBankForARM7();
-    data_ov062_021d2694.lcdc = GX_DisableBankForLCDC();
-    GX_SetBankForARM7(data_ov062_021d2694.arm7);
-    func_ov062_0219a914();
+void UtilSub_SaveVramBanks(void) {
+    sSubVramBanks.bg = GX_DisableBankForBG();
+    sSubVramBanks.obj = GX_DisableBankForOBJ();
+    sSubVramBanks.bgExtPltt = GX_DisableBankForBGExtPltt();
+    sSubVramBanks.objExtPltt = GX_DisableBankForOBJExtPltt();
+    sSubVramBanks.tex = GX_DisableBankForTex();
+    sSubVramBanks.texPltt = GX_DisableBankForTexPltt();
+    sSubVramBanks.clearImage = GX_DisableBankForClearImage();
+    sSubVramBanks.subBg = GX_DisableBankForSubBG();
+    sSubVramBanks.subObj = GX_DisableBankForSubOBJ();
+    sSubVramBanks.subBgExtPltt = GX_DisableBankForSubBGExtPltt();
+    sSubVramBanks.subObjExtPltt = GX_DisableBankForSubOBJExtPltt();
+    sSubVramBanks.arm7 = GX_DisableBankForARM7();
+    sSubVramBanks.lcdc = GX_DisableBankForLCDC();
+    GX_SetBankForARM7(sSubVramBanks.arm7);
+    UtilSub_ClearVram();
 }
 
-void func_ov062_0219a824(void) {
+void UtilSub_RestoreVramBanks(void) {
     GX_DisableBankForBG();
     GX_DisableBankForOBJ();
     GX_DisableBankForSubBG();
     GX_DisableBankForSubOBJ();
-    func_ov062_0219a914();
-    GX_SetBankForBG(data_ov062_021d2694.bg);
-    GX_SetBankForOBJ(data_ov062_021d2694.obj);
-    GX_SetBankForBGExtPltt(data_ov062_021d2694.bgExtPltt);
-    GX_SetBankForOBJExtPltt(data_ov062_021d2694.objExtPltt);
-    GX_SetBankForTex(data_ov062_021d2694.tex);
-    GX_SetBankForTexPltt(data_ov062_021d2694.texPltt);
-    GX_SetBankForClearImage(data_ov062_021d2694.clearImage);
-    GX_SetBankForSubBG(data_ov062_021d2694.subBg);
-    GX_SetBankForSubOBJ(data_ov062_021d2694.subObj);
-    GX_SetBankForSubBGExtPltt(data_ov062_021d2694.subBgExtPltt);
-    GX_SetBankForSubOBJExtPltt(data_ov062_021d2694.subObjExtPltt);
-    GX_SetBankForLCDC(data_ov062_021d2694.lcdc);
+    UtilSub_ClearVram();
+    GX_SetBankForBG(sSubVramBanks.bg);
+    GX_SetBankForOBJ(sSubVramBanks.obj);
+    GX_SetBankForBGExtPltt(sSubVramBanks.bgExtPltt);
+    GX_SetBankForOBJExtPltt(sSubVramBanks.objExtPltt);
+    GX_SetBankForTex(sSubVramBanks.tex);
+    GX_SetBankForTexPltt(sSubVramBanks.texPltt);
+    GX_SetBankForClearImage(sSubVramBanks.clearImage);
+    GX_SetBankForSubBG(sSubVramBanks.subBg);
+    GX_SetBankForSubOBJ(sSubVramBanks.subObj);
+    GX_SetBankForSubBGExtPltt(sSubVramBanks.subBgExtPltt);
+    GX_SetBankForSubOBJExtPltt(sSubVramBanks.subObjExtPltt);
+    GX_SetBankForLCDC(sSubVramBanks.lcdc);
     G2_BlendNone();
     G2S_BlendNone();
     G2_SetBG0Offset(0, 0);
@@ -70,7 +70,7 @@ void func_ov062_0219a824(void) {
 }
 
 // Clears all of the video memory except the banks of the ARM7
-static void func_ov062_0219a914(void) {
+static void UtilSub_ClearVram(void) {
     GX_SetBankForLCDC(GX_VRAM_LCDC_A | GX_VRAM_LCDC_B | GX_VRAM_LCDC_E | GX_VRAM_LCDC_F | GX_VRAM_LCDC_G |
                       GX_VRAM_LCDC_H | GX_VRAM_LCDC_I);
     MI_CpuClearFast((void *)HW_LCDC_VRAM, 0x40000);
@@ -82,7 +82,7 @@ static void func_ov062_0219a914(void) {
     MI_CpuClearFast((void *)HW_DB_PLTT, HW_DB_PLTT_SIZE);
 }
 
-void func_ov062_0219a998(void) {
+void UtilSub_UpdateLed(void) {
     PMLEDPattern pattern;
 
     if (PM_GetLEDPattern(&pattern) != PM_RESULT_SUCCESS) {
@@ -93,6 +93,6 @@ void func_ov062_0219a998(void) {
     }
 }
 
-void func_ov062_0219a9c4(void) {
+void UtilSub_ResetLed(void) {
     PMi_SendLEDPatternCommand(PM_LED_PATTERN_ON);
 }

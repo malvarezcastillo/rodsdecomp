@@ -6,7 +6,7 @@
 namespace __cxxabiv1 {
 
 // Destroys the elements from first up to last, starting with the last one
-static void func_02027b54(char *first, char *last, size_t size, __cxa_cdtor dtor)
+static void __destroy_elements(char *first, char *last, size_t size, __cxa_cdtor dtor)
 {
     try {
         while (last > first) {
@@ -38,7 +38,7 @@ void *__cxa_vec_newinit(void *block, size_t count, size_t size, size_t padding, 
                     p += size;
                 }
             } catch (...) {
-                func_02027b54((char *)block + padding, p, size, dtor);
+                __destroy_elements((char *)block + padding, p, size, dtor);
                 throw;
             }
         } else {
@@ -63,7 +63,7 @@ void __cxa_vec_ctor(void *array, size_t count, size_t size, __cxa_cdtor ctor, __
                     p += size;
                 }
             } catch (...) {
-                func_02027b54((char *)array, p, size, dtor);
+                __destroy_elements((char *)array, p, size, dtor);
                 throw;
             }
         } else {

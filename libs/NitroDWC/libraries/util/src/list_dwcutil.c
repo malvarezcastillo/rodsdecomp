@@ -1,7 +1,7 @@
 #include <util_private.h>
 
-UtilList *func_ov062_0219a220(void) {
-    UtilList *list = func_ov062_02199914(sizeof(UtilList), 4);
+UtilList *UtilList_Create(void) {
+    UtilList *list = UtilHeap_AllocClear(sizeof(UtilList), 4);
 
     list->head.prev = NULL;
     list->head.next = &list->tail;
@@ -10,11 +10,11 @@ UtilList *func_ov062_0219a220(void) {
     return list;
 }
 
-void func_ov062_0219a24c(UtilList *list) {
-    func_ov062_02199938(&list);
+void UtilList_Delete(UtilList *list) {
+    UtilHeap_FreeAndClear(&list);
 }
 
-void func_ov062_0219a268(void *node) {
+void UtilList_Remove(void *node) {
     UtilListNode *removed = node;
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
 
@@ -26,7 +26,7 @@ void func_ov062_0219a268(void *node) {
 }
 
 // Inserts a node before another one
-void func_ov062_0219a2a0(void *next, void *node) {
+void UtilList_InsertBefore(void *next, void *node) {
     UtilListNode *position = next;
     UtilListNode *inserted = node;
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
@@ -38,10 +38,10 @@ void func_ov062_0219a2a0(void *next, void *node) {
     OS_EnableIrqMask(enabled);
 }
 
-void func_ov062_0219a2d0(UtilList *list, void *node) {
-    func_ov062_0219a2a0(&list->tail, node);
+void UtilList_AddLast(UtilList *list, void *node) {
+    UtilList_InsertBefore(&list->tail, node);
 }
 
-void func_ov062_0219a2e0(UtilList *list, void *node) {
-    func_ov062_0219a2a0(list->head.next, node);
+void UtilList_AddFirst(UtilList *list, void *node) {
+    UtilList_InsertBefore(list->head.next, node);
 }

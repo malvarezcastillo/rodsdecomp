@@ -1,7 +1,7 @@
 #include <util_private.h>
 
-UtilDeque *func_ov062_02198880(int count) {
-    UtilDeque *deque = func_ov062_02199914((count + 1) * sizeof(void *) + sizeof(UtilDeque), 4);
+UtilDeque *UtilDeque_Create(int count) {
+    UtilDeque *deque = UtilHeap_AllocClear((count + 1) * sizeof(void *) + sizeof(UtilDeque), 4);
 
     deque->size = count + 1;
     deque->first = 0;
@@ -10,8 +10,8 @@ UtilDeque *func_ov062_02198880(int count) {
 }
 
 // Makes a deque with a pointer to each element of an array
-UtilDeque *func_ov062_021988b4(int count, void *items, int itemSize) {
-    UtilDeque *deque = func_ov062_02198880(count);
+UtilDeque *UtilDeque_CreateFromArray(int count, void *items, int itemSize) {
+    UtilDeque *deque = UtilDeque_Create(count);
     u8 *item = items;
     int i;
 
@@ -23,11 +23,11 @@ UtilDeque *func_ov062_021988b4(int count, void *items, int itemSize) {
     return deque;
 }
 
-void func_ov062_021988f4(UtilDeque *deque) {
-    func_ov062_02199938(&deque);
+void UtilDeque_Delete(UtilDeque *deque) {
+    UtilHeap_FreeAndClear(&deque);
 }
 
-void func_ov062_02198910(UtilDeque *deque, void *item) {
+void UtilDeque_Push(UtilDeque *deque, void *item) {
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
     int end = FX_ModS32(deque->end + 1, deque->size);
 
@@ -39,7 +39,7 @@ void func_ov062_02198910(UtilDeque *deque, void *item) {
     OS_EnableIrqMask(enabled);
 }
 
-void *func_ov062_02198968(UtilDeque *deque) {
+void *UtilDeque_Pop(UtilDeque *deque) {
     void *item = NULL;
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
 

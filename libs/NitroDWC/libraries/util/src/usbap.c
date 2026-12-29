@@ -35,24 +35,24 @@ static const WMScanExParam sScan = {NULL,
                                     8};
 static UsbWork *sUsb;
 
-static BOOL func_ov062_02193f94(void);
-static void func_ov062_021940c4(void *arg);
-static void func_ov062_02194154(WMStartScanExCallback *result);
-static void func_ov062_021942ac(WMStartScanExCallback *result);
-static void func_ov062_021943b8(UtilTask *task, void *arg);
+static BOOL UtilUsbAp_StartScan(void);
+static void UtilUsbAp_WmCallback(void *arg);
+static void UtilUsbAp_AddAccessPoints(WMStartScanExCallback *result);
+static void UtilUsbAp_CheckRegistered(WMStartScanExCallback *result);
+static void UtilUsbAp_ReportTask(UtilTask *task, void *arg);
 
-BOOL func_ov062_02193e10(void (*callback)(int event)) {
+BOOL UtilUsbAp_Init(void (*callback)(int event)) {
     OSOwnerInfo owner;
     OSTick start;
 
     // Fake match: the original reads the work pointer again after it stores the tick, just before the WM initialization.
     UsbWork *volatile *work = &sUsb;
 
-    sUsb = func_ov062_02199914(sizeof(UsbWork), 32);
+    sUsb = UtilHeap_AllocClear(sizeof(UsbWork), 32);
     sUsb->callback = callback;
     start = OS_GetTick();
     sUsb->start = start;
-    if (WM_Initialize((*work)->system, func_ov062_021940c4, 3) == WM_ERRCODE_OPERATING) {
+    if (WM_Initialize((*work)->system, UtilUsbAp_WmCallback, 3) == WM_ERRCODE_OPERATING) {
         do {
             WM_ReadStatus(&sUsb->status);
         } while (sUsb->status.state != WM_STATE_IDLE);
@@ -64,47 +64,47 @@ BOOL func_ov062_02193e10(void (*callback)(int event)) {
         MI_CpuCopy8(sUsbId, sUsb->scan.ssid, 8);
         sUsb->scan.ssid[9] = 1;
         MI_CpuCopy8(owner.nickName, &sUsb->scan.ssid[12], owner.nickNameLength * sizeof(u16));
-        if (func_ov062_02193f94()) {
-            sUsb->task = func_ov062_0219abe0(0, func_ov062_021943b8, NULL, UTIL_TASK_PRIORITY_UI);
+        if (UtilUsbAp_StartScan()) {
+            sUsb->task = UtilTask_Add(0, UtilUsbAp_ReportTask, NULL, UTIL_TASK_PRIORITY_UI);
             return TRUE;
         }
     }
-    func_ov062_02199938(&sUsb);
+    UtilHeap_FreeAndClear(&sUsb);
     return FALSE;
 }
 
-static BOOL func_ov062_02193f94(void) {
-    return WM_StartScanEx(func_ov062_021940c4, &sUsb->scan) == WM_ERRCODE_OPERATING;
+static BOOL UtilUsbAp_StartScan(void) {
+    return WM_StartScanEx(UtilUsbAp_WmCallback, &sUsb->scan) == WM_ERRCODE_OPERATING;
 }
 
-BOOL func_ov062_02193fc8(void) {
+BOOL UtilUsbAp_Destroy(void) {
     sUsb->closing = 1;
     WM_ReadStatus(&sUsb->status);
     if (sUsb->status.state != WM_STATE_IDLE) {
-        if (WM_Reset(func_ov062_021940c4) != WM_ERRCODE_OPERATING) {
+        if (WM_Reset(UtilUsbAp_WmCallback) != WM_ERRCODE_OPERATING) {
             return FALSE;
         }
         do {
             WM_ReadStatus(&sUsb->status);
         } while (sUsb->status.state != WM_STATE_IDLE);
     }
-    if (WM_End(func_ov062_021940c4) != WM_ERRCODE_OPERATING) {
+    if (WM_End(UtilUsbAp_WmCallback) != WM_ERRCODE_OPERATING) {
         return FALSE;
     }
     if (sUsb->task != NULL) {
-        func_ov062_0219aca8(0, sUsb->task);
+        UtilTask_Remove(0, sUsb->task);
     }
     while (sUsb->closing != 2) {
     }
-    func_ov062_02199938(&sUsb);
+    UtilHeap_FreeAndClear(&sUsb);
     return TRUE;
 }
 
-void func_ov062_021940ac(void (*callback)(int event)) {
+void UtilUsbAp_SetCallback(void (*callback)(int event)) {
     sUsb->callback = callback;
 }
 
-static void func_ov062_021940c4(void *arg) {
+static void UtilUsbAp_WmCallback(void *arg) {
     WMStartScanExCallback *result = arg;
 
     if (result->errcode != WM_ERRCODE_SUCCESS) {
@@ -122,14 +122,14 @@ static void func_ov062_021940c4(void *arg) {
     switch (result->state) {
         case WM_STATECODE_PARENT_FOUND:
             if (sUsb->monitoring) {
-                func_ov062_021942ac(result);
+                UtilUsbAp_CheckRegistered(result);
             } else {
-                func_ov062_02194154(result);
+                UtilUsbAp_AddAccessPoints(result);
             }
-            func_ov062_02193f94();
+            UtilUsbAp_StartScan();
             break;
         case WM_STATECODE_PARENT_NOT_FOUND:
-            func_ov062_02193f94();
+            UtilUsbAp_StartScan();
             break;
         default:
             OS_Terminate();
@@ -137,7 +137,7 @@ static void func_ov062_021940c4(void *arg) {
 }
 
 // Remember each connector and whether the console was already registered with it.
-static void func_ov062_02194154(WMStartScanExCallback *result) {
+static void UtilUsbAp_AddAccessPoints(WMStartScanExCallback *result) {
     WMBssDesc *desc;
     int i, j;
 
@@ -170,7 +170,7 @@ static void func_ov062_02194154(WMStartScanExCallback *result) {
     }
 }
 
-static void func_ov062_021942ac(WMStartScanExCallback *result) {
+static void UtilUsbAp_CheckRegistered(WMStartScanExCallback *result) {
     WMBssDesc *desc;
     int i, j, count;
 
@@ -206,7 +206,7 @@ static void func_ov062_021942ac(WMStartScanExCallback *result) {
     }
 }
 
-static void func_ov062_021943b8(UtilTask *task, void *arg) {
+static void UtilUsbAp_ReportTask(UtilTask *task, void *arg) {
     int i;
     BOOL registered;
     BOOL unregistered;
@@ -241,5 +241,5 @@ static void func_ov062_021943b8(UtilTask *task, void *arg) {
     }
     sUsb->task = NULL;
     sUsb->monitoring = TRUE;
-    func_ov062_0219ac88(0, task);
+    UtilTask_RemoveLater(0, task);
 }

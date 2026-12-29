@@ -29,10 +29,10 @@ static inline void Notify(int event) {
     }
 }
 
-static void func_ov062_0217b6b0(WCMNotice *notice);
-static BOOL func_ov062_0217b968(void);
+static void UtilApc_WcmCallback(WCMNotice *notice);
+static BOOL UtilApc_RequestIdle(void);
 
-static void func_ov062_0217b6b0(WCMNotice *notice) {
+static void UtilApc_WcmCallback(WCMNotice *notice) {
     if (notice == NULL) {
         return;
     }
@@ -162,7 +162,7 @@ static void func_ov062_0217b6b0(WCMNotice *notice) {
     }
 }
 
-static BOOL func_ov062_0217b968(void) {
+static BOOL UtilApc_RequestIdle(void) {
     switch (sAp.state) {
         case AP_SEARCHING:
             if (WCM_SearchAsync(NULL, NULL, 0) != WCM_RESULT_ACCEPT) {
@@ -175,7 +175,7 @@ static BOOL func_ov062_0217b968(void) {
             }
             break;
         case AP_INITIALIZED:
-            if (WCM_StartupAsync(sAp.config, func_ov062_0217b6b0) != WCM_RESULT_ACCEPT) {
+            if (WCM_StartupAsync(sAp.config, UtilApc_WcmCallback) != WCM_RESULT_ACCEPT) {
                 return FALSE;
             }
             break;
@@ -191,7 +191,7 @@ static BOOL func_ov062_0217b968(void) {
     return TRUE;
 }
 
-int func_ov062_0217b9d0(WMBssDesc *list, int capacity) {
+int UtilApc_GetApList(WMBssDesc *list, int capacity) {
     int i, count;
     WCM_LockApList(WCM_APLIST_LOCK);
     count = WCM_CountApList();
@@ -207,7 +207,7 @@ int func_ov062_0217b9d0(WMBssDesc *list, int capacity) {
     return count;
 }
 
-BOOL func_ov062_0217ba14(const u8 *bssid, const u8 *ssid, int length, u32 options) {
+BOOL UtilApc_StartSearch(const u8 *bssid, const u8 *ssid, int length, u32 options) {
     int i;
     OSIntrMode interrupts = OS_DisableInterrupts();
     sAp.searchOptions = options;
@@ -238,7 +238,7 @@ BOOL func_ov062_0217ba14(const u8 *bssid, const u8 *ssid, int length, u32 option
             OS_RestoreInterrupts(interrupts);
             return TRUE;
         }
-    } else if (func_ov062_0217b968() == TRUE) {
+    } else if (UtilApc_RequestIdle() == TRUE) {
         sAp.state = AP_SEARCH;
         OS_RestoreInterrupts(interrupts);
         return TRUE;
@@ -247,7 +247,7 @@ BOOL func_ov062_0217ba14(const u8 *bssid, const u8 *ssid, int length, u32 option
     return FALSE;
 }
 
-BOOL func_ov062_0217bb04(void) {
+BOOL UtilApc_StopSearch(void) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     if (sAp.state == AP_SEARCHING && WCM_SearchAsync(NULL, NULL, 0) == WCM_RESULT_ACCEPT) {
         sAp.state = AP_WAIT_IDLE;
@@ -258,7 +258,7 @@ BOOL func_ov062_0217bb04(void) {
     return FALSE;
 }
 
-BOOL func_ov062_0217bb40(void) {
+BOOL UtilApc_Disconnect(void) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     if (sAp.state == AP_CONNECTED && WCM_DisconnectAsync() == WCM_RESULT_ACCEPT) {
         sAp.state = AP_WAIT_IDLE;
@@ -269,7 +269,7 @@ BOOL func_ov062_0217bb40(void) {
     return FALSE;
 }
 
-BOOL func_ov062_0217bb78(void) {
+BOOL UtilApc_Destroy(void) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     if (sAp.state == AP_IDLE) {
         if (WCM_CleanupAsync() != WCM_RESULT_ACCEPT) {
@@ -280,7 +280,7 @@ BOOL func_ov062_0217bb78(void) {
         OS_RestoreInterrupts(interrupts);
         return TRUE;
     }
-    if (func_ov062_0217b968() == TRUE) {
+    if (UtilApc_RequestIdle() == TRUE) {
         sAp.state = AP_CLEANUP;
         OS_RestoreInterrupts(interrupts);
         return TRUE;
@@ -289,7 +289,7 @@ BOOL func_ov062_0217bb78(void) {
     return FALSE;
 }
 
-BOOL func_ov062_0217bbd0(const WMBssDesc *target, const void *wep, u32 options) {
+BOOL UtilApc_Connect(const WMBssDesc *target, const void *wep, u32 options) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     sAp.connectOptions = options;
     if (wep) {
@@ -298,7 +298,7 @@ BOOL func_ov062_0217bbd0(const WMBssDesc *target, const void *wep, u32 options) 
         MI_CpuClear8(sAp.wep, WCM_WEP_SIZE);
     }
     MI_CpuCopy32(target, sAp.target, sizeof(WMBssDesc));
-    if (func_ov062_0217b968() == TRUE) {
+    if (UtilApc_RequestIdle() == TRUE) {
         sAp.state = AP_CONNECT;
         OS_RestoreInterrupts(interrupts);
         return TRUE;
@@ -312,7 +312,7 @@ BOOL func_ov062_0217bbd0(const WMBssDesc *target, const void *wep, u32 options) 
     return FALSE;
 }
 
-BOOL func_ov062_0217bc54(UtilApCallback callback, void *buffer, u32 size) {
+BOOL UtilApc_Init(UtilApCallback callback, void *buffer, u32 size) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     u32 ptr;
     sAp.wep = buffer;
@@ -336,7 +336,7 @@ BOOL func_ov062_0217bc54(UtilApCallback callback, void *buffer, u32 size) {
         sAp.state = AP_INITIALIZED;
     }
     if (sAp.state == AP_INITIALIZED) {
-        if (WCM_StartupAsync(sAp.config, func_ov062_0217b6b0) != WCM_RESULT_ACCEPT) {
+        if (WCM_StartupAsync(sAp.config, UtilApc_WcmCallback) != WCM_RESULT_ACCEPT) {
             OS_RestoreInterrupts(interrupts);
             return FALSE;
         }

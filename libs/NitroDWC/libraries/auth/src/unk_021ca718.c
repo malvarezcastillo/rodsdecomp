@@ -22,10 +22,6 @@ static u8 modulus[] = {
     0x8d, 0x76, 0xbf, 0xfc, 0x9e, 0x8e, 0x5d, 0x2a, 0x86, 0xa7, 0x4d, 0x90, 0xdc, 0x27, 0x1a, 0x39,
 };
 
-CPSCaInfo data_ov062_021ca71c = {
-    "IE, Baltimore, CyberTrust, Baltimore CyberTrust Root",
-    sizeof(modulus),
-    modulus,
-    sizeof(exponent),
-    exponent,
+CPSCaInfo gCaBaltimoreCyberTrust = {
+    "IE, Baltimore, CyberTrust, Baltimore CyberTrust Root", sizeof(modulus), modulus, sizeof(exponent), exponent,
 };

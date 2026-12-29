@@ -25,13 +25,13 @@ static OSMessageQueue sQueue;
 static WMBssDesc sTarget;
 static u8 sWep[0x60];
 
-static void func_ov062_0217b0d0(const WMBssDesc *desc, UtilAossNetwork *network);
-static void func_ov062_0217b15c(const UtilAossTarget *target, WMBssDesc *desc);
-static void func_ov062_0217b180(UtilAossResult *result, const WMBssDesc *desc, BOOL connected);
-static void func_ov062_0217b190(int event, void *arg);
-static void func_ov062_0217b1a4(void *arg);
+static void UtilAossLink_ConvertBssDesc(const WMBssDesc *desc, UtilAossNetwork *network);
+static void UtilAossLink_SetTargetSsid(const UtilAossTarget *target, WMBssDesc *desc);
+static void UtilAossLink_SetResult(UtilAossResult *result, const WMBssDesc *desc, BOOL connected);
+static void UtilAossLink_ApCallback(int event, void *arg);
+static void UtilAossLink_AlarmCallback(void *arg);
 
-static void func_ov062_0217b0d0(const WMBssDesc *desc, UtilAossNetwork *network) {
+static void UtilAossLink_ConvertBssDesc(const WMBssDesc *desc, UtilAossNetwork *network) {
     int i, count;
     network->length = desc->ssidLength;
     MI_CpuCopy16(desc->ssid, network->ssid, WM_SIZE_SSID);
@@ -58,26 +58,26 @@ static void func_ov062_0217b0d0(const WMBssDesc *desc, UtilAossNetwork *network)
     }
 }
 
-static void func_ov062_0217b15c(const UtilAossTarget *target, WMBssDesc *desc) {
+static void UtilAossLink_SetTargetSsid(const UtilAossTarget *target, WMBssDesc *desc) {
     MI_CpuClear16(desc->ssid, WM_SIZE_SSID);
     desc->ssidLength = target->length;
     MI_CpuCopy8(target->ssid, desc->ssid, desc->ssidLength);
 }
 
-static void func_ov062_0217b180(UtilAossResult *result, const WMBssDesc *desc, BOOL connected) {
+static void UtilAossLink_SetResult(UtilAossResult *result, const WMBssDesc *desc, BOOL connected) {
     result->connected = connected;
-    func_ov062_0217b0d0(desc, &result->network);
+    UtilAossLink_ConvertBssDesc(desc, &result->network);
 }
 
-static void func_ov062_0217b190(int event, void *arg) {
+static void UtilAossLink_ApCallback(int event, void *arg) {
     OS_SendMessage(&sQueue, (OSMessage)event, OS_MESSAGE_NOBLOCK);
 }
 
-static void func_ov062_0217b1a4(void *arg) {
+static void UtilAossLink_AlarmCallback(void *arg) {
     OS_SendMessage(&sQueue, arg, OS_MESSAGE_NOBLOCK);
 }
 
-int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free) {
+int UtilAossLink_Init(UtilAllocFunc alloc, UtilFreeFunc free) {
     OSMessage event;
     OSIntrMode interrupts;
     BOOL waiting = TRUE;
@@ -93,7 +93,7 @@ int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free) {
     if (!sWork) {
         return -1;
     }
-    if (!func_ov062_0217bc54(func_ov062_0217b190, sWork, AP_WORK_SIZE)) {
+    if (!UtilApc_Init(UtilAossLink_ApCallback, sWork, AP_WORK_SIZE)) {
         waiting = FALSE;
     }
     while (waiting) {
@@ -126,7 +126,7 @@ int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free) {
     return -1;
 }
 
-int func_ov062_0217b27c(void) {
+int UtilAossLink_Destroy(void) {
     OSMessage event;
     OSIntrMode interrupts;
     BOOL waiting = TRUE;
@@ -134,7 +134,7 @@ int func_ov062_0217b27c(void) {
     if (!gUtilAossFree) {
         return result;
     }
-    if (!func_ov062_0217bb78()) {
+    if (!UtilApc_Destroy()) {
         return -1;
     }
     while (waiting) {
@@ -178,11 +178,11 @@ int func_ov062_0217b27c(void) {
     return result;
 }
 
-int func_ov062_0217b314(void) {
+int UtilAossLink_Disconnect(void) {
     OSMessage event;
     int result = -1;
     BOOL waiting = TRUE;
-    if (func_ov062_0217bb40()) {
+    if (UtilApc_Disconnect()) {
         do {
             OS_ReceiveMessage(&sQueue, &event, OS_MESSAGE_BLOCK);
             switch ((int)event) {
@@ -199,7 +199,7 @@ int func_ov062_0217b314(void) {
     return result;
 }
 
-int func_ov062_0217b34c(UtilAossList **output) {
+int UtilAossLink_Scan(UtilAossList **output) {
     OSAlarm alarm;
     OSMessage event;
     int result = -1;
@@ -221,20 +221,20 @@ int func_ov062_0217b34c(UtilAossList **output) {
         return -1;
     }
     descs = current;
-    if (!func_ov062_0217ba14(NULL, NULL, 0, SCAN_OPTIONS)) {
+    if (!UtilApc_StartSearch(NULL, NULL, 0, SCAN_OPTIONS)) {
         goto done;
     }
     OS_CreateAlarm(&alarm);
-    OS_SetAlarm(&alarm, OS_SecondsToTicks(8), func_ov062_0217b1a4, (void *)19);
+    OS_SetAlarm(&alarm, OS_SecondsToTicks(8), UtilAossLink_AlarmCallback, (void *)19);
     while (waiting) {
         OS_ReceiveMessage(&sQueue, &event, OS_MESSAGE_BLOCK);
         switch ((int)event) {
             case 19:
                 if (!stopping) {
                     if (seen != 0) {
-                        count = func_ov062_0217b9d0(current, NETWORK_MAX);
+                        count = UtilApc_GetApList(current, NETWORK_MAX);
                     }
-                    if (!func_ov062_0217bb04()) {
+                    if (!UtilApc_StopSearch()) {
                         goto cancel;
                     }
                     stopping = TRUE;
@@ -248,8 +248,8 @@ int func_ov062_0217b34c(UtilAossList **output) {
                     seen++;
                     break;
                 }
-                count = func_ov062_0217b9d0(current, NETWORK_MAX);
-                if (!func_ov062_0217bb04()) {
+                count = UtilApc_GetApList(current, NETWORK_MAX);
+                if (!UtilApc_StopSearch()) {
                     goto cancel;
                 }
                 stopping = TRUE;
@@ -295,7 +295,7 @@ populate:
     *output = list;
     list->count = count;
     for (seen = 0; seen < count; seen++) {
-        func_ov062_0217b0d0(current, &list->networks[seen]);
+        UtilAossLink_ConvertBssDesc(current, &list->networks[seen]);
         current++;
     }
 cancel:
@@ -312,7 +312,7 @@ done:
 #pragma optimization_level 2
 #pragma opt_propagation off
 
-int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output) {
+int UtilAossLink_Connect(const UtilAossTarget *target, UtilAossResult *output) {
     OSAlarm alarm;
     OSMessage event;
     BOOL waiting = TRUE;
@@ -342,12 +342,12 @@ int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output) {
     sWep[1] = keyId;
     MI_CpuCopy8(target->key, &sWep[2 + 20 * keyId], target->keyLength);
     WCM_ClearApList();
-    if (!func_ov062_0217ba14(NULL, target->ssid, target->length, SCAN_OPTIONS)) {
+    if (!UtilApc_StartSearch(NULL, target->ssid, target->length, SCAN_OPTIONS)) {
         goto done;
     }
     retries = 0;
     OS_CreateAlarm(&alarm);
-    OS_SetAlarm(&alarm, OS_SecondsToTicks(8), func_ov062_0217b1a4, (void *)18);
+    OS_SetAlarm(&alarm, OS_SecondsToTicks(8), UtilAossLink_AlarmCallback, (void *)18);
     while (waiting) {
         OS_ReceiveMessage(&sQueue, &event, OS_MESSAGE_BLOCK);
         switch ((int)event) {
@@ -367,22 +367,22 @@ int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output) {
                     break;
                 }
                 OS_CancelAlarm(&alarm);
-                if (func_ov062_0217b9d0(&sTarget, 1) != 1) {
+                if (UtilApc_GetApList(&sTarget, 1) != 1) {
                     waiting = FALSE;
                     break;
                 }
-                func_ov062_0217b15c(target, &sTarget);
+                UtilAossLink_SetTargetSsid(target, &sTarget);
                 for (i = 0; i < sTarget.ssidLength; i++) {
                 }
-                if (!func_ov062_0217bbd0(&sTarget, sWep, options)) {
+                if (!UtilApc_Connect(&sTarget, sWep, options)) {
                     waiting = FALSE;
                     break;
                 }
                 connecting = TRUE;
                 break;
             case 10:
-                func_ov062_0217b15c(target, &sTarget);
-                if (!func_ov062_0217bbd0(&sTarget, sWep, options)) {
+                UtilAossLink_SetTargetSsid(target, &sTarget);
+                if (!UtilApc_Connect(&sTarget, sWep, options)) {
                     waiting = FALSE;
                 }
                 break;
@@ -393,7 +393,7 @@ int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output) {
             case 13:
                 retries++;
                 if (retries < 3) {
-                    if (!func_ov062_0217bbd0(&sTarget, sWep, options)) {
+                    if (!UtilApc_Connect(&sTarget, sWep, options)) {
                         waiting = FALSE;
                     }
                 } else {
@@ -425,17 +425,17 @@ int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output) {
     while (OS_ReceiveMessage(&sQueue, &event, OS_MESSAGE_NOBLOCK) == TRUE) {
     }
 done:
-    func_ov062_0217b180(output, &sTarget, result == 0);
+    UtilAossLink_SetResult(output, &sTarget, result == 0);
     return result;
 }
 
 #pragma pop
 
-void func_ov062_0217b694(u32 ms) {
+void UtilAossLink_Sleep(u32 ms) {
     OS_Sleep(ms);
 }
 
-int func_ov062_0217b69c(int status) {
+int UtilAossLink_NotifyStatus(int status) {
     if (gUtilAossNotify) {
         gUtilAossNotify(status);
     }

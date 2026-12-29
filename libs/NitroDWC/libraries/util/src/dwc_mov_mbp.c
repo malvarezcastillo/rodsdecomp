@@ -59,23 +59,23 @@ static inline void DisconnectChild(u16 aid) {
     MB_DisconnectChild(aid);
 }
 
-static BOOL func_ov062_02195204(const MBGameRegistry *registry);
-static void func_ov062_021952d8(u16 aid);
-static void func_ov062_02195378(u16 aid);
-static void func_ov062_02195450(u16 aid);
-static void func_ov062_0219577c(void);
-static void func_ov062_021957ac(u16 aid, u32 state, void *arg);
-static void func_ov062_02195ad0(int state);
-static int func_ov062_02195b50(u16 aid);
+static BOOL DWCi_MOV_MBP_RegisterFile(const MBGameRegistry *registry);
+static void DWCi_MOV_MBP_AcceptChild(u16 aid);
+static void DWCi_MOV_MBP_KickChild(u16 aid);
+static void DWCi_MOV_MBP_StartDownload(u16 aid);
+static void DWCi_MOV_MBP_CheckAllBooted(void);
+static void DWCi_MOV_MBP_ParentStateCallback(u16 aid, u32 state, void *arg);
+static void DWCi_MOV_MBP_SetState(int state);
+static int DWCi_MOV_MBP_GetChildState(u16 aid);
 
-void func_ov062_0219505c(UtilMoveParent *work) {
+void DWCi_MOV_MBP_SetWork(UtilMoveParent *work) {
     sParent = work;
-    func_ov062_02195cf4(&work->wireless);
+    DWCi_MOV_WH_SetWork(&work->wireless);
     sParent->work = NULL;
     sParent->segment = NULL;
 }
 
-void func_ov062_0219509c(u32 ggid, u32 tgid) {
+void DWCi_MOV_MBP_Init(u32 ggid, u32 tgid) {
     OSOwnerInfo owner;
     MBUserInfo user;
     OS_GetOwnerInfo(&owner);
@@ -92,22 +92,22 @@ void func_ov062_0219509c(u32 ggid, u32 tgid) {
         OS_Terminate();
     }
     MB_SetParentCommParam(MB_COMM_PARENT_SEND_MIN, 1);
-    MB_CommSetParentStateCallback(func_ov062_021957ac);
-    func_ov062_02195ad0(DWCi_MOV_MBP_STATE_IDLE);
+    MB_CommSetParentStateCallback(DWCi_MOV_MBP_ParentStateCallback);
+    DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_IDLE);
 }
 
-void func_ov062_021951bc(const MBGameRegistry *registry, int channel) {
-    func_ov062_02195ad0(DWCi_MOV_MBP_STATE_ENTRY);
+void DWCi_MOV_MBP_Start(const MBGameRegistry *registry, int channel) {
+    DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_ENTRY);
     if (MB_StartParentFromIdle(channel) != MB_SUCCESS) {
-        func_ov062_02195ad0(DWCi_MOV_MBP_STATE_ERROR);
+        DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_ERROR);
         return;
     }
-    if (!func_ov062_02195204(registry)) {
+    if (!DWCi_MOV_MBP_RegisterFile(registry)) {
         OS_Terminate();
     }
 }
 
-static BOOL func_ov062_02195204(const MBGameRegistry *registry) {
+static BOOL DWCi_MOV_MBP_RegisterFile(const MBGameRegistry *registry) {
     FSFile file;
     FSFile *source;
     BOOL ok = FALSE;
@@ -133,13 +133,13 @@ static BOOL func_ov062_02195204(const MBGameRegistry *registry) {
     return ok;
 }
 
-static void func_ov062_021952d8(u16 aid) {
+static void DWCi_MOV_MBP_AcceptChild(u16 aid) {
     if (!MB_CommResponseRequest(aid, MB_COMM_RESPONSE_REQUEST_ACCEPT)) {
         DisconnectChild(aid);
     }
 }
 
-static void func_ov062_02195378(u16 aid) {
+static void DWCi_MOV_MBP_KickChild(u16 aid) {
     OSIntrMode interrupts;
     if (!MB_CommResponseRequest(aid, MB_COMM_RESPONSE_REQUEST_KICK)) {
         DisconnectChild(aid);
@@ -151,7 +151,7 @@ static void func_ov062_02195378(u16 aid) {
     OS_RestoreInterrupts(interrupts);
 }
 
-static void func_ov062_02195450(u16 aid) {
+static void DWCi_MOV_MBP_StartDownload(u16 aid) {
     OSIntrMode interrupts;
     if (!MB_CommStartSending(aid)) {
         DisconnectChild(aid);
@@ -163,9 +163,9 @@ static void func_ov062_02195450(u16 aid) {
     OS_RestoreInterrupts(interrupts);
 }
 
-void func_ov062_02195528(void) {
+void DWCi_MOV_MBP_StartDownloadAll(void) {
     u16 aid;
-    func_ov062_02195ad0(DWCi_MOV_MBP_STATE_DATASENDING);
+    DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_DATASENDING);
     for (aid = 1; aid < MB_MAX_CHILD + 1; aid++) {
         if (!(sParent->status.connected & (1 << aid))) {
             continue;
@@ -177,11 +177,11 @@ void func_ov062_02195528(void) {
             DisconnectChild(aid);
             continue;
         }
-        func_ov062_02195450(aid);
+        DWCi_MOV_MBP_StartDownload(aid);
     }
 }
 
-BOOL func_ov062_02195608(void) {
+BOOL DWCi_MOV_MBP_IsBootableAll(void) {
     u16 aid;
     if (!sParent->status.connected) {
         return FALSE;
@@ -194,7 +194,7 @@ BOOL func_ov062_02195608(void) {
     return TRUE;
 }
 
-void func_ov062_02195670(void) {
+void DWCi_MOV_MBP_StartRebootAll(void) {
     u16 aid, booting = 0;
     for (aid = 1; aid < MB_MAX_CHILD + 1; aid++) {
         if (!(sParent->status.sent & (1 << aid))) {
@@ -207,24 +207,24 @@ void func_ov062_02195670(void) {
         }
     }
     if (!booting) {
-        func_ov062_02195ad0(DWCi_MOV_MBP_STATE_ERROR);
+        DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_ERROR);
         return;
     }
-    func_ov062_02195ad0(DWCi_MOV_MBP_STATE_REBOOTING);
+    DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_REBOOTING);
 }
 
-void func_ov062_02195768(void) {
-    func_ov062_02195ad0(DWCi_MOV_MBP_STATE_CANCEL);
+void DWCi_MOV_MBP_Cancel(void) {
+    DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_CANCEL);
     MB_EndToIdle();
 }
 
-static void func_ov062_0219577c(void) {
+static void DWCi_MOV_MBP_CheckAllBooted(void) {
     if (sParent->status.state == DWCi_MOV_MBP_STATE_REBOOTING && sParent->status.connected == sParent->status.booted) {
         MB_EndToIdle();
     }
 }
 
-static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
+static void DWCi_MOV_MBP_ParentStateCallback(u16 aid, u32 state, void *arg) {
     const MBUserInfo *user;
     const WMStartParentCallback *parent = arg;
     OSIntrMode interrupts;
@@ -234,7 +234,7 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
         case MB_COMM_PSTATE_INIT_COMPLETE:
             break;
         case MB_COMM_PSTATE_CONNECTED:
-            if (func_ov062_02195ae4() != DWCi_MOV_MBP_STATE_ENTRY) {
+            if (DWCi_MOV_MBP_GetState() != DWCi_MOV_MBP_STATE_ENTRY) {
                 return;
             }
             status = &sParent->status;
@@ -251,19 +251,19 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
             sParent->children[aid - 1].aid = aid;
             break;
         case MB_COMM_PSTATE_DISCONNECTED:
-            if (func_ov062_02195b50(aid) == 6) {
+            if (DWCi_MOV_MBP_GetChildState(aid) == 6) {
                 return;
             }
             ClearChild(aid);
-            func_ov062_0219577c();
+            DWCi_MOV_MBP_CheckAllBooted();
             break;
         case MB_COMM_PSTATE_REQUESTED:
-            if (func_ov062_02195ae4() != DWCi_MOV_MBP_STATE_ENTRY) {
-                func_ov062_02195378(aid);
+            if (DWCi_MOV_MBP_GetState() != DWCi_MOV_MBP_STATE_ENTRY) {
+                DWCi_MOV_MBP_KickChild(aid);
                 return;
             }
             sParent->status.requested |= 1 << aid;
-            func_ov062_021952d8(aid);
+            DWCi_MOV_MBP_AcceptChild(aid);
             user = MB_CommGetChildUser(aid);
             if (user) {
                 MI_CpuCopy8(user, &sParent->children[aid - 1].user, sizeof(MBUserInfo));
@@ -272,8 +272,8 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
         case MB_COMM_PSTATE_WAIT_TO_SEND:
             sParent->status.requested &= ~(1 << aid);
             sParent->status.waiting |= 1 << aid;
-            if (func_ov062_02195ae4() == DWCi_MOV_MBP_STATE_DATASENDING) {
-                func_ov062_02195450(aid);
+            if (DWCi_MOV_MBP_GetState() == DWCi_MOV_MBP_STATE_DATASENDING) {
+                DWCi_MOV_MBP_StartDownload(aid);
             }
             break;
         case MB_COMM_PSTATE_SEND_COMPLETE:
@@ -283,13 +283,13 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
         case MB_COMM_PSTATE_BOOT_STARTABLE:
             sParent->status.sent &= ~(1 << aid);
             sParent->status.booted |= 1 << aid;
-            func_ov062_0219577c();
+            DWCi_MOV_MBP_CheckAllBooted();
             break;
         case MB_COMM_PSTATE_END:
-            if (func_ov062_02195ae4() == DWCi_MOV_MBP_STATE_REBOOTING) {
-                func_ov062_02195ad0(DWCi_MOV_MBP_STATE_COMPLETE);
+            if (DWCi_MOV_MBP_GetState() == DWCi_MOV_MBP_STATE_REBOOTING) {
+                DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_COMPLETE);
             } else {
-                func_ov062_02195ad0(DWCi_MOV_MBP_STATE_STOP);
+                DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_STOP);
             }
             if (sParent->segment) {
                 sParent->segment = NULL;
@@ -303,7 +303,7 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
                 case MB_ERRCODE_INVALID_PARAM:
                 case MB_ERRCODE_INVALID_STATE:
                 case MB_ERRCODE_FATAL:
-                    func_ov062_02195ad0(DWCi_MOV_MBP_STATE_ERROR);
+                    DWCi_MOV_MBP_SetState(DWCi_MOV_MBP_STATE_ERROR);
                     break;
                 case MB_ERRCODE_WM_FAILURE:
                     break;
@@ -321,15 +321,15 @@ static void func_ov062_021957ac(u16 aid, u32 state, void *arg) {
     }
 }
 
-static void func_ov062_02195ad0(int state) {
+static void DWCi_MOV_MBP_SetState(int state) {
     sParent->status.state = state;
 }
 
-int func_ov062_02195ae4(void) {
+int DWCi_MOV_MBP_GetState(void) {
     return sParent->status.state;
 }
 
-u16 func_ov062_02195af8(int index) {
+u16 DWCi_MOV_MBP_GetChildBitmap(int index) {
     sLookup.masks[0] = &sParent->status.connected;
     sLookup.masks[1] = &sParent->status.requested;
     sLookup.masks[2] = &sParent->status.waiting;
@@ -339,7 +339,7 @@ u16 func_ov062_02195af8(int index) {
     return *sLookup.masks[index];
 }
 
-static int func_ov062_02195b50(u16 aid) {
+static int DWCi_MOV_MBP_GetChildState(u16 aid) {
     UtilMoveParentStatus status;
     OSIntrMode interrupts = OS_DisableInterrupts();
     u16 mask = 1 << aid;
@@ -367,14 +367,14 @@ static int func_ov062_02195b50(u16 aid) {
     return 1;
 }
 
-const UtilMoveChild *func_ov062_02195c18(u16 aid) {
+const UtilMoveChild *DWCi_MOV_MBP_GetChild(u16 aid) {
     if (!(sParent->status.connected & (1 << aid))) {
         return NULL;
     }
     return &sParent->children[aid - 1];
 }
 
-u16 func_ov062_02195c4c(const u8 *mac) {
+u16 DWCi_MOV_MBP_GetChildAid(const u8 *mac) {
     u16 aid;
     const u8 *address;
     for (aid = 1; aid < 2; aid++) {

@@ -5,60 +5,60 @@
 #define WEP_KEY_SIZE 13
 #define DECODED_SIZE 24
 
-static const u8 data_ov062_021c6784[16] = {10, 13, 14, 8, 9, 3, 6, 0, 12, 5, 2, 7, 11, 1, 15, 4};
-static const char *data_ov062_021c9de0 = "952uybjnpmu903bia@bk5m[-";
-static const char *data_ov062_021c9dd8 = "38g6zxjk20gvmv]6^=j&%vY1";
-static const u8 data_ov062_021c6774[WEP_KEY_SIZE] = {5, 1, 12, 4, 2, 3, 10, 0, 11, 7, 9, 8, 6};
-static const char *data_ov062_021c9ddc = "gwi'6&fs=0Nf~";
-static const char *data_ov062_021c9de4 = "%(egEr)ag(s&m";
+static const u8 sAcUsbSubstitution[16] = {10, 13, 14, 8, 9, 3, 6, 0, 12, 5, 2, 7, 11, 1, 15, 4};
+static const char *sAcShopXorKey1 = "952uybjnpmu903bia@bk5m[-";
+static const char *sAcShopXorKey2 = "38g6zxjk20gvmv]6^=j&%vY1";
+static const u8 sAcUsbByteOrder[WEP_KEY_SIZE] = {5, 1, 12, 4, 2, 3, 10, 0, 11, 7, 9, 8, 6};
+static const char *sAcUsbXorKey1 = "gwi'6&fs=0Nf~";
+static const char *sAcUsbXorKey2 = "%(egEr)ag(s&m";
 
-static void func_ov062_02163e38(const u8 *ssid, u8 *data);
-static void func_ov062_02163f3c(const u8 *data, u8 *key);
-static void func_ov062_02163f88(const u8 *id, u8 *key);
-static int func_ov062_02164134(u8 c);
-static int func_ov062_021641a4(const u8 *src, u8 *dest, u32 srcSize, u32 destSize);
+static void DWCi_AC_DecodeShopSsid(const u8 *ssid, u8 *data);
+static void DWCi_AC_MakeShopWepKey(const u8 *data, u8 *key);
+static void DWCi_AC_MakeUsbWepKey(const u8 *id, u8 *key);
+static int DWCi_AC_DecodeBase64Char(u8 c);
+static int DWCi_AC_DecodeBase64(const u8 *src, u8 *dest, u32 srcSize, u32 destSize);
 
-BOOL func_ov062_02163d58(const u8 *ssid) {
+BOOL DWCi_AC_IsShopSsid(const u8 *ssid) {
     u8 data[DECODED_SIZE];
 
-    func_ov062_02163e38(ssid, data);
+    DWCi_AC_DecodeShopSsid(ssid, data);
     return memcmp(data, "NDWCSHAP", 8) == 0 ? TRUE : FALSE;
 }
 
-void func_ov062_02163d90(const u8 *ssid, u8 *key) {
+void DWCi_AC_GetShopWepKey(const u8 *ssid, u8 *key) {
     u8 data[DECODED_SIZE];
 
-    func_ov062_02163e38(ssid, data);
-    func_ov062_02163f3c(data, key);
+    DWCi_AC_DecodeShopSsid(ssid, data);
+    DWCi_AC_MakeShopWepKey(data, key);
 }
 
-void func_ov062_02163db8(const u8 *ssid, char *apSpotInfo) {
+void DWCi_AC_GetShopApSpotInfo(const u8 *ssid, char *apSpotInfo) {
     u8 data[DECODED_SIZE];
 
-    func_ov062_02163e38(ssid, data);
+    DWCi_AC_DecodeShopSsid(ssid, data);
     if (memcmp(data, "NDWCSHAP", 8) != 0) {
         return;
     }
     MI_CpuCopy8(&data[8], apSpotInfo, 10);
 }
 
-BOOL func_ov062_02163e04(const u8 *ssid) {
+BOOL DWCi_AC_IsUsbSsid(const u8 *ssid) {
     return memcmp(ssid, "NWCUSBAP", 8) == 0 ? TRUE : FALSE;
 }
 
-void func_ov062_02163e28(const u8 *ssid, u8 *key) {
-    func_ov062_02163f88(&ssid[12], key);
+void DWCi_AC_GetUsbWepKey(const u8 *ssid, u8 *key) {
+    DWCi_AC_MakeUsbWepKey(&ssid[12], key);
 }
 
-static void func_ov062_02163e38(const u8 *ssid, u8 *data) {
+static void DWCi_AC_DecodeShopSsid(const u8 *ssid, u8 *data) {
     u8 order[DECODED_SIZE] = {23, 20, 17, 13, 11, 6, 15, 14, 9, 21, 12, 4, 2, 1, 18, 16, 5, 3, 19, 10, 7, 8, 0, 22};
     u8 unused[3] = {'a', 'a', 'a'}; // Never read, but its value is in the ROM
     int i;
 
-    func_ov062_021641a4(ssid, data, WCM_ESSID_SIZE, DECODED_SIZE);
+    DWCi_AC_DecodeBase64(ssid, data, WCM_ESSID_SIZE, DECODED_SIZE);
 
     for (i = 0; i < DECODED_SIZE; i++) {
-        data[i] ^= data_ov062_021c9de0[i];
+        data[i] ^= sAcShopXorKey1[i];
     }
 
     for (i = 0; i < DECODED_SIZE; i++) {
@@ -80,11 +80,11 @@ static void func_ov062_02163e38(const u8 *ssid, u8 *data) {
     }
 
     for (i = 0; i < DECODED_SIZE; i++) {
-        data[i] ^= data_ov062_021c9dd8[i];
+        data[i] ^= sAcShopXorKey2[i];
     }
 }
 
-static void func_ov062_02163f3c(const u8 *data, u8 *key) {
+static void DWCi_AC_MakeShopWepKey(const u8 *data, u8 *key) {
     DGTHash1Context context;
     u8 digest[DGT_HASH_DIGEST_SIZE_MAX];
 
@@ -94,7 +94,7 @@ static void func_ov062_02163f3c(const u8 *data, u8 *key) {
     MI_CpuCopy8(&digest[3], key, WEP_KEY_SIZE);
 }
 
-static void func_ov062_02163f88(const u8 *id, u8 *key) {
+static void DWCi_AC_MakeUsbWepKey(const u8 *id, u8 *key) {
     int i;
     u8 tmp[WEP_KEY_SIZE];
 
@@ -105,19 +105,19 @@ static void func_ov062_02163f88(const u8 *id, u8 *key) {
         key[i + 3] ^= id[WEP_KEY_SIZE + i];
     }
     for (i = 0; i < WEP_KEY_SIZE; i++) {
-        key[i] ^= data_ov062_021c9ddc[i];
+        key[i] ^= sAcUsbXorKey1[i];
     }
 
     MI_CpuCopy8(key, tmp, WEP_KEY_SIZE);
     for (i = 0; i < WEP_KEY_SIZE; i++) {
-        key[data_ov062_021c6774[i]] = tmp[i];
+        key[sAcUsbByteOrder[i]] = tmp[i];
     }
 
     for (i = 0; i < WEP_KEY_SIZE; i++) {
-        key[i] ^= data_ov062_021c9de4[i];
+        key[i] ^= sAcUsbXorKey2[i];
     }
     for (i = 0; i < WEP_KEY_SIZE; i++) {
-        key[i] = (data_ov062_021c6784[(key[i] >> 4) & 0xf] << 4) | data_ov062_021c6784[key[i] & 0xf];
+        key[i] = (sAcUsbSubstitution[(key[i] >> 4) & 0xf] << 4) | sAcUsbSubstitution[key[i] & 0xf];
     }
     for (i = 0; i < 3; i++) {
         key[i] ^= key[i + 6];
@@ -128,7 +128,7 @@ static void func_ov062_02163f88(const u8 *id, u8 *key) {
     }
 }
 
-static int func_ov062_02164134(u8 c) {
+static int DWCi_AC_DecodeBase64Char(u8 c) {
     if (c >= 'A' && c <= 'Z') {
         return c - 'A';
     }
@@ -150,7 +150,7 @@ static int func_ov062_02164134(u8 c) {
     return -1;
 }
 
-static int func_ov062_021641a4(const u8 *src, u8 *dest, u32 srcSize, u32 destSize) {
+static int DWCi_AC_DecodeBase64(const u8 *src, u8 *dest, u32 srcSize, u32 destSize) {
     int rest;
     int blocks;
     u32 size;
@@ -171,7 +171,7 @@ static int func_ov062_021641a4(const u8 *src, u8 *dest, u32 srcSize, u32 destSiz
 
         bits = 0;
         for (j = 0; j < 4; j++) {
-            bits |= func_ov062_02164134(src[i + j]) << ((3 - j) * 6);
+            bits |= DWCi_AC_DecodeBase64Char(src[i + j]) << ((3 - j) * 6);
         }
         value = bits;
         for (j = 0; j < 3; j++) {
@@ -184,7 +184,7 @@ static int func_ov062_021641a4(const u8 *src, u8 *dest, u32 srcSize, u32 destSiz
 
         bits = 0;
         for (j = 0; j < rest; j++) {
-            bits |= func_ov062_02164134(src[blocks + j]) << ((3 - j) * 6);
+            bits |= DWCi_AC_DecodeBase64Char(src[blocks + j]) << ((3 - j) * 6);
             value |= bits;
         }
         for (j = 0; j < rest; j++) {

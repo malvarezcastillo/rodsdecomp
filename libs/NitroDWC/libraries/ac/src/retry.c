@@ -2,8 +2,8 @@
 #include <nitroWiFi.h>
 #include <ac/dwc_ac_private.h>
 
-u8 func_ov062_02162f68(void) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+u8 DWCi_AC_ProcessRetry(void) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
     u8 phase = DWC_AC_PHASE_RETRY;
 
     switch (WCM_GetPhase()) {
@@ -13,7 +13,7 @@ u8 func_ov062_02162f68(void) {
                 work->found[work->foundIndex].result = DWC_AC_FOUND_NONE;
                 phase = DWC_AC_PHASE_CONNECT_START;
             } else if (phase >= DWC_AC_PHASE_SEARCH_BEACON && phase <= DWC_AC_PHASE_SEARCH_LIST) {
-                func_ov062_021631a4(phase);
+                DWCi_AC_StartSearch(phase);
             }
             break;
         case WCM_PHASE_SEARCH:
@@ -24,11 +24,11 @@ u8 func_ov062_02162f68(void) {
             break;
         case WCM_PHASE_IRREGULAR:
             WCM_TerminateAsync();
-            func_ov062_02161b0c(4);
+            DWCi_AC_SetError(4);
             phase = DWC_AC_PHASE_CLOSE;
             break;
         case WCM_PHASE_FATAL_ERROR:
-            func_ov062_02161b0c(0);
+            DWCi_AC_SetError(0);
             phase = DWC_AC_PHASE_CLOSE;
             break;
     }

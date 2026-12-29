@@ -2,27 +2,27 @@
 
 static u8 sResult;
 
-static void func_ov062_02186174(void);
-static void func_ov062_021861f4(void);
-static void func_ov062_02186228(void);
-static void func_ov062_02186258(void);
-static void func_ov062_02186268(void);
-static void func_ov062_0218626c(void);
-static void func_ov062_02186270(void);
-static void func_ov062_02186298(void);
-static void func_ov062_0218632c(int event);
+static void UtilSceneOptMovComm_LoadGraphics(void);
+static void UtilSceneOptMovComm_FadeIn(void);
+static void UtilSceneOptMovComm_WaitFadeIn(void);
+static void UtilSceneOptMovComm_Update(void);
+static void UtilSceneOptMovComm_UpdateInput(void);
+static void UtilSceneOptMovComm_UpdateAfterInput(void);
+static void UtilSceneOptMovComm_FadeOut(void);
+static void UtilSceneOptMovComm_WaitFadeOut(void);
+static void UtilSceneOptMovComm_HandleMoveEvent(int event);
 
-void func_ov062_0218613c(void) {
-    func_ov062_02186174();
-    func_ov062_0217ff88(30);
-    func_ov062_0217f4f4(0);
-    func_ov062_0218044c(1);
-    func_ov062_02193240(11);
-    func_ov062_02183e88(func_ov062_021861f4);
+void UtilSceneOptMovComm_Start(void) {
+    UtilSceneOptMovComm_LoadGraphics();
+    UtilCommon_DrawMessage(30);
+    UtilAnime_Create(0);
+    UtilIcon_Create(1);
+    UtilSound_Play(11);
+    UtilMain_SetScene(UtilSceneOptMovComm_FadeIn);
 }
 
-static void func_ov062_02186174(void) {
-    func_ov062_0217fec0("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneOptMovComm_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -30,71 +30,71 @@ static void func_ov062_02186174(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_021861f4(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_02186228);
+static void UtilSceneOptMovComm_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneOptMovComm_WaitFadeIn);
 }
 
-static void func_ov062_02186228(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneOptMovComm_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_02184224(func_ov062_0218632c);
-    func_ov062_02183e88(func_ov062_02186258);
+    UtilMove_SetCallback(UtilSceneOptMovComm_HandleMoveEvent);
+    UtilMain_SetScene(UtilSceneOptMovComm_Update);
 }
 
-static void func_ov062_02186258(void) {
-    func_ov062_02186268();
-    func_ov062_0218626c();
+static void UtilSceneOptMovComm_Update(void) {
+    UtilSceneOptMovComm_UpdateInput();
+    UtilSceneOptMovComm_UpdateAfterInput();
 }
 
-static void func_ov062_02186268(void) {}
+static void UtilSceneOptMovComm_UpdateInput(void) {}
 
-static void func_ov062_0218626c(void) {}
+static void UtilSceneOptMovComm_UpdateAfterInput(void) {}
 
-static void func_ov062_02186270(void) {
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_02186298);
+static void UtilSceneOptMovComm_FadeOut(void) {
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneOptMovComm_WaitFadeOut);
 }
 
-static void func_ov062_02186298(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneOptMovComm_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    if (!func_ov062_02184208()) {
+    if (!UtilMove_IsStopped()) {
         return;
     }
-    func_ov062_02180504();
-    func_ov062_0217f5c4();
-    func_ov062_0219918c(0);
-    func_ov062_02199584(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e98(0, 1);
+    UtilIcon_Delete();
+    UtilAnime_Delete();
+    UtilFont_DeleteBgCanvasOfScreen(0);
+    UtilGraphics_HidePlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetStepButtonModes(0, 1);
     if (sResult == 0) {
-        func_ov062_02183e88(func_ov062_02186d24);
+        UtilMain_SetScene(UtilSceneOptMovFailure_Start);
     } else if (sResult == 2) {
-        func_ov062_02183e88(func_ov062_02186b3c);
+        UtilMain_SetScene(UtilSceneOptMovDisconnect_Start);
     } else {
-        func_ov062_02183e88(func_ov062_021863b4);
+        UtilMain_SetScene(UtilSceneOptMovComplete_Start);
     }
 }
 
-static void func_ov062_0218632c(int event) {
+static void UtilSceneOptMovComm_HandleMoveEvent(int event) {
     if (event == 2) {
-        func_ov062_02192e88();
+        UtilSetting_EraseAll();
         sResult = 1;
-        func_ov062_021932a8();
-        func_ov062_02193240(16);
+        UtilSound_Stop();
+        UtilSound_Play(16);
     } else if (event == 3) {
         sResult = 2;
-        func_ov062_021932a8();
-        func_ov062_02193240(18);
+        UtilSound_Stop();
+        UtilSound_Play(18);
     } else {
         sResult = 0;
-        func_ov062_021932a8();
-        func_ov062_02193240(18);
+        UtilSound_Stop();
+        UtilSound_Play(18);
     }
-    func_ov062_02184224(NULL);
-    func_ov062_021841ac();
-    func_ov062_02183e88(func_ov062_02186270);
+    UtilMove_SetCallback(NULL);
+    UtilMove_Stop();
+    UtilMain_SetScene(UtilSceneOptMovComm_FadeOut);
 }

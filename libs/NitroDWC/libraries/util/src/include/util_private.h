@@ -36,7 +36,7 @@ typedef struct UtilRect {
     u16 bottom;
 } UtilRect;
 
-// Ring buffer of pointers
+// Pointers in a circular array, which are added and removed at the same end
 typedef struct UtilDeque {
     u16 size;
     u8 first;
@@ -141,7 +141,7 @@ typedef struct UtilProfile {
     u8 wepAscii : 6;
     u8 state;
     u8 unk_e8[7];
-    u8 connected;
+    u8 configured; // One bit for each slot
 } UtilProfile; // size: 0xf0
 
 typedef union UtilPage {
@@ -359,498 +359,498 @@ extern UtilAllocFunc gUtilAossAlloc;
 extern UtilFreeFunc gUtilAossFree;
 
 // anime.c
-void func_ov062_0217f4f4(int type);
-void func_ov062_0217f5c4(void);
+void UtilAnime_Create(int type);
+void UtilAnime_Delete(void);
 
 // aoss.c
-int func_ov062_02178ea4(UtilAossWork *work);
+int UtilAoss_Run(UtilAossWork *work);
 
 // aosslink.c
-int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free);
-int func_ov062_0217b27c(void);
-int func_ov062_0217b314(void);
-int func_ov062_0217b34c(UtilAossList **output);
-int func_ov062_0217b4c4(const UtilAossTarget *target, UtilAossResult *output);
-void func_ov062_0217b694(u32 ms);
-int func_ov062_0217b69c(int status);
+int UtilAossLink_Init(UtilAllocFunc alloc, UtilFreeFunc free);
+int UtilAossLink_Destroy(void);
+int UtilAossLink_Disconnect(void);
+int UtilAossLink_Scan(UtilAossList **output);
+int UtilAossLink_Connect(const UtilAossTarget *target, UtilAossResult *output);
+void UtilAossLink_Sleep(u32 ms);
+int UtilAossLink_NotifyStatus(int status);
 
 // apc.c
-int func_ov062_0217b9d0(WMBssDesc *list, int capacity);
-BOOL func_ov062_0217ba14(const u8 *bssid, const u8 *ssid, int length, u32 options);
-BOOL func_ov062_0217bb04(void);
-BOOL func_ov062_0217bb40(void);
-BOOL func_ov062_0217bb78(void);
-BOOL func_ov062_0217bbd0(const WMBssDesc *target, const void *wep, u32 options);
-BOOL func_ov062_0217bc54(UtilApCallback callback, void *buffer, u32 size);
+int UtilApc_GetApList(WMBssDesc *list, int capacity);
+BOOL UtilApc_StartSearch(const u8 *bssid, const u8 *ssid, int length, u32 options);
+BOOL UtilApc_StopSearch(void);
+BOOL UtilApc_Disconnect(void);
+BOOL UtilApc_Destroy(void);
+BOOL UtilApc_Connect(const WMBssDesc *target, const void *wep, u32 options);
+BOOL UtilApc_Init(UtilApCallback callback, void *buffer, u32 size);
 
 // archive.c
-void func_ov062_02197cec(void);
-void func_ov062_02197e9c(void);
-void *func_ov062_02197fe4(const char *path, u32 *size, int align);
-void func_ov062_021980d8(void *data);
+void UtilArchive_Init(void);
+void UtilArchive_Destroy(void);
+void *UtilArchive_LoadFile(const char *path, u32 *size, int align);
+void UtilArchive_UnloadFile(void *data);
 
 // atermset.c
-int func_ov062_0217f310(int priority, int capacity, void (*callback)(const UtilRakuStatus *),
-                       UtilAllocFunc alloc, UtilFreeFunc free, u32 stackSize);
-int func_ov062_0217f3f8(void);
-int func_ov062_0217f4c4(UtilRakuConfig *config);
+int UtilAterm_Init(int priority, int capacity, void (*callback)(const UtilRakuStatus *), UtilAllocFunc alloc,
+                   UtilFreeFunc free, u32 stackSize);
+int UtilAterm_Destroy(void);
+int UtilAterm_GetResult(UtilRakuConfig *config);
 
 // button.c
-void func_ov062_0217f6cc(int type);
-void func_ov062_0217f7c4(void);
-int func_ov062_0217f7f4(void);
-void func_ov062_0217f808(int selection);
-void func_ov062_0217f828(int selection);
-BOOL func_ov062_0217f83c(void);
-void func_ov062_0217f868(void);
-void func_ov062_0217f880(void);
+void UtilButton_Open(int type);
+void UtilButton_Close(void);
+int UtilButton_GetSelection(void);
+void UtilButton_SelectIfNone(int selection);
+void UtilButton_SetSelection(int selection);
+BOOL UtilButton_IsNotClosing(void);
+void UtilButton_Enable(void);
+void UtilButton_Disable(void);
 
 // cell.c
-void func_ov062_02198164(void);
-void func_ov062_02198238(void);
-UtilCell *func_ov062_0219828c(int screen, int count, BOOL front);
-void func_ov062_021983e8(UtilCell *cell);
-GXOamAttr *func_ov062_02198468(UtilCell *cell, int index);
-int func_ov062_02198474(UtilCell *cell);
-void func_ov062_0219847c(UtilCell *cell, int index, GXOamEffect effect, int rsParam);
-void func_ov062_02198520(UtilCell *cell, int index, GXOamMode mode, int cParam);
-void func_ov062_021985a0(UtilCell *cell, int index, int x, int y);
-void func_ov062_02198690(UtilCell *cell, int index, int priority);
-void func_ov062_021986f0(UtilCell *cell, int index, int *x, int *y);
+void UtilCell_Init(void);
+void UtilCell_Destroy(void);
+UtilCell *UtilCell_Create(int screen, int count, BOOL front);
+void UtilCell_Delete(UtilCell *cell);
+GXOamAttr *UtilCell_GetOam(UtilCell *cell, int index);
+int UtilCell_GetCount(UtilCell *cell);
+void UtilCell_SetEffect(UtilCell *cell, int index, GXOamEffect effect, int rsParam);
+void UtilCell_SetMode(UtilCell *cell, int index, GXOamMode mode, int cParam);
+void UtilCell_SetPosition(UtilCell *cell, int index, int x, int y);
+void UtilCell_SetPriority(UtilCell *cell, int index, int priority);
+void UtilCell_GetPosition(UtilCell *cell, int index, int *x, int *y);
 
 // cellinfo.c
-void func_ov062_02198720(int screen, const char *path);
-void func_ov062_02198750(int screen);
-void func_ov062_02198778(int screen, int index, GXOamAttr *oam);
-GXOamAttr *func_ov062_0219880c(int screen, int index);
-UtilCell *func_ov062_02198838(int screen, int index, BOOL front);
+void UtilCellInfo_Load(int screen, const char *path);
+void UtilCellInfo_Unload(int screen);
+void UtilCellInfo_CopyAttributes(int screen, int index, GXOamAttr *oam);
+GXOamAttr *UtilCellInfo_CreateObj(int screen, int index);
+UtilCell *UtilCellInfo_CreateCell(int screen, int index, BOOL front);
 
 // comment.c
-void func_ov062_0217fd40(void);
-BOOL func_ov062_0217fd54(int id, int index, int digit);
-BOOL func_ov062_0217fe28(void);
+void UtilComment_Init(void);
+BOOL UtilComment_Show(int id, int index, int digit);
+BOOL UtilComment_Hide(void);
 
 // common.c
-const char *func_ov062_0217fe60(const char *path);
-void func_ov062_0217fec0(const char *path, UtilLoadFunc load);
-void func_ov062_0217ff00(int step);
-void func_ov062_0217ff50(int type);
-void func_ov062_0217ff88(int id);
-void func_ov062_0217fffc(const u16 *caption, int id);
-u32 func_ov062_021800b8(void);
+const char *UtilCommon_GetLocalizedPath(const char *path);
+void UtilCommon_LoadGraphics(const char *path, UtilLoadFunc load);
+void UtilCommon_ShowStep(int step);
+void UtilCommon_OpenButton(int type);
+void UtilCommon_DrawMessage(int id);
+void UtilCommon_DrawMessageWithCaption(const u16 *caption, int id);
+u32 UtilCommon_GetTextAlignment(void);
 
 // deque.c
-UtilDeque *func_ov062_02198880(int count);
-UtilDeque *func_ov062_021988b4(int count, void *items, int itemSize);
-void func_ov062_021988f4(UtilDeque *deque);
-void func_ov062_02198910(UtilDeque *deque, void *item);
-void *func_ov062_02198968(UtilDeque *deque);
+UtilDeque *UtilDeque_Create(int count);
+UtilDeque *UtilDeque_CreateFromArray(int count, void *items, int itemSize);
+void UtilDeque_Delete(UtilDeque *deque);
+void UtilDeque_Push(UtilDeque *deque, void *item);
+void *UtilDeque_Pop(UtilDeque *deque);
 
 // dwc_mov_mbp.c
-void func_ov062_0219505c(UtilMoveParent *work);
-void func_ov062_0219509c(u32 ggid, u32 tgid);
-void func_ov062_021951bc(const MBGameRegistry *registry, int channel);
-void func_ov062_02195528(void);
-BOOL func_ov062_02195608(void);
-void func_ov062_02195670(void);
-void func_ov062_02195768(void);
-int func_ov062_02195ae4(void);
-u16 func_ov062_02195af8(int index);
-const UtilMoveChild *func_ov062_02195c18(u16 aid);
-u16 func_ov062_02195c4c(const u8 *mac);
+void DWCi_MOV_MBP_SetWork(UtilMoveParent *work);
+void DWCi_MOV_MBP_Init(u32 ggid, u32 tgid);
+void DWCi_MOV_MBP_Start(const MBGameRegistry *registry, int channel);
+void DWCi_MOV_MBP_StartDownloadAll(void);
+BOOL DWCi_MOV_MBP_IsBootableAll(void);
+void DWCi_MOV_MBP_StartRebootAll(void);
+void DWCi_MOV_MBP_Cancel(void);
+int DWCi_MOV_MBP_GetState(void);
+u16 DWCi_MOV_MBP_GetChildBitmap(int index);
+const UtilMoveChild *DWCi_MOV_MBP_GetChild(u16 aid);
+u16 DWCi_MOV_MBP_GetChildAid(const u8 *mac);
 
 // dwc_mov_wh.c
-void func_ov062_02195cf4(UtilMoveWireless *work);
-void func_ov062_02196588(u32 ggid);
-u16 func_ov062_0219659c(void);
-int func_ov062_021965b0(void);
-BOOL func_ov062_021965c4(void);
-u16 func_ov062_02196830(void);
-int func_ov062_02196990(void);
-BOOL func_ov062_02196ac4(int mode, u16 tgid, u16 channel);
-void func_ov062_02196c3c(UtilMoveAccept accept);
-u16 *func_ov062_02196c50(u16 aid);
-BOOL func_ov062_02196c78(const u16 *data);
-void func_ov062_02196d20(void);
-void func_ov062_02196d3c(void);
-BOOL func_ov062_02196e44(void);
+void DWCi_MOV_WH_SetWork(UtilMoveWireless *work);
+void DWCi_MOV_WH_SetGgid(u32 ggid);
+u16 DWCi_MOV_WH_GetConnectedBitmap(void);
+int DWCi_MOV_WH_GetSysState(void);
+BOOL DWCi_MOV_WH_StartMeasureChannel(void);
+u16 DWCi_MOV_WH_GetMeasuredChannel(void);
+int DWCi_MOV_WH_Init(void);
+BOOL DWCi_MOV_WH_ConnectParent(int mode, u16 tgid, u16 channel);
+void DWCi_MOV_WH_SetAccept(UtilMoveAccept accept);
+u16 *DWCi_MOV_WH_GetSharedData(u16 aid);
+BOOL DWCi_MOV_WH_StepDataSharing(const u16 *data);
+void DWCi_MOV_WH_Reset(void);
+void DWCi_MOV_WH_Finalize(void);
+BOOL DWCi_MOV_WH_End(void);
 
 // dwc_moveid.c
-void func_ov062_02196e94(UtilMoveTransfer *work, const UtilMoveConfig *config);
-BOOL func_ov062_02196f84(void);
-BOOL func_ov062_021970e0(void);
-BOOL func_ov062_02197128(void);
-void func_ov062_0219715c(void);
-void func_ov062_021974e0(u8 *state, u8 *changed);
-const MBUserInfo *func_ov062_02197524(void);
+void UtilMoveId_Init(UtilMoveTransfer *work, const UtilMoveConfig *config);
+BOOL UtilMoveId_Stop(void);
+BOOL UtilMoveId_Start(void);
+BOOL UtilMoveId_StartDownload(void);
+void UtilMoveId_Update(void);
+void UtilMoveId_GetState(u8 *state, u8 *changed);
+const MBUserInfo *UtilMoveId_GetChildUser(void);
 
 // effect.c
-void func_ov062_021989c0(void);
-void func_ov062_02198a08(void);
-u8 func_ov062_02198a1c(int screen);
-BOOL func_ov062_02198a40(int type, int screen, int planes, int duration);
-BOOL func_ov062_02198c40(int duration);
+void UtilEffect_Init(void);
+void UtilEffect_Destroy(void);
+u8 UtilEffect_IsActive(int screen);
+BOOL UtilEffect_StartFade(int type, int screen, int planes, int duration);
+BOOL UtilEffect_StartWait(int duration);
 
 // focus.c
-void func_ov062_021800d0(void);
-void func_ov062_021800f0(void);
-void func_ov062_02180108(int type, int left, int right, int y);
-void func_ov062_021801c4(int left, int right, int top, int bottom);
-void func_ov062_021802b4(void);
+void UtilFocus_Init(void);
+void UtilFocus_Destroy(void);
+void UtilFocus_ShowSides(int type, int left, int right, int y);
+void UtilFocus_ShowCorners(int left, int right, int top, int bottom);
+void UtilFocus_Hide(void);
 
 // font.c
-void func_ov062_02198cd0(void);
-void func_ov062_02198dd4(void);
-UtilCanvas *func_ov062_02198e20(int screen, int width, int height, BOOL front, int *objCount, int font);
-void func_ov062_02198efc(UtilCanvas *canvas);
-UtilCanvas *func_ov062_02198f28(int screen, int font);
-void func_ov062_02199128(UtilCanvas *canvas);
-void func_ov062_0219918c(int screen);
-void func_ov062_021991b0(UtilCanvas *canvas, int x, int y, int color, u32 flags, const u16 *text);
-void func_ov062_02199260(UtilCanvas *canvas, int x, int y, int color, u16 c, int font);
-void func_ov062_0219929c(UtilCanvas *canvas, int x, int y, int color, int width, const u16 *text, int font);
-void func_ov062_02199348(UtilCanvas *canvas, int x, int y, int width, int height, int color, u32 flags,
-                         const u16 *text);
-void func_ov062_02199408(UtilCanvas *canvas, int color);
-void func_ov062_0219941c(UtilCanvas *canvas, int x, int y, UtilCell *cell, int priority);
-void func_ov062_021994b4(UtilCanvas *canvas);
+void UtilFont_Init(void);
+void UtilFont_Destroy(void);
+UtilCanvas *UtilFont_CreateObjCanvas(int screen, int width, int height, BOOL front, int *objCount, int font);
+void UtilFont_DeleteObjCanvas(UtilCanvas *canvas);
+UtilCanvas *UtilFont_CreateBgCanvas(int screen, int font);
+void UtilFont_DeleteBgCanvas(UtilCanvas *canvas);
+void UtilFont_DeleteBgCanvasOfScreen(int screen);
+void UtilFont_DrawText(UtilCanvas *canvas, int x, int y, int color, u32 flags, const u16 *text);
+void UtilFont_DrawChar(UtilCanvas *canvas, int x, int y, int color, u16 c, int font);
+void UtilFont_DrawTextFixedWidth(UtilCanvas *canvas, int x, int y, int color, int width, const u16 *text, int font);
+void UtilFont_DrawTextRect(UtilCanvas *canvas, int x, int y, int width, int height, int color, u32 flags,
+                           const u16 *text);
+void UtilFont_ClearCanvas(UtilCanvas *canvas, int color);
+void UtilFont_ArrangeCell(UtilCanvas *canvas, int x, int y, UtilCell *cell, int priority);
+void UtilFont_SetCanvasDirty(UtilCanvas *canvas);
 
 // foundation.c
 extern const UtilRect gUtilScreenRect;
 
-void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point);
-void func_ov062_021994e4(int left, int top, int right, int bottom, UtilRect *rect);
-void func_ov062_021994fc(const UtilPoint *position, const UtilPoint *size, UtilRect *rect);
+void UtilFoundation_SetPoint(u16 x, u16 y, UtilPoint *point);
+void UtilFoundation_SetRect(int left, int top, int right, int bottom, UtilRect *rect);
+void UtilFoundation_SetRectFromSize(const UtilPoint *position, const UtilPoint *size, UtilRect *rect);
 
 // graphics.c
-void func_ov062_02199530(int screen, int planes);
-void func_ov062_02199584(int screen, int planes);
-void func_ov062_021995e0(int screen, int window, const UtilRect *rect);
-void func_ov062_021996f8(int screen, int window, int planes, BOOL effect);
+void UtilGraphics_ShowPlanes(int screen, int planes);
+void UtilGraphics_HidePlanes(int screen, int planes);
+void UtilGraphics_SetWindowPosition(int screen, int window, const UtilRect *rect);
+void UtilGraphics_SetWindowPlanes(int screen, int window, int planes, BOOL effect);
 
 // headline.c
-void func_ov062_021802f4(void);
-void func_ov062_0218036c(void);
-void func_ov062_02180380(int index);
-void func_ov062_021803dc(void);
-void func_ov062_021803f4(void);
+void UtilHeadline_Init(void);
+void UtilHeadline_Destroy(void);
+void UtilHeadline_Load(int index);
+void UtilHeadline_LoadSlotSetting(void);
+void UtilHeadline_LoadSlotList(void);
 
 // heap_dwcutil.c
-void func_ov062_02199864(void *work);
-void func_ov062_021998a4(void);
-void *func_ov062_021998c8(u32 size, int align);
-void *func_ov062_02199914(u32 size, int align);
-void func_ov062_02199938(void *pointer);
-void func_ov062_0219997c(void *memory);
+void UtilHeap_Init(void *work);
+void UtilHeap_Destroy(void);
+void *UtilHeap_Alloc(u32 size, int align);
+void *UtilHeap_AllocClear(u32 size, int align);
+void UtilHeap_FreeAndClear(void *pointer);
+void UtilHeap_Free(void *memory);
 
 // icon.c
-void func_ov062_0218044c(int type);
-void func_ov062_02180504(void);
+void UtilIcon_Create(int type);
+void UtilIcon_Delete(void);
 
 // input.c
-void func_ov062_021999b8(void);
-void func_ov062_02199a34(void);
-void func_ov062_02199a6c(void);
-BOOL func_ov062_02199d1c(int buttons);
-BOOL func_ov062_02199d5c(int buttons);
-BOOL func_ov062_02199d9c(int buttons);
-BOOL func_ov062_02199ddc(const UtilRect *rect);
-BOOL func_ov062_02199e64(const UtilRect *rect);
-BOOL func_ov062_02199eec(const UtilRect *rect);
-BOOL func_ov062_02199f74(const UtilRect *rect);
-BOOL func_ov062_02199ffc(const UtilPoint *box);
-BOOL func_ov062_0219a064(UtilPoint *point);
-void func_ov062_0219a0cc(void);
+void UtilInput_Init(void);
+void UtilInput_Destroy(void);
+void UtilInput_Update(void);
+BOOL UtilInput_IsButtonPressed(int buttons);
+BOOL UtilInput_IsButtonRepeated(int buttons);
+BOOL UtilInput_IsButtonReleased(int buttons);
+BOOL UtilInput_IsTouchHeld(const UtilRect *rect);
+BOOL UtilInput_IsTouchPressed(const UtilRect *rect);
+BOOL UtilInput_IsTouchRepeated(const UtilRect *rect);
+BOOL UtilInput_IsTouchReleased(const UtilRect *rect);
+BOOL UtilInput_IsTouchPressedInBox(const UtilPoint *box);
+BOOL UtilInput_GetTouch(UtilPoint *point);
+void UtilInput_UpdateLcdPower(void);
 
 // interrupt.c
-void func_ov062_0219a148(void);
-void func_ov062_0219a1bc(void);
+void UtilInterrupt_Init(void);
+void UtilInterrupt_Destroy(void);
 
 // keyboard.c
-void func_ov062_021805f0(void);
-void func_ov062_02180954(void);
-int func_ov062_02180988(void);
-void func_ov062_0218099c(BOOL enabled);
-void func_ov062_021809b0(BOOL enabled);
-BOOL func_ov062_021809c4(void);
+void UtilKeyboard_Open(void);
+void UtilKeyboard_Close(void);
+int UtilKeyboard_GetKey(void);
+void UtilKeyboard_SetDeleteEnabled(BOOL enabled);
+void UtilKeyboard_SetCharInputEnabled(BOOL enabled);
+BOOL UtilKeyboard_IsOpen(void);
 
 // keyboard10.c
-void func_ov062_0218229c(void);
-void func_ov062_021825d8(void);
-int func_ov062_0218260c(void);
-void func_ov062_02182620(BOOL enabled);
-void func_ov062_02182634(BOOL enabled);
-void func_ov062_02182648(BOOL enabled);
-BOOL func_ov062_0218265c(void);
+void UtilKeyboard10_Open(void);
+void UtilKeyboard10_Close(void);
+int UtilKeyboard10_GetKey(void);
+void UtilKeyboard10_SetDeleteEnabled(BOOL enabled);
+void UtilKeyboard10_SetDigitInputEnabled(BOOL enabled);
+void UtilKeyboard10_SetAdvanceEnabled(BOOL enabled);
+BOOL UtilKeyboard10_IsOpen(void);
 
 // libaoss.c
-void func_ov062_021837f0(void);
-void func_ov062_02183900(BOOL save);
-int func_ov062_02183950(void);
+void UtilLibAoss_Init(void);
+void UtilLibAoss_Destroy(BOOL save);
+int UtilLibAoss_Run(void);
 
 // list_dwcutil.c
-UtilList *func_ov062_0219a220(void);
-void func_ov062_0219a24c(UtilList *list);
-void func_ov062_0219a268(void *node);
-void func_ov062_0219a2a0(void *next, void *node);
-void func_ov062_0219a2d0(UtilList *list, void *node);
-void func_ov062_0219a2e0(UtilList *list, void *node);
+UtilList *UtilList_Create(void);
+void UtilList_Delete(UtilList *list);
+void UtilList_Remove(void *node);
+void UtilList_InsertBefore(void *next, void *node);
+void UtilList_AddLast(UtilList *list, void *node);
+void UtilList_AddFirst(UtilList *list, void *node);
 
 // main_dwcutil.c
 int DWC_StartUtility(void *work, int language, int param);
-void func_ov062_02183e88(UtilSceneFunc scene);
-void func_ov062_02183e98(int step, int buttons);
-void func_ov062_02183eac(int *step, int *buttons);
-void func_ov062_02183ed4(int arg0, int arg1);
-void func_ov062_02183ee8(int *arg0, int *arg1);
-u8 func_ov062_02183f10(void);
-u32 func_ov062_02183f20(void);
-BOOL func_ov062_02183f38(u32 flags);
-void func_ov062_02183f54(void);
-u8 func_ov062_02183f68(void);
+void UtilMain_SetScene(UtilSceneFunc scene);
+void UtilMain_SetStepButtonModes(int step, int buttons);
+void UtilMain_GetStepButtonModes(int *step, int *buttons);
+void UtilMain_SetSceneArgs(int arg0, int arg1);
+void UtilMain_GetSceneArgs(int *arg0, int *arg1);
+u8 UtilMain_GetLanguage(void);
+u32 UtilMain_GetMenu(void);
+BOOL UtilMain_IsFlagSet(u32 flags);
+void UtilMain_End(void);
+u8 UtilMain_GetMoveLanguage(void);
 
 // message.c
-void func_ov062_02183fa8(void);
-void func_ov062_02183fe4(void);
-UtilMessage *func_ov062_02183ff8(const char *path);
-void func_ov062_02184050(UtilMessage *message);
-u16 *func_ov062_0218407c(UtilMessage *message, int id);
-u16 *func_ov062_02184094(UtilMessage *message, int id, int index, int digit);
+void UtilMessage_Init(void);
+void UtilMessage_Destroy(void);
+UtilMessage *UtilMessage_Load(const char *path);
+void UtilMessage_Unload(UtilMessage *message);
+u16 *UtilMessage_GetText(UtilMessage *message, int id);
+u16 *UtilMessage_GetTextWithDigit(UtilMessage *message, int id, int index, int digit);
 
 // move.c
-void func_ov062_021840c0(UtilMoveCallback callback);
-void func_ov062_021841ac(void);
-BOOL func_ov062_02184208(void);
-void func_ov062_02184224(UtilMoveCallback callback);
-void func_ov062_0218423c(void);
-const MBUserInfo *func_ov062_02184248(void);
+void UtilMove_Start(UtilMoveCallback callback);
+void UtilMove_Stop(void);
+BOOL UtilMove_IsStopped(void);
+void UtilMove_SetCallback(UtilMoveCallback callback);
+void UtilMove_AcceptChild(void);
+const MBUserInfo *UtilMove_GetChildUser(void);
 
 // obj.c
-void func_ov062_0219a2f0(void);
-void func_ov062_0219a3d4(void);
-GXOamAttr *func_ov062_0219a400(int screen);
-void func_ov062_0219a420(GXOamAttr *oam);
-GXOamAttr *func_ov062_0219a46c(int screen, int index);
+void UtilObj_Init(void);
+void UtilObj_Destroy(void);
+GXOamAttr *UtilObj_AllocOam(int screen);
+void UtilObj_FreeOam(GXOamAttr *oam);
+GXOamAttr *UtilObj_GetOam(int screen, int index);
 
 // objvram.c
-void func_ov062_0219a484(void);
-UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset);
-void func_ov062_0219a6bc(UtilObjVram *vram);
+void UtilObjVram_Init(void);
+UtilObjVram *UtilObjVram_Alloc(int screen, int count, BOOL front, int *offset);
+void UtilObjVram_Free(UtilObjVram *vram);
 
 // rakuraku.c
-void func_ov062_02184500(void);
-void func_ov062_0218456c(void);
-int func_ov062_02184590(void);
-void func_ov062_0218464c(void);
+void UtilRaku_Init(void);
+void UtilRaku_Destroy(void);
+int UtilRaku_GetState(void);
+void UtilRaku_SaveResult(void);
 
 // sceneend.c
-void func_ov062_021846ac(void);
+void UtilSceneEnd_Start(void);
 
 // sceneinit.c
-void func_ov062_0218475c(void);
+void UtilSceneInit_Start(void);
 
 // scenemenu.c
-void func_ov062_021849ec(void);
+void UtilSceneMenu_Start(void);
 
 // sceneopterase.c
-void func_ov062_02184f64(void);
+void UtilSceneOptErase_Start(void);
 
 // sceneopterase1.c
-void func_ov062_02185348(void);
+void UtilSceneOptErase1_Start(void);
 
 // sceneoptinfo.c
-void func_ov062_02185574(void);
+void UtilSceneOptInfo_Start(void);
 
 // sceneoptmenu.c
-void func_ov062_02185a24(void);
+void UtilSceneOptMenu_Start(void);
 
 // sceneoptmovcomm.c
-void func_ov062_0218613c(void);
+void UtilSceneOptMovComm_Start(void);
 
 // sceneoptmovcomplete.c
-void func_ov062_021863b4(void);
+void UtilSceneOptMovComplete_Start(void);
 
 // sceneoptmovconfirm.c
-void func_ov062_021867f0(void);
+void UtilSceneOptMovConfirm_Start(void);
 
 // sceneoptmovdisconnect.c
-void func_ov062_02186b3c(void);
+void UtilSceneOptMovDisconnect_Start(void);
 
 // sceneoptmovfailure.c
-void func_ov062_02186d24(void);
+void UtilSceneOptMovFailure_Start(void);
 
 // sceneoptmovuser.c
-void func_ov062_0218708c(void);
+void UtilSceneOptMovUser_Start(void);
 
 // sceneoptmovwait.c
-void func_ov062_02187484(void);
+void UtilSceneOptMovWait_Start(void);
 
 // scenesetaossbutton.c
-void func_ov062_0218787c(void);
+void UtilSceneSetAossButton_Start(void);
 
 // scenesetaosscomplete.c
-void func_ov062_02187e18(void);
+void UtilSceneSetAossComplete_Start(void);
 
 // scenesetaplist.c
-void func_ov062_0218800c(void);
+void UtilSceneSetApList_Start(void);
 
 // scenesetedit32.c
-void func_ov062_021895a8(void);
+void UtilSceneSetEdit32_Start(void);
 
 // sceneseteditaddress.c
-void func_ov062_0218a0e8(void);
+void UtilSceneSetEditAddress_Start(void);
 
 // sceneseterror.c
-void func_ov062_0218adb0(void);
-void func_ov062_0218b3dc(int error);
+void UtilSceneSetError_Start(void);
+void UtilSceneSetError_SetError(int error);
 
 // scenesetlist.c
-void func_ov062_0218d8b8(BOOL manual);
-void func_ov062_0218b3ec(void);
+void UtilSceneSetList_SetManual(BOOL manual);
+void UtilSceneSetList_Start(void);
 
 // scenesetlistsave.c
-void func_ov062_0218d8c8(void);
+void UtilSceneSetListSave_Start(void);
 
 // scenesetrakubutton.c
-void func_ov062_0218db08(void);
+void UtilSceneSetRakuButton_Start(void);
 
 // scenesetrakucomplete.c
-void func_ov062_0218e350(void);
+void UtilSceneSetRakuComplete_Start(void);
 
 // scenesetrakuready.c
-void func_ov062_0218e578(void);
+void UtilSceneSetRakuReady_Start(void);
 
 // scenesetsearch.c
-void func_ov062_0218e9ec(void);
+void UtilSceneSetSearch_Start(void);
 
 // scenesetselectap.c
-void func_ov062_0218eed0(void);
+void UtilSceneSetSelectAp_Start(void);
 
 // scenesetselectway.c
-void func_ov062_0218fc10(void);
+void UtilSceneSetSelectWay_Start(void);
 
 // scenesettest.c
-void func_ov062_021903c8(void);
+void UtilSceneSetTest_Start(void);
 
 // scenesettestcomplete.c
-void func_ov062_02190814(void);
+void UtilSceneSetTestComplete_Start(void);
 
 // scenesettestconfirm.c
-void func_ov062_02190a88(void);
+void UtilSceneSetTestConfirm_Start(void);
 
 // scenesetusbcomplete.c
-void func_ov062_02190cdc(void);
+void UtilSceneSetUsbComplete_Start(void);
 
 // scenesetusbready.c
-void func_ov062_02190ee8(void);
+void UtilSceneSetUsbReady_Start(void);
 
 // screen.c
-void func_ov062_02191870(const void *map);
-void func_ov062_021918d0(void);
-void func_ov062_021918fc(void);
-void func_ov062_02191914(const u16 *src, int offset, int width, int height);
-void func_ov062_021919c0(const void *palette, int src, int dest);
-void func_ov062_02191a28(const void *palette);
+void UtilScreen_Init(const void *map);
+void UtilScreen_Destroy(void);
+void UtilScreen_SetMapDirty(void);
+void UtilScreen_CopyToMap(const u16 *src, int offset, int width, int height);
+void UtilScreen_LoadPalette(const void *palette, int src, int dest);
+void UtilScreen_LoadAllPalettes(const void *palette);
 
 // scrollbar.c
-void func_ov062_02191a84(int type, int height, u16 x, u16 y, int offset);
-void func_ov062_02191b5c(void);
-int func_ov062_02191b98(void);
-int func_ov062_02191bac(void);
-void func_ov062_02191bc0(int offset);
-void func_ov062_02191bcc(void);
-void func_ov062_02191be4(void);
+void UtilScrollbar_Create(int type, int height, u16 x, u16 y, int offset);
+void UtilScrollbar_Delete(void);
+int UtilScrollbar_GetOffset(void);
+int UtilScrollbar_GetEvent(void);
+void UtilScrollbar_SetOffset(int offset);
+void UtilScrollbar_Enable(void);
+void UtilScrollbar_Disable(void);
 
 // search_dwcutil.c
-void func_ov062_02192148(void);
-void func_ov062_0219217c(void);
-BOOL func_ov062_021921b0(void);
-BOOL func_ov062_021922b0(void);
-int func_ov062_0219234c(UtilAccessPoint **list);
+void UtilSearch_Init(void);
+void UtilSearch_Destroy(void);
+BOOL UtilSearch_Start(void);
+BOOL UtilSearch_Stop(void);
+int UtilSearch_GetApList(UtilAccessPoint **list);
 
 // setting.c
-void func_ov062_021925e0(void);
-void func_ov062_02192624(void);
-UtilSetting *func_ov062_02192638(void);
-void func_ov062_0219264c(BOOL enabled);
-void func_ov062_02192660(BOOL enabled);
-void func_ov062_02192674(const u8 *ssid);
-void func_ov062_021926a4(const u8 *key);
-void func_ov062_0219283c(const u8 *text);
-void func_ov062_02192858(const u8 *text);
-void func_ov062_02192874(const u8 *text);
-void func_ov062_02192894(const u8 *text);
-void func_ov062_021928b4(const u8 *text);
-void func_ov062_021928d4(u8 *ssid);
-void func_ov062_021928f8(u8 *text);
-void func_ov062_02192938(u8 *text);
-void func_ov062_02192978(u8 *text);
-void func_ov062_021929bc(u8 *text);
-void func_ov062_02192a00(u8 *text);
-u8 func_ov062_02192a44(int slot);
-void func_ov062_02192a5c(int slot);
-void func_ov062_02192b3c(void);
-void func_ov062_02192c18(const UtilRakuConfig *config);
-void func_ov062_02192d2c(const UtilAossConfig *config);
-UtilPage *func_ov062_02192e3c(void);
-void func_ov062_02192e4c(int slot);
-void func_ov062_02192e88(void);
-void func_ov062_021930a0(const u8 *text, u8 *address);
+void UtilSetting_Init(void);
+void UtilSetting_Destroy(void);
+UtilSetting *UtilSetting_GetCurrent(void);
+void UtilSetting_SetAutoIp(BOOL enabled);
+void UtilSetting_SetAutoDns(BOOL enabled);
+void UtilSetting_SetSsid(const u8 *ssid);
+void UtilSetting_SetWepKey(const u8 *key);
+void UtilSetting_SetIp(const u8 *text);
+void UtilSetting_SetNetmask(const u8 *text);
+void UtilSetting_SetRouter(const u8 *text);
+void UtilSetting_SetDns1(const u8 *text);
+void UtilSetting_SetDns2(const u8 *text);
+void UtilSetting_GetSsid(u8 *ssid);
+void UtilSetting_GetIp(u8 *text);
+void UtilSetting_GetNetmask(u8 *text);
+void UtilSetting_GetRouter(u8 *text);
+void UtilSetting_GetDns1(u8 *text);
+void UtilSetting_GetDns2(u8 *text);
+u8 UtilSetting_GetSlotState(int slot);
+void UtilSetting_SelectSlot(int slot);
+void UtilSetting_SaveCurrent(void);
+void UtilSetting_SaveRaku(const UtilRakuConfig *config);
+void UtilSetting_SaveAoss(const UtilAossConfig *config);
+UtilPage *UtilSetting_GetPages(void);
+void UtilSetting_EraseSlot(int slot);
+void UtilSetting_EraseAll(void);
+void UtilSetting_ParseAddress(const u8 *text, u8 *address);
 
 // sound.c
-void func_ov062_02193144(void);
-void func_ov062_02193214(void);
-void func_ov062_02193240(int seq);
-void func_ov062_02193264(int volume);
-void func_ov062_02193284(u16 tracks, int pitch);
-void func_ov062_021932a8(void);
+void UtilSound_Init(void);
+void UtilSound_Destroy(void);
+void UtilSound_Play(int seq);
+void UtilSound_SetVolume(int volume);
+void UtilSound_SetTrackPitch(u16 tracks, int pitch);
+void UtilSound_Stop(void);
 
 // step.c
-void func_ov062_021932d4(int step);
-void func_ov062_02193828(void);
-void func_ov062_02193868(int step);
-BOOL func_ov062_02193930(void);
-BOOL func_ov062_02193d50(void);
-void func_ov062_02193d7c(int step);
+void UtilStep_Open(int step);
+void UtilStep_Close(void);
+void UtilStep_Change(int step);
+BOOL UtilStep_IsSliding(void);
+BOOL UtilStep_IsNotClosing(void);
+void UtilStep_LoadMap(int step);
 
 // str.c
-int func_ov062_0219a6fc(const u8 *str, int max);
-int func_ov062_0219a728(u16 *dest, const u8 *src, int size);
+int UtilStr_GetLength(const u8 *str, int max);
+int UtilStr_CopyToUtf16(u16 *dest, const u8 *src, int size);
 
 // sub.c
-void func_ov062_0219a770(void);
-void func_ov062_0219a824(void);
-void func_ov062_0219a998(void);
-void func_ov062_0219a9c4(void);
+void UtilSub_SaveVramBanks(void);
+void UtilSub_RestoreVramBanks(void);
+void UtilSub_UpdateLed(void);
+void UtilSub_ResetLed(void);
 
 // task.c
-void func_ov062_0219a9d4(void);
-void func_ov062_0219aae8(void);
-void func_ov062_0219ab30(int list);
-UtilTask *func_ov062_0219abe0(int list, UtilTaskFunc func, void *arg, u8 priority);
-UtilTask *func_ov062_0219abf4(int list, UtilTaskFunc func, void *arg, u8 priority, u8 freeArg);
-void func_ov062_0219ac80(UtilTask *task, UtilTaskFunc func);
-void func_ov062_0219ac88(int list, UtilTask *task);
-void func_ov062_0219aca8(int list, UtilTask *task);
-void func_ov062_0219acb4(int list, UtilTask *task);
-void func_ov062_0219acf8(int list, BOOL enabled);
+void UtilTask_Init(void);
+void UtilTask_Destroy(void);
+void UtilTask_RunList(int list);
+UtilTask *UtilTask_Add(int list, UtilTaskFunc func, void *arg, u8 priority);
+UtilTask *UtilTask_AddWithFreeArg(int list, UtilTaskFunc func, void *arg, u8 priority, u8 freeArg);
+void UtilTask_SetFunc(UtilTask *task, UtilTaskFunc func);
+void UtilTask_RemoveLater(int list, UtilTask *task);
+void UtilTask_Remove(int list, UtilTask *task);
+void UtilTask_Release(int list, UtilTask *task);
+void UtilTask_SetListEnabled(int list, BOOL enabled);
 
 // unk_0218df00.c
-void func_ov062_0218df20(void);
+void UtilSceneSetRakuButton2_Start(void);
 
 // unk_02191274.c
-void func_ov062_02191294(void);
+void UtilSceneSetUsbRegistration_Start(void);
 
 // usbap.c
-BOOL func_ov062_02193e10(void (*callback)(int event));
-BOOL func_ov062_02193fc8(void);
-void func_ov062_021940ac(void (*callback)(int event));
+BOOL UtilUsbAp_Init(void (*callback)(int event));
+BOOL UtilUsbAp_Destroy(void);
+void UtilUsbAp_SetCallback(void (*callback)(int event));
 
 // window.c
-void func_ov062_021944f4(int message, int type, u8 dim, int index, int digit);
-void func_ov062_02194820(void);
-int func_ov062_02194864(void);
-BOOL func_ov062_02194878(void);
+void UtilWindow_Open(int message, int type, u8 dim, int index, int digit);
+void UtilWindow_Close(void);
+int UtilWindow_GetSelection(void);
+BOOL UtilWindow_IsOpen(void);
 
 #ifdef __cplusplus
 }

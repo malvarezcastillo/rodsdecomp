@@ -50,7 +50,7 @@ void DWC_AC_SetSpecifyAp(const void * ssid, const void * wep, int wepMode);
 void DWC_AC_SetSpecifyApEx(const void * ssid, const void * wep, int wepMode, const char * apSpotInfo, int overrideType);
 BOOL DWC_AC_CheckWiFiStation(const void * ssid, u16 len);
 BOOL DWC_AC_StartupGetWDSInfo(DWCWDSData * nspotInfo, u16 powerMode);
-void func_ov062_02164cd8(void);
+void DWC_AC_StopGetWDSInfo(void);
 DWCWDSState DWC_AC_ProcessGetWDSInfo(void);
 void DWC_AC_CleanupGetWDSInfo(void);
 

@@ -18,14 +18,14 @@ static const u32 sAlignments[] = {TEXT_CENTER, TEXT_LEFT, TEXT_LEFT, TEXT_LEFT, 
 static const u8 sLanguageCodes[] = "jefgisk";
 static char sPath[64];
 
-const char *func_ov062_0217fe60(const char *path) {
+const char *UtilCommon_GetLocalizedPath(const char *path) {
     int language;
 
     strncpy(sPath, path, sizeof(sPath) - 1);
     if ((u8)path[5] == 'x') {
         return sPath;
     }
-    language = func_ov062_02183f10();
+    language = UtilMain_GetLanguage();
     if ((u8)path[5] == 'y' && language != DWC_LANGUAGE_JAPANESE) {
         return sPath;
     }
@@ -33,56 +33,56 @@ const char *func_ov062_0217fe60(const char *path) {
     return sPath;
 }
 
-void func_ov062_0217fec0(const char *path, UtilLoadFunc load) {
+void UtilCommon_LoadGraphics(const char *path, UtilLoadFunc load) {
     u32 size;
-    void *data = func_ov062_02197fe4(func_ov062_0217fe60(path), &size, 4);
+    void *data = UtilArchive_LoadFile(UtilCommon_GetLocalizedPath(path), &size, 4);
 
     DC_FlushRange(data, size);
     load(data, 0, size);
-    func_ov062_021980d8(data);
+    UtilArchive_UnloadFile(data);
 }
 
-void func_ov062_0217ff00(int step) {
+void UtilCommon_ShowStep(int step) {
     int mode;
 
-    func_ov062_02183eac(&mode, NULL);
+    UtilMain_GetStepButtonModes(&mode, NULL);
     if (mode == 1) {
-        func_ov062_021932d4(step);
+        UtilStep_Open(step);
     } else if (mode == 2) {
-        func_ov062_02193868(step);
+        UtilStep_Change(step);
     }
 }
 
-void func_ov062_0217ff50(int type) {
+void UtilCommon_OpenButton(int type) {
     int mode;
 
-    func_ov062_02183eac(NULL, &mode);
+    UtilMain_GetStepButtonModes(NULL, &mode);
     if (mode == 1) {
-        func_ov062_0217f6cc(type);
+        UtilButton_Open(type);
     }
 }
 
-void func_ov062_0217ff88(int id) {
-    UtilCanvas *canvas = func_ov062_02198f28(0, 0);
-    const u16 *text = func_ov062_0218407c(gUtilMessages, id);
+void UtilCommon_DrawMessage(int id) {
+    UtilCanvas *canvas = UtilFont_CreateBgCanvas(0, 0);
+    const u16 *text = UtilMessage_GetText(gUtilMessages, id);
 
-    func_ov062_02199348(canvas, sMessageBox.x, sMessageBox.y, sMessageBox.width, sMessageBox.height, 2,
-                        func_ov062_021800b8(), text);
-    func_ov062_021994b4(canvas);
+    UtilFont_DrawTextRect(canvas, sMessageBox.x, sMessageBox.y, sMessageBox.width, sMessageBox.height, 2,
+                          UtilCommon_GetTextAlignment(), text);
+    UtilFont_SetCanvasDirty(canvas);
 }
 
-void func_ov062_0217fffc(const u16 *caption, int id) {
-    UtilCanvas *canvas = func_ov062_02198f28(0, 0);
-    const u16 *text = func_ov062_0218407c(gUtilMessages, id);
+void UtilCommon_DrawMessageWithCaption(const u16 *caption, int id) {
+    UtilCanvas *canvas = UtilFont_CreateBgCanvas(0, 0);
+    const u16 *text = UtilMessage_GetText(gUtilMessages, id);
 
-    func_ov062_02199348(canvas, sCaptionBox.x, sCaptionBox.y, sCaptionBox.width, sCaptionBox.height, 2,
-                        func_ov062_021800b8(), text);
-    func_ov062_021991b0(canvas, sCaptionPositions[func_ov062_02183f10()].x, sCaptionPositions[func_ov062_02183f10()].y,
-                        2, NNS_G2D_VERTICALORIGIN_TOP | NNS_G2D_HORIZONTALORIGIN_LEFT | NNS_G2D_HORIZONTALALIGN_LEFT,
-                        caption);
-    func_ov062_021994b4(canvas);
+    UtilFont_DrawTextRect(canvas, sCaptionBox.x, sCaptionBox.y, sCaptionBox.width, sCaptionBox.height, 2,
+                          UtilCommon_GetTextAlignment(), text);
+    UtilFont_DrawText(canvas, sCaptionPositions[UtilMain_GetLanguage()].x, sCaptionPositions[UtilMain_GetLanguage()].y,
+                      2, NNS_G2D_VERTICALORIGIN_TOP | NNS_G2D_HORIZONTALORIGIN_LEFT | NNS_G2D_HORIZONTALALIGN_LEFT,
+                      caption);
+    UtilFont_SetCanvasDirty(canvas);
 }
 
-u32 func_ov062_021800b8(void) {
-    return sAlignments[func_ov062_02183f10()];
+u32 UtilCommon_GetTextAlignment(void) {
+    return sAlignments[UtilMain_GetLanguage()];
 }

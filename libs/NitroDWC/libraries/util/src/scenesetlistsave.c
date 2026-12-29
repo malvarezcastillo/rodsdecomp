@@ -1,79 +1,79 @@
 #include <util_private.h>
 
-static void func_ov062_0218d8e8(void);
-static void func_ov062_0218d97c(void);
-static void func_ov062_0218d9d0(void);
-static void func_ov062_0218da20(void);
-static void func_ov062_0218da48(void);
-static void func_ov062_0218da4c(void);
-static void func_ov062_0218da50(void);
-static void func_ov062_0218da8c(void);
+static void UtilSceneSetListSave_LoadGraphics(void);
+static void UtilSceneSetListSave_FadeIn(void);
+static void UtilSceneSetListSave_WaitFadeIn(void);
+static void UtilSceneSetListSave_Update(void);
+static void UtilSceneSetListSave_UpdateInput(void);
+static void UtilSceneSetListSave_UpdateAfterInput(void);
+static void UtilSceneSetListSave_FadeOut(void);
+static void UtilSceneSetListSave_WaitFadeOut(void);
 
-void func_ov062_0218d8c8(void) {
-    func_ov062_0218d8e8();
-    func_ov062_021803dc();
-    func_ov062_02192b3c();
-    func_ov062_02183e88(func_ov062_0218d97c);
+void UtilSceneSetListSave_Start(void) {
+    UtilSceneSetListSave_LoadGraphics();
+    UtilHeadline_LoadSlotSetting();
+    UtilSetting_SaveCurrent();
+    UtilMain_SetScene(UtilSceneSetListSave_FadeIn);
 }
 
-static void func_ov062_0218d8e8(void) {
-    func_ov062_0217fec0("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
-    func_ov062_0217fec0("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    func_ov062_0217fec0("char/xb4None.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneSetListSave_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
+    UtilCommon_LoadGraphics("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    UtilCommon_LoadGraphics("char/xb4None.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG1Priority(3);
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_0218d97c(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
-    func_ov062_02199530(1, GX_PLANEMASK_BG0);
-    func_ov062_02199530(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
-    func_ov062_02183e88(func_ov062_0218d9d0);
+static void UtilSceneSetListSave_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
+    UtilGraphics_ShowPlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_ShowPlanes(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
+    UtilMain_SetScene(UtilSceneSetListSave_WaitFadeIn);
 }
 
-static void func_ov062_0218d9d0(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetListSave_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_021944f4(68, 5, TRUE, -1, 0);
-    func_ov062_02183e88(func_ov062_0218da20);
+    UtilWindow_Open(68, 5, TRUE, -1, 0);
+    UtilMain_SetScene(UtilSceneSetListSave_Update);
 }
 
-static void func_ov062_0218da20(void) {
-    func_ov062_0218da48();
-    func_ov062_0218da4c();
-    if (func_ov062_02194878()) {
+static void UtilSceneSetListSave_Update(void) {
+    UtilSceneSetListSave_UpdateInput();
+    UtilSceneSetListSave_UpdateAfterInput();
+    if (UtilWindow_IsOpen()) {
         return;
     }
-    func_ov062_02183e88(func_ov062_0218da50);
+    UtilMain_SetScene(UtilSceneSetListSave_FadeOut);
 }
 
-static void func_ov062_0218da48(void) {}
+static void UtilSceneSetListSave_UpdateInput(void) {}
 
-static void func_ov062_0218da4c(void) {}
+static void UtilSceneSetListSave_UpdateAfterInput(void) {}
 
-static void func_ov062_0218da50(void) {
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
-    func_ov062_02183e88(func_ov062_0218da8c);
+static void UtilSceneSetListSave_FadeOut(void) {
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
+    UtilMain_SetScene(UtilSceneSetListSave_WaitFadeOut);
 }
 
-static void func_ov062_0218da8c(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetListSave_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217fe28();
-    func_ov062_02199584(1, GX_PLANEMASK_BG0);
-    func_ov062_02199584(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
-    func_ov062_02183e98(2, 1);
-    func_ov062_02183e88(func_ov062_0218eed0);
+    UtilComment_Hide();
+    UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_HidePlanes(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
+    UtilMain_SetStepButtonModes(2, 1);
+    UtilMain_SetScene(UtilSceneSetSelectAp_Start);
 }

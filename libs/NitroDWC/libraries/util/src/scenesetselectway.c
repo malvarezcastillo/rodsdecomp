@@ -23,28 +23,28 @@ static s8 sPrevious;
 static s8 sSelection;
 static void *sPalette;
 
-static void func_ov062_0218fd34(void);
-static void func_ov062_0218fe20(void);
-static void func_ov062_0218fe74(void);
-static void func_ov062_0218feb0(void);
-static void func_ov062_0218fed8(void);
-static void func_ov062_0218feec(void);
-static void func_ov062_02190070(void);
-static void func_ov062_02190074(void);
-static void func_ov062_021900c8(void);
-static void func_ov062_021900e8(void);
-static void func_ov062_0219014c(void);
-static void func_ov062_0219027c(int direction);
-static void func_ov062_02190370(void);
+static void UtilSceneSetSelectWay_LoadGraphics(void);
+static void UtilSceneSetSelectWay_FadeIn(void);
+static void UtilSceneSetSelectWay_WaitFadeIn(void);
+static void UtilSceneSetSelectWay_WaitButtonOpen(void);
+static void UtilSceneSetSelectWay_Update(void);
+static void UtilSceneSetSelectWay_UpdateInput(void);
+static void UtilSceneSetSelectWay_UpdateAfterInput(void);
+static void UtilSceneSetSelectWay_HandleSelection(void);
+static void UtilSceneSetSelectWay_StartCloseDelay(void);
+static void UtilSceneSetSelectWay_FadeOut(void);
+static void UtilSceneSetSelectWay_WaitFadeOut(void);
+static void UtilSceneSetSelectWay_MoveSelection(int direction);
+static void UtilSceneSetSelectWay_HighlightSelection(void);
 
-void func_ov062_0218fc10(void) {
-    UtilSetting *current = func_ov062_02192638();
+void UtilSceneSetSelectWay_Start(void) {
+    UtilSetting *current = UtilSetting_GetCurrent();
 
     sChosen = FALSE;
     if (sPrevious == 0) {
         sPrevious = 1;
     }
-    if (func_ov062_02183f10() != DWC_LANGUAGE_JAPANESE) {
+    if (UtilMain_GetLanguage() != DWC_LANGUAGE_JAPANESE) {
         if (sSelection == 2) {
             sSelection = 0;
         }
@@ -52,184 +52,184 @@ void func_ov062_0218fc10(void) {
             sPrevious = 1;
         }
     }
-    func_ov062_0218fd34();
-    func_ov062_021803dc();
-    func_ov062_0217fd54(50, sNavigation.digitIndex[func_ov062_02183f10()], current->slot + 1);
-    func_ov062_0217ff00(1);
-    func_ov062_021801c4(sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].left,
-                        sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].right,
-                        sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].top,
-                        sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].bottom);
-    func_ov062_02183e88(func_ov062_0218fe20);
+    UtilSceneSetSelectWay_LoadGraphics();
+    UtilHeadline_LoadSlotSetting();
+    UtilComment_Show(50, sNavigation.digitIndex[UtilMain_GetLanguage()], current->slot + 1);
+    UtilCommon_ShowStep(1);
+    UtilFocus_ShowCorners(sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].left,
+                          sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].right,
+                          sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].top,
+                          sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].bottom);
+    UtilMain_SetScene(UtilSceneSetSelectWay_FadeIn);
 }
 
-static void func_ov062_0218fd34(void) {
+static void UtilSceneSetSelectWay_LoadGraphics(void) {
     char selected[] = "char/ybBgStep21.ncl.l";
 
-    func_ov062_0217fec0("char/jbBgStep2.ncg.l", GX_LoadBG2Char);
-    func_ov062_0217fec0("char/ybBgStep2.ncl.l", GX_LoadBGPltt);
-    func_ov062_0217fec0("char/jb3Way.nsc.l", GX_LoadBG2Scr);
-    sPalette = func_ov062_02197fe4(func_ov062_0217fe60(selected), NULL, 4);
+    UtilCommon_LoadGraphics("char/jbBgStep2.ncg.l", GX_LoadBG2Char);
+    UtilCommon_LoadGraphics("char/ybBgStep2.ncl.l", GX_LoadBGPltt);
+    UtilCommon_LoadGraphics("char/jb3Way.nsc.l", GX_LoadBG2Scr);
+    sPalette = UtilArchive_LoadFile(UtilCommon_GetLocalizedPath(selected), NULL, 4);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG1Priority(3);
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_0218fe20(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
-    func_ov062_02199530(1, GX_PLANEMASK_BG0);
-    func_ov062_02199530(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
-    func_ov062_02183e88(func_ov062_0218fe74);
+static void UtilSceneSetSelectWay_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
+    UtilGraphics_ShowPlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_ShowPlanes(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
+    UtilMain_SetScene(UtilSceneSetSelectWay_WaitFadeIn);
 }
 
-static void func_ov062_0218fe74(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetSelectWay_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217ff50(0);
-    func_ov062_02183e88(func_ov062_0218feb0);
+    UtilCommon_OpenButton(0);
+    UtilMain_SetScene(UtilSceneSetSelectWay_WaitButtonOpen);
 }
 
-static void func_ov062_0218feb0(void) {
-    if (func_ov062_0217f7f4() == -2) {
+static void UtilSceneSetSelectWay_WaitButtonOpen(void) {
+    if (UtilButton_GetSelection() == -2) {
         return;
     }
-    func_ov062_0217f868();
-    func_ov062_02183e88(func_ov062_0218fed8);
+    UtilButton_Enable();
+    UtilMain_SetScene(UtilSceneSetSelectWay_Update);
 }
 
-static void func_ov062_0218fed8(void) {
-    func_ov062_0218feec();
-    func_ov062_02190070();
-    func_ov062_02190074();
+static void UtilSceneSetSelectWay_Update(void) {
+    UtilSceneSetSelectWay_UpdateInput();
+    UtilSceneSetSelectWay_UpdateAfterInput();
+    UtilSceneSetSelectWay_HandleSelection();
 }
 
-static void func_ov062_0218feec(void) {
+static void UtilSceneSetSelectWay_UpdateInput(void) {
     unsigned i;
 
     for (i = 0; i < 4; i++) {
-        if (func_ov062_02199e64(&sButtons[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][i])) {
-            func_ov062_0217f808(1);
+        if (UtilInput_IsTouchPressed(&sButtons[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][i])) {
+            UtilButton_SelectIfNone(1);
             sSelection = i;
-            func_ov062_021801c4(sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].left,
-                                sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].right,
-                                sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].top,
-                                sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].bottom);
+            UtilFocus_ShowCorners(sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].left,
+                                  sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].right,
+                                  sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].top,
+                                  sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].bottom);
             return;
         }
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_A)) {
-        func_ov062_0217f808(1);
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_A)) {
+        UtilButton_SelectIfNone(1);
         return;
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_B)) {
-        func_ov062_0217f808(0);
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_B)) {
+        UtilButton_SelectIfNone(0);
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_UP)) {
-        func_ov062_0219027c(1);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_UP)) {
+        UtilSceneSetSelectWay_MoveSelection(1);
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_DOWN)) {
-        func_ov062_0219027c(3);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_DOWN)) {
+        UtilSceneSetSelectWay_MoveSelection(3);
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_LEFT)) {
-        func_ov062_0219027c(0);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_LEFT)) {
+        UtilSceneSetSelectWay_MoveSelection(0);
         return;
     }
-    if (func_ov062_02199d5c(PAD_KEY_RIGHT)) {
-        func_ov062_0219027c(2);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_RIGHT)) {
+        UtilSceneSetSelectWay_MoveSelection(2);
         return;
     }
 }
 
-static void func_ov062_02190070(void) {}
+static void UtilSceneSetSelectWay_UpdateAfterInput(void) {}
 
-static void func_ov062_02190074(void) {
-    switch (func_ov062_0217f7f4()) {
+static void UtilSceneSetSelectWay_HandleSelection(void) {
+    switch (UtilButton_GetSelection()) {
         case 0:
-            func_ov062_02193240(7);
+            UtilSound_Play(7);
             break;
         case 1:
-            func_ov062_02193240(6);
-            func_ov062_02190370();
+            UtilSound_Play(6);
+            UtilSceneSetSelectWay_HighlightSelection();
             sChosen = TRUE;
             break;
         default:
             return;
     }
-    func_ov062_02183e88(func_ov062_021900c8);
+    UtilMain_SetScene(UtilSceneSetSelectWay_StartCloseDelay);
 }
 
-static void func_ov062_021900c8(void) {
-    func_ov062_0217f880();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_021900e8);
+static void UtilSceneSetSelectWay_StartCloseDelay(void) {
+    UtilButton_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneSetSelectWay_FadeOut);
 }
 
-static void func_ov062_021900e8(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetSelectWay_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
     if (sChosen) {
-        func_ov062_0217f7c4();
+        UtilButton_Close();
     }
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
-    func_ov062_02183e88(func_ov062_0219014c);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ), 8);
+    UtilMain_SetScene(UtilSceneSetSelectWay_WaitFadeOut);
 }
 
-static void func_ov062_0219014c(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetSelectWay_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    if (!func_ov062_0217f83c()) {
+    if (!UtilButton_IsNotClosing()) {
         return;
     }
-    func_ov062_021802b4();
-    func_ov062_0217fe28();
-    func_ov062_021980d8(sPalette);
-    func_ov062_02199584(1, GX_PLANEMASK_BG0);
-    func_ov062_02199584(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
+    UtilFocus_Hide();
+    UtilComment_Hide();
+    UtilArchive_UnloadFile(sPalette);
+    UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_HidePlanes(0, (GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ));
     if (!sChosen) {
-        func_ov062_02183e98(2, 0);
-        func_ov062_02183e88(func_ov062_0218eed0);
+        UtilMain_SetStepButtonModes(2, 0);
+        UtilMain_SetScene(UtilSceneSetSelectAp_Start);
         return;
     }
     switch (sSelection) {
         case 0:
-            func_ov062_02183e98(2, 1);
-            func_ov062_02183e88(func_ov062_0218e9ec);
+            UtilMain_SetStepButtonModes(2, 1);
+            UtilMain_SetScene(UtilSceneSetSearch_Start);
             break;
         case 1:
-            func_ov062_02183e98(2, 1);
-            func_ov062_02183e88(func_ov062_0218787c);
+            UtilMain_SetStepButtonModes(2, 1);
+            UtilMain_SetScene(UtilSceneSetAossButton_Start);
             break;
         case 2:
-            func_ov062_02183e98(2, 1);
-            func_ov062_02183e88(func_ov062_0218e578);
+            UtilMain_SetStepButtonModes(2, 1);
+            UtilMain_SetScene(UtilSceneSetRakuReady_Start);
             break;
         case 3:
-            func_ov062_02183e98(2, 0);
-            func_ov062_02183ed4(0, 0);
-            func_ov062_0218d8b8(TRUE);
-            func_ov062_02183e88(func_ov062_0218b3ec);
+            UtilMain_SetStepButtonModes(2, 0);
+            UtilMain_SetSceneArgs(0, 0);
+            UtilSceneSetList_SetManual(TRUE);
+            UtilMain_SetScene(UtilSceneSetList_Start);
             break;
     }
 }
 
-static void func_ov062_0219027c(int direction) {
+static void UtilSceneSetSelectWay_MoveSelection(int direction) {
     int current = sSelection;
-    int next = sNavigation.next[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][current][direction];
+    int next = sNavigation.next[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][current][direction];
 
     if (next == -1) {
         return;
@@ -242,15 +242,15 @@ static void func_ov062_0219027c(int direction) {
     } else {
         sSelection = next;
     }
-    func_ov062_02193240(8);
-    func_ov062_021801c4(sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].left,
-                        sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].right,
-                        sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].top,
-                        sFocus[func_ov062_02183f38(DWC_UTIL_FLAG1_RAKU)][sSelection].bottom);
+    UtilSound_Play(8);
+    UtilFocus_ShowCorners(sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].left,
+                          sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].right,
+                          sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].top,
+                          sFocus[UtilMain_IsFlagSet(DWC_UTIL_FLAG1_RAKU)][sSelection].bottom);
 }
 
-static void func_ov062_02190370(void) {
+static void UtilSceneSetSelectWay_HighlightSelection(void) {
     u8 colors[] = {1, 2, 3, 4};
 
-    func_ov062_021919c0(sPalette, colors[sSelection], colors[sSelection]);
+    UtilScreen_LoadPalette(sPalette, colors[sSelection], colors[sSelection]);
 }

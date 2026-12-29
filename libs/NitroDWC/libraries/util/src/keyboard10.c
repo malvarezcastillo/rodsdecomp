@@ -43,29 +43,29 @@ static const UtilPoint sDigitPositions[] = {{82, 76},  {114, 76}, {146, 76},  {8
                                             {146, 99}, {82, 122}, {114, 122}, {146, 122}, {82, 145}};
 static KeypadWork *sPad;
 
-static void func_ov062_02182678(UtilTask *task, void *arg);
-static void func_ov062_021826fc(UtilTask *task, void *arg);
-static void func_ov062_02182780(UtilTask *task, void *arg);
-static void func_ov062_02182804(UtilTask *task, void *arg);
-static void func_ov062_02182888(UtilTask *task, void *arg);
-static void func_ov062_021828fc(UtilTask *task, void *arg);
-static void func_ov062_02182914(void);
-static void func_ov062_02182af0(void);
-static void func_ov062_02182cc0(void);
-static void func_ov062_02182eb0(int index);
-static void func_ov062_02182efc(void);
-static void func_ov062_02183098(int row, int y);
-static void func_ov062_021832f8(int index, int pressed);
-static void func_ov062_021833c0(void);
-static void func_ov062_0218344c(int direction);
-static void func_ov062_021834f8(UtilTask *task, void *arg);
-static void func_ov062_02183570(UtilTask *task, void *arg);
-static void func_ov062_021835e0(UtilTask *task, void *arg);
-static void func_ov062_02183650(UtilTask *task, void *arg);
-static void func_ov062_021836c0(UtilTask *task, void *arg);
-static void func_ov062_02183730(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideInRow0(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideInRow1(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideInRow2(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideInRow3(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideInButtons(UtilTask *task, void *arg);
+static void UtilKeyboard10_UpdateInput(UtilTask *task, void *arg);
+static void UtilKeyboard10_UpdateTouchPress(void);
+static void UtilKeyboard10_UpdateTouchRelease(void);
+static void UtilKeyboard10_UpdateTouchHold(void);
+static void UtilKeyboard10_SetHighlight(int index);
+static void UtilKeyboard10_UpdateButtons(void);
+static void UtilKeyboard10_SetRowY(int row, int y);
+static void UtilKeyboard10_SetKeyPressed(int index, int pressed);
+static void UtilKeyboard10_UpdateCursor(void);
+static void UtilKeyboard10_MoveSelection(int direction);
+static void UtilKeyboard10_SlideOutButtons(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideOutRow3(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideOutRow2(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideOutRow1(UtilTask *task, void *arg);
+static void UtilKeyboard10_SlideOutRow0(UtilTask *task, void *arg);
+static void UtilKeyboard10_Delete(UtilTask *task, void *arg);
 
-void func_ov062_0218229c(void) {
+void UtilKeyboard10_Open(void) {
     UtilTextBox box = {0, 1, 0, 0};
     int count;
     u16 glyph[2];
@@ -73,7 +73,7 @@ void func_ov062_0218229c(void) {
 
     box.width = sDigitSize.x;
     box.height = sDigitSize.y;
-    sPad = func_ov062_02199914(sizeof(KeypadWork), 4);
+    sPad = UtilHeap_AllocClear(sizeof(KeypadWork), 4);
     sPad->key = 0x1f;
     sPad->selection = 0;
     sPad->canDelete = TRUE;
@@ -81,62 +81,62 @@ void func_ov062_0218229c(void) {
     sPad->canAdvance = TRUE;
 
     for (i = 0; i < DIGIT_COUNT; i++) {
-        sPad->digits[i] = func_ov062_0219880c(0, 54);
+        sPad->digits[i] = UtilCellInfo_CreateObj(0, 54);
         G2_SetOBJEffect(sPad->digits[i], GX_OAM_EFFECT_NODISPLAY, 0);
         G2_SetOBJPriority(sPad->digits[i], 3);
     }
     for (i = 0; i < 2; i++) {
-        sPad->edit[i] = func_ov062_0219880c(0, sEditCells[i]);
+        sPad->edit[i] = UtilCellInfo_CreateObj(0, sEditCells[i]);
         G2_SetOBJEffect(sPad->edit[i], GX_OAM_EFFECT_NODISPLAY, 0);
         G2_SetOBJPriority(sPad->edit[i], 3);
     }
     for (i = 0; i < 2; i++) {
-        sPad->buttons[i] = func_ov062_02198838(0, sButtonCells[i], TRUE);
-        func_ov062_0219847c(sPad->buttons[i], -1, GX_OAM_EFFECT_NODISPLAY, 0);
-        func_ov062_02198690(sPad->buttons[i], -1, 3);
+        sPad->buttons[i] = UtilCellInfo_CreateCell(0, sButtonCells[i], TRUE);
+        UtilCell_SetEffect(sPad->buttons[i], -1, GX_OAM_EFFECT_NODISPLAY, 0);
+        UtilCell_SetPriority(sPad->buttons[i], -1, 3);
     }
 
     glyph[1] = 0;
     for (i = 0; i < ROW_COUNT; i++) {
-        sPad->labels[i] = func_ov062_02198e20(0, sCanvasSize.x, sCanvasSize.y, FALSE, &count, 0);
+        sPad->labels[i] = UtilFont_CreateObjCanvas(0, sCanvasSize.x, sCanvasSize.y, FALSE, &count, 0);
         box.x = 0;
         for (j = 0, index = i * 3; j < 3; j++, index++) {
             glyph[0] = sLabels[index];
-            func_ov062_02199348(sPad->labels[i], box.x, box.y, box.width, box.height, 2,
-                                NNS_G2D_HORIZONTALALIGN_CENTER | NNS_G2D_VERTICALALIGN_MIDDLE, glyph);
+            UtilFont_DrawTextRect(sPad->labels[i], box.x, box.y, box.width, box.height, 2,
+                                  NNS_G2D_HORIZONTALALIGN_CENTER | NNS_G2D_VERTICALALIGN_MIDDLE, glyph);
             box.x += 32;
         }
-        sPad->text[i] = func_ov062_0219828c(0, count, FALSE);
+        sPad->text[i] = UtilCell_Create(0, count, FALSE);
     }
-    sPad->cursor = func_ov062_02198838(0, 68, TRUE);
-    func_ov062_0219847c(sPad->cursor, -1, GX_OAM_EFFECT_NODISPLAY, 0);
-    func_ov062_02198690(sPad->cursor, -1, 2);
-    sPad->task = func_ov062_0219abe0(0, func_ov062_02182678, NULL, UTIL_TASK_PRIORITY_UI);
-    func_ov062_02183098(0, 192);
+    sPad->cursor = UtilCellInfo_CreateCell(0, 68, TRUE);
+    UtilCell_SetEffect(sPad->cursor, -1, GX_OAM_EFFECT_NODISPLAY, 0);
+    UtilCell_SetPriority(sPad->cursor, -1, 2);
+    sPad->task = UtilTask_Add(0, UtilKeyboard10_SlideInRow0, NULL, UTIL_TASK_PRIORITY_UI);
+    UtilKeyboard10_SetRowY(0, 192);
 }
 
-void func_ov062_021825d8(void) {
-    func_ov062_021983e8(sPad->cursor);
-    func_ov062_0219ac80(sPad->task, func_ov062_021834f8);
+void UtilKeyboard10_Close(void) {
+    UtilCell_Delete(sPad->cursor);
+    UtilTask_SetFunc(sPad->task, UtilKeyboard10_SlideOutButtons);
 }
 
-int func_ov062_0218260c(void) {
+int UtilKeyboard10_GetKey(void) {
     return sPad->key;
 }
 
-void func_ov062_02182620(BOOL enabled) {
+void UtilKeyboard10_SetDeleteEnabled(BOOL enabled) {
     sPad->canDelete = enabled;
 }
 
-void func_ov062_02182634(BOOL enabled) {
+void UtilKeyboard10_SetDigitInputEnabled(BOOL enabled) {
     sPad->canEnter = enabled;
 }
 
-void func_ov062_02182648(BOOL enabled) {
+void UtilKeyboard10_SetAdvanceEnabled(BOOL enabled) {
     sPad->canAdvance = enabled;
 }
 
-BOOL func_ov062_0218265c(void) {
+BOOL UtilKeyboard10_IsOpen(void) {
     return sPad != NULL;
 }
 
@@ -148,168 +148,168 @@ static inline void ShowRow(UtilTask *task, int row, UtilTaskFunc next) {
     G2_GetOBJPosition(sPad->digits[row * 3], (u32 *)&x, (u32 *)&y);
     y -= 12;
     if (y > sDigitPositions[row * 3].y) {
-        func_ov062_02183098(row, y);
+        UtilKeyboard10_SetRowY(row, y);
         return;
     }
-    func_ov062_02183098(row, sDigitPositions[row * 3].y);
-    func_ov062_02183098(row + 1, 192);
-    func_ov062_0219ac80(task, next);
+    UtilKeyboard10_SetRowY(row, sDigitPositions[row * 3].y);
+    UtilKeyboard10_SetRowY(row + 1, 192);
+    UtilTask_SetFunc(task, next);
 }
 
-static void func_ov062_02182678(UtilTask *task, void *arg) {
-    ShowRow(task, 0, func_ov062_021826fc);
+static void UtilKeyboard10_SlideInRow0(UtilTask *task, void *arg) {
+    ShowRow(task, 0, UtilKeyboard10_SlideInRow1);
 }
 
-static void func_ov062_021826fc(UtilTask *task, void *arg) {
-    ShowRow(task, 1, func_ov062_02182780);
+static void UtilKeyboard10_SlideInRow1(UtilTask *task, void *arg) {
+    ShowRow(task, 1, UtilKeyboard10_SlideInRow2);
 }
 
-static void func_ov062_02182780(UtilTask *task, void *arg) {
-    ShowRow(task, 2, func_ov062_02182804);
+static void UtilKeyboard10_SlideInRow2(UtilTask *task, void *arg) {
+    ShowRow(task, 2, UtilKeyboard10_SlideInRow3);
 }
 
-static void func_ov062_02182804(UtilTask *task, void *arg) {
-    ShowRow(task, 3, func_ov062_02182888);
+static void UtilKeyboard10_SlideInRow3(UtilTask *task, void *arg) {
+    ShowRow(task, 3, UtilKeyboard10_SlideInButtons);
 }
 
-static void func_ov062_02182888(UtilTask *task, void *arg) {
+static void UtilKeyboard10_SlideInButtons(UtilTask *task, void *arg) {
     int x, y;
 
-    func_ov062_021986f0(sPad->buttons[0], 0, &x, &y);
+    UtilCell_GetPosition(sPad->buttons[0], 0, &x, &y);
     y -= 12;
     if (y > sButtonPositions[0].y) {
-        func_ov062_02183098(4, y);
+        UtilKeyboard10_SetRowY(4, y);
         return;
     }
-    func_ov062_02183098(4, sButtonPositions[0].y);
-    func_ov062_021833c0();
-    func_ov062_0219ac80(task, func_ov062_021828fc);
+    UtilKeyboard10_SetRowY(4, sButtonPositions[0].y);
+    UtilKeyboard10_UpdateCursor();
+    UtilTask_SetFunc(task, UtilKeyboard10_UpdateInput);
 }
 
-static void func_ov062_021828fc(UtilTask *task, void *arg) {
-    func_ov062_02182914();
-    func_ov062_02182af0();
-    func_ov062_02182cc0();
-    func_ov062_02182efc();
+static void UtilKeyboard10_UpdateInput(UtilTask *task, void *arg) {
+    UtilKeyboard10_UpdateTouchPress();
+    UtilKeyboard10_UpdateTouchRelease();
+    UtilKeyboard10_UpdateTouchHold();
+    UtilKeyboard10_UpdateButtons();
 }
 
-static void func_ov062_02182914(void) {
+static void UtilKeyboard10_UpdateTouchPress(void) {
     UtilRect rect;
     int i;
 
-    if (!func_ov062_02199e64(&gUtilScreenRect)) {
+    if (!UtilInput_IsTouchPressed(&gUtilScreenRect)) {
         return;
     }
     sPad->pressed = -1;
     for (i = 0; i < DIGIT_COUNT; i++) {
-        func_ov062_021994fc(&sDigitPositions[i], &sDigitSize, &rect);
-        if (func_ov062_02199e64(&rect)) {
+        UtilFoundation_SetRectFromSize(&sDigitPositions[i], &sDigitSize, &rect);
+        if (UtilInput_IsTouchPressed(&rect)) {
             if (!sPad->canEnter) {
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 return;
             }
-            func_ov062_02193240(0);
+            UtilSound_Play(0);
             sPad->pressed = i;
             return;
         }
     }
     for (i = 0; i < 2; i++) {
-        func_ov062_021994fc(&sEditPositions[i], &sEditSize, &rect);
-        if (func_ov062_02199e64(&rect)) {
+        UtilFoundation_SetRectFromSize(&sEditPositions[i], &sEditSize, &rect);
+        if (UtilInput_IsTouchPressed(&rect)) {
             if ((i == 0 && !sPad->canDelete) || (i == 1 && !sPad->canAdvance)) {
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 return;
             }
-            func_ov062_02193240(0);
+            UtilSound_Play(0);
             sPad->pressed = i + 10;
             return;
         }
     }
     for (i = 0; i < 2; i++) {
-        func_ov062_021994fc(&sButtonPositions[i], &sButtonSize, &rect);
-        if (func_ov062_02199e64(&rect)) {
-            func_ov062_02193240(0);
+        UtilFoundation_SetRectFromSize(&sButtonPositions[i], &sButtonSize, &rect);
+        if (UtilInput_IsTouchPressed(&rect)) {
+            UtilSound_Play(0);
             sPad->pressed = i + 12;
             return;
         }
     }
 }
 
-static void func_ov062_02182af0(void) {
+static void UtilKeyboard10_UpdateTouchRelease(void) {
     UtilRect rect;
     int i;
 
     sPad->key = 0;
-    if (!func_ov062_02199f74(&gUtilScreenRect)) {
+    if (!UtilInput_IsTouchReleased(&gUtilScreenRect)) {
         return;
     }
     for (i = 0; i < DIGIT_COUNT; i++) {
-        func_ov062_021994fc(&sDigitPositions[i], &sDigitSize, &rect);
-        if (func_ov062_02199f74(&rect)) {
+        UtilFoundation_SetRectFromSize(&sDigitPositions[i], &sDigitSize, &rect);
+        if (UtilInput_IsTouchReleased(&rect)) {
             if (sPad->pressed != i) {
                 return;
             }
             sPad->key = sDigitKeys[i];
             sPad->selection = i;
-            func_ov062_021833c0();
+            UtilKeyboard10_UpdateCursor();
             return;
         }
     }
     for (i = 0; i < 2; i++) {
-        func_ov062_021994fc(&sEditPositions[i], &sEditSize, &rect);
-        if (func_ov062_02199f74(&rect)) {
+        UtilFoundation_SetRectFromSize(&sEditPositions[i], &sEditSize, &rect);
+        if (UtilInput_IsTouchReleased(&rect)) {
             if (sPad->pressed != i + 10) {
                 return;
             }
             sPad->key = sEditKeys[i];
             sPad->selection = i + 10;
-            func_ov062_021833c0();
+            UtilKeyboard10_UpdateCursor();
             return;
         }
     }
     for (i = 0; i < 2; i++) {
-        func_ov062_021994fc(&sButtonPositions[i], &sButtonSize, &rect);
-        if (func_ov062_02199f74(&rect)) {
+        UtilFoundation_SetRectFromSize(&sButtonPositions[i], &sButtonSize, &rect);
+        if (UtilInput_IsTouchReleased(&rect)) {
             if (sPad->pressed != i + 12) {
                 return;
             }
             sPad->key = sButtonKeys[i];
             sPad->selection = i + 12;
-            func_ov062_021833c0();
+            UtilKeyboard10_UpdateCursor();
             return;
         }
     }
 }
 
-static void func_ov062_02182cc0(void) {
+static void UtilKeyboard10_UpdateTouchHold(void) {
     UtilRect rect;
     int i;
 
-    if (func_ov062_02199ddc(&gUtilScreenRect)) {
+    if (UtilInput_IsTouchHeld(&gUtilScreenRect)) {
         for (i = 0; i < DIGIT_COUNT; i++) {
-            func_ov062_021994fc(&sDigitPositions[i], &sDigitSize, &rect);
-            if (func_ov062_02199ddc(&rect)) {
+            UtilFoundation_SetRectFromSize(&sDigitPositions[i], &sDigitSize, &rect);
+            if (UtilInput_IsTouchHeld(&rect)) {
                 if (sPad->pressed != i) {
                     goto clear;
                 }
-                func_ov062_02182eb0(i);
+                UtilKeyboard10_SetHighlight(i);
                 goto reset;
             }
         }
         for (i = 0; i < 2; i++) {
-            func_ov062_021994fc(&sEditPositions[i], &sEditSize, &rect);
-            if (func_ov062_02199ddc(&rect)) {
+            UtilFoundation_SetRectFromSize(&sEditPositions[i], &sEditSize, &rect);
+            if (UtilInput_IsTouchHeld(&rect)) {
                 if (sPad->pressed != i + 10) {
                     goto clear;
                 }
-                func_ov062_02182eb0(i + 10);
+                UtilKeyboard10_SetHighlight(i + 10);
                 if (i == 0) {
                     sPad->repeat++;
                     if (sPad->repeat < 40) {
                         return;
                     }
                     if (!sPad->canDelete) {
-                        func_ov062_02193240(9);
+                        UtilSound_Play(9);
                         sPad->pressed = -1;
                         return;
                     }
@@ -321,59 +321,59 @@ static void func_ov062_02182cc0(void) {
             }
         }
         for (i = 0; i < 2; i++) {
-            func_ov062_021994fc(&sButtonPositions[i], &sButtonSize, &rect);
-            if (func_ov062_02199ddc(&rect)) {
+            UtilFoundation_SetRectFromSize(&sButtonPositions[i], &sButtonSize, &rect);
+            if (UtilInput_IsTouchHeld(&rect)) {
                 if (sPad->pressed != i + 12) {
                     goto clear;
                 }
-                func_ov062_02182eb0(i + 12);
+                UtilKeyboard10_SetHighlight(i + 12);
                 goto reset;
             }
         }
     }
 clear:
-    func_ov062_02182eb0(-1);
+    UtilKeyboard10_SetHighlight(-1);
 reset:
     sPad->repeat = 0;
 }
 
-static void func_ov062_02182eb0(int index) {
+static void UtilKeyboard10_SetHighlight(int index) {
     if (index == sPad->highlighted) {
         return;
     }
-    func_ov062_021832f8(index, TRUE);
-    func_ov062_021832f8(sPad->highlighted, FALSE);
+    UtilKeyboard10_SetKeyPressed(index, TRUE);
+    UtilKeyboard10_SetKeyPressed(sPad->highlighted, FALSE);
     sPad->highlighted = index;
 }
 
-static void func_ov062_02182efc(void) {
+static void UtilKeyboard10_UpdateButtons(void) {
     int selection;
 
-    if (func_ov062_02199d5c(PAD_KEY_LEFT)) {
-        func_ov062_0218344c(0);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_LEFT)) {
+        UtilKeyboard10_MoveSelection(0);
     }
-    if (func_ov062_02199d5c(PAD_KEY_UP)) {
-        func_ov062_0218344c(1);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_UP)) {
+        UtilKeyboard10_MoveSelection(1);
     }
-    if (func_ov062_02199d5c(PAD_KEY_RIGHT)) {
-        func_ov062_0218344c(2);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_RIGHT)) {
+        UtilKeyboard10_MoveSelection(2);
     }
-    if (func_ov062_02199d5c(PAD_KEY_DOWN)) {
-        func_ov062_0218344c(3);
+    if (UtilInput_IsButtonRepeated(PAD_KEY_DOWN)) {
+        UtilKeyboard10_MoveSelection(3);
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_A)) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_A)) {
         selection = sPad->selection;
         if (selection < 10) {
             if (sPad->canEnter) {
                 sPad->key = sDigitKeys[selection];
             } else {
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
             }
             return;
         }
         if (selection - 10 < 2) {
             if ((selection - 10 == 0 && !sPad->canDelete) || (selection - 10 == 1 && !sPad->canAdvance)) {
-                func_ov062_02193240(9);
+                UtilSound_Play(9);
                 return;
             }
             sPad->key = sEditKeys[selection - 10];
@@ -381,24 +381,24 @@ static void func_ov062_02182efc(void) {
         }
         sPad->key = sButtonKeys[selection - 12];
     }
-    if (func_ov062_02199d5c(PAD_BUTTON_B)) {
+    if (UtilInput_IsButtonRepeated(PAD_BUTTON_B)) {
         if (!sPad->canDelete) {
             if (sPad->errorPlayed) {
                 return;
             }
-            func_ov062_02193240(9);
+            UtilSound_Play(9);
             sPad->errorPlayed = TRUE;
             return;
         }
         sPad->key = 0x10;
         return;
     }
-    if (func_ov062_02199d9c(PAD_BUTTON_B)) {
+    if (UtilInput_IsButtonReleased(PAD_BUTTON_B)) {
         sPad->errorPlayed = FALSE;
     }
 }
 
-static void func_ov062_02183098(int row, int y) {
+static void UtilKeyboard10_SetRowY(int row, int y) {
     u8 digits[] = {3, 3, 3, 1, 0};
     u8 edits[] = {0, 0, 0, 2, 0};
     u8 buttons[] = {0, 0, 0, 0, 2};
@@ -409,15 +409,15 @@ static void func_ov062_02183098(int row, int y) {
         G2_SetOBJPosition(sPad->digits[index], sDigitPositions[index].x, y);
     }
     if (row < 4) {
-        func_ov062_0219941c(sPad->labels[row], sDigitPositions[row * 3].x, y, sPad->text[row], 2);
+        UtilFont_ArrangeCell(sPad->labels[row], sDigitPositions[row * 3].x, y, sPad->text[row], 2);
     }
     for (i = 0; i < edits[row]; i++) {
         G2_SetOBJEffect(sPad->edit[i], GX_OAM_EFFECT_NONE, 0);
         G2_SetOBJPosition(sPad->edit[i], sEditPositions[i].x, y);
     }
     for (i = 0; i < buttons[row]; i++) {
-        func_ov062_0219847c(sPad->buttons[i], -1, GX_OAM_EFFECT_NONE, 0);
-        func_ov062_021985a0(sPad->buttons[i], -1, sButtonPositions[i].x, y);
+        UtilCell_SetEffect(sPad->buttons[i], -1, GX_OAM_EFFECT_NONE, 0);
+        UtilCell_SetPosition(sPad->buttons[i], -1, sButtonPositions[i].x, y);
     }
 }
 
@@ -425,7 +425,7 @@ static const s8 sNavigation[][4] = {{2, 12, 1, 3},  {0, 13, 2, 4},  {1, 13, 0, 5
                                     {4, 2, 3, 8},   {8, 3, 7, 9},   {6, 4, 8, 10},  {7, 5, 6, 11},   {11, 6, 10, 12},
                                     {9, 7, 11, 13}, {10, 8, 9, 13}, {13, 9, 13, 0}, {12, -1, 12, -2}};
 
-static void func_ov062_021832f8(int index, int pressed) {
+static void UtilKeyboard10_SetKeyPressed(int index, int pressed) {
     if (index < 0) {
         return;
     }
@@ -434,19 +434,19 @@ static void func_ov062_021832f8(int index, int pressed) {
     } else if (index - 10 < 2) {
         G2_SetOBJMode(sPad->edit[index - 10], GX_OAM_MODE_NORMAL, sKeyPalettes[pressed]);
     } else {
-        func_ov062_02198520(sPad->buttons[index - 12], -1, GX_OAM_MODE_NORMAL, sButtonPalettes[pressed]);
+        UtilCell_SetMode(sPad->buttons[index - 12], -1, GX_OAM_MODE_NORMAL, sButtonPalettes[pressed]);
     }
 }
 
-static void func_ov062_021833c0(void) {
+static void UtilKeyboard10_UpdateCursor(void) {
     int cell = sPad->selection <= 11 ? 68 : 69;
 
-    func_ov062_02198778(0, cell, func_ov062_02198468(sPad->cursor, 0));
-    func_ov062_02198690(sPad->cursor, -1, 2);
-    func_ov062_021985a0(sPad->cursor, -1, sCursorPositions[sPad->selection].x, sCursorPositions[sPad->selection].y);
+    UtilCellInfo_CopyAttributes(0, cell, UtilCell_GetOam(sPad->cursor, 0));
+    UtilCell_SetPriority(sPad->cursor, -1, 2);
+    UtilCell_SetPosition(sPad->cursor, -1, sCursorPositions[sPad->selection].x, sCursorPositions[sPad->selection].y);
 }
 
-static void func_ov062_0218344c(int direction) {
+static void UtilKeyboard10_MoveSelection(int direction) {
     int old = sPad->selection;
 
     sPad->selection = sNavigation[old][direction];
@@ -465,8 +465,8 @@ static void func_ov062_0218344c(int direction) {
             sPad->selection = 2;
         }
     }
-    func_ov062_021833c0();
-    func_ov062_02193240(8);
+    UtilKeyboard10_UpdateCursor();
+    UtilSound_Play(8);
 }
 
 static inline void HideRow(UtilTask *task, int row, UtilTaskFunc next) {
@@ -474,57 +474,57 @@ static inline void HideRow(UtilTask *task, int row, UtilTaskFunc next) {
 
     G2_GetOBJPosition(sPad->digits[row * 3], (u32 *)&x, (u32 *)&y);
     y += 12;
-    func_ov062_02183098(row, y);
+    UtilKeyboard10_SetRowY(row, y);
     if (y < 192) {
         return;
     }
-    func_ov062_0219ac80(task, next);
+    UtilTask_SetFunc(task, next);
 }
 
-static void func_ov062_021834f8(UtilTask *task, void *arg) {
+static void UtilKeyboard10_SlideOutButtons(UtilTask *task, void *arg) {
     int x, y;
 
-    G2_GetOBJPosition(func_ov062_02198468(sPad->buttons[0], 0), (u32 *)&x, (u32 *)&y);
+    G2_GetOBJPosition(UtilCell_GetOam(sPad->buttons[0], 0), (u32 *)&x, (u32 *)&y);
     y += 12;
-    func_ov062_02183098(4, y);
+    UtilKeyboard10_SetRowY(4, y);
     if (y < 192) {
         return;
     }
-    func_ov062_0219ac80(task, func_ov062_02183570);
+    UtilTask_SetFunc(task, UtilKeyboard10_SlideOutRow3);
 }
 
-static void func_ov062_02183570(UtilTask *task, void *arg) {
-    HideRow(task, 3, func_ov062_021835e0);
+static void UtilKeyboard10_SlideOutRow3(UtilTask *task, void *arg) {
+    HideRow(task, 3, UtilKeyboard10_SlideOutRow2);
 }
 
-static void func_ov062_021835e0(UtilTask *task, void *arg) {
-    HideRow(task, 2, func_ov062_02183650);
+static void UtilKeyboard10_SlideOutRow2(UtilTask *task, void *arg) {
+    HideRow(task, 2, UtilKeyboard10_SlideOutRow1);
 }
 
-static void func_ov062_02183650(UtilTask *task, void *arg) {
-    HideRow(task, 1, func_ov062_021836c0);
+static void UtilKeyboard10_SlideOutRow1(UtilTask *task, void *arg) {
+    HideRow(task, 1, UtilKeyboard10_SlideOutRow0);
 }
 
-static void func_ov062_021836c0(UtilTask *task, void *arg) {
-    HideRow(task, 0, func_ov062_02183730);
+static void UtilKeyboard10_SlideOutRow0(UtilTask *task, void *arg) {
+    HideRow(task, 0, UtilKeyboard10_Delete);
 }
 
-static void func_ov062_02183730(UtilTask *task, void *arg) {
+static void UtilKeyboard10_Delete(UtilTask *task, void *arg) {
     int i;
 
-    func_ov062_0219ac88(0, task);
+    UtilTask_RemoveLater(0, task);
     for (i = 0; i < ROW_COUNT; i++) {
-        func_ov062_021983e8(sPad->text[i]);
-        func_ov062_02198efc(sPad->labels[i]);
+        UtilCell_Delete(sPad->text[i]);
+        UtilFont_DeleteObjCanvas(sPad->labels[i]);
     }
     for (i = 0; i < 2; i++) {
-        func_ov062_021983e8(sPad->buttons[i]);
+        UtilCell_Delete(sPad->buttons[i]);
     }
     for (i = 0; i < 2; i++) {
-        func_ov062_0219a420(sPad->edit[i]);
+        UtilObj_FreeOam(sPad->edit[i]);
     }
     for (i = 0; i < DIGIT_COUNT; i++) {
-        func_ov062_0219a420(sPad->digits[i]);
+        UtilObj_FreeOam(sPad->digits[i]);
     }
-    func_ov062_02199938(&sPad);
+    UtilHeap_FreeAndClear(&sPad);
 }

@@ -78,11 +78,11 @@ int DWC_BM_Init(void *work) {
     if (!valid[0]) {
         initPage(backup, 0);
         MI_CpuCopy8(backup->pages[1].wifiId, backup->pages[0].wifiId, DWC_BACKUP_WIFI_ID_SIZE);
-        backup->pages[0].connected = backup->pages[1].connected;
+        backup->pages[0].configured = backup->pages[1].configured;
     } else if (!valid[1]) {
         initPage(backup, 1);
         MI_CpuCopy8(backup->pages[0].wifiId, backup->pages[1].wifiId, DWC_BACKUP_WIFI_ID_SIZE);
-        backup->pages[1].connected = backup->pages[0].connected;
+        backup->pages[1].configured = backup->pages[0].configured;
     }
     DWCi_BACKUPlSetWiFi(backup->pages[0].wifiId);
 
@@ -95,10 +95,10 @@ int DWC_BM_Init(void *work) {
 
     changed = FALSE;
     for (i = 0; i < DWC_BACKUP_CONFIG_MAX; i++) {
-        if (!valid[i] && (backup->pages[0].connected & (1 << i))) {
+        if (!valid[i] && (backup->pages[0].configured & (1 << i))) {
             changed = TRUE;
-            backup->pages[0].connected &= ~(1 << i);
-            backup->pages[1].connected = backup->pages[0].connected;
+            backup->pages[0].configured &= ~(1 << i);
+            backup->pages[1].configured = backup->pages[0].configured;
         }
     }
 
@@ -121,7 +121,7 @@ static BOOL checkAp(DWCBackupPage *page) {
         return FALSE;
     }
 
-    if (memcmp(page->address, data_ov062_021c67b0, sizeof(page->address)) != 0) {
+    if (memcmp(page->address, gBackupZeroAddress, sizeof(page->address)) != 0) {
         if (!DWC_BACKUPlCheckAddress(page->router)) {
             return FALSE;
         }
@@ -134,7 +134,7 @@ static BOOL checkAp(DWCBackupPage *page) {
         }
     }
 
-    if (memcmp(page->dns1, data_ov062_021c67b0, sizeof(page->dns1)) != 0 && !DWC_BACKUPlCheckAddress(page->dns1) &&
+    if (memcmp(page->dns1, gBackupZeroAddress, sizeof(page->dns1)) != 0 && !DWC_BACKUPlCheckAddress(page->dns1) &&
         !DWC_BACKUPlCheckAddress(page->dns2)) {
         return FALSE;
     }

@@ -3,74 +3,54 @@
 #include <ac/dwc_ac_private.h>
 #include <auth/dwc_netcheck.h>
 
-static const SOCConfig data_ov062_021c6700 = {
-    SOC_VENDOR_NINTENDO,
-    SOC_VERSION,
-    NULL,
-    NULL,
-    SOC_FLAG_DHCP,
-    0,
-    0,
-    0,
-    0,
-    0,
-    4096,
-    4096,
-    0,
-    0,
-    0,
-    NULL,
-    NULL,
-    NULL,
-    "NINTENDO-DS",
-    4,
-    0,
-    0,
+static const SOCConfig sAcDefaultSocConfig = {
+    SOC_VENDOR_NINTENDO, SOC_VERSION, NULL, NULL, SOC_FLAG_DHCP, 0, 0, 0, 0, 0, 4096, 4096, 0, 0, 0, NULL, NULL, NULL,
+    "NINTENDO-DS",       4,           0,    0,
 };
 
-static u8 func_ov062_02163998(DWCACWork *work);
-static u8 func_ov062_021639fc(DWCACWork *work);
-static u8 func_ov062_02163a8c(void);
-static u8 func_ov062_02163ab8(DWCACWork *work);
-static u8 func_ov062_02163b24(DWCACWork *work);
-static u8 func_ov062_02163b38(void);
-static void func_ov062_02163b68(DWCACControl *control, DWCACWork *work, SOCConfig *config);
-static u32 func_ov062_02163c28(const u8 *address);
-static u32 func_ov062_02163c7c(int bits);
-static void func_ov062_02163cd0(DWCACWork *work);
+static u8 DWCi_AC_StartSoc(DWCACWork *work);
+static u8 DWCi_AC_WaitSoc(DWCACWork *work);
+static u8 DWCi_AC_StartNetcheck(void);
+static u8 DWCi_AC_WaitNetcheck(DWCACWork *work);
+static u8 DWCi_AC_EndTest(DWCACWork *work);
+static u8 DWCi_AC_CleanupSoc(void);
+static void DWCi_AC_SetSocConfig(DWCACControl *control, DWCACWork *work, SOCConfig *config);
+static u32 DWCi_AC_ConvertAddress(const u8 *address);
+static u32 DWCi_AC_ConvertNetmask(int bits);
+static void DWCi_AC_SetResolver(DWCACWork *work);
 
-u8 func_ov062_0216389c(void) {
-    u8 phase = func_ov062_02161af0();
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+u8 DWCi_AC_ProcessTest(void) {
+    u8 phase = DWCi_AC_GetPhase();
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     if (WCM_GetPhase() == WCM_PHASE_DCF) {
         switch (phase) {
             case DWC_AC_PHASE_SOC_START:
-                phase = func_ov062_02163998(work);
+                phase = DWCi_AC_StartSoc(work);
                 break;
             case DWC_AC_PHASE_SOC_WAIT:
-                phase = func_ov062_021639fc(work);
+                phase = DWCi_AC_WaitSoc(work);
                 break;
             case DWC_AC_PHASE_NETCHECK_START:
-                phase = func_ov062_02163a8c();
+                phase = DWCi_AC_StartNetcheck();
                 break;
             case DWC_AC_PHASE_NETCHECK_WAIT:
-                phase = func_ov062_02163ab8(work);
+                phase = DWCi_AC_WaitNetcheck(work);
                 break;
             case DWC_AC_PHASE_TEST_END:
-                phase = func_ov062_02163b24(work);
+                phase = DWCi_AC_EndTest(work);
                 break;
             case DWC_AC_PHASE_SOC_CLEANUP:
-                phase = func_ov062_02163b38();
+                phase = DWCi_AC_CleanupSoc();
                 break;
         }
     } else {
         switch (phase) {
             case DWC_AC_PHASE_TEST_END:
-                phase = func_ov062_02163b24(work);
+                phase = DWCi_AC_EndTest(work);
                 break;
             case DWC_AC_PHASE_SOC_CLEANUP:
-                phase = func_ov062_02163b38();
+                phase = DWCi_AC_CleanupSoc();
                 break;
             case DWC_AC_PHASE_NETCHECK_WAIT:
                 DWC_Netcheck_Abort();
@@ -84,22 +64,22 @@ u8 func_ov062_0216389c(void) {
     return phase;
 }
 
-static u8 func_ov062_02163998(DWCACWork *work) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
-    SOCConfig *config = func_ov062_02161a38(DWC_AC_WORK_SOC);
+static u8 DWCi_AC_StartSoc(DWCACWork *work) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
+    SOCConfig *config = DWCi_AC_GetWork(DWC_AC_WORK_SOC);
 
-    func_ov062_02163b68(control, work, config);
+    DWCi_AC_SetSocConfig(control, work, config);
     SOCLiYieldWait = 4;
     if (SOC_Startup(config) == 0) {
         return DWC_AC_PHASE_SOC_WAIT;
     }
-    func_ov062_02161b0c(2);
+    DWCi_AC_SetError(2);
     return DWC_AC_PHASE_CLOSE;
 }
 
-static u8 func_ov062_021639fc(DWCACWork *work) {
+static u8 DWCi_AC_WaitSoc(DWCACWork *work) {
     if (SOC_GetHostID() != 0) {
-        func_ov062_02163cd0(work);
+        DWCi_AC_SetResolver(work);
         if (work->skipNetCheck == TRUE) {
             return DWC_AC_PHASE_TEST_END;
         }
@@ -112,20 +92,20 @@ static u8 func_ov062_021639fc(DWCACWork *work) {
     return DWC_AC_PHASE_SOC_CLEANUP;
 }
 
-static u8 func_ov062_02163a8c(void) {
-    if (DWC_Netcheck_Create(func_ov062_02161a38(DWC_AC_WORK_NETCHECK)) == DWCNETCHECK_E_NOERR) {
+static u8 DWCi_AC_StartNetcheck(void) {
+    if (DWC_Netcheck_Create(DWCi_AC_GetWork(DWC_AC_WORK_NETCHECK)) == DWCNETCHECK_E_NOERR) {
         return DWC_AC_PHASE_NETCHECK_WAIT;
     }
-    func_ov062_02161b0c(3);
+    DWCi_AC_SetError(3);
     return DWC_AC_PHASE_CLOSE;
 }
 
-static u8 func_ov062_02163ab8(DWCACWork *work) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+static u8 DWCi_AC_WaitNetcheck(DWCACWork *work) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
     DWCNetcheckError error = DWC_Netcheck_GetError();
 
     if (error != DWCNETCHECK_E_NOERR) {
-        if (control->apType == func_ov062_02161bec(work->apType)) {
+        if (control->apType == DWCi_AC_ConvertApType(work->apType)) {
             control->netcheckResult = DWC_Netcheck_GetReturnCode();
         }
         DWC_Netcheck_Destroy();
@@ -138,12 +118,12 @@ static u8 func_ov062_02163ab8(DWCACWork *work) {
     return DWC_AC_PHASE_NETCHECK_WAIT;
 }
 
-static u8 func_ov062_02163b24(DWCACWork *work) {
-    func_ov062_02161b44(work->apType);
+static u8 DWCi_AC_EndTest(DWCACWork *work) {
+    DWCi_AC_SetResultAp(work->apType);
     return DWC_AC_PHASE_COMPLETE;
 }
 
-static u8 func_ov062_02163b38(void) {
+static u8 DWCi_AC_CleanupSoc(void) {
     int result;
 
     if (SOCL_CalmDown() != 0) {
@@ -156,24 +136,24 @@ static u8 func_ov062_02163b38(void) {
     return DWC_AC_PHASE_SOC_CLEANUP;
 }
 
-static void func_ov062_02163b68(DWCACControl *control, DWCACWork *work, SOCConfig *config) {
+static void DWCi_AC_SetSocConfig(DWCACControl *control, DWCACWork *work, SOCConfig *config) {
     DWCACConfigAp *ap;
 
-    MI_CpuCopy8(&data_ov062_021c6700, config, sizeof(SOCConfig));
+    MI_CpuCopy8(&sAcDefaultSocConfig, config, sizeof(SOCConfig));
     config->alloc = control->alloc;
     config->free = control->free;
 
     if (work->apType >= DWC_AC_TYPE_USB) {
         return;
     }
-    ap = &work->config[func_ov062_02161bec(work->apType)];
+    ap = &work->config[DWCi_AC_ConvertApType(work->apType)];
     if (ap->address[0] != 0) {
         config->flag = 0;
-        config->addr.addr = func_ov062_02163c28(ap->address);
-        config->netmask.addr = func_ov062_02163c7c(ap->netmaskBits);
-        config->router.addr = func_ov062_02163c28(ap->router);
-        config->dns1.addr = func_ov062_02163c28(ap->dns1);
-        config->dns2.addr = func_ov062_02163c28(ap->dns2);
+        config->addr.addr = DWCi_AC_ConvertAddress(ap->address);
+        config->netmask.addr = DWCi_AC_ConvertNetmask(ap->netmaskBits);
+        config->router.addr = DWCi_AC_ConvertAddress(ap->router);
+        config->dns1.addr = DWCi_AC_ConvertAddress(ap->dns1);
+        config->dns2.addr = DWCi_AC_ConvertAddress(ap->dns2);
     } else {
         config->flag = SOC_FLAG_DHCP;
         config->addr.addr = 0;
@@ -184,7 +164,7 @@ static void func_ov062_02163b68(DWCACControl *control, DWCACWork *work, SOCConfi
     }
 }
 
-static u32 func_ov062_02163c28(const u8 *address) {
+static u32 DWCi_AC_ConvertAddress(const u8 *address) {
     u32 result = 0;
 
     result |= address[0] << 24;
@@ -194,7 +174,7 @@ static u32 func_ov062_02163c28(const u8 *address) {
     return SOC_HtoNl(result);
 }
 
-static u32 func_ov062_02163c7c(int bits) {
+static u32 DWCi_AC_ConvertNetmask(int bits) {
     u32 mask = 0xffffffff;
     int i;
 
@@ -204,14 +184,14 @@ static u32 func_ov062_02163c7c(int bits) {
     return SOC_HtoNl(mask);
 }
 
-static void func_ov062_02163cd0(DWCACWork *work) {
+static void DWCi_AC_SetResolver(DWCACWork *work) {
     DWCACConfigAp *config;
     SOCInAddr dns1;
     SOCInAddr dns2;
     int sum;
 
     if (work->apType < DWC_AC_TYPE_USB) {
-        config = &work->config[func_ov062_02161bec(work->apType)];
+        config = &work->config[DWCi_AC_ConvertApType(work->apType)];
     } else {
         return;
     }
@@ -222,7 +202,7 @@ static void func_ov062_02163cd0(DWCACWork *work) {
     if (sum == 0) {
         return;
     }
-    dns1.addr = func_ov062_02163c28(config->dns1);
-    dns2.addr = func_ov062_02163c28(config->dns2);
+    dns1.addr = DWCi_AC_ConvertAddress(config->dns1);
+    dns2.addr = DWCi_AC_ConvertAddress(config->dns2);
     SOC_SetResolver(&dns1, &dns2);
 }

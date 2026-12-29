@@ -139,61 +139,61 @@ typedef struct DWCACWork {
 } DWCACWork; // size: 0xd18
 
 // dwc_ac.c
-void func_ov062_02161844(int index, const void *config);
-void *func_ov062_02161870(u32 name, u32 size);
-void func_ov062_021618b0(u32 name, void *ptr, u32 size);
-void func_ov062_02161914(void);
-void *func_ov062_02161a38(u32 name);
-void func_ov062_02161a90(u8 phase);
-u8 func_ov062_02161af0(void);
-void func_ov062_02161b0c(int error);
-int func_ov062_02161b30(void);
-void func_ov062_02161b44(u8 type);
-u8 func_ov062_02161bec(u8 type);
-void func_ov062_02161bfc(void);
-int func_ov062_02161c34(void);
+void DWCi_AC_SetConfig(int index, const void *config);
+void *DWCi_AC_AllocWork(u32 name, u32 size);
+void DWCi_AC_FreeWork(u32 name, void *ptr, u32 size);
+void DWCi_AC_FreeAllWork(void);
+void *DWCi_AC_GetWork(u32 name);
+void DWCi_AC_SetPhase(u8 phase);
+u8 DWCi_AC_GetPhase(void);
+void DWCi_AC_SetError(int error);
+int DWCi_AC_GetError(void);
+void DWCi_AC_SetResultAp(u8 type);
+u8 DWCi_AC_ConvertApType(u8 type);
+void DWCi_AC_FreeConnectWork(void);
+int DWCi_AC_GetCompleteResult(void);
 
 // beacon.c
-void func_ov062_02161cd4(WMBssDesc *bssDesc);
-int func_ov062_02161e40(WMBssDesc *bssDesc);
+void DWCi_AC_HandleBeacon(WMBssDesc *bssDesc);
+int DWCi_AC_GetUsbOrShopType(WMBssDesc *bssDesc);
 
 // callback.c
-void func_ov062_02162250(WCMNotice *notice);
+void DWCi_AC_WcmCallback(WCMNotice *notice);
 
 // connect.c
-u8 func_ov062_021622dc(void);
+u8 DWCi_AC_ProcessConnect(void);
 
 // close.c
-BOOL func_ov062_02162814(u8 *phase);
+BOOL DWCi_AC_UpdateClose(u8 *phase);
 
 // error.c
-u8 func_ov062_02162974(void);
-int func_ov062_02162998(void);
+u8 DWCi_AC_ProcessClose(void);
+int DWCi_AC_GetErrorStatus(void);
 
 // makelist.c
-u8 func_ov062_02162b60(int mode);
-int func_ov062_02162bf4(WMBssDesc *bssDesc);
+u8 DWCi_AC_MakeSearchList(int mode);
+int DWCi_AC_GetFreespotType(WMBssDesc *bssDesc);
 
 // retry.c
-u8 func_ov062_02162f68(void);
+u8 DWCi_AC_ProcessRetry(void);
 
 // search_dwcac.c
-u8 func_ov062_02163044(void);
-void func_ov062_02163108(u16 channel);
-void func_ov062_021631a4(u8 phase);
+u8 DWCi_AC_ProcessSearch(void);
+void DWCi_AC_AddSearchChannel(u16 channel);
+void DWCi_AC_StartSearch(u8 phase);
 
 // start.c
-u8 func_ov062_02163814(void);
+u8 DWCi_AC_ProcessStartup(void);
 
 // test.c
-u8 func_ov062_0216389c(void);
+u8 DWCi_AC_ProcessTest(void);
 
 // shop_usb.c
-BOOL func_ov062_02163d58(const u8 *ssid);
-void func_ov062_02163d90(const u8 *ssid, u8 *key);
-void func_ov062_02163db8(const u8 *ssid, char *apSpotInfo);
-BOOL func_ov062_02163e04(const u8 *ssid);
-void func_ov062_02163e28(const u8 *ssid, u8 *key);
+BOOL DWCi_AC_IsShopSsid(const u8 *ssid);
+void DWCi_AC_GetShopWepKey(const u8 *ssid, u8 *key);
+void DWCi_AC_GetShopApSpotInfo(const u8 *ssid, char *apSpotInfo);
+BOOL DWCi_AC_IsUsbSsid(const u8 *ssid);
+void DWCi_AC_GetUsbWepKey(const u8 *ssid, u8 *key);
 
 #ifdef __cplusplus
 }

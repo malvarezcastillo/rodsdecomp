@@ -1,26 +1,26 @@
 #include <util_private.h>
 
-static void func_ov062_0218536c(void);
-static void func_ov062_021853ec(void);
-static void func_ov062_02185420(void);
-static void func_ov062_0218544c(void);
-static void func_ov062_02185474(void);
-static void func_ov062_02185488(void);
-static void func_ov062_021854a8(void);
-static void func_ov062_021854ac(void);
-static void func_ov062_021854d4(void);
-static void func_ov062_021854f4(void);
-static void func_ov062_02185540(void);
+static void UtilSceneOptErase1_LoadGraphics(void);
+static void UtilSceneOptErase1_FadeIn(void);
+static void UtilSceneOptErase1_WaitFadeIn(void);
+static void UtilSceneOptErase1_WaitButtonOpen(void);
+static void UtilSceneOptErase1_Update(void);
+static void UtilSceneOptErase1_UpdateInput(void);
+static void UtilSceneOptErase1_UpdateAfterInput(void);
+static void UtilSceneOptErase1_HandleSelection(void);
+static void UtilSceneOptErase1_StartCloseDelay(void);
+static void UtilSceneOptErase1_FadeOut(void);
+static void UtilSceneOptErase1_WaitFadeOut(void);
 
-void func_ov062_02185348(void) {
-    func_ov062_0218536c();
-    func_ov062_0217ff88(25);
-    func_ov062_02192e88();
-    func_ov062_02183e88(func_ov062_021853ec);
+void UtilSceneOptErase1_Start(void) {
+    UtilSceneOptErase1_LoadGraphics();
+    UtilCommon_DrawMessage(25);
+    UtilSetting_EraseAll();
+    UtilMain_SetScene(UtilSceneOptErase1_FadeIn);
 }
 
-static void func_ov062_0218536c(void) {
-    func_ov062_0217fec0("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneOptErase1_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/yb5Multi.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -28,70 +28,70 @@ static void func_ov062_0218536c(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_021853ec(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_02185420);
+static void UtilSceneOptErase1_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneOptErase1_WaitFadeIn);
 }
 
-static void func_ov062_02185420(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneOptErase1_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217ff50(5);
-    func_ov062_02183e88(func_ov062_0218544c);
+    UtilCommon_OpenButton(5);
+    UtilMain_SetScene(UtilSceneOptErase1_WaitButtonOpen);
 }
 
-static void func_ov062_0218544c(void) {
-    if (func_ov062_0217f7f4() == -2) {
+static void UtilSceneOptErase1_WaitButtonOpen(void) {
+    if (UtilButton_GetSelection() == -2) {
         return;
     }
-    func_ov062_0217f868();
-    func_ov062_02183e88(func_ov062_02185474);
+    UtilButton_Enable();
+    UtilMain_SetScene(UtilSceneOptErase1_Update);
 }
 
-static void func_ov062_02185474(void) {
-    func_ov062_02185488();
-    func_ov062_021854a8();
-    func_ov062_021854ac();
+static void UtilSceneOptErase1_Update(void) {
+    UtilSceneOptErase1_UpdateInput();
+    UtilSceneOptErase1_UpdateAfterInput();
+    UtilSceneOptErase1_HandleSelection();
 }
 
-static void func_ov062_02185488(void) {
-    if (func_ov062_02199d1c(PAD_BUTTON_A)) {
-        func_ov062_0217f808(0);
+static void UtilSceneOptErase1_UpdateInput(void) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_A)) {
+        UtilButton_SelectIfNone(0);
     }
 }
 
-static void func_ov062_021854a8(void) {}
+static void UtilSceneOptErase1_UpdateAfterInput(void) {}
 
-static void func_ov062_021854ac(void) {
-    if (func_ov062_0217f7f4() != 0) {
+static void UtilSceneOptErase1_HandleSelection(void) {
+    if (UtilButton_GetSelection() != 0) {
         return;
     }
-    func_ov062_02193240(6);
-    func_ov062_02183e88(func_ov062_021854d4);
+    UtilSound_Play(6);
+    UtilMain_SetScene(UtilSceneOptErase1_StartCloseDelay);
 }
 
-static void func_ov062_021854d4(void) {
-    func_ov062_0217f880();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_021854f4);
+static void UtilSceneOptErase1_StartCloseDelay(void) {
+    UtilButton_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneOptErase1_FadeOut);
 }
 
-static void func_ov062_021854f4(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneOptErase1_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, 0x3f, 64);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, 0x3f, 64);
-    func_ov062_02183e88(func_ov062_02185540);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, 0x3f, 64);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, 0x3f, 64);
+    UtilMain_SetScene(UtilSceneOptErase1_WaitFadeOut);
 }
 
-static void func_ov062_02185540(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneOptErase1_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
     OS_SpinWait(0x1000000);

@@ -605,9 +605,9 @@ TP_GetCalibratedPoint kind:function(arm,size=0x124) addr:0x0200f814
 TP_WaitBusy kind:function(arm,size=0x18) addr:0x0200f938
 TP_CheckError kind:function(arm,size=0x14) addr:0x0200f950
 PMi_Lock kind:function(arm,size=0x20) addr:0x0200f964 local
-func_0200f984 kind:function(arm,size=0x40) addr:0x0200f984 local
+PMi_WaitBusyInIrq kind:function(arm,size=0x40) addr:0x0200f984 local
 PMi_WaitBusy kind:function(arm,size=0x50) addr:0x0200f9c4 local
-func_0200fa14 kind:function(arm,size=0x5c) addr:0x0200fa14 local
+PMi_WaitBusyInIrqOrDisabled kind:function(arm,size=0x5c) addr:0x0200fa14 local
 PMi_DummyCallback kind:function(arm,size=0xc) addr:0x0200fa70 local
 PMi_CallCallbackAndUnlock kind:function(arm,size=0x30) addr:0x0200fa7c local
 PM_Init kind:function(arm,size=0x98) addr:0x0200faac
@@ -1062,7 +1062,7 @@ _Z14__ThrowHandlerP12ThrowContext kind:function(arm,size=0xec) addr:0x020279d0
 __end__catch kind:function(arm,size=0x28) addr:0x02027abc
 __call_static_initializers kind:function(arm,size=0x2c) addr:0x02027ae4
 __destroy_global_chain kind:function(arm,size=0x44) addr:0x02027b10
-_ZN10__cxxabiv113func_02027b54EPcS0_mPFvPvE kind:function(arm,size=0x5c) addr:0x02027b54 local
+_ZN10__cxxabiv118__destroy_elementsEPcS0_mPFvPvE kind:function(arm,size=0x5c) addr:0x02027b54 local
 __cxa_vec_newinit kind:function(arm,size=0xbc) addr:0x02027bb0
 __cxa_vec_ctor kind:function(arm,size=0xb0) addr:0x02027c6c
 __cxa_vec_dtor kind:function(arm,size=0x90) addr:0x02027d1c
@@ -1077,7 +1077,7 @@ _ZN10__cxxabiv120__si_class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x02
 _ZN10__cxxabiv120__si_class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02027ec8
 _ZN10__cxxabiv121__vmi_class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x02027ee4
 _ZN10__cxxabiv121__vmi_class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02027ef8
-_ZN10__cxxabiv113func_02027f14EPKcPKSt9type_infoPNS_19__dynamic_cast_infoE kind:function(arm,size=0x230) addr:0x02027f14 local
+_ZN10__cxxabiv121__search_base_classesEPKcPKSt9type_infoPNS_19__dynamic_cast_infoE kind:function(arm,size=0x230) addr:0x02027f14 local
 __dynamic_cast kind:function(arm,size=0xd0) addr:0x02028144
 _ZSt9dthandlerv kind:function(arm,size=0xc) addr:0x02028214 local
 _ZSt9duhandlerv kind:function(arm,size=0xc) addr:0x02028220 local
@@ -6014,7 +6014,7 @@ test_repeats kind:data(any) addr:0x020bb018 local
 @8253 kind:data(any) addr:0x020bb074 local
 @8249 kind:data(any) addr:0x020bb08c local
 @8251 kind:data(any) addr:0x020bb0c8 local
-data_020bb10c kind:data(any) addr:0x020bb10c local
+PMi_WaitBusyFunc kind:data(any) addr:0x020bb10c local
 sDayOfYear kind:data(any) addr:0x020bb110 local
 cardi_rom_header_addr kind:data(any) addr:0x020bb140
 tgid_bak$8413 kind:data(any) addr:0x020bb144 local

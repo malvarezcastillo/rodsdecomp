@@ -11,49 +11,40 @@
 #define ALLOC(func, name, size) func((unsigned long)("ALLOC " name), size)
 #define FREE(func, name, ptr) func((unsigned long)("FREE " name), ptr, 0)
 
-extern CPSCaInfo data_ov062_021cae64;
-extern CPSCaInfo data_ov062_021cad38;
-extern CPSCaInfo data_ov062_021cb018;
-extern CPSCaInfo data_ov062_021cb0f4;
-extern CPSCaInfo data_ov062_021ca5d0;
-extern CPSCaInfo data_ov062_021ca86c;
-extern CPSCaInfo data_ov062_021ca954;
-extern CPSCaInfo data_ov062_021ca71c;
-extern CPSCaInfo data_ov062_021cac20;
-extern CPSCaInfo data_ov062_021cab00;
-extern CPSCaInfo data_ov062_021cb1d0;
-extern CPSCaInfo data_ov062_021caa18;
+extern CPSCaInfo gCaVeriSignClass3G3;
+extern CPSCaInfo gCaVeriSignClass3G2;
+extern CPSCaInfo gCaVeriSignClass3;
+extern CPSCaInfo gCaRsaSecureServer;
+extern CPSCaInfo gCaGlobalSign;
+extern CPSCaInfo gCaGteCyberTrustGlobal;
+extern CPSCaInfo gCaGteCyberTrust;
+extern CPSCaInfo gCaBaltimoreCyberTrust;
+extern CPSCaInfo gCaThawteServer;
+extern CPSCaInfo gCaThawtePremiumServer;
+extern CPSCaInfo gCaGlobalSignR2;
+extern CPSCaInfo gCaNintendo;
 
-static BOOL func_ov062_02167160(DWCHttp *http);
-static void func_ov062_021671d8(DWCHttp *http);
-static u32 func_ov062_02167230(DWCHttp *http);
-static BOOL func_ov062_02167244(DWCHttp *http);
-static void func_ov062_0216732c(void *arg);
-static DWCHttpError func_ov062_021676fc(DWCHttp *http);
-static int func_ov062_02167a2c(int result, CPSSslConnection *con, int level);
-static BOOL func_ov062_02167a38(DWCHttp *http, DWCHttpBuffer *buf, unsigned long length);
-static void func_ov062_02167a90(DWCHttp *http, DWCHttpBuffer *buf);
-static BOOL func_ov062_02167ad0(DWCHttp *http, DWCHttpBuffer *buf, int length);
-static BOOL func_ov062_02167b78(DWCHttp *http, const char *url);
-static BOOL func_ov062_02167ccc(DWCHttp *http, DWCHttpParseResult *result, const char *label, const char *value);
-static void func_ov062_021681ac(DWCHttp *http, DWCHttpLabelValue *entry, int len);
+static BOOL DWCi_Http_SleepUnlessAborted(DWCHttp *http);
+static void DWCi_Http_RegisterSoc(DWCHttp *http);
+static u32 DWCi_Http_ResolveHost(DWCHttp *http);
+static BOOL DWCi_Http_ParseContentLength(DWCHttp *http);
+static void DWCi_Http_ThreadMain(void *arg);
+static DWCHttpError DWCi_Http_CreateRequest(DWCHttp *http);
+static int DWCi_Http_SslAuthCallback(int result, CPSSslConnection *con, int level);
+static BOOL DWCi_Http_AllocBuffer(DWCHttp *http, DWCHttpBuffer *buf, unsigned long length);
+static void DWCi_Http_FreeBuffer(DWCHttp *http, DWCHttpBuffer *buf);
+static BOOL DWCi_Http_GrowBuffer(DWCHttp *http, DWCHttpBuffer *buf, int length);
+static BOOL DWCi_Http_ParseUrl(DWCHttp *http, const char *url);
+static BOOL DWCi_Http_AddResult(DWCHttp *http, DWCHttpParseResult *result, const char *label, const char *value);
+static void DWCi_Http_FreeResults(DWCHttp *http, DWCHttpLabelValue *entry, int len);
 
-static CPSCaInfo *data_ov062_021ca0c4[] = {
-    &data_ov062_021cae64,
-    &data_ov062_021cad38,
-    &data_ov062_021cb018,
-    &data_ov062_021cb0f4,
-    &data_ov062_021ca5d0,
-    &data_ov062_021ca86c,
-    &data_ov062_021ca954,
-    &data_ov062_021ca71c,
-    &data_ov062_021cac20,
-    &data_ov062_021cab00,
-    &data_ov062_021cb1d0,
-    &data_ov062_021caa18,
+static CPSCaInfo *sHttpRootCaList[] = {
+    &gCaVeriSignClass3G3, &gCaVeriSignClass3G2,    &gCaVeriSignClass3, &gCaRsaSecureServer,
+    &gCaGlobalSign,       &gCaGteCyberTrustGlobal, &gCaGteCyberTrust,  &gCaBaltimoreCyberTrust,
+    &gCaThawteServer,     &gCaThawtePremiumServer, &gCaGlobalSignR2,   &gCaNintendo,
 };
 
-static BOOL data_ov062_021cf5e4;
+static BOOL sHttpIgnoreCa;
 
 DWCHttpError DWC_Http_Create(DWCHttp *http, DWCHttpParam *param) {
     DWCAuthAlloc alloc = param->alloc;
@@ -75,17 +66,17 @@ DWCHttpError DWC_Http_Create(DWCHttp *http, DWCHttpParam *param) {
         return DWCHTTP_E_MEMERR;
     }
 
-    if (!func_ov062_02167a38(http, &http->rep, http->param.len_recvbuf)) {
+    if (!DWCi_Http_AllocBuffer(http, &http->rep, http->param.len_recvbuf)) {
         http->error = DWCHTTP_E_MEMERR;
         return DWCHTTP_E_MEMERR;
     }
 
-    if (!func_ov062_02167b78(http, param->url)) {
+    if (!DWCi_Http_ParseUrl(http, param->url)) {
         http->error = DWCHTTP_E_MEMERR;
         return DWCHTTP_E_MEMERR;
     }
 
-    http->error = func_ov062_021676fc(http);
+    http->error = DWCi_Http_CreateRequest(http);
     if (http->error == DWCHTTP_E_NOERR) {
         http->initflag = 0xff;
     }
@@ -119,13 +110,14 @@ void DWC_Http_StartThread(DWCHttp *http, u32 prio) {
     OS_InitMutex(&http->content_len_mutex);
 
     if (http->param.ignoreca == TRUE) {
-        data_ov062_021cf5e4 = TRUE;
+        sHttpIgnoreCa = TRUE;
     } else {
-        data_ov062_021cf5e4 = FALSE;
+        sHttpIgnoreCa = FALSE;
     }
 
     if (http->thread.id == 0 || OS_IsThreadTerminated(&http->thread)) {
-        OS_CreateThread(&http->thread, func_ov062_0216732c, http, http->stack + DWCHTTP_STACKSIZE, DWCHTTP_STACKSIZE, prio);
+        OS_CreateThread(&http->thread, DWCi_Http_ThreadMain, http, http->stack + DWCHTTP_STACKSIZE, DWCHTTP_STACKSIZE,
+                        prio);
         OS_WakeupThreadDirect(&http->thread);
     }
 }
@@ -144,7 +136,7 @@ void DWC_Http_Abort(DWCHttp *http) {
     }
 }
 
-static BOOL func_ov062_02167160(DWCHttp *http) {
+static BOOL DWCi_Http_SleepUnlessAborted(DWCHttp *http) {
     if (http->ssl_enabled == TRUE) {
         OS_GetLowEntropyData(http->lowentropydata);
         CPS_SslAddRandomSeed(http->lowentropydata, sizeof(http->lowentropydata));
@@ -161,7 +153,7 @@ static BOOL func_ov062_02167160(DWCHttp *http) {
     return TRUE;
 }
 
-static void func_ov062_021671d8(DWCHttp *http) {
+static void DWCi_Http_RegisterSoc(DWCHttp *http) {
     MI_CpuClear8(&http->soc, sizeof(CPSSoc));
     http->soc.rcvbuf.size = LOWRECVBUF_LEN;
     http->soc.rcvbuf.data = http->lowrecvbuf;
@@ -170,11 +162,11 @@ static void func_ov062_021671d8(DWCHttp *http) {
     CPS_SocRegister(&http->soc);
 }
 
-static u32 func_ov062_02167230(DWCHttp *http) {
+static u32 DWCi_Http_ResolveHost(DWCHttp *http) {
     return CPS_Resolve(http->hostname);
 }
 
-static BOOL func_ov062_02167244(DWCHttp *http) {
+static BOOL DWCi_Http_ParseContentLength(DWCHttp *http) {
     DWCHttpBuffer *rep = &http->rep;
     char *header = http->rep.buffer;
     char *body;
@@ -211,7 +203,7 @@ static BOOL func_ov062_02167244(DWCHttp *http) {
     return TRUE;
 }
 
-static void func_ov062_0216732c(void *arg) {
+static void DWCi_Http_ThreadMain(void *arg) {
     DWCHttp *http = arg;
     CPSSoc *soc = &http->soc;
     CPSSslConnection *con = &http->con;
@@ -229,9 +221,9 @@ static void func_ov062_0216732c(void *arg) {
         timeout = DEFAULT_TIMEOUT;
     }
 
-    func_ov062_021671d8(http);
+    DWCi_Http_RegisterSoc(http);
 
-    ip = func_ov062_02167230(http);
+    ip = DWCi_Http_ResolveHost(http);
     if (ip == 0) {
         http->error = DWCHTTP_E_DNSERR;
         return;
@@ -242,10 +234,10 @@ static void func_ov062_0216732c(void *arg) {
 
     if (http->ssl_enabled == TRUE) {
         MI_CpuClear8(con, sizeof(CPSSslConnection));
-        con->auth_callback = func_ov062_02167a2c;
+        con->auth_callback = DWCi_Http_SslAuthCallback;
         con->server_name = http->hostname;
         soc->con = con;
-        CPS_SetRootCa(data_ov062_021ca0c4, sizeof(data_ov062_021ca0c4) / sizeof(data_ov062_021ca0c4[0]));
+        CPS_SetRootCa(sHttpRootCaList, sizeof(sHttpRootCaList) / sizeof(sHttpRootCaList[0]));
         CPS_SetSsl(TRUE);
     }
 
@@ -265,7 +257,7 @@ static void func_ov062_0216732c(void *arg) {
     }
     CPS_SocFlush();
 
-    if (!func_ov062_02167160(http)) {
+    if (!DWCi_Http_SleepUnlessAborted(http)) {
         http->error = DWCHTTP_E_ABORT;
         goto error;
     }
@@ -303,7 +295,7 @@ static void func_ov062_0216732c(void *arg) {
                 http->receivedbody_len += size;
                 OS_UnlockMutex(&http->content_len_mutex);
             } else {
-                header = func_ov062_02167244(http);
+                header = DWCi_Http_ParseContentLength(http);
             }
 
             if ((u32)len > size) {
@@ -322,7 +314,7 @@ static void func_ov062_0216732c(void *arg) {
             goto error;
         }
 
-        if (!func_ov062_02167160(http)) {
+        if (!DWCi_Http_SleepUnlessAborted(http)) {
             http->error = DWCHTTP_E_ABORT;
             goto error;
         }
@@ -349,9 +341,9 @@ void DWC_Http_Destroy(DWCHttp *http) {
         return;
     }
 
-    func_ov062_021681ac(http, http->labelvalue, DWCHTTP_MAX_LABELVALUE);
-    func_ov062_02167a90(http, &http->rep);
-    func_ov062_02167a90(http, &http->req);
+    DWCi_Http_FreeResults(http, http->labelvalue, DWCHTTP_MAX_LABELVALUE);
+    DWCi_Http_FreeBuffer(http, &http->rep);
+    DWCi_Http_FreeBuffer(http, &http->req);
 
     if (http->lowrecvbuf != NULL) {
         FREE(free, "http->lowrecvbuf", http->lowrecvbuf);
@@ -366,7 +358,7 @@ void DWC_Http_Destroy(DWCHttp *http) {
     MI_CpuClear8(http, sizeof(DWCHttp));
 }
 
-static DWCHttpError func_ov062_021676fc(DWCHttp *http) {
+static DWCHttpError DWCi_Http_CreateRequest(DWCHttp *http) {
     DWCHttpBuffer *req = &http->req;
     const char *format;
     int len;
@@ -380,7 +372,7 @@ static DWCHttpError func_ov062_021676fc(DWCHttp *http) {
     len = strlen(http->hostname);
     len += strlen(format) - 4 + strlen(http->filepath);
 
-    if (func_ov062_02167a38(http, &http->req, len + 0x400) != TRUE) {
+    if (DWCi_Http_AllocBuffer(http, &http->req, len + 0x400) != TRUE) {
         return DWCHTTP_E_MEMERR;
     }
 
@@ -400,7 +392,7 @@ DWCHttpError DWC_Http_Add_HeaderItem(DWCHttp *http, char *label, char *data) {
     space = req->buffer_tail - req->write_index;
 
     if (len + 1 > space) {
-        if (!func_ov062_02167ad0(http, req, len - space + 1)) {
+        if (!DWCi_Http_GrowBuffer(http, req, len - space + 1)) {
             return DWCHTTP_E_MEMERR;
         }
     }
@@ -433,7 +425,7 @@ DWCHttpError DWC_Http_Add_PostBase64Item(DWCHttp *http, const char *label, const
     space = req->buffer_tail - req->write_index;
 
     if (len > space) {
-        if (!func_ov062_02167ad0(http, req, len - space + 1)) {
+        if (!DWCi_Http_GrowBuffer(http, req, len - space + 1)) {
             return DWCHTTP_E_MEMERR;
         }
         space = req->buffer_tail - req->write_index;
@@ -461,7 +453,7 @@ DWCHttpError DWC_Http_Add_Body(DWCHttp *http, const char *data) {
     space = req->buffer_tail - req->write_index;
 
     if (len > space) {
-        if (!func_ov062_02167ad0(http, req, len - space + 1)) {
+        if (!DWCi_Http_GrowBuffer(http, req, len - space + 1)) {
             return DWCHTTP_E_MEMERR;
         }
         space = req->buffer_tail - req->write_index;
@@ -476,7 +468,7 @@ DWCHttpError DWC_Http_Add_Body(DWCHttp *http, const char *data) {
     return DWCHTTP_E_NOERR;
 }
 
-static int func_ov062_02167a2c(int result, CPSSslConnection *con, int level) {
+static int DWCi_Http_SslAuthCallback(int result, CPSSslConnection *con, int level) {
 #pragma unused(con, level)
     if (result & 0x8000) {
         result &= ~0x8000;
@@ -485,7 +477,7 @@ static int func_ov062_02167a2c(int result, CPSSslConnection *con, int level) {
     return result;
 }
 
-static BOOL func_ov062_02167a38(DWCHttp *http, DWCHttpBuffer *buf, unsigned long length) {
+static BOOL DWCi_Http_AllocBuffer(DWCHttp *http, DWCHttpBuffer *buf, unsigned long length) {
     DWCAuthAlloc alloc = http->param.alloc;
 
     if (length == 0) {
@@ -504,7 +496,7 @@ static BOOL func_ov062_02167a38(DWCHttp *http, DWCHttpBuffer *buf, unsigned long
     return TRUE;
 }
 
-static void func_ov062_02167a90(DWCHttp *http, DWCHttpBuffer *buf) {
+static void DWCi_Http_FreeBuffer(DWCHttp *http, DWCHttpBuffer *buf) {
     DWCAuthFree free = http->param.free;
 
     if (buf->buffer != NULL) {
@@ -514,7 +506,7 @@ static void func_ov062_02167a90(DWCHttp *http, DWCHttpBuffer *buf) {
     MI_CpuClear8(buf, sizeof(DWCHttpBuffer));
 }
 
-static BOOL func_ov062_02167ad0(DWCHttp *http, DWCHttpBuffer *buf, int length) {
+static BOOL DWCi_Http_GrowBuffer(DWCHttp *http, DWCHttpBuffer *buf, int length) {
     DWCAuthAlloc alloc = http->param.alloc;
     DWCAuthFree free = http->param.free;
     char *newptr;
@@ -542,7 +534,7 @@ static BOOL func_ov062_02167ad0(DWCHttp *http, DWCHttpBuffer *buf, int length) {
     return TRUE;
 }
 
-static BOOL func_ov062_02167b78(DWCHttp *http, const char *url) {
+static BOOL DWCi_Http_ParseUrl(DWCHttp *http, const char *url) {
     char *port = NULL;
     char *str;
 
@@ -590,7 +582,7 @@ static BOOL func_ov062_02167b78(DWCHttp *http, const char *url) {
     return TRUE;
 }
 
-static BOOL func_ov062_02167ccc(DWCHttp *http, DWCHttpParseResult *result, const char *label, const char *value) {
+static BOOL DWCi_Http_AddResult(DWCHttp *http, DWCHttpParseResult *result, const char *label, const char *value) {
     DWCAuthAlloc alloc = http->param.alloc;
     DWCAuthFree free = http->param.free;
 
@@ -657,7 +649,7 @@ BOOL DWC_Http_ParseResult(DWCHttp *http, BOOL noparsebody) {
 
     status_char = status[4];
     status[4] = '\0';
-    if (func_ov062_02167ccc(http, &result, "httpresult", status + 1) != TRUE) {
+    if (DWCi_Http_AddResult(http, &result, "httpresult", status + 1) != TRUE) {
         status[4] = status_char;
         return FALSE;
     }
@@ -690,7 +682,7 @@ BOOL DWC_Http_ParseResult(DWCHttp *http, BOOL noparsebody) {
         end_char = *line_end;
         *line_end = '\0';
 
-        if (func_ov062_02167ccc(http, &result, label, str) != TRUE) {
+        if (DWCi_Http_AddResult(http, &result, label, str) != TRUE) {
             *colon = sep_char;
             *line_end = end_char;
             return FALSE;
@@ -720,7 +712,7 @@ BOOL DWC_Http_ParseResult(DWCHttp *http, BOOL noparsebody) {
             *str = '\0';
         }
 
-        if (func_ov062_02167ccc(http, &result, label, value) != TRUE) {
+        if (DWCi_Http_AddResult(http, &result, label, value) != TRUE) {
             *equal = sep_char;
             if (str != NULL) {
                 *str = end_char;
@@ -785,7 +777,7 @@ BOOL DWC_Http_GetRawResult(DWCHttp *http, char *label, char *buffer, int buffer_
     return TRUE;
 }
 
-static void func_ov062_021681ac(DWCHttp *http, DWCHttpLabelValue *entry, int len) {
+static void DWCi_Http_FreeResults(DWCHttp *http, DWCHttpLabelValue *entry, int len) {
     DWCAuthFree free = http->param.free;
     int i;
 

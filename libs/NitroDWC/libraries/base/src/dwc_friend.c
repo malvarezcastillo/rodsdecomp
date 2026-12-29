@@ -46,8 +46,8 @@ static void DWCi_PersDataSaveCallback(int localid, int profileid, persisttype_t 
 static void DWCi_AddPersCallbackLevel(void);
 static void DWCi_SubPersCallbackLevel(void);
 static u32 DWCi_GetPersCallbackLevel(void);
-static void func_ov062_0216e57c(GPConnection *connection, GPGetReverseBuddiesListResponseArg *arg, void *param);
-
+static void DWCi_GPGetReverseBuddiesCallback(GPConnection *connection, GPGetReverseBuddiesListResponseArg *arg,
+                                             void *param);
 
 u8 DWC_GetFriendStatus(const DWCFriendData *friendData, char *statusString) {
     return DWC_GetFriendStatusSC(friendData, NULL, NULL, statusString);
@@ -417,7 +417,7 @@ void DWCi_FriendInit(DWCFriendControl *friendcnt, GPConnection *pGpObj, const u1
     stpFriendCnt->reverseBuddyList = NULL;
 
     for (i = 0; i < friendListLen; i++) {
-        func_ov062_021650dc(&stpFriendCnt->friendList[i], FALSE);
+        DWCi_Acc_SetBuddyRequestSent(&stpFriendCnt->friendList[i], FALSE);
     }
 }
 
@@ -509,7 +509,8 @@ void DWCi_FriendProcess(void) {
                 }
             }
 
-            gpResult = gpGetReversBuddiesList(stpFriendCnt->pGpObj, stpFriendCnt->reverseBuddyList, numProfile, GP_NON_BLOCKING, (GPCallback)func_ov062_0216e57c, NULL);
+            gpResult = gpGetReversBuddiesList(stpFriendCnt->pGpObj, stpFriendCnt->reverseBuddyList, numProfile,
+                                              GP_NON_BLOCKING, (GPCallback)DWCi_GPGetReverseBuddiesCallback, NULL);
 
             if (DWCi_HandleGPError(gpResult)) {
                 return;
@@ -812,12 +813,12 @@ static void DWCi_UpdateFriendReq(DWCFriendData friendList[], int friendListLen) 
 
             for (j = 0; j < friendListLen; j++) {
                 if (DWCi_GetProfileIDFromList(j) == status.profile) {
-                    if (!func_ov062_02164f78(&friendList[j])) {
+                    if (!DWCi_Acc_IsBuddy(&friendList[j])) {
                         DWC_SetGsProfileId(&friendList[j], status.profile);
                         DWCi_SetBuddyFriendData(&friendList[j]);
 
                         if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[j])) {
-                            func_ov062_021650ac(&stpFriendCnt->friendList[j], TRUE);
+                            DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[j], TRUE);
                         }
 
                         stpFriendCnt->friendListChanged = 1;
@@ -841,7 +842,7 @@ static void DWCi_UpdateFriendReq(DWCFriendData friendList[], int friendListLen) 
     }
 
     for ( ; stpFriendCnt->buddyUpdateIdx < friendListLen; stpFriendCnt->buddyUpdateIdx++) {
-        if (func_ov062_02164fcc(&friendList[stpFriendCnt->buddyUpdateIdx])) {
+        if (DWCi_Acc_IsBuddyRequestSent(&friendList[stpFriendCnt->buddyUpdateIdx])) {
             continue;
         }
 
@@ -857,7 +858,7 @@ static void DWCi_UpdateFriendReq(DWCFriendData friendList[], int friendListLen) 
 
             if (i == -1) {
                 (void)DWCi_GPSendBuddyRequest(profileID);
-                func_ov062_021650dc(&friendList[stpFriendCnt->buddyUpdateIdx], TRUE);
+                DWCi_Acc_SetBuddyRequestSent(&friendList[stpFriendCnt->buddyUpdateIdx], TRUE);
 
 #ifndef SDK_FINALROM
                 if (DWC_IsBuddyFriendData(&friendList[stpFriendCnt->buddyUpdateIdx])) {
@@ -908,10 +909,9 @@ static BOOL DWCi_RefreshFriendListForth(DWCFriendData friendList[], int index, i
         if (pid_i && (pid_i == profileID)) {
             DWC_Printf(DWC_REPORTFLAG_UPDATE_SV, "Found same friend in the list [%d] & [%d], %d\n", i, index, DWC_GetFriendDataType(&friendList[i]));
 
-            if (func_ov062_02164f78(&friendList[index]) && !func_ov062_02164f78(&friendList[i])) {
+            if (DWCi_Acc_IsBuddy(&friendList[index]) && !DWCi_Acc_IsBuddy(&friendList[i])) {
                 DWCi_DeleteFriendFromList(friendList, i, index);
-            }
-            else {
+            } else {
                 DWCi_DeleteFriendFromList(friendList, index, i);
             }
 
@@ -945,11 +945,11 @@ static int DWCi_RefreshFriendListAll(DWCFriendData friendList[], int friendListL
                     DWC_SetGsProfileId(&friendList[i], pid_i);
                 }
 
-                if (func_ov062_02164f78(&friendList[j])) {
+                if (DWCi_Acc_IsBuddy(&friendList[j])) {
                     DWCi_SetBuddyFriendData(&friendList[i]);
 
                     if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                        func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                        DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
                     }
                 }
 
@@ -1119,15 +1119,15 @@ static void DWCi_GPProfileSearchCallback(GPConnection *connection, GPProfileSear
 
                 if (idx == -1) {
                     (void)DWCi_GPSendBuddyRequest(arg->matches[match_index].profile);
-                    func_ov062_021650dc(&stpFriendCnt->friendList[friendIdx], TRUE);
+                    DWCi_Acc_SetBuddyRequestSent(&stpFriendCnt->friendList[friendIdx], TRUE);
                 }
                 else {
                     DWC_SetGsProfileId(&stpFriendCnt->friendList[friendIdx], arg->matches->profile);
                     DWCi_SetBuddyFriendData(&stpFriendCnt->friendList[friendIdx]);
-                    func_ov062_0216507c(&stpFriendCnt->friendList[friendIdx], TRUE);
+                    DWCi_Acc_SetReverseBuddy(&stpFriendCnt->friendList[friendIdx], TRUE);
 
                     if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[friendIdx])) {
-                        func_ov062_021650ac(&stpFriendCnt->friendList[friendIdx], TRUE);
+                        DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[friendIdx], TRUE);
                     }
 
                     DWCi_CallBuddyFriendCallback(friendIdx);
@@ -1185,10 +1185,10 @@ static void DWCi_GPGetInfoCallback_RecvBuddyRequest(GPConnection *connection, GP
             if (strcmp(userName, arg->lastname) == 0) {
                 gpResult = gpAuthBuddyRequest(connection, arg->profile);
                 DWC_SetGsProfileId(&stpFriendCnt->friendList[i], arg->profile);
-                func_ov062_0216507c(&stpFriendCnt->friendList[i], TRUE);
+                DWCi_Acc_SetReverseBuddy(&stpFriendCnt->friendList[i], TRUE);
 
                 if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                    func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                    DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
                 }
 
                 confirm = TRUE;
@@ -1201,10 +1201,10 @@ static void DWCi_GPGetInfoCallback_RecvBuddyRequest(GPConnection *connection, GP
 
             if ((DWC_GetGsProfileId(DWCi_GetUserData(), &stpFriendCnt->friendList[i]) == arg->profile) && (memcmp(gamecode_str, arg->lastname + DWC_ACC_USERNAME_GSBRCD_OFFSET, 4) == 0)) {
                 gpResult = gpAuthBuddyRequest(connection, arg->profile);
-                func_ov062_0216507c(&stpFriendCnt->friendList[i], TRUE);
+                DWCi_Acc_SetReverseBuddy(&stpFriendCnt->friendList[i], TRUE);
 
                 if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                    func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                    DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
                 }
 
                 confirm = TRUE;
@@ -1248,7 +1248,7 @@ static void DWCi_GPGetInfoCallback_RecvAuthMessage(GPConnection *connection, GPG
                 DWCi_SetBuddyFriendData(&stpFriendCnt->friendList[i]);
 
                 if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                    func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                    DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
                 }
 
                 listChanged = TRUE;
@@ -1259,16 +1259,15 @@ static void DWCi_GPGetInfoCallback_RecvAuthMessage(GPConnection *connection, GPG
         }
         else if ((DWC_GetFriendDataType(&stpFriendCnt->friendList[i]) == DWC_FRIENDDATA_GS_PROFILE_ID) || (DWC_GetFriendDataType(&stpFriendCnt->friendList[i]) == DWC_FRIENDDATA_FRIEND_KEY)) {
             if (DWC_GetGsProfileId(DWCi_GetUserData(), &stpFriendCnt->friendList[i]) == arg->profile) {
-                if (func_ov062_02164f78(&stpFriendCnt->friendList[i]) == TRUE) {
+                if (DWCi_Acc_IsBuddy(&stpFriendCnt->friendList[i]) == TRUE) {
                     DWC_Printf(DWC_REPORTFLAG_UPDATE_SV, "This profile is already my friend[%d].\n", i);
                     alreadyBuddy = TRUE;
-                }
-                else {
+                } else {
                     DWC_SetGsProfileId(&stpFriendCnt->friendList[i], arg->profile);
                     DWCi_SetBuddyFriendData(&stpFriendCnt->friendList[i]);
 
                     if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                        func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                        DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
                     }
 
                     listChanged = TRUE;
@@ -1282,10 +1281,10 @@ static void DWCi_GPGetInfoCallback_RecvAuthMessage(GPConnection *connection, GPG
         index = DWCi_RefreshFriendListAll(stpFriendCnt->friendList, stpFriendCnt->friendListLen, arg->profile);
 
         if (!alreadyBuddy) {
-            func_ov062_0216507c(&stpFriendCnt->friendList[index], TRUE);
+            DWCi_Acc_SetReverseBuddy(&stpFriendCnt->friendList[index], TRUE);
 
             if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[index])) {
-                func_ov062_021650ac(&stpFriendCnt->friendList[index], TRUE);
+                DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[index], TRUE);
             }
 
             DWCi_CallBuddyFriendCallback(index);
@@ -1485,15 +1484,16 @@ static u32 DWCi_GetPersCallbackLevel(void) {
     return stpFriendCnt->persCallbackLevel;
 }
 
-void func_ov062_0216e554(void) {
+void DWCi_BeginCloseStatsConnection(void) {
     s_bClosingStatsConnection = TRUE;
 }
 
-void func_ov062_0216e568(void) {
+void DWCi_EndCloseStatsConnection(void) {
     s_bClosingStatsConnection = FALSE;
 }
 
-static void func_ov062_0216e57c(GPConnection *connection, GPGetReverseBuddiesListResponseArg *arg, void *param) {
+static void DWCi_GPGetReverseBuddiesCallback(GPConnection *connection, GPGetReverseBuddiesListResponseArg *arg,
+                                             void *param) {
 #pragma unused(connection)
 #pragma unused(param)
     int i, j;
@@ -1512,25 +1512,25 @@ static void func_ov062_0216e57c(GPConnection *connection, GPGetReverseBuddiesLis
         if (DWC_GetFriendDataType(&stpFriendCnt->friendList[i]) == DWC_FRIENDDATA_GS_PROFILE_ID) {
             for (j = 0; j < arg->numOfUniqueMatchs; j++) {
                 if (arg->matches[j].profile == DWC_GetGsProfileId(DWCi_GetUserData(), &stpFriendCnt->friendList[i])) {
-                    if (!func_ov062_02164fb0(&stpFriendCnt->friendList[i])) {
+                    if (!DWCi_Acc_IsReverseBuddy(&stpFriendCnt->friendList[i])) {
                         stpFriendCnt->friendListChanged = 1;
-                        func_ov062_0216507c(&stpFriendCnt->friendList[i], TRUE);
+                        DWCi_Acc_SetReverseBuddy(&stpFriendCnt->friendList[i], TRUE);
 
                         if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                            func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                            DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
                         }
                     }
                     break;
                 }
             }
 
-            if ((j == arg->numOfUniqueMatchs) && (func_ov062_02164fb0(&stpFriendCnt->friendList[i]) == TRUE)) {
+            if ((j == arg->numOfUniqueMatchs) && (DWCi_Acc_IsReverseBuddy(&stpFriendCnt->friendList[i]) == TRUE)) {
                 stpFriendCnt->friendListChanged = 1;
-                func_ov062_0216507c(&stpFriendCnt->friendList[i], FALSE);
+                DWCi_Acc_SetReverseBuddy(&stpFriendCnt->friendList[i], FALSE);
             }
 
             if (DWC_IsBuddyFriendData(&stpFriendCnt->friendList[i])) {
-                func_ov062_021650ac(&stpFriendCnt->friendList[i], TRUE);
+                DWCi_Acc_SetMutualBuddy(&stpFriendCnt->friendList[i], TRUE);
             }
         }
     }

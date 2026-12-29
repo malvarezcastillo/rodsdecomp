@@ -2,8 +2,8 @@
 #include <nitroWiFi.h>
 #include <ac/dwc_ac_private.h>
 
-void func_ov062_02162250(WCMNotice *notice) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+void DWCi_AC_WcmCallback(WCMNotice *notice) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     if (notice->notify == WCM_NOTIFY_CONNECT) {
         if (notice->result == WCM_RESULT_SUCCESS) {
@@ -24,6 +24,6 @@ void func_ov062_02162250(WCMNotice *notice) {
                 break;
         }
     } else if (notice->notify == WCM_NOTIFY_FOUND_AP) {
-        func_ov062_02161cd4(notice->parameter[0].p);
+        DWCi_AC_HandleBeacon(notice->parameter[0].p);
     }
 }

@@ -22,10 +22,6 @@ static u8 modulus[] = {
     0x85, 0xe7, 0xd3, 0x7c, 0xf6, 0x21, 0x68, 0xef, 0xea, 0xf2, 0x52, 0x9f, 0x7f, 0x93, 0x90, 0xcf,
 };
 
-CPSCaInfo data_ov062_021ca5d0 = {
-    "BE, GlobalSign nv-sa, Root CA, GlobalSign Root CA",
-    sizeof(modulus),
-    modulus,
-    sizeof(exponent),
-    exponent,
+CPSCaInfo gCaGlobalSign = {
+    "BE, GlobalSign nv-sa, Root CA, GlobalSign Root CA", sizeof(modulus), modulus, sizeof(exponent), exponent,
 };

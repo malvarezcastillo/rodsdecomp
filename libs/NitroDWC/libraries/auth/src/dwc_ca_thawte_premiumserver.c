@@ -14,8 +14,9 @@ static u8 modulus[] = {
     0x83, 0x11, 0xb8, 0x73, 0x3f, 0xaa, 0x07, 0x8d, 0xf4, 0x42, 0x4d, 0xe7, 0x40, 0x9d, 0x1c, 0x37,
 };
 
-CPSCaInfo data_ov062_021cab00 = {
-    "ZA, Western Cape, Cape Town, Thawte Consulting cc, Certification Services Division, Thawte Premium Server CA, premium-server@thawte.com",
+CPSCaInfo gCaThawtePremiumServer = {
+    "ZA, Western Cape, Cape Town, Thawte Consulting cc, Certification Services Division, Thawte Premium Server CA, "
+    "premium-server@thawte.com",
     sizeof(modulus),
     modulus,
     sizeof(exponent),

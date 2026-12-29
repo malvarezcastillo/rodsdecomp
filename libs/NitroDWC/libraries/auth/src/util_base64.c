@@ -1,8 +1,6 @@
 #include <auth/util_base64.h>
 
-
-static const char *data_ov062_021ca584 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
-
+static const char *sBase64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.-";
 
 int DWC_Auth_Base64Encode(const char *src, const unsigned long srclen, char *dst, const unsigned long dstlen) {
     unsigned long len;
@@ -38,26 +36,26 @@ int DWC_Auth_Base64Encode(const char *src, const unsigned long srclen, char *dst
         MI_CpuClear8(buf, sizeof(buf));
         MI_CpuCopy8(src, buf, (u32)rest);
 
-        out[0] = data_ov062_021ca584[buf[0] >> 2];
+        out[0] = sBase64Chars[buf[0] >> 2];
         if (num < 2) {
             out[1] = '*';
         }
         else {
-            out[1] = data_ov062_021ca584[((buf[0] << 4) & 0x3f) | (buf[1] >> 4)];
+            out[1] = sBase64Chars[((buf[0] << 4) & 0x3f) | (buf[1] >> 4)];
         }
 
         if (num < 3) {
             out[2] = '*';
         }
         else {
-            out[2] = data_ov062_021ca584[((buf[1] << 2) & 0x3f) | (buf[2] >> 6)];
+            out[2] = sBase64Chars[((buf[1] << 2) & 0x3f) | (buf[2] >> 6)];
         }
 
         if (num < 4) {
             out[3] = '*';
         }
         else {
-            out[3] = data_ov062_021ca584[buf[2] & 0x3f];
+            out[3] = sBase64Chars[buf[2] & 0x3f];
         }
 
 

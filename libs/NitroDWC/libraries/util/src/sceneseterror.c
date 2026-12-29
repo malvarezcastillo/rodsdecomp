@@ -9,27 +9,27 @@ static const struct {
 static const UtilPoint sPositions[] = {{98, 34}, {98, 34}, {61, 34}, {101, 34}, {108, 34}, {52, 34}, {78, 34}};
 static int sError;
 
-static void func_ov062_0218adcc(void);
-static void func_ov062_0218ae4c(void);
-static void func_ov062_0218b1c0(void);
-static void func_ov062_0218b1f4(void);
-static void func_ov062_0218b230(void);
-static void func_ov062_0218b258(void);
-static void func_ov062_0218b26c(void);
-static void func_ov062_0218b28c(void);
-static void func_ov062_0218b290(void);
-static void func_ov062_0218b2b8(void);
-static void func_ov062_0218b2d8(void);
-static void func_ov062_0218b328(void);
+static void UtilSceneSetError_LoadGraphics(void);
+static void UtilSceneSetError_DrawError(void);
+static void UtilSceneSetError_FadeIn(void);
+static void UtilSceneSetError_WaitFadeIn(void);
+static void UtilSceneSetError_WaitButtonOpen(void);
+static void UtilSceneSetError_Update(void);
+static void UtilSceneSetError_UpdateInput(void);
+static void UtilSceneSetError_UpdateAfterInput(void);
+static void UtilSceneSetError_HandleSelection(void);
+static void UtilSceneSetError_StartCloseDelay(void);
+static void UtilSceneSetError_FadeOut(void);
+static void UtilSceneSetError_WaitFadeOut(void);
 
-void func_ov062_0218adb0(void) {
-    func_ov062_0218adcc();
-    func_ov062_0218ae4c();
-    func_ov062_02183e88(func_ov062_0218b1c0);
+void UtilSceneSetError_Start(void) {
+    UtilSceneSetError_LoadGraphics();
+    UtilSceneSetError_DrawError();
+    UtilMain_SetScene(UtilSceneSetError_FadeIn);
 }
 
-static void func_ov062_0218adcc(void) {
-    func_ov062_0217fec0("char/jb4Error.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneSetError_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/jb4Error.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -37,7 +37,7 @@ static void func_ov062_0218adcc(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_0218ae4c(void) {
+static void UtilSceneSetError_DrawError(void) {
     const u16 *text;
     UtilCanvas *canvas;
     int message;
@@ -46,7 +46,7 @@ static void func_ov062_0218ae4c(void) {
     int mode;
     u8 ascii[8];
 
-    func_ov062_02183ee8(NULL, &mode);
+    UtilMain_GetSceneArgs(NULL, &mode);
     if (sError >= -20099) {
         message = 0;
     } else if (sError >= -20100) {
@@ -119,110 +119,110 @@ static void func_ov062_0218ae4c(void) {
         message = 0;
     }
 
-    canvas = func_ov062_02198f28(0, sFonts[func_ov062_02183f10()]);
-    text = func_ov062_0218407c(gUtilMessages, message);
+    canvas = UtilFont_CreateBgCanvas(0, sFonts[UtilMain_GetLanguage()]);
+    text = UtilMessage_GetText(gUtilMessages, message);
     OS_SNPrintf((char *)ascii, sizeof(ascii), "%d", -sError);
-    func_ov062_0219a728(number, ascii, 8);
-    y = sPositions[func_ov062_02183f10()].y;
-    x = sPositions[func_ov062_02183f10()].x;
-    func_ov062_0219929c(canvas, x, y, 2, 10, number, 0);
+    UtilStr_CopyToUtf16(number, ascii, 8);
+    y = sPositions[UtilMain_GetLanguage()].y;
+    x = sPositions[UtilMain_GetLanguage()].x;
+    UtilFont_DrawTextFixedWidth(canvas, x, y, 2, 10, number, 0);
     if (message) {
-        func_ov062_02199348(canvas, sBox.x, sBox.y, sBox.width, sBox.height, 2, func_ov062_021800b8(), text);
+        UtilFont_DrawTextRect(canvas, sBox.x, sBox.y, sBox.width, sBox.height, 2, UtilCommon_GetTextAlignment(), text);
     }
-    func_ov062_021994b4(canvas);
+    UtilFont_SetCanvasDirty(canvas);
 }
 
-static void func_ov062_0218b1c0(void) {
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183e88(func_ov062_0218b1f4);
+static void UtilSceneSetError_FadeIn(void) {
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_SetScene(UtilSceneSetError_WaitFadeIn);
 }
 
-static void func_ov062_0218b1f4(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetError_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_0217ff50(4);
-    func_ov062_02183e88(func_ov062_0218b230);
+    UtilCommon_OpenButton(4);
+    UtilMain_SetScene(UtilSceneSetError_WaitButtonOpen);
 }
 
-static void func_ov062_0218b230(void) {
-    if (func_ov062_0217f7f4() == -2) {
+static void UtilSceneSetError_WaitButtonOpen(void) {
+    if (UtilButton_GetSelection() == -2) {
         return;
     }
-    func_ov062_0217f868();
-    func_ov062_02183e88(func_ov062_0218b258);
+    UtilButton_Enable();
+    UtilMain_SetScene(UtilSceneSetError_Update);
 }
 
-static void func_ov062_0218b258(void) {
-    func_ov062_0218b26c();
-    func_ov062_0218b28c();
-    func_ov062_0218b290();
+static void UtilSceneSetError_Update(void) {
+    UtilSceneSetError_UpdateInput();
+    UtilSceneSetError_UpdateAfterInput();
+    UtilSceneSetError_HandleSelection();
 }
 
-static void func_ov062_0218b26c(void) {
-    if (func_ov062_02199d1c(PAD_BUTTON_A)) {
-        func_ov062_0217f808(0);
+static void UtilSceneSetError_UpdateInput(void) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_A)) {
+        UtilButton_SelectIfNone(0);
     }
 }
 
-static void func_ov062_0218b28c(void) {}
+static void UtilSceneSetError_UpdateAfterInput(void) {}
 
-static void func_ov062_0218b290(void) {
-    if (func_ov062_0217f7f4() != 0) {
+static void UtilSceneSetError_HandleSelection(void) {
+    if (UtilButton_GetSelection() != 0) {
         return;
     }
-    func_ov062_02193240(6);
-    func_ov062_02183e88(func_ov062_0218b2b8);
+    UtilSound_Play(6);
+    UtilMain_SetScene(UtilSceneSetError_StartCloseDelay);
 }
 
-static void func_ov062_0218b2b8(void) {
-    func_ov062_0217f880();
-    func_ov062_02198c40(8);
-    func_ov062_02183e88(func_ov062_0218b2d8);
+static void UtilSceneSetError_StartCloseDelay(void) {
+    UtilButton_Disable();
+    UtilEffect_StartWait(8);
+    UtilMain_SetScene(UtilSceneSetError_FadeOut);
 }
 
-static void func_ov062_0218b2d8(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetError_FadeOut(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    func_ov062_0217f7c4();
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_0218b328);
+    UtilButton_Close();
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 1, GX_PLANEMASK_BG0, 8);
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneSetError_WaitFadeOut);
 }
 
-static void func_ov062_0218b328(void) {
+static void UtilSceneSetError_WaitFadeOut(void) {
     int mode;
 
-    if (func_ov062_02198a1c(1)) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    if (!func_ov062_0217f83c()) {
+    if (!UtilButton_IsNotClosing()) {
         return;
     }
-    func_ov062_0219918c(0);
-    func_ov062_0217fe28();
-    func_ov062_02199584(1, GX_PLANEMASK_BG0);
-    func_ov062_02199584(0, UTIL_SCENE_PLANES);
-    func_ov062_02183ee8(NULL, &mode);
+    UtilFont_DeleteBgCanvasOfScreen(0);
+    UtilComment_Hide();
+    UtilGraphics_HidePlanes(1, GX_PLANEMASK_BG0);
+    UtilGraphics_HidePlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_GetSceneArgs(NULL, &mode);
     if (mode != 0) {
-        func_ov062_02183e98(2, 1);
-        func_ov062_02183e88(func_ov062_0218eed0);
+        UtilMain_SetStepButtonModes(2, 1);
+        UtilMain_SetScene(UtilSceneSetSelectAp_Start);
     } else {
-        func_ov062_02183e98(2, 0);
-        func_ov062_02183ed4(0, 0);
-        func_ov062_0218d8b8(FALSE);
-        func_ov062_02183e88(func_ov062_0218b3ec);
+        UtilMain_SetStepButtonModes(2, 0);
+        UtilMain_SetSceneArgs(0, 0);
+        UtilSceneSetList_SetManual(FALSE);
+        UtilMain_SetScene(UtilSceneSetList_Start);
     }
 }
 
-void func_ov062_0218b3dc(int error) {
+void UtilSceneSetError_SetError(int error) {
     sError = error;
 }

@@ -14,36 +14,36 @@ typedef struct CellWork {
     CellScreen screens[UTIL_SCREEN_MAX];
 } CellWork; // size: 0x450
 
-static CellWork *data_ov062_021d2654;
+static CellWork *sCellWork;
 
-void func_ov062_02198164(void) {
+void UtilCell_Init(void) {
     int i;
 
-    data_ov062_021d2654 = func_ov062_02199914(sizeof(CellWork), 4);
+    sCellWork = UtilHeap_AllocClear(sizeof(CellWork), 4);
     for (i = 0; i < UTIL_SCREEN_MAX; i++) {
-        data_ov062_021d2654->screens[i].freeCells =
-            func_ov062_021988b4(CELL_MAX, data_ov062_021d2654->screens[i].cells, sizeof(UtilCell));
-        data_ov062_021d2654->screens[i].list = func_ov062_0219a220();
-        data_ov062_021d2654->screens[i].first.oam = func_ov062_0219a46c(i, 64);
-        data_ov062_021d2654->screens[i].last.oam = func_ov062_0219a46c(i, 127) + 1;
-        func_ov062_0219a2e0(data_ov062_021d2654->screens[i].list, &data_ov062_021d2654->screens[i].first);
-        func_ov062_0219a2d0(data_ov062_021d2654->screens[i].list, &data_ov062_021d2654->screens[i].last);
+        sCellWork->screens[i].freeCells =
+            UtilDeque_CreateFromArray(CELL_MAX, sCellWork->screens[i].cells, sizeof(UtilCell));
+        sCellWork->screens[i].list = UtilList_Create();
+        sCellWork->screens[i].first.oam = UtilObj_GetOam(i, 64);
+        sCellWork->screens[i].last.oam = UtilObj_GetOam(i, 127) + 1;
+        UtilList_AddFirst(sCellWork->screens[i].list, &sCellWork->screens[i].first);
+        UtilList_AddLast(sCellWork->screens[i].list, &sCellWork->screens[i].last);
     }
 }
 
-void func_ov062_02198238(void) {
+void UtilCell_Destroy(void) {
     int i;
 
     for (i = 0; i < UTIL_SCREEN_MAX; i++) {
-        func_ov062_0219a24c(data_ov062_021d2654->screens[i].list);
-        func_ov062_021988f4(data_ov062_021d2654->screens[i].freeCells);
+        UtilList_Delete(sCellWork->screens[i].list);
+        UtilDeque_Delete(sCellWork->screens[i].freeCells);
     }
-    func_ov062_02199938(&data_ov062_021d2654);
+    UtilHeap_FreeAndClear(&sCellWork);
 }
 
 // Allocates sprites, from the start or from the end of the free part of the OAM
-UtilCell *func_ov062_0219828c(int screen, int count, BOOL front) {
-    UtilCell *cell = func_ov062_02198968(data_ov062_021d2654->screens[screen].freeCells);
+UtilCell *UtilCell_Create(int screen, int count, BOOL front) {
+    UtilCell *cell = UtilDeque_Pop(sCellWork->screens[screen].freeCells);
     UtilCell *block;
     UtilCell *next;
     UtilCell *prev;
@@ -52,31 +52,31 @@ UtilCell *func_ov062_0219828c(int screen, int count, BOOL front) {
 
     enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
     if (front) {
-        for (block = &data_ov062_021d2654->screens[screen].first; block != &data_ov062_021d2654->screens[screen].last;
+        for (block = &sCellWork->screens[screen].first; block != &sCellWork->screens[screen].last;
              block = (UtilCell *)block->node.next) {
             next = (UtilCell *)block->node.next;
             oam = block->oam + block->count;
             if (oam + count <= next->oam) {
                 cell->oam = oam;
-                func_ov062_0219a2a0(next, cell);
+                UtilList_InsertBefore(next, cell);
                 break;
             }
         }
-        if (block == &data_ov062_021d2654->screens[screen].last) {
+        if (block == &sCellWork->screens[screen].last) {
             OS_Terminate();
         }
     } else {
-        for (block = &data_ov062_021d2654->screens[screen].last; block != &data_ov062_021d2654->screens[screen].first;
+        for (block = &sCellWork->screens[screen].last; block != &sCellWork->screens[screen].first;
              block = (UtilCell *)block->node.prev) {
             prev = (UtilCell *)block->node.prev;
             oam = block->oam - count;
             if (oam >= prev->oam + prev->count) {
                 cell->oam = oam;
-                func_ov062_0219a2a0(block, cell);
+                UtilList_InsertBefore(block, cell);
                 break;
             }
         }
-        if (block == &data_ov062_021d2654->screens[screen].first) {
+        if (block == &sCellWork->screens[screen].first) {
             OS_Terminate();
         }
     }
@@ -85,7 +85,7 @@ UtilCell *func_ov062_0219828c(int screen, int count, BOOL front) {
     return cell;
 }
 
-void func_ov062_021983e8(UtilCell *cell) {
+void UtilCell_Delete(UtilCell *cell) {
     int screen = 0;
     GXOamAttr *oam = cell->oam;
     int i;
@@ -94,24 +94,24 @@ void func_ov062_021983e8(UtilCell *cell) {
         G2_SetOBJEffect(oam, GX_OAM_EFFECT_NODISPLAY, 0);
         oam++;
     }
-    func_ov062_0219a268(cell);
-    if (cell >= data_ov062_021d2654->screens[1].cells) {
+    UtilList_Remove(cell);
+    if (cell >= sCellWork->screens[1].cells) {
         screen = 1;
     }
-    func_ov062_02198910(data_ov062_021d2654->screens[screen].freeCells, cell);
+    UtilDeque_Push(sCellWork->screens[screen].freeCells, cell);
 }
 
-GXOamAttr *func_ov062_02198468(UtilCell *cell, int index) {
+GXOamAttr *UtilCell_GetOam(UtilCell *cell, int index) {
     return &cell->oam[index];
 }
 
-int func_ov062_02198474(UtilCell *cell) {
+int UtilCell_GetCount(UtilCell *cell) {
     return cell->count;
 }
 
 // The functions below change all sprites of the cell if the index is negative
 
-void func_ov062_0219847c(UtilCell *cell, int index, GXOamEffect effect, int rsParam) {
+void UtilCell_SetEffect(UtilCell *cell, int index, GXOamEffect effect, int rsParam) {
     GXOamAttr *oam = cell->oam;
     int i;
 
@@ -124,7 +124,7 @@ void func_ov062_0219847c(UtilCell *cell, int index, GXOamEffect effect, int rsPa
     }
 }
 
-void func_ov062_02198520(UtilCell *cell, int index, GXOamMode mode, int cParam) {
+void UtilCell_SetMode(UtilCell *cell, int index, GXOamMode mode, int cParam) {
     GXOamAttr *oam = cell->oam;
     int i;
 
@@ -137,7 +137,7 @@ void func_ov062_02198520(UtilCell *cell, int index, GXOamMode mode, int cParam) 
     }
 }
 
-void func_ov062_021985a0(UtilCell *cell, int index, int x, int y) {
+void UtilCell_SetPosition(UtilCell *cell, int index, int x, int y) {
     GXOamAttr *oam = cell->oam;
     int i;
     int firstX;
@@ -161,7 +161,7 @@ void func_ov062_021985a0(UtilCell *cell, int index, int x, int y) {
     }
 }
 
-void func_ov062_02198690(UtilCell *cell, int index, int priority) {
+void UtilCell_SetPriority(UtilCell *cell, int index, int priority) {
     GXOamAttr *oam = cell->oam;
     int i;
 
@@ -174,7 +174,7 @@ void func_ov062_02198690(UtilCell *cell, int index, int priority) {
     }
 }
 
-void func_ov062_021986f0(UtilCell *cell, int index, int *x, int *y) {
+void UtilCell_GetPosition(UtilCell *cell, int index, int *x, int *y) {
     GXOamAttr *oam = cell->oam;
 
     G2_GetOBJPosition(&oam[index], (u32 *)x, (u32 *)y);

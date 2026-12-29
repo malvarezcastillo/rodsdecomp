@@ -14,7 +14,7 @@ static u8 modulus[] = {
     0x65, 0x1b, 0xea, 0xfb, 0xcb, 0x7f, 0xe0, 0x8c, 0xcb, 0x02, 0xa3, 0x4e, 0x5e, 0x8c, 0xea, 0x9b,
 };
 
-CPSCaInfo data_ov062_021caa18 = {
+CPSCaInfo gCaNintendo = {
     "US, Washington, Nintendo of America Inc, NOA, Nintendo CA, ca@noa.nintendo.com",
     sizeof(modulus),
     modulus,

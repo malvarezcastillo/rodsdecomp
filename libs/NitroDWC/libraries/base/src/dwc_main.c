@@ -119,9 +119,9 @@ void DWC_ShutdownFriendsMatch(void) {
 
     DWCi_NNFreeNegotiateList();
 
-    func_ov062_0216e554();
+    DWCi_BeginCloseStatsConnection();
     CloseStatsConnection();
-    func_ov062_0216e568();
+    DWCi_EndCloseStatsConnection();
 
     if (stpDwcCnt->gpObj) {
         (void)gpSetCallback(&stpDwcCnt->gpObj, GP_ERROR, (GPCallback)NULL, NULL);
@@ -810,7 +810,7 @@ BOOL DWCi_IsValidAID(u8 aid) {
     return FALSE;
 }
 
-void func_ov062_0216b804(void) {
+void DWCi_ResetMyAID(void) {
     stpDwcCnt->aid = 0;
 }
 

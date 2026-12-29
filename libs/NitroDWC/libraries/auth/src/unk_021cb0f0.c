@@ -14,7 +14,7 @@ static u8 modulus[] = {
     0x39, 0x9c, 0x6d, 0x70, 0x67, 0x48, 0xe5, 0xdd, 0x2d, 0xd6, 0xc8, 0x1e, 0x7b,
 };
 
-CPSCaInfo data_ov062_021cb0f4 = {
+CPSCaInfo gCaRsaSecureServer = {
     "US, RSA Data Security, Inc., Secure Server Certification Authority",
     sizeof(modulus),
     modulus,

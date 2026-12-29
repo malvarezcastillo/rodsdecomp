@@ -308,7 +308,7 @@ void DWC_CleanupInet(void) {
         if (stpInetCntl->processWDSstate == DWC_WDS_STATE_PROCESS) {
             DWCWDSState wdsState;
 
-            func_ov062_02164cd8();
+            DWC_AC_StopGetWDSInfo();
 
             do {
                 wdsState = DWC_AC_ProcessGetWDSInfo();
@@ -344,7 +344,7 @@ BOOL DWC_CleanupInetAsync(void) {
         DWC_Printf(DWC_REPORTFLAG_DEBUG, "CleanupInet Status: %d\n", stpInetCntl->state);
 
         if (stpInetCntl->processWDSstate == DWC_WDS_STATE_PROCESS) {
-            func_ov062_02164cd8();
+            DWC_AC_StopGetWDSInfo();
             stpInetCntl->processWDSstate = DWC_WDS_STATE_CANCELING;
             return FALSE;
         }

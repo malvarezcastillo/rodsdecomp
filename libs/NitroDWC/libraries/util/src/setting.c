@@ -13,44 +13,44 @@ typedef struct SettingWork {
 static const u8 sZeroAddress[4] = {0, 0, 0, 0};
 static SettingWork *sSettings;
 
-static void func_ov062_02192f38(int slot);
-static int func_ov062_02193128(u32 c);
+static void UtilSetting_WriteSlot(int slot);
+static int UtilSetting_ParseHexDigit(u32 c);
 
-void func_ov062_021925e0(void) {
-    sSettings = func_ov062_02199914(sizeof(SettingWork), 32);
+void UtilSetting_Init(void) {
+    sSettings = UtilHeap_AllocClear(sizeof(SettingWork), 32);
     MATH_CRC16InitTable(&sSettings->crcTable);
     DWCi_BACKUPlRead(sSettings->pages);
 }
 
-void func_ov062_02192624(void) {
-    func_ov062_02199938(&sSettings);
+void UtilSetting_Destroy(void) {
+    UtilHeap_FreeAndClear(&sSettings);
 }
 
-UtilSetting *func_ov062_02192638(void) {
+UtilSetting *UtilSetting_GetCurrent(void) {
     return &sSettings->current;
 }
 
-void func_ov062_0219264c(BOOL enabled) {
+void UtilSetting_SetAutoIp(BOOL enabled) {
     sSettings->current.autoIp = enabled;
 }
 
-void func_ov062_02192660(BOOL enabled) {
+void UtilSetting_SetAutoDns(BOOL enabled) {
     sSettings->current.autoDns = enabled;
 }
 
-void func_ov062_02192674(const u8 *ssid) {
+void UtilSetting_SetSsid(const u8 *ssid) {
     MI_CpuCopy8(ssid, sSettings->current.profile.ssid, 32);
     sSettings->current.profile.state = 0;
 }
 
-void func_ov062_021926a4(const u8 *key) {
+void UtilSetting_SetWepKey(const u8 *key) {
     int i;
     int length;
     u8 *dest;
     int high;
 
     MI_CpuClear8(sSettings->current.profile.wepKey[0], 16);
-    length = func_ov062_0219a6fc(key, 32);
+    length = UtilStr_GetLength(key, 32);
     switch (length) {
         case 0:
         case 10:
@@ -59,8 +59,8 @@ void func_ov062_021926a4(const u8 *key) {
             sSettings->current.profile.wepAscii = FALSE;
             dest = sSettings->current.profile.wepKey[0];
             for (i = 0; i < length; i += 2) {
-                high = func_ov062_02193128(key[i]);
-                *dest++ = (high << 4) + func_ov062_02193128(key[i + 1]);
+                high = UtilSetting_ParseHexDigit(key[i]);
+                *dest++ = (high << 4) + UtilSetting_ParseHexDigit(key[i + 1]);
             }
             break;
         default:
@@ -87,65 +87,65 @@ void func_ov062_021926a4(const u8 *key) {
     }
 }
 
-void func_ov062_0219283c(const u8 *text) {
-    func_ov062_021930a0(text, sSettings->current.profile.address);
+void UtilSetting_SetIp(const u8 *text) {
+    UtilSetting_ParseAddress(text, sSettings->current.profile.address);
 }
 
-void func_ov062_02192858(const u8 *text) {
-    func_ov062_021930a0(text, sSettings->current.netmask);
+void UtilSetting_SetNetmask(const u8 *text) {
+    UtilSetting_ParseAddress(text, sSettings->current.netmask);
 }
 
-void func_ov062_02192874(const u8 *text) {
-    func_ov062_021930a0(text, sSettings->current.profile.router);
+void UtilSetting_SetRouter(const u8 *text) {
+    UtilSetting_ParseAddress(text, sSettings->current.profile.router);
 }
 
-void func_ov062_02192894(const u8 *text) {
-    func_ov062_021930a0(text, sSettings->current.profile.dns1);
+void UtilSetting_SetDns1(const u8 *text) {
+    UtilSetting_ParseAddress(text, sSettings->current.profile.dns1);
 }
 
-void func_ov062_021928b4(const u8 *text) {
-    func_ov062_021930a0(text, sSettings->current.profile.dns2);
+void UtilSetting_SetDns2(const u8 *text) {
+    UtilSetting_ParseAddress(text, sSettings->current.profile.dns2);
 }
 
-void func_ov062_021928d4(u8 *ssid) {
+void UtilSetting_GetSsid(u8 *ssid) {
     MI_CpuCopy8(sSettings->current.profile.ssid, ssid, 32);
 }
 
-void func_ov062_021928f8(u8 *text) {
+void UtilSetting_GetIp(u8 *text) {
     OS_SPrintf((char *)text, "%3d%3d%3d%3d", sSettings->current.profile.address[0],
                sSettings->current.profile.address[1], sSettings->current.profile.address[2],
                sSettings->current.profile.address[3]);
 }
 
-void func_ov062_02192938(u8 *text) {
+void UtilSetting_GetNetmask(u8 *text) {
     OS_SPrintf((char *)text, "%3d%3d%3d%3d", sSettings->current.netmask[0], sSettings->current.netmask[1],
                sSettings->current.netmask[2], sSettings->current.netmask[3]);
 }
 
-void func_ov062_02192978(u8 *text) {
+void UtilSetting_GetRouter(u8 *text) {
     const u8 *address = sSettings->current.profile.router;
 
     OS_SPrintf((char *)text, "%3d%3d%3d%3d", address[0], address[1], address[2], address[3]);
 }
 
-void func_ov062_021929bc(u8 *text) {
+void UtilSetting_GetDns1(u8 *text) {
     const u8 *address = sSettings->current.profile.dns1;
 
     OS_SPrintf((char *)text, "%3d%3d%3d%3d", address[0], address[1], address[2], address[3]);
 }
 
-void func_ov062_02192a00(u8 *text) {
+void UtilSetting_GetDns2(u8 *text) {
     const u8 *address = sSettings->current.profile.dns2;
 
     OS_SPrintf((char *)text, "%3d%3d%3d%3d", address[0], address[1], address[2], address[3]);
 }
 
-u8 func_ov062_02192a44(int slot) {
+u8 UtilSetting_GetSlotState(int slot) {
     return sSettings->pages[slot].profile.state;
 }
 
 // Copy the saved configuration to the editor and expand the CIDR mask.
-void func_ov062_02192a5c(int slot) {
+void UtilSetting_SelectSlot(int slot) {
     UtilProfile *profile = &sSettings->pages[slot].profile;
 
     sSettings->current.profile = *profile;
@@ -163,7 +163,7 @@ void func_ov062_02192a5c(int slot) {
     DWCi_BACKUPlConvMaskAddr(profile->netmaskBits, sSettings->current.netmask);
 }
 
-void func_ov062_02192b3c(void) {
+void UtilSetting_SaveCurrent(void) {
     UtilSetting *current = &sSettings->current;
     UtilProfile *profile = &sSettings->pages[current->slot].profile;
 
@@ -182,15 +182,15 @@ void func_ov062_02192b3c(void) {
     } else {
         MI_CpuCopy8(current->profile.dns1, profile->dns1, 8);
     }
-    func_ov062_02192f38(current->slot);
+    UtilSetting_WriteSlot(current->slot);
 }
 
-void func_ov062_02192c18(const UtilRakuConfig *config) {
+void UtilSetting_SaveRaku(const UtilRakuConfig *config) {
     UtilSetting *current = &sSettings->current;
     int size;
     int i;
 
-    MI_CpuClear8(&current->profile, offsetof(UtilProfile, connected));
+    MI_CpuClear8(&current->profile, offsetof(UtilProfile, configured));
     MI_CpuCopy8(config->ssid, current->profile.ssid, 32);
     switch (config->wepMode) {
         case WM_WEPMODE_40BIT:
@@ -218,13 +218,13 @@ void func_ov062_02192c18(const UtilRakuConfig *config) {
     MI_CpuClear8(current->netmask, 4);
     current->autoIp = TRUE;
     current->autoDns = TRUE;
-    func_ov062_02192b3c();
+    UtilSetting_SaveCurrent();
 }
 
-void func_ov062_02192d2c(const UtilAossConfig *config) {
+void UtilSetting_SaveAoss(const UtilAossConfig *config) {
     UtilSetting *current = &sSettings->current;
 
-    MI_CpuClear8(&current->profile, offsetof(UtilProfile, connected));
+    MI_CpuClear8(&current->profile, offsetof(UtilProfile, configured));
     MI_CpuCopy8(config->keys40[0], current->profile.aossWepKey[0], 5);
     MI_CpuCopy8(config->keys40[1], current->profile.aossWepKey[1], 5);
     MI_CpuCopy8(config->keys40[2], current->profile.aossWepKey[2], 5);
@@ -241,22 +241,22 @@ void func_ov062_02192d2c(const UtilAossConfig *config) {
     MI_CpuClear8(current->netmask, 4);
     current->autoIp = TRUE;
     current->autoDns = TRUE;
-    func_ov062_02192b3c();
+    UtilSetting_SaveCurrent();
 }
 
-UtilPage *func_ov062_02192e3c(void) {
+UtilPage *UtilSetting_GetPages(void) {
     return sSettings->pages;
 }
 
-void func_ov062_02192e4c(int slot) {
+void UtilSetting_EraseSlot(int slot) {
     UtilProfile *profile = &sSettings->pages[slot].profile;
 
-    MI_CpuClear8(profile, offsetof(UtilProfile, connected));
+    MI_CpuClear8(profile, offsetof(UtilProfile, configured));
     profile->state = 0xff;
-    func_ov062_02192f38(slot);
+    UtilSetting_WriteSlot(slot);
 }
 
-void func_ov062_02192e88(void) {
+void UtilSetting_EraseAll(void) {
     DWCWiFiInfo info;
     u8 *wifiId;
     int i;
@@ -271,32 +271,32 @@ void func_ov062_02192e88(void) {
         MI_CpuCopy8(wifiId, sSettings->pages[i].backup.wifiId, DWC_BACKUP_WIFI_ID_SIZE);
     }
     for (i = 0; i < DWC_BACKUP_PAGE_MAX; i++) {
-        func_ov062_02192f38(i);
+        UtilSetting_WriteSlot(i);
     }
 }
 
 // The first two pages both store the bitmap of configured slots.
-static void func_ov062_02192f38(int slot) {
+static void UtilSetting_WriteSlot(int slot) {
     BOOL dirty[DWC_BACKUP_PAGE_MAX];
     int mask = 1 << slot;
     int state = sSettings->pages[slot].profile.state;
-    BOOL connected = FALSE;
+    BOOL configured = FALSE;
     int i;
     void *work;
 
     MI_CpuClear8(dirty, sizeof(dirty));
     dirty[slot] = TRUE;
     if (slot <= 2) {
-        if (sSettings->pages[0].profile.connected & mask) {
-            connected = TRUE;
+        if (sSettings->pages[0].profile.configured & mask) {
+            configured = TRUE;
         }
-        if (state == 0xff && connected) {
-            sSettings->pages[0].profile.connected &= ~mask;
-            sSettings->pages[1].profile.connected &= ~mask;
+        if (state == 0xff && configured) {
+            sSettings->pages[0].profile.configured &= ~mask;
+            sSettings->pages[1].profile.configured &= ~mask;
             dirty[0] = dirty[1] = TRUE;
-        } else if (state != 0xff && !connected) {
-            sSettings->pages[0].profile.connected |= mask;
-            sSettings->pages[1].profile.connected |= mask;
+        } else if (state != 0xff && !configured) {
+            sSettings->pages[0].profile.configured |= mask;
+            sSettings->pages[1].profile.configured |= mask;
             dirty[0] = dirty[1] = TRUE;
         }
     }
@@ -306,13 +306,13 @@ static void func_ov062_02192f38(int slot) {
                 MATH_CalcCRC16(&sSettings->crcTable, &sSettings->pages[i], DWC_BACKUP_PAGE_SIZE - sizeof(u16));
         }
     }
-    work = func_ov062_02199914(DWC_BACKUP_PAGE_SIZE, 32);
+    work = UtilHeap_AllocClear(DWC_BACKUP_PAGE_SIZE, 32);
     DWCi_BACKUPlWritePage(sSettings->pages, dirty, work);
-    func_ov062_02199938(&work);
+    UtilHeap_FreeAndClear(&work);
 }
 
 // Each octet occupies three columns in the editor.
-void func_ov062_021930a0(const u8 *text, u8 *address) {
+void UtilSetting_ParseAddress(const u8 *text, u8 *address) {
     u8 field[4];
     int i, j;
 
@@ -329,7 +329,7 @@ void func_ov062_021930a0(const u8 *text, u8 *address) {
     }
 }
 
-static int func_ov062_02193128(u32 c) {
+static int UtilSetting_ParseHexDigit(u32 c) {
     if (c <= '9') {
         return c - '0';
     }

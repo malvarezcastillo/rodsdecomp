@@ -132,12 +132,12 @@ BOOL DWCi_Acc_IsAuthentic(const DWCAccUserData * userdata);
 BOOL DWCi_Acc_IsValidFriendData(const DWCAccFriendData * frienddata);
 void DWCi_SetBuddyFriendData(DWCAccFriendData * frienddata);
 void DWCi_Acc_TestFlagFunc(void);
-BOOL func_ov062_02164f78(const DWCAccFriendData * frienddata);
-BOOL func_ov062_02164fb0(const DWCAccFriendData * frienddata);
-BOOL func_ov062_02164fcc(const DWCAccFriendData * frienddata);
-void func_ov062_0216507c(DWCAccFriendData * frienddata, BOOL set);
-void func_ov062_021650ac(DWCAccFriendData * frienddata, BOOL set);
-void func_ov062_021650dc(DWCAccFriendData * frienddata, BOOL set);
+BOOL DWCi_Acc_IsBuddy(const DWCAccFriendData *frienddata);
+BOOL DWCi_Acc_IsReverseBuddy(const DWCAccFriendData *frienddata);
+BOOL DWCi_Acc_IsBuddyRequestSent(const DWCAccFriendData *frienddata);
+void DWCi_Acc_SetReverseBuddy(DWCAccFriendData *frienddata, BOOL set);
+void DWCi_Acc_SetMutualBuddy(DWCAccFriendData *frienddata, BOOL set);
+void DWCi_Acc_SetBuddyRequestSent(DWCAccFriendData *frienddata, BOOL set);
 
 #ifdef __cplusplus
 }

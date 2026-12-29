@@ -2,26 +2,26 @@
 #include <nnsys/fnd.h>
 #include <util/dwc_utility.h>
 
-static NNSFndHeapHandle data_ov062_021d2668;
+static NNSFndHeapHandle sHeapHandle;
 
-void func_ov062_02199864(void *work) {
+void UtilHeap_Init(void *work) {
     MI_CpuClear8(work, DWC_UTILITY_WORK_SIZE);
-    data_ov062_021d2668 = NNS_FndCreateExpHeap(work, DWC_UTILITY_WORK_SIZE);
-    if (data_ov062_021d2668 == NULL) {
+    sHeapHandle = NNS_FndCreateExpHeap(work, DWC_UTILITY_WORK_SIZE);
+    if (sHeapHandle == NULL) {
         OS_Terminate();
     }
 }
 
-void func_ov062_021998a4(void) {
-    NNS_FndDestroyExpHeap(data_ov062_021d2668);
-    data_ov062_021d2668 = NULL;
+void UtilHeap_Destroy(void) {
+    NNS_FndDestroyExpHeap(sHeapHandle);
+    sHeapHandle = NULL;
 }
 
-void *func_ov062_021998c8(u32 size, int align) {
+void *UtilHeap_Alloc(u32 size, int align) {
     void *memory;
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
 
-    memory = NNS_FndAllocFromExpHeapEx(data_ov062_021d2668, size, align);
+    memory = NNS_FndAllocFromExpHeapEx(sHeapHandle, size, align);
     if (memory == NULL) {
         OS_Terminate();
     }
@@ -29,32 +29,32 @@ void *func_ov062_021998c8(u32 size, int align) {
     return memory;
 }
 
-void *func_ov062_02199914(u32 size, int align) {
-    void *memory = func_ov062_021998c8(size, align);
+void *UtilHeap_AllocClear(u32 size, int align) {
+    void *memory = UtilHeap_Alloc(size, align);
 
     MI_CpuClear8(memory, size);
     return memory;
 }
 
 // Takes the address of a pointer and clears the pointer
-void func_ov062_02199938(void *pointer) {
+void UtilHeap_FreeAndClear(void *pointer) {
     void **memory = pointer;
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
 
     if (*memory == NULL) {
         return;
     }
-    NNS_FndFreeToExpHeap(data_ov062_021d2668, *memory);
+    NNS_FndFreeToExpHeap(sHeapHandle, *memory);
     OS_EnableIrqMask(enabled);
     *memory = NULL;
 }
 
-void func_ov062_0219997c(void *memory) {
+void UtilHeap_Free(void *memory) {
     OSIntrMode enabled = OS_DisableIrqMask(OS_IE_V_BLANK);
 
     if (memory == NULL) {
         return;
     }
-    NNS_FndFreeToExpHeap(data_ov062_021d2668, memory);
+    NNS_FndFreeToExpHeap(sHeapHandle, memory);
     OS_EnableIrqMask(enabled);
 }

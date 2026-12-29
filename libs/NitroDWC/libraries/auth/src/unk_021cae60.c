@@ -22,8 +22,9 @@ static u8 modulus[] = {
     0x12, 0x53, 0x5b, 0xc7, 0x2c, 0xe7, 0x83, 0x49, 0x3b, 0x15, 0xae, 0x8a, 0x68, 0xb9, 0x57, 0x97,
 };
 
-CPSCaInfo data_ov062_021cae64 = {
-    "US, VeriSign, Inc., VeriSign Trust Network, (c) 1999 VeriSign, Inc. - For authorized use only, VeriSign Class 3 Public Primary Certification Authority - G3",
+CPSCaInfo gCaVeriSignClass3G3 = {
+    "US, VeriSign, Inc., VeriSign Trust Network, (c) 1999 VeriSign, Inc. - For authorized use only, VeriSign Class 3 "
+    "Public Primary Certification Authority - G3",
     sizeof(modulus),
     modulus,
     sizeof(exponent),

@@ -67,8 +67,8 @@ typedef struct Md5Context {
     u8 buffer[64];
 } Md5Context;
 
-static void *func_ov062_0217c388(u32 name, s32 size);
-static void func_ov062_0217c3b8(u32 name, void *memory, s32 size);
+static void *UtilAterm_SocAlloc(u32 name, s32 size);
+static void UtilAterm_SocFree(u32 name, void *memory, s32 size);
 
 static u8 sAccepted;
 static WMBssDesc *sTarget;
@@ -124,8 +124,8 @@ static u8 *sFields = sPayload + 8;
 static AtermOptions sOptions = {TRUE, 2048, -1, 64};
 static SOCConfig sSoc = {SOC_VENDOR_NINTENDO,
                          SOC_VERSION,
-                         func_ov062_0217c388,
-                         func_ov062_0217c3b8,
+                         UtilAterm_SocAlloc,
+                         UtilAterm_SocFree,
                          0,
                          {0xb000a8c0},
                          {0x00ffffff},
@@ -265,69 +265,69 @@ static inline u64 SwapCounter(u64 value) {
         (a) += (b);                                                                                                    \
     }
 
-static void func_ov062_0217bd0c(WCMNotice *notice);
-static BOOL func_ov062_0217c018(void);
-static int func_ov062_0217c080(WMBssDesc *list, int capacity);
-static BOOL func_ov062_0217c0c4(const u8 *bssid, const u8 *ssid, int length, u32 options);
-static BOOL func_ov062_0217c1ac(void);
-static BOOL func_ov062_0217c1e4(void);
-static BOOL func_ov062_0217c23c(const WMBssDesc *target, const void *wep, u32 options);
-static BOOL func_ov062_0217c2c0(UtilApCallback callback, void *buffer, u32 size);
-static int func_ov062_0217c37c(void);
-static void func_ov062_0217c3e0(void);
-static int func_ov062_0217c408(void);
-static void func_ov062_0217c440(int event, void *arg);
-static void func_ov062_0217c470(void *arg);
-static int func_ov062_0217c47c(int capacity);
-static int func_ov062_0217c520(void);
-static int func_ov062_0217c578(void);
-static void func_ov062_0217c69c(void);
-static BOOL func_ov062_0217c700(const Scan *current, const Scan *previous, int *index);
-static int func_ov062_0217c8cc(void);
-static int func_ov062_0217cb60(int socket, const SOCSockAddrIn *to, const u8 *local, const void *packet, int length);
-static int func_ov062_0217cb78(int socket, const void *packet, int length);
-static int func_ov062_0217cbb4(int socket, const SOCSockAddrIn *from, const void *packet, int length);
-static u8 *func_ov062_0217cbc0(u8 *packet, int *command, int *length);
-static u8 *func_ov062_0217cc30(u8 **pos, const u8 *end, int *type, int *length);
-static u8 *func_ov062_0217cc80(u8 *payload, int *type, int *length);
-static int func_ov062_0217ccb4(u8 *packet, int command, u8 *payload, int length, const u8 *key);
-static u8 *func_ov062_0217cd78(u8 *out, int type, const void *data, int length);
-static int func_ov062_0217cdd8(u8 *payload, int type, const void *data, int length);
-static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac);
-static int func_ov062_0217ced4(u8 *packet, int expected, u8 *payload, const u8 *key);
-static int func_ov062_0217cf24(u8 *packet);
-static BOOL func_ov062_0217cfc0(u8 *mac);
-static BOOL func_ov062_0217cfcc(u8 *key, const SOCSockAddrIn *from);
-static BOOL func_ov062_0217d0c8(u8 *payload);
-static BOOL func_ov062_0217d29c(u8 *out, const char *hex, int length);
-static int func_ov062_0217d350(void);
-static int func_ov062_0217d4d8(void);
-static void func_ov062_0217d8bc(void *arg);
-static BOOL func_ov062_0217d8f4(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
-static BOOL func_ov062_0217daac(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
-static void func_ov062_0217dc64(const u8 *a, const u8 *b, u8 *out);
-static int func_ov062_0217dcac(u32 *rk, const u8 *key, int bits);
-static int func_ov062_0217df64(u32 *rk, const u8 *key, int bits);
-static void func_ov062_0217e0f4(const u32 *rk, int rounds, const u8 *in, u8 *out);
-static void func_ov062_0217e4b0(const u32 *rk, int rounds, const u8 *in, u8 *out);
-static void func_ov062_0217e86c(Md5Context *ctx);
-static void func_ov062_0217e894(Md5Context *ctx, const u8 *data, u32 size);
-static void func_ov062_0217e90c(u8 *out, Md5Context *ctx);
-static void func_ov062_0217e960(u32 *state, const u8 *block);
-static void func_ov062_0217f1a8(u8 *out, const u32 *in, u32 size);
-static void func_ov062_0217f1d4(u32 *out, const u8 *in, u32 size);
-static void func_ov062_0217f200(u8 *out, const u8 *in, u32 size);
-static void func_ov062_0217f218(void *out, int value, u32 size);
-static void func_ov062_0217f230(u8 *out, const void *data, u32 size);
-static u32 func_ov062_0217f258(void);
-static void *func_ov062_0217f274(u32 count, u32 size);
-static void func_ov062_0217f298(void *ptr);
-static int func_ov062_0217f2a8(char *text, int byte);
-static int func_ov062_0217f2dc(char *out, const s8 *mac);
-static int func_ov062_0217f48c(UtilRakuStatus *status);
-static void func_ov062_0217f4d8(void);
+static void UtilAterm_WcmCallback(WCMNotice *notice);
+static BOOL UtilAterm_RequestIdle(void);
+static int UtilAterm_GetApList(WMBssDesc *list, int capacity);
+static BOOL UtilAterm_StartSearch(const u8 *bssid, const u8 *ssid, int length, u32 options);
+static BOOL UtilAterm_DisconnectAp(void);
+static BOOL UtilAterm_DestroyAp(void);
+static BOOL UtilAterm_ConnectAp(const WMBssDesc *target, const void *wep, u32 options);
+static BOOL UtilAterm_InitAp(UtilApCallback callback, void *buffer, u32 size);
+static int UtilAterm_GetApState(void);
+static void UtilAterm_ClearEvents(void);
+static int UtilAterm_PopEvent(void);
+static void UtilAterm_PushEvent(int event, void *arg);
+static void UtilAterm_AlarmCallback(void *arg);
+static int UtilAterm_OpenAp(int capacity);
+static int UtilAterm_CloseAp(void);
+static int UtilAterm_ConnectToTarget(void);
+static void UtilAterm_DisconnectFromTarget(void);
+static BOOL UtilAterm_FindSetupAp(const Scan *current, const Scan *previous, int *index);
+static int UtilAterm_SearchSetupAp(void);
+static int UtilAterm_SendTo(int socket, const SOCSockAddrIn *to, const u8 *local, const void *packet, int length);
+static int UtilAterm_SendBroadcast(int socket, const void *packet, int length);
+static int UtilAterm_SendPacket(int socket, const SOCSockAddrIn *from, const void *packet, int length);
+static u8 *UtilAterm_ParsePacket(u8 *packet, int *command, int *length);
+static u8 *UtilAterm_ReadField(u8 **pos, const u8 *end, int *type, int *length);
+static u8 *UtilAterm_ReadFirstField(u8 *payload, int *type, int *length);
+static int UtilAterm_BuildPacket(u8 *packet, int command, u8 *payload, int length, const u8 *key);
+static u8 *UtilAterm_WriteField(u8 *out, int type, const void *data, int length);
+static int UtilAterm_BuildPayload(u8 *payload, int type, const void *data, int length);
+static BOOL UtilAterm_ParseOffer(u8 *packet, BOOL *sendMac);
+static int UtilAterm_ReadPayload(u8 *packet, int expected, u8 *payload, const u8 *key);
+static int UtilAterm_BuildReply(u8 *packet);
+static BOOL UtilAterm_GetMacAddress(u8 *mac);
+static BOOL UtilAterm_MakeKey(u8 *key, const SOCSockAddrIn *from);
+static BOOL UtilAterm_ParseProfile(u8 *payload);
+static BOOL UtilAterm_DecodeHex(u8 *out, const char *hex, int length);
+static int UtilAterm_ConvertProfile(void);
+static int UtilAterm_RunSession(void);
+static void UtilAterm_ThreadMain(void *arg);
+static BOOL UtilAterm_AesWrapKey(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
+static BOOL UtilAterm_AesUnwrapKey(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize);
+static void UtilAterm_XorBlock(const u8 *a, const u8 *b, u8 *out);
+static int UtilAterm_AesSetEncryptKey(u32 *rk, const u8 *key, int bits);
+static int UtilAterm_AesSetDecryptKey(u32 *rk, const u8 *key, int bits);
+static void UtilAterm_AesEncryptBlock(const u32 *rk, int rounds, const u8 *in, u8 *out);
+static void UtilAterm_AesDecryptBlock(const u32 *rk, int rounds, const u8 *in, u8 *out);
+static void UtilAterm_Md5Init(Md5Context *ctx);
+static void UtilAterm_Md5Update(Md5Context *ctx, const u8 *data, u32 size);
+static void UtilAterm_Md5Final(u8 *out, Md5Context *ctx);
+static void UtilAterm_Md5Transform(u32 *state, const u8 *block);
+static void UtilAterm_Md5Encode(u8 *out, const u32 *in, u32 size);
+static void UtilAterm_Md5Decode(u32 *out, const u8 *in, u32 size);
+static void UtilAterm_Md5CopyMemory(u8 *out, const u8 *in, u32 size);
+static void UtilAterm_Md5FillMemory(void *out, int value, u32 size);
+static void UtilAterm_Md5Calc(u8 *out, const void *data, u32 size);
+static u32 UtilAterm_GetMilliseconds(void);
+static void *UtilAterm_AllocClear(u32 count, u32 size);
+static void UtilAterm_Free(void *ptr);
+static int UtilAterm_FormatHexByte(char *text, int byte);
+static int UtilAterm_FormatMacAddress(char *out, const s8 *mac);
+static int UtilAterm_GetStatus(UtilRakuStatus *status);
+static void UtilAterm_ReportStatus(void);
 
-static void func_ov062_0217bd0c(WCMNotice *notice) {
+static void UtilAterm_WcmCallback(WCMNotice *notice) {
     if (notice == NULL) {
         return;
     }
@@ -464,7 +464,7 @@ static void func_ov062_0217bd0c(WCMNotice *notice) {
     }
 }
 
-static BOOL func_ov062_0217c018(void) {
+static BOOL UtilAterm_RequestIdle(void) {
     switch (sState) {
         case AP_SEARCHING:
             if (WCM_SearchAsync(NULL, NULL, 0) != WCM_RESULT_ACCEPT) {
@@ -477,7 +477,7 @@ static BOOL func_ov062_0217c018(void) {
             }
             break;
         case AP_INITIALIZED:
-            if (WCM_StartupAsync(sConfig, func_ov062_0217bd0c) != WCM_RESULT_ACCEPT) {
+            if (WCM_StartupAsync(sConfig, UtilAterm_WcmCallback) != WCM_RESULT_ACCEPT) {
                 return FALSE;
             }
             break;
@@ -493,7 +493,7 @@ static BOOL func_ov062_0217c018(void) {
     return TRUE;
 }
 
-static int func_ov062_0217c080(WMBssDesc *list, int capacity) {
+static int UtilAterm_GetApList(WMBssDesc *list, int capacity) {
     int i, count;
     WCM_LockApList(WCM_APLIST_LOCK);
     count = WCM_CountApList();
@@ -509,7 +509,7 @@ static int func_ov062_0217c080(WMBssDesc *list, int capacity) {
     return count;
 }
 
-static BOOL func_ov062_0217c0c4(const u8 *bssid, const u8 *ssid, int length, u32 options) {
+static BOOL UtilAterm_StartSearch(const u8 *bssid, const u8 *ssid, int length, u32 options) {
     int i;
     OSIntrMode interrupts = OS_DisableInterrupts();
     sSearchOptions = options;
@@ -542,7 +542,7 @@ static BOOL func_ov062_0217c0c4(const u8 *bssid, const u8 *ssid, int length, u32
             OS_RestoreInterrupts(interrupts);
             return TRUE;
         }
-    } else if (func_ov062_0217c018() == TRUE) {
+    } else if (UtilAterm_RequestIdle() == TRUE) {
         sState = AP_SEARCH;
         OS_RestoreInterrupts(interrupts);
         return TRUE;
@@ -551,7 +551,7 @@ static BOOL func_ov062_0217c0c4(const u8 *bssid, const u8 *ssid, int length, u32
     return FALSE;
 }
 
-static BOOL func_ov062_0217c1ac(void) {
+static BOOL UtilAterm_DisconnectAp(void) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     if (sState == AP_CONNECTED && WCM_DisconnectAsync() == WCM_RESULT_ACCEPT) {
         sState = AP_WAIT_IDLE;
@@ -562,7 +562,7 @@ static BOOL func_ov062_0217c1ac(void) {
     return FALSE;
 }
 
-static BOOL func_ov062_0217c1e4(void) {
+static BOOL UtilAterm_DestroyAp(void) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     if (sState == AP_IDLE) {
         if (WCM_CleanupAsync() != WCM_RESULT_ACCEPT) {
@@ -573,7 +573,7 @@ static BOOL func_ov062_0217c1e4(void) {
         OS_RestoreInterrupts(interrupts);
         return TRUE;
     }
-    if (func_ov062_0217c018() == TRUE) {
+    if (UtilAterm_RequestIdle() == TRUE) {
         sState = AP_CLEANUP;
         OS_RestoreInterrupts(interrupts);
         return TRUE;
@@ -582,7 +582,7 @@ static BOOL func_ov062_0217c1e4(void) {
     return FALSE;
 }
 
-static BOOL func_ov062_0217c23c(const WMBssDesc *target, const void *wep, u32 options) {
+static BOOL UtilAterm_ConnectAp(const WMBssDesc *target, const void *wep, u32 options) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     sConnectOptions = options;
     if (wep) {
@@ -591,7 +591,7 @@ static BOOL func_ov062_0217c23c(const WMBssDesc *target, const void *wep, u32 op
         MI_CpuClear8(sWep, 0x60);
     }
     MI_CpuCopy32(target, sTarget, sizeof(WMBssDesc));
-    if (func_ov062_0217c018() == TRUE) {
+    if (UtilAterm_RequestIdle() == TRUE) {
         sState = AP_CONNECT;
         OS_RestoreInterrupts(interrupts);
         return TRUE;
@@ -605,7 +605,7 @@ static BOOL func_ov062_0217c23c(const WMBssDesc *target, const void *wep, u32 op
     return FALSE;
 }
 
-static BOOL func_ov062_0217c2c0(UtilApCallback callback, void *buffer, u32 size) {
+static BOOL UtilAterm_InitAp(UtilApCallback callback, void *buffer, u32 size) {
     OSIntrMode interrupts = OS_DisableInterrupts();
     u32 ptr;
     sWep = buffer;
@@ -629,7 +629,7 @@ static BOOL func_ov062_0217c2c0(UtilApCallback callback, void *buffer, u32 size)
         sState = AP_INITIALIZED;
     }
     if (sState == AP_INITIALIZED) {
-        if (WCM_StartupAsync(sConfig, func_ov062_0217bd0c) != WCM_RESULT_ACCEPT) {
+        if (WCM_StartupAsync(sConfig, UtilAterm_WcmCallback) != WCM_RESULT_ACCEPT) {
             OS_RestoreInterrupts(interrupts);
             return FALSE;
         }
@@ -641,11 +641,11 @@ static BOOL func_ov062_0217c2c0(UtilApCallback callback, void *buffer, u32 size)
     return FALSE;
 }
 
-static int func_ov062_0217c37c(void) {
+static int UtilAterm_GetApState(void) {
     return sState;
 }
 
-static void *func_ov062_0217c388(u32 name, s32 size) {
+static void *UtilAterm_SocAlloc(u32 name, s32 size) {
     void *memory;
     if (size > 0) {
         OS_LockMutex(&sMutex);
@@ -656,7 +656,7 @@ static void *func_ov062_0217c388(u32 name, s32 size) {
     return NULL;
 }
 
-static void func_ov062_0217c3b8(u32 name, void *memory, s32 size) {
+static void UtilAterm_SocFree(u32 name, void *memory, s32 size) {
     if (memory && size > 0) {
         OS_LockMutex(&sMutex);
         sFree(memory);
@@ -664,7 +664,7 @@ static void func_ov062_0217c3b8(u32 name, void *memory, s32 size) {
     }
 }
 
-static void func_ov062_0217c3e0(void) {
+static void UtilAterm_ClearEvents(void) {
     int i;
     OSIntrMode interrupts = OS_DisableInterrupts();
     sWrite = 0;
@@ -675,7 +675,7 @@ static void func_ov062_0217c3e0(void) {
     OS_RestoreInterrupts(interrupts);
 }
 
-static int func_ov062_0217c408(void) {
+static int UtilAterm_PopEvent(void) {
     int event;
     OSIntrMode interrupts = OS_DisableInterrupts();
     if (sWrite == sRead) {
@@ -690,7 +690,7 @@ static int func_ov062_0217c408(void) {
     return event;
 }
 
-static void func_ov062_0217c440(int event, void *arg) {
+static void UtilAterm_PushEvent(int event, void *arg) {
     if (sWrite + 1 == sRead || sWrite == sRead + ATERM_EVENT_COUNT - 1) {
         return;
     }
@@ -700,15 +700,15 @@ static void func_ov062_0217c440(int event, void *arg) {
     }
 }
 
-static void func_ov062_0217c470(void *arg) {
-    func_ov062_0217c440((int)arg, NULL);
+static void UtilAterm_AlarmCallback(void *arg) {
+    UtilAterm_PushEvent((int)arg, NULL);
 }
 
-static int func_ov062_0217c47c(int capacity) {
+static int UtilAterm_OpenAp(int capacity) {
     BOOL waiting = TRUE;
     int event, result;
     sCapacity = capacity;
-    func_ov062_0217c3e0();
+    UtilAterm_ClearEvents();
     sApBuffer = sAlloc(ATERM_AP_WORK_SIZE(capacity) + 64 + capacity * sizeof(WMBssDesc));
     if (!sApBuffer) {
         return -1;
@@ -716,12 +716,12 @@ static int func_ov062_0217c47c(int capacity) {
     // The aligned addresses are computed with 64-bit arithmetic.
     sApWork = (void *)MATH_ROUNDUP32((u64)(u32)sApBuffer);
     sList = (WMBssDesc *)MATH_ROUNDUP32((u64)(u32)sApWork + ATERM_AP_WORK_SIZE(capacity));
-    if (!func_ov062_0217c2c0(func_ov062_0217c440, sApWork, ATERM_AP_WORK_SIZE(capacity))) {
+    if (!UtilAterm_InitAp(UtilAterm_PushEvent, sApWork, ATERM_AP_WORK_SIZE(capacity))) {
         return -2;
     }
     while (waiting) {
         OS_Sleep(10);
-        while ((event = func_ov062_0217c408()) != 0) {
+        while ((event = UtilAterm_PopEvent()) != 0) {
             switch (event) {
                 case 4:
                 case 5:
@@ -740,13 +740,13 @@ static int func_ov062_0217c47c(int capacity) {
     return result;
 }
 
-static int func_ov062_0217c520(void) {
+static int UtilAterm_CloseAp(void) {
     int event;
     BOOL waiting = TRUE;
-    if (func_ov062_0217c1e4()) {
+    if (UtilAterm_DestroyAp()) {
         while (waiting) {
             OS_Sleep(10);
-            while ((event = func_ov062_0217c408()) != 0) {
+            while ((event = UtilAterm_PopEvent()) != 0) {
                 switch (event) {
                     case 4:
                     case 5:
@@ -768,7 +768,7 @@ static int func_ov062_0217c520(void) {
     return 1;
 }
 
-static int func_ov062_0217c578(void) {
+static int UtilAterm_ConnectToTarget(void) {
     OSAlarm alarm;
     int event;
     BOOL waiting = TRUE;
@@ -777,13 +777,13 @@ static int func_ov062_0217c578(void) {
     if (!target) {
         return 0;
     }
-    if (!func_ov062_0217c23c(target, NULL, WCM_OPTION_POWER_ACTIVE)) {
+    if (!UtilAterm_ConnectAp(target, NULL, WCM_OPTION_POWER_ACTIVE)) {
         return -2;
     }
     OS_CreateAlarm(&alarm);
-    OS_SetAlarm(&alarm, OS_SecondsToTicks(8), func_ov062_0217c470, (void *)18);
+    OS_SetAlarm(&alarm, OS_SecondsToTicks(8), UtilAterm_AlarmCallback, (void *)18);
     while (waiting) {
-        if (func_ov062_0217f258() >= sOptions.deadline) {
+        if (UtilAterm_GetMilliseconds() >= sOptions.deadline) {
             result = -3;
             break;
         }
@@ -792,7 +792,7 @@ static int func_ov062_0217c578(void) {
             break;
         }
         OS_Sleep(10);
-        while ((event = func_ov062_0217c408()) != 0) {
+        while ((event = UtilAterm_PopEvent()) != 0) {
             switch (event) {
                 case 4:
                 case 5:
@@ -809,7 +809,7 @@ static int func_ov062_0217c578(void) {
                         result = -8;
                         break;
                     }
-                    if (!func_ov062_0217c23c(target, NULL, WCM_OPTION_POWER_ACTIVE)) {
+                    if (!UtilAterm_ConnectAp(target, NULL, WCM_OPTION_POWER_ACTIVE)) {
                         return result;
                     }
                     break;
@@ -820,7 +820,7 @@ static int func_ov062_0217c578(void) {
         }
     }
     OS_CancelAlarm(&alarm);
-    while (func_ov062_0217c408()) {
+    while (UtilAterm_PopEvent()) {
     }
     if (result > 0) {
         sConnected = TRUE;
@@ -833,14 +833,14 @@ static int func_ov062_0217c578(void) {
     return result;
 }
 
-static void func_ov062_0217c69c(void) {
+static void UtilAterm_DisconnectFromTarget(void) {
     int event;
     BOOL waiting = TRUE;
     if (sConnected) {
-        if (func_ov062_0217c1ac()) {
+        if (UtilAterm_DisconnectAp()) {
             while (waiting) {
                 OS_Sleep(10);
-                while ((event = func_ov062_0217c408()) != 0) {
+                while ((event = UtilAterm_PopEvent()) != 0) {
                     switch (event) {
                         case 4:
                         case 5:
@@ -864,7 +864,7 @@ static void func_ov062_0217c69c(void) {
 }
 
 // Select an AP that just stopped advertising privacy, or a new open setup SSID.
-static BOOL func_ov062_0217c700(const Scan *current, const Scan *previous, int *index) {
+static BOOL UtilAterm_FindSetupAp(const Scan *current, const Scan *previous, int *index) {
     BOOL found = FALSE, success = FALSE, open, wasOpen;
     u32 count, i, j;
     const AccessPoint *ap = current->aps, *old = previous->aps;
@@ -925,7 +925,7 @@ static BOOL func_ov062_0217c700(const Scan *current, const Scan *previous, int *
     return success;
 }
 
-static int func_ov062_0217c8cc(void) {
+static int UtilAterm_SearchSetupAp(void) {
     int result = -1;
     int index = 0, tries, i, j, event, count, total;
     u32 size;
@@ -936,32 +936,32 @@ static int func_ov062_0217c8cc(void) {
     char mac[32];
     OSAlarm alarm;
     size = sCapacity * sizeof(AccessPoint) + sizeof(Scan);
-    current = func_ov062_0217f274(1, size);
+    current = UtilAterm_AllocClear(1, size);
     if (!current) {
         goto done;
     }
-    previous = func_ov062_0217f274(1, size);
+    previous = UtilAterm_AllocClear(1, size);
     if (!previous) {
         goto done;
     }
     for (tries = 0; tries < 30 && !sCancel; tries++) {
-        if (func_ov062_0217f258() >= sOptions.deadline) {
+        if (UtilAterm_GetMilliseconds() >= sOptions.deadline) {
             break;
         }
-        if (!func_ov062_0217c0c4(NULL, NULL, 0, WCM_OPTION_CHANNEL_ALL | WCM_OPTION_SCANTYPE_ACTIVE)) {
+        if (!UtilAterm_StartSearch(NULL, NULL, 0, WCM_OPTION_CHANNEL_ALL | WCM_OPTION_SCANTYPE_ACTIVE)) {
             result = -2;
             goto done;
         }
         OS_CreateAlarm(&alarm);
-        OS_SetAlarm(&alarm, OS_SecondsToTicks(2), func_ov062_0217c470, (void *)19);
+        OS_SetAlarm(&alarm, OS_SecondsToTicks(2), UtilAterm_AlarmCallback, (void *)19);
         waiting = TRUE;
         count = 0;
         while (waiting) {
             OS_Sleep(10);
-            if (func_ov062_0217f258() >= sOptions.deadline || sCancel) {
+            if (UtilAterm_GetMilliseconds() >= sOptions.deadline || sCancel) {
                 break;
             }
-            while ((event = func_ov062_0217c408()) != 0) {
+            while ((event = UtilAterm_PopEvent()) != 0) {
                 switch (event) {
                     case 4:
                     case 8:
@@ -971,11 +971,11 @@ static int func_ov062_0217c8cc(void) {
                         waiting = FALSE;
                         break;
                     case 5:
-                        total = func_ov062_0217c080(sList, sCapacity);
+                        total = UtilAterm_GetApList(sList, sCapacity);
                         if (total > count) {
                             count = total;
                             OS_CancelAlarm(&alarm);
-                            OS_SetAlarm(&alarm, OS_SecondsToTicks(2), func_ov062_0217c470, (void *)19);
+                            OS_SetAlarm(&alarm, OS_SecondsToTicks(2), UtilAterm_AlarmCallback, (void *)19);
                         }
                         break;
                     case 10:
@@ -1002,7 +1002,7 @@ static int func_ov062_0217c8cc(void) {
             }
         }
         OS_CancelAlarm(&alarm);
-        while (func_ov062_0217c408()) {
+        while (UtilAterm_PopEvent()) {
         }
         if (sCancel) {
             break;
@@ -1021,19 +1021,19 @@ static int func_ov062_0217c8cc(void) {
             j++;
         }
         current->count = count;
-        if (sStatus != 1 && func_ov062_0217c700(current, previous, &index)) {
+        if (sStatus != 1 && UtilAterm_FindSetupAp(current, previous, &index)) {
             ap = &current->aps[index];
             sSelected = index;
             strcpy(sTargetSsid, ap->ssid);
             memcpy(sTargetMac, ap->bssid, 6);
-            func_ov062_0217f2dc(mac, (s8 *)sTargetMac);
+            UtilAterm_FormatMacAddress(mac, (s8 *)sTargetMac);
             break;
         }
         memcpy(previous, current, size);
         sStatus = 2;
-        func_ov062_0217f4d8();
+        UtilAterm_ReportStatus();
     }
-    if (tries >= 30 || func_ov062_0217f258() > sOptions.deadline) {
+    if (tries >= 30 || UtilAterm_GetMilliseconds() > sOptions.deadline) {
         result = -3;
         goto done;
     }
@@ -1044,15 +1044,15 @@ static int func_ov062_0217c8cc(void) {
     result = 1;
 done:
     if (current) {
-        func_ov062_0217f298(current);
+        UtilAterm_Free(current);
     }
     if (previous) {
-        func_ov062_0217f298(previous);
+        UtilAterm_Free(previous);
     }
     return result;
 }
 
-static int func_ov062_0217cb60(int socket, const SOCSockAddrIn *to, const u8 *local, const void *packet, int length) {
+static int UtilAterm_SendTo(int socket, const SOCSockAddrIn *to, const u8 *local, const void *packet, int length) {
     int result = SOC_SendTo(socket, packet, length, 0, to);
     if (result < 0) {
         return -4;
@@ -1060,7 +1060,7 @@ static int func_ov062_0217cb60(int socket, const SOCSockAddrIn *to, const u8 *lo
     return result;
 }
 
-static int func_ov062_0217cb78(int socket, const void *packet, int length) {
+static int UtilAterm_SendBroadcast(int socket, const void *packet, int length) {
     SOCSockAddrIn to;
     u8 local[4];
     to.len = sizeof(to);
@@ -1068,14 +1068,14 @@ static int func_ov062_0217cb78(int socket, const void *packet, int length) {
     to.addr.addr = SOC_INADDR_BROADCAST;
     to.port = SOC_HtoNs(ATERM_PORT);
     SOC_GetAddr(NULL, local);
-    return func_ov062_0217cb60(socket, &to, local, packet, length);
+    return UtilAterm_SendTo(socket, &to, local, packet, length);
 }
 
-static int func_ov062_0217cbb4(int socket, const SOCSockAddrIn *from, const void *packet, int length) {
-    return func_ov062_0217cb78(socket, packet, length);
+static int UtilAterm_SendPacket(int socket, const SOCSockAddrIn *from, const void *packet, int length) {
+    return UtilAterm_SendBroadcast(socket, packet, length);
 }
 
-static u8 *func_ov062_0217cbc0(u8 *packet, int *command, int *length) {
+static u8 *UtilAterm_ParsePacket(u8 *packet, int *command, int *length) {
     u8 *end, *p;
     int sum = 0;
     *command = SOC_NtoHs(*(u16 *)packet);
@@ -1090,7 +1090,7 @@ static u8 *func_ov062_0217cbc0(u8 *packet, int *command, int *length) {
     return packet + 6;
 }
 
-static u8 *func_ov062_0217cc30(u8 **pos, const u8 *end, int *type, int *length) {
+static u8 *UtilAterm_ReadField(u8 **pos, const u8 *end, int *type, int *length) {
     u8 *p = *pos;
     if (p >= end) {
         return NULL;
@@ -1102,18 +1102,18 @@ static u8 *func_ov062_0217cc30(u8 **pos, const u8 *end, int *type, int *length) 
     return p;
 }
 
-static u8 *func_ov062_0217cc80(u8 *payload, int *type, int *length) {
+static u8 *UtilAterm_ReadFirstField(u8 *payload, int *type, int *length) {
     u8 *pos = payload + 8;
-    return func_ov062_0217cc30(&pos, pos + SOC_NtoHs(*(u16 *)payload), type, length);
+    return UtilAterm_ReadField(&pos, pos + SOC_NtoHs(*(u16 *)payload), type, length);
 }
 
-static int func_ov062_0217ccb4(u8 *packet, int command, u8 *payload, int length, const u8 *key) {
+static int UtilAterm_BuildPacket(u8 *packet, int command, u8 *payload, int length, const u8 *key) {
     u8 *end = packet, *p;
     int sum = 0;
     memset(payload, 0, 8);
     *(u16 *)payload = SOC_HtoNs(length - 8);
     if (key) {
-        func_ov062_0217d8f4(packet + 6, payload, length, key, 16);
+        UtilAterm_AesWrapKey(packet + 6, payload, length, key, 16);
         length += 8;
     } else {
         memcpy(packet + 6, payload, length);
@@ -1130,7 +1130,7 @@ static int func_ov062_0217ccb4(u8 *packet, int command, u8 *payload, int length,
     return end + 2 - packet;
 }
 
-static u8 *func_ov062_0217cd78(u8 *out, int type, const void *data, int length) {
+static u8 *UtilAterm_WriteField(u8 *out, int type, const void *data, int length) {
     int padded;
     memset(out, 0, 4);
     *(u16 *)out = SOC_HtoNs(type);
@@ -1143,17 +1143,17 @@ static u8 *func_ov062_0217cd78(u8 *out, int type, const void *data, int length) 
     return out;
 }
 
-static int func_ov062_0217cdd8(u8 *payload, int type, const void *data, int length) {
+static int UtilAterm_BuildPayload(u8 *payload, int type, const void *data, int length) {
     int size;
     memset(payload, 0, 8);
-    size = func_ov062_0217cd78(payload + 8, type, data, length) - payload;
+    size = UtilAterm_WriteField(payload + 8, type, data, length) - payload;
     *(u16 *)payload = size - 8;
     return size;
 }
 
-static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac) {
+static BOOL UtilAterm_ParseOffer(u8 *packet, BOOL *sendMac) {
     int command, size, type, length;
-    u8 *pos = func_ov062_0217cbc0(packet, &command, &size), *data = pos, *field, *end;
+    u8 *pos = UtilAterm_ParsePacket(packet, &command, &size), *data = pos, *field, *end;
     int first = 0, second = 0, extra = 0;
     if (!data) {
         return FALSE;
@@ -1163,7 +1163,7 @@ static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac) {
     }
     end = data + size;
     pos += 8;
-    while ((field = func_ov062_0217cc30(&pos, end, &type, &length)) != NULL) {
+    while ((field = UtilAterm_ReadField(&pos, end, &type, &length)) != NULL) {
         switch (type) {
             case 1:
                 first = SOC_NtoHs(*(u16 *)field);
@@ -1187,9 +1187,9 @@ static BOOL func_ov062_0217ce00(u8 *packet, BOOL *sendMac) {
     return TRUE;
 }
 
-static int func_ov062_0217ced4(u8 *packet, int expected, u8 *payload, const u8 *key) {
+static int UtilAterm_ReadPayload(u8 *packet, int expected, u8 *payload, const u8 *key) {
     int command, length;
-    u8 *data = func_ov062_0217cbc0(packet, &command, &length);
+    u8 *data = UtilAterm_ParsePacket(packet, &command, &length);
     if (!data) {
         return 0;
     }
@@ -1197,7 +1197,7 @@ static int func_ov062_0217ced4(u8 *packet, int expected, u8 *payload, const u8 *
         return 0;
     }
     if (key) {
-        func_ov062_0217daac(payload, data, length, key, 16);
+        UtilAterm_AesUnwrapKey(payload, data, length, key, 16);
         length -= 8;
     } else {
         memcpy(payload, data, length);
@@ -1205,35 +1205,35 @@ static int func_ov062_0217ced4(u8 *packet, int expected, u8 *payload, const u8 *
     return length;
 }
 
-static int func_ov062_0217cf24(u8 *packet) {
+static int UtilAterm_BuildReply(u8 *packet) {
     u16 version = SOC_HtoNs(1);
     u8 capabilities[7] = {6, 0, 1, 2, 3, 4, 5};
 
     u8 *out;
-    out = func_ov062_0217cd78(sFields, 1, &version, 2);
-    out = func_ov062_0217cd78(out, 2, &version, 2);
+    out = UtilAterm_WriteField(sFields, 1, &version, 2);
+    out = UtilAterm_WriteField(out, 2, &version, 2);
     if (sSendMac) {
-        out = func_ov062_0217cd78(out, 5, &version, 2);
+        out = UtilAterm_WriteField(out, 5, &version, 2);
     }
-    out = func_ov062_0217cd78(out, 3, capabilities, 7);
+    out = UtilAterm_WriteField(out, 3, capabilities, 7);
     if (sSendMac) {
-        out = func_ov062_0217cd78(out, 4, sMac, 6);
+        out = UtilAterm_WriteField(out, 4, sMac, 6);
     }
-    return func_ov062_0217ccb4(packet, 2, sPayload, out - sFields + 8, NULL);
+    return UtilAterm_BuildPacket(packet, 2, sPayload, out - sFields + 8, NULL);
 }
 
-static BOOL func_ov062_0217cfc0(u8 *mac) {
+static BOOL UtilAterm_GetMacAddress(u8 *mac) {
     OS_GetMacAddress(mac);
     return TRUE;
 }
 
-static BOOL func_ov062_0217cfcc(u8 *key, const SOCSockAddrIn *from) {
+static BOOL UtilAterm_MakeKey(u8 *key, const SOCSockAddrIn *from) {
     u8 target[6], local[6];
     char localStr[32], targetStr[32];
     memcpy(key + 12, "WARP", 4);
     memcpy(target, sTargetMac, 6);
     target[0] &= 0xfd;
-    func_ov062_0217cfc0(local);
+    UtilAterm_GetMacAddress(local);
     memcpy(sMac, local, 6);
     if (memcmp(target, local, 6) <= 0) {
         memcpy(key, local, 6);
@@ -1243,20 +1243,20 @@ static BOOL func_ov062_0217cfcc(u8 *key, const SOCSockAddrIn *from) {
         memcpy(key + 6, local, 6);
     }
     if (sOptions.formatMac) {
-        func_ov062_0217f2dc(localStr, (s8 *)local);
-        func_ov062_0217f2dc(targetStr, (s8 *)target);
+        UtilAterm_FormatMacAddress(localStr, (s8 *)local);
+        UtilAterm_FormatMacAddress(targetStr, (s8 *)target);
     }
     return TRUE;
 }
 
-static BOOL func_ov062_0217d0c8(u8 *payload) {
+static BOOL UtilAterm_ParseProfile(u8 *payload) {
     u8 *start = payload + 8, *pos = start;
     BOOL found = FALSE;
     int size = SOC_NtoHs(*(u16 *)payload);
     int type, length, i;
     char *p;
     s8 *field;
-    while ((field = (s8 *)func_ov062_0217cc30(&pos, start + size, &type, &length)) != NULL) {
+    while ((field = (s8 *)UtilAterm_ReadField(&pos, start + size, &type, &length)) != NULL) {
         switch (type) {
             case 0x201:
                 memset(sProfile.ssid, 0, 32);
@@ -1291,7 +1291,7 @@ static BOOL func_ov062_0217d0c8(u8 *payload) {
                 if (sProfile.keys[0].format == 1) {
                     p = sProfile.keys[type - 0x206].data;
                     for (i = 0; i < length; i++) {
-                        p += func_ov062_0217f2a8(p, *field++);
+                        p += UtilAterm_FormatHexByte(p, *field++);
                     }
                 } else {
                     memcpy(sProfile.keys[type - 0x206].data, field, length);
@@ -1306,7 +1306,7 @@ static BOOL func_ov062_0217d0c8(u8 *payload) {
     return found;
 }
 
-static BOOL func_ov062_0217d29c(u8 *out, const char *hex, int length) {
+static BOOL UtilAterm_DecodeHex(u8 *out, const char *hex, int length) {
     int c, n = 0, i;
     for (i = 0; i < length; i++) {
         c = hex[i];
@@ -1352,7 +1352,7 @@ static BOOL func_ov062_0217d29c(u8 *out, const char *hex, int length) {
     return TRUE;
 }
 
-static int func_ov062_0217d350(void) {
+static int UtilAterm_ConvertProfile(void) {
     int result = 1, i;
     u32 len;
     char key[33];
@@ -1381,7 +1381,7 @@ static int func_ov062_0217d350(void) {
                         break;
                     case 10:
                         sResult.wepMode = 1;
-                        func_ov062_0217d29c(sResult.keys[i], text, 10);
+                        UtilAterm_DecodeHex(sResult.keys[i], text, 10);
                         break;
                     case 13:
                         sResult.wepMode = 2;
@@ -1389,7 +1389,7 @@ static int func_ov062_0217d350(void) {
                         break;
                     case 26:
                         sResult.wepMode = 2;
-                        func_ov062_0217d29c(sResult.keys[i], text, 26);
+                        UtilAterm_DecodeHex(sResult.keys[i], text, 26);
                         break;
                     case 16:
                         sResult.wepMode = 3;
@@ -1397,7 +1397,7 @@ static int func_ov062_0217d350(void) {
                         break;
                     case 32:
                         sResult.wepMode = 3;
-                        func_ov062_0217d29c(sResult.keys[i], text, 32);
+                        UtilAterm_DecodeHex(sResult.keys[i], text, 32);
                         break;
 
                     case 0:
@@ -1427,7 +1427,7 @@ static int func_ov062_0217d350(void) {
 #pragma push
 #pragma opt_dead_assignments off
 
-static int func_ov062_0217d4d8(void) {
+static int UtilAterm_RunSession(void) {
     SOCSockAddrIn local, from;
     int type, length;
     u32 now;
@@ -1442,17 +1442,17 @@ static int func_ov062_0217d4d8(void) {
         OS_Sleep(500);
         switch (sStep) {
             case ATERM_SCAN:
-                result = func_ov062_0217c8cc();
+                result = UtilAterm_SearchSetupAp();
                 if (result != 1) {
                     done = TRUE;
                     break;
                 }
                 sStatus = 3;
-                func_ov062_0217f4d8();
+                UtilAterm_ReportStatus();
                 sStep = ATERM_CONNECT;
                 break;
             case ATERM_CONNECT:
-                result = func_ov062_0217c578();
+                result = UtilAterm_ConnectToTarget();
                 if (result != 1) {
                     done = TRUE;
                     break;
@@ -1480,66 +1480,66 @@ static int func_ov062_0217d4d8(void) {
                 sStep = ATERM_WAIT_FOR_OFFER;
                 break;
             case ATERM_WAIT_FOR_OFFER:
-                if (func_ov062_0217f258() >= sOptions.deadline) {
+                if (UtilAterm_GetMilliseconds() >= sOptions.deadline) {
                     SOC_Close(socket);
                     result = -3;
                     done = TRUE;
                     break;
                 }
                 from.len = sizeof(from);
-                func_ov062_0217cfcc(sKey, &from);
+                UtilAterm_MakeKey(sKey, &from);
                 if (SOC_RecvFrom(socket, sPacket, sizeof(sPacket), SOC_MSG_DONTWAIT, &from) > 0 &&
-                    func_ov062_0217ce00(sPacket, &sSendMac)) {
-                    sOptions.deadline = func_ov062_0217f258() + 30000;
+                    UtilAterm_ParseOffer(sPacket, &sSendMac)) {
+                    sOptions.deadline = UtilAterm_GetMilliseconds() + 30000;
                     sStep = ATERM_SEND_REPLY;
                     sStatus = 4;
-                    func_ov062_0217f4d8();
+                    UtilAterm_ReportStatus();
                 }
                 break;
             case ATERM_SEND_REPLY:
-                sPacketSize = func_ov062_0217cf24(sPacket);
-                func_ov062_0217cbb4(socket, &from, sPacket, sPacketSize);
-                sent = func_ov062_0217f258();
+                sPacketSize = UtilAterm_BuildReply(sPacket);
+                UtilAterm_SendPacket(socket, &from, sPacket, sPacketSize);
+                sent = UtilAterm_GetMilliseconds();
                 sStep = ATERM_WAIT_FOR_CHALLENGE;
                 break;
             case ATERM_WAIT_FOR_CHALLENGE:
-                if (func_ov062_0217f258() >= sOptions.deadline) {
+                if (UtilAterm_GetMilliseconds() >= sOptions.deadline) {
                     SOC_Close(socket);
                     result = -4;
                     done = TRUE;
                     break;
                 }
                 if (SOC_RecvFrom(socket, sPacket, sizeof(sPacket), SOC_MSG_DONTWAIT, &from) > 0 &&
-                    func_ov062_0217ced4(sPacket, 3, sPayload, sKey)) {
-                    field = func_ov062_0217cc80(sPayload, &type, &length);
+                    UtilAterm_ReadPayload(sPacket, 3, sPayload, sKey)) {
+                    field = UtilAterm_ReadFirstField(sPayload, &type, &length);
                     if (type == 0x101) {
-                        now = func_ov062_0217f258();
+                        now = UtilAterm_GetMilliseconds();
                         memcpy(sSessionKey, field, 8);
-                        func_ov062_0217f230(sSessionKey + 8, &now, 4);
+                        UtilAterm_Md5Calc(sSessionKey + 8, &now, 4);
                         tries = 0;
                         sStep = ATERM_SEND_CHALLENGE;
                         sStatus = 5;
                         sOptions.deadline = -1;
-                        func_ov062_0217f4d8();
+                        UtilAterm_ReportStatus();
                     }
                     // Clearing the cursor keeps the original shared exit branch for steps 4 and 6.
                     field = NULL;
-                } else if (func_ov062_0217f258() >= sent + 1000) {
+                } else if (UtilAterm_GetMilliseconds() >= sent + 1000) {
                     sStep = ATERM_SEND_REPLY;
                 }
                 break;
             case ATERM_SEND_CHALLENGE:
-                sPayloadSize = func_ov062_0217cdd8(sPayload, 0x102, sSessionKey + 8, 8);
-                sPacketSize = func_ov062_0217ccb4(sPacket, 4, sPayload, sPayloadSize, sKey);
-                func_ov062_0217cbb4(socket, &from, sPacket, sPacketSize);
-                sent = func_ov062_0217f258();
+                sPayloadSize = UtilAterm_BuildPayload(sPayload, 0x102, sSessionKey + 8, 8);
+                sPacketSize = UtilAterm_BuildPacket(sPacket, 4, sPayload, sPayloadSize, sKey);
+                UtilAterm_SendPacket(socket, &from, sPacket, sPacketSize);
+                sent = UtilAterm_GetMilliseconds();
                 memset(&sProfile, 0, sizeof(sProfile));
                 sStep = ATERM_WAIT_FOR_PROFILE;
                 break;
             case ATERM_WAIT_FOR_PROFILE:
                 if (SOC_RecvFrom(socket, sPacket, sizeof(sPacket), SOC_MSG_DONTWAIT, &from) > 0 &&
-                    (sPayloadSize = func_ov062_0217ced4(sPacket, 5, sPayload, sSessionKey)) &&
-                    func_ov062_0217d0c8(sPayload)) {
+                    (sPayloadSize = UtilAterm_ReadPayload(sPacket, 5, sPayload, sSessionKey)) &&
+                    UtilAterm_ParseProfile(sPayload)) {
                     if (sProfile.ssid[0]) {
                         sAccepted = 1;
                     } else {
@@ -1547,7 +1547,7 @@ static int func_ov062_0217d4d8(void) {
                     }
                     tries = 0;
                     sStep = ATERM_SEND_ACK;
-                } else if (func_ov062_0217f258() >= sent + 1000) {
+                } else if (UtilAterm_GetMilliseconds() >= sent + 1000) {
                     if (++tries >= 10) {
                         SOC_Close(socket);
                         result = -2;
@@ -1558,23 +1558,23 @@ static int func_ov062_0217d4d8(void) {
                 }
                 break;
             case ATERM_SEND_ACK:
-                sPayloadSize = func_ov062_0217cdd8(sPayload, 0x301, &sAccepted, 1);
-                sPacketSize = func_ov062_0217ccb4(sPacket, 6, sPayload, sPayloadSize, sSessionKey);
-                if (func_ov062_0217c37c() != AP_CONNECTED) {
-                    sent = func_ov062_0217f258() + 1000;
+                sPayloadSize = UtilAterm_BuildPayload(sPayload, 0x301, &sAccepted, 1);
+                sPacketSize = UtilAterm_BuildPacket(sPacket, 6, sPayload, sPayloadSize, sSessionKey);
+                if (UtilAterm_GetApState() != AP_CONNECTED) {
+                    sent = UtilAterm_GetMilliseconds() + 1000;
                     tries = 10;
                     sStep = ATERM_FINISH;
                     break;
                 }
-                func_ov062_0217cbb4(socket, &from, sPacket, sPacketSize);
-                sent = func_ov062_0217f258();
+                UtilAterm_SendPacket(socket, &from, sPacket, sPacketSize);
+                sent = UtilAterm_GetMilliseconds();
                 sStep = ATERM_FINISH;
                 break;
             case ATERM_FINISH:
-                if (func_ov062_0217f258() >= sent + 1000) {
+                if (UtilAterm_GetMilliseconds() >= sent + 1000) {
                     if (++tries >= 10) {
                         done = TRUE;
-                        result = func_ov062_0217d350();
+                        result = UtilAterm_ConvertProfile();
                         break;
                     }
                     sStep = ATERM_SEND_ACK;
@@ -1593,20 +1593,20 @@ static int func_ov062_0217d4d8(void) {
 
 #pragma pop
 
-static void func_ov062_0217d8bc(void *arg) {
-    int result = func_ov062_0217d4d8();
+static void UtilAterm_ThreadMain(void *arg) {
+    int result = UtilAterm_RunSession();
     sThreadResult = result;
-    func_ov062_0217c69c();
+    UtilAterm_DisconnectFromTarget();
     if (result == 1) {
         sStatus = 6;
     } else {
         sStatus = 7;
     }
     sOptions.deadline = -1;
-    func_ov062_0217f4d8();
+    UtilAterm_ReportStatus();
 }
 
-static BOOL func_ov062_0217d8f4(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize) {
+static BOOL UtilAterm_AesWrapKey(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize) {
     u32 rk[80];
     u8 block[16];
     u64 counter, iv = 0xa6a6a6a6a6a6a6a6ULL;
@@ -1618,15 +1618,15 @@ static BOOL func_ov062_0217d8f4(u8 *out, const u8 *in, u32 size, const u8 *key, 
     if (n < 2) {
         return FALSE;
     }
-    rounds = func_ov062_0217dcac(rk, key, keySize * 8);
+    rounds = UtilAterm_AesSetEncryptKey(rk, key, keySize * 8);
     memcpy(out + 8, in, size);
     memcpy(block, &iv, 8);
     for (j = 0; j < 6; j++) {
         for (i = 1; i <= n; i++) {
             memcpy(block + 8, out + i * sizeof(u64), 8);
-            func_ov062_0217e0f4(rk, rounds, block, block);
+            UtilAterm_AesEncryptBlock(rk, rounds, block, block);
             counter = SwapCounter((u64)n * (u64)j + (u64)i);
-            func_ov062_0217dc64(block, (u8 *)&counter, block);
+            UtilAterm_XorBlock(block, (u8 *)&counter, block);
             memcpy(out + i * sizeof(u64), block + 8, 8);
         }
     }
@@ -1634,7 +1634,7 @@ static BOOL func_ov062_0217d8f4(u8 *out, const u8 *in, u32 size, const u8 *key, 
     return TRUE;
 }
 
-static BOOL func_ov062_0217daac(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize) {
+static BOOL UtilAterm_AesUnwrapKey(u8 *out, const u8 *in, u32 size, const u8 *key, u32 keySize) {
     u32 rk[80];
     u8 block[16];
     u64 counter, iv;
@@ -1649,15 +1649,15 @@ static BOOL func_ov062_0217daac(u8 *out, const u8 *in, u32 size, const u8 *key, 
     if (n < 2) {
         return FALSE;
     }
-    rounds = func_ov062_0217df64(rk, key, keySize * 8);
+    rounds = UtilAterm_AesSetDecryptKey(rk, key, keySize * 8);
     memcpy(block, in, 8);
     memcpy(out, in + 8, size - 1);
     for (j = 5; j >= 0; j--) {
         for (i = n; i > 0; i--) {
             counter = SwapCounter((u64)n * (u64)j + (u64)i);
-            func_ov062_0217dc64(block, (u8 *)&counter, block);
+            UtilAterm_XorBlock(block, (u8 *)&counter, block);
             memcpy(block + 8, out + (i - 1) * sizeof(u64), 8);
-            func_ov062_0217e4b0(rk, rounds, block, block);
+            UtilAterm_AesDecryptBlock(rk, rounds, block, block);
             memcpy(out + (i - 1) * sizeof(u64), block + 8, 8);
         }
     }
@@ -1667,7 +1667,7 @@ static BOOL func_ov062_0217daac(u8 *out, const u8 *in, u32 size, const u8 *key, 
     return ok;
 }
 
-static void func_ov062_0217dc64(const u8 *a, const u8 *b, u8 *out) {
+static void UtilAterm_XorBlock(const u8 *a, const u8 *b, u8 *out) {
     out[0] = a[0] ^ b[0];
     out[1] = a[1] ^ b[1];
     out[2] = a[2] ^ b[2];
@@ -1678,7 +1678,7 @@ static void func_ov062_0217dc64(const u8 *a, const u8 *b, u8 *out) {
     out[7] = a[7] ^ b[7];
 }
 
-static int func_ov062_0217dcac(u32 *rk, const u8 *key, int bits) {
+static int UtilAterm_AesSetEncryptKey(u32 *rk, const u8 *key, int bits) {
     int i = 0;
     u32 temp;
     rk[0] = READ_WORD(key + 0);
@@ -1742,10 +1742,10 @@ static int func_ov062_0217dcac(u32 *rk, const u8 *key, int bits) {
     return 0;
 }
 
-static int func_ov062_0217df64(u32 *rk, const u8 *key, int bits) {
+static int UtilAterm_AesSetDecryptKey(u32 *rk, const u8 *key, int bits) {
     int i, j, rounds;
     u32 temp;
-    rounds = func_ov062_0217dcac(rk, key, bits);
+    rounds = UtilAterm_AesSetEncryptKey(rk, key, bits);
     for (i = 0, j = rounds * 4; i < j; i += 4, j -= 4) {
         temp = rk[i + 0];
         rk[i + 0] = rk[j + 0];
@@ -1774,7 +1774,7 @@ static int func_ov062_0217df64(u32 *rk, const u8 *key, int bits) {
     return rounds;
 }
 
-static void func_ov062_0217e0f4(const u32 *rk, int rounds, const u8 *in, u8 *out) {
+static void UtilAterm_AesEncryptBlock(const u32 *rk, int rounds, const u8 *in, u8 *out) {
     u32 s0, s1, s2, s3, t0, t1, t2, t3;
     int r;
     s0 = READ_WORD(in + 0) ^ rk[0];
@@ -1810,7 +1810,7 @@ static void func_ov062_0217e0f4(const u32 *rk, int rounds, const u8 *in, u8 *out
     WRITE_WORD(out + 12, s3);
 }
 
-static void func_ov062_0217e4b0(const u32 *rk, int rounds, const u8 *in, u8 *out) {
+static void UtilAterm_AesDecryptBlock(const u32 *rk, int rounds, const u8 *in, u8 *out) {
     u32 s0, s1, s2, s3, t0, t1, t2, t3;
     int r;
     s0 = READ_WORD(in + 0) ^ rk[0];
@@ -1846,7 +1846,7 @@ static void func_ov062_0217e4b0(const u32 *rk, int rounds, const u8 *in, u8 *out
     WRITE_WORD(out + 12, s3);
 }
 
-static void func_ov062_0217e86c(Md5Context *ctx) {
+static void UtilAterm_Md5Init(Md5Context *ctx) {
     ctx->count[0] = ctx->count[1] = 0;
     ctx->state[0] = 0x67452301;
     ctx->state[1] = 0xefcdab89;
@@ -1854,7 +1854,7 @@ static void func_ov062_0217e86c(Md5Context *ctx) {
     ctx->state[3] = 0x10325476;
 }
 
-static void func_ov062_0217e894(Md5Context *ctx, const u8 *data, u32 size) {
+static void UtilAterm_Md5Update(Md5Context *ctx, const u8 *data, u32 size) {
     u32 i, index, part;
     index = (ctx->count[0] >> 3) & 63;
     if ((ctx->count[0] += size << 3) < (size << 3)) {
@@ -1863,33 +1863,33 @@ static void func_ov062_0217e894(Md5Context *ctx, const u8 *data, u32 size) {
     ctx->count[1] += size >> 29;
     part = 64 - index;
     if (size >= part) {
-        func_ov062_0217f200(ctx->buffer + index, data, part);
-        func_ov062_0217e960(ctx->state, ctx->buffer);
+        UtilAterm_Md5CopyMemory(ctx->buffer + index, data, part);
+        UtilAterm_Md5Transform(ctx->state, ctx->buffer);
         for (i = part; i + 63 < size; i += 64) {
-            func_ov062_0217e960(ctx->state, data + i);
+            UtilAterm_Md5Transform(ctx->state, data + i);
         }
         index = 0;
     } else {
         i = 0;
     }
-    func_ov062_0217f200(ctx->buffer + index, data + i, size - i);
+    UtilAterm_Md5CopyMemory(ctx->buffer + index, data + i, size - i);
 }
 
-static void func_ov062_0217e90c(u8 *out, Md5Context *ctx) {
+static void UtilAterm_Md5Final(u8 *out, Md5Context *ctx) {
     u8 bits[8];
     u32 index, padding;
-    func_ov062_0217f1a8(bits, ctx->count, 8);
+    UtilAterm_Md5Encode(bits, ctx->count, 8);
     index = (ctx->count[0] >> 3) & 63;
     padding = index < 56 ? 56 - index : 120 - index;
-    func_ov062_0217e894(ctx, sPadding, padding);
-    func_ov062_0217e894(ctx, bits, 8);
-    func_ov062_0217f1a8(out, ctx->state, 16);
-    func_ov062_0217f218(ctx, 0, sizeof(*ctx));
+    UtilAterm_Md5Update(ctx, sPadding, padding);
+    UtilAterm_Md5Update(ctx, bits, 8);
+    UtilAterm_Md5Encode(out, ctx->state, 16);
+    UtilAterm_Md5FillMemory(ctx, 0, sizeof(*ctx));
 }
 
-static void func_ov062_0217e960(u32 *state, const u8 *block) {
+static void UtilAterm_Md5Transform(u32 *state, const u8 *block) {
     u32 a = state[0], b = state[1], c = state[2], d = state[3], x[16];
-    func_ov062_0217f1d4(x, block, 64);
+    UtilAterm_Md5Decode(x, block, 64);
     MD5_STEP(MD5_F, a, b, c, d, x[0], 7, 0xd76aa478U);
     MD5_STEP(MD5_F, d, a, b, c, x[1], 12, 0xe8c7b756U);
     MD5_STEP(MD5_F, c, d, a, b, x[2], 17, 0x242070dbU);
@@ -1958,10 +1958,10 @@ static void func_ov062_0217e960(u32 *state, const u8 *block) {
     state[1] += b;
     state[2] += c;
     state[3] += d;
-    func_ov062_0217f218(x, 0, sizeof(x));
+    UtilAterm_Md5FillMemory(x, 0, sizeof(x));
 }
 
-static void func_ov062_0217f1a8(u8 *out, const u32 *in, u32 size) {
+static void UtilAterm_Md5Encode(u8 *out, const u32 *in, u32 size) {
     u32 i, j;
     for (i = 0, j = 0; j < size; i++, j += 4) {
         out[j] = (u8)in[i];
@@ -1971,39 +1971,39 @@ static void func_ov062_0217f1a8(u8 *out, const u32 *in, u32 size) {
     }
 }
 
-static void func_ov062_0217f1d4(u32 *out, const u8 *in, u32 size) {
+static void UtilAterm_Md5Decode(u32 *out, const u8 *in, u32 size) {
     u32 i, j;
     for (i = 0, j = 0; j < size; i++, j += 4) {
         out[i] = in[j] | ((u32)in[j + 1] << 8) | ((u32)in[j + 2] << 16) | ((u32)in[j + 3] << 24);
     }
 }
 
-static void func_ov062_0217f200(u8 *out, const u8 *in, u32 size) {
+static void UtilAterm_Md5CopyMemory(u8 *out, const u8 *in, u32 size) {
     u32 i;
     for (i = 0; i < size; i++) {
         out[i] = in[i];
     }
 }
 
-static void func_ov062_0217f218(void *out, int value, u32 size) {
+static void UtilAterm_Md5FillMemory(void *out, int value, u32 size) {
     u32 i;
     for (i = 0; i < size; i++) {
         ((s8 *)out)[i] = (s8)value;
     }
 }
 
-static void func_ov062_0217f230(u8 *out, const void *data, u32 size) {
+static void UtilAterm_Md5Calc(u8 *out, const void *data, u32 size) {
     Md5Context ctx;
-    func_ov062_0217e86c(&ctx);
-    func_ov062_0217e894(&ctx, data, size);
-    func_ov062_0217e90c(out, &ctx);
+    UtilAterm_Md5Init(&ctx);
+    UtilAterm_Md5Update(&ctx, data, size);
+    UtilAterm_Md5Final(out, &ctx);
 }
 
-static u32 func_ov062_0217f258(void) {
+static u32 UtilAterm_GetMilliseconds(void) {
     return OS_TicksToMilliSeconds(OS_GetTick());
 }
 
-static void *func_ov062_0217f274(u32 count, u32 size) {
+static void *UtilAterm_AllocClear(u32 count, u32 size) {
     void *ptr = sAlloc(count * size);
     if (ptr) {
         memset(ptr, 0, count * size);
@@ -2011,11 +2011,11 @@ static void *func_ov062_0217f274(u32 count, u32 size) {
     return ptr;
 }
 
-static void func_ov062_0217f298(void *ptr) {
+static void UtilAterm_Free(void *ptr) {
     sFree(ptr);
 }
 
-static int func_ov062_0217f2a8(char *text, int byte) {
+static int UtilAterm_FormatHexByte(char *text, int byte) {
     char *p = text;
     int i, digit;
     u8 value = (u8)byte;
@@ -2033,11 +2033,11 @@ static int func_ov062_0217f2a8(char *text, int byte) {
     return p - text;
 }
 
-static int func_ov062_0217f2dc(char *out, const s8 *mac) {
+static int UtilAterm_FormatMacAddress(char *out, const s8 *mac) {
     char *p = out;
     int i;
     for (i = 0; i < 6; i++) {
-        p += func_ov062_0217f2a8(p, *mac++);
+        p += UtilAterm_FormatHexByte(p, *mac++);
         if (i < 5) {
             *p++ = ':';
         }
@@ -2046,8 +2046,8 @@ static int func_ov062_0217f2dc(char *out, const s8 *mac) {
     return p - out;
 }
 
-int func_ov062_0217f310(int priority, int capacity, void (*callback)(const UtilRakuStatus *), UtilAllocFunc alloc,
-                        UtilFreeFunc free, u32 stackSize) {
+int UtilAterm_Init(int priority, int capacity, void (*callback)(const UtilRakuStatus *), UtilAllocFunc alloc,
+                   UtilFreeFunc free, u32 stackSize) {
     int result;
     if (sStatus >= 1 && sStatus <= 5) {
         return -10;
@@ -2058,7 +2058,7 @@ int func_ov062_0217f310(int priority, int capacity, void (*callback)(const UtilR
     sAlloc = alloc;
     sFree = free;
     sOptions.stackSize = stackSize;
-    result = func_ov062_0217c47c(capacity);
+    result = UtilAterm_OpenAp(capacity);
     sStarted = 1;
     if (result < 0) {
         sThreadResult = result;
@@ -2073,19 +2073,19 @@ int func_ov062_0217f310(int priority, int capacity, void (*callback)(const UtilR
         sThreadResult = -9;
         return -9;
     }
-    OS_CreateThread(&sThread, func_ov062_0217d8bc, NULL, sStack + (sOptions.stackSize & ~7), sOptions.stackSize,
+    OS_CreateThread(&sThread, UtilAterm_ThreadMain, NULL, sStack + (sOptions.stackSize & ~7), sOptions.stackSize,
                     priority);
     sStatus = 1;
-    sOptions.deadline = func_ov062_0217f258() + 60000;
+    sOptions.deadline = UtilAterm_GetMilliseconds() + 60000;
     sCancel = FALSE;
     memset(&sResult, 0, sizeof(sResult));
-    func_ov062_0217f4d8();
+    UtilAterm_ReportStatus();
     OS_WakeupThreadDirect(&sThread);
     sThreadStarted = TRUE;
     return 1;
 }
 
-int func_ov062_0217f3f8(void) {
+int UtilAterm_Destroy(void) {
     int status, result;
     if (sThreadStarted) {
         status = sStatus;
@@ -2104,35 +2104,35 @@ int func_ov062_0217f3f8(void) {
         }
         sThreadStarted = FALSE;
         if (status != sStatus) {
-            func_ov062_0217f4d8();
+            UtilAterm_ReportStatus();
         }
     }
     if (sStarted > 0) {
-        result = func_ov062_0217c520();
+        result = UtilAterm_CloseAp();
         sStarted = 0;
         return result;
     }
     return -10;
 }
 
-static int func_ov062_0217f48c(UtilRakuStatus *status) {
+static int UtilAterm_GetStatus(UtilRakuStatus *status) {
     status->state = sStatus;
     if (sOptions.deadline == -1) {
         status->remaining = -1;
     } else {
-        status->remaining = sOptions.deadline - func_ov062_0217f258();
+        status->remaining = sOptions.deadline - UtilAterm_GetMilliseconds();
     }
     status->result = sThreadResult;
     return 1;
 }
 
-int func_ov062_0217f4c4(UtilRakuConfig *config) {
+int UtilAterm_GetResult(UtilRakuConfig *config) {
     memcpy(config, &sResult, sizeof(sResult));
     return 1;
 }
 
-static void func_ov062_0217f4d8(void) {
+static void UtilAterm_ReportStatus(void) {
     UtilRakuStatus status;
-    func_ov062_0217f48c(&status);
+    UtilAterm_GetStatus(&status);
     sReport(&status);
 }

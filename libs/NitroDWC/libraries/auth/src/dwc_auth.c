@@ -30,142 +30,138 @@ typedef struct {
     BOOL abort;
 } DWCAuth;
 
+DWCHttpParam gAuthHttpParam = {"https://nas.test.nintendowifi.net/ac", DWCHTTP_POST, 4096, NULL, NULL, FALSE, 20000};
 
-DWCHttpParam data_ov062_021c9e94 = {
-    "https://nas.test.nintendowifi.net/ac", DWCHTTP_POST, 4096, NULL, NULL, FALSE, 20000
-};
-
-static BOOL data_ov062_021cf5c8;
+static BOOL sAuthIsWfc;
 DWCAuthIngamesnCheckResult DWCauthingamesncheckresult;
-static DWCAuth *data_ov062_021cf5cc;
-static DWCWiFiInfo data_ov062_021cf5d0;
+static DWCAuth *sAuthWork;
+static DWCWiFiInfo sAuthWiFiInfo;
 
-extern BOOL data_ov062_021cf5ec;
+extern BOOL gNetcheckRedirected;
 
-
-static void func_ov062_02165b80(void);
-static DWCAuthError func_ov062_02165e24(BOOL init);
-static void func_ov062_02165f34(void *arg);
-static DWCAuthError func_ov062_021661e8(void);
-static DWCAuthError func_ov062_021663c0(void);
-static DWCAuthError func_ov062_02166688(DWCHttp *http, const char *gsbrcd, const u16 *ingamesn);
-static void func_ov062_0216682c(DWCAuthError error);
-
+static void DWCi_Auth_StartThread(void);
+static DWCAuthError DWCi_Auth_StartRequest(BOOL init);
+static void DWCi_Auth_ThreadMain(void *arg);
+static DWCAuthError DWCi_Auth_HandleResponse(void);
+static DWCAuthError DWCi_Auth_ParseResponse(void);
+static DWCAuthError DWCi_Auth_AddPostItems(DWCHttp *http, const char *gsbrcd, const u16 *ingamesn);
+static void DWCi_Auth_SetError(DWCAuthError error);
 
 void DWC_Auth_SetCustomNas(const char *nasaddr) {
-    data_ov062_021c9e94.url = nasaddr;
+    gAuthHttpParam.url = nasaddr;
 }
 
-const char *func_ov062_02165a4c(void) {
-    return data_ov062_021c9e94.url;
+const char *DWCi_Auth_GetNasUrl(void) {
+    return gAuthHttpParam.url;
 }
 
 DWCAuthError DWC_Auth_Create(DWCAuthParam *param, void *http) {
     DWCAuthAlloc authAlloc = param->alloc;
 
-    if (data_ov062_021cf5cc != NULL) {
+    if (sAuthWork != NULL) {
         return DWCAUTH_E_MEMERR;
     }
 
-    data_ov062_021cf5cc = authAlloc((unsigned long)"ALLOC DWCauth", sizeof(DWCAuth));
+    sAuthWork = authAlloc((unsigned long)"ALLOC DWCauth", sizeof(DWCAuth));
 
-    if (data_ov062_021cf5cc == NULL) {
+    if (sAuthWork == NULL) {
         return DWCAUTH_E_MEMERR;
     }
 
-    MI_CpuClear8(data_ov062_021cf5cc, sizeof(DWCAuth));
-    data_ov062_021cf5cc->http = http;
+    MI_CpuClear8(sAuthWork, sizeof(DWCAuth));
+    sAuthWork->http = http;
     DWCauthingamesncheckresult = DWC_AUTH_INGAMESN_NOT_CHECKED;
-    MI_CpuClear8(&data_ov062_021cf5cc->result, sizeof(DWCAuthResult));
-    data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
-    data_ov062_021cf5cc->param = *param;
-    data_ov062_021cf5cc->param.ingamesn[DWCAUTH_INGAMESN_LEN - 1] = 0;
-    data_ov062_021cf5cc->param.gsbrcd[DWCAUTH_GSBRCDBYTES - 1] = '\0';
-    data_ov062_021cf5cc->error = func_ov062_02165e24(TRUE);
+    MI_CpuClear8(&sAuthWork->result, sizeof(DWCAuthResult));
+    sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
+    sAuthWork->param = *param;
+    sAuthWork->param.ingamesn[DWCAUTH_INGAMESN_LEN - 1] = 0;
+    sAuthWork->param.gsbrcd[DWCAUTH_GSBRCDBYTES - 1] = '\0';
+    sAuthWork->error = DWCi_Auth_StartRequest(TRUE);
 
-    if (data_ov062_021cf5cc->error != DWCAUTH_E_NOERR) {
-        return data_ov062_021cf5cc->error;
+    if (sAuthWork->error != DWCAUTH_E_NOERR) {
+        return sAuthWork->error;
     }
 
-    data_ov062_021cf5c8 = FALSE;
-    func_ov062_02165b80();
+    sAuthIsWfc = FALSE;
+    DWCi_Auth_StartThread();
 
     return DWCAUTH_E_NOERR;
 }
 
-static void func_ov062_02165b80(void) {
-    OS_InitMutex(&data_ov062_021cf5cc->mutex);
-    data_ov062_021cf5cc->abort = FALSE;
+static void DWCi_Auth_StartThread(void) {
+    OS_InitMutex(&sAuthWork->mutex);
+    sAuthWork->abort = FALSE;
 
-    if ((OS_GetThreadId(&data_ov062_021cf5cc->thread) != 0) && !OS_IsThreadTerminated(&data_ov062_021cf5cc->thread)) {
+    if ((OS_GetThreadId(&sAuthWork->thread) != 0) && !OS_IsThreadTerminated(&sAuthWork->thread)) {
         return;
     }
 
-    OS_CreateThread(&data_ov062_021cf5cc->thread, func_ov062_02165f34, &data_ov062_021cf5cc, data_ov062_021cf5cc->stack + AUTH_STACK_SIZE, AUTH_STACK_SIZE, AUTH_THREAD_PRIO);
-    OS_WakeupThreadDirect(&data_ov062_021cf5cc->thread);
+    OS_CreateThread(&sAuthWork->thread, DWCi_Auth_ThreadMain, &sAuthWork, sAuthWork->stack + AUTH_STACK_SIZE,
+                    AUTH_STACK_SIZE, AUTH_THREAD_PRIO);
+    OS_WakeupThreadDirect(&sAuthWork->thread);
 }
 
 void DWC_Auth_Abort(void) {
-    if (data_ov062_021cf5cc == NULL) {
+    if (sAuthWork == NULL) {
         return;
     }
 
-    OS_LockMutex(&data_ov062_021cf5cc->mutex);
-    data_ov062_021cf5cc->abort = TRUE;
-    OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
+    OS_LockMutex(&sAuthWork->mutex);
+    sAuthWork->abort = TRUE;
+    OS_UnlockMutex(&sAuthWork->mutex);
 
-    if (data_ov062_021cf5cc->http != NULL) {
-        DWC_Http_Abort(data_ov062_021cf5cc->http);
+    if (sAuthWork->http != NULL) {
+        DWC_Http_Abort(sAuthWork->http);
     }
 
-    if (OS_GetThreadId(&data_ov062_021cf5cc->thread) != 0) {
-        OS_JoinThread(&data_ov062_021cf5cc->thread);
+    if (OS_GetThreadId(&sAuthWork->thread) != 0) {
+        OS_JoinThread(&sAuthWork->thread);
     }
 }
 
 void DWC_Auth_Destroy(void) {
     DWCAuthFree authFree;
 
-    if (data_ov062_021cf5cc == NULL) {
+    if (sAuthWork == NULL) {
         return;
     }
 
-    authFree = data_ov062_021cf5cc->param.free;
+    authFree = sAuthWork->param.free;
 
-    if (data_ov062_021cf5cc->http != NULL) {
-        DWC_Http_Destroy(data_ov062_021cf5cc->http);
+    if (sAuthWork->http != NULL) {
+        DWC_Http_Destroy(sAuthWork->http);
     }
 
-    authFree((unsigned long)"FREE DWCauth", data_ov062_021cf5cc, 0);
-    data_ov062_021cf5cc = NULL;
+    authFree((unsigned long)"FREE DWCauth", sAuthWork, 0);
+    sAuthWork = NULL;
 }
 
 void DWC_Auth_Join(void) {
-    if (OS_GetThreadId(&data_ov062_021cf5cc->thread) != 0) {
-        OS_JoinThread(&data_ov062_021cf5cc->thread);
+    if (OS_GetThreadId(&sAuthWork->thread) != 0) {
+        OS_JoinThread(&sAuthWork->thread);
     }
 }
 
 DWCAuthError DWC_Auth_GetError(void) {
     DWCAuthError error;
 
-    if (data_ov062_021cf5cc == NULL) {
+    if (sAuthWork == NULL) {
         return DWCAUTH_E_NOTINITIALIZED;
     }
 
-    OS_LockMutex(&data_ov062_021cf5cc->mutex);
-    error = data_ov062_021cf5cc->error;
-    OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
+    OS_LockMutex(&sAuthWork->mutex);
+    error = sAuthWork->error;
+    OS_UnlockMutex(&sAuthWork->mutex);
 
     return error;
 }
 
 void DWC_Auth_GetResult(DWCAuthResult *result) {
-    if (data_ov062_021cf5cc == NULL) {
+    if (sAuthWork == NULL) {
         MI_CpuClear8(result, sizeof(DWCAuthResult));
     }
 
-    MI_CpuCopy8(&data_ov062_021cf5cc->result, result, sizeof(DWCAuthResult));
+    MI_CpuCopy8(&sAuthWork->result, result, sizeof(DWCAuthResult));
 
     if ((result->returncode < AUTH_RETURNCODE_BASE) || (result->returncode >= AUTH_RETURNCODE_MAX)) {
         result->returncode = 20998;
@@ -176,38 +172,38 @@ void DWC_Auth_GetResult(DWCAuthResult *result) {
     }
 }
 
-static DWCAuthError func_ov062_02165e24(BOOL init) {
-    if (strcmp(data_ov062_021c9e94.url, "https://nas.nintendowifi.net/ac") != 0) {
-        data_ov062_021c9e94.ignoreca = TRUE;
+static DWCAuthError DWCi_Auth_StartRequest(BOOL init) {
+    if (strcmp(gAuthHttpParam.url, "https://nas.nintendowifi.net/ac") != 0) {
+        gAuthHttpParam.ignoreca = TRUE;
     }
 
-    data_ov062_021c9e94.alloc = data_ov062_021cf5cc->param.alloc;
-    data_ov062_021c9e94.free = data_ov062_021cf5cc->param.free;
+    gAuthHttpParam.alloc = sAuthWork->param.alloc;
+    gAuthHttpParam.free = sAuthWork->param.free;
 
-    if (DWC_Http_Create(data_ov062_021cf5cc->http, &data_ov062_021c9e94) != DWCHTTP_E_NOERR) {
+    if (DWC_Http_Create(sAuthWork->http, &gAuthHttpParam) != DWCHTTP_E_NOERR) {
         return DWCAUTH_E_HTTPINITERR;
     }
 
     if (init == TRUE) {
-        DWCi_BM_GetWiFiInfo(&data_ov062_021cf5d0);
+        DWCi_BM_GetWiFiInfo(&sAuthWiFiInfo);
     }
 
-    data_ov062_021cf5cc->error = func_ov062_02166688(data_ov062_021cf5cc->http, data_ov062_021cf5cc->param.gsbrcd, data_ov062_021cf5cc->param.ingamesn);
+    sAuthWork->error = DWCi_Auth_AddPostItems(sAuthWork->http, sAuthWork->param.gsbrcd, sAuthWork->param.ingamesn);
 
-    if (data_ov062_021cf5cc->error != DWCAUTH_E_NOERR) {
+    if (sAuthWork->error != DWCAUTH_E_NOERR) {
         return DWCAUTH_E_HTTPINITERR;
     }
 
-    if (DWC_Http_FinishHeader(data_ov062_021cf5cc->http) != DWCHTTP_E_NOERR) {
+    if (DWC_Http_FinishHeader(sAuthWork->http) != DWCHTTP_E_NOERR) {
         return DWCAUTH_E_HTTPINITERR;
     }
 
-    DWC_Http_StartThread(data_ov062_021cf5cc->http, OS_GetThreadPriority(OS_GetCurrentThread()) - 1);
+    DWC_Http_StartThread(sAuthWork->http, OS_GetThreadPriority(OS_GetCurrentThread()) - 1);
 
     return DWCAUTH_E_NOERR;
 }
 
-static void func_ov062_02165f34(void *arg) {
+static void DWCi_Auth_ThreadMain(void *arg) {
 #pragma unused(arg)
     int retry = 0;
     BOOL init;
@@ -215,46 +211,45 @@ static void func_ov062_02165f34(void *arg) {
     DWCAuthError error;
 
     while (TRUE) {
-        if (OS_GetThreadId(&data_ov062_021cf5cc->http->thread) != 0) {
-            OS_JoinThread(&data_ov062_021cf5cc->http->thread);
+        if (OS_GetThreadId(&sAuthWork->http->thread) != 0) {
+            OS_JoinThread(&sAuthWork->http->thread);
         }
 
-        if (data_ov062_021cf5cc->http->error != DWCHTTP_E_FINISH) {
-            data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
+        if (sAuthWork->http->error != DWCHTTP_E_FINISH) {
+            sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
 
-            if (data_ov062_021cf5cc->http->error == DWCHTTP_E_ABORT) {
-                func_ov062_0216682c(DWCAUTH_E_ABORT);
+            if (sAuthWork->http->error == DWCHTTP_E_ABORT) {
+                DWCi_Auth_SetError(DWCAUTH_E_ABORT);
                 return;
             }
 
             if (retry > AUTH_MAX_RETRY) {
-                if (data_ov062_021cf5cc->http->error == DWCHTTP_E_DNSERR) {
-                    func_ov062_0216682c(DWCAUTH_E_DNSERR);
+                if (sAuthWork->http->error == DWCHTTP_E_DNSERR) {
+                    DWCi_Auth_SetError(DWCAUTH_E_DNSERR);
                     return;
                 }
 
-                if (data_ov062_021cf5cc->http->error == DWCHTTP_E_CONERR) {
-                    func_ov062_0216682c(DWCAUTH_E_HTTPCONERR);
+                if (sAuthWork->http->error == DWCHTTP_E_CONERR) {
+                    DWCi_Auth_SetError(DWCAUTH_E_HTTPCONERR);
                     return;
                 }
 
-                func_ov062_0216682c(DWCAUTH_E_HTTPERR);
+                DWCi_Auth_SetError(DWCAUTH_E_HTTPERR);
                 return;
             }
 
             retry++;
             init = TRUE;
-        }
-        else {
-            error = func_ov062_021661e8();
+        } else {
+            error = DWCi_Auth_HandleResponse();
 
             switch (error) {
             case DWCAUTH_E_FINISH:
-                func_ov062_0216682c(DWCAUTH_E_FINISH);
+                DWCi_Auth_SetError(DWCAUTH_E_FINISH);
                 return;
             case DWCAUTH_E_NASALREADYEXIST:
                 if (retry > AUTH_MAX_RETRY) {
-                    func_ov062_0216682c(DWCAUTH_E_NASALREADYEXIST);
+                    DWCi_Auth_SetError(DWCAUTH_E_NASALREADYEXIST);
                     return;
                 }
 
@@ -262,11 +257,11 @@ static void func_ov062_02165f34(void *arg) {
                 init = FALSE;
                 break;
             case DWCAUTH_E_NASACCTEXPIRE:
-                func_ov062_0216682c(error);
+                DWCi_Auth_SetError(error);
                 return;
             default:
                 if (retry >= AUTH_MAX_RETRY) {
-                    func_ov062_0216682c(error);
+                    DWCi_Auth_SetError(error);
                     return;
                 }
 
@@ -279,59 +274,59 @@ static void func_ov062_02165f34(void *arg) {
         start = OS_GetTick();
 
         while (OS_TicksToMilliSeconds(OS_GetTick() - start) < AUTH_RETRY_WAIT) {
-            OS_LockMutex(&data_ov062_021cf5cc->mutex);
+            OS_LockMutex(&sAuthWork->mutex);
 
-            if (data_ov062_021cf5cc->abort == TRUE) {
-                data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
-                OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
-                func_ov062_0216682c(DWCAUTH_E_ABORT);
+            if (sAuthWork->abort == TRUE) {
+                sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
+                OS_UnlockMutex(&sAuthWork->mutex);
+                DWCi_Auth_SetError(DWCAUTH_E_ABORT);
                 return;
             }
 
-            OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
+            OS_UnlockMutex(&sAuthWork->mutex);
             OS_Sleep(AUTH_RETRY_WAIT);
         }
 
-        DWC_Http_Destroy(data_ov062_021cf5cc->http);
-        OS_LockMutex(&data_ov062_021cf5cc->mutex);
-        data_ov062_021cf5cc->error = func_ov062_02165e24(init);
+        DWC_Http_Destroy(sAuthWork->http);
+        OS_LockMutex(&sAuthWork->mutex);
+        sAuthWork->error = DWCi_Auth_StartRequest(init);
 
-        if (data_ov062_021cf5cc->error != DWCAUTH_E_NOERR) {
-            data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
-            OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
+        if (sAuthWork->error != DWCAUTH_E_NOERR) {
+            sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
+            OS_UnlockMutex(&sAuthWork->mutex);
             return;
         }
 
-        OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
+        OS_UnlockMutex(&sAuthWork->mutex);
     }
 }
 
-static DWCAuthError func_ov062_021661e8(void) {
-    DWCAuthAlloc authAlloc = data_ov062_021cf5cc->param.alloc;
-    DWCAuthFree authFree = data_ov062_021cf5cc->param.free;
+static DWCAuthError DWCi_Auth_HandleResponse(void) {
+    DWCAuthAlloc authAlloc = sAuthWork->param.alloc;
+    DWCAuthFree authFree = sAuthWork->param.free;
     void *work;
 
-    if (DWC_Http_ParseResult(data_ov062_021cf5cc->http, FALSE) != TRUE) {
-        data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
+    if (DWC_Http_ParseResult(sAuthWork->http, FALSE) != TRUE) {
+        sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
         return DWCAUTH_E_NASPARSEERR;
     }
 
-    if (func_ov062_021663c0() != DWCAUTH_E_NOERR) {
+    if (DWCi_Auth_ParseResponse() != DWCAUTH_E_NOERR) {
         return DWCAUTH_E_NASPARSEERR;
     }
 
-    if (data_ov062_021cf5cc->result.returncode < AUTH_RETURNCODE_ERROR) {
-        if (data_ov062_021cf5cc->result.returncode == 20002) {
+    if (sAuthWork->result.returncode < AUTH_RETURNCODE_ERROR) {
+        if (sAuthWork->result.returncode == 20002) {
             work = authAlloc((unsigned long)"ALLOC bmwork", 0x700 + 31);
 
             if (work == NULL) {
-                data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
+                sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
                 return DWCAUTH_E_MEMERR;
             }
 
-            if (DWCi_AUTH_UpDateWiFiID(&data_ov062_021cf5d0, (void *)MATH_ROUNDUP((u32)work, 32)) != TRUE) {
+            if (DWCi_AUTH_UpDateWiFiID(&sAuthWiFiInfo, (void *)MATH_ROUNDUP((u32)work, 32)) != TRUE) {
                 authFree((unsigned long)"FREE bmwork", work, 0);
-                data_ov062_021cf5cc->result.returncode = AUTH_RETURNCODE_ERROR;
+                sAuthWork->result.returncode = AUTH_RETURNCODE_ERROR;
                 return DWCAUTH_E_BMERR;
             }
 
@@ -341,33 +336,33 @@ static DWCAuthError func_ov062_021661e8(void) {
         return DWCAUTH_E_FINISH;
     }
 
-    switch (data_ov062_021cf5cc->result.returncode) {
-    case 20104:
-        DWCi_AUTH_RemakeWiFiID(&data_ov062_021cf5d0);
-        data_ov062_021cf5cc->result.returncode = 20104;
-        return DWCAUTH_E_NASALREADYEXIST;
-    case 20108:
-        work = authAlloc((unsigned long)"ALLOC bmwork", 0x700);
+    switch (sAuthWork->result.returncode) {
+        case 20104:
+            DWCi_AUTH_RemakeWiFiID(&sAuthWiFiInfo);
+            sAuthWork->result.returncode = 20104;
+            return DWCAUTH_E_NASALREADYEXIST;
+        case 20108:
+            work = authAlloc((unsigned long)"ALLOC bmwork", 0x700);
 
-        if (work == NULL) {
-            data_ov062_021cf5cc->result.returncode = 20108;
+            if (work == NULL) {
+                sAuthWork->result.returncode = 20108;
+                return DWCAUTH_E_NASACCTEXPIRE;
+            }
+
+            DWCi_AUTH_MakeWiFiID((void *)MATH_ROUNDUP((u32)work, 32));
+            authFree((unsigned long)"FREE bmwork", work, 0);
+            sAuthWork->result.returncode = 20108;
             return DWCAUTH_E_NASACCTEXPIRE;
-        }
-
-        DWCi_AUTH_MakeWiFiID((void *)MATH_ROUNDUP((u32)work, 32));
-        authFree((unsigned long)"FREE bmwork", work, 0);
-        data_ov062_021cf5cc->result.returncode = 20108;
-        return DWCAUTH_E_NASACCTEXPIRE;
     }
 
     return DWCAUTH_E_NASERR;
 }
 
-static DWCAuthError func_ov062_021663c0(void) {
+static DWCAuthError DWCi_Auth_ParseResponse(void) {
     char *end = NULL;
     int code;
 
-    end = DWC_Http_GetResult(data_ov062_021cf5cc->http, "Date");
+    end = DWC_Http_GetResult(sAuthWork->http, "Date");
 
     if (end != NULL) {
         DWC_Auth_SetNasTimeDiff(end);
@@ -375,45 +370,51 @@ static DWCAuthError func_ov062_021663c0(void) {
 
     end = NULL;
     errno = 0;
-    code = atoi(DWC_Http_GetResult(data_ov062_021cf5cc->http, "httpresult"));
+    code = atoi(DWC_Http_GetResult(sAuthWork->http, "httpresult"));
 
     if (errno == ERANGE) {
-        data_ov062_021cf5cc->result.returncode = 20101;
+        sAuthWork->result.returncode = 20101;
         return DWCAUTH_E_HTTPPARSEERR;
     }
 
     if (code != 200) {
-        data_ov062_021cf5cc->result.returncode = code + 23000;
+        sAuthWork->result.returncode = code + 23000;
         return DWCAUTH_E_NASERR;
     }
 
-    if (DWC_Http_GetBase64DecodedResult(data_ov062_021cf5cc->http, "returncd", data_ov062_021cf5cc->result.retcode, sizeof(data_ov062_021cf5cc->result.retcode)) <= 0) {
-        data_ov062_021cf5cc->result.returncode = 20101;
+    if (DWC_Http_GetBase64DecodedResult(sAuthWork->http, "returncd", sAuthWork->result.retcode,
+                                        sizeof(sAuthWork->result.retcode)) <= 0) {
+        sAuthWork->result.returncode = 20101;
         return DWCAUTH_E_NASPARSEERR;
     }
 
-    code = strtol(data_ov062_021cf5cc->result.retcode, &end, 10);
+    code = strtol(sAuthWork->result.retcode, &end, 10);
 
-    if (end != data_ov062_021cf5cc->result.retcode + strlen(data_ov062_021cf5cc->result.retcode)) {
-        data_ov062_021cf5cc->result.returncode = 20101;
+    if (end != sAuthWork->result.retcode + strlen(sAuthWork->result.retcode)) {
+        sAuthWork->result.returncode = 20101;
         return DWCAUTH_E_HTTPPARSEERR;
     }
 
-    data_ov062_021cf5cc->result.returncode = code + AUTH_RETURNCODE_BASE;
+    sAuthWork->result.returncode = code + AUTH_RETURNCODE_BASE;
 
     if (code < 100) {
-        data_ov062_021cf5cc->result.token[0] = '\0';
-        data_ov062_021cf5cc->result.locator[0] = '\0';
-        data_ov062_021cf5cc->result.challenge[0] = '\0';
-        data_ov062_021cf5cc->result.datetime[0] = '\0';
-        data_ov062_021cf5cc->result.cookie[0] = '\0';
+        sAuthWork->result.token[0] = '\0';
+        sAuthWork->result.locator[0] = '\0';
+        sAuthWork->result.challenge[0] = '\0';
+        sAuthWork->result.datetime[0] = '\0';
+        sAuthWork->result.cookie[0] = '\0';
 
-        DWC_Http_GetBase64DecodedResult(data_ov062_021cf5cc->http, "token", data_ov062_021cf5cc->result.token, sizeof(data_ov062_021cf5cc->result.token));
-        DWC_Http_GetBase64DecodedResult(data_ov062_021cf5cc->http, "locator", data_ov062_021cf5cc->result.locator, sizeof(data_ov062_021cf5cc->result.locator));
-        DWC_Http_GetBase64DecodedResult(data_ov062_021cf5cc->http, "challenge", data_ov062_021cf5cc->result.challenge, sizeof(data_ov062_021cf5cc->result.challenge));
-        DWC_Http_GetBase64DecodedResult(data_ov062_021cf5cc->http, "datetime", data_ov062_021cf5cc->result.datetime, sizeof(data_ov062_021cf5cc->result.datetime));
-        DWC_Http_GetRawResult(data_ov062_021cf5cc->http, "Set-Cookie", data_ov062_021cf5cc->result.cookie, sizeof(data_ov062_021cf5cc->result.cookie));
-        data_ov062_021cf5cc->result.cookie[43] = '\0';
+        DWC_Http_GetBase64DecodedResult(sAuthWork->http, "token", sAuthWork->result.token,
+                                        sizeof(sAuthWork->result.token));
+        DWC_Http_GetBase64DecodedResult(sAuthWork->http, "locator", sAuthWork->result.locator,
+                                        sizeof(sAuthWork->result.locator));
+        DWC_Http_GetBase64DecodedResult(sAuthWork->http, "challenge", sAuthWork->result.challenge,
+                                        sizeof(sAuthWork->result.challenge));
+        DWC_Http_GetBase64DecodedResult(sAuthWork->http, "datetime", sAuthWork->result.datetime,
+                                        sizeof(sAuthWork->result.datetime));
+        DWC_Http_GetRawResult(sAuthWork->http, "Set-Cookie", sAuthWork->result.cookie,
+                              sizeof(sAuthWork->result.cookie));
+        sAuthWork->result.cookie[43] = '\0';
 
         if (code != 40) {
             DWCauthingamesncheckresult = DWC_AUTH_INGAMESN_VALID;
@@ -426,15 +427,14 @@ static DWCAuthError func_ov062_021663c0(void) {
     return DWCAUTH_E_NOERR;
 }
 
-static DWCAuthError func_ov062_02166688(DWCHttp *http, const char *gsbrcd, const u16 *ingamesn) {
+static DWCAuthError DWCi_Auth_AddPostItems(DWCHttp *http, const char *gsbrcd, const u16 *ingamesn) {
     DWCAuthCalInfo info;
 
-    if (data_ov062_021cf5d0.attestedUserId == 0) {
+    if (sAuthWiFiInfo.attestedUserId == 0) {
         if (DWC_Http_Add_PostBase64Item(http, "action", "acctcreate", strlen("acctcreate")) != DWCHTTP_E_NOERR) {
             return DWCAUTH_E_CANTADDPOSTITEM;
         }
-    }
-    else {
+    } else {
         if (DWC_Http_Add_PostBase64Item(http, "action", "login", strlen("login")) != DWCHTTP_E_NOERR) {
             return DWCAUTH_E_CANTADDPOSTITEM;
         }
@@ -444,15 +444,15 @@ static DWCAuthError func_ov062_02166688(DWCHttp *http, const char *gsbrcd, const
         }
     }
 
-    if (!DWC_Auth_GetCalInfoFromWiFiInfo(&info, &data_ov062_021cf5d0)) {
+    if (!DWC_Auth_GetCalInfoFromWiFiInfo(&info, &sAuthWiFiInfo)) {
         return DWCAUTH_E_CALERR;
     }
 
-    if (!DWC_Auth_SetCalInfoToHttp(http, &info, data_ov062_021cf5ec)) {
+    if (!DWC_Auth_SetCalInfoToHttp(http, &info, gNetcheckRedirected)) {
         return DWCAUTH_E_CANTADDPOSTITEM;
     }
 
-    if (data_ov062_021cf5c8 == TRUE) {
+    if (sAuthIsWfc == TRUE) {
         if (DWC_Http_Add_PostBase64Item(http, "iswfc", "Y", strlen("Y")) != DWCHTTP_E_NOERR) {
             return DWCAUTH_E_CANTADDPOSTITEM;
         }
@@ -467,8 +467,8 @@ static DWCAuthError func_ov062_02166688(DWCHttp *http, const char *gsbrcd, const
     return DWCAUTH_E_NOERR;
 }
 
-static void func_ov062_0216682c(DWCAuthError error) {
-    OS_LockMutex(&data_ov062_021cf5cc->mutex);
-    data_ov062_021cf5cc->error = error;
-    OS_UnlockMutex(&data_ov062_021cf5cc->mutex);
+static void DWCi_Auth_SetError(DWCAuthError error) {
+    OS_LockMutex(&sAuthWork->mutex);
+    sAuthWork->error = error;
+    OS_UnlockMutex(&sAuthWork->mutex);
 }

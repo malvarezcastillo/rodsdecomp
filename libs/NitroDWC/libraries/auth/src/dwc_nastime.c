@@ -9,10 +9,8 @@ s64 DWCnastimediff = 0;
 s64 DWCnastimediffbase = 0;
 BOOL DWCnastimediffvalid = FALSE;
 
-static const char *data_ov062_021ca534[12] = {
-    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-};
-
+static const char *sNasTimeMonthNames[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                             "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
 
 BOOL DWC_Auth_SetNasTimeDiff(const char *date) {
     RTCDate rtcDate;
@@ -55,7 +53,7 @@ BOOL DWC_Auth_SetNasTimeDiff(const char *date) {
     rtcDate.month = 13;
 
     for (i = 0; i < 12; i++) {
-        if (strcmp(data_ov062_021ca534[i], &buf[8]) == 0) {
+        if (strcmp(sNasTimeMonthNames[i], &buf[8]) == 0) {
             rtcDate.month = (u32)(i + 1);
             break;
         }

@@ -2,67 +2,67 @@
 #include <string.h>
 #include <ac/dwc_ac_private.h>
 
-static const char data_ov062_021c66b8[8] = "FREESPOT";
-static const char data_ov062_021c66b0[8] = "Wayport2";
-static const char data_ov062_021c66c0[] = "NINTENDOWFC";
+static const char sAcFreespotSsid[8] = "FREESPOT";
+static const char sAcWayportSsid[8] = "Wayport2";
+static const char sAcNintendoWfcSsid[] = "NINTENDOWFC";
 
-static u8 func_ov062_02162c40(DWCACWork *work);
-static u8 func_ov062_02162ca0(DWCACWork *work);
-static u8 func_ov062_02162d8c(DWCACWork *work);
-static u8 func_ov062_02162e94(DWCACWork *work);
-static u8 func_ov062_02162f24(DWCACWork *work);
+static u8 DWCi_AC_MakeBeaconList(DWCACWork *work);
+static u8 DWCi_AC_MakeActiveList(DWCACWork *work);
+static u8 DWCi_AC_MakeConfigList(DWCACWork *work);
+static u8 DWCi_AC_MarkUnsearchedAps(DWCACWork *work);
+static u8 DWCi_AC_FindUnsearchedAp(DWCACWork *work);
 
-u8 func_ov062_02162b60(int mode) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+u8 DWCi_AC_MakeSearchList(int mode) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     switch (mode) {
         case 0:
             MI_CpuClear32(work->search, sizeof(work->search));
-            work->searchNum = func_ov062_02162c40(work);
+            work->searchNum = DWCi_AC_MakeBeaconList(work);
             break;
         case 1:
-            work->searchNum = func_ov062_02162e94(work);
-            work->searchIndex = func_ov062_02162f24(work);
+            work->searchNum = DWCi_AC_MarkUnsearchedAps(work);
+            work->searchIndex = DWCi_AC_FindUnsearchedAp(work);
             break;
         case 2:
             MI_CpuClear32(work->search, sizeof(work->search));
             work->searchIndex = 0;
-            work->searchNum = func_ov062_02162ca0(work);
+            work->searchNum = DWCi_AC_MakeActiveList(work);
             break;
     }
     return work->searchNum;
 }
 
-int func_ov062_02162bf4(WMBssDesc *bssDesc) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+int DWCi_AC_GetFreespotType(WMBssDesc *bssDesc) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     if (work->connectType == 0 || work->connectType == 6) {
-        if (strncmp((char *)bssDesc->ssid, data_ov062_021c66b8, sizeof(data_ov062_021c66b8)) == 0) {
+        if (strncmp((char *)bssDesc->ssid, sAcFreespotSsid, sizeof(sAcFreespotSsid)) == 0) {
             return DWC_AC_TYPE_FREESPOT;
         }
     }
     return 0;
 }
 
-static u8 func_ov062_02162c40(DWCACWork *work) {
+static u8 DWCi_AC_MakeBeaconList(DWCACWork *work) {
     DWCACSearchAp *search = work->search;
-    u8 num = func_ov062_02162d8c(work);
+    u8 num = DWCi_AC_MakeConfigList(work);
 
     search += num;
     if (work->connectType == 0 || work->connectType == 6) {
-        MI_CpuCopy8(data_ov062_021c66b8, search->ssid, sizeof(data_ov062_021c66b8));
-        search->ssidLength = sizeof(data_ov062_021c66b8);
+        MI_CpuCopy8(sAcFreespotSsid, search->ssid, sizeof(sAcFreespotSsid));
+        search->ssidLength = sizeof(sAcFreespotSsid);
         search->type = DWC_AC_TYPE_FREESPOT;
         num++;
     }
     return num;
 }
 
-static u8 func_ov062_02162ca0(DWCACWork *work) {
+static u8 DWCi_AC_MakeActiveList(DWCACWork *work) {
     u8 num;
     DWCACSearchAp *search = work->search;
 
-    num = func_ov062_02162d8c(work);
+    num = DWCi_AC_MakeConfigList(work);
     search += num;
     if (work->connectType == 0 || work->connectType == 4) {
         MI_CpuCopy8("NWCUSBAP", search->ssid, 8);
@@ -72,15 +72,15 @@ static u8 func_ov062_02162ca0(DWCACWork *work) {
         search++;
     }
     if (work->connectType == 0 || work->connectType == 7) {
-        MI_CpuCopy8(data_ov062_021c66b0, search->ssid, sizeof(data_ov062_021c66b0));
-        search->ssidLength = sizeof(data_ov062_021c66b0);
+        MI_CpuCopy8(sAcWayportSsid, search->ssid, sizeof(sAcWayportSsid));
+        search->ssidLength = sizeof(sAcWayportSsid);
         search->type = DWC_AC_TYPE_WAYPORT;
         num++;
         search++;
     }
     if (work->connectType == 0 || work->connectType == 8) {
-        MI_CpuCopy8(data_ov062_021c66c0, search->ssid, sizeof(data_ov062_021c66c0) - 1);
-        search->ssidLength = sizeof(data_ov062_021c66c0) - 1;
+        MI_CpuCopy8(sAcNintendoWfcSsid, search->ssid, sizeof(sAcNintendoWfcSsid) - 1);
+        search->ssidLength = sizeof(sAcNintendoWfcSsid) - 1;
         search->type = DWC_AC_TYPE_NINTENDOWFC;
         num++;
     }
@@ -104,7 +104,7 @@ static inline BOOL AddConfigSsid(DWCACSearchAp *search, const u8 *ssid, u8 type)
     return FALSE;
 }
 
-static u8 func_ov062_02162d8c(DWCACWork *work) {
+static u8 DWCi_AC_MakeConfigList(DWCACWork *work) {
     int i;
     u8 num = 0;
     DWCACConfigAp *config = work->config;
@@ -129,7 +129,7 @@ static u8 func_ov062_02162d8c(DWCACWork *work) {
     return num;
 }
 
-static u8 func_ov062_02162e94(DWCACWork *work) {
+static u8 DWCi_AC_MarkUnsearchedAps(DWCACWork *work) {
     int i;
     u8 num = 0;
 
@@ -144,7 +144,7 @@ static u8 func_ov062_02162e94(DWCACWork *work) {
     return num;
 }
 
-static u8 func_ov062_02162f24(DWCACWork *work) {
+static u8 DWCi_AC_FindUnsearchedAp(DWCACWork *work) {
     u8 i;
     u8 index = 0;
 

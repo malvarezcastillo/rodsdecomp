@@ -2,51 +2,51 @@
 
 #include <ac/dwc_ac_private.h>
 
-static void *func_ov062_021907f0(u32 name, s32 size);
-static void func_ov062_02190804(u32 name, void *ptr, s32 size);
+static void *UtilSceneSetTest_Alloc(u32 name, s32 size);
+static void UtilSceneSetTest_Free(u32 name, void *ptr, s32 size);
 
-static const DWCACConfig sConfig = {func_ov062_021907f0, func_ov062_02190804, 3, 1, {0, 0}};
+static const DWCACConfig sConfig = {UtilSceneSetTest_Alloc, UtilSceneSetTest_Free, 3, 1, {0, 0}};
 static BOOL sCreated;
 static u8 sSuccess;
 
-static void func_ov062_02190454(void);
-static void func_ov062_021904fc(void);
-static void func_ov062_0219059c(void);
-static void func_ov062_02190608(void);
-static void func_ov062_0219063c(void);
-static void func_ov062_02190650(void);
-static void func_ov062_02190654(void);
-static void func_ov062_02190658(void);
-static void func_ov062_0219065c(void);
-static void func_ov062_02190684(void);
-static void func_ov062_021906a8(void);
-static void func_ov062_0219074c(UtilTask *task, void *arg);
+static void UtilSceneSetTest_LoadGraphics(void);
+static void UtilSceneSetTest_StartTest(void);
+static void UtilSceneSetTest_FadeIn(void);
+static void UtilSceneSetTest_WaitFadeIn(void);
+static void UtilSceneSetTest_Update(void);
+static void UtilSceneSetTest_UpdateInput(void);
+static void UtilSceneSetTest_UpdateAfterInput(void);
+static void UtilSceneSetTest_HandleSelection(void);
+static void UtilSceneSetTest_FadeOut(void);
+static void UtilSceneSetTest_WaitFadeOut(void);
+static void UtilSceneSetTest_End(void);
+static void UtilSceneSetTest_UpdateTest(UtilTask *task, void *arg);
 
-void func_ov062_021903c8(void) {
+void UtilSceneSetTest_Start(void) {
     int mode;
 
     sSuccess = FALSE;
-    func_ov062_02190454();
-    func_ov062_02183ee8(NULL, &mode);
+    UtilSceneSetTest_LoadGraphics();
+    UtilMain_GetSceneArgs(NULL, &mode);
     if (mode == 0) {
-        func_ov062_0217fd54(49, -1, 0);
+        UtilComment_Show(49, -1, 0);
     }
-    func_ov062_0217ff00(2);
+    UtilCommon_ShowStep(2);
     if (mode == 0) {
-        func_ov062_021803dc();
+        UtilHeadline_LoadSlotSetting();
     }
-    func_ov062_0217ff88(44);
-    func_ov062_0217f4f4(0);
-    func_ov062_021904fc();
-    func_ov062_0218044c(0);
-    func_ov062_02193240(12);
-    func_ov062_02183e88(func_ov062_0219059c);
+    UtilCommon_DrawMessage(44);
+    UtilAnime_Create(0);
+    UtilSceneSetTest_StartTest();
+    UtilIcon_Create(0);
+    UtilSound_Play(12);
+    UtilMain_SetScene(UtilSceneSetTest_FadeIn);
 }
 
-static void func_ov062_02190454(void) {
-    func_ov062_0217fec0("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
-    func_ov062_0217fec0("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
-    func_ov062_0217fec0("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
+static void UtilSceneSetTest_LoadGraphics(void) {
+    UtilCommon_LoadGraphics("char/jbBgStep3.ncg.l", GX_LoadBG2Char);
+    UtilCommon_LoadGraphics("char/ybBgStep3.ncl.l", GX_LoadBGPltt);
+    UtilCommon_LoadGraphics("char/xb4Multi.nsc.l", GX_LoadBG2Scr);
     G2S_SetBG0Priority(3);
     G2S_SetBG1Priority(3);
     G2_SetBG0Priority(3);
@@ -54,13 +54,13 @@ static void func_ov062_02190454(void) {
     G2_SetBG2Priority(3);
 }
 
-static void func_ov062_021904fc(void) {
-    UtilSetting *current = func_ov062_02192638();
+static void UtilSceneSetTest_StartTest(void) {
+    UtilSetting *current = UtilSetting_GetCurrent();
     DWCACConfig config;
     int mode;
 
     MI_CpuCopy32(&sConfig, &config, sizeof(config));
-    func_ov062_02183ee8(NULL, &mode);
+    UtilMain_GetSceneArgs(NULL, &mode);
     if (mode == 2) {
         config.option.connectType = 4;
     } else {
@@ -68,79 +68,79 @@ static void func_ov062_021904fc(void) {
     }
     sCreated = DWC_AC_Create(&config);
     if (sCreated && mode == 0) {
-        func_ov062_02161844(current->slot, current);
+        DWCi_AC_SetConfig(current->slot, current);
     }
-    func_ov062_0219abe0(0, func_ov062_0219074c, NULL, UTIL_TASK_PRIORITY_UI);
+    UtilTask_Add(0, UtilSceneSetTest_UpdateTest, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-static void func_ov062_0219059c(void) {
+static void UtilSceneSetTest_FadeIn(void) {
     int mode;
 
-    func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02199530(0, UTIL_SCENE_PLANES);
-    func_ov062_02183ee8(NULL, &mode);
+    UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilGraphics_ShowPlanes(0, UTIL_SCENE_PLANES);
+    UtilMain_GetSceneArgs(NULL, &mode);
     if (mode == 0) {
-        func_ov062_02198a40(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
-        func_ov062_02199530(1, GX_PLANEMASK_BG0);
+        UtilEffect_StartFade(UTIL_FADE_FROM_WHITE, 1, GX_PLANEMASK_BG0, 8);
+        UtilGraphics_ShowPlanes(1, GX_PLANEMASK_BG0);
     }
-    func_ov062_02183e88(func_ov062_02190608);
+    UtilMain_SetScene(UtilSceneSetTest_WaitFadeIn);
 }
 
-static void func_ov062_02190608(void) {
-    if (func_ov062_02198a1c(1)) {
+static void UtilSceneSetTest_WaitFadeIn(void) {
+    if (UtilEffect_IsActive(1)) {
         return;
     }
-    if (func_ov062_02198a1c(0)) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_02183e88(func_ov062_0219063c);
+    UtilMain_SetScene(UtilSceneSetTest_Update);
 }
 
-static void func_ov062_0219063c(void) {
-    func_ov062_02190650();
-    func_ov062_02190654();
-    func_ov062_02190658();
+static void UtilSceneSetTest_Update(void) {
+    UtilSceneSetTest_UpdateInput();
+    UtilSceneSetTest_UpdateAfterInput();
+    UtilSceneSetTest_HandleSelection();
 }
 
-static void func_ov062_02190650(void) {}
+static void UtilSceneSetTest_UpdateInput(void) {}
 
-static void func_ov062_02190654(void) {}
+static void UtilSceneSetTest_UpdateAfterInput(void) {}
 
-static void func_ov062_02190658(void) {}
+static void UtilSceneSetTest_HandleSelection(void) {}
 
-static void func_ov062_0219065c(void) {
-    func_ov062_02198a40(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
-    func_ov062_02183e88(func_ov062_02190684);
+static void UtilSceneSetTest_FadeOut(void) {
+    UtilEffect_StartFade(UTIL_FADE_TO_WHITE, 0, UTIL_SCENE_PLANES, 8);
+    UtilMain_SetScene(UtilSceneSetTest_WaitFadeOut);
 }
 
-static void func_ov062_02190684(void) {
-    if (func_ov062_02198a1c(0)) {
+static void UtilSceneSetTest_WaitFadeOut(void) {
+    if (UtilEffect_IsActive(0)) {
         return;
     }
-    func_ov062_02183e88(func_ov062_021906a8);
+    UtilMain_SetScene(UtilSceneSetTest_End);
 }
 
-static void func_ov062_021906a8(void) {
-    UtilPage *pages = func_ov062_02192e3c();
+static void UtilSceneSetTest_End(void) {
+    UtilPage *pages = UtilSetting_GetPages();
 
     if (sCreated && !DWC_AC_Destroy()) {
         return;
     }
     MI_CpuCopy8(DWCi_BACKUPlGetWifi(), pages[0].backup.wifiId, DWC_BACKUP_WIFI_ID_SIZE);
     MI_CpuCopy8(DWCi_BACKUPlGetWifi(), pages[1].backup.wifiId, DWC_BACKUP_WIFI_ID_SIZE);
-    func_ov062_0217f5c4();
-    func_ov062_0219918c(0);
-    func_ov062_02199584(0, UTIL_SCENE_PLANES);
+    UtilAnime_Delete();
+    UtilFont_DeleteBgCanvasOfScreen(0);
+    UtilGraphics_HidePlanes(0, UTIL_SCENE_PLANES);
     if (!sSuccess) {
-        func_ov062_02183e98(0, 1);
-        func_ov062_02183e88(func_ov062_0218adb0);
+        UtilMain_SetStepButtonModes(0, 1);
+        UtilMain_SetScene(UtilSceneSetError_Start);
     } else {
-        func_ov062_02183e98(0, 1);
-        func_ov062_02183e88(func_ov062_02190814);
+        UtilMain_SetStepButtonModes(0, 1);
+        UtilMain_SetScene(UtilSceneSetTestComplete_Start);
     }
 }
 
-static void func_ov062_0219074c(UtilTask *task, void *arg) {
+static void UtilSceneSetTest_UpdateTest(UtilTask *task, void *arg) {
     int result;
     int error;
 
@@ -150,27 +150,27 @@ static void func_ov062_0219074c(UtilTask *task, void *arg) {
             return;
         }
     }
-    func_ov062_02180504();
-    func_ov062_021932a8();
+    UtilIcon_Delete();
+    UtilSound_Stop();
     if (sCreated && result > 0) {
         sSuccess = TRUE;
-        func_ov062_02193240(17);
+        UtilSound_Play(17);
     } else {
         error = sCreated ? DWC_AC_GetStatus() : -50199;
         if (error >= DWC_AC_STATE_ERROR_FATAL) {
             error = -50199;
         }
-        func_ov062_0218b3dc(error);
-        func_ov062_02193240(18);
+        UtilSceneSetError_SetError(error);
+        UtilSound_Play(18);
     }
-    func_ov062_02183e88(func_ov062_0219065c);
-    func_ov062_0219ac88(0, task);
+    UtilMain_SetScene(UtilSceneSetTest_FadeOut);
+    UtilTask_RemoveLater(0, task);
 }
 
-static void *func_ov062_021907f0(u32 name, s32 size) {
-    return func_ov062_02199914(size, 32);
+static void *UtilSceneSetTest_Alloc(u32 name, s32 size) {
+    return UtilHeap_AllocClear(size, 32);
 }
 
-static void func_ov062_02190804(u32 name, void *ptr, s32 size) {
-    func_ov062_0219997c(ptr);
+static void UtilSceneSetTest_Free(u32 name, void *ptr, s32 size) {
+    UtilHeap_Free(ptr);
 }

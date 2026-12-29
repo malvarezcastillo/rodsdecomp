@@ -23,13 +23,13 @@
 #define NVRAM_WORD(index, data) (((index) << SPI_PXI_INDEX_SHIFT) | (data))
 #define NVRAM_WORD_LAST(index, data) (SPI_PXI_END_BIT | ((index) << SPI_PXI_INDEX_SHIFT) | (data))
 
-const u8 data_ov062_021c67b0[4] = {0, 0, 0, 0};
+const u8 gBackupZeroAddress[4] = {0, 0, 0, 0};
 
-static volatile u16 data_ov062_021cffd4;
-static u32 data_ov062_021cffdc;
-static volatile BOOL data_ov062_021cffd8;
+static volatile u16 sBackupNvramResult;
+static u32 sBackupAddress;
+static volatile BOOL sBackupNvramDone;
 static u8 Wifi[DWC_BACKUP_WIFI_ID_SIZE];
-static u8 data_ov062_021d0000[32] ATTRIBUTE_ALIGN(32);
+static u8 sBackupNvramStatus[32] ATTRIBUTE_ALIGN(32);
 
 static BOOL NVRAMm_ExecuteCommand(int command, u32 address, u16 size, const u8 *buffer);
 static BOOL readNvram(u32 address, u32 size, void *dest);
@@ -39,7 +39,7 @@ static BOOL writeDisable(void);
 static void Callback_NVRAM(PXIFifoTag tag, u32 data, BOOL error);
 
 BOOL DWCi_BM_GetApInfo(void *config) {
-    return readNvram(data_ov062_021cffdc, DWC_BACKUP_PAGE_SIZE * DWC_BACKUP_CONFIG_MAX, config) ? TRUE : FALSE;
+    return readNvram(sBackupAddress, DWC_BACKUP_PAGE_SIZE * DWC_BACKUP_CONFIG_MAX, config) ? TRUE : FALSE;
 }
 
 void DWCi_BM_GetWiFiInfo(DWCWiFiInfo *info) {
@@ -59,7 +59,7 @@ void DWCi_BM_GetWiFiInfo(DWCWiFiInfo *info) {
 
 BOOL DWCi_BM_SetWiFiInfo(const DWCWiFiInfo *info, void *work) {
     int i;
-    u32 address = data_ov062_021cffdc;
+    u32 address = sBackupAddress;
     u8 *page = work;
 
     DWCi_BACKUPlConvWifiInfo(info);
@@ -88,17 +88,17 @@ BOOL DWCi_BACKUPlInit(void *work) {
         return FALSE;
     }
     // The settings are before the user information
-    data_ov062_021cffdc = (*offset << NVRAM_CONFIG_DATA_OFFSET_SHIFT) - DWC_BACKUP_PAGE_SIZE * DWC_BACKUP_PAGE_MAX;
+    sBackupAddress = (*offset << NVRAM_CONFIG_DATA_OFFSET_SHIFT) - DWC_BACKUP_PAGE_SIZE * DWC_BACKUP_PAGE_MAX;
     return TRUE;
 }
 
 BOOL DWCi_BACKUPlRead(void *dest) {
-    return readNvram(data_ov062_021cffdc, DWC_BACKUP_PAGE_SIZE * DWC_BACKUP_PAGE_MAX, dest) ? TRUE : FALSE;
+    return readNvram(sBackupAddress, DWC_BACKUP_PAGE_SIZE * DWC_BACKUP_PAGE_MAX, dest) ? TRUE : FALSE;
 }
 
 BOOL DWCi_BACKUPlWritePage(const void *data, const BOOL *pages, void *work) {
     int i;
-    u32 address = data_ov062_021cffdc;
+    u32 address = sBackupAddress;
     const u8 *page = data;
 
     for (i = 0; i < DWC_BACKUP_PAGE_MAX; i++) {
@@ -115,7 +115,7 @@ BOOL DWCi_BACKUPlWritePage(const void *data, const BOOL *pages, void *work) {
 
 BOOL DWCi_BACKUPlWriteAll(void *work) {
     int i;
-    u32 address = data_ov062_021cffdc;
+    u32 address = sBackupAddress;
     DWCBackupWork *backup = work;
     DWCBackupPage *page = backup->pages;
 
@@ -271,13 +271,13 @@ static inline BOOL NVRAMm_Reset(void) {
 }
 
 static BOOL NVRAMm_ExecuteCommand(int command, u32 address, u16 size, const u8 *buffer) {
-    u8 *status = data_ov062_021d0000;
+    u8 *status = sBackupNvramStatus;
     BOOL sent = FALSE;
     OSTick start;
 
     while (TRUE) {
         if (!sent) {
-            data_ov062_021cffd8 = FALSE;
+            sBackupNvramDone = FALSE;
             switch (command) {
                 case NVRAM_COMMAND_READ:
                     sent = NVRAMm_Read(address, size, buffer);
@@ -305,9 +305,9 @@ static BOOL NVRAMm_ExecuteCommand(int command, u32 address, u16 size, const u8 *
                     sent = NVRAMm_WriteDisable();
                     break;
             }
-        } else if (data_ov062_021cffd8 == TRUE) {
+        } else if (sBackupNvramDone == TRUE) {
             sent = FALSE;
-            if (data_ov062_021cffd4 == SPI_PXI_RESULT_SUCCESS) {
+            if (sBackupNvramResult == SPI_PXI_RESULT_SUCCESS) {
                 switch (command) {
                     case NVRAM_COMMAND_READ:
                         return TRUE;
@@ -404,12 +404,12 @@ static BOOL writeDisable(void) {
 }
 
 static void Callback_NVRAM(PXIFifoTag tag, u32 data, BOOL error) {
-    data_ov062_021cffd4 = data & SPI_PXI_RESULT_DATA_MASK;
-    data_ov062_021cffd8 = TRUE;
+    sBackupNvramResult = data & SPI_PXI_RESULT_DATA_MASK;
+    sBackupNvramDone = TRUE;
     if (error) {
-        data_ov062_021cffd4 = 0xff;
+        sBackupNvramResult = 0xff;
     }
-    (void)data_ov062_021cffd4;
+    (void)sBackupNvramResult;
 }
 
 u8 *DWCi_BACKUPlConvWifiInfo(const DWCWiFiInfo *info) {

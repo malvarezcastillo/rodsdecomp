@@ -2,49 +2,49 @@
 #include <nitroWiFi.h>
 #include <ac/dwc_ac_private.h>
 
-static const u32 data_ov062_021c66cc[] = {
-    WCM_OPTION_CHANNEL_1, WCM_OPTION_CHANNEL_2, WCM_OPTION_CHANNEL_3, WCM_OPTION_CHANNEL_4, WCM_OPTION_CHANNEL_5,
-    WCM_OPTION_CHANNEL_6, WCM_OPTION_CHANNEL_7, WCM_OPTION_CHANNEL_8, WCM_OPTION_CHANNEL_9, WCM_OPTION_CHANNEL_10,
+static const u32 sAcChannelOptions[] = {
+    WCM_OPTION_CHANNEL_1,  WCM_OPTION_CHANNEL_2,  WCM_OPTION_CHANNEL_3,  WCM_OPTION_CHANNEL_4, WCM_OPTION_CHANNEL_5,
+    WCM_OPTION_CHANNEL_6,  WCM_OPTION_CHANNEL_7,  WCM_OPTION_CHANNEL_8,  WCM_OPTION_CHANNEL_9, WCM_OPTION_CHANNEL_10,
     WCM_OPTION_CHANNEL_11, WCM_OPTION_CHANNEL_12, WCM_OPTION_CHANNEL_13,
 };
 
-static s8 func_ov062_0216313c(u8 number);
-static u8 func_ov062_02163284(DWCACWork *work);
-static u8 func_ov062_021632d4(DWCACWork *work);
-static u8 func_ov062_02163378(DWCACWork *work);
-static u8 func_ov062_021633c0(DWCACWork *work);
-static u8 func_ov062_021634e8(DWCACWork *work);
-static u8 func_ov062_02163608(DWCACWork *work, u8 phase);
-static u8 func_ov062_021636cc(DWCACWork *work, u8 phase);
-static u8 func_ov062_02163790(DWCACWork *work);
-static void func_ov062_021637f0(const void *bssid, const void *essid, int channel, u32 option);
+static s8 DWCi_AC_GetSearchChannel(u8 number);
+static u8 DWCi_AC_StartBeaconSearch(DWCACWork *work);
+static u8 DWCi_AC_UpdateBeaconSearch(DWCACWork *work);
+static u8 DWCi_AC_RestartBeaconSearch(DWCACWork *work);
+static u8 DWCi_AC_UpdateFoundSearch(DWCACWork *work);
+static u8 DWCi_AC_UpdateListSearch(DWCACWork *work);
+static u8 DWCi_AC_StartNextSearch(DWCACWork *work, u8 phase);
+static u8 DWCi_AC_SelectFoundAp(DWCACWork *work, u8 phase);
+static u8 DWCi_AC_StartListSearch(DWCACWork *work);
+static void DWCi_AC_SearchChannel(const void *bssid, const void *essid, int channel, u32 option);
 
-u8 func_ov062_02163044(void) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
-    u8 phase = func_ov062_02161af0();
+u8 DWCi_AC_ProcessSearch(void) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
+    u8 phase = DWCi_AC_GetPhase();
     s32 wcmPhase = WCM_GetPhase();
 
     if (phase == DWC_AC_PHASE_SEARCH_START && wcmPhase == WCM_PHASE_IDLE) {
-        phase = func_ov062_02163284(work);
+        phase = DWCi_AC_StartBeaconSearch(work);
     } else if (phase == DWC_AC_PHASE_SEARCH_END) {
-        phase = func_ov062_021636cc(work, phase);
+        phase = DWCi_AC_SelectFoundAp(work, phase);
     } else if (wcmPhase == WCM_PHASE_IDLE || wcmPhase == WCM_PHASE_SEARCH) {
-        phase = func_ov062_021636cc(work, phase);
+        phase = DWCi_AC_SelectFoundAp(work, phase);
         if (phase != DWC_AC_PHASE_CONNECT_START) {
             if (phase == DWC_AC_PHASE_SEARCH_BEACON) {
-                phase = func_ov062_021632d4(work);
+                phase = DWCi_AC_UpdateBeaconSearch(work);
             } else if (phase == DWC_AC_PHASE_SEARCH_FOUND) {
-                phase = func_ov062_021633c0(work);
+                phase = DWCi_AC_UpdateFoundSearch(work);
             } else if (phase == DWC_AC_PHASE_SEARCH_LIST) {
-                phase = func_ov062_021634e8(work);
+                phase = DWCi_AC_UpdateListSearch(work);
             }
         }
     }
     return phase;
 }
 
-void func_ov062_02163108(u16 channel) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+void DWCi_AC_AddSearchChannel(u16 channel) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     if (channel > 13) {
         channel = 13;
@@ -52,8 +52,8 @@ void func_ov062_02163108(u16 channel) {
     work->channelBits |= 1 << (channel - 1);
 }
 
-static s8 func_ov062_0216313c(u8 number) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+static s8 DWCi_AC_GetSearchChannel(u8 number) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
     u8 i;
     u8 count;
 
@@ -73,22 +73,23 @@ static s8 func_ov062_0216313c(u8 number) {
 
 static inline void SearchAll(DWCACWork *work) {
     work->tick = OS_GetTick();
-    func_ov062_021637f0(WCM_BSSID_ANY, WCM_ESSID_ANY, work->channel, WCM_OPTION_SCANTYPE_PASSIVE);
+    DWCi_AC_SearchChannel(WCM_BSSID_ANY, WCM_ESSID_ANY, work->channel, WCM_OPTION_SCANTYPE_PASSIVE);
 }
 
 static inline void SearchFound(DWCACWork *work) {
     work->tick = OS_GetTick();
-    func_ov062_021637f0(work->bss[work->searchIndex].bssid, work->bss[work->searchIndex].ssid,
-                        work->bss[work->searchIndex].channel - 1, WCM_OPTION_SCANTYPE_ACTIVE);
+    DWCi_AC_SearchChannel(work->bss[work->searchIndex].bssid, work->bss[work->searchIndex].ssid,
+                          work->bss[work->searchIndex].channel - 1, WCM_OPTION_SCANTYPE_ACTIVE);
 }
 
 static inline void SearchList(DWCACWork *work) {
     work->tick = OS_GetTick();
-    func_ov062_021637f0(WCM_BSSID_ANY, work->search[work->searchIndex].ssid, work->channel, WCM_OPTION_SCANTYPE_ACTIVE);
+    DWCi_AC_SearchChannel(WCM_BSSID_ANY, work->search[work->searchIndex].ssid, work->channel,
+                          WCM_OPTION_SCANTYPE_ACTIVE);
 }
 
-void func_ov062_021631a4(u8 phase) {
-    DWCACWork *work = func_ov062_02161a38(DWC_AC_WORK_MAIN);
+void DWCi_AC_StartSearch(u8 phase) {
+    DWCACWork *work = DWCi_AC_GetWork(DWC_AC_WORK_MAIN);
 
     switch (phase) {
         case DWC_AC_PHASE_SEARCH_BEACON:
@@ -103,33 +104,33 @@ void func_ov062_021631a4(u8 phase) {
     }
 }
 
-static u8 func_ov062_02163284(DWCACWork *work) {
+static u8 DWCi_AC_StartBeaconSearch(DWCACWork *work) {
     work->tick = OS_GetTick();
     work->channel = 0;
     SearchAll(work);
     return DWC_AC_PHASE_SEARCH_BEACON;
 }
 
-static u8 func_ov062_021632d4(DWCACWork *work) {
+static u8 DWCi_AC_UpdateBeaconSearch(DWCACWork *work) {
     if (OS_TicksToMilliSeconds(OS_GetTick() - work->tick) >= 300) {
         work->channel += 2;
         if (work->channel >= 13) {
-            return func_ov062_02163608(work, DWC_AC_PHASE_SEARCH_BEACON);
+            return DWCi_AC_StartNextSearch(work, DWC_AC_PHASE_SEARCH_BEACON);
         }
         SearchAll(work);
     }
     return DWC_AC_PHASE_SEARCH_BEACON;
 }
 
-static u8 func_ov062_02163378(DWCACWork *work) {
+static u8 DWCi_AC_RestartBeaconSearch(DWCACWork *work) {
     work->retryCount = 0;
     work->searchCount++;
-    func_ov062_02162b60(0);
+    DWCi_AC_MakeSearchList(0);
     work->channel = 1;
     return DWC_AC_PHASE_SEARCH_BEACON;
 }
 
-static u8 func_ov062_021633c0(DWCACWork *work) {
+static u8 DWCi_AC_UpdateFoundSearch(DWCACWork *work) {
     if (OS_TicksToMilliSeconds(OS_GetTick() - work->tick) >= 150 || work->found[work->searchIndex].searched == TRUE) {
         work->found[work->searchIndex].searched = TRUE;
         for (; work->searchIndex < work->foundNum; work->searchIndex++) {
@@ -139,62 +140,62 @@ static u8 func_ov062_021633c0(DWCACWork *work) {
         }
         if (work->foundNum <= work->searchIndex) {
             work->searchIndex = 0;
-            return func_ov062_02163608(work, DWC_AC_PHASE_SEARCH_FOUND);
+            return DWCi_AC_StartNextSearch(work, DWC_AC_PHASE_SEARCH_FOUND);
         }
         SearchFound(work);
     }
     return DWC_AC_PHASE_SEARCH_FOUND;
 }
 
-static u8 func_ov062_021634e8(DWCACWork *work) {
+static u8 DWCi_AC_UpdateListSearch(DWCACWork *work) {
     if (OS_TicksToMilliSeconds(OS_GetTick() - work->tick) >= 150 || work->search[work->searchIndex].found == TRUE) {
         work->search[work->searchIndex].found = FALSE;
         work->searchIndex++;
         if (work->searchNum <= work->searchIndex) {
             work->retryCount++;
             work->searchIndex = 0;
-            work->channel = func_ov062_0216313c(work->retryCount);
+            work->channel = DWCi_AC_GetSearchChannel(work->retryCount);
         }
         if (work->channel < 0) {
             work->retryCount = 0;
-            return func_ov062_02163608(work, DWC_AC_PHASE_SEARCH_LIST);
+            return DWCi_AC_StartNextSearch(work, DWC_AC_PHASE_SEARCH_LIST);
         }
         SearchList(work);
     }
     return DWC_AC_PHASE_SEARCH_LIST;
 }
 
-static u8 func_ov062_02163608(DWCACWork *work, u8 phase) {
+static u8 DWCi_AC_StartNextSearch(DWCACWork *work, u8 phase) {
     switch (phase) {
         case DWC_AC_PHASE_SEARCH_BEACON:
             if (work->foundNum != 0 || work->channelBits != 0) {
-                if (func_ov062_02162b60(1)) {
+                if (DWCi_AC_MakeSearchList(1)) {
                     phase = DWC_AC_PHASE_SEARCH_FOUND;
                 } else {
-                    phase = func_ov062_02163790(work);
+                    phase = DWCi_AC_StartListSearch(work);
                 }
             } else if (work->searchCount >= 1) {
                 phase = DWC_AC_PHASE_SEARCH_END;
             } else {
-                phase = func_ov062_02163378(work);
+                phase = DWCi_AC_RestartBeaconSearch(work);
             }
             break;
         case DWC_AC_PHASE_SEARCH_FOUND:
-            phase = func_ov062_02163790(work);
+            phase = DWCi_AC_StartListSearch(work);
             break;
         case DWC_AC_PHASE_SEARCH_LIST:
             if (work->searchCount >= 1) {
                 phase = DWC_AC_PHASE_SEARCH_END;
             } else {
-                phase = func_ov062_02163378(work);
+                phase = DWCi_AC_RestartBeaconSearch(work);
             }
             break;
     }
-    func_ov062_021631a4(phase);
+    DWCi_AC_StartSearch(phase);
     return phase;
 }
 
-static u8 func_ov062_021636cc(DWCACWork *work, u8 phase) {
+static u8 DWCi_AC_SelectFoundAp(DWCACWork *work, u8 phase) {
     u8 i;
 
     if (phase == DWC_AC_PHASE_CLOSE) {
@@ -208,9 +209,9 @@ static u8 func_ov062_021636cc(DWCACWork *work, u8 phase) {
     if (phase == DWC_AC_PHASE_SEARCH_END) {
         if (work->foundNum == i) {
             if (i == 0) {
-                func_ov062_02161b0c(5);
+                DWCi_AC_SetError(5);
             } else {
-                func_ov062_02161b0c(6);
+                DWCi_AC_SetError(6);
             }
             return DWC_AC_PHASE_CLOSE;
         }
@@ -233,22 +234,22 @@ static u8 func_ov062_021636cc(DWCACWork *work, u8 phase) {
     return phase;
 }
 
-static u8 func_ov062_02163790(DWCACWork *work) {
+static u8 DWCi_AC_StartListSearch(DWCACWork *work) {
     if (work->channelBits != 0) {
-        if (func_ov062_02162b60(2)) {
-            work->channel = func_ov062_0216313c(0);
+        if (DWCi_AC_MakeSearchList(2)) {
+            work->channel = DWCi_AC_GetSearchChannel(0);
             return DWC_AC_PHASE_SEARCH_LIST;
         }
     }
     if (work->searchCount >= 1) {
         return DWC_AC_PHASE_SEARCH_END;
     }
-    return func_ov062_02163378(work);
+    return DWCi_AC_RestartBeaconSearch(work);
 }
 
-static void func_ov062_021637f0(const void *bssid, const void *essid, int channel, u32 option) {
+static void DWCi_AC_SearchChannel(const void *bssid, const void *essid, int channel, u32 option) {
     if (channel > 12) {
         channel = 12;
     }
-    WCM_SearchAsync((void *)bssid, (void *)essid, option | data_ov062_021c66cc[channel]);
+    WCM_SearchAsync((void *)bssid, (void *)essid, option | sAcChannelOptions[channel]);
 }

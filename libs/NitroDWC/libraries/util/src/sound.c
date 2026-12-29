@@ -11,14 +11,14 @@ typedef struct SoundWork {
 
 static SoundWork *sSound;
 
-static void func_ov062_021932c8(UtilTask *task, void *arg);
+static void UtilSound_Update(UtilTask *task, void *arg);
 
-void func_ov062_02193144(void) {
+void UtilSound_Init(void) {
     u32 size;
     int i;
 
-    sSound = func_ov062_02199914(sizeof(SoundWork), 4);
-    sSound->file = func_ov062_02197fe4("sound/sound_data.sdat.l", &size, 32);
+    sSound = UtilHeap_AllocClear(sizeof(SoundWork), 4);
+    sSound->file = UtilArchive_LoadFile("sound/sound_data.sdat.l", &size, 32);
     NNS_SndInit();
     NNS_SndArcInitOnMemory(&sSound->archive, sSound->file);
     NNS_SndArcPlayerSetup(NULL);
@@ -28,30 +28,30 @@ void func_ov062_02193144(void) {
         NNS_SndPlayerSetPlayableSeqCount(i, 1);
         NNS_SndPlayerSetAllocatableChannel(i, 0);
     }
-    sSound->task = func_ov062_0219abe0(0, func_ov062_021932c8, NULL, 200);
+    sSound->task = UtilTask_Add(0, UtilSound_Update, NULL, 200);
 }
 
-void func_ov062_02193214(void) {
-    func_ov062_0219ac88(0, sSound->task);
-    func_ov062_02199938(&sSound);
+void UtilSound_Destroy(void) {
+    UtilTask_RemoveLater(0, sSound->task);
+    UtilHeap_FreeAndClear(&sSound);
 }
 
-void func_ov062_02193240(int seq) {
+void UtilSound_Play(int seq) {
     NNS_SndArcPlayerStartSeqArc(&sSound->handle, 0, seq);
 }
 
-void func_ov062_02193264(int volume) {
+void UtilSound_SetVolume(int volume) {
     NNS_SndPlayerSetVolume(&sSound->handle, volume);
 }
 
-void func_ov062_02193284(u16 tracks, int pitch) {
+void UtilSound_SetTrackPitch(u16 tracks, int pitch) {
     NNS_SndPlayerSetTrackPitch(&sSound->handle, tracks, pitch);
 }
 
-void func_ov062_021932a8(void) {
+void UtilSound_Stop(void) {
     NNS_SndPlayerStopSeq(&sSound->handle, 0);
 }
 
-static void func_ov062_021932c8(UtilTask *task, void *arg) {
+static void UtilSound_Update(UtilTask *task, void *arg) {
     NNS_SndMain();
 }

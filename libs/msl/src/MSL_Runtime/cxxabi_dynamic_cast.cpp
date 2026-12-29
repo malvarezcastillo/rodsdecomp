@@ -48,7 +48,7 @@ static inline bool __is_same_vtable(const __vtable_prefix *a, const __vtable_pre
     return false;
 }
 
-static void func_02027f14(const char *object, const std::type_info *type, __dynamic_cast_info *info)
+static void __search_base_classes(const char *object, const std::type_info *type, __dynamic_cast_info *info)
 {
     const char *current_dst;
     bool public_from_dst;
@@ -110,12 +110,12 @@ static void func_02027f14(const char *object, const std::type_info *type, __dyna
             } else {
                 subobject = object + (base->__offset_flags >> __base_class_type_info::__offset_shift);
             }
-            func_02027f14(subobject, base->__base_type, info);
+            __search_base_classes(subobject, base->__base_type, info);
             info->public_from_dst = dst_public;
             info->public_from_whole = whole_public;
         }
     } else if (__is_same_vtable(prefix, &_ZTVN10__cxxabiv120__si_class_type_infoE)) {
-        func_02027f14(object, ((const __si_class_type_info *)type)->__base_type, info);
+        __search_base_classes(object, ((const __si_class_type_info *)type)->__base_type, info);
     }
 
     info->current_dst = current_dst;
@@ -146,7 +146,7 @@ void *__dynamic_cast(const void *object, const std::type_info *src, const std::t
     info.public_from_dst = false;
     info.public_from_whole = true;
 
-    func_02027f14((const char *)object + prefix->offset_to_top, prefix->type, &info);
+    __search_base_classes((const char *)object + prefix->offset_to_top, prefix->type, &info);
 
     if (info.containing_dst != 0 && info.containing_dst_is_public && !info.containing_dst_is_ambiguous) {
         return (void *)info.containing_dst;

@@ -7,48 +7,48 @@ typedef struct FocusWork {
 static const u8 sMarkers[][2] = {{10, 11}, {4, 5}, {2, 3}, {12, 13}};
 static FocusWork *sFocus;
 
-void func_ov062_021800d0(void) {
-    sFocus = func_ov062_02199914(sizeof(FocusWork), 4);
+void UtilFocus_Init(void) {
+    sFocus = UtilHeap_AllocClear(sizeof(FocusWork), 4);
 }
 
-void func_ov062_021800f0(void) {
-    func_ov062_021802b4();
-    func_ov062_02199938(&sFocus);
+void UtilFocus_Destroy(void) {
+    UtilFocus_Hide();
+    UtilHeap_FreeAndClear(&sFocus);
 }
 
-void func_ov062_02180108(int type, int left, int right, int y) {
+void UtilFocus_ShowSides(int type, int left, int right, int y) {
     int i;
 
-    func_ov062_021802b4();
+    UtilFocus_Hide();
     for (i = 0; i < 2; i++) {
-        sFocus->cells[i] = func_ov062_02198838(0, sMarkers[type][i], TRUE);
-        func_ov062_02198690(sFocus->cells[i], -1, 1);
+        sFocus->cells[i] = UtilCellInfo_CreateCell(0, sMarkers[type][i], TRUE);
+        UtilCell_SetPriority(sFocus->cells[i], -1, 1);
     }
-    func_ov062_021985a0(sFocus->cells[0], -1, left, y);
-    func_ov062_021985a0(sFocus->cells[1], -1, right, y);
+    UtilCell_SetPosition(sFocus->cells[0], -1, left, y);
+    UtilCell_SetPosition(sFocus->cells[1], -1, right, y);
 }
 
-void func_ov062_021801c4(int left, int right, int top, int bottom) {
+void UtilFocus_ShowCorners(int left, int right, int top, int bottom) {
     int marker = 6;
     int i;
 
-    func_ov062_021802b4();
+    UtilFocus_Hide();
     for (i = 0; i < 4; i++, marker++) {
-        sFocus->cells[i] = func_ov062_02198838(0, marker, TRUE);
-        func_ov062_02198690(sFocus->cells[i], -1, 1);
+        sFocus->cells[i] = UtilCellInfo_CreateCell(0, marker, TRUE);
+        UtilCell_SetPriority(sFocus->cells[i], -1, 1);
     }
-    func_ov062_021985a0(sFocus->cells[0], -1, left, top);
-    func_ov062_021985a0(sFocus->cells[1], -1, right, top);
-    func_ov062_021985a0(sFocus->cells[2], -1, left, bottom);
-    func_ov062_021985a0(sFocus->cells[3], -1, right, bottom);
+    UtilCell_SetPosition(sFocus->cells[0], -1, left, top);
+    UtilCell_SetPosition(sFocus->cells[1], -1, right, top);
+    UtilCell_SetPosition(sFocus->cells[2], -1, left, bottom);
+    UtilCell_SetPosition(sFocus->cells[3], -1, right, bottom);
 }
 
-void func_ov062_021802b4(void) {
+void UtilFocus_Hide(void) {
     int i;
 
     for (i = 0; i < 4; i++) {
         if (sFocus->cells[i] != NULL) {
-            func_ov062_021983e8(sFocus->cells[i]);
+            UtilCell_Delete(sFocus->cells[i]);
             sFocus->cells[i] = NULL;
         }
     }

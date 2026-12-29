@@ -4,7 +4,7 @@
 #include <bm/dwc_bm_init.h>
 #include <util/dwc_utility.h>
 
-const char *func_ov062_02165a4c(void);
+const char *DWCi_Auth_GetNasUrl(void);
 
 typedef struct UtilMain {
     u8 language;
@@ -26,39 +26,39 @@ typedef struct UtilMain {
 
 static UtilMain sMain;
 
-static BOOL func_ov062_02183a74(int language, u32 param);
-static void func_ov062_02183af0(void);
-static void func_ov062_02183bb8(void);
-static void func_ov062_02183e30(void);
+static BOOL UtilMain_SetParam(int language, u32 param);
+static void UtilMain_InitSystem(void);
+static void UtilMain_InitGraphics(void);
+static void UtilMain_Destroy(void);
 
 int DWC_StartUtility(void *work, int language, int param) {
     const char *nas;
 
     sMain.work = work;
-    if (!func_ov062_02183a74(language, param)) {
+    if (!UtilMain_SetParam(language, param)) {
         return DWC_UTIL_RESULT_FAILED;
     }
-    nas = func_ov062_02165a4c();
+    nas = DWCi_Auth_GetNasUrl();
     DWC_Auth_SetCustomNas("https://nas.nintendowifi.net/ac");
     sMain.done = FALSE;
-    func_ov062_02183af0();
-    func_ov062_02183bb8();
-    func_ov062_02193144();
-    func_ov062_02183e88(func_ov062_0218475c);
+    UtilMain_InitSystem();
+    UtilMain_InitGraphics();
+    UtilSound_Init();
+    UtilMain_SetScene(UtilSceneInit_Start);
     do {
-        func_ov062_02199a6c();
+        UtilInput_Update();
         sMain.scene();
-        func_ov062_0219ab30(0);
-        func_ov062_0219a0cc();
-        func_ov062_0219a998();
+        UtilTask_RunList(0);
+        UtilInput_UpdateLcdPower();
+        UtilSub_UpdateLed();
         OS_WaitVBlankIntr();
     } while (!sMain.done);
-    func_ov062_02183e30();
+    UtilMain_Destroy();
     DWC_Auth_SetCustomNas(nas);
     return DWC_UTIL_RESULT_SUCCESS;
 }
 
-static BOOL func_ov062_02183a74(int language, u32 param) {
+static BOOL UtilMain_SetParam(int language, u32 param) {
     u32 flags;
 
     sMain.language = language;
@@ -82,7 +82,7 @@ static BOOL func_ov062_02183a74(int language, u32 param) {
     return TRUE;
 }
 
-static void func_ov062_02183af0(void) {
+static void UtilMain_InitSystem(void) {
     void *work;
 
     OS_DisableIrq();
@@ -101,19 +101,19 @@ static void func_ov062_02183af0(void) {
     RTC_Init();
     GX_DispOff();
     GXS_DispOff();
-    func_ov062_0219a770();
-    func_ov062_02199864(sMain.work);
-    func_ov062_0219a148();
-    func_ov062_0219a9d4();
-    func_ov062_02197cec();
-    func_ov062_021999b8();
-    func_ov062_021989c0();
-    work = func_ov062_02199914(DWC_BM_INIT_WORK_SIZE, 32);
+    UtilSub_SaveVramBanks();
+    UtilHeap_Init(sMain.work);
+    UtilInterrupt_Init();
+    UtilTask_Init();
+    UtilArchive_Init();
+    UtilInput_Init();
+    UtilEffect_Init();
+    work = UtilHeap_AllocClear(DWC_BM_INIT_WORK_SIZE, 32);
     DWC_BM_Init(work);
-    func_ov062_02199938(&work);
+    UtilHeap_FreeAndClear(&work);
 }
 
-static void func_ov062_02183bb8(void) {
+static void UtilMain_InitGraphics(void) {
     GX_VBlankIntr(FALSE);
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_B);
@@ -164,43 +164,43 @@ static void func_ov062_02183bb8(void) {
     GX_SetBGScrOffset(GX_BGSCROFFSET_0x00000);
     GX_SetBGCharOffset(GX_BGCHAROFFSET_0x00000);
     GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
-    func_ov062_02198cd0();
-    func_ov062_0219a2f0();
-    func_ov062_0219a484();
-    func_ov062_02198164();
+    UtilFont_Init();
+    UtilObj_Init();
+    UtilObjVram_Init();
+    UtilCell_Init();
     GX_DispOn();
     GXS_DispOn();
     GX_VBlankIntr(TRUE);
 }
 
-static void func_ov062_02183e30(void) {
+static void UtilMain_Destroy(void) {
     GX_DispOff();
     GXS_DispOff();
-    func_ov062_0219a9c4();
+    UtilSub_ResetLed();
     PM_SetLCDPower(PM_LCD_POWER_ON);
-    func_ov062_02199a34();
-    func_ov062_0219a1bc();
-    func_ov062_02193214();
-    func_ov062_02198238();
-    func_ov062_0219a3d4();
-    func_ov062_02198dd4();
-    func_ov062_02198a08();
-    func_ov062_02197e9c();
-    func_ov062_0219aae8();
-    func_ov062_021998a4();
-    func_ov062_0219a824();
+    UtilInput_Destroy();
+    UtilInterrupt_Destroy();
+    UtilSound_Destroy();
+    UtilCell_Destroy();
+    UtilObj_Destroy();
+    UtilFont_Destroy();
+    UtilEffect_Destroy();
+    UtilArchive_Destroy();
+    UtilTask_Destroy();
+    UtilHeap_Destroy();
+    UtilSub_RestoreVramBanks();
 }
 
-void func_ov062_02183e88(UtilSceneFunc scene) {
+void UtilMain_SetScene(UtilSceneFunc scene) {
     sMain.scene = scene;
 }
 
-void func_ov062_02183e98(int step, int buttons) {
+void UtilMain_SetStepButtonModes(int step, int buttons) {
     sMain.stepMode = step;
     sMain.buttonMode = buttons;
 }
 
-void func_ov062_02183eac(int *step, int *buttons) {
+void UtilMain_GetStepButtonModes(int *step, int *buttons) {
     if (step != NULL) {
         *step = sMain.stepMode;
     }
@@ -209,12 +209,12 @@ void func_ov062_02183eac(int *step, int *buttons) {
     }
 }
 
-void func_ov062_02183ed4(int arg0, int arg1) {
+void UtilMain_SetSceneArgs(int arg0, int arg1) {
     sMain.arg0 = arg0;
     sMain.arg1 = arg1;
 }
 
-void func_ov062_02183ee8(int *arg0, int *arg1) {
+void UtilMain_GetSceneArgs(int *arg0, int *arg1) {
     if (arg0 != NULL) {
         *arg0 = sMain.arg0;
     }
@@ -223,23 +223,23 @@ void func_ov062_02183ee8(int *arg0, int *arg1) {
     }
 }
 
-u8 func_ov062_02183f10(void) {
+u8 UtilMain_GetLanguage(void) {
     return sMain.language;
 }
 
-u32 func_ov062_02183f20(void) {
+u32 UtilMain_GetMenu(void) {
     return sMain.menu;
 }
 
-BOOL func_ov062_02183f38(u32 flags) {
+BOOL UtilMain_IsFlagSet(u32 flags) {
     return (sMain.flags & flags) != 0;
 }
 
-void func_ov062_02183f54(void) {
+void UtilMain_End(void) {
     sMain.done = TRUE;
 }
 
-u8 func_ov062_02183f68(void) {
+u8 UtilMain_GetMoveLanguage(void) {
     if (sMain.language == DWC_LANGUAGE_HANGUL) {
         return '8';
     }

@@ -1,37 +1,37 @@
 #include <nitro.h>
 #include <ac/dwc_ac_private.h>
 
-static int func_ov062_021629e8(int error);
-static int func_ov062_02162a2c(void);
-static int func_ov062_02162a34(DWCACControl *control);
-static int func_ov062_02162a50(DWCACControl *control);
+static int DWCi_AC_GetSystemErrorStatus(int error);
+static int DWCi_AC_GetIrregularErrorStatus(void);
+static int DWCi_AC_GetNotFoundErrorStatus(DWCACControl *control);
+static int DWCi_AC_GetConnectErrorStatus(DWCACControl *control);
 
-u8 func_ov062_02162974(void) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
+u8 DWCi_AC_ProcessClose(void) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
 
-    if (func_ov062_02162814(&control->closePhase) == TRUE) {
+    if (DWCi_AC_UpdateClose(&control->closePhase) == TRUE) {
         return DWC_AC_PHASE_ERROR;
     }
     return DWC_AC_PHASE_CLOSE;
 }
 
-int func_ov062_02162998(void) {
-    DWCACControl *control = func_ov062_02161a38(DWC_AC_WORK_CONTROL);
-    int error = func_ov062_02161b30();
+int DWCi_AC_GetErrorStatus(void) {
+    DWCACControl *control = DWCi_AC_GetWork(DWC_AC_WORK_CONTROL);
+    int error = DWCi_AC_GetError();
 
     if (error < 4) {
-        return func_ov062_021629e8(error);
+        return DWCi_AC_GetSystemErrorStatus(error);
     }
     if (error < 5) {
-        return func_ov062_02162a2c();
+        return DWCi_AC_GetIrregularErrorStatus();
     }
     if (error == 5) {
-        return func_ov062_02162a34(control);
+        return DWCi_AC_GetNotFoundErrorStatus(control);
     }
-    return func_ov062_02162a50(control);
+    return DWCi_AC_GetConnectErrorStatus(control);
 }
 
-static int func_ov062_021629e8(int error) {
+static int DWCi_AC_GetSystemErrorStatus(int error) {
     switch (error) {
         case 1:
             return DWC_AC_STATE_ERROR_START_UP;
@@ -45,18 +45,18 @@ static int func_ov062_021629e8(int error) {
     return 0;
 }
 
-static int func_ov062_02162a2c(void) {
+static int DWCi_AC_GetIrregularErrorStatus(void) {
     return DWC_AC_STATE_ERROR_IRREGULAR;
 }
 
-static int func_ov062_02162a34(DWCACControl *control) {
+static int DWCi_AC_GetNotFoundErrorStatus(DWCACControl *control) {
     if (control->beaconReceived == FALSE) {
         return -50099;
     }
     return -51099;
 }
 
-static int func_ov062_02162a50(DWCACControl *control) {
+static int DWCi_AC_GetConnectErrorStatus(DWCACControl *control) {
     u8 type = control->overrideApType ? control->overrideApType : control->apType;
     int result;
 

@@ -13,43 +13,43 @@ static const char *sHeadlines[] = {
 };
 static u16 *sHeadline;
 
-static void func_ov062_0218040c(UtilTask *task, void *arg);
+static void UtilHeadline_LoadVBlank(UtilTask *task, void *arg);
 
-void func_ov062_021802f4(void) {
-    sHeadline = func_ov062_02199914(HEADLINE_SIZE, 4);
-    func_ov062_0217fec0("char/jbBgHl.ncg.l", GX_LoadBG1Char);
-    switch (func_ov062_02183f20()) {
+void UtilHeadline_Init(void) {
+    sHeadline = UtilHeap_AllocClear(HEADLINE_SIZE, 4);
+    UtilCommon_LoadGraphics("char/jbBgHl.ncg.l", GX_LoadBG1Char);
+    switch (UtilMain_GetMenu()) {
         case DWC_UTIL_FLAG0_TOP:
-            func_ov062_0217fec0(sHeadlines[0], GX_LoadBG1Scr);
+            UtilCommon_LoadGraphics(sHeadlines[0], GX_LoadBG1Scr);
             break;
         case DWC_UTIL_FLAG0_SETTING:
-            func_ov062_0217fec0(sHeadlines[1], GX_LoadBG1Scr);
+            UtilCommon_LoadGraphics(sHeadlines[1], GX_LoadBG1Scr);
             break;
     }
 }
 
-void func_ov062_0218036c(void) {
-    func_ov062_02199938(&sHeadline);
+void UtilHeadline_Destroy(void) {
+    UtilHeap_FreeAndClear(&sHeadline);
 }
 
-void func_ov062_02180380(int index) {
-    void *data = func_ov062_02197fe4(func_ov062_0217fe60(sHeadlines[index]), NULL, 4);
+void UtilHeadline_Load(int index) {
+    void *data = UtilArchive_LoadFile(UtilCommon_GetLocalizedPath(sHeadlines[index]), NULL, 4);
 
     MI_CpuCopyFast(data, sHeadline, HEADLINE_SIZE);
-    func_ov062_021980d8(data);
-    func_ov062_0219abe0(1, func_ov062_0218040c, NULL, UTIL_TASK_PRIORITY_UI);
+    UtilArchive_UnloadFile(data);
+    UtilTask_Add(1, UtilHeadline_LoadVBlank, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-void func_ov062_021803dc(void) {
-    func_ov062_02180380(func_ov062_02192638()->slot + 5);
+void UtilHeadline_LoadSlotSetting(void) {
+    UtilHeadline_Load(UtilSetting_GetCurrent()->slot + 5);
 }
 
-void func_ov062_021803f4(void) {
-    func_ov062_02180380(func_ov062_02192638()->slot + 2);
+void UtilHeadline_LoadSlotList(void) {
+    UtilHeadline_Load(UtilSetting_GetCurrent()->slot + 2);
 }
 
-static void func_ov062_0218040c(UtilTask *task, void *arg) {
+static void UtilHeadline_LoadVBlank(UtilTask *task, void *arg) {
     DC_FlushRange(sHeadline, HEADLINE_SIZE);
     GX_LoadBG1Scr(sHeadline, 0, HEADLINE_SIZE);
-    func_ov062_0219ac88(1, task);
+    UtilTask_RemoveLater(1, task);
 }

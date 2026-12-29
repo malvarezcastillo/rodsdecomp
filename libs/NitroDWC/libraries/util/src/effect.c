@@ -17,34 +17,34 @@ typedef struct EffectWork {
     EffectScreen main;
 } EffectWork; // size: 0x18
 
-static EffectWork *data_ov062_021d2660;
+static EffectWork *sEffectWork;
 
-static void func_ov062_02198b18(UtilTask *task, void *arg);
-static void func_ov062_02198c98(UtilTask *task, void *arg);
+static void UtilEffect_UpdateFade(UtilTask *task, void *arg);
+static void UtilEffect_UpdateWait(UtilTask *task, void *arg);
 
 static inline EffectScreen *GetScreen(int screen) {
     if (screen == 1) {
-        return &data_ov062_021d2660->sub;
+        return &sEffectWork->sub;
     }
-    return &data_ov062_021d2660->main;
+    return &sEffectWork->main;
 }
 
-void func_ov062_021989c0(void) {
-    data_ov062_021d2660 = func_ov062_02199914(sizeof(EffectWork), 4);
+void UtilEffect_Init(void) {
+    sEffectWork = UtilHeap_AllocClear(sizeof(EffectWork), 4);
     G2_SetBlendBrightness(EFFECT_PLANES, 16);
     G2S_SetBlendBrightness(EFFECT_PLANES, 16);
 }
 
-void func_ov062_02198a08(void) {
-    func_ov062_02199938(&data_ov062_021d2660);
+void UtilEffect_Destroy(void) {
+    UtilHeap_FreeAndClear(&sEffectWork);
 }
 
-u8 func_ov062_02198a1c(int screen) {
+u8 UtilEffect_IsActive(int screen) {
     return GetScreen(screen)->active;
 }
 
 // Fades a screen: from black, to black, from white or to white
-BOOL func_ov062_02198a40(int type, int screen, int planes, int duration) {
+BOOL UtilEffect_StartFade(int type, int screen, int planes, int duration) {
     s8 values[4] = {-16, 0, 16, 0};
     EffectScreen *effect = GetScreen(screen);
 
@@ -56,7 +56,7 @@ BOOL func_ov062_02198a40(int type, int screen, int planes, int duration) {
     } else {
         G2_SetBlendBrightness(planes, values[type]);
     }
-    effect->task = func_ov062_0219abe0(1, func_ov062_02198b18, effect, UTIL_TASK_PRIORITY_VRAM);
+    effect->task = UtilTask_Add(1, UtilEffect_UpdateFade, effect, UTIL_TASK_PRIORITY_VRAM);
     effect->frame = 0;
     effect->type = type;
     effect->duration = duration;
@@ -64,7 +64,7 @@ BOOL func_ov062_02198a40(int type, int screen, int planes, int duration) {
     return TRUE;
 }
 
-static void func_ov062_02198b18(UtilTask *task, void *arg) {
+static void UtilEffect_UpdateFade(UtilTask *task, void *arg) {
     EffectScreen *effect = arg;
     // 0x01: value goes from 16 to 0, 0x10: value is negative
     u8 flags[4] = {0x11, 0x10, 0x01, 0x00};
@@ -79,7 +79,7 @@ static void func_ov062_02198b18(UtilTask *task, void *arg) {
     if (flags[effect->type] & 0x10) {
         value = -value;
     }
-    if (effect == &data_ov062_021d2660->sub) {
+    if (effect == &sEffectWork->sub) {
         G2S_ChangeBlendBrightness(value);
     } else {
         G2_ChangeBlendBrightness(value);
@@ -87,30 +87,30 @@ static void func_ov062_02198b18(UtilTask *task, void *arg) {
     if (effect->frame < effect->duration) {
         return;
     }
-    if (effect == &data_ov062_021d2660->sub) {
+    if (effect == &sEffectWork->sub) {
         G2S_ChangeBlendBrightness(values[effect->type]);
     } else {
         G2_ChangeBlendBrightness(values[effect->type]);
     }
     effect->active = FALSE;
-    func_ov062_0219ac88(1, task);
+    UtilTask_RemoveLater(1, task);
 }
 
-// Marks the lower screen as active for some frames
-BOOL func_ov062_02198c40(int duration) {
+// Marks the upper screen as active for some frames, without a visible effect
+BOOL UtilEffect_StartWait(int duration) {
     EffectScreen *effect = GetScreen(1);
 
     if (effect->active) {
         return FALSE;
     }
-    effect->task = func_ov062_0219abe0(1, func_ov062_02198c98, effect, UTIL_TASK_PRIORITY_VRAM);
+    effect->task = UtilTask_Add(1, UtilEffect_UpdateWait, effect, UTIL_TASK_PRIORITY_VRAM);
     effect->frame = 0;
     effect->duration = duration;
     effect->active = TRUE;
     return TRUE;
 }
 
-static void func_ov062_02198c98(UtilTask *task, void *arg) {
+static void UtilEffect_UpdateWait(UtilTask *task, void *arg) {
     EffectScreen *effect = arg;
 
     effect->frame++;
@@ -118,5 +118,5 @@ static void func_ov062_02198c98(UtilTask *task, void *arg) {
         return;
     }
     effect->active = FALSE;
-    func_ov062_0219ac88(1, task);
+    UtilTask_RemoveLater(1, task);
 }

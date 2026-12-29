@@ -20,99 +20,99 @@ static const u8 sButtonCells[][2] = {{39, 31}, {37, 0}, {39, 0}, {35, 29}, {33, 
 static const u8 sCounts[] = {2, 1, 1, 2, 1, 1, 2};
 static ButtonWork *sBar;
 
-static void func_ov062_0217f898(int y);
-static void func_ov062_0217f92c(UtilTask *task, void *arg);
-static void func_ov062_0217f998(UtilTask *task, void *arg);
-static void func_ov062_0217f9e8(UtilTask *task, void *arg);
-static void func_ov062_0217fb74(UtilTask *task, void *arg);
-static void func_ov062_0217fbd8(UtilTask *task, void *arg);
-static void func_ov062_0217fc50(UtilTask *task, void *arg);
+static void UtilButton_SetY(int y);
+static void UtilButton_SlideIn(UtilTask *task, void *arg);
+static void UtilButton_WaitOpenDelay(UtilTask *task, void *arg);
+static void UtilButton_UpdateInput(UtilTask *task, void *arg);
+static void UtilButton_SlideOut(UtilTask *task, void *arg);
+static void UtilButton_Delete(UtilTask *task, void *arg);
+static void UtilButton_UpdatePress(UtilTask *task, void *arg);
 
-void func_ov062_0217f6cc(int type) {
+void UtilButton_Open(int type) {
     int count = sCounts[type];
     int i;
 
-    sBar = func_ov062_02199914(sizeof(ButtonWork), 4);
+    sBar = UtilHeap_AllocClear(sizeof(ButtonWork), 4);
     sBar->selection = -2;
     sBar->type = type;
     for (i = 0; i < count; i++) {
-        sBar->buttons[i] = func_ov062_02198838(0, sButtonCells[type][i], TRUE);
-        func_ov062_02198690(sBar->buttons[i], -1, 1);
+        sBar->buttons[i] = UtilCellInfo_CreateCell(0, sButtonCells[type][i], TRUE);
+        UtilCell_SetPriority(sBar->buttons[i], -1, 1);
     }
-    sBar->bar = func_ov062_02198838(0, 1, TRUE);
-    func_ov062_02198690(sBar->bar, -1, 1);
-    func_ov062_0217f898(192);
-    sBar->task = func_ov062_0219abe0(0, func_ov062_0217f92c, NULL, UTIL_TASK_PRIORITY_UI);
+    sBar->bar = UtilCellInfo_CreateCell(0, 1, TRUE);
+    UtilCell_SetPriority(sBar->bar, -1, 1);
+    UtilButton_SetY(192);
+    sBar->task = UtilTask_Add(0, UtilButton_SlideIn, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-void func_ov062_0217f7c4(void) {
+void UtilButton_Close(void) {
     sBar->closing = TRUE;
-    func_ov062_0219ac80(sBar->task, func_ov062_0217fb74);
+    UtilTask_SetFunc(sBar->task, UtilButton_SlideOut);
 }
 
-int func_ov062_0217f7f4(void) {
+int UtilButton_GetSelection(void) {
     return sBar->selection;
 }
 
-void func_ov062_0217f808(int selection) {
+void UtilButton_SelectIfNone(int selection) {
     if (sBar->selection == -1) {
         sBar->selection = selection;
     }
 }
 
-void func_ov062_0217f828(int selection) {
+void UtilButton_SetSelection(int selection) {
     sBar->selection = selection;
 }
 
-BOOL func_ov062_0217f83c(void) {
+BOOL UtilButton_IsNotClosing(void) {
     if (sBar == NULL) {
         return TRUE;
     }
     return !sBar->closing;
 }
 
-void func_ov062_0217f868(void) {
+void UtilButton_Enable(void) {
     sBar->disabled = FALSE;
 }
 
-void func_ov062_0217f880(void) {
+void UtilButton_Disable(void) {
     sBar->disabled = TRUE;
 }
 
-static void func_ov062_0217f898(int y) {
+static void UtilButton_SetY(int y) {
     int count = sCounts[sBar->type];
     int i;
 
-    func_ov062_021985a0(sBar->bar, -1, sBarPosition.x, y);
+    UtilCell_SetPosition(sBar->bar, -1, sBarPosition.x, y);
     for (i = 0; i < count; i++) {
-        func_ov062_021985a0(sBar->buttons[i], -1, sPositions[sSides[sBar->type][i]].x, y + 4);
+        UtilCell_SetPosition(sBar->buttons[i], -1, sPositions[sSides[sBar->type][i]].x, y + 4);
     }
 }
 
-static void func_ov062_0217f92c(UtilTask *task, void *arg) {
+static void UtilButton_SlideIn(UtilTask *task, void *arg) {
     int x, y;
 
-    func_ov062_021986f0(sBar->bar, 0, &x, &y);
+    UtilCell_GetPosition(sBar->bar, 0, &x, &y);
     y -= 4;
-    func_ov062_0217f898(y);
+    UtilButton_SetY(y);
     if (y > sBarPosition.y) {
         return;
     }
-    func_ov062_0217f898(sBarPosition.y);
-    func_ov062_0219ac80(task, func_ov062_0217f998);
+    UtilButton_SetY(sBarPosition.y);
+    UtilTask_SetFunc(task, UtilButton_WaitOpenDelay);
 }
 
-static void func_ov062_0217f998(UtilTask *task, void *arg) {
+static void UtilButton_WaitOpenDelay(UtilTask *task, void *arg) {
     sBar->selection = -1;
     sBar->timer++;
     if (sBar->timer < 4) {
         return;
     }
     sBar->timer = 0;
-    func_ov062_0219ac80(task, func_ov062_0217f9e8);
+    UtilTask_SetFunc(task, UtilButton_UpdateInput);
 }
 
-static void func_ov062_0217f9e8(UtilTask *task, void *arg) {
+static void UtilButton_UpdateInput(UtilTask *task, void *arg) {
     int count = sCounts[sBar->type];
     int i;
     int cell;
@@ -123,17 +123,17 @@ static void func_ov062_0217f9e8(UtilTask *task, void *arg) {
             return;
         }
         for (i = 0; i < count; i++) {
-            func_ov062_021994fc(&sPositions[sSides[sBar->type][i]], &sButtonSize, &rect);
-            if (func_ov062_02199e64(&rect)) {
+            UtilFoundation_SetRectFromSize(&sPositions[sSides[sBar->type][i]], &sButtonSize, &rect);
+            if (UtilInput_IsTouchPressed(&rect)) {
                 if (sBar->pressTask != NULL) {
                     break;
                 }
                 cell = sButtonCells[sBar->type][i];
-                func_ov062_02198778(0, cell + 1, func_ov062_02198468(sBar->buttons[i], 0));
-                func_ov062_021985a0(sBar->buttons[i], -1, sPositions[sSides[sBar->type][i]].x,
-                                    sPositions[sSides[sBar->type][i]].y);
-                func_ov062_02198690(sBar->buttons[i], -1, 1);
-                sBar->pressTask = func_ov062_0219abe0(0, func_ov062_0217fc50, NULL, 110);
+                UtilCellInfo_CopyAttributes(0, cell + 1, UtilCell_GetOam(sBar->buttons[i], 0));
+                UtilCell_SetPosition(sBar->buttons[i], -1, sPositions[sSides[sBar->type][i]].x,
+                                     sPositions[sSides[sBar->type][i]].y);
+                UtilCell_SetPriority(sBar->buttons[i], -1, 1);
+                sBar->pressTask = UtilTask_Add(0, UtilButton_UpdatePress, NULL, 110);
                 sBar->selection = i;
                 return;
             }
@@ -142,35 +142,35 @@ static void func_ov062_0217f9e8(UtilTask *task, void *arg) {
     sBar->selection = -1;
 }
 
-static void func_ov062_0217fb74(UtilTask *task, void *arg) {
+static void UtilButton_SlideOut(UtilTask *task, void *arg) {
     int x, y;
 
-    func_ov062_021986f0(sBar->bar, 0, &x, &y);
+    UtilCell_GetPosition(sBar->bar, 0, &x, &y);
     y += 4;
-    func_ov062_0217f898(y);
+    UtilButton_SetY(y);
     if (y < 192) {
         return;
     }
-    func_ov062_0219ac80(task, func_ov062_0217fbd8);
+    UtilTask_SetFunc(task, UtilButton_Delete);
 }
 
-static void func_ov062_0217fbd8(UtilTask *task, void *arg) {
+static void UtilButton_Delete(UtilTask *task, void *arg) {
     int i;
 
-    func_ov062_0219ac88(0, task);
+    UtilTask_RemoveLater(0, task);
     if (sBar->pressTask != NULL) {
-        func_ov062_0219ac88(0, sBar->pressTask);
+        UtilTask_RemoveLater(0, sBar->pressTask);
     }
     for (i = 0; i < 2; i++) {
         if (sBar->buttons[i] != NULL) {
-            func_ov062_021983e8(sBar->buttons[i]);
+            UtilCell_Delete(sBar->buttons[i]);
         }
     }
-    func_ov062_021983e8(sBar->bar);
-    func_ov062_02199938(&sBar);
+    UtilCell_Delete(sBar->bar);
+    UtilHeap_FreeAndClear(&sBar);
 }
 
-static void func_ov062_0217fc50(UtilTask *task, void *arg) {
+static void UtilButton_UpdatePress(UtilTask *task, void *arg) {
     int count;
     int i;
     int cell;
@@ -182,14 +182,14 @@ static void func_ov062_0217fc50(UtilTask *task, void *arg) {
     count = sCounts[sBar->type];
     for (i = 0; i < count; i++) {
         cell = sButtonCells[sBar->type][i];
-        func_ov062_02198778(0, cell, func_ov062_02198468(sBar->buttons[i], 0));
-        func_ov062_02198690(sBar->buttons[i], -1, 1);
+        UtilCellInfo_CopyAttributes(0, cell, UtilCell_GetOam(sBar->buttons[i], 0));
+        UtilCell_SetPriority(sBar->buttons[i], -1, 1);
     }
-    func_ov062_0217f898(sBarPosition.y);
+    UtilButton_SetY(sBarPosition.y);
     sBar->timer = 0;
     sBar->selection = -1;
     if (sBar->pressTask != NULL) {
         sBar->pressTask = NULL;
-        func_ov062_0219ac88(0, task);
+        UtilTask_RemoveLater(0, task);
     }
 }

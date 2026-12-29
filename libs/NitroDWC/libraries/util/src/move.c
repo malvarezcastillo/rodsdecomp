@@ -13,53 +13,53 @@ static UtilMoveConfig sConfig = {"dwc:/move/child.srl",  NULL,  NULL, "dwc:/move
                                  "dwc:/move/banner.plt", 0x159, 0};
 static MoveWork *sMove;
 
-static void func_ov062_021841cc(UtilTask *task, void *arg);
-static void func_ov062_02184260(UtilTask *task, void *arg);
+static void UtilMove_TryStop(UtilTask *task, void *arg);
+static void UtilMove_Update(UtilTask *task, void *arg);
 
-void func_ov062_021840c0(UtilMoveCallback callback) {
-    sMove = func_ov062_02199914(sizeof(MoveWork), 32);
+void UtilMove_Start(UtilMoveCallback callback) {
+    sMove = UtilHeap_AllocClear(sizeof(MoveWork), 32);
     sMove->callback = callback;
     sMove->pending = FALSE;
     sMove->stopping = FALSE;
     {
         UtilMoveConfig config = sConfig;
 
-        config.title = func_ov062_0218407c(gUtilMessages, 0);
-        config.description = func_ov062_0218407c(gUtilMessages, 1);
-        config.language = func_ov062_02183f68();
-        func_ov062_02196e94(&sMove->work, &config);
+        config.title = UtilMessage_GetText(gUtilMessages, 0);
+        config.description = UtilMessage_GetText(gUtilMessages, 1);
+        config.language = UtilMain_GetMoveLanguage();
+        UtilMoveId_Init(&sMove->work, &config);
     }
-    if (!func_ov062_021970e0()) {
+    if (!UtilMoveId_Start()) {
         OS_Terminate();
     }
-    sMove->task = func_ov062_0219abe0(0, func_ov062_02184260, NULL, UTIL_TASK_PRIORITY_UI);
+    sMove->task = UtilTask_Add(0, UtilMove_Update, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-void func_ov062_021841ac(void) {
-    func_ov062_0219abe0(0, func_ov062_021841cc, NULL, UTIL_TASK_PRIORITY_UI);
+void UtilMove_Stop(void) {
+    UtilTask_Add(0, UtilMove_TryStop, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-static void func_ov062_021841cc(UtilTask *task, void *arg) {
-    if (!func_ov062_02196f84()) {
+static void UtilMove_TryStop(UtilTask *task, void *arg) {
+    if (!UtilMoveId_Stop()) {
         return;
     }
     sMove->stopping = TRUE;
-    func_ov062_0219ac88(0, task);
+    UtilTask_RemoveLater(0, task);
 }
 
-BOOL func_ov062_02184208(void) {
+BOOL UtilMove_IsStopped(void) {
     return sMove == NULL;
 }
 
-void func_ov062_02184224(UtilMoveCallback callback) {
+void UtilMove_SetCallback(UtilMoveCallback callback) {
     sMove->callback = callback;
 }
 
-void func_ov062_0218423c(void) {
-    func_ov062_02197128();
+void UtilMove_AcceptChild(void) {
+    UtilMoveId_StartDownload();
 }
 
-const MBUserInfo *func_ov062_02184248(void) {
+const MBUserInfo *UtilMove_GetChildUser(void) {
     return &sMove->child;
 }
 
@@ -71,17 +71,17 @@ static inline void Notify(int event) {
     }
 }
 
-static void func_ov062_02184260(UtilTask *task, void *arg) {
+static void UtilMove_Update(UtilTask *task, void *arg) {
     u8 state, changed;
 
-    func_ov062_0219715c();
+    UtilMoveId_Update();
     if (sMove->pending && !sMove->stopping) {
         if (sMove->callback != NULL) {
             sMove->callback(0);
         }
         return;
     }
-    func_ov062_021974e0(&state, &changed);
+    UtilMoveId_GetState(&state, &changed);
     switch (state) {
         // The start-up states have no notification. Listing them preserves the original jump table.
         case 1:
@@ -93,7 +93,7 @@ static void func_ov062_02184260(UtilTask *task, void *arg) {
             if (!changed) {
                 return;
             }
-            MI_CpuCopy16(func_ov062_02197524(), &sMove->child, sizeof(MBUserInfo));
+            MI_CpuCopy16(UtilMoveId_GetChildUser(), &sMove->child, sizeof(MBUserInfo));
             Notify(0);
             break;
         case 13:
@@ -123,8 +123,8 @@ static void func_ov062_02184260(UtilTask *task, void *arg) {
             Notify(2);
             break;
         case 34:
-            func_ov062_0219ac88(0, task);
-            func_ov062_02199938(&sMove);
+            UtilTask_RemoveLater(0, task);
+            UtilHeap_FreeAndClear(&sMove);
             break;
     }
 }

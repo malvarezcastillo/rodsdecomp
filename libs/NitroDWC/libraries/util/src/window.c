@@ -34,148 +34,149 @@ static const u8 sButtonCounts[] = {2, 1, 2, 1, 2, 0};
 static const u8 sFrames[] = {0, 0, 70, 70, 79, 47};
 static WindowWork *sWindow;
 
-static void func_ov062_02194894(UtilTask *task, void *arg);
-static void func_ov062_021948f4(UtilTask *task, void *arg);
-static void func_ov062_021949c8(UtilTask *task, void *arg);
-static void func_ov062_02194b24(UtilTask *task, void *arg);
-static void func_ov062_02194b90(int y);
-static void func_ov062_02194d38(UtilCell *cell, int top);
-static void func_ov062_02194dc4(int index);
-static void func_ov062_02194e84(UtilTask *task, void *arg);
-static void func_ov062_02194ec0(UtilTask *task, void *arg);
-static void func_ov062_02194f50(UtilTask *task, void *arg);
-static void func_ov062_02194fac(UtilTask *task, void *arg);
+static void UtilWindow_Dim(UtilTask *task, void *arg);
+static void UtilWindow_SlideIn(UtilTask *task, void *arg);
+static void UtilWindow_UpdateInput(UtilTask *task, void *arg);
+static void UtilWindow_WaitTimeout(UtilTask *task, void *arg);
+static void UtilWindow_SetY(int y);
+static void UtilWindow_ClipCell(UtilCell *cell, int top);
+static void UtilWindow_ShowPressedButton(int index);
+static void UtilWindow_WaitCloseDelay(UtilTask *task, void *arg);
+static void UtilWindow_SlideOut(UtilTask *task, void *arg);
+static void UtilWindow_Undim(UtilTask *task, void *arg);
+static void UtilWindow_Delete(UtilTask *task, void *arg);
 
-void func_ov062_021944f4(int message, int type, u8 dim, int index, int digit) {
+void UtilWindow_Open(int message, int type, u8 dim, int index, int digit) {
     const u8 effects[] = {1, 1, 0, 0, 1, 1};
     int count;
     const u16 *text;
     int i;
 
-    text = func_ov062_02184094(gUtilMessages, message, index, digit);
-    sWindow = func_ov062_02199914(sizeof(WindowWork), 4);
+    text = UtilMessage_GetTextWithDigit(gUtilMessages, message, index, digit);
+    sWindow = UtilHeap_AllocClear(sizeof(WindowWork), 4);
     sWindow->type = type;
     sWindow->selection = -2;
     sWindow->dim = dim;
     G2_SetBlendBrightness(WINDOW_PLANES, 0);
 
-    sWindow->frame = func_ov062_02198838(0, sFrames[type], FALSE);
-    func_ov062_021985a0(sWindow->frame, -1, 256, 0);
-    func_ov062_02198690(sWindow->frame, -1, 0);
+    sWindow->frame = UtilCellInfo_CreateCell(0, sFrames[type], FALSE);
+    UtilCell_SetPosition(sWindow->frame, -1, 256, 0);
+    UtilCell_SetPriority(sWindow->frame, -1, 0);
     for (i = 0; i < sButtonCounts[type]; i++) {
-        sWindow->buttons[i] = func_ov062_02198838(0, sButtonCells[type][i], FALSE);
-        func_ov062_021985a0(sWindow->buttons[i], -1, 256, 0);
-        func_ov062_02198690(sWindow->buttons[i], -1, 0);
+        sWindow->buttons[i] = UtilCellInfo_CreateCell(0, sButtonCells[type][i], FALSE);
+        UtilCell_SetPosition(sWindow->buttons[i], -1, 256, 0);
+        UtilCell_SetPriority(sWindow->buttons[i], -1, 0);
     }
 
-    sWindow->canvas = func_ov062_02198e20(0, 32, 12, TRUE, &count, 0);
-    sWindow->text = func_ov062_0219828c(0, count, FALSE);
-    func_ov062_02199348(sWindow->canvas, 0, 0, sTextSizes[type].x, sTextSizes[type].y, 2, func_ov062_021800b8(), text);
-    func_ov062_0219941c(sWindow->canvas, 256, 0, sWindow->text, 0);
-    func_ov062_021996f8(0, 0, WINDOW_PLANES, FALSE);
-    func_ov062_021996f8(0, 1, WINDOW_PLANES, effects[sWindow->type]);
-    func_ov062_021996f8(0, 3, WINDOW_PLANES, TRUE);
-    func_ov062_021995e0(0, 1, &sTopRect);
-    func_ov062_02194b90(192);
+    sWindow->canvas = UtilFont_CreateObjCanvas(0, 32, 12, TRUE, &count, 0);
+    sWindow->text = UtilCell_Create(0, count, FALSE);
+    UtilFont_DrawTextRect(sWindow->canvas, 0, 0, sTextSizes[type].x, sTextSizes[type].y, 2,
+                          UtilCommon_GetTextAlignment(), text);
+    UtilFont_ArrangeCell(sWindow->canvas, 256, 0, sWindow->text, 0);
+    UtilGraphics_SetWindowPlanes(0, 0, WINDOW_PLANES, FALSE);
+    UtilGraphics_SetWindowPlanes(0, 1, WINDOW_PLANES, effects[sWindow->type]);
+    UtilGraphics_SetWindowPlanes(0, 3, WINDOW_PLANES, TRUE);
+    UtilGraphics_SetWindowPosition(0, 1, &sTopRect);
+    UtilWindow_SetY(192);
     GX_SetVisibleWnd(GX_WNDMASK_W0 | GX_WNDMASK_W1);
     if (dim) {
-        sWindow->task = func_ov062_0219abe0(1, func_ov062_02194894, NULL, UTIL_TASK_PRIORITY_UI);
+        sWindow->task = UtilTask_Add(1, UtilWindow_Dim, NULL, UTIL_TASK_PRIORITY_UI);
     } else {
-        sWindow->task = func_ov062_0219abe0(1, func_ov062_021948f4, NULL, UTIL_TASK_PRIORITY_UI);
+        sWindow->task = UtilTask_Add(1, UtilWindow_SlideIn, NULL, UTIL_TASK_PRIORITY_UI);
     }
 }
 
-void func_ov062_02194820(void) {
-    func_ov062_0219ac88(0, sWindow->task);
-    sWindow->task = func_ov062_0219abe0(1, func_ov062_02194e84, NULL, UTIL_TASK_PRIORITY_UI);
+void UtilWindow_Close(void) {
+    UtilTask_RemoveLater(0, sWindow->task);
+    sWindow->task = UtilTask_Add(1, UtilWindow_WaitCloseDelay, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-int func_ov062_02194864(void) {
+int UtilWindow_GetSelection(void) {
     return sWindow->selection;
 }
 
-BOOL func_ov062_02194878(void) {
+BOOL UtilWindow_IsOpen(void) {
     return sWindow != NULL;
 }
 
-static void func_ov062_02194894(UtilTask *task, void *arg) {
+static void UtilWindow_Dim(UtilTask *task, void *arg) {
     sWindow->brightness--;
     G2_ChangeBlendBrightness(sWindow->brightness);
     if (sWindow->brightness > -12) {
         return;
     }
-    func_ov062_0219ac80(task, func_ov062_021948f4);
+    UtilTask_SetFunc(task, UtilWindow_SlideIn);
 }
 
-static void func_ov062_021948f4(UtilTask *task, void *arg) {
+static void UtilWindow_SlideIn(UtilTask *task, void *arg) {
     int x, y;
 
-    func_ov062_021986f0(sWindow->frame, 0, &x, &y);
+    UtilCell_GetPosition(sWindow->frame, 0, &x, &y);
     y -= 12;
     if (y > sPositions[sWindow->type].y) {
-        func_ov062_02194b90(y);
+        UtilWindow_SetY(y);
         return;
     }
-    func_ov062_02194b90(sPositions[sWindow->type].y);
+    UtilWindow_SetY(sPositions[sWindow->type].y);
     if (sWindow->type == 5) {
-        sWindow->task = func_ov062_0219abe0(0, func_ov062_02194b24, NULL, UTIL_TASK_PRIORITY_UI);
+        sWindow->task = UtilTask_Add(0, UtilWindow_WaitTimeout, NULL, UTIL_TASK_PRIORITY_UI);
     } else {
-        sWindow->task = func_ov062_0219abe0(0, func_ov062_021949c8, NULL, UTIL_TASK_PRIORITY_UI);
+        sWindow->task = UtilTask_Add(0, UtilWindow_UpdateInput, NULL, UTIL_TASK_PRIORITY_UI);
     }
-    func_ov062_0219ac88(1, task);
+    UtilTask_RemoveLater(1, task);
 }
 
-static void func_ov062_021949c8(UtilTask *task, void *arg) {
+static void UtilWindow_UpdateInput(UtilTask *task, void *arg) {
     int i;
     UtilRect rect;
 
     for (i = 0; i < sButtonCounts[sWindow->type]; i++) {
-        func_ov062_021994fc(&sButtonPositions[sWindow->type][sButtonSides[sWindow->type][i]],
-                            &sButtonSizes[sWindow->type], &rect);
-        if (func_ov062_02199e64(&rect)) {
+        UtilFoundation_SetRectFromSize(&sButtonPositions[sWindow->type][sButtonSides[sWindow->type][i]],
+                                       &sButtonSizes[sWindow->type], &rect);
+        if (UtilInput_IsTouchPressed(&rect)) {
             sWindow->selection = i;
             break;
         }
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_A)) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_A)) {
         sWindow->selection = sKeyChoices[sWindow->type][0];
     }
-    if (func_ov062_02199d1c(PAD_BUTTON_B)) {
+    if (UtilInput_IsButtonPressed(PAD_BUTTON_B)) {
         sWindow->selection = sKeyChoices[sWindow->type][1];
     }
     for (i = 0; i < sButtonCounts[sWindow->type]; i++) {
         if (sWindow->selection == i) {
-            func_ov062_02194dc4(i);
+            UtilWindow_ShowPressedButton(i);
             return;
         }
     }
     sWindow->selection = -1;
 }
 
-static void func_ov062_02194b24(UtilTask *task, void *arg) {
+static void UtilWindow_WaitTimeout(UtilTask *task, void *arg) {
     sWindow->selection = -1;
     sWindow->timer++;
     if (sWindow->timer < 120) {
         return;
     }
-    func_ov062_0219ac88(0, task);
-    sWindow->task = func_ov062_0219abe0(1, func_ov062_02194e84, NULL, UTIL_TASK_PRIORITY_UI);
+    UtilTask_RemoveLater(0, task);
+    sWindow->task = UtilTask_Add(1, UtilWindow_WaitCloseDelay, NULL, UTIL_TASK_PRIORITY_UI);
 }
 
-static void func_ov062_02194b90(int y) {
+static void UtilWindow_SetY(int y) {
     int i;
     int top, bottom;
     UtilRect rect;
 
-    func_ov062_021985a0(sWindow->frame, -1, sPositions[sWindow->type].x, y);
-    func_ov062_021985a0(sWindow->text, -1, sPositions[sWindow->type].x + sTextInset.x, y + sTextInset.y);
-    func_ov062_02194d38(sWindow->frame, y);
-    func_ov062_02194d38(sWindow->text, y);
+    UtilCell_SetPosition(sWindow->frame, -1, sPositions[sWindow->type].x, y);
+    UtilCell_SetPosition(sWindow->text, -1, sPositions[sWindow->type].x + sTextInset.x, y + sTextInset.y);
+    UtilWindow_ClipCell(sWindow->frame, y);
+    UtilWindow_ClipCell(sWindow->text, y);
     for (i = 0; i < sButtonCounts[sWindow->type]; i++) {
-        func_ov062_021985a0(sWindow->buttons[i], -1, sButtonPositions[sWindow->type][sButtonSides[sWindow->type][i]].x,
-                            y + sButtonPositions[sWindow->type][sButtonSides[sWindow->type][i]].y -
-                                sPositions[sWindow->type].y);
-        func_ov062_02194d38(sWindow->buttons[i], y);
+        UtilCell_SetPosition(sWindow->buttons[i], -1, sButtonPositions[sWindow->type][sButtonSides[sWindow->type][i]].x,
+                             y + sButtonPositions[sWindow->type][sButtonSides[sWindow->type][i]].y -
+                                 sPositions[sWindow->type].y);
+        UtilWindow_ClipCell(sWindow->buttons[i], y);
     }
     top = y & 0xff;
     if (top >= 192) {
@@ -186,82 +187,82 @@ static void func_ov062_02194b90(int y) {
     if (bottom > 192) {
         bottom = 192;
     }
-    func_ov062_021994e4(sPositions[sWindow->type].x, top, sPositions[sWindow->type].x + sSizes[sWindow->type].x, bottom,
-                        &rect);
-    func_ov062_021995e0(0, 0, &rect);
+    UtilFoundation_SetRect(sPositions[sWindow->type].x, top, sPositions[sWindow->type].x + sSizes[sWindow->type].x,
+                           bottom, &rect);
+    UtilGraphics_SetWindowPosition(0, 0, &rect);
 }
 
 // Hide sprites that would wrap to the top while the window slides off screen.
-static void func_ov062_02194d38(UtilCell *cell, int top) {
-    int count = func_ov062_02198474(cell);
+static void UtilWindow_ClipCell(UtilCell *cell, int top) {
+    int count = UtilCell_GetCount(cell);
     int i;
     int x, y;
     GXOamEffect effect;
 
     for (i = 0; i < count; i++) {
-        func_ov062_021986f0(cell, i, &x, &y);
+        UtilCell_GetPosition(cell, i, &x, &y);
         if (y >= top && y < 192) {
             effect = GX_OAM_EFFECT_NONE;
         } else {
             effect = GX_OAM_EFFECT_NODISPLAY;
         }
-        func_ov062_0219847c(cell, i, effect, 0);
+        UtilCell_SetEffect(cell, i, effect, 0);
     }
 }
 
-static void func_ov062_02194dc4(int index) {
-    func_ov062_02198778(0, sButtonCells[sWindow->type][index] + 1, func_ov062_02198468(sWindow->buttons[index], 0));
-    func_ov062_021985a0(sWindow->buttons[index], -1,
-                        sButtonPositions[sWindow->type][sButtonSides[sWindow->type][index]].x,
-                        sButtonPositions[sWindow->type][sButtonSides[sWindow->type][index]].y);
-    func_ov062_02198690(sWindow->buttons[index], -1, 0);
+static void UtilWindow_ShowPressedButton(int index) {
+    UtilCellInfo_CopyAttributes(0, sButtonCells[sWindow->type][index] + 1, UtilCell_GetOam(sWindow->buttons[index], 0));
+    UtilCell_SetPosition(sWindow->buttons[index], -1,
+                         sButtonPositions[sWindow->type][sButtonSides[sWindow->type][index]].x,
+                         sButtonPositions[sWindow->type][sButtonSides[sWindow->type][index]].y);
+    UtilCell_SetPriority(sWindow->buttons[index], -1, 0);
 }
 
-static void func_ov062_02194e84(UtilTask *task, void *arg) {
+static void UtilWindow_WaitCloseDelay(UtilTask *task, void *arg) {
     sWindow->delay++;
     if (sWindow->delay < 8) {
         return;
     }
-    func_ov062_0219ac80(task, func_ov062_02194ec0);
+    UtilTask_SetFunc(task, UtilWindow_SlideOut);
 }
 
-static void func_ov062_02194ec0(UtilTask *task, void *arg) {
+static void UtilWindow_SlideOut(UtilTask *task, void *arg) {
     int x, y;
 
-    func_ov062_021986f0(sWindow->frame, 0, &x, &y);
+    UtilCell_GetPosition(sWindow->frame, 0, &x, &y);
     y += 12;
-    func_ov062_02194b90(y);
+    UtilWindow_SetY(y);
     if (y < 192) {
         return;
     }
     if (sWindow->dim) {
-        func_ov062_0219ac80(task, func_ov062_02194f50);
+        UtilTask_SetFunc(task, UtilWindow_Undim);
     } else {
-        func_ov062_0219ac80(task, func_ov062_02194fac);
+        UtilTask_SetFunc(task, UtilWindow_Delete);
     }
 }
 
-static void func_ov062_02194f50(UtilTask *task, void *arg) {
+static void UtilWindow_Undim(UtilTask *task, void *arg) {
     sWindow->brightness++;
     G2_ChangeBlendBrightness(sWindow->brightness);
     if (sWindow->brightness < 0) {
         return;
     }
-    func_ov062_0219ac80(task, func_ov062_02194fac);
+    UtilTask_SetFunc(task, UtilWindow_Delete);
 }
 
-static void func_ov062_02194fac(UtilTask *task, void *arg) {
+static void UtilWindow_Delete(UtilTask *task, void *arg) {
     int i;
 
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
-    func_ov062_021983e8(sWindow->frame);
-    func_ov062_021983e8(sWindow->text);
+    UtilCell_Delete(sWindow->frame);
+    UtilCell_Delete(sWindow->text);
     for (i = 0; i < sButtonCounts[sWindow->type]; i++) {
         if (sWindow->buttons[i] != NULL) {
-            func_ov062_021983e8(sWindow->buttons[i]);
+            UtilCell_Delete(sWindow->buttons[i]);
         }
     }
-    func_ov062_02198efc(sWindow->canvas);
-    func_ov062_0219ac88(1, task);
-    func_ov062_02199938(&sWindow);
+    UtilFont_DeleteObjCanvas(sWindow->canvas);
+    UtilTask_RemoveLater(1, task);
+    UtilHeap_FreeAndClear(&sWindow);
 }

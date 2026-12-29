@@ -35,7 +35,7 @@ inline u32 PMi_MakeData2 (u32 bit, u32 seq, u32 data) {
 
 extern void PXIi_HandlerRecvFifoNotEmpty(void);
 
-static void func_0200f984(void);
+static void PMi_WaitBusyInIrq(void);
 static void PMi_LCDOnAvoidReset(void);
 static u32 PMi_SetAmp(PMAmpSwitch status);
 
@@ -53,7 +53,7 @@ static PMAmpSwitch sAmpSwitch = PM_AMP_OFF;
 static u16 PMi_IsInit = FALSE;
 static PMiWork PMi_Work;
 
-static void (* data_020bb10c)(void) = func_0200f984;
+static void (* PMi_WaitBusyFunc)(void) = PMi_WaitBusyInIrq;
 
 static BOOL PMi_Lock (void) {
     if (PMi_Work.lock) {
@@ -63,7 +63,7 @@ static BOOL PMi_Lock (void) {
     return TRUE;
 }
 
-static void func_0200f984 (void) {
+static void PMi_WaitBusyInIrq (void) {
     volatile BOOL * p = &PMi_Work.lock;
 
     while (*p) {
@@ -83,7 +83,7 @@ static void PMi_WaitBusy (void) {
     }
 }
 
-static void func_0200fa14 (void) {
+static void PMi_WaitBusyInIrqOrDisabled (void) {
     volatile BOOL * p = &PMi_Work.lock;
 
     while (*p) {
@@ -240,7 +240,7 @@ u32 PM_SendUtilityCommand (u32 number, u16 parameter, u16 * retValue) {
     u32 sendResult =
         PM_SendUtilityCommandAsync(number, parameter, retValue, PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        data_020bb10c();
+        PMi_WaitBusyFunc();
         return commandResult;
     }
     return sendResult;
@@ -270,7 +270,7 @@ u32 PMi_SetLED (PMLEDStatus status) {
     u32 commandResult;
     u32 sendResult = PMi_SetLEDAsync(status, PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        data_020bb10c();
+        PMi_WaitBusyFunc();
         return commandResult;
     }
     return sendResult;
@@ -309,18 +309,18 @@ u32 PM_SetBackLight (PMLCDTarget target, PMBackLightSwitch sw) {
     u32 commandResult;
     u32 sendResult = PM_SetBackLightAsync(target, sw, PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        data_020bb10c();
+        PMi_WaitBusyFunc();
         return commandResult;
     }
     return sendResult;
 }
 
 u32 PM_ForceToPowerOffAsync (PMCallback callback, void * arg) {
-    void (* waitBusy)(void) = data_020bb10c;
+    void (* waitBusy)(void) = PMi_WaitBusyFunc;
 
-    data_020bb10c = func_0200fa14;
+    PMi_WaitBusyFunc = PMi_WaitBusyInIrqOrDisabled;
     PMi_LCDOnAvoidReset();
-    data_020bb10c = waitBusy;
+    PMi_WaitBusyFunc = waitBusy;
 
     return PM_SendUtilityCommandAsync(PM_UTIL_FORCE_POWER_OFF, 0, NULL, callback, arg);
 }
@@ -329,9 +329,9 @@ u32 PM_ForceToPowerOff (void) {
     u32 commandResult;
     u32 sendResult = PM_ForceToPowerOffAsync(PMi_DummyCallback, &commandResult);
     if (sendResult == PM_SUCCESS) {
-        data_020bb10c = PMi_WaitBusy;
-        data_020bb10c();
-        data_020bb10c = func_0200f984;
+        PMi_WaitBusyFunc = PMi_WaitBusy;
+        PMi_WaitBusyFunc();
+        PMi_WaitBusyFunc = PMi_WaitBusyInIrq;
         return commandResult;
     }
     return sendResult;
