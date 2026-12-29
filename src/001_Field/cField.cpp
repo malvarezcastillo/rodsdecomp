@@ -635,9 +635,8 @@ void cField::UpdateField() {
     u8 slot               = GetGameData()->mCamera.mUnit;
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     if (!character) {
-        // Fake match: without the qualifier the fallback reuses the first manager pointer.
-        cCharacterManager *volatile &manager = data_020ddb08;
-        character                            = manager->GetCharacter(0);
+        cCharacterManager &manager = *data_020ddb08;
+        character                  = manager.GetCharacter(0);
     }
     if (character) {
         position.Set(character->GetPosition());
