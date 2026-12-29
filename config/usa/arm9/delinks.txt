@@ -1257,6 +1257,13 @@ src/Main/System/cOverlayManager.cpp:
     .data       start:0x020c8e14 end:0x020c8f50
     .bss        start:0x0214bb68 end:0x0214bb6c
 
+src/Main/Quest/cQuestInfo.cpp:
+    complete
+    .text       start:0x020a2f74 end:0x020a32cc
+    .rodata     start:0x020bac94 end:0x020bad5c
+    .data       start:0x020c8f50 end:0x020c918c
+    .bss        start:0x0214bb6c end:0x0214bb70
+
 libs/NitroSDK/libraries/fx/src/fx_sincos.c:
     complete
     .rodata     start:0x020ae27c end:0x020b227c
