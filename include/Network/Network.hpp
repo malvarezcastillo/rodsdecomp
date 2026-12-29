@@ -345,7 +345,7 @@ public:
 
     bool Init();
     bool Start(bool parent, const u16 *info);
-    bool ConnectToParent(u8 index, const u8 *ssid);
+    bool ConnectToParent(u32 index, const u8 *ssid);
     bool ChangeEntry(bool enabled);
     void func_020a43d4(bool enabled);
     void Update();
@@ -366,8 +366,8 @@ public:
     bool IsClosing() const;
     bool func_020a47c0() const;
     bool func_020a47d0() const;
-    bool IsParentFound(u16 index) const;
-    WMBssDesc *GetParent(u16 index);
+    bool IsParentFound(u32 index) const;
+    WMBssDesc *GetParent(u32 index);
     void SetAidBitmap(u16 bitmap);
     u16 GetAidBitmap() const;
     void AdvanceState(s32 state);
@@ -577,6 +577,9 @@ public:
     Multiplayer();
     ~Multiplayer();
 
+    LocalWireless *GetLocal() {
+        return LocalWireless::GetInstance();
+    }
     WifiConnection *GetWifi() {
         return WifiConnection::GetInstance();
     }
@@ -640,7 +643,7 @@ public:
     bool InitLocal();
     bool StartLocal(bool parent, const u16 *info);
     void func_02080c60(int arg);
-    bool ConnectLocal(u8 parent, const u8 *ssid);
+    bool ConnectLocal(u32 parent, const u8 *ssid);
     bool SetLocalEntry(bool enabled);
     void SetLocalError(int error);
     s32 func_02080cf4();

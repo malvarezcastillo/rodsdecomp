@@ -135,7 +135,7 @@ bool LocalWireless::func_020a403c(s32 arg) {
     return result;
 }
 
-bool LocalWireless::ConnectToParent(u8 index, const u8 *ssid) {
+bool LocalWireless::ConnectToParent(u32 index, const u8 *ssid) {
     bool result = false;
     if (ssid) {
         MI_CpuCopy8(ssid, mSsid, sizeof(mSsid));
@@ -353,10 +353,10 @@ bool LocalWireless::func_020a47c0() const {
 bool LocalWireless::func_020a47d0() const {
     return IsState(3);
 }
-bool LocalWireless::IsParentFound(u16 index) const {
+bool LocalWireless::IsParentFound(u32 index) const {
     return (mFound & (u16) (1 << index)) != 0;
 }
-WMBssDesc *LocalWireless::GetParent(u16 index) {
+WMBssDesc *LocalWireless::GetParent(u32 index) {
     return &gParents[index];
 }
 void LocalWireless::SetAidBitmap(u16 bitmap) {

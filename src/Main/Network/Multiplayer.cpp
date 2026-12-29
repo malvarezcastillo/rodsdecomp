@@ -334,7 +334,7 @@ bool Multiplayer::StartLocal(bool parent, const u16 *info) {
 void Multiplayer::func_02080c60(int arg) {
     LocalWireless::GetInstance()->func_020a403c(arg);
 }
-bool Multiplayer::ConnectLocal(u8 parent, const u8 *ssid) {
+bool Multiplayer::ConnectLocal(u32 parent, const u8 *ssid) {
     return LocalWireless::GetInstance()->ConnectToParent(parent, ssid);
 }
 
