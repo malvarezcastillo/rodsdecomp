@@ -125,6 +125,11 @@ public:
     /* 3E ... */
 
     static LocalWireless *GetInstance();
+    void func_020a462c(int value);
+    void Reset();
+    bool func_020a464c() const;
+    bool func_020a47c0() const;
+    bool func_020a47d0() const;
 };
 
 class WifiConnection {
@@ -134,7 +139,9 @@ public:
     /* ECB */ u8 mUnk_ECB[0x19];
     /* EE4 */ s32 mErrorCode;
     /* EE8 */ u8 mErrorIndex;
-    /* EE9 */ u8 mUnk_EE9[0x13];
+    /* EE9 */ u8 mUnk_EE9[0xA];
+    /* EF3 */ bool mUnk_EF3;
+    /* EF4 */ u8 mUnk_EF4[8];
     /* EFC */ u16 mCharacter;
     /* EFE ... */
 
@@ -162,6 +169,8 @@ public:
     void func_02080458(s32 mode);
     u8 *GetReceiveBuffer(u32 index);
     u8 *GetSendBuffer();
+    void func_02080688();
+    void func_02080c60(int arg);
     void func_02080698();
     void func_020806c0();
     u16 GetLocalId();

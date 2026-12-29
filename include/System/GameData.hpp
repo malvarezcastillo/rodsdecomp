@@ -13,7 +13,8 @@ struct GameData {
     /* 10 */ s32 mMode;
     /* 14 */ s32 mUnk_14;
     /* 18 */ u8 mUnk_18;
-    /* 19 */ u8 mUnk_19[7];
+    /* 19 */ bool mChangingTask;
+    /* 1A */ u8 mUnk_1A[6];
     /* 20 */ s32 mLanguage;
     /* 24 */ s32 mOptions;
     /* 28 */ s32 mTextSpeed;
