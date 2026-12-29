@@ -38,7 +38,10 @@ See [docs/decompiling.md](docs/decompiling.md).
 A source file is only marked `complete` when the whole build passes with it. A function that matches in objdiff alone does not count.
 
 ## Names
-Classes, vtables, type info and destructors are named after the C++ type information in the ROM, and library functions after matching library code. Keep those names. Everything else is our own naming. Leave a function as `func_<address>` until its purpose is clear, and see [docs/provenance.md](docs/provenance.md#names) for how each kind of name was obtained.
+Classes, vtables, type info and destructors are named after the C++ type information in the ROM, and library functions after matching library code. Keep those names. Everything else is our own naming. See [docs/provenance.md](docs/provenance.md#names) for how each kind of name was obtained.
+
+- Until its purpose is clear, a function stays `func_<address>`. A virtual function is `vfunc_<offset in the vtable>` and a member `mUnk_<offset>`, both in hexadecimal.
+- The `c` or `C` at the start of a class name comes from the type info. Classes without type info get a name without it, such as `GameData`.
 
 ## Code style
 This project has a `.clang-format` file, and all C/C++ files in `include/` and `src/` should follow it. Libraries keep their original formatting.

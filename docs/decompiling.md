@@ -37,11 +37,13 @@ If only symbol names differ, `ninja apply` copies the names from your code to `s
 
 ## ARM and Thumb
 
-Each source file was compiled entirely as ARM or entirely as Thumb. ARM is the default. For a Thumb file, make this its first line:
+The functions of a source file are either all ARM or all Thumb. ARM is the default. For a Thumb file, add this line after the last `#include`:
 
 ```cpp
 #pragma thumb on
 ```
+
+It has to come after the headers, because their inline functions are ARM even in Thumb files. This is why the ROM has single ARM functions in the middle of Thumb code, such as `0x0204cc58`.
 
 `symbols.txt` shows the mode of each function. [overlays.md](overlays.md) shows it for each overlay.
 
@@ -50,6 +52,14 @@ Each source file was compiled entirely as ARM or entirely as Thumb. ARM is the d
 See [classes.md](classes.md) for the class hierarchy. `tools/vtable_sym.py` is not needed here, because all vtables are already named.
 
 `-ipa file` lets the compiler see the whole file before it generates code, so the contents and order of a file affect the result. If a function won't match alone, add the rest of its file, including the static variables.
+
+### Inline functions
+
+Every file that needs a function defined inside a class gets its own copy, and the linker keeps the first one. The same applies to implicit destructors, type info and template instances. If the first copy belongs to a file that is not complete yet, the linker reports the function as multiply defined. Until that file is complete, declare the function as `inline` in the class, without a body:
+
+```cpp
+virtual inline u8 GetMaxLevel();
+```
 
 ## Static initializers
 

@@ -67,7 +67,7 @@ The flags are in `tools/configure.py`:
 
 - Verified by changing one at a time: `-O4,p`, `-ipa file`, `-inline noauto`, `-char signed`, `-interworking`, `-enum int` and `-str reuse,pool`. Lua uses `-str noreuse,nopool`.
 - RTTI is on, since the vtables point to type info. Exceptions are off, since the `.exceptix` section is empty.
-- Each source file is either ARM or Thumb. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both.
+- Each source file is either ARM or Thumb, except that inline functions from headers are ARM in both. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both. Single ARM functions in the middle of Thumb code are nearly always virtual functions of a class, and `cSkillDatabase.cpp` and `cItemDatabase.cpp` match with such functions in them.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
 The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6.
