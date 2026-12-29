@@ -54,7 +54,7 @@ void Network::Init(bool single, bool local, u16 id, u8 *send, u8 *receive) {
         }
         mSend    = mSingleData;
         mData    = mSingleData;
-        mPerPeer = 0;
+        mPerPeer = Multiplayer::MODE_NONE;
         mLocalId = 0;
     } else {
         if (mSingleData) {
@@ -67,7 +67,7 @@ void Network::Init(bool single, bool local, u16 id, u8 *send, u8 *receive) {
         }
         mSend    = (u16 *) send;
         mData    = (u16 *) receive;
-        mPerPeer = local ? 1 : 2;
+        mPerPeer = local ? Multiplayer::MODE_LOCAL : Multiplayer::MODE_WIFI;
         mLocalId = id;
     }
     MI_CpuClear16(mSend, 168);
@@ -135,7 +135,7 @@ void Network::FillSendBuffer() {
     u32 first  = 0;
     u32 second = 0;
     MI_CpuClear8(send, 168);
-    if (mPerPeer == 2) {
+    if (mPerPeer == Multiplayer::MODE_WIFI) {
         MI_CpuClear8(mLocalData, 168);
     }
     send[0]    = mSequence[mLocalId];
@@ -174,14 +174,14 @@ void Network::FillSendBuffer() {
         mSendWords += total;
         mRead        = pos;
         mPacketCount = left;
-        if (mPerPeer == 2) {
+        if (mPerPeer == Multiplayer::MODE_WIFI) {
             MI_CpuCopy8(send, mLocalData, 168);
         }
     }
 }
 
 void Network::UpdateSequence(u32 peers) {
-    if (mPerPeer == 2) {
+    if (mPerPeer == Multiplayer::MODE_WIFI) {
         mRepeated = false;
         mSkipped  = false;
         for (u32 i = 0; i < 3; ++i) {
@@ -226,7 +226,7 @@ void Network::Update() {
             continue;
         }
         packets = data[1];
-        if (packets && mPerPeer == 2) {
+        if (packets && mPerPeer == Multiplayer::MODE_WIFI) {
             if (data[0] == mReceivedSequence[i]) {
                 packets = 0;
             } else {
@@ -381,7 +381,7 @@ void Network::SetLocalId(u16 id) {
 }
 
 u16 *Network::GetPeerBuffer(u16 id) {
-    if (mLocalId == id && data_020ddb30->mMultiplayerMode == 2) {
+    if (mLocalId == id && data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
         return mLocalData;
     }
     return (u16 *) ((u8 *) mData + 168 * id);

@@ -266,9 +266,9 @@ namespace MultiMenu {
                 mScreen                                  = 0;
                 break;
             case 3:
-                if (data_020ddb30->mMultiplayerMode == 1) {
+                if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
                     ChangeMainMenu(45);
-                } else if (this->IsMode(2)) {
+                } else if (this->IsMode(Multiplayer::MODE_WIFI)) {
                     ChangeMainMenu(56);
                 }
                 break;
@@ -457,10 +457,10 @@ namespace MultiMenu {
         data_020ddb30->mFloor = 0;
         data_020ddb08->RestoreParty(mLocalId);
         MenuManager::GetInstance()->RefreshFieldMenus();
-        if (this->IsMode(1)) {
-            Multiplayer::GetInstance()->mMode = 0;
+        if (this->IsMode(Multiplayer::MODE_LOCAL)) {
+            Multiplayer::GetInstance()->mMode = Multiplayer::MODE_NONE;
             Multiplayer::GetInstance()->StopLocal(0);
-        } else if (this->IsMode(2)) {
+        } else if (this->IsMode(Multiplayer::MODE_WIFI)) {
             Multiplayer::GetInstance()->DisconnectWifi();
         }
     }

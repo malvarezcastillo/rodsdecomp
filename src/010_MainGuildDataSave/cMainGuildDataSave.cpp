@@ -9,6 +9,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuFace.hpp"
 #include "Menu/MenuSave.hpp"
+#include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
 #include "System/Memory.hpp"
 #include <string.h>
@@ -375,7 +376,7 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                             data_020ddb30->mMode = 7;
                             MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
-                            data_020ddb30->mMultiplayerMode           = 0;
+                            data_020ddb30->mMultiplayerMode           = Multiplayer::MODE_NONE;
                             data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                             data_020ddbd8->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId != 255) {

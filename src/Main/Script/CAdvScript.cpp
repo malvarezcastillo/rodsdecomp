@@ -898,7 +898,8 @@ int Lua_EnterMultiDungeon(lua_State *state) {
     BOOL multi             = false;
     if (Multiplayer::GetInstance()) {
         multi = true;
-        if (Multiplayer::GetInstance()->mMode != 1 && Multiplayer::GetInstance()->mMode != 2) {
+        if (Multiplayer::GetInstance()->mMode != Multiplayer::MODE_LOCAL &&
+            Multiplayer::GetInstance()->mMode != Multiplayer::MODE_WIFI) {
             multi = false;
         }
     }
@@ -957,12 +958,12 @@ int Lua_MultiStart(lua_State *state) {
         case 0:
             game->mFloor = 0;
             MenuManager::GetInstance()->ChangeMenus(45, 7);
-            game->mMultiplayerMode = 1;
+            game->mMultiplayerMode = Multiplayer::MODE_LOCAL;
             game->CopyPartyIds();
             break;
         case 1: {
             game->mFloor           = 0;
-            game->mMultiplayerMode = 2;
+            game->mMultiplayerMode = Multiplayer::MODE_WIFI;
             game->CopyPartyIds();
             u8 slot = game->mSaveSlot;
             // The game pairs scalar new here with array delete on both exit paths.

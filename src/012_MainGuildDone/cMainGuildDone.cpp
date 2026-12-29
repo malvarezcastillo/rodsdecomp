@@ -541,13 +541,13 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                     s32 next                                  = MenuManager::GetInstance()->mReturnMenuId;
                     MenuManager::GetInstance()->mReturnMenuId = 255;
                     if (data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
-                        if (data_020ddb30->mMultiplayerMode == 1) {
+                        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
                             ChangeMainMenu(45);
                             MenuManager::GetInstance()->SetMode(0);
                         } else {
                             bool wifi = false;
                             if (Multiplayer::GetInstance()) {
-                                wifi = Multiplayer::GetInstance()->mMode == 2;
+                                wifi = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_WIFI;
                             }
                             if (wifi) {
                                 ChangeMainMenu(56);

@@ -161,14 +161,14 @@ namespace MultiMenu {
         static bool IsLocal() {
             bool active = false;
             if (Multiplayer::GetInstance()) {
-                active = Multiplayer::GetInstance()->mMode == 1;
+                active = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_LOCAL;
             }
             return active;
         }
         static bool IsWifi() {
             bool active = false;
             if (Multiplayer::GetInstance()) {
-                active = Multiplayer::GetInstance()->mMode == 2;
+                active = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_WIFI;
             }
             return active;
         }
@@ -651,11 +651,11 @@ namespace MultiMenu {
                 break;
             case 7:
                 MenuManager::GetInstance()->mFieldTextId = 13;
-                if (game->mMultiplayerMode == 1) {
-                    Multiplayer::GetInstance()->mMode = 0;
+                if (game->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
+                    Multiplayer::GetInstance()->mMode = Multiplayer::MODE_NONE;
                     Multiplayer::GetInstance()->StopLocal(0);
                     Rewards::OpenSave(47);
-                } else if (game->mMultiplayerMode == 2) {
+                } else if (game->mMultiplayerMode == Multiplayer::MODE_WIFI) {
                     Multiplayer::GetInstance()->DisconnectWifi();
                     MenuManager::GetInstance()->mFieldTextId = 18;
                     MenuManager::GetInstance()->ChangeMenus(56, 7);
@@ -670,7 +670,7 @@ namespace MultiMenu {
                 mBackground                              = 0;
                 break;
             case 10:
-                if (game->mMultiplayerMode == 1) {
+                if (game->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
                     ChangeMainMenu(45);
                 } else if (IsWifi()) {
                     ChangeMainMenu(56);

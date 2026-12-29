@@ -498,7 +498,7 @@ void cFieldMenuMap::Init() {
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
-    if (data_020ddb30->mMultiplayerMode == 0) {
+    if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_NONE) {
         data_020ddbbc->mChoosingMessage = false;
     }
     mState = 6;
@@ -581,7 +581,7 @@ s32 cFieldMenuMap::Draw() {
 static inline bool UseDefaultMessages() {
     bool wifi = false;
     if (Multiplayer::GetInstance()) {
-        wifi = Multiplayer::GetInstance()->mMode == 2;
+        wifi = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_WIFI;
     }
     bool useDefault = false;
     if (wifi && Multiplayer::GetInstance()->GetWifi()->mMatchMode == 0) {

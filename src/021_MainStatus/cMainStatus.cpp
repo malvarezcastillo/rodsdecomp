@@ -778,7 +778,8 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
     bool multi        = false;
     if (Multiplayer::GetInstance()) {
         multi = true;
-        if (Multiplayer::GetInstance()->mMode != 1 && Multiplayer::GetInstance()->mMode != 2) {
+        if (Multiplayer::GetInstance()->mMode != Multiplayer::MODE_LOCAL &&
+            Multiplayer::GetInstance()->mMode != Multiplayer::MODE_WIFI) {
             multi = false;
         }
     }

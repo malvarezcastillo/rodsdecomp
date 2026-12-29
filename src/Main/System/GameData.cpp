@@ -219,7 +219,7 @@ GameData::GameData() :
     mCellFiles(256),
     mCellPacks(128) {
     mMode            = 7;
-    mMultiplayerMode = 0;
+    mMultiplayerMode = Multiplayer::MODE_NONE;
     mFieldLoaded     = 0;
     mChangingTask    = true;
     mExitRequest     = 0;

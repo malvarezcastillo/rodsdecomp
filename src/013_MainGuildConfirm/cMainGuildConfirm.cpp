@@ -9,6 +9,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuFace.hpp"
 #include "Menu/MenuSave.hpp"
+#include "Network/Network.hpp"
 #include "Script/CAdvManager.hpp"
 #include "Script/CAdvScript.hpp"
 #include "Script/CFlag.hpp"
@@ -493,7 +494,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->mReturnMenuId = 255;
                                 ReturnToFieldMenu(8);
                                 MenuManager::GetInstance()->SetMode(0);
-                                data_020ddb30->mMultiplayerMode = 0;
+                                data_020ddb30->mMultiplayerMode = Multiplayer::MODE_NONE;
                                 data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                             } else {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;

@@ -424,7 +424,7 @@ void cFieldDetails::DrawIcons() {
     MenuManager *menu = MenuManager::GetInstance();
     if (menu->mShowLinkLevel) {
         u8 sequence = 17;
-        if (data_020ddb30->mMultiplayerMode == 2) {
+        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             sequence = 21;
         }
         s32 level = 0;

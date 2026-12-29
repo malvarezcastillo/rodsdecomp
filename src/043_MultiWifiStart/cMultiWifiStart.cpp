@@ -73,7 +73,7 @@ namespace MultiMenu {
         }
         void SetLocalCharacter(u16 id) {
             WifiConnection::GetInstance()->mCharacter = id;
-            Multiplayer::GetInstance()->mMode         = 2;
+            Multiplayer::GetInstance()->mMode         = Multiplayer::MODE_WIFI;
         }
     };
 

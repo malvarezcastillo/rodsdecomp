@@ -124,14 +124,14 @@ namespace MultiMenu {
         static bool IsLocal() {
             bool active = false;
             if (Multiplayer::GetInstance()) {
-                active = Multiplayer::GetInstance()->mMode == 1;
+                active = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_LOCAL;
             }
             return active;
         }
         static bool IsWifi() {
             bool active = false;
             if (Multiplayer::GetInstance()) {
-                active = Multiplayer::GetInstance()->mMode == 2;
+                active = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_WIFI;
             }
             return active;
         }

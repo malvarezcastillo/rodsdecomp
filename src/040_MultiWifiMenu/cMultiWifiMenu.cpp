@@ -192,7 +192,7 @@ namespace MultiMenu {
             MenuManager::GetInstance()->mShowLinkLevel = false;
             ReturnToFieldMenu();
             data_020ddbd8->PlaySound(1);
-            data_020ddb30->mMultiplayerMode = 0;
+            data_020ddb30->mMultiplayerMode = Multiplayer::MODE_NONE;
             Multiplayer::DestroyWifi();
             Network::GetInstance()->Init(true, false, 0, NULL, NULL);
             data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);

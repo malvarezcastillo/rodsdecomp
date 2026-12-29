@@ -570,7 +570,7 @@ void cMap::ShowModel(u16 index, bool visible) {
 static inline bool IsLocalMultiplayer() {
     bool local = false;
     if (Multiplayer::GetInstance()) {
-        local = Multiplayer::GetInstance()->mMode == 1;
+        local = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_LOCAL;
     }
     return local;
 }

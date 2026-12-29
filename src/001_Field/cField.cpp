@@ -80,7 +80,7 @@ public:
 static inline bool IsLocal() {
     bool active = false;
     if (Multiplayer::GetInstance()) {
-        active = Multiplayer::GetInstance()->mMode == 1;
+        active = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_LOCAL;
     }
     return active;
 }
@@ -88,7 +88,7 @@ static inline bool IsLocal() {
 static inline bool IsWifi() {
     bool active = false;
     if (Multiplayer::GetInstance()) {
-        active = Multiplayer::GetInstance()->mMode == 2;
+        active = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_WIFI;
     }
     return active;
 }
@@ -756,7 +756,8 @@ void cField::UpdateNetwork(bool local, bool wifi) {
         network->SendLastMapChange(multi->GetLocalId(), id, value, number, nextPosition);
     } else if (dungeon && phase == 1) {
         CFlag *flags = game->mFlags;
-        u16 bits     = (flags->Test(99) << 2) | (flags->Test(97) | (flags->Test(98) << 1));
+        u16 bits     = (flags->Test(GameData::FLAG_SWITCHES + 2) << 2) |
+                   (flags->Test(GameData::FLAG_SWITCHES) | (flags->Test(GameData::FLAG_SWITCHES + 1) << 1));
         network->SendGimmickFlags(multi->GetLocalId(), id, bits);
     } else if (dungeon && phase >= 2 && phase <= 5) {
         u32 index = phase - 2;

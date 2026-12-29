@@ -937,7 +937,7 @@ static inline void CheckMenuButton(MenuTouch *touch) {
 static inline bool UseDefaultMessages(Multiplayer *multi) {
     bool wifi = false;
     if (Multiplayer::GetInstance()) {
-        wifi = Multiplayer::GetInstance()->mMode == 2;
+        wifi = Multiplayer::GetInstance()->mMode == Multiplayer::MODE_WIFI;
     }
     bool useDefault = false;
     if (wifi && multi->GetWifi()->mMatchMode == 0) {
@@ -1292,7 +1292,8 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
         }
         MainEffect()->ResetButtons();
         this->SetMode(MODE_FIELD);
-        if (GetGameData()->mMultiplayerMode == 0 && !GetGameData()->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
+        if (GetGameData()->mMultiplayerMode == Multiplayer::MODE_NONE &&
+            !GetGameData()->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
             u8 slot = 0;
             for (u8 i = 0; i < 2; ++i) {
                 if (MainEffect()->HitButton(touch, 10 + i)) {
@@ -1388,7 +1389,7 @@ void FieldController::CheckAreas() {
     s32 first, last;
     Network *network = Network::GetInstance();
     first            = 0;
-    if (GetGameData()->mMultiplayerMode == 0) {
+    if (GetGameData()->mMultiplayerMode == Multiplayer::MODE_NONE) {
         first = Multiplayer::GetLocalPlayerId();
         last  = first + 1;
     } else if (GetGameData()->mMapType != GameData::MAP_TOWER_CHAT) {

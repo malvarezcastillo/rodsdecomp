@@ -170,7 +170,7 @@ void cFieldShortcut::DrawSprites() {
     if (MenuManager::GetInstance()->mShowLinkLevel) {
         u8 sequence = 17;
         s32 level   = 0;
-        if (data_020ddb30->mMultiplayerMode == 2) {
+        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             sequence = 21;
         }
         if (Multiplayer::GetInstance() != NULL) {

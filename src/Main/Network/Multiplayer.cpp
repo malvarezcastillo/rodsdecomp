@@ -76,7 +76,7 @@ void Multiplayer::CheckLocalError() {
     if (FadeManager::GetInstance()->IsFaded() || mErrorReported) {
         return;
     }
-    if (mMode == 0) {
+    if (mMode == MODE_NONE) {
         return;
     }
     if (LocalWireless::GetInstance()->GetError()) {
@@ -84,7 +84,7 @@ void Multiplayer::CheckLocalError() {
         CAdvManager::GetInstance()->mScript->Start("/script/event/multi_error.lbn");
         CAdvManager::GetInstance()->mScript->Update();
         StopLocal(0);
-        mMode = 0;
+        mMode = MODE_NONE;
         Network::GetInstance()->Init(true, false, 0, NULL, NULL);
         mErrorReported = true;
     }

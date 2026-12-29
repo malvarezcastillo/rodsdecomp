@@ -204,7 +204,7 @@ namespace MultiMenu {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
-        if (game->mMultiplayerMode == 2 && WifiConnection::GetInstance()->HasFatalError()) {
+        if (game->mMultiplayerMode == Multiplayer::MODE_WIFI && WifiConnection::GetInstance()->HasFatalError()) {
             data_020ddbd8->StopBgm(0);
             data_020ddbd8->StopSound(0, -1);
             for (i = 0; i < 20; ++i) {
@@ -215,9 +215,9 @@ namespace MultiMenu {
         }
 
         if (touch->flags & 4) {
-            if (game->mMultiplayerMode == 1) {
+            if (game->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
                 ChangeMainMenu(45);
-            } else if (game->mMultiplayerMode == 2) {
+            } else if (game->mMultiplayerMode == Multiplayer::MODE_WIFI) {
                 if (WifiConnection::GetInstance()->HasTimedOut()) {
                     WifiConnection::GetInstance()->UpdateTimeouts(0, false);
                     ChangeMainMenu(56);
@@ -269,7 +269,7 @@ namespace MultiMenu {
     }
 
     void cMultiError::DrawText() {
-        if (data_020ddb30->mMultiplayerMode == 1) {
+        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
             mMessage.SetMessage(183);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
             if (Multiplayer::GetInstance()->GetLocalError() == 1) {
@@ -279,7 +279,7 @@ namespace MultiMenu {
                 mMessage.SetMessage(56);
                 this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 43, 0, 0);
             }
-        } else if (data_020ddb30->mMultiplayerMode == 2) {
+        } else if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             mMessage.SetMessage(184);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
             if (Multiplayer::GetInstance()->GetWifi()->HasTimedOut()) {
@@ -303,7 +303,8 @@ namespace MultiMenu {
 
     void cMultiError::DrawIcon() {
         bool visible = true;
-        if (data_020ddb30->mMultiplayerMode == 2 && Multiplayer::GetInstance()->GetWifi()->HasFatalError()) {
+        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI &&
+            Multiplayer::GetInstance()->GetWifi()->HasFatalError()) {
             visible = false;
         }
         if (visible) {

@@ -244,7 +244,7 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                         data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                         game->mMode            = 7;
-                        game->mMultiplayerMode = 0;
+                        game->mMultiplayerMode = Multiplayer::MODE_NONE;
                         Multiplayer::DestroyLocal();
                         Network::GetInstance()->Init(true, false, 0, NULL, NULL);
                         game->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
@@ -254,7 +254,7 @@ namespace MultiMenu {
                     case 2:
                     case 3:
                         if (mPage < 3) {
-                            Multiplayer::GetInstance()->mMode = 0;
+                            Multiplayer::GetInstance()->mMode = Multiplayer::MODE_NONE;
                             Multiplayer::GetInstance()->StopLocal(0);
                             EnableMenuButton(0);
                             this->SetPage(0);
@@ -293,7 +293,7 @@ namespace MultiMenu {
                             this->SetPlayerName(0, game->mLoginName, true);
                         }
                         Multiplayer::GetInstance()->InitLocal();
-                        Multiplayer::GetInstance()->mMode = 1;
+                        Multiplayer::GetInstance()->mMode = Multiplayer::MODE_LOCAL;
                         this->SetPage(page);
                         data_020ddbd8->PlaySound(0);
                     }

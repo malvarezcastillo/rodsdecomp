@@ -68,7 +68,7 @@ public:
         PACKET_TYPE_COUNT
     };
 
-    /* 000 */ u8 mPerPeer; // 0 single player, 1 local wireless, 2 Wi-Fi
+    /* 000 */ u8 mPerPeer; // Multiplayer::Mode
     /* 002 */ u16 mLocalId;
     /* 004 */ u16 *mSend;
     /* 008 */ u16 *mData;
@@ -605,6 +605,12 @@ struct MultiplayerAction {
 
 class Multiplayer {
 public:
+    enum Mode {
+        MODE_NONE,
+        MODE_LOCAL,
+        MODE_WIFI
+    };
+
     /* 000 */ s32 mMode;
     /* 004 */ bool mErrorReported;
     /* 006 */ u16 mCounters[3];
@@ -650,7 +656,7 @@ public:
         bool active = false;
         if (GetInstance()) {
             active = true;
-            if (GetInstance()->mMode != 1 && GetInstance()->mMode != 2) {
+            if (GetInstance()->mMode != MODE_LOCAL && GetInstance()->mMode != MODE_WIFI) {
                 active = false;
             }
         }
