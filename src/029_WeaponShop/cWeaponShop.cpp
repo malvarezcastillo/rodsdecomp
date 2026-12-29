@@ -784,7 +784,7 @@ namespace WeaponShop {
         if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 1) {
             cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
             if (field) {
-                field->func_ov053_0215e5cc();
+                field->UploadFace();
             }
         }
     }

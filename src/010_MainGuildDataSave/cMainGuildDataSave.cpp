@@ -1,3 +1,4 @@
+#include "010_MainGuildDataSave/cMainGuildDataSave.hpp"
 #include "Menu/GuildMenu.hpp"
 
 #include <stdio.h>
@@ -30,125 +31,64 @@ static u16 sY[]                   = {37, 44, 59, 79, 79, 44, 72, 30, 130, 101, 5
 static GuildButton sButtons[]     = {{16, 32, 224, 64}, {16, 96, 224, 64}, {224, 176, 32, 16}};
 static GuildCell sCells[]         = {{6, 224, 176}, {0, 224, 176}};
 
-class cMainGuildDataSave : public cFieldMenuMode {
-    struct Face : MenuFace {};
-
-public:
-    /* 0020 */ cNtrBgScrVrmBlk mBg0;
-    /* 004C */ cNtrBgScrVrmBlk mBg1;
-    /* 0078 */ cNtrBgScrVrmBlk mBg2;
-    /* 00A4 */ cNtrBgScrVrmBlk mBg3;
-    /* 00D0 */ cNtrBgChrVrmBlk mBgChars;
-    /* 00F4 */ cNtrBgChrVrmBlk mBg2Chars;
-    /* 0118 */ cNtrPltRamBlk mBgPalette;
-    /* 0138 */ cNtrObjChrVrmBlk mObjChars;
-    /* 015C */ cNtrPltRamBlk mObjPalette;
-    /* 017C */ MenuCells mCells;
-    /* 0194 */ MenuAnimations mAnimations;
-    /* 01AC */ cG2DCellAnim mCursor;
-    /* 0218 */ u8 mPaletteFrame;
-    /* 021A */ u16 mFrameTimer;
-    /* 021C */ MenuPalette mPalette;
-    /* 0234 */ u16 *mPaletteAddress;
-    /* 0238 */ u8 mCurrentPalette;
-    /* 023C */ cMessage mMessage;
-    /* 0264 */ cBuffer mMessageBuffer;
-    /* 0270 */ u8 mUnk_270;
-    /* 0274 */ cNtrPltRamBlk mTextPalette;
-    /* 0294 */ cNtrBgChrVrmBlk mTextChars;
-    /* 02B8 */ u8 mText[32 * 24 * 32];
-    /* 62B8 */ cNtrObjChrVrmBlk mFaceChars[6];
-    /* 6390 */ cNtrPltRamBlk mFacePalettes[6];
-    /* 6450 */ Face mFaces[6];
-    /* 66A8 */ u8 mPressed;
-    /* 66A9 */ u8 mSelection;
-    /* 66AC */ SaveData *mSaves[2];
-    /* 66B4 */ SaveManager::Result mResults[2];
-    /* 66BC */ cUnit mUnits[3];
-    /* 6D64 */
-
-    cMainGuildDataSave();
-    virtual ~cMainGuildDataSave();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
-
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-    void InitGraphics();
-    void LoadFaces();
-    void UploadFaces();
-    void FreeFaces();
-    void SetPaletteFrame(u8 frame);
-    void DrawText();
-    void DrawButtons();
-    void LoadPalette(cNtrPltRamBlk *block, const char *path);
-    void ClearText();
-    bool Hit(MenuTouch touch, GuildButton button);
-
-    void SelectSlot(u32 slot) {
-        if (mSelection == slot) {
-            if (mResults[slot] == SaveManager::SUCCESS || mResults[slot] == SaveManager::INVALID) {
-                MenuManager::GetInstance()->func_0206170c(28);
-            } else if (mResults[slot] == SaveManager::EMPTY) {
-                MenuManager::GetInstance()->func_0206170c(29);
-            } else {
-                return;
-            }
-            ChangeMainMenu(25);
-            MenuManager::GetInstance()->mItemId               = slot;
-            MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-            cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
-            if (mResults[slot] == SaveManager::SUCCESS) {
-                if (field) {
-                    field->mShowParty = true;
-                }
-            } else {
-                if (field) {
-                    field->mShowParty = false;
-                }
-            }
-            data_020ddbd8->PlaySound(0);
+inline void cMainGuildDataSave::SelectSlot(u32 slot) {
+    if (mSelection == slot) {
+        if (mResults[slot] == SaveManager::SUCCESS || mResults[slot] == SaveManager::INVALID) {
+            MenuManager::GetInstance()->func_0206170c(28);
+        } else if (mResults[slot] == SaveManager::EMPTY) {
+            MenuManager::GetInstance()->func_0206170c(29);
         } else {
-            mSelection                                        = slot;
-            MenuManager::GetInstance()->mItemId               = slot;
-            MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-            cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
-            if (mResults[slot] == SaveManager::SUCCESS) {
-                if (field) {
-                    field->mShowParty = true;
-                }
-                // Changing slots copies all three entries, without the initial -1 check.
-                for (s32 i = 0; i < 3; ++i) {
-                    memcpy(&mUnits[i], mSaves[slot]->GetUnit(mSaves[slot]->mPartyIds[i]), sizeof(cUnit));
-                }
-                UnitStats stats;
-                StatModifiers bonuses;
-                MenuManager::GetInstance()->func_02062c38(mSaves[slot], &stats, &bonuses);
-                mUnits[0].mStats  = stats;
-                mUnits[0].mUnk_84 = bonuses;
-            } else {
-                if (field) {
-                    field->mShowParty = false;
-                }
+            return;
+        }
+        ChangeMainMenu(25);
+        MenuManager::GetInstance()->mItemId               = slot;
+        MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
+        cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
+        if (mResults[slot] == SaveManager::SUCCESS) {
+            if (field) {
+                field->mShowParty = true;
             }
-            data_020ddbd8->PlaySound(3);
+        } else {
+            if (field) {
+                field->mShowParty = false;
+            }
         }
+        data_020ddbd8->PlaySound(0);
+    } else {
+        mSelection                                        = slot;
+        MenuManager::GetInstance()->mItemId               = slot;
+        MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
+        cFieldMenu *field = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
+        if (mResults[slot] == SaveManager::SUCCESS) {
+            if (field) {
+                field->mShowParty = true;
+            }
+            // Changing slots copies all three entries, without the initial -1 check.
+            for (s32 i = 0; i < 3; ++i) {
+                memcpy(&mUnits[i], mSaves[slot]->GetUnit(mSaves[slot]->mPartyIds[i]), sizeof(cUnit));
+            }
+            UnitStats stats;
+            StatModifiers bonuses;
+            MenuManager::GetInstance()->func_02062c38(mSaves[slot], &stats, &bonuses);
+            mUnits[0].mStats  = stats;
+            mUnits[0].mUnk_84 = bonuses;
+        } else {
+            if (field) {
+                field->mShowParty = false;
+            }
+        }
+        data_020ddbd8->PlaySound(3);
     }
+}
 
-    void ReadSlot(u32 slot, s32 request) {
-        data_020ddb30->mSaveData = mSaves[slot];
-        SaveManager::GetInstance()->Start(request);
-        while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
-            SaveManager::GetInstance()->Update();
-        }
-        mResults[slot] = SaveManager::GetInstance()->mResult;
+inline void cMainGuildDataSave::ReadSlot(u32 slot, s32 request) {
+    data_020ddb30->mSaveData = mSaves[slot];
+    SaveManager::GetInstance()->Start(request);
+    while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
+        SaveManager::GetInstance()->Update();
     }
-};
+    mResults[slot] = SaveManager::GetInstance()->mResult;
+}
 
 cMainGuildDataSave::cMainGuildDataSave() :
     mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),

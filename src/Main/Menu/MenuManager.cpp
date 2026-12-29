@@ -2,6 +2,9 @@
 #include "058_FieldDetails/cFieldDetails.hpp"
 
 #include "008_MainEffect/cMainEffect.hpp"
+#include "010_MainGuildDataSave/cMainGuildDataSave.hpp"
+#include "012_MainGuildDone/cMainGuildDone.hpp"
+#include "013_MainGuildConfirm/cMainGuildConfirm.hpp"
 #include "051_MainButterfly/cMainButterfly.hpp"
 #include "053_FieldMenu/cFieldMenu.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
@@ -28,10 +31,7 @@ static MenuManager *sInstance;
 
 DECLARE_MENU(cMainCard, 0x6500, void);
 DECLARE_MENU(cMainGuildKafraSelect, 0x62C0, void);
-DECLARE_MENU(cMainGuildDataSave, 0x6D64, void);
 DECLARE_MENU(cMainGuildMemberData, 0x622C, void);
-DECLARE_MENU(cMainGuildDone, 0x6720, void);
-DECLARE_MENU(cMainGuildConfirm, 0x6698, void);
 DECLARE_MENU(cMainGuildMenu, 0x629C, void);
 DECLARE_MENU(cMainEquip, 0x6438, void);
 DECLARE_MENU(cMainHave, 0x69BC, void);
