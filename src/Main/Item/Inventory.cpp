@@ -1044,7 +1044,9 @@ bool Inventory::RemoveItem(ItemType type, s32 id, s32 quantity, s32 carried) {
     return true;
 }
 
-bool Inventory::MoveItem(s32 carried, ItemType type, s32 index, s32 requested) {
+bool Inventory::MoveItem(s32 carried, ItemType type, s32 index, volatile s32 requested) {
+    // Fake match: the original loads and stores the quantity in the same argument slot before the switch.
+    requested = requested;
     switch (type) {
         case ITEM_CONSUMPTION:
         case ITEM_SUNDRIES:
