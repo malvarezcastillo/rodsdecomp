@@ -18,6 +18,6 @@ public:
     virtual ~cDisplayRenderObj();
     virtual void UpdateDistance();
     virtual bool IsTranslucent() const;
-    virtual bool IsVisible(DisplayManager *manager);
-    virtual void Draw(DisplayManager *manager);
+    virtual bool IsVisible(DisplayList *manager);
+    virtual void Draw(DisplayList *manager);
 };

@@ -1157,10 +1157,19 @@ src/Main/System/cResource.cpp:
     .text       start:0x02043370 end:0x0204355c
     .data       start:0x020c1f00 end:0x020c1f78
 
+src/Main/Graphics/DisplayList.cpp:
+    complete
+    .text       start:0x02044918 end:0x02044c9c
+
 src/Main/Text/cStrTbl.cpp:
     complete
     .text       start:0x02044c9c end:0x02044d98
     .data       start:0x020c20b8 end:0x020c20dc
+
+src/Main/Scene/cBase3DScene.cpp:
+    .text       start:0x02044d98 end:0x0204520c
+    .rodata     start:0x020b39e0 end:0x020b39f0
+    .data       start:0x020c20f8 end:0x020c215c
 
 src/Main/Graphics/cBase3DObject.cpp:
     complete

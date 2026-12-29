@@ -36,7 +36,7 @@ public:
 
     cCell3D();
     virtual ~cCell3D();
-    virtual bool IsVisible(DisplayManager *manager);
-    virtual void SetPolygonAttr(DisplayManager *manager);
-    virtual void DrawCell(DisplayManager *manager);
+    virtual bool IsVisible(DisplayList *manager);
+    virtual void SetPolygonAttr(DisplayList *manager);
+    virtual void DrawCell(DisplayList *manager);
 };

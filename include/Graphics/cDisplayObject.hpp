@@ -2,10 +2,15 @@
 
 #include "Graphics/cVecFx32.hpp"
 
-class DisplayManager;
+class DisplayList;
 
 class cDisplayObject {
 public:
+    enum Type {
+        Direct,
+        Cell,
+        Model
+    };
     /* 00 (vtable) */
     /* 04 */ int mType;
     /* 08 */ cDisplayObject *mNext;
@@ -21,8 +26,8 @@ public:
     void SetPosition(const cVecFx32 &position);
     virtual void UpdateDistance();
     virtual bool IsTranslucent() const;
-    virtual bool IsVisible(DisplayManager *manager);
-    virtual void Draw(DisplayManager *manager);
+    virtual bool IsVisible(DisplayList *manager);
+    virtual void Draw(DisplayList *manager);
 };
 
 class cDisplayDirect : public cDisplayObject {

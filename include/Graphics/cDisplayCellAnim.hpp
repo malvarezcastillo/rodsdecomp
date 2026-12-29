@@ -24,10 +24,10 @@ public:
     virtual ~cDisplayCellAnim();
     virtual void UpdateDistance();
     virtual bool IsTranslucent() const;
-    virtual bool IsVisible(DisplayManager *manager);
-    virtual void Draw(DisplayManager *manager);
-    virtual void SetPolygonAttr(DisplayManager *manager);
-    virtual void DrawCell(DisplayManager *manager);
+    virtual bool IsVisible(DisplayList *manager);
+    virtual void Draw(DisplayList *manager);
+    virtual void SetPolygonAttr(DisplayList *manager);
+    virtual void DrawCell(DisplayList *manager);
     virtual cVecFx32 &GetScale();
     virtual const cVecFx32 &GetScale() const;
     virtual cVecFx32 &vfunc_30();
@@ -45,6 +45,6 @@ public:
     virtual ~cDisplayCellAnimEx();
     virtual cVecFx32 &GetPosition();
     virtual const cVecFx32 &GetPosition() const;
-    virtual bool IsVisible(DisplayManager *manager);
-    virtual void DrawCell(DisplayManager *manager);
+    virtual bool IsVisible(DisplayList *manager);
+    virtual void DrawCell(DisplayList *manager);
 };
