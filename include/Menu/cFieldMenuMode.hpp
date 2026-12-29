@@ -7,7 +7,7 @@ class cMessage;
 class cFieldMenuMode {
 public:
     /* 00 (vtable) */
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ cFieldMenuMode *mUnk_04;
     /* 08 */ s32 mState;
     /* 0C */ s32 mMenuId;
     /* 10 */ s32 mNextMenuId;
