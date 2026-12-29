@@ -2,6 +2,7 @@
 #define DWC_UTIL_PRIVATE_H_
 
 #include <nitro.h>
+#include <nnsys/g2d.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -67,6 +68,23 @@ typedef struct UtilObjVram {
     u16 size;
 } UtilObjVram; // size: 0xc
 
+typedef struct UtilCanvas {
+    NNSG2dCharCanvas canvas;
+    NNSG2dTextCanvas text;
+    union {
+        UtilObjVram *vram;
+        void *buffer;
+    };
+    union {
+        struct {
+            u16 offset;
+            u8 width;
+            u8 height;
+        };
+        UtilTask *task;
+    };
+} UtilCanvas; // size: 0x30
+
 // archive.c
 void func_ov062_02197cec(void);
 void func_ov062_02197e9c(void);
@@ -106,6 +124,23 @@ void func_ov062_02198a08(void);
 u8 func_ov062_02198a1c(int screen);
 BOOL func_ov062_02198a40(int type, int screen, int planes, int duration);
 BOOL func_ov062_02198c40(int duration);
+
+// font.c
+void func_ov062_02198cd0(void);
+void func_ov062_02198dd4(void);
+UtilCanvas *func_ov062_02198e20(int screen, int width, int height, BOOL front, int *objCount, int font);
+void func_ov062_02198efc(UtilCanvas *canvas);
+UtilCanvas *func_ov062_02198f28(int screen, int font);
+void func_ov062_02199128(UtilCanvas *canvas);
+void func_ov062_0219918c(int screen);
+void func_ov062_021991b0(UtilCanvas *canvas, int x, int y, int color, u32 flags, const u16 *text);
+void func_ov062_02199260(UtilCanvas *canvas, int x, int y, int color, u16 c, int font);
+void func_ov062_0219929c(UtilCanvas *canvas, int x, int y, int color, int width, const u16 *text, int font);
+void func_ov062_02199348(UtilCanvas *canvas, int x, int y, int width, int height, int color, u32 flags,
+                         const u16 *text);
+void func_ov062_02199408(UtilCanvas *canvas, int color);
+void func_ov062_0219941c(UtilCanvas *canvas, int x, int y, UtilCell *cell, int priority);
+void func_ov062_021994b4(UtilCanvas *canvas);
 
 // foundation.c
 void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point);
@@ -152,6 +187,9 @@ void func_ov062_0219a268(void *node);
 void func_ov062_0219a2a0(void *next, void *node);
 void func_ov062_0219a2d0(UtilList *list, void *node);
 void func_ov062_0219a2e0(UtilList *list, void *node);
+
+// main_dwcutil.c
+u8 func_ov062_02183f10(void);
 
 // obj.c
 void func_ov062_0219a2f0(void);

@@ -10001,7 +10001,7 @@ from:0x02199040 kind:arm_call to:0x0202dcec module:main
 from:0x0219904c kind:arm_call to:0x02199408 module:overlay(62)
 from:0x02199070 kind:arm_call to:0x0219abe0 module:overlay(62)
 from:0x02199084 kind:load to:0x021d2664 module:overlay(62)
-from:0x02199088 kind:load to:0x021c9aa2 module:overlay(62)
+from:0x02199088 kind:load to:0x021c9aa0 add:0x2 module:overlay(62)
 from:0x0219908c kind:load to:0x021c9aa0 module:overlay(62)
 from:0x02199098 kind:load to:0x021c9a9c module:overlay(62)
 from:0x0219909c kind:load to:0x021990a0 module:overlay(62)

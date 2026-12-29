@@ -1549,7 +1549,7 @@ func_ov062_02198dd4 kind:function(arm,size=0x4c) addr:0x02198dd4
 func_ov062_02198e20 kind:function(arm,size=0xdc) addr:0x02198e20
 func_ov062_02198efc kind:function(arm,size=0x2c) addr:0x02198efc
 func_ov062_02198f28 kind:function(arm,size=0x178) addr:0x02198f28
-func_ov062_021990a0 kind:function(arm,size=0x88) addr:0x021990a0
+func_ov062_021990a0 kind:function(arm,size=0x88) addr:0x021990a0 local
 func_ov062_02199128 kind:function(arm,size=0x64) addr:0x02199128
 func_ov062_0219918c kind:function(arm,size=0x24) addr:0x0219918c
 func_ov062_021991b0 kind:function(arm,size=0xb0) addr:0x021991b0
@@ -2793,9 +2793,8 @@ data_ov062_021c9a8c kind:data(any) addr:0x021c9a8c local
 @10275 kind:data(any) addr:0x021c9a90 local
 @10273 kind:data(any) addr:0x021c9a94 local
 @10259 kind:data(any) addr:0x021c9a98 local
-data_ov062_021c9a9c kind:data(any) addr:0x021c9a9c
-data_ov062_021c9aa0 kind:data(any) addr:0x021c9aa0
-data_ov062_021c9aa2 kind:data(any) addr:0x021c9aa2
+sCharNo kind:data(any) addr:0x021c9a9c local
+sSize kind:data(any) addr:0x021c9aa0 local
 data_ov062_021c9aa8 kind:data(any) addr:0x021c9aa8
 data_ov062_021c9ab0 kind:data(any) addr:0x021c9ab0 local
 hex_digits$8315 kind:data(any) addr:0x021c9ab4 local
@@ -3256,11 +3255,11 @@ data_ov062_021cc9a8 kind:data(any) addr:0x021cc9a8
 @10365 kind:data(any) addr:0x021cc9e4 local
 @10367 kind:data(any) addr:0x021cc9ec local
 @10403 kind:data(any) addr:0x021cc9f4 local
-data_ov062_021cc9f8 kind:data(any) addr:0x021cc9f8
-data_ov062_021cca00 kind:data(any) addr:0x021cca00
-data_ov062_021cca08 kind:data(any) addr:0x021cca08
-data_ov062_021cca18 kind:data(any) addr:0x021cca18
-data_ov062_021cca28 kind:data(any) addr:0x021cca28
+sHangulFonts kind:data(any) addr:0x021cc9f8 local
+sFonts kind:data(any) addr:0x021cca00 local
+@10237 kind:data(any) addr:0x021cca08 local
+@10238 kind:data(any) addr:0x021cca18 local
+@10236 kind:data(any) addr:0x021cca28 local
 randomnum kind:data(any) addr:0x021cca38 local
 gsDebugAssertHandler kind:data(any) addr:0x021cca3c local
 _lpdays kind:data(any) addr:0x021cca40
@@ -3887,7 +3886,7 @@ data_ov062_021d2650 kind:bss addr:0x021d2650 local
 data_ov062_021d2654 kind:bss addr:0x021d2654 local
 data_ov062_021d2658 kind:bss addr:0x021d2658 local
 data_ov062_021d2660 kind:bss addr:0x021d2660 local
-data_ov062_021d2664 kind:bss addr:0x021d2664
+sWork kind:bss addr:0x021d2664 local
 data_ov062_021d2668 kind:bss addr:0x021d2668 local
 data_ov062_021d266c kind:bss addr:0x021d266c local
 data_ov062_021d266d kind:bss addr:0x021d266d local
