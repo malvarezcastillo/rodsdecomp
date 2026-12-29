@@ -1091,7 +1091,7 @@ _Z16__SkipUnwindInfoPc kind:function(arm,size=0x30) addr:0x02028530
 _Z17__TransferControlP12ThrowContextP13ExceptionInfoPc kind:function(arm,size=0x30) addr:0x02028560
 __rethrow kind:function(arm,size=0x4c) addr:0x02028590
 _ExitProcess kind:function(arm,size=0xc) addr:0x020285dc
-func_020285e8 kind:function(arm,size=0x24) addr:0x020285e8
+__clear kind:function(arm,size=0x24) addr:0x020285e8
 NNS_FndInitList kind:function(arm,size=0x18) addr:0x0202860c
 SetFirstObject kind:function(arm,size=0x2c) addr:0x02028624 local
 NNS_FndAppendListObject kind:function(arm,size=0x54) addr:0x02028650
@@ -3600,8 +3600,8 @@ _ZN11SoundPlayer12GetBgmVolumeEi kind:function(thumb,size=0x8) addr:0x0207c654
 _ZN11SoundPlayer9IsPlayingEi kind:function(thumb,size=0x26) addr:0x0207c65c
 _ZN11SoundPlayer12IsBgmPlayingEi kind:function(thumb,size=0x8) addr:0x0207c684
 _ZN11SoundPlayer7GetTickEi kind:function(thumb,size=0x18) addr:0x0207c68c
-func_0207c6a4 kind:function(thumb,size=0x98) addr:0x0207c6a4
-func_0207c73c kind:function(thumb,size=0x2c) addr:0x0207c73c
+_ZN7NetworkC1Ev kind:function(thumb,size=0x98) addr:0x0207c6a4
+_ZN7Network6CreateEv kind:function(thumb,size=0x2c) addr:0x0207c73c
 _ZN7Network11GetInstanceEv kind:function(thumb,size=0xc) addr:0x0207c768
 _ZN7Network4InitEbbtPhS0_ kind:function(thumb,size=0xb2) addr:0x0207c774
 _ZN7Network12GetFreeWordsEv kind:function(thumb,size=0x26) addr:0x0207c828
@@ -3610,14 +3610,14 @@ _ZN7Network10WriteBytesEjPKvj kind:function(thumb,size=0x6a) addr:0x0207c864
 _ZN7Network11WriteStringEjPKcj kind:function(thumb,size=0x6a) addr:0x0207c8d0
 _ZN7Network12CommitPacketEj kind:function(thumb,size=0x1a) addr:0x0207c93c
 _ZN7Network13func_0207c958Ev kind:function(thumb,size=0x150) addr:0x0207c958
-func_0207caa8 kind:function(thumb,size=0x70) addr:0x0207caa8
+_ZN7Network14UpdateSequenceEj kind:function(thumb,size=0x70) addr:0x0207caa8
 _ZN7Network6UpdateEv kind:function(thumb,size=0x1b0) addr:0x0207cb18
-func_0207ccc8 kind:function(thumb,size=0x74) addr:0x0207ccc8
-func_0207cd3c kind:function(thumb,size=0x17e) addr:0x0207cd3c
-func_0207cebc kind:function(thumb,size=0x4) addr:0x0207cebc
+_ZN7Network10FindPacketEjjPj kind:function(thumb,size=0x74) addr:0x0207ccc8
+_ZN7Network13func_0207cd3cEjPjS0_Pb kind:function(thumb,size=0x17e) addr:0x0207cd3c
+_ZN7Network10SetLocalIdEt kind:function(thumb,size=0x4) addr:0x0207cebc
 _ZN7Network13GetPeerBufferEt kind:function(thumb,size=0x24) addr:0x0207cec0
-func_0207cee4 kind:function(thumb,size=0x6) addr:0x0207cee4
-func_0207ceec kind:function(thumb,size=0x8) addr:0x0207ceec
+_ZN7Network11GetSendSizeEv kind:function(thumb,size=0x6) addr:0x0207cee4
+_ZN7Network13func_0207ceecEh kind:function(thumb,size=0x8) addr:0x0207ceec
 _ZN7Network13func_0207cef4Ev kind:function(thumb,size=0x8) addr:0x0207cef4
 func_0207cefc kind:function(thumb,size=0x64) addr:0x0207cefc
 func_0207cf60 kind:function(thumb,size=0xb8) addr:0x0207cf60
@@ -3701,7 +3701,7 @@ func_0207ebf8 kind:function(thumb,size=0x86) addr:0x0207ebf8
 func_0207ec80 kind:function(thumb,size=0x3e) addr:0x0207ec80
 func_0207ecc0 kind:function(thumb,size=0x3c) addr:0x0207ecc0
 _ZN7Network10MakeHeaderEtt kind:function(thumb,size=0x10) addr:0x0207ecfc
-func_0207ed0c kind:function(thumb,size=0xc) addr:0x0207ed0c
+_ZN7Network9GetSenderEt kind:function(thumb,size=0xc) addr:0x0207ed0c
 _ZN7Network13GetPacketTypeEt kind:function(thumb,size=0xa) addr:0x0207ed18
 _ZN13LocalWirelessC1Ev kind:function(arm,size=0xa0) addr:0x0207ed24
 _ZN13LocalWirelessD1Ev kind:function(arm,size=0x54) addr:0x0207edc4
@@ -6863,7 +6863,7 @@ _ZTV10cThreadObj kind:data(any) addr:0x020c48d8
 _ZN11SoundPlayer13sInitialStateE kind:data(any) addr:0x020c48f4 local
 _ZN11SoundPlayer11sReadyStateE kind:data(any) addr:0x020c48f8 local
 @stringBase0 kind:data(any) addr:0x020c48fc local
-data_020c4914 kind:data(any) addr:0x020c4914
+sPacketWords kind:data(any) addr:0x020c4914 local
 data_020c49c8 kind:data(any) addr:0x020c49c8
 _ZTI6cMutex kind:data(any) addr:0x020c49e8
 _ZTS6cMutex kind:data(any) addr:0x020c49f0
@@ -7613,7 +7613,8 @@ _ZN11SoundPlayer8sHandlesE kind:bss addr:0x020ddc64 local
 _ZN11SoundPlayer8sStreamsE kind:bss addr:0x020ddca4 local
 _ZN11SoundPlayer8sArchiveE kind:bss addr:0x020ddce4 local
 _ZN11SoundPlayer11sHeapBufferE kind:bss addr:0x020ddd78 local
-data_02149578 kind:bss addr:0x02149578
+sNetwork kind:bss addr:0x02149578 local
+data_0214957c kind:bss addr:0x0214957c local
 data_02149580 kind:bss addr:0x02149580
 data_021495a0 kind:bss addr:0x021495a0
 data_021495c0 kind:bss addr:0x021495c0

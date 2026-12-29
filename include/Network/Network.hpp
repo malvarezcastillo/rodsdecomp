@@ -8,31 +8,39 @@ struct Equipment;
 
 class Network {
 public:
-    /* 000 */ bool mPerPeer;
+    /* 000 */ u8 mPerPeer; // 0 single player, 1 local wireless, 2 Wi-Fi
     /* 002 */ u16 mLocalId;
-    /* 004 */ u32 mUnk_04;
+    /* 004 */ u16 *mSend;
     /* 008 */ u16 *mData;
-    /* 00C */ u32 mUnk_0C;
+    /* 00C */ u16 *mSingleData;
     /* 010 */ u16 *mLocalData;
-    /* 014 */ u16 mUnk_14[3];
-    /* 01C */ u32 mUnk_1C;
+    /* 014 */ u16 mSequence[3];
+    /* 01C */ u32 mSendWords;
     /* 020 */ u16 mQueue[256];
     /* 220 */ u32 mRead;
     /* 224 */ u32 mWrite;
     /* 228 */ u32 mPacketCount;
     /* 22C */ u8 mUnk_22C;
-    /* 22D */ u8 mUnk_22D;
-    /* 22E */ u8 mUnk_22E;
-    /* 230 */ u16 mUnk_230[3];
-    /* 238 */ u32 mUnk_238;
+    /* 22D */ bool mRepeated;
+    /* 22E */ bool mSkipped;
+    /* 230 */ u16 mReceivedSequence[3];
+    /* 238 */ u32 mOffset;
     /* 23C */ u32 mPeer;
-    /* 240 */ u8 mUnk_240[0x80];
+    /* 240 */ u32 mPackets[32];
     /* 2C0 */
 
+    Network();
+    static void Create();
     static Network *GetInstance();
     void Update();
     void Init(bool single, bool local, u16 id, u8 *send, u8 *receive);
     void func_0207c958();
+    void UpdateSequence(u32 peers);
+    u32 FindPacket(u32 sender, u32 type, u32 *index);
+    bool func_0207cd3c(u32 sender, u32 *offset, u32 *type, bool *flag);
+    void SetLocalId(u16 id);
+    u32 GetSendSize();
+    void func_0207ceec(u8 value);
     u32 GetFreeWords();
     void WriteWord(u32 index, u16 value);
     void WriteBytes(u32 index, const void *data, u32 size);
@@ -41,6 +49,7 @@ public:
     u16 *GetPeerBuffer(u16 id);
     u8 func_0207cef4();
     u16 MakeHeader(u16 sender, u16 type);
+    u16 GetSender(u16 header);
     u16 GetPacketType(u16 header);
     inline u16 ReadWord(u32 offset, u16 packet, u32 field);
 
