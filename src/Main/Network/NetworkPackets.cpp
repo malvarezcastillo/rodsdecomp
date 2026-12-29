@@ -98,22 +98,22 @@ u16 Network::ReadExchangeReady(u32 offset) {
     return ReadWord(offset, 11, 7);
 }
 
-bool Network::func_020a1934(u32 index, u16 id, u16 level) {
+bool Network::WriteLotinItem(u32 index, u16 type, u16 id) {
     bool result = false;
     if (func_0207cef4() == 1) {
         return false;
     }
     if (GetFreeWords() >= 36) {
 
-        WriteWord(3 + index * 2, id);
-        WriteWord(4 + index * 2, level);
+        WriteWord(3 + index * 2, type);
+        WriteWord(4 + index * 2, id);
 
         result = true;
     }
     return result;
 }
 
-bool Network::func_020a1974(u16 sender, u16 count, u16 arg) {
+bool Network::SendLotinItems(u16 sender, u16 count, u16 ready) {
     bool result = false;
     if (func_0207cef4() == 1) {
         return false;
@@ -121,42 +121,42 @@ bool Network::func_020a1974(u16 sender, u16 count, u16 arg) {
     if (GetFreeWords() >= 36) {
         WriteWord(0, MakeHeader(sender, 12));
         WriteWord(1, count);
-        WriteWord(2, arg);
+        WriteWord(2, ready);
         CommitPacket(36);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a19cc(u32 offset) {
+u16 Network::ReadLotinCount(u32 offset) {
     return ReadWord(offset, 12, 1);
 }
 
-bool Network::func_020a1a04(u32 offset, u32 index, s32 *id, u8 *level) {
+bool Network::ReadLotinItem(u32 offset, u32 index, ItemType *type, u8 *id) {
     u16 *data   = mData;
     bool result = false;
+    if (type) {
+        *type = ITEM_CONSUMPTION;
+    }
     if (id) {
         *id = 0;
-    }
-    if (level) {
-        *level = 0;
     }
     if (mPerPeer) {
         data = GetPeerBuffer(mPeer);
     }
     if (GetPacketType(data[offset]) == 12 && index < (data + offset)[1]) {
-        if (id) {
-            *id = data[offset + 3 + index * 2];
+        if (type) {
+            *type = (ItemType) data[offset + 3 + index * 2];
         }
-        if (level) {
-            *level = data[offset + 4 + index * 2];
+        if (id) {
+            *id = data[offset + 4 + index * 2];
         }
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1a90(u32 offset) {
+u16 Network::ReadLotinItemsReady(u32 offset) {
     return ReadWord(offset, 12, 2);
 }
 
@@ -176,29 +176,29 @@ u16 Network::func_020a1b08(u32 offset) {
     return ReadWord(offset, 13, 1);
 }
 
-bool Network::func_020a1b40(u16 sender, u16 a, u16 b, u16 c) {
+bool Network::SendLotinRoll(u16 sender, u16 index, u16 roll, u16 ready) {
     bool result = false;
 
     if (GetFreeWords() >= 4) {
         WriteWord(0, MakeHeader(sender, 14));
-        WriteWord(1, a);
-        WriteWord(2, b);
-        WriteWord(3, c);
+        WriteWord(1, index);
+        WriteWord(2, roll);
+        WriteWord(3, ready);
         CommitPacket(4);
         result = true;
     }
     return result;
 }
 
-u16 Network::func_020a1b98(u32 offset) {
+u16 Network::ReadLotinRollIndex(u32 offset) {
     return ReadWord(offset, 14, 1);
 }
 
-u16 Network::func_020a1bd0(u32 offset) {
+u16 Network::ReadLotinRoll(u32 offset) {
     return ReadWord(offset, 14, 2);
 }
 
-u16 Network::func_020a1c08(u32 offset) {
+u16 Network::ReadLotinRollsReady(u32 offset) {
     return ReadWord(offset, 14, 3);
 }
 

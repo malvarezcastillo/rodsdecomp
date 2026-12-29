@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Graphics/cVecFx32.hpp"
+#include "Item/cItemBase.hpp"
 
 // Include the C++ standard headers before NitroDWC opens its C linkage block.
 #include <time.h>
@@ -195,20 +196,20 @@ public:
     DWCFriendData ReadExchangeToken(u32 offset);
     u16 ReadExchangeReady(u32 offset);
 
-    bool func_020a1934(u32 index, u16 id, u16 level);
+    bool WriteLotinItem(u32 index, u16 type, u16 id);
 
-    bool func_020a1974(u16 sender, u16 count, u16 arg);
-    u16 func_020a19cc(u32 offset);
-    bool func_020a1a04(u32 offset, u32 index, s32 *id, u8 *level);
-    u16 func_020a1a90(u32 offset);
+    bool SendLotinItems(u16 sender, u16 count, u16 ready);
+    u16 ReadLotinCount(u32 offset);
+    bool ReadLotinItem(u32 offset, u32 index, ItemType *type, u8 *id);
+    u16 ReadLotinItemsReady(u32 offset);
 
     bool func_020a1ac8(u16 sender, u16 a);
     u16 func_020a1b08(u32 offset);
 
-    bool func_020a1b40(u16 sender, u16 a, u16 b, u16 c);
-    u16 func_020a1b98(u32 offset);
-    u16 func_020a1bd0(u32 offset);
-    u16 func_020a1c08(u32 offset);
+    bool SendLotinRoll(u16 sender, u16 index, u16 roll, u16 ready);
+    u16 ReadLotinRollIndex(u32 offset);
+    u16 ReadLotinRoll(u32 offset);
+    u16 ReadLotinRollsReady(u32 offset);
 
     bool func_020a1c40(u16 sender, u16 a, u16 b);
     u16 func_020a1c8c(u32 offset);
