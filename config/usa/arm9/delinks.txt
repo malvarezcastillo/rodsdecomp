@@ -1113,6 +1113,10 @@ src/Main/System/cAreaBlock.cpp:
     .text       start:0x0203f868 end:0x0203fe00
     .data       start:0x020c1adc end:0x020c1afc
 
+src/Main/System/cTaskList.cpp:
+    complete
+    .text       start:0x0203fe00 end:0x0203fe14
+
 src/Main/System/cBuffer.cpp:
     complete
     .text       start:0x0203fe14 end:0x02040534
@@ -1130,6 +1134,7 @@ src/Main/System/cListElement.cpp:
     .data       start:0x020c1b40 end:0x020c1b50
 
 src/Main/System/cTask.cpp:
+    complete
     .text       start:0x02040e74 end:0x02040ff0
     .data       start:0x020c1b50 end:0x020c1b90
 
