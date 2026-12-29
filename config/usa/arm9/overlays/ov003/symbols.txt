@@ -37,29 +37,29 @@ _ZN14cNameEntryTask8vfunc_14Ev kind:function(thumb,size=0x2b4) addr:0x0214e02c
 _ZN14cNameEntryTask8vfunc_18Ev kind:function(thumb,size=0x14) addr:0x0214e2e0
 _ZN14cNameEntryTask8vfunc_50Ev kind:function(thumb,size=0x2) addr:0x0214e2f4
 _ZN14cNameEntryTask10WaitVBlankEi kind:function(thumb,size=0x14) addr:0x0214e2f8
-func_ov003_0214e30c kind:function(thumb,size=0x8c) addr:0x0214e30c
-func_ov003_0214e398 kind:function(thumb,size=0x94) addr:0x0214e398
-func_ov003_0214e42c kind:function(thumb,size=0x94) addr:0x0214e42c
-func_ov003_0214e4c0 kind:function(thumb,size=0x74) addr:0x0214e4c0
+_Z9DrawLabeliPvP8cMessagettih kind:function(thumb,size=0x8c) addr:0x0214e30c local
+_Z8DrawKeysPKcPvP8cMessagett kind:function(thumb,size=0x94) addr:0x0214e398 local
+_Z9DrawInputPKcPvP8cMessagettb kind:function(thumb,size=0x94) addr:0x0214e42c local
+_Z11ReplaceKanaPcPKcS1_ kind:function(thumb,size=0x74) addr:0x0214e4c0 local
 _ZN12NameKeyboardC1EPchPKc kind:function(thumb,size=0xc8) addr:0x0214e534
 _ZN12NameKeyboardD1Ev kind:function(thumb,size=0x44) addr:0x0214e5fc
 _ZN12NameKeyboard5ResetEv kind:function(thumb,size=0x128) addr:0x0214e640
-func_ov003_0214e768 kind:function(thumb,size=0x108) addr:0x0214e768
+_ZN12NameKeyboard4LoadEv kind:function(thumb,size=0x108) addr:0x0214e768
 _ZN12NameKeyboard6UpdateEi kind:function(thumb,size=0x58) addr:0x0214e870
-func_ov003_0214e8c8 kind:function(thumb,size=0xb94) addr:0x0214e8c8
-func_ov003_0214f45c kind:function(thumb,size=0x64) addr:0x0214f45c
-func_ov003_0214f4c0 kind:function(thumb,size=0x218) addr:0x0214f4c0
-func_ov003_0214f6d8 kind:function(thumb,size=0x24) addr:0x0214f6d8
-func_ov003_0214f6fc kind:function(thumb,size=0x3c) addr:0x0214f6fc
-func_ov003_0214f738 kind:function(thumb,size=0xd4) addr:0x0214f738
-func_ov003_0214f80c kind:function(thumb,size=0x98) addr:0x0214f80c
-func_ov003_0214f8a4 kind:function(thumb,size=0x8c) addr:0x0214f8a4
-func_ov003_0214f930 kind:function(thumb,size=0x90) addr:0x0214f930
-func_ov003_0214f9c0 kind:function(thumb,size=0x8c) addr:0x0214f9c0
+_ZN12NameKeyboard11HandleTouchEv kind:function(thumb,size=0xb94) addr:0x0214e8c8
+_ZN12NameKeyboard7HasTextEv kind:function(thumb,size=0x64) addr:0x0214f45c
+_ZN12NameKeyboard6InsertEt kind:function(thumb,size=0x218) addr:0x0214f4c0
+_ZN12NameKeyboard8MoveLeftEv kind:function(thumb,size=0x24) addr:0x0214f6d8
+_ZN12NameKeyboard9MoveRightEv kind:function(thumb,size=0x3c) addr:0x0214f6fc
+_ZN12NameKeyboard9BackspaceEv kind:function(thumb,size=0xd4) addr:0x0214f738
+_ZN12NameKeyboard6DeleteEv kind:function(thumb,size=0x98) addr:0x0214f80c
+_ZN12NameKeyboard11ToggleSmallEv kind:function(thumb,size=0x8c) addr:0x0214f8a4
+_ZN12NameKeyboard13ToggleVoicingEv kind:function(thumb,size=0x90) addr:0x0214f930
+_ZN12NameKeyboard17ToggleSemiVoicingEv kind:function(thumb,size=0x8c) addr:0x0214f9c0
 _ZN12NameKeyboard8DrawTextEPv kind:function(thumb,size=0x384) addr:0x0214fa4c
 _ZN12NameKeyboard11DrawObjectsEv kind:function(thumb,size=0x52c) addr:0x0214fdd0
-func_ov003_021502fc kind:function(thumb,size=0x1c) addr:0x021502fc
-func_ov003_02150318 kind:function(thumb,size=0x10) addr:0x02150318
+_ZN12NameKeyboard6AcceptEv kind:function(thumb,size=0x1c) addr:0x021502fc
+_ZN12NameKeyboard6UnloadEv kind:function(thumb,size=0x10) addr:0x02150318
 @stringBase0 kind:data(any) addr:0x02150340 local
 sNameJp20 kind:data(any) addr:0x02150668 local
 sNameUs20 kind:data(any) addr:0x0215066c local
@@ -143,33 +143,26 @@ sDefaultNames kind:data(any) addr:0x021508b0 local
 _ZTI14cNameEntryTask kind:data(any) addr:0x021509ec
 _ZTS14cNameEntryTask kind:data(any) addr:0x021509f8
 _ZTV14cNameEntryTask kind:data(any) addr:0x02150a0c
-data_ov003_02150a70 kind:data(any) addr:0x02150a70
-data_ov003_02150a80 kind:data(any) addr:0x02150a80
-data_ov003_02150a90 kind:data(any) addr:0x02150a90
-data_ov003_02150aa0 kind:data(any) addr:0x02150aa0
-data_ov003_02150ab0 kind:data(any) addr:0x02150ab0
-data_ov003_02150ac0 kind:data(any) addr:0x02150ac0
-data_ov003_02150adf kind:data(any) addr:0x02150adf
-data_ov003_02150afe kind:data(any) addr:0x02150afe
-data_ov003_02150b1d kind:data(any) addr:0x02150b1d
-data_ov003_02150b3c kind:data(any) addr:0x02150b3c
-data_ov003_02150b6f kind:data(any) addr:0x02150b6f
-data_ov003_02150ba2 kind:data(any) addr:0x02150ba2
-data_ov003_02150bd5 kind:data(any) addr:0x02150bd5
-data_ov003_02150c15 kind:data(any) addr:0x02150c15
-data_ov003_02150c55 kind:data(any) addr:0x02150c55
-data_ov003_02150c70 kind:data(any) addr:0x02150c70
-data_ov003_02150c95 kind:data(any) addr:0x02150c95
-data_ov003_02150cd8 kind:data(any) addr:0x02150cd8
-data_ov003_02150cf0 kind:data(any) addr:0x02150cf0
-data_ov003_02150d20 kind:data(any) addr:0x02150d20
-data_ov003_02150db7 kind:data(any) addr:0x02150db7
-data_ov003_02150e4e kind:data(any) addr:0x02150e4e
-data_ov003_02150ee5 kind:data(any) addr:0x02150ee5
-data_ov003_02150f7c kind:data(any) addr:0x02150f7c
-data_ov003_02150fdd kind:data(any) addr:0x02150fdd
-data_ov003_02151014 kind:data(any) addr:0x02151014
-data_ov003_02151039 kind:data(any) addr:0x02151039
-data_ov003_0215105e kind:data(any) addr:0x0215105e
-data_ov003_02151083 kind:data(any) addr:0x02151083
-data_ov003_021510a8 kind:data(any) addr:0x021510a8
+sPlainKatakanaH kind:data(any) addr:0x02150a70 local
+sSemiVoicedKatakana kind:data(any) addr:0x02150a80 local
+sAsciiKeys kind:data(any) addr:0x02150a90 local
+sPlainHiraganaH kind:data(any) addr:0x02150aa0 local
+sSemiVoicedHiragana kind:data(any) addr:0x02150ab0 local
+sSmallKatakana kind:data(any) addr:0x02150ac0 local
+sLargeHiragana kind:data(any) addr:0x02150adf local
+sLargeKatakana kind:data(any) addr:0x02150afe local
+sSmallHiragana kind:data(any) addr:0x02150b1d local
+sAsciiSymbols kind:data(any) addr:0x02150b3c local
+sAsciiUppercase kind:data(any) addr:0x02150b6f local
+sAsciiLowercase kind:data(any) addr:0x02150ba2 local
+sUnvoicedHiragana kind:data(any) addr:0x02150bd5 local
+sUnvoicedKatakana kind:data(any) addr:0x02150c15 local
+sVoicedHiragana kind:data(any) addr:0x02150c55 local
+sVoicedKatakana kind:data(any) addr:0x02150c95 local
+sWideKeys kind:data(any) addr:0x02150cd8 local
+sSymbols kind:data(any) addr:0x02150d20 local
+sUppercase kind:data(any) addr:0x02150db7 local
+sLowercase kind:data(any) addr:0x02150e4e local
+sHiragana kind:data(any) addr:0x02150ee5 local
+sKatakana kind:data(any) addr:0x02150f7c local
+@stringBase0 kind:data(any) addr:0x02151014 local

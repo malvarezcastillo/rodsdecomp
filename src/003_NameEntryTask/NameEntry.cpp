@@ -410,16 +410,22 @@ bool NameEntry::IsReserved() {
 void NameEntry::UpdateConfirmation() {
     mTouch.Check(64, 144, 48, 24, 0);
     mTouch.Check(144, 144, 48, 24, 1);
-    if ((mTouch.mTouch.flags & MenuTouch::Released) && mTouch.Released()) {
-        if (!mTouch.mButton) {
-            data_020ddbd8->PlaySound(0);
-            Accept();
-        }
-        if (mTouch.mButton == 1) {
-            data_020ddbd8->PlaySound(1);
-            mState = 0;
-            LoadDialog(mState);
-            mKeyboard.Reset();
+    if (mTouch.mTouch.flags & MenuTouch::Released) {
+        u16 height = mTouch.mHeight;
+        u16 width  = mTouch.mWidth;
+        u16 y      = mTouch.mY;
+        u16 x      = mTouch.mX;
+        if (mTouch.InButton(x, y, width, height, mTouch.mTouch.flags & MenuTouch::Released)) {
+            if (!mTouch.mButton) {
+                data_020ddbd8->PlaySound(0);
+                Accept();
+            }
+            if (mTouch.mButton == 1) {
+                data_020ddbd8->PlaySound(1);
+                mState = 0;
+                LoadDialog(mState);
+                mKeyboard.Reset();
+            }
         }
     }
 }

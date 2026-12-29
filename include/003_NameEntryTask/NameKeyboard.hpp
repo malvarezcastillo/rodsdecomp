@@ -106,6 +106,18 @@ public:
     void Reset();
     void Load();
     void Update(fx32 step);
+    void HandleTouch();
+    bool HasText();
+    void Insert(u16 index);
+    void MoveLeft();
+    void MoveRight();
+    void Backspace();
+    void Delete();
+    void ToggleSmall();
+    void ToggleVoicing();
+    void ToggleSemiVoicing();
     void DrawText(void *tiles);
     void DrawObjects();
+    void Accept();
+    void Unload();
 };

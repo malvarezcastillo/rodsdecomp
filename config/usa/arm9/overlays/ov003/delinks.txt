@@ -11,3 +11,8 @@ src/003_NameEntryTask/cNameEntryTask.cpp:
     complete
     .text       start:0x0214dd60 end:0x0214e30c
     .data       start:0x02150668 end:0x02150a70
+
+src/003_NameEntryTask/NameKeyboard.cpp:
+    complete
+    .text       start:0x0214e30c end:0x02150328
+    .data       start:0x02150a70 end:0x021510c0
