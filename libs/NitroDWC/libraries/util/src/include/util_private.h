@@ -294,11 +294,17 @@ void func_ov062_0219a2d0(UtilList *list, void *node);
 void func_ov062_0219a2e0(UtilList *list, void *node);
 
 // main_dwcutil.c
+int func_ov062_021839cc(void *work, int language, int param);
 void func_ov062_02183e88(UtilSceneFunc scene);
 void func_ov062_02183e98(int step, int buttons);
 void func_ov062_02183eac(int *step, int *buttons);
+void func_ov062_02183ed4(int arg0, int arg1);
+void func_ov062_02183ee8(int *arg0, int *arg1);
 u8 func_ov062_02183f10(void);
 u32 func_ov062_02183f20(void);
+BOOL func_ov062_02183f38(u32 flags);
+void func_ov062_02183f54(void);
+u8 func_ov062_02183f68(void);
 
 // message.c
 void func_ov062_02183fa8(void);
@@ -319,6 +325,18 @@ GXOamAttr *func_ov062_0219a46c(int screen, int index);
 void func_ov062_0219a484(void);
 UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset);
 void func_ov062_0219a6bc(UtilObjVram *vram);
+
+// sceneend.c
+void func_ov062_021846ac(void);
+
+// sceneinit.c
+void func_ov062_0218475c(void);
+
+// scenemenu.c
+void func_ov062_021849ec(void);
+
+// scenesetselectap.c
+void func_ov062_0218eed0(void);
 
 // screen.c
 void func_ov062_02191870(const void *map);

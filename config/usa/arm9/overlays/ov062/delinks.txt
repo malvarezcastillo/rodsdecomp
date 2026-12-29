@@ -232,10 +232,26 @@ libs/NitroDWC/libraries/util/src/icon.c:
     .rodata     start:0x021c9090 end:0x021c909c
     .bss        start:0x021d2538 end:0x021d253c
 
+libs/NitroDWC/libraries/util/src/main_dwcutil.c:
+    complete
+    .text       start:0x021839cc end:0x02183fa8
+    .data       start:0x021cba90 end:0x021cbab0
+    .bss        start:0x021d254c end:0x021d256c
+
 libs/NitroDWC/libraries/util/src/message.c:
     complete
     .text       start:0x02183fa8 end:0x021840c0
     .bss        start:0x021d256c end:0x021d2570
+
+libs/NitroDWC/libraries/util/src/sceneend.c:
+    complete
+    .text       start:0x021846ac end:0x0218475c
+
+libs/NitroDWC/libraries/util/src/sceneinit.c:
+    complete
+    .text       start:0x0218475c end:0x021849ec
+    .data       start:0x021cbb10 end:0x021cbcb4
+    .bss        start:0x021d2578 end:0x021d257c
 
 libs/NitroDWC/libraries/util/src/screen.c:
     complete
