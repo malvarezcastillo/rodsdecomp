@@ -208,29 +208,33 @@ namespace MultiMenu {
     }
 
     template <class T, int FirstSlot> void ExchangeEquipment(T &menu) {
+        u32 slot;
+        Equipment *local;
         Equipment items[4];
         for (u32 i = 0; i < 4; ++i) {
             items[i] = *Inventory::GetInstance()->GetEquippedData(0, FirstSlot + i);
         }
         cUnit *unit = data_020ddb30->GetUnit(0);
-        u32 job     = unit->mAppearance.mJob % 17;
+        s32 playerId;
+        s32 otherJob;
+        s32 job = unit->mAppearance.mJob % 17;
         enum {
             PACKET = FirstSlot == 0 ? 6 : 7
         };
         CheckReady<T, PACKET>(menu);
-        for (u32 i = 0; i < 3; ++i) {
+        u32 i, j, offset;
+        for (i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
-                    for (u32 j = 0; j < 4; ++j) {
-                        Inventory::GetInstance()->Equip(16 + i, FirstSlot + j, job, &items[j]);
+                    for (slot = 0, local = items; slot < 4; ++slot, ++local) {
+                        Inventory::GetInstance()->Equip(16 + i, FirstSlot + slot, job, local);
                     }
                     menu.mReceived |= 1 << i;
                 } else {
-                    s32 otherJob;
-                    u32 j;
-                    u32 offset = Network::GetInstance()->FindPacket(i, PACKET, NULL);
+                    offset = Network::GetInstance()->FindPacket(i, PACKET, NULL);
                     if (offset) {
-                        otherJob = data_020ddb30->GetUnit(16 + i)->mAppearance.mJob % 17;
+                        playerId = 16 + i;
+                        otherJob = data_020ddb30->GetUnit(playerId)->mAppearance.mJob % 17;
                         for (j = 0; j < 4; ++j) {
                             Equipment item;
                             if (FirstSlot == 0) {
@@ -238,7 +242,7 @@ namespace MultiMenu {
                             } else {
                                 item = Network::GetInstance()->ReadEquipmentSecondHalf(offset, j + 4);
                             }
-                            Inventory::GetInstance()->Equip(16 + i, FirstSlot + j, otherJob, &item);
+                            Inventory::GetInstance()->Equip(playerId, FirstSlot + j, otherJob, &item);
                         }
                         menu.mReceived |= 1 << i;
                     }
