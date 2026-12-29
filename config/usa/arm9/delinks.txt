@@ -1133,6 +1133,10 @@ src/Main/System/cListElement.cpp:
     .text       start:0x020406f4 end:0x020407e8
     .data       start:0x020c1b40 end:0x020c1b50
 
+src/Main/Menu/MenuOam.cpp:
+    .text       start:0x020407e8 end:0x02040e74
+    .rodata     start:0x020b3574 end:0x020b358c
+
 src/Main/System/cTask.cpp:
     complete
     .text       start:0x02040e74 end:0x02040ff0
@@ -1146,6 +1150,10 @@ src/Main/System/Pad.cpp:
 src/Main/System/Compression.cpp:
     complete
     .text       start:0x0204118c end:0x02041290
+
+src/Main/Graphics/Oam.cpp:
+    complete
+    .text       start:0x02041290 end:0x02041454
 
 src/Main/System/Touch.cpp:
     complete

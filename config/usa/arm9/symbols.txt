@@ -1984,14 +1984,14 @@ _ZN12cListElementD2Ev kind:function(arm,size=0x20) addr:0x02040758
 _ZN12cListElement6UnlinkEv kind:function(arm,size=0x30) addr:0x02040778
 _ZN12cListElement12InsertBeforeEPS_ kind:function(arm,size=0x20) addr:0x020407a8
 _ZN12cListElement11InsertAfterEPS_ kind:function(arm,size=0x20) addr:0x020407c8
-func_020407e8 kind:function(arm,size=0x14) addr:0x020407e8
+_ZN7MenuOamC1Ev kind:function(arm,size=0x14) addr:0x020407e8
 _ZN7MenuOam5ClearEv kind:function(arm,size=0x44) addr:0x020407fc
-func_02040840 kind:function(arm,size=0xb0) addr:0x02040840
-func_020408f0 kind:function(arm,size=0xdc) addr:0x020408f0
+_ZN7MenuOam9SetAffineEPK7MtxFx22hh kind:function(arm,size=0xb0) addr:0x02040840
+_ZN7MenuOam9SetAffineEPK7MtxFx22S2_hh kind:function(arm,size=0xdc) addr:0x020408f0
 _ZN7MenuOam8EndFrameEv kind:function(arm,size=0x74) addr:0x020409cc
-func_02040a40 kind:function(arm,size=0x40c) addr:0x02040a40
-func_02040e4c kind:function(arm,size=0x14) addr:0x02040e4c
-func_02040e60 kind:function(arm,size=0x14) addr:0x02040e60
+_ZN7MenuOam10AddObjectsEPKNS_6ParamsEPKtii kind:function(arm,size=0x40c) addr:0x02040a40
+_ZN7MenuOam7AddCellEPKNS_6ParamsEPK21NNSG2dCellOAMAttrDatai kind:function(arm,size=0x14) addr:0x02040e4c
+_ZN7MenuOam6AddOamEPKNS_6ParamsEPK9GXOamAttri kind:function(arm,size=0x14) addr:0x02040e60
 _ZN5cTaskD1Ev kind:function(arm,size=0x20) addr:0x02040e74
 _ZN5cTaskD0Ev kind:function(arm,size=0x28) addr:0x02040e94
 _ZN5cTaskD2Ev kind:function(arm,size=0x20) addr:0x02040ebc
@@ -2009,7 +2009,7 @@ _ZN11Compression7GetTypeEPKv kind:function(arm,size=0x18) addr:0x0204118c
 _ZN11Compression7GetSizeEPKv kind:function(arm,size=0x20) addr:0x020411a4
 _ZN11Compression10DecompressEPvPKv kind:function(arm,size=0x94) addr:0x020411c4
 _ZN11Compression10DecompressEPKv kind:function(arm,size=0x38) addr:0x02041258
-func_02041290 kind:function(arm,size=0x1c4) addr:0x02041290
+_Z12TransformOamP9GXOamAttrPK7MtxFx22b kind:function(arm,size=0x1c4) addr:0x02041290
 _Z9InitTouchv kind:function(arm,size=0x30) addr:0x02041454
 _Z10ClearTouchP9MenuTouch kind:function(arm,size=0x14) addr:0x02041484 local
 _Z10ResetTouchv kind:function(arm,size=0x14) addr:0x02041498
@@ -5327,8 +5327,9 @@ cAdpcmIndexTable kind:data(any) addr:0x020b3454 local
 cAdpcmStepSizeTable kind:data(any) addr:0x020b3464 local
 sGraphicsSizes kind:data(any) addr:0x020b3518 local
 sScreenSizes kind:data(any) addr:0x020b3542 local
-data_020b3574 kind:data(any) addr:0x020b3574
-data_020b3580 kind:data(any) addr:0x020b3580
+sHeights kind:data(any) addr:0x020b3574 local
+sWidths kind:data(any) addr:0x020b3580 local
+data_020b358c kind:data(any) addr:0x020b358c
 data_020b3594 kind:data(any) addr:0x020b3594
 data_020b3598 kind:data(any) addr:0x020b3598
 sCameraUp kind:data(any) addr:0x020b39b0 local

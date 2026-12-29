@@ -9,14 +9,33 @@ typedef cG2DFile<NNSG2dAnimBankData, NNS_G2D_BINFILE_SIG_CELLANIM> MenuAnimation
 
 class MenuOam {
 public:
+    struct Params {
+        /* 00 */ s16 x;
+        /* 02 */ s16 y;
+        /* 04 */ u8 affineIndex;
+        /* 05 */ u8 palette;
+        /* 06 */ u16 tile;
+        /* 08 */ u32 flags;
+        /* 0C */
+    };
+
     /* 000 */ u8 mCount;
-    /* 001 */ u8 mUnk_01[7];
+    /* 001 */ u8 mPreviousCount;
+    /* 002 */ u8 mFirstAffine;
+    /* 003 */ u8 mLastAffine;
+    /* 004 */ u32 mUsedAffine;
     /* 008 */ GXOamAttr mObjects[128];
-    /* 408 */ u8 mUnk_408[0x200];
+    /* 408 */ MtxFx22 mMatrices[32];
     /* 608 */
 
+    MenuOam();
     void Clear();
+    bool SetAffine(const MtxFx22 *matrices, u8 first, u8 count);
+    bool SetAffine(const MtxFx22 *matrices, const MtxFx22 *transforms, u8 first, u8 count);
     u32 EndFrame();
+    int AddObjects(const Params *params, const u16 *src, int count, int stride);
+    int AddCell(const Params *params, const NNSG2dCellOAMAttrData *objects, int count);
+    int AddOam(const Params *params, const GXOamAttr *objects, int count);
     u8 DrawCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, u16 tile, u8 palette, int priority, u16 sequence,
                 u16 frame);
 };
