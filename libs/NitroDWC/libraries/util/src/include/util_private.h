@@ -115,6 +115,15 @@ typedef struct UtilMoveConfig {
     u8 language;
 } UtilMoveConfig; // size: 0x1c
 
+typedef void *(*UtilAllocFunc)(u32 size);
+typedef void (*UtilFreeFunc)(void *memory);
+
+typedef struct UtilRakuStatus {
+    int state;
+    int remaining;
+    int result;
+} UtilRakuStatus; // size: 0xc
+
 // The first 0xf0 bytes of a backup page, including the editable WEP format.
 typedef struct UtilProfile {
     u8 unk_00[0x40];
@@ -151,7 +160,7 @@ typedef struct UtilSetting {
 typedef struct UtilRakuConfig {
     u8 ssid[32];
     int wepMode;
-    u8 unk_24[4];
+    int unk_24;
     u8 keys[4][32];
     u8 unk_a8[0x40];
 } UtilRakuConfig; // size: 0xe8
@@ -163,15 +172,45 @@ typedef struct UtilAossConfig {
     u8 ssid104[33];
 } UtilAossConfig;
 
+typedef struct UtilAossName {
+    u8 type;
+    u8 unk_01;
+    u16 length;
+    u8 name[256];
+} UtilAossName; // size: 0x104
+
+typedef struct UtilAossWork {
+    u16 unk_00;
+    UtilAossName name;
+    s16 options[5];
+    u8 mac[6];
+    u8 status;
+    UtilAossConfig config;
+    u8 unk_1a9[0xc3];
+} UtilAossWork; // size: 0x26c
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
+
+// aoss.c
+int func_ov062_02178ea4(UtilAossWork *work);
+
+// aosslink.c
+int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free);
+int func_ov062_0217b27c(void);
 
 // archive.c
 void func_ov062_02197cec(void);
 void func_ov062_02197e9c(void);
 void *func_ov062_02197fe4(const char *path, u32 *size, int align);
 void func_ov062_021980d8(void *data);
+
+// atermset.c
+int func_ov062_0217f310(int priority, int param, void (*callback)(const UtilRakuStatus *),
+                       UtilAllocFunc alloc, UtilFreeFunc free, u32 stackSize);
+int func_ov062_0217f3f8(void);
+int func_ov062_0217f4c4(UtilRakuConfig *config);
 
 // button.c
 void func_ov062_0217f6cc(int type);
@@ -315,6 +354,11 @@ void func_ov062_0219a0cc(void);
 void func_ov062_0219a148(void);
 void func_ov062_0219a1bc(void);
 
+// libaoss.c
+void func_ov062_021837f0(void);
+void func_ov062_02183900(BOOL save);
+int func_ov062_02183950(void);
+
 // list_dwcutil.c
 UtilList *func_ov062_0219a220(void);
 void func_ov062_0219a24c(UtilList *list);
@@ -363,6 +407,12 @@ GXOamAttr *func_ov062_0219a46c(int screen, int index);
 void func_ov062_0219a484(void);
 UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset);
 void func_ov062_0219a6bc(UtilObjVram *vram);
+
+// rakuraku.c
+void func_ov062_02184500(void);
+void func_ov062_0218456c(void);
+int func_ov062_02184590(void);
+void func_ov062_0218464c(void);
 
 // sceneend.c
 void func_ov062_021846ac(void);
