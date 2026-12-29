@@ -1283,6 +1283,12 @@ src/Main/Effect/cEffectModel.cpp:
     .text       start:0x0205a678 end:0x0205ac18
     .data       start:0x020c2d88 end:0x020c2e54
 
+src/Main/Effect/cEffectPartikun.cpp:
+    complete
+    .text       start:0x0205ac18 end:0x0205b2fc
+    .rodata     start:0x020b7088 end:0x020b74c8
+    .data       start:0x020c2e54 end:0x020c2ed8
+
 src/Main/Effect/cEffect.cpp:
     complete
     .text       start:0x0205b2fc end:0x0205b7e4
