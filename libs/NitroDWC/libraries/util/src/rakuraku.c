@@ -39,7 +39,7 @@ int func_ov062_02184590(void) {
             if (func_ov062_0217f4c4(&config) != 1) {
                 OS_Terminate();
             }
-            if (config.wepMode >= 0 && config.wepMode <= WM_WEPMODE_128BIT && config.unk_24 == 1) {
+            if (config.wepMode >= 0 && config.wepMode <= WM_WEPMODE_128BIT && config.keyIndex == 1) {
                 return 3;
             }
             return 5;

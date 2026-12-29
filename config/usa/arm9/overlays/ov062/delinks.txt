@@ -208,6 +208,13 @@ libs/NitroDWC/libraries/util/src/apc.c:
     .text       start:0x0217b6b0 end:0x0217bd0c
     .bss        start:0x021d0f60 end:0x021d0fb0
 
+libs/NitroDWC/libraries/util/src/atermset.c:
+    complete
+    .text       start:0x0217bd0c end:0x0217f4f4
+    .rodata     start:0x021c67d0 end:0x021c9000
+    .data       start:0x021cb59c end:0x021cb664
+    .bss        start:0x021d0fb0 end:0x021d24e4
+
 libs/NitroDWC/libraries/util/src/anime.c:
     complete
     .text       start:0x0217f4f4 end:0x0217f6cc

@@ -160,9 +160,9 @@ typedef struct UtilSetting {
 typedef struct UtilRakuConfig {
     u8 ssid[32];
     int wepMode;
-    int unk_24;
+    int keyIndex;
     u8 keys[4][32];
-    u8 unk_a8[0x40];
+    u8 passphrase[64];
 } UtilRakuConfig; // size: 0xe8
 
 typedef struct UtilAossConfig {
@@ -390,7 +390,7 @@ void *func_ov062_02197fe4(const char *path, u32 *size, int align);
 void func_ov062_021980d8(void *data);
 
 // atermset.c
-int func_ov062_0217f310(int priority, int param, void (*callback)(const UtilRakuStatus *),
+int func_ov062_0217f310(int priority, int capacity, void (*callback)(const UtilRakuStatus *),
                        UtilAllocFunc alloc, UtilFreeFunc free, u32 stackSize);
 int func_ov062_0217f3f8(void);
 int func_ov062_0217f4c4(UtilRakuConfig *config);
