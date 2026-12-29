@@ -60,7 +60,7 @@ The lower limit rests on two functions: `luaV_execute` and the game's `func_0204
 To repeat the comparison:
 
 ```shell
-.venv/bin/python tools/compiler_check/compiler_check.py matrix tools/compiler_check/src/*.c* -a "-i $PWD/libs/c/include"
+.venv/bin/python tools/compiler_check/compiler_check.py matrix tools/compiler_check/src/*.c* -a "-i $PWD/libs/msl/include"
 ```
 
 The flags are in `tools/configure.py`:
@@ -78,7 +78,9 @@ The RC4 library after it (`libs/libcrypto`) was built with an older compiler: `C
 
 `get48bits_2`, `get48bits_3` and `get64bits` in `biginteger.c` are also assembly functions, which is an inference. They join halfwords into a 64-bit number without a single redundant instruction. For the first one, all 20 ways to write it in C that were tried left at least one, with both 2.0/sp1 and sp1p2.
 
-The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2.
+The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2. Unlike the Nitro libraries, it was probably not compiled as C99: there, `string.h` declares `strcpy` with `restrict`, and the compiler then no longer expands `strcpy(s, "")`, as it does in `gpiSendLogin` and three other functions.
+
+The Metrowerks standard library was prebuilt too, with 2.0/sp2p3 or later: those versions give the collation table in `locale.c` a section of its own, which puts it after the strings as in the ROM, while earlier versions keep it next to the structures that use it. `DIR_MWCC_VERSIONS` builds it with sp2p3. Its C++ runtime was compiled with exceptions, since functions such as `__cxa_vec_ctor` contain catch handlers, with RTTI, since its vtables point to type info, and with an unsigned `char`, which changes `__SetupFrameInfo` and most of the exception handler. The software floating point and 64-bit integer routines were written in assembly.
 
 The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ. The reconstruction of NitroWiFi has no SSL library, so `libs/NitroWiFi/libraries/ssl` was written from the disassembly. Three functions in `ssl.c` for the server side (`CPSi_SslListen`, `ssl_listen_try` and `send_server_hello`) are not in the ROM, because the linker removes unused functions. They follow the older version in pokediamond, and are there because one of them has a static variable that still takes up space.
 
@@ -90,7 +92,7 @@ The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntr
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
 | NitroSDK | Built from source, except the BIOS calls (`syscall`). 911 of 913 functions identified. |
 | NitroSystem | Built from source. 532 of 539 functions identified. |
-| Metrowerks C library and runtime | 153 of 182 functions identified |
+| Metrowerks C library and runtime | Built from source, except `__pformatter` in `printf.c`, and `UnwindStack` and `HandleUnexpected` in `exceptionhandler.cpp`, whose files are still linked from the original code. 173 of 175 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
 | NitroDWC, without GameSpy | 357 of 1,624 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
 | NitroWiFi, including CPS and SSL | Built from source, 367 functions. |

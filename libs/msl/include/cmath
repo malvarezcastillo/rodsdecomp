@@ -1,0 +1,109 @@
+#ifndef _MSL_CMATH
+#define _MSL_CMATH
+
+#ifndef __cmath__
+   #define __cmath__
+#endif
+
+#include <ansi_params.h>
+
+#if _MSL_FLOATING_POINT && !defined(_MSL_NO_MATH_LIB)
+
+#include <msl_t.h>
+
+#if _MSL_C99
+    #ifndef MATH_ERRNO
+    #define MATH_ERRNO 1
+    #endif
+
+    #ifndef MATH_ERREXCEPT
+    #define MATH_ERREXCEPT 2
+    #endif
+
+    #ifndef math_errhandling
+    #define math_errhandling _MSL_MATH_ERRHANDLING
+    #endif
+#endif
+
+_MSL_BEGIN_EXTERN_C
+
+_MSL_IMP_EXP_C extern _INT32 __float_nan[];
+_MSL_IMP_EXP_C extern _INT32 __float_huge[];
+_MSL_IMP_EXP_C extern _INT32 __double_huge[];
+
+#define HUGE_VAL (*(double *)__double_huge)
+
+#if _MSL_C99
+    #define HUGE_VALF (*(float *)__float_huge)
+    #define HUGE_VALL ((long double)HUGE_VAL)
+    #define INFINITY (*(float *)__float_huge)
+    #define NAN (*(float *)__float_nan)
+
+    #define FP_NAN 1
+    #define FP_INFINITE 2
+    #define FP_ZERO 3
+    #define FP_NORMAL 4
+    #define FP_SUBNORMAL 5
+
+_MSL_IMP_EXP_C int _MSL_MATH_CDECL __signbitf(float) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C int _MSL_MATH_CDECL __signbitd(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C int _MSL_MATH_CDECL __fpclassifyf(float) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C int _MSL_MATH_CDECL __fpclassifyd(double) _MSL_CANT_THROW;
+
+    #define fpclassify(x) ((sizeof(x) == sizeof(float)) ? __fpclassifyf((float)(x)) : __fpclassifyd((double)(x)))
+    #define signbit(x) ((sizeof(x) == sizeof(float)) ? __signbitf((float)(x)) : __signbitd((double)(x)))
+    #define isfinite(x) ((fpclassify(x) > FP_INFINITE))
+    #define isinf(x) ((fpclassify(x) == FP_INFINITE))
+    #define isnan(x) ((fpclassify(x) == FP_NAN))
+    #define isnormal(x) ((fpclassify(x) == FP_NORMAL))
+#endif
+
+_MSL_END_EXTERN_C
+
+_MSL_BEGIN_NAMESPACE_STD
+_MSL_BEGIN_EXTERN_C
+
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL acos(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL asin(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL atan(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL atan2(double, double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL ceil(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL cos(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL cosh(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL exp(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL fabs(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL floor(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL fmod(double, double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL frexp(double, int *) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL ldexp(double, int) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL log(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL log10(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL modf(double, double *) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL pow(double, double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL sin(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL sinh(double) _MSL_CANT_THROW;
+extern double _dsqrt(double) _MSL_CANT_THROW;
+
+_MSL_INLINE double _MSL_MATH_CDECL sqrt (double x) _MSL_CANT_THROW
+{
+    return _dsqrt(x);
+}
+
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL tan(double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL tanh(double) _MSL_CANT_THROW;
+
+#if _MSL_C99 || _MSL_USES_SUN_MATH_LIB
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL copysign(double, double) _MSL_CANT_THROW;
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL scalbn(double, int) _MSL_CANT_THROW;
+#endif
+
+#if _MSL_C99
+_MSL_IMP_EXP_C double _MSL_MATH_CDECL nan(const char *) _MSL_CANT_THROW;
+#endif
+
+_MSL_END_EXTERN_C
+_MSL_END_NAMESPACE_STD
+
+#endif
+
+#endif

@@ -3,5 +3,5 @@ CompileFlags:
   - -m32
   - -nostdinc
   - -Iinclude
-  - -Ilibs/c/include
+  - -Ilibs/msl/include
   - -Wno-c99-designator

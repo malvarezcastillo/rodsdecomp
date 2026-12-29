@@ -921,7 +921,7 @@ __convert_from_newlines kind:function(arm,size=0x4) addr:0x0201c608
 __prep_buffer kind:function(arm,size=0x30) addr:0x0201c60c
 __flush_buffer kind:function(arm,size=0x88) addr:0x0201c63c
 fflush kind:function(arm,size=0xe8) addr:0x0201c6c4
-func_0201c7ac kind:function(arm,size=0x88) addr:0x0201c7ac
+__msl_strnicmp kind:function(arm,size=0x88) addr:0x0201c7ac
 __mbtowc_noconv kind:function(arm,size=0x38) addr:0x0201c834
 __wctomb_noconv kind:function(arm,size=0x14) addr:0x0201c86c
 wctomb kind:function(arm,size=0x1c) addr:0x0201c880
@@ -943,8 +943,7 @@ __StringWrite kind:function(arm,size=0x44) addr:0x0201eb10
 vsnprintf kind:function(arm,size=0x68) addr:0x0201eb54
 vsprintf kind:function(arm,size=0x18) addr:0x0201ebbc
 sprintf kind:function(arm,size=0x2c) addr:0x0201ebd4
-qsort kind:function(arm,size=0x15c) addr:0x0201ec00
-func_0201ed5c kind:function(arm,size=0x8) addr:0x0201ed5c
+qsort kind:function(arm,size=0x164) addr:0x0201ec00
 rand kind:function(arm,size=0x34) addr:0x0201ed64
 srand kind:function(arm,size=0x10) addr:0x0201ed98
 __StringRead kind:function(arm,size=0x84) addr:0x0201eda8
@@ -958,7 +957,7 @@ strcmp kind:function(arm,size=0x114) addr:0x0201f110
 strncmp kind:function(arm,size=0x34) addr:0x0201f224
 strchr kind:function(arm,size=0x3c) addr:0x0201f258
 strcoll kind:function(arm,size=0x88) addr:0x0201f294
-func_0201f31c kind:function(arm,size=0x204) addr:0x0201f31c
+strxfrm kind:function(arm,size=0x204) addr:0x0201f31c
 strcspn kind:function(arm,size=0xc0) addr:0x0201f520
 strstr kind:function(arm,size=0x6c) addr:0x0201f5e0
 __strtold kind:function(arm,size=0x124c) addr:0x0201f64c
@@ -976,18 +975,17 @@ floor kind:function(arm,size=0x1c0) addr:0x020220d0
 frexp kind:function(arm,size=0xbc) addr:0x02022290
 ldexp kind:function(arm,size=0x24c) addr:0x0202234c
 pow kind:function(arm,size=0xc) addr:0x02022598
-__must_round kind:function(arm,size=0x6c) addr:0x020225a4
-__dorounddecup kind:function(arm,size=0x4c) addr:0x02022610
-func_0202265c kind:function(arm,size=0x4) addr:0x0202265c
-__rounddec kind:function(arm,size=0x40) addr:0x02022660
-__ull2dec kind:function(arm,size=0xcc) addr:0x020226a0
-__timesdec kind:function(arm,size=0x184) addr:0x0202276c
-__str2dec kind:function(arm,size=0x9c) addr:0x020228f0
-__two_exp kind:function(arm,size=0x384) addr:0x0202298c
-__equals_dec kind:function(arm,size=0xe0) addr:0x02022d10
-__less_dec kind:function(arm,size=0xe0) addr:0x02022df0
-__minus_dec kind:function(arm,size=0x2a4) addr:0x02022ed0
-__num2dec_internal kind:function(arm,size=0x180) addr:0x02023174
+__must_round kind:function(arm,size=0x6c) addr:0x020225a4 local
+__dorounddecup kind:function(arm,size=0x50) addr:0x02022610 local
+__rounddec kind:function(arm,size=0x40) addr:0x02022660 local
+__ull2dec kind:function(arm,size=0xcc) addr:0x020226a0 local
+__timesdec kind:function(arm,size=0x184) addr:0x0202276c local
+__str2dec kind:function(arm,size=0x9c) addr:0x020228f0 local
+__two_exp kind:function(arm,size=0x384) addr:0x0202298c local
+__equals_dec kind:function(arm,size=0xe0) addr:0x02022d10 local
+__less_dec kind:function(arm,size=0xe0) addr:0x02022df0 local
+__minus_dec kind:function(arm,size=0x2a4) addr:0x02022ed0 local
+__num2dec_internal kind:function(arm,size=0x180) addr:0x02023174 local
 __num2dec kind:function(arm,size=0xa8) addr:0x020232f4
 __dec2num kind:function(arm,size=0x624) addr:0x0202339c
 __msl_generic_count_bits64 kind:function(arm,size=0x94) addr:0x020239c0
@@ -1007,9 +1005,9 @@ _dflt kind:function(arm,size=0x40) addr:0x020240a8
 _dfltu kind:function(arm,size=0x3c) addr:0x020240e8
 _dmul kind:function(arm,size=0x364) addr:0x02024124
 _dsqrt kind:function(arm,size=0x19c) addr:0x02024488
+_drsb kind:label(arm) addr:0x02024624
 _dsub kind:function(arm,size=0x3b4) addr:0x0202463c
-func_020249f0 kind:function(arm,size=0x21c) addr:0x020249f0
-func_02024c0c kind:function(arm,size=0x8) addr:0x02024c0c
+_fadd kind:function(arm,size=0x224) addr:0x020249f0
 _dgr kind:function(arm,size=0x98) addr:0x02024c14
 _dleq kind:function(arm,size=0xa4) addr:0x02024cac
 _dls kind:function(arm,size=0x9c) addr:0x02024d50
@@ -1019,6 +1017,7 @@ _fgeq kind:function(arm,size=0x5c) addr:0x02024f04
 _fgr kind:function(arm,size=0x5c) addr:0x02024f60
 _fleq kind:function(arm,size=0x68) addr:0x02024fbc
 _fls kind:function(arm,size=0x5c) addr:0x02025024
+_frdiv kind:label(arm) addr:0x02025080
 _fdiv kind:function(arm,size=0x3b8) addr:0x0202508c
 _f2d kind:function(arm,size=0x84) addr:0x02025444
 _ffix kind:function(arm,size=0x34) addr:0x020254c8
@@ -1026,16 +1025,17 @@ _ffixu kind:function(arm,size=0x40) addr:0x020254fc
 _fflt kind:function(arm,size=0x48) addr:0x0202553c
 _ffltu kind:function(arm,size=0x48) addr:0x02025584
 _fmul kind:function(arm,size=0x1e0) addr:0x020255cc
+_frsb kind:label(arm) addr:0x020257ac
 _fsub kind:function(arm,size=0x278) addr:0x020257b8
 _ll_mod kind:function(arm,size=0x1c0) addr:0x02025a30
-.L_02025a40 kind:label(arm) addr:0x02025a40
-_ll_sdiv kind:data(any) addr:0x02025a40
+_ll_sdiv kind:label(arm) addr:0x02025a40
 _ll_udiv kind:function(arm,size=0x48) addr:0x02025bf0
-.L_02025bfc kind:label(arm) addr:0x02025bfc
+_ull_mod kind:label(arm) addr:0x02025bfc
 _ll_mul kind:function(arm,size=0x20) addr:0x02025c38
 _s32_div_f kind:function(arm,size=0x20c) addr:0x02025c58
 _u32_div_f kind:function(arm,size=0x1e4) addr:0x02025e64
-.L_02025e6c kind:label(arm) addr:0x02025e6c
+_u32_div_not_0_f kind:label(arm) addr:0x02025e6c
+_drdiv kind:label(arm) addr:0x02026048
 _ddiv kind:function(arm,size=0x544) addr:0x02026060
 _fp_init kind:function(arm,size=0x4) addr:0x020265a4
 sys_writec kind:function(arm,size=0x14) addr:0x020265a8
@@ -1044,49 +1044,45 @@ sys_exit kind:function(arm,size=0x10) addr:0x020265d0
 __read_console kind:function(arm,size=0x50) addr:0x020265e0
 __write_console kind:function(arm,size=0x34) addr:0x02026630
 __close_console kind:function(arm,size=0x8) addr:0x02026664
-setjmp kind:function(arm,size=0xc) addr:0x0202666c
+__setjmp kind:function(arm,size=0xc) addr:0x0202666c
 longjmp kind:function(arm,size=0x10) addr:0x02026678
 _Z20__DecodeSignedNumberPcPl kind:function(arm,size=0x8c) addr:0x02026688
 _Z22__DecodeUnsignedNumberPcPm kind:function(arm,size=0x8c) addr:0x02026714
-_Z12BinarySearchP19ExceptionTableIndexmPc kind:function(arm,size=0x64) addr:0x020267a0
-_Z19FindExceptionRecordPcP13ExceptionInfo kind:function(arm,size=0x108) addr:0x02026804
-_Z13CurrentActionPK14ActionIterator kind:function(arm,size=0x1c) addr:0x0202690c
-_Z10NextActionP14ActionIterator kind:function(arm,size=0x388) addr:0x02026928
-_Z11UnwindStackP12ThrowContextP13ExceptionInfoPc kind:function(arm,size=0x8a8) addr:0x02026cb0
-func_02027558 kind:function(arm,size=0x8) addr:0x02027558
-_Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo kind:function(arm,size=0x154) addr:0x02027560
-_Z17IsInSpecificationPcP16ex_specification kind:function(arm,size=0x84) addr:0x020276b4
-_Z16HandleUnexpectedP12ThrowContextP13ExceptionInfoP16ex_specificationPc kind:function(arm,size=0x60) addr:0x02027738
-_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl kind:function(arm,size=0x1dc) addr:0x02027798
-_Z14SetupCatchInfoP12ThrowContextll kind:function(arm,size=0x5c) addr:0x02027974
+_Z12BinarySearchP19ExceptionTableIndexmPc kind:function(arm,size=0x64) addr:0x020267a0 local
+_Z19FindExceptionRecordPcP13ExceptionInfo kind:function(arm,size=0x108) addr:0x02026804 local
+_Z13CurrentActionPK14ActionIterator kind:function(arm,size=0x1c) addr:0x0202690c local
+_Z10NextActionP14ActionIterator kind:function(arm,size=0x388) addr:0x02026928 local
+_Z11UnwindStackP12ThrowContextP13ExceptionInfoPc kind:function(arm,size=0x8b0) addr:0x02026cb0 local
+_Z23FindMostRecentExceptionP12ThrowContextP13ExceptionInfo kind:function(arm,size=0x154) addr:0x02027560 local
+_Z17IsInSpecificationPcP16ex_specification kind:function(arm,size=0x84) addr:0x020276b4 local
+_Z16HandleUnexpectedP12ThrowContextP13ExceptionInfoP16ex_specificationPc kind:function(arm,size=0x60) addr:0x02027738 local
+_Z20FindExceptionHandlerP12ThrowContextP13ExceptionInfoPl kind:function(arm,size=0x1dc) addr:0x02027798 local
+_Z14SetupCatchInfoP12ThrowContextll kind:function(arm,size=0x5c) addr:0x02027974 local
 _Z14__ThrowHandlerP12ThrowContext kind:function(arm,size=0xec) addr:0x020279d0
 __end__catch kind:function(arm,size=0x28) addr:0x02027abc
 __call_static_initializers kind:function(arm,size=0x2c) addr:0x02027ae4
 __destroy_global_chain kind:function(arm,size=0x44) addr:0x02027b10
-func_02027b54 kind:function(arm,size=0x48) addr:0x02027b54
-func_02027b9c kind:function(arm,size=0x14) addr:0x02027b9c
-func_02027bb0 kind:function(arm,size=0xbc) addr:0x02027bb0
-func_02027c6c kind:function(arm,size=0xb0) addr:0x02027c6c
-func_02027d1c kind:function(arm,size=0x48) addr:0x02027d1c
-func_02027d64 kind:function(arm,size=0x48) addr:0x02027d64
-func_02027dac kind:function(arm,size=0x48) addr:0x02027dac
-func_02027df4 kind:function(arm,size=0x14) addr:0x02027df4
-func_02027e08 kind:function(arm,size=0x34) addr:0x02027e08
+_ZN10__cxxabiv113func_02027b54EPcS0_mPFvPvE kind:function(arm,size=0x5c) addr:0x02027b54 local
+__cxa_vec_newinit kind:function(arm,size=0xbc) addr:0x02027bb0
+__cxa_vec_ctor kind:function(arm,size=0xb0) addr:0x02027c6c
+__cxa_vec_dtor kind:function(arm,size=0x90) addr:0x02027d1c
+__cxa_vec_cleanup kind:function(arm,size=0x5c) addr:0x02027dac
+__cxa_vec_delete kind:function(arm,size=0x34) addr:0x02027e08
 _ZNSt9type_infoD2Ev kind:function(arm,size=0x4) addr:0x02027e3c
 _ZNKSt9type_infoeqERKS_ kind:function(arm,size=0x30) addr:0x02027e40
 _ZN10__cxxabiv117__class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x02027e70
 _ZN10__cxxabiv117__class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02027e84
-func_02027ea0 kind:function(arm,size=0x14) addr:0x02027ea0
+_ZN10__cxxabiv117__class_type_infoD2Ev kind:function(arm,size=0x14) addr:0x02027ea0
 _ZN10__cxxabiv120__si_class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x02027eb4
 _ZN10__cxxabiv120__si_class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02027ec8
 _ZN10__cxxabiv121__vmi_class_type_infoD1Ev kind:function(arm,size=0x14) addr:0x02027ee4
 _ZN10__cxxabiv121__vmi_class_type_infoD0Ev kind:function(arm,size=0x1c) addr:0x02027ef8
-func_02027f14 kind:function(arm,size=0x230) addr:0x02027f14
-func_02028144 kind:function(arm,size=0xd0) addr:0x02028144
-_ZSt9dthandlerv kind:function(arm,size=0xc) addr:0x02028214
-_ZSt9duhandlerv kind:function(arm,size=0xc) addr:0x02028220
+_ZN10__cxxabiv113func_02027f14EPKcPKSt9type_infoPNS_19__dynamic_cast_infoE kind:function(arm,size=0x230) addr:0x02027f14 local
+__dynamic_cast kind:function(arm,size=0xd0) addr:0x02028144
+_ZSt9dthandlerv kind:function(arm,size=0xc) addr:0x02028214 local
+_ZSt9duhandlerv kind:function(arm,size=0xc) addr:0x02028220 local
 _ZSt9terminatev kind:function(arm,size=0x18) addr:0x0202822c
-func_02028244 kind:function(arm,size=0x20) addr:0x02028244
+__register_global_object kind:function(arm,size=0x20) addr:0x02028244
 __throw_catch_compare kind:function(arm,size=0x1b0) addr:0x02028264
 _Z15__PopStackFrameP12ThrowContextP13ExceptionInfo kind:function(arm,size=0x5c) addr:0x02028414
 _Z16__SetupFrameInfoP12ThrowContextP13ExceptionInfo kind:function(arm,size=0xa0) addr:0x02028470
@@ -3870,7 +3866,7 @@ func_020846d8 kind:function(thumb,size=0x36) addr:0x020846d8
 func_02084710 kind:function(thumb,size=0x36) addr:0x02084710
 _ZN6cMutexD0Ev kind:function(arm,size=0x14) addr:0x02084748
 _ZdlPv kind:function(arm,size=0x18) addr:0x0208475c
-func_02084774 kind:function(arm,size=0x18) addr:0x02084774
+_ZdaPv kind:function(arm,size=0x18) addr:0x02084774
 func_0208478c kind:function(arm,size=0x30) addr:0x0208478c
 _ZnwmiPKci kind:function(arm,size=0x30) addr:0x020847bc
 func_020847ec kind:function(arm,size=0x30) addr:0x020847ec
@@ -5297,11 +5293,11 @@ mbi_seg_header_default kind:data(any) addr:0x020b2f88 local
 __lower_mapC kind:data(any) addr:0x020b2fa0
 __upper_mapC kind:data(any) addr:0x020b3020
 __ctype_mapC kind:data(any) addr:0x020b30a0
-model_020b31a0 kind:data(any) addr:0x020b31a0
-model_020b31a5 kind:data(any) addr:0x020b31a5
-dp_h kind:data(any) addr:0x020b31b0
-bp kind:data(any) addr:0x020b31c0
-dp_l kind:data(any) addr:0x020b31d0
+@157 kind:data(any) addr:0x020b31a0 local
+@139 kind:data(any) addr:0x020b31a5 local
+dp_h kind:data(any) addr:0x020b31b0 local
+bp kind:data(any) addr:0x020b31c0 local
+dp_l kind:data(any) addr:0x020b31d0 local
 NNSi_objSizeHTbl kind:data(any) addr:0x020b31e0
 NNSi_objSizeWTbl kind:data(any) addr:0x020b31f8
 cvtTbl$8473 kind:data(any) addr:0x020b3210 local
@@ -6057,19 +6053,19 @@ __files kind:data(any) addr:0x020c0b78
 __float_huge kind:data(any) addr:0x020c0c5c
 __float_nan kind:data(any) addr:0x020c0c60
 __double_huge kind:data(any) addr:0x020c0c64
-data_020c0c6c kind:data(any) addr:0x020c0c6c
-data_020c0c70 kind:data(any) addr:0x020c0c70
-data_020c0c74 kind:data(any) addr:0x020c0c74
-data_020c0c7c kind:data(any) addr:0x020c0c7c
-data_020c0c84 kind:data(any) addr:0x020c0c84
-data_020c0c94 kind:data(any) addr:0x020c0c94
-data_020c0cb4 kind:data(any) addr:0x020c0cb4
+@9 kind:data(any) addr:0x020c0c6c local
+@6 kind:data(any) addr:0x020c0c70 local
+@2 kind:data(any) addr:0x020c0c74 local
+_loc_ctyp_C kind:data(any) addr:0x020c0c7c local
+_loc_coll_C kind:data(any) addr:0x020c0c84 local
+_loc_tim_C kind:data(any) addr:0x020c0c94 local
+@5 kind:data(any) addr:0x020c0cb4 local
 _current_locale kind:data(any) addr:0x020c0cc0
-data_020c0ccc kind:data(any) addr:0x020c0ccc
-data_020c0cd8 kind:data(any) addr:0x020c0cd8
-data_020c0ce8 kind:data(any) addr:0x020c0ce8
-data_020c0d40 kind:data(any) addr:0x020c0d40
-data_020c0dc8 kind:data(any) addr:0x020c0dc8
+@4 kind:data(any) addr:0x020c0ccc local
+@3 kind:data(any) addr:0x020c0cd8 local
+@7 kind:data(any) addr:0x020c0ce8 local
+@8 kind:data(any) addr:0x020c0d40 local
+char_coll_tableC kind:data(any) addr:0x020c0dc8 local
 printf_double2hex_0p0 kind:data(any) addr:0x020c0e88
 printf_double2hex_neg_inf_upper kind:data(any) addr:0x020c0e90
 printf_double2hex_neg_inf_lower kind:data(any) addr:0x020c0e98
@@ -6081,30 +6077,30 @@ printf_double2hex_nan_upper kind:data(any) addr:0x020c0eb8
 printf_double2hex_nan_lower kind:data(any) addr:0x020c0ebc
 __pformatter_empty_string_1 kind:data(any) addr:0x020c0ec0
 __pformatter_empty_string_2 kind:data(any) addr:0x020c0ec4
-random_next kind:data(any) addr:0x020c0ec8
-digit_values kind:data(any) addr:0x020c0ecc
-data_020c0f0c kind:data(any) addr:0x020c0f0c
-data_020c0f3c kind:data(any) addr:0x020c0f3c
-data_020c0f64 kind:data(any) addr:0x020c0f64
-data_020c0f7c kind:data(any) addr:0x020c0f7c
-data_020c0f8c kind:data(any) addr:0x020c0f8c
-data_020c0f94 kind:data(any) addr:0x020c0f94
-data_020c0f9c kind:data(any) addr:0x020c0f9c
-data_020c0fa4 kind:data(any) addr:0x020c0fa4
-data_020c0fac kind:data(any) addr:0x020c0fac
-data_020c0fb0 kind:data(any) addr:0x020c0fb0
-data_020c0fb4 kind:data(any) addr:0x020c0fb4
-data_020c0fb8 kind:data(any) addr:0x020c0fb8
-data_020c0fbc kind:data(any) addr:0x020c0fbc
-data_020c0fc0 kind:data(any) addr:0x020c0fc0
-data_020c0fc4 kind:data(any) addr:0x020c0fc4
-data_020c0fc8 kind:data(any) addr:0x020c0fc8
-data_020c0fcc kind:data(any) addr:0x020c0fcc
-data_020c0fd0 kind:data(any) addr:0x020c0fd0
-data_020c0fd4 kind:data(any) addr:0x020c0fd4
-data_020c0fd8 kind:data(any) addr:0x020c0fd8
-data_020c0fdc kind:data(any) addr:0x020c0fdc
-data_020c0fe0 kind:data(any) addr:0x020c0fe0
+random_next kind:data(any) addr:0x020c0ec8 local
+digit_values$475 kind:data(any) addr:0x020c0ecc local
+@755 kind:data(any) addr:0x020c0f0c local
+@756 kind:data(any) addr:0x020c0f3c local
+@757 kind:data(any) addr:0x020c0f64 local
+@758 kind:data(any) addr:0x020c0f7c local
+@759 kind:data(any) addr:0x020c0f8c local
+@760 kind:data(any) addr:0x020c0f94 local
+@761 kind:data(any) addr:0x020c0f9c local
+@762 kind:data(any) addr:0x020c0fa4 local
+@763 kind:data(any) addr:0x020c0fac local
+@764 kind:data(any) addr:0x020c0fb0 local
+@765 kind:data(any) addr:0x020c0fb4 local
+@766 kind:data(any) addr:0x020c0fb8 local
+@767 kind:data(any) addr:0x020c0fbc local
+@768 kind:data(any) addr:0x020c0fc0 local
+@769 kind:data(any) addr:0x020c0fc4 local
+@770 kind:data(any) addr:0x020c0fc8 local
+@771 kind:data(any) addr:0x020c0fcc local
+@772 kind:data(any) addr:0x020c0fd0 local
+@773 kind:data(any) addr:0x020c0fd4 local
+@774 kind:data(any) addr:0x020c0fd8 local
+@775 kind:data(any) addr:0x020c0fdc local
+@1125 kind:data(any) addr:0x020c0fe0 local
 _ZTISt9type_info kind:data(any) addr:0x020c1008
 _ZTIN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020c1010
 _ZTIN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020c101c
@@ -6116,7 +6112,8 @@ _ZTVN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020c1064
 _ZTSN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020c1074
 _ZTSN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020c1098
 _ZTSN10__cxxabiv121__vmi_class_type_infoE kind:data(any) addr:0x020c10c0
-data_020c10e8 kind:data(any) addr:0x020c10e8
+_ZSt8thandler kind:data(any) addr:0x020c10e8 local
+_ZSt8uhandler kind:data(any) addr:0x020c10ec local
 firstSRTransformedMtxIdx_ kind:data(any) addr:0x020c10f0 local
 currenVramTransferHandle_ kind:data(any) addr:0x020c10f4 local
 mtxI_ kind:data(any) addr:0x020c10f8 local
@@ -7549,14 +7546,16 @@ ctrdgi_task_work kind:bss addr:0x020d2da8 local
 ctrdgi_task_list kind:bss addr:0x020d2dac local
 ctrdg_task_stack kind:bss addr:0x020d2dd0
 __console_exit kind:bss addr:0x020d31d0
-__atexit_funcs kind:bss addr:0x020d31e0
+__stdio_exit kind:bss addr:0x020d31d4
+__atexit_curr_func kind:bss addr:0x020d31d8 local
+__aborting kind:bss addr:0x020d31dc
+__atexit_funcs kind:bss addr:0x020d31e0 local
 __cs_id kind:bss addr:0x020d32e0
 __cs_ref kind:bss addr:0x020d3304
 __cs kind:bss addr:0x020d3328
-data_020d33d0 kind:bss addr:0x020d33d0
-data_020d3400 kind:bss addr:0x020d3400
-data_020d3500 kind:bss addr:0x020d3500
-data_020d3600 kind:bss addr:0x020d3600
+stderr_buff kind:bss addr:0x020d3400 local
+stdout_buff kind:bss addr:0x020d3500 local
+stdin_buff kind:bss addr:0x020d3600 local
 errno kind:bss addr:0x020d3700
 signal_funcs kind:bss addr:0x020d3704
 __global_destructor_chain kind:bss addr:0x020d3720

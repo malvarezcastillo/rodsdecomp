@@ -1,0 +1,18 @@
+#ifndef _TYPEINFO
+#define _TYPEINFO
+
+namespace std {
+
+class type_info {
+public:
+    virtual ~type_info();
+    bool operator==(const type_info &other) const;
+    const char *name() const { return __name; }
+
+protected:
+    const char *__name;
+};
+
+} // namespace std
+
+#endif

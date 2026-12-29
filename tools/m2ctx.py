@@ -20,7 +20,7 @@ args = parser.parse_args()
 CXX_FLAGS = [
     '-nostdinc',
     '-Iinclude',
-    '-Ilibs/c/include',
+    '-Ilibs/msl/include',
     '-Ilibs/cpp/include',
     '-Ilibs/nds/include'
 ]

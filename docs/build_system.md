@@ -5,7 +5,7 @@
 1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. The ARM7 program is not decompiled in this project.
 2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects.
 3. **Compile.** `mwccarm` compiles every file in `src/` and `libs/`.
-4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
+4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and removes `.exceptix` from its `KEEP_SECTION` list, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object.
 5. **Build the ROM.** `ds-rom` packs the linked modules and the extracted files into `rods_usa.nds`.
 6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build.
 
@@ -30,7 +30,11 @@ Only the main module has a static initializer. The ITCM and DTCM are small, fast
 
 The game is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` and `DIR_MWCC_VERSIONS` set the flags and the compiler version of a directory, for libraries that were built differently.
 
+Files that end in `.s` are assembled with mwasmarm, which comes with the compiler. The software floating point and 64-bit division routines of Metrowerks need it, because they have entry points in the middle of functions, and the inline assembler of the compiler cannot define those.
+
 The linker removes unused functions and variables (`-dead`), as the original link did. Code that is present in the ROM must therefore be referenced from somewhere. If a module shrinks unexpectedly, look for a missing or wrong relocation.
+
+The ROM contains the exception runtime of Metrowerks, but its exception index (`.exceptix`) is empty. The game was therefore probably linked with C++ exceptions off, and `-Cpp_exceptions off` in `LD_FLAGS` gives the same result. `dsd` always asks the linker to keep that section, so `tools/lcf_symbols.py` removes it from the `KEEP_SECTION` list of the linker script.
 
 ## Nitro libraries
 

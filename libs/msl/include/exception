@@ -1,0 +1,21 @@
+#ifndef _EXCEPTION
+#define _EXCEPTION
+
+namespace std {
+
+class exception {
+public:
+    exception() {}
+    virtual ~exception() {}
+    virtual const char *what() const { return "exception"; }
+};
+
+typedef void (*terminate_handler)();
+typedef void (*unexpected_handler)();
+
+void terminate();
+void unexpected();
+
+} // namespace std
+
+#endif

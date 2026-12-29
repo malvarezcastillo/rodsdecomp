@@ -53,8 +53,8 @@ CC_FLAGS = " ".join([
     "-nolink",              # Do not link
     "-msgstyle gcc",        # Use GCC-like messages (some IDEs will make file names clickable)
 ])
-# Nitro libraries, as Nintendo built them
-NITRO_CC_FLAGS = " ".join([
+# Nitro libraries and Metrowerks standard library, as Nintendo built them
+SDK_CC_FLAGS = " ".join([
     "-O4,p",
     "-enum int",
     "-char signed",
@@ -78,8 +78,18 @@ NITRO_CC_FLAGS = " ".join([
     "-DSDK_CODE_ARM",
     "-DSDK_FINALROM",       # No debug output or assertions
     "-DNNS_FINALROM",
+    "-DNDEBUG",
     "-D_NITRO",
-    "-include nitro.h",
+])
+NITRO_CC_FLAGS = f"{SDK_CC_FLAGS} -include nitro.h"
+# In C99, string.h declares strcpy with restrict, and the compiler then doesn't expand strcpy(s, "")
+GAMESPY_CC_FLAGS = NITRO_CC_FLAGS.replace("-lang=c99", "-lang=c")
+MSL_CC_FLAGS = f"{SDK_CC_FLAGS} -include PREFIX_NITRO.h"
+MSL_RUNTIME_CC_FLAGS = f"{MSL_CC_FLAGS} -lang=c++ -Cpp_exceptions on -RTTI on -char unsigned"
+AS_FLAGS = " ".join([
+    "-proc arm5TE",         # Target architecture
+    "-gccinc",              # Search for include files in the directory of the source file
+    "-msgstyle gcc",
 ])
 # mwccarm 1.2 has neither -ipa nor C99
 CRYPTO_CC_FLAGS = NITRO_CC_FLAGS.replace("-ipa file ", "").replace("-lang=c99", "-lang=c")
@@ -90,13 +100,16 @@ DIR_CC_FLAGS = {
     "libs/NitroSystem": NITRO_CC_FLAGS,
     "libs/NitroWiFi": NITRO_CC_FLAGS,
     "libs/NitroDWC": NITRO_CC_FLAGS,
-    "libs/gamespy": NITRO_CC_FLAGS,
+    "libs/gamespy": GAMESPY_CC_FLAGS,
+    "libs/msl": MSL_CC_FLAGS,
+    "libs/msl/src/MSL_Runtime": MSL_RUNTIME_CC_FLAGS,
     "libs/libcrypto": CRYPTO_CC_FLAGS,
 }
 # Compiler version for source files under these directories, instead of MWCC_VERSION
 DIR_MWCC_VERSIONS = {
     "libs/NitroSDK": "2.0/sp1p2",
     "libs/NitroSystem": "2.0/sp1p6",
+    "libs/msl": "2.0/sp2p3",
     "libs/NitroWiFi": "2.0/sp1p2",
     "libs/gamespy": "2.0/sp2p3",
     "libs/libcrypto": "1.2/sp2p3",
@@ -107,6 +120,7 @@ LD_FLAGS = " ".join([
     "-dead",                # Strip unused code
     "-nostdlib",            # No C/C++ standard library
     "-interworking",        # Enable ARM/Thumb interworking
+    "-Cpp_exceptions off",  # Leave out the exception tables of libraries built with exceptions
     "-map closure,unused",  # Generate map file
     "-msgstyle gcc",        # Use GCC-like messages (some IDEs will make file names clickable)
 ])
@@ -173,7 +187,9 @@ DSD = str(args.dsd or os.path.join('.', str(root_path / f"dsd{EXE}")))
 OBJDIFF = os.path.join('.', str(root_path / f"objdiff-cli{EXE}"))
 SJISWRAP = os.path.join('.', "sjiswrap.exe")
 CC = os.path.join('.', str(mwcc_path / "mwccarm.exe"))
+DIR_CC = {dir: os.path.join('.', str(mwcc_root / version / "mwccarm.exe")) for dir, version in DIR_MWCC_VERSIONS.items()}
 LD = os.path.join('.', str(mwcc_path / "mwldarm.exe"))
+AS = os.path.join('.', str(mwcc_path / "mwasmarm.exe"))
 BLOWFISH_KEY = "blowfish_key.bin"
 PYTHON = sys.executable
 
@@ -229,7 +245,7 @@ class Project:
 
     def source_object_files(self) -> list[str]:
         files: list[str] = []
-        for source_file in self.source_files():
+        for source_file in [*self.source_files(), *get_asm_files([src_path, libs_path])]:
             src_obj_path = self.game_build / source_file
             files.append(str(src_obj_path.with_suffix(".o")))
         return files
@@ -258,7 +274,7 @@ class Project:
         return self.delinks_json['arm9_lcf_file']
 
     def arm9_link_lcf_file(self) -> Path:
-        '''Linker script with LCF_SYMBOLS added'''
+        '''Linker script with LCF_SYMBOLS added and without .exceptix in KEEP_SECTION'''
         return self.game_build / "arm9_link.lcf"
 
     def arm9_objects_file(self) -> str:
@@ -333,7 +349,7 @@ def main():
 
         # -MMD excludes all includes instead of just system includes for some reason, so use -MD instead.
         mwcc_cmd = f'{WINE} {SJISWRAP} "$cc" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
-        mwcc_implicit = [CC, SJISWRAP]
+        mwcc_implicit = [SJISWRAP]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
             mwcc_cmd += f" && {PYTHON} {transform_dep} $basefile.d $basefile.d"
@@ -348,6 +364,12 @@ def main():
         n.newline()
 
         n.rule(
+            name="mwasm",
+            command=f'{WINE} "{AS}" {AS_FLAGS} -c $in -o $out'
+        )
+        n.newline()
+
+        n.rule(
             name="lcf",
             command=f"{DSD} {DSD_BASE_FLAGS} lcf -c $config_path"
         )
@@ -356,7 +378,7 @@ def main():
         lcf_symbols = " ".join(f"{name}={value}" for name, value in LCF_SYMBOLS.items())
         n.rule(
             name="lcf_symbols",
-            command=f"{PYTHON} tools/lcf_symbols.py $in $out {lcf_symbols}"
+            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix $in $out {lcf_symbols}"
         )
         n.newline()
 
@@ -438,6 +460,7 @@ def main():
             add_delink_and_lcf_builds(n, project)
             add_disassemble_builds(n, project)
             add_mwcc_builds(n, project, mwcc_implicit)
+            add_mwasm_builds(n, project)
             add_mwld_and_rom_builds(n, project)
             add_check_builds(n, project)
             add_objdiff_builds(n, project)
@@ -477,10 +500,11 @@ def add_download_tool_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     if args.compiler is None:
-        downloads.extend([CC, LD])
+        compilers = sorted({CC, *DIR_CC.values()}) + [LD, AS]
+        downloads.extend(compilers)
         n.build(
             rule="download_tool",
-            outputs=[CC, LD],
+            outputs=compilers,
             variables={
                 "tool": "mwccarm",
                 "tag": "latest",
@@ -618,17 +642,17 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
     for source_file in get_c_cpp_files([src_path, libs_path]):
         src_obj_path = project.game_build / source_file
-        cc = CC
-        for version_dir, version in DIR_MWCC_VERSIONS.items():
-            if source_file.is_relative_to(root_path / version_dir):
-                cc = os.path.join('.', str(mwcc_root / version / "mwccarm.exe"))
         cc_flags = CC_FLAGS + (" -lang=c++" if is_cpp(source_file) else " -lang=c")
         for flags_dir, flags in DIR_CC_FLAGS.items():
             if source_file.is_relative_to(root_path / flags_dir):
                 cc_flags = flags
+        cc = CC
+        for cc_dir, dir_cc in DIR_CC.items():
+            if source_file.is_relative_to(root_path / cc_dir):
+                cc = dir_cc
         n.build(
             inputs=str(source_file),
-            implicit=mwcc_implicit,
+            implicit=[cc, *mwcc_implicit],
             rule="mwcc",
             outputs=str(src_obj_path.with_suffix(".o")),
             variables={
@@ -649,6 +673,25 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             outputs=ctx_file,
         )
         n.newline()
+
+
+def add_mwasm_builds(n: ninja_syntax.Writer, project: Project):
+    implicit = [AS]
+    if platform.system != "windows" and WINE == DEFAULT_WIBO_PATH:
+        implicit.append(WINE)
+    for source_file in get_asm_files([src_path, libs_path]):
+        n.build(
+            inputs=str(source_file),
+            implicit=[*implicit, *map(str, source_file.parent.glob("*.inc"))],
+            rule="mwasm",
+            outputs=str((project.game_build / source_file).with_suffix(".o")),
+        )
+        n.newline()
+
+
+def get_asm_files(dirs: list[Path]):
+    for dir in dirs:
+        yield from dir.rglob("*.s")
 
 
 def get_c_cpp_files(dirs: list[Path]):

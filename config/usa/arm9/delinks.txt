@@ -518,6 +518,272 @@ libs/NitroSDK/libraries/std/src/std_sprintf.c:
     complete
     .text       start:0x0201b090 end:0x0201c180
 
+libs/msl/src/MSL_C/abort_exit_arm.c:
+    complete
+    .text       start:0x0201c3b8 end:0x0201c550
+    .bss        start:0x020d31d0 end:0x020d32e0
+
+libs/msl/src/MSL_C/math_arm.c:
+    complete
+    .text       start:0x0201c550 end:0x0201c568
+
+libs/msl/src/MSL_C/alloc.c:
+    complete
+    .text       start:0x0201c568 end:0x0201c594
+
+libs/msl/src/MSL_C/ansi_files.c:
+    complete
+    .text       start:0x0201c594 end:0x0201c5fc
+    .data       start:0x020c0b78 end:0x020c0c5c
+    .bss        start:0x020d3400 end:0x020d3700
+
+libs/msl/src/MSL_C/arith.c:
+    complete
+    .text       start:0x0201c5fc end:0x0201c608
+
+libs/msl/src/MSL_C/buffer_io.c:
+    complete
+    .text       start:0x0201c608 end:0x0201c6c4
+
+libs/msl/src/MSL_C/file_io.c:
+    complete
+    .text       start:0x0201c6c4 end:0x0201c834
+
+libs/msl/src/MSL_C/mbstring.c:
+    complete
+    .text       start:0x0201c834 end:0x0201c914
+
+libs/msl/src/MSL_C/mem.c:
+    complete
+    .text       start:0x0201c914 end:0x0201ca00
+
+libs/msl/src/MSL_C/mem_funcs.c:
+    complete
+    .text       start:0x0201ca00 end:0x0201cab0
+
+libs/msl/src/MSL_C/printf.c:
+    .text       start:0x0201cab0 end:0x0201ec00
+    .data       start:0x020c0e88 end:0x020c0ec8
+
+libs/msl/src/MSL_C/qsort.c:
+    complete
+    .text       start:0x0201ec00 end:0x0201ed64
+
+libs/msl/src/MSL_C/rand.c:
+    complete
+    .text       start:0x0201ed64 end:0x0201eda8
+    .data       start:0x020c0ec8 end:0x020c0ecc
+
+libs/msl/src/MSL_C/scanf.c:
+    complete
+    .text       start:0x0201eda8 end:0x0201ee2c
+
+libs/msl/src/MSL_C/signal.c:
+    complete
+    .text       start:0x0201ee2c end:0x0201ef5c
+    .bss        start:0x020d3704 end:0x020d3720
+
+libs/msl/src/MSL_C/string.c:
+    complete
+    .text       start:0x0201ef5c end:0x0201f64c
+
+libs/msl/src/MSL_C/strtold.c:
+    complete
+    .text       start:0x0201f64c end:0x02020988
+    .rodata     start:0x020b31a0 end:0x020b31b0
+
+libs/msl/src/MSL_C/strtoul.c:
+    complete
+    .text       start:0x02020988 end:0x02020ee4
+
+libs/msl/src/MSL_C/wstring.c:
+    complete
+    .text       start:0x02020ee4 end:0x02020f00
+
+libs/msl/src/MSL_C/e_pow.c:
+    complete
+    .text       start:0x02020f00 end:0x02022088
+    .rodata     start:0x020b31b0 end:0x020b31e0
+
+libs/msl/src/MSL_C/s_copysign.c:
+    complete
+    .text       start:0x02022088 end:0x020220b0
+
+libs/msl/src/MSL_C/s_fabs.c:
+    complete
+    .text       start:0x020220b0 end:0x020220d0
+
+libs/msl/src/MSL_C/s_floor.c:
+    complete
+    .text       start:0x020220d0 end:0x02022290
+
+libs/msl/src/MSL_C/s_frexp.c:
+    complete
+    .text       start:0x02022290 end:0x0202234c
+
+libs/msl/src/MSL_C/s_ldexp.c:
+    complete
+    .text       start:0x0202234c end:0x02022598
+
+libs/msl/src/MSL_C/w_pow.c:
+    complete
+    .text       start:0x02022598 end:0x020225a4
+
+libs/msl/src/MSL_C/ansi_fp.c:
+    complete
+    .text       start:0x020225a4 end:0x020239c0
+    .data       start:0x020c0ecc end:0x020c1008
+
+libs/msl/src/MSL_C/math_api.c:
+    complete
+    .text       start:0x020239c0 end:0x02023ad8
+
+libs/msl/src/MSL_C/math_sun.c:
+    complete
+    .text       start:0x02023ad8 end:0x02023b04
+
+libs/msl/src/MSL_C/pool_alloc_NITRO.c:
+    complete
+    .text       start:0x02023b04 end:0x02023b34
+
+libs/msl/src/MSL_Extras/extras.c:
+    complete
+    .text       start:0x02023b34 end:0x02023bb4
+
+libs/msl/src/Mathlib/_d_add.s:
+    complete
+    .text       start:0x02023bb4 end:0x02023ecc
+
+libs/msl/src/Mathlib/_d_dtof.s:
+    complete
+    .text       start:0x02023ecc end:0x02023fd0
+
+libs/msl/src/Mathlib/_d_dtoi.s:
+    complete
+    .text       start:0x02023fd0 end:0x0202401c
+
+libs/msl/src/Mathlib/_d_dtoull.s:
+    complete
+    .text       start:0x0202401c end:0x020240a8
+
+libs/msl/src/Mathlib/_d_itod.s:
+    complete
+    .text       start:0x020240a8 end:0x02024124
+
+libs/msl/src/Mathlib/_d_mul.s:
+    complete
+    .text       start:0x02024124 end:0x02024488
+
+libs/msl/src/Mathlib/_d_sqrt.s:
+    complete
+    .text       start:0x02024488 end:0x02024624
+
+libs/msl/src/Mathlib/_d_sub.s:
+    complete
+    .text       start:0x02024624 end:0x020249f0
+
+libs/msl/src/Mathlib/_f_add.s:
+    complete
+    .text       start:0x020249f0 end:0x02024c14
+
+libs/msl/src/Mathlib/_f_cmp.s:
+    complete
+    .text       start:0x02024c14 end:0x02025080
+
+libs/msl/src/Mathlib/_f_div.s:
+    complete
+    .text       start:0x02025080 end:0x02025444
+
+libs/msl/src/Mathlib/_f_ftod.s:
+    complete
+    .text       start:0x02025444 end:0x020254c8
+
+libs/msl/src/Mathlib/_f_ftoi.s:
+    complete
+    .text       start:0x020254c8 end:0x020254fc
+
+libs/msl/src/Mathlib/_f_ftou.s:
+    complete
+    .text       start:0x020254fc end:0x0202553c
+
+libs/msl/src/Mathlib/_f_itof.s:
+    complete
+    .text       start:0x0202553c end:0x020255cc
+
+libs/msl/src/Mathlib/_f_mul.s:
+    complete
+    .text       start:0x020255cc end:0x020257ac
+
+libs/msl/src/Mathlib/_f_sub.s:
+    complete
+    .text       start:0x020257ac end:0x02025a30
+
+libs/msl/src/Mathlib/_ll_div.s:
+    complete
+    .text       start:0x02025a30 end:0x02025c38
+
+libs/msl/src/Mathlib/_ll_mul.s:
+    complete
+    .text       start:0x02025c38 end:0x02025c58
+
+libs/msl/src/Mathlib/_s32_div_f.s:
+    complete
+    .text       start:0x02025c58 end:0x02025e64
+
+libs/msl/src/Mathlib/_u32_div_f.s:
+    complete
+    .text       start:0x02025e64 end:0x02026048
+
+libs/msl/src/Mathlib/_d_div.s:
+    complete
+    .text       start:0x02026048 end:0x020265a4
+
+libs/msl/src/Mathlib/ieee_status.s:
+    complete
+    .text       start:0x020265a4 end:0x020265a8
+
+libs/msl/src/MSL_Runtime/semihosted_console_io.cpp:
+    complete
+    .text       start:0x020265a8 end:0x0202666c
+
+libs/msl/src/MSL_Runtime/setjmp.s:
+    complete
+    .text       start:0x0202666c end:0x02026688
+
+libs/msl/src/MSL_Runtime/compressednumbers.cpp:
+    complete
+    .text       start:0x02026688 end:0x020267a0
+
+libs/msl/src/MSL_Runtime/exceptionhandler.cpp:
+    .text       start:0x020267a0 end:0x02027ae4
+
+libs/msl/src/MSL_Runtime/staticinitializer.cpp:
+    complete
+    .text       start:0x02027ae4 end:0x02027b54
+    .bss        start:0x020d3720 end:0x020d3724
+
+libs/msl/src/MSL_Runtime/cxxabi_vec.cpp:
+    complete
+    .text       start:0x02027b54 end:0x02027e3c
+
+libs/msl/src/MSL_Runtime/cxxabi_rtti.cpp:
+    complete
+    .text       start:0x02027e3c end:0x02027f14
+    .data       start:0x020c1008 end:0x020c10e8
+
+libs/msl/src/MSL_Runtime/cxxabi_dynamic_cast.cpp:
+    complete
+    .text       start:0x02027f14 end:0x02028214
+
+libs/msl/src/MSL_Runtime/mwexception.cpp:
+    complete
+    .text       start:0x02028214 end:0x020285dc
+    .data       start:0x020c10e8 end:0x020c10f0
+
+libs/msl/src/MSL_Runtime/__nitro_eabi_init.cpp:
+    complete
+    .text       start:0x020285dc end:0x020285e8
+
 libs/NitroSystem/libraries/fnd/src/list_nnsfnd.c:
     complete
     .text       start:0x0202860c end:0x020287e4
@@ -889,6 +1155,10 @@ libs/NitroSDK/libraries/fx/src/fx_sincos.c:
     complete
     .rodata     start:0x020ae27c end:0x020b227c
 
+libs/msl/src/MSL_C/ctype.c:
+    complete
+    .rodata     start:0x020b2fa0 end:0x020b31a0
+
 libs/NitroSystem/libraries/g2d/src/g2d_OAM.c:
     complete
     .rodata     start:0x020b31e0 end:0x020b3210
@@ -897,6 +1167,22 @@ libs/lua/src/lopcodes.c:
     complete
     .rodata     start:0x020b7b5c end:0x020b7b84
 
+libs/msl/src/MSL_C/float.c:
+    complete
+    .data       start:0x020c0c5c end:0x020c0c6c
+
+libs/msl/src/MSL_C/locale.c:
+    complete
+    .data       start:0x020c0c6c end:0x020c0e88
+
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
+
+libs/msl/src/MSL_C/critical_regions_NITRO.c:
+    complete
+    .bss        start:0x020d32e0 end:0x020d3400
+
+libs/msl/src/MSL_C/errno.c:
+    complete
+    .bss        start:0x020d3700 end:0x020d3704
