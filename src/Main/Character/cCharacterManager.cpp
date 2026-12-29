@@ -2420,7 +2420,7 @@ void cCharacterManager::func_02054e58(u8 slot) {
     Inventory::GetInstance()->CopyEquipmentSet(id, 0);
 }
 
-void cCharacterManager::func_02055070(u8 slot) {
+void cCharacterManager::func_02055070(u16 slot) {
     GameData *game = GetGameData();
     cUnit leader   = *game->GetUnit(0);
     game->GetUnit(slot + 16)->SetAbilities(leader.mAbilities, leader.mAbilityCount);
