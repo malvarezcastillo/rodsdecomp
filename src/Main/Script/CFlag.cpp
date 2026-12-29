@@ -34,7 +34,7 @@ void CFlag::SetRange(s32 start, s32 count, bool value) {
     bits = count & 31;
     if (bits) {
         count &= ~31;
-        start += count;
-        SetPartial(start, bits, value);
+        s32 tailStart = start + count;
+        SetPartial(tailStart, bits, value);
     }
 }
