@@ -167,6 +167,66 @@ struct GameData {
     void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
     void SetDungeonSyncPhase(u8 phase);
+    s8 GetFloor() const {
+        return mFloor;
+    }
+    void SetFloor(s8 floor) {
+        mFloor = floor;
+    }
+    s8 GetDungeonType() const {
+        return mDungeonType;
+    }
+    void SetDungeonType(s8 type) {
+        mDungeonType = type;
+    }
+    s8 GetDungeonNo() const {
+        return mDungeonNo;
+    }
+    void SetDungeonNo(s8 number) {
+        mDungeonNo = number;
+    }
+    s8 GetGimmick() const {
+        return mGimmick;
+    }
+    void SetGimmick(s8 gimmick) {
+        mGimmick = gimmick;
+    }
+    s8 GetStart() const {
+        return mStart;
+    }
+    void SetStart(s8 start) {
+        mStart = start;
+    }
+    s8 GetGoal() const {
+        return mGoal;
+    }
+    void SetGoal(s8 goal) {
+        mGoal = goal;
+    }
+    s8 GetArea(s32 index) const {
+        return mAreas[index];
+    }
+    void SetArea(s32 index, s8 area) {
+        mAreas[index] = area;
+    }
+    u8 GetRoutes(s32 index) const {
+        return mRoutes[index];
+    }
+    void SetRoutes(s32 index, u8 routes) {
+        mRoutes[index] = routes;
+    }
+    s16 GetEnemy(s32 area, s32 index) const {
+        return mEnemies[area][index];
+    }
+    void SetEnemy(s32 area, s32 index, s16 enemy) {
+        mEnemies[area][index] = enemy;
+    }
+    u32 GetGimmickData(s32 index) const {
+        return mGimmickData[index];
+    }
+    void SetGimmickData(s32 index, u32 data) {
+        mGimmickData[index] = data;
+    }
     void InitWifiUser();
     DWCUserData *GetWifiUser();
     void SetWifiSavePending(bool pending);

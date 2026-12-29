@@ -1739,32 +1739,6 @@ static inline void NextPhase(FieldController *field, u8 phase) {
 }
 
 // The client acknowledges a layout or enemy block only after two consecutive packets agree.
-static inline void CheckDungeonField(s8 value, s8 GameData::*member, bool &same) {
-    GameData *game = GetGameData();
-    if (value != game->*member) {
-        game->*member = value;
-        same          = false;
-    }
-}
-
-template <class T, int Size>
-static inline void CheckDungeonEntry(T value, T (GameData::*member)[Size], s32 index, bool &same) {
-    GameData *game = GetGameData();
-    if (value != (game->*member)[index]) {
-        (game->*member)[index] = value;
-        same                   = false;
-    }
-}
-
-static inline void CheckEnemy(const s16 &enemy, s32 area, s32 index, bool &same) {
-    GameData *game = GetGameData();
-    if (enemy != game->mEnemies[area][index]) {
-        game->mEnemies[area][index] = enemy;
-        same                        = false;
-    }
-}
-
-// Not matching yet: the original loads the GameData pointer before it stores a received gimmick value, the compiler after.
 void FieldController::SyncDungeonLayout() {
     s8 areas[9];
     u8 routes[9];
@@ -1785,20 +1759,20 @@ void FieldController::SyncDungeonLayout() {
         packet = GetNetwork()->FindPacket(0, 8, NULL);
         if (packet) {
             GetNetwork()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
-            GetGameData()->mFloor       = floor;
-            GetGameData()->mDungeonType = type;
-            GetGameData()->mDungeonNo   = number;
-            GetGameData()->mGimmick     = gimmick;
-            GetGameData()->mStart       = start;
-            GetGameData()->mGoal        = goal;
+            GetGameData()->SetFloor(floor);
+            GetGameData()->SetDungeonType(type);
+            GetGameData()->SetDungeonNo(number);
+            GetGameData()->SetGimmick(gimmick);
+            GetGameData()->SetStart(start);
+            GetGameData()->SetGoal(goal);
             for (u32 i = 0; i < 9; ++i) {
-                areas[i]                        = GetNetwork()->func_020a2854(packet, i);
-                GetGameData()->mAreas[(s32) i]  = areas[i];
-                routes[i]                       = GetNetwork()->func_020a28a8(packet, i);
-                GetGameData()->mRoutes[(s32) i] = routes[i];
+                areas[i] = GetNetwork()->func_020a2854(packet, i);
+                GetGameData()->SetArea(i, areas[i]);
+                routes[i] = GetNetwork()->func_020a28a8(packet, i);
+                GetGameData()->SetRoutes(i, routes[i]);
                 if (i < 4) {
-                    values[i]                            = GetNetwork()->func_020a2900(packet, i);
-                    GetGameData()->mGimmickData[(s32) i] = values[i];
+                    values[i] = GetNetwork()->func_020a2900(packet, i);
+                    GetGameData()->SetGimmickData(i, values[i]);
                 }
             }
             mReadyBitmap = 1;
@@ -1808,20 +1782,47 @@ void FieldController::SyncDungeonLayout() {
         if (packet) {
             bool same = true;
             GetNetwork()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
-            CheckDungeonField(floor, &GameData::mFloor, same);
-            CheckDungeonField(type, &GameData::mDungeonType, same);
-            CheckDungeonField(number, &GameData::mDungeonNo, same);
-            CheckDungeonField(gimmick, &GameData::mGimmick, same);
-            CheckDungeonField(start, &GameData::mStart, same);
-            CheckDungeonField(goal, &GameData::mGoal, same);
+            if (floor != GetGameData()->GetFloor()) {
+                GetGameData()->SetFloor(floor);
+                same = false;
+            }
+            if (type != GetGameData()->GetDungeonType()) {
+                GetGameData()->SetDungeonType(type);
+                same = false;
+            }
+            if (number != GetGameData()->GetDungeonNo()) {
+                GetGameData()->SetDungeonNo(number);
+                same = false;
+            }
+            if (gimmick != GetGameData()->GetGimmick()) {
+                GetGameData()->SetGimmick(gimmick);
+                same = false;
+            }
+            if (start != GetGameData()->GetStart()) {
+                GetGameData()->SetStart(start);
+                same = false;
+            }
+            if (goal != GetGameData()->GetGoal()) {
+                GetGameData()->SetGoal(goal);
+                same = false;
+            }
             for (u32 i = 0; i < 9; ++i) {
                 areas[i] = GetNetwork()->func_020a2854(packet, i);
-                CheckDungeonEntry(areas[i], &GameData::mAreas, i, same);
+                if (areas[i] != GetGameData()->GetArea(i)) {
+                    GetGameData()->SetArea(i, areas[i]);
+                    same = false;
+                }
                 routes[i] = GetNetwork()->func_020a28a8(packet, i);
-                CheckDungeonEntry(routes[i], &GameData::mRoutes, i, same);
+                if (routes[i] != GetGameData()->GetRoutes(i)) {
+                    GetGameData()->SetRoutes(i, routes[i]);
+                    same = false;
+                }
                 if (i < 4) {
                     values[i] = GetNetwork()->func_020a2900(packet, i);
-                    CheckDungeonEntry(values[i], &GameData::mGimmickData, i, same);
+                    if (values[i] != GetGameData()->GetGimmickData(i)) {
+                        GetGameData()->SetGimmickData(i, values[i]);
+                        same = false;
+                    }
                 }
             }
             if (same) {
@@ -1833,17 +1834,17 @@ void FieldController::SyncDungeonLayout() {
     }
 
     GameData *game = GetGameData();
-    floor          = game->mFloor;
-    type           = game->mDungeonType;
-    number         = game->mDungeonNo;
-    gimmick        = game->mGimmick;
-    start          = game->mStart;
-    goal           = game->mGoal;
+    floor          = game->GetFloor();
+    type           = game->GetDungeonType();
+    number         = game->GetDungeonNo();
+    gimmick        = game->GetGimmick();
+    start          = game->GetStart();
+    goal           = game->GetGoal();
     for (u32 i = 0; i < 9; ++i) {
-        areas[i]  = game->mAreas[(s32) i];
-        routes[i] = game->mRoutes[(s32) i];
+        areas[i]  = game->GetArea(i);
+        routes[i] = game->GetRoutes(i);
         if (i < 4) {
-            values[i] = game->mGimmickData[(s32) i];
+            values[i] = game->GetGimmickData(i);
         }
     }
     u16 id           = Multiplayer::GetLocalPlayerId();
@@ -1854,8 +1855,14 @@ void FieldController::SyncDungeonLayout() {
     }
 }
 
-// Not matching yet, in both functions that use it: the original loads the GameData pointer before it stores a received
-// enemy, the compiler after. The registers of the two counters in the last loop are swapped.
+template <u32 First, u32 Count> static inline void LoadEnemies(s16 (*enemies)[5]) {
+    for (u32 i = 0; i < Count; ++i) {
+        for (u32 j = 0; j < 5; ++j) {
+            enemies[i][j] = GetGameData()->GetEnemy(i + First, j);
+        }
+    }
+}
+
 template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *field) {
     s16 enemies[Count][5];
     u32 message = First == 0 ? 9 : 10;
@@ -1880,7 +1887,7 @@ template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *
                     } else {
                         enemies[i][j] = GetNetwork()->func_020a2afc(packet, i, j);
                     }
-                    GetGameData()->mEnemies[(s32) (i + First)][(s32) j] = enemies[i][j];
+                    GetGameData()->SetEnemy(i + First, j, enemies[i][j]);
                 }
             }
             field->mReadyBitmap = 1;
@@ -1896,7 +1903,10 @@ template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *
                     } else {
                         enemies[i][j] = GetNetwork()->func_020a2afc(packet, i, j);
                     }
-                    CheckEnemy(enemies[i][j], i + First, j, same);
+                    if (enemies[i][j] != GetGameData()->GetEnemy(i + First, j)) {
+                        GetGameData()->SetEnemy(i + First, j, enemies[i][j]);
+                        same = false;
+                    }
                 }
             }
             if (same) {
@@ -1906,12 +1916,7 @@ template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *
     } else {
         ReceiveCountdown(field);
     }
-    GameData *game = GetGameData();
-    for (u32 i = 0; i < Count; ++i) {
-        for (u32 j = 0; j < 5; ++j) {
-            enemies[i][j] = game->mEnemies[(s32) (i + First)][(s32) j];
-        }
-    }
+    LoadEnemies<First, Count>(enemies);
     u16 id           = Multiplayer::GetLocalPlayerId();
     Network *network = Network::GetInstance();
     if (First == 0) {
