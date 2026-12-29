@@ -1056,6 +1056,21 @@ src/Main/Graphics/cTexVrm.cpp:
     .data       start:0x020c1418 end:0x020c1568
     .bss        start:0x020db8e0 end:0x020db8f0
 
+src/Main/Scene/cBaseScene.cpp:
+    complete
+    .text       start:0x0203dc3c end:0x0203e054
+    .data       start:0x020c160c end:0x020c16b8
+    .bss        start:0x020db8f0 end:0x020db8f4
+
+src/Main/Scene/cNitroBase.cpp:
+    complete
+    .text       start:0x0203e054 end:0x0203e0f0
+    .data       start:0x020c16b8 end:0x020c16f8
+
+src/Main/Graphics/Vram.cpp:
+    complete
+    .text       start:0x0203e5d8 end:0x0203e614
+
 src/Main/System/cMBFadeTask.cpp:
     complete
     .text       start:0x0203e7ec end:0x0203e90c
@@ -1314,10 +1329,6 @@ libs/msl/src/MSL_C/locale.c:
 libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
-
-src/Main/Scene/cBaseSceneRTTI.cpp:
-    complete
-    .data       start:0x020c160c end:0x020c1658
 
 src/Main/Scene/cBase3DSceneRTTI.cpp:
     complete

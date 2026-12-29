@@ -191,3 +191,5 @@ public:
     void FreePalette(cNtrPltRamBlk *block);
     void Clear();
 };
+
+void DisableVramBanks();
