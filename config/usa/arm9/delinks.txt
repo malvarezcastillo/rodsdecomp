@@ -1056,6 +1056,10 @@ src/Main/Graphics/cTexVrm.cpp:
     .data       start:0x020c1418 end:0x020c1568
     .bss        start:0x020db8e0 end:0x020db8f0
 
+src/Main/Text/cMessage.cpp:
+    .text       start:0x0203cfc8 end:0x0203d6a4
+    .data       start:0x020c15a8 end:0x020c15d0
+
 src/Main/Graphics/cVecFx32.cpp:
     complete
     .text       start:0x0203d6a4 end:0x0203dc3c
