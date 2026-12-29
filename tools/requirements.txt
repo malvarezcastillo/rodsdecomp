@@ -1,7 +1,4 @@
-capstone
 ndspy
 pre-commit
-pyelftools
 pyperclip
-pyyaml
 requests

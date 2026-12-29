@@ -47,21 +47,17 @@ NitroSystem is linked too, but has no version tag.
 
 ## Compiler
 
-**The game was compiled with mwccarm 2.0/sp2p2 (build 137).** The evidence is source code that only matches with some versions:
+**The game was compiled with mwccarm 2.0/sp2p2 (build 137).** It is the only version that reproduces all the functions whose source matches:
 
-| Code | Builds up to 136 | 137 | 138 and 139 | dsi/* |
+| Code | Functions | Match with sp1p7 and sp2 | Match with sp2p2 | Match with sp2p3 and sp2p4 |
 | --- | --- | --- | --- | --- |
-| 32 game functions | 27 | 28 | 28 | 14–15 |
-| Lua (`luaV_execute`) | Differs | Matches | Matches | Differs |
-| dlmalloc (`dlmalloc`) | Matches | Matches | Differs | Differs |
+| Game | 5,259 | 5,162 | 5,226 | 5,213 |
+| Lua | 338 | 337 | 338 | 338 |
+| dlmalloc | 22 | 22 | 22 | 20 |
 
-The lower limit rests on two functions: `luaV_execute` and the game's `Renderer::SetFieldOfView`. The upper limit rests on one, `dlmalloc`, and assumes that the allocator was compiled with the same version as the game. The four remaining game functions don't match with any version, so their source is still wrong somewhere.
+No function matches with another version but not with sp2p2. The source of the game was written with sp2p2, so some of its differences may only reflect that. Lua and dlmalloc don't have this problem, because their source is the original. `luaV_execute` rules out the versions before sp2p2. `dlmalloc` and `init_mparams` rule out those after it, if the allocator was compiled with the same version as the game. The first version for the DSi, `dsi/1.1`, rejects 17 of the source files.
 
-To repeat the comparison:
-
-```shell
-.venv/bin/python tools/compiler_check/compiler_check.py matrix tools/compiler_check/src/*.c* -a "-i $PWD/libs/msl/include"
-```
+To repeat the comparison, change `MWCC_VERSION` in `tools/configure.py`, run `ninja report` and compare the number of matching functions.
 
 The flags are in `tools/configure.py`:
 

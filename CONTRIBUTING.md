@@ -25,7 +25,6 @@
     - `NitroDWC/`, `NitroSDK/`, `NitroSystem/`, `NitroWiFi/`: Nintendo's libraries, in their original layout
 - `src/`: Source files for the game
 - `tools/`: Tools for this project
-    - `compiler_check/`: Evidence for the compiler version
     - `mwccarm/`: Compiler toolchain
     - `configure.py`: Generates `build.ninja`
     - `mangle.py`: Shows mangled symbol names in a given C/C++ file
