@@ -468,7 +468,7 @@ void CAdvScript::Update() {
             return;
         case WAIT_MAP_MOTION: {
             cMap *map = cMap::GetInstance();
-            if (!map->GetMotion(mWaitId)->mActive) {
+            if (!map->GetMotion(mWaitId)->mPlaying) {
                 resume = true;
             }
             break;

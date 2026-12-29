@@ -44,7 +44,7 @@ const VecFx32 *cApfBin::GetVertex(u32 index) const {
     return NULL;
 }
 
-const cApfBin::Block *cApfBin::GetBlock(u32 index) const {
+const cApfBin::Block *cApfBin::GetBlock(u16 index) const {
     const Header *header = this->GetHeader();
     if (!header) {
         return NULL;
@@ -52,7 +52,7 @@ const cApfBin::Block *cApfBin::GetBlock(u32 index) const {
     return (const Block *) ((const u8 *) header + mBlockOffsets[index]);
 }
 
-void cApfBin::GetBlockData(BlockData *out, u32 index) const {
+void cApfBin::GetBlockData(BlockData *out, u16 index) const {
     const Block *block = this->GetBlock(index);
     out->mWalls        = (const Wall *) (block + 1);
     out->mFloors       = (const Floor *) (out->mWalls + block->mWallCount);

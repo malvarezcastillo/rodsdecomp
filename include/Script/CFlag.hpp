@@ -18,7 +18,9 @@ public:
     virtual void Toggle(s32 bit) {
         mWords[bit / 32] ^= 1u << (bit % 32);
     }
-    virtual inline bool Test(s32 bit);
+    virtual bool Test(s32 bit) {
+        return (mWords[bit / 32] & (1u << (bit % 32))) != 0;
+    }
     virtual s32 GetBitCount() {
         return mBitCount;
     }

@@ -1265,6 +1265,12 @@ libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540
 
+src/Main/Map/cMap.cpp:
+    complete
+    .text       start:0x02049cb0 end:0x0204b6bc
+    .data       start:0x020c23f0 end:0x020c2798
+    .bss        start:0x020ddb04 end:0x020ddb08
+
 src/Main/Graphics/VectorInterpolation.cpp:
     complete
     .text       start:0x0204b6bc end:0x0204b7dc

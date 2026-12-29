@@ -2274,8 +2274,8 @@ _ZN7cApfBin7SetDataEPKv kind:function(arm,size=0x5c) addr:0x020469d0
 _ZNK7cApfBin8IsLoadedEv kind:function(arm,size=0x14) addr:0x02046a2c
 _ZNK7cApfBin9GetHeaderEv kind:function(arm,size=0x8) addr:0x02046a40
 _ZNK7cApfBin9GetVertexEj kind:function(arm,size=0x3c) addr:0x02046a48
-_ZNK7cApfBin8GetBlockEj kind:function(arm,size=0x2c) addr:0x02046a84
-_ZNK7cApfBin12GetBlockDataEPNS_9BlockDataEj kind:function(arm,size=0x3c) addr:0x02046ab0
+_ZNK7cApfBin8GetBlockEt kind:function(arm,size=0x2c) addr:0x02046a84
+_ZNK7cApfBin12GetBlockDataEPNS_9BlockDataEt kind:function(arm,size=0x3c) addr:0x02046ab0
 _ZNK7cApfBin8GetPlaneEPNS_9PlaneDataEj kind:function(arm,size=0x30) addr:0x02046aec
 _ZNK7cApfBin15ResolveMovementEP7VecFx32RK8CylinderRKS0_ kind:function(arm,size=0xb0c) addr:0x02046b1c
 _ZNK7cApfBin14IntersectWallsEPNS_7WallHitERK7VecFx32S4_ kind:function(arm,size=0x534) addr:0x02047628
@@ -2296,20 +2296,20 @@ _Z17PointInTriangleXZiiRK7VecFx32S1_S1_ kind:function(arm,size=0x44) addr:0x0204
 _Z17PointInTriangleXZRK7VecFx32S1_S1_S1_ kind:function(arm,size=0x28) addr:0x020497d4
 _ZNK8Cylinder10IntersectsERKS_ kind:function(arm,size=0xac) addr:0x020497fc
 _ZNK8Cylinder4DrawEtb kind:function(arm,size=0x408) addr:0x020498a8
-func_02049cb0 kind:function(thumb,size=0x250) addr:0x02049cb0
-func_02049f00 kind:function(thumb,size=0xc) addr:0x02049f00
-func_02049f0c kind:function(thumb,size=0x18) addr:0x02049f0c
-func_02049f24 kind:function(thumb,size=0x24) addr:0x02049f24
-func_02049f48 kind:function(thumb,size=0x72) addr:0x02049f48
-func_02049fbc kind:function(thumb,size=0x1e) addr:0x02049fbc
-func_02049fdc kind:function(thumb,size=0x1e) addr:0x02049fdc
-func_02049ffc kind:function(thumb,size=0x2c) addr:0x02049ffc
-func_0204a028 kind:function(thumb,size=0x82) addr:0x0204a028
-func_0204a0ac kind:function(thumb,size=0x90) addr:0x0204a0ac
-func_0204a13c kind:function(thumb,size=0x98) addr:0x0204a13c
-func_0204a1d4 kind:function(thumb,size=0x1f4) addr:0x0204a1d4
-func_0204a3c8 kind:function(thumb,size=0x20) addr:0x0204a3c8
-func_0204a3e8 kind:function(thumb,size=0xa4) addr:0x0204a3e8
+_Z7DrawApfP11DisplayListPK7cApfBinRK7VecFx32t kind:function(thumb,size=0x250) addr:0x02049cb0 local
+_ZN4cMap6MatrixC1Ev kind:function(thumb,size=0xc) addr:0x02049f00
+_ZN4cMap6Matrix8IdentityEv kind:function(thumb,size=0x18) addr:0x02049f0c
+_ZN4cMap5ModelC1Ev kind:function(thumb,size=0x24) addr:0x02049f24
+_ZN4cMap5Model14UpdateDistanceEv kind:function(thumb,size=0x72) addr:0x02049f48
+_ZN4cMap3Apf4DrawEP11DisplayList kind:function(thumb,size=0x1e) addr:0x02049fbc
+_ZN4cMap13BattleAreaApf4DrawEP11DisplayList kind:function(thumb,size=0x1e) addr:0x02049fdc
+_ZN4cMap9ObjectApfC1Ev kind:function(thumb,size=0x2c) addr:0x02049ffc
+_ZNK4cMap9ObjectApf9GetGroundEPN7cApfBin6GroundERK7VecFx32 kind:function(thumb,size=0x82) addr:0x0204a028
+_ZNK4cMap9ObjectApf9GetGroundEPN7cApfBin6GroundERK8Cylinder kind:function(thumb,size=0x90) addr:0x0204a0ac
+_ZNK4cMap9ObjectApf15ResolveMovementEP7VecFx32RK8CylinderRKS1_ kind:function(thumb,size=0x98) addr:0x0204a13c
+_ZNK4cMap9ObjectApf14IntersectWallsEPN7cApfBin7WallHitERK7VecFx32S6_ kind:function(thumb,size=0x1f4) addr:0x0204a1d4
+_ZN4cMap9ObjectApf4DrawEP11DisplayList kind:function(thumb,size=0x20) addr:0x0204a3c8
+_ZN4cMapC1Ev kind:function(thumb,size=0xa4) addr:0x0204a3e8
 _ZN4cMap3ApfD1Ev kind:function(thumb,size=0x14) addr:0x0204a48c
 _ZN4cMap13BattleAreaApfD1Ev kind:function(thumb,size=0x14) addr:0x0204a4a0
 _ZN4cMap9ObjectApfD1Ev kind:function(thumb,size=0x14) addr:0x0204a4b4
@@ -2317,22 +2317,22 @@ _ZN4cMapD1Ev kind:function(thumb,size=0x7c) addr:0x0204a4c8
 _ZN4cMapD0Ev kind:function(thumb,size=0x80) addr:0x0204a544
 _ZN4cMap5ModelD1Ev kind:function(thumb,size=0xc) addr:0x0204a5c4
 _ZN4cMap11GetInstanceEv kind:function(thumb,size=0x30) addr:0x0204a5d0
-func_0204a600 kind:function(thumb,size=0x284) addr:0x0204a600
+_ZN4cMap4LoadEihb kind:function(thumb,size=0x284) addr:0x0204a600
 _ZN5CFlag4TestEi kind:function(arm,size=0x30) addr:0x0204a884
-func_0204a8b4 kind:function(thumb,size=0x158) addr:0x0204a8b4
-_ZN4cMap13func_0204aa0cEb kind:function(thumb,size=0xfc) addr:0x0204aa0c
+_ZNK4cMap13IsModelHiddenEiht kind:function(thumb,size=0x158) addr:0x0204a8b4
+_ZN4cMap6UnloadEb kind:function(thumb,size=0xfc) addr:0x0204aa0c
 _ZN4cMap9GetMotionEh kind:function(thumb,size=0xc) addr:0x0204ab08
 _ZNK4cMap9GetGroundEPN7cApfBin6GroundERK7VecFx32 kind:function(thumb,size=0x98) addr:0x0204ab14
 _ZNK4cMap9GetGroundEPN7cApfBin6GroundERK8Cylinder kind:function(thumb,size=0x98) addr:0x0204abac
 _ZNK4cMap15ResolveMovementEP7VecFx32RK8CylinderRKS0_ kind:function(thumb,size=0x92) addr:0x0204ac44
 _ZNK4cMap14IntersectWallsEPN7cApfBin7WallHitERK7VecFx32S5_ kind:function(thumb,size=0x12a) addr:0x0204acd8
-func_0204ae04 kind:function(thumb,size=0xc) addr:0x0204ae04
-func_0204ae10 kind:function(thumb,size=0xc) addr:0x0204ae10
-func_0204ae1c kind:function(thumb,size=0xc) addr:0x0204ae1c
-func_0204ae28 kind:function(thumb,size=0xc) addr:0x0204ae28
-func_0204ae34 kind:function(thumb,size=0x3c) addr:0x0204ae34
-func_0204ae70 kind:function(thumb,size=0x68) addr:0x0204ae70
-func_0204aed8 kind:function(thumb,size=0x64) addr:0x0204aed8
+_ZN4cMap11GetPositionEv kind:function(thumb,size=0xc) addr:0x0204ae04
+_ZNK4cMap11GetPositionEv kind:function(thumb,size=0xc) addr:0x0204ae10
+_ZN4cMap8GetScaleEv kind:function(thumb,size=0xc) addr:0x0204ae1c
+_ZN4cMap8vfunc_24Ev kind:function(thumb,size=0xc) addr:0x0204ae28
+_ZN4cMap6UpdateEi kind:function(thumb,size=0x3c) addr:0x0204ae34
+_ZN4cMap8vfunc_30Ev kind:function(thumb,size=0x68) addr:0x0204ae70
+_ZN4cMap13DrawCollisionEv kind:function(thumb,size=0x64) addr:0x0204aed8
 _ZN4cMap11StartMotionEt kind:function(thumb,size=0x10) addr:0x0204af3c
 _ZN4cMap10StopMotionEt kind:function(thumb,size=0x10) addr:0x0204af4c
 _ZN4cMap9ShowModelEtb kind:function(thumb,size=0x12) addr:0x0204af5c
@@ -2341,15 +2341,15 @@ _ZN4cMap5ModelD0Ev kind:function(thumb,size=0x12) addr:0x0204b558
 _ZN4cMap3ApfD0Ev kind:function(thumb,size=0x1a) addr:0x0204b56c
 _ZN4cMap13BattleAreaApfD0Ev kind:function(thumb,size=0x1a) addr:0x0204b588
 _ZN4cMap9ObjectApfD0Ev kind:function(thumb,size=0x1a) addr:0x0204b5a4
-func_0204b5c0 kind:function(thumb,size=0x1c) addr:0x0204b5c0
-func_0204b5dc kind:function(thumb,size=0x1c) addr:0x0204b5dc
-func_0204b5f8 kind:function(thumb,size=0x1c) addr:0x0204b5f8
-func_0204b614 kind:function(thumb,size=0x1c) addr:0x0204b614
-func_0204b630 kind:function(thumb,size=0x1c) addr:0x0204b630
-func_0204b64c kind:function(thumb,size=0x1c) addr:0x0204b64c
-func_0204b668 kind:function(thumb,size=0x1c) addr:0x0204b668
-func_0204b684 kind:function(thumb,size=0x1c) addr:0x0204b684
-func_0204b6a0 kind:function(thumb,size=0x1c) addr:0x0204b6a0
+_ZThn36_N4cMap3Apf4DrawEP11DisplayList kind:function(thumb,size=0x1c) addr:0x0204b5c0
+_ZThn36_N4cMap3ApfD0Ev kind:function(thumb,size=0x1c) addr:0x0204b5dc
+_ZThn36_N4cMap3ApfD1Ev kind:function(thumb,size=0x1c) addr:0x0204b5f8
+_ZThn24_N4cMap13BattleAreaApf4DrawEP11DisplayList kind:function(thumb,size=0x1c) addr:0x0204b614
+_ZThn24_N4cMap13BattleAreaApfD0Ev kind:function(thumb,size=0x1c) addr:0x0204b630
+_ZThn24_N4cMap13BattleAreaApfD1Ev kind:function(thumb,size=0x1c) addr:0x0204b64c
+_ZThn36_N4cMap9ObjectApf4DrawEP11DisplayList kind:function(thumb,size=0x1c) addr:0x0204b668
+_ZThn36_N4cMap9ObjectApfD0Ev kind:function(thumb,size=0x1c) addr:0x0204b684
+_ZThn36_N4cMap9ObjectApfD1Ev kind:function(thumb,size=0x1c) addr:0x0204b6a0
 _ZN19VectorInterpolationC1Ev kind:function(arm,size=0x30) addr:0x0204b6bc
 _ZN19VectorInterpolation5StartERK7VecFx32i kind:function(arm,size=0x58) addr:0x0204b6ec
 _ZN19VectorInterpolation6UpdateEi kind:function(arm,size=0x98) addr:0x0204b744
@@ -3002,13 +3002,13 @@ _ZN10CMapScript11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x0206383c
 _ZN10CMapScript15DestroyInstanceEv kind:function(thumb,size=0x20) addr:0x02063868
 func_02063888 kind:function(thumb,size=0x14) addr:0x02063888
 func_0206389c kind:function(thumb,size=0x1c8) addr:0x0206389c
-func_02063a64 kind:function(thumb,size=0xb48) addr:0x02063a64
-func_020645ac kind:function(thumb,size=0x188) addr:0x020645ac
+_ZN10CMapScript4LoadEPKcS1_ kind:function(thumb,size=0xb48) addr:0x02063a64
+_ZN10CMapScript4FreeEv kind:function(thumb,size=0x188) addr:0x020645ac
 func_02064734 kind:function(thumb,size=0x254) addr:0x02064734
 func_02064988 kind:function(thumb,size=0xb4) addr:0x02064988
 func_02064a3c kind:function(thumb,size=0x208) addr:0x02064a3c
 func_02064c44 kind:function(thumb,size=0xec) addr:0x02064c44
-func_02064d30 kind:function(thumb,size=0x44) addr:0x02064d30
+_ZN10CMapScript13RemoveEffectsEv kind:function(thumb,size=0x44) addr:0x02064d30
 _ZN10CMapScript13func_02064d74Ev kind:function(thumb,size=0x2f8) addr:0x02064d74
 func_0206506c kind:function(thumb,size=0xb0) addr:0x0206506c
 func_0206511c kind:function(thumb,size=0x134) addr:0x0206511c
@@ -5482,7 +5482,7 @@ sLists15 kind:data(any) addr:0x020b3e5e local
 sLists78 kind:data(any) addr:0x020b3e8a local
 sModelTypes kind:data(any) addr:0x020b3ebc local
 data_020b4300 kind:data(any) addr:0x020b4300
-data_020b4306 kind:data(any) addr:0x020b4306
+gMapModelTypes kind:data(any) addr:0x020b4306
 data_020b4580 kind:data(any) addr:0x020b4580
 data_020b4888 kind:data(any) addr:0x020b4888
 data_020b488c kind:data(any) addr:0x020b488c
@@ -6336,31 +6336,31 @@ _ZTS7cApfBin kind:data(any) addr:0x020c23b8
 _ZTI4cApf kind:data(any) addr:0x020c23c4
 _ZTV4cApf kind:data(any) addr:0x020c23d0
 _ZTV7cApfBin kind:data(any) addr:0x020c23e0
-data_020c23f0 kind:data(any) addr:0x020c23f0
-data_020c23f5 kind:data(any) addr:0x020c23f5
-data_020c23fa kind:data(any) addr:0x020c23fa
-data_020c2401 kind:data(any) addr:0x020c2401
-data_020c2408 kind:data(any) addr:0x020c2408
-data_020c240f kind:data(any) addr:0x020c240f
-data_020c2416 kind:data(any) addr:0x020c2416
-data_020c241e kind:data(any) addr:0x020c241e
-data_020c2426 kind:data(any) addr:0x020c2426
-data_020c242f kind:data(any) addr:0x020c242f
-data_020c2438 kind:data(any) addr:0x020c2438
-data_020c2442 kind:data(any) addr:0x020c2442
-data_020c244c kind:data(any) addr:0x020c244c
-data_020c2459 kind:data(any) addr:0x020c2459
-data_020c2466 kind:data(any) addr:0x020c2466
-data_020c2473 kind:data(any) addr:0x020c2473
-data_020c2480 kind:data(any) addr:0x020c2480
-data_020c248d kind:data(any) addr:0x020c248d
-data_020c249a kind:data(any) addr:0x020c249a
-data_020c24a7 kind:data(any) addr:0x020c24a7
-data_020c24b4 kind:data(any) addr:0x020c24b4
-data_020c24c1 kind:data(any) addr:0x020c24c1
-data_020c24d0 kind:data(any) addr:0x020c24d0
-data_020c24f8 kind:data(any) addr:0x020c24f8
-data_020c2520 kind:data(any) addr:0x020c2520
+sEnemies4 kind:data(any) addr:0x020c23f0 local
+sEnemies9 kind:data(any) addr:0x020c23f5 local
+sEnemies2 kind:data(any) addr:0x020c23fa local
+sEnemies7 kind:data(any) addr:0x020c2401 local
+sEnemies5 kind:data(any) addr:0x020c2408 local
+sEnemies3 kind:data(any) addr:0x020c240f local
+sEnemies1 kind:data(any) addr:0x020c2416 local
+sEnemies6 kind:data(any) addr:0x020c241e local
+sEnemies0 kind:data(any) addr:0x020c2426 local
+sEnemies8 kind:data(any) addr:0x020c242f local
+sBosses kind:data(any) addr:0x020c2438 local
+sEnemyCounts kind:data(any) addr:0x020c2442 local
+sWeights0 kind:data(any) addr:0x020c244c local
+sWeights1 kind:data(any) addr:0x020c2459 local
+sWeights3 kind:data(any) addr:0x020c2466 local
+sWeights4 kind:data(any) addr:0x020c2473 local
+sWeights5 kind:data(any) addr:0x020c2480 local
+sWeights7 kind:data(any) addr:0x020c248d local
+sWeights8 kind:data(any) addr:0x020c249a local
+sWeights9 kind:data(any) addr:0x020c24a7 local
+sWeights2 kind:data(any) addr:0x020c24b4 local
+sWeights6 kind:data(any) addr:0x020c24c1 local
+sEnemyGroups kind:data(any) addr:0x020c24d0 local
+sGimmickWeights kind:data(any) addr:0x020c24f8 local
+sAreaRoutes kind:data(any) addr:0x020c2520 local
 _ZTS4cMap kind:data(any) addr:0x020c2550
 _ZTI4cMap kind:data(any) addr:0x020c2558
 _ZTSN4cMap3ApfE kind:data(any) addr:0x020c2564
@@ -6376,10 +6376,7 @@ _ZTVN4cMap9ObjectApfE kind:data(any) addr:0x020c2640
 _ZTVN4cMap13BattleAreaApfE kind:data(any) addr:0x020c267c
 _ZTVN4cMap3ApfE kind:data(any) addr:0x020c26b8
 _ZTV4cMap kind:data(any) addr:0x020c26f4
-data_020c2730 kind:data(any) addr:0x020c2730
-data_020c274c kind:data(any) addr:0x020c274c
-data_020c2766 kind:data(any) addr:0x020c2766
-data_020c2782 kind:data(any) addr:0x020c2782
+@stringBase0 kind:data(any) addr:0x020c2730 local
 _ZTI10cCharacter kind:data(any) addr:0x020c2798
 _ZTI16cCell3DCharacter kind:data(any) addr:0x020c27a4
 _ZTS10cCharacter kind:data(any) addr:0x020c27b0
@@ -7359,7 +7356,7 @@ sUsedPolygons kind:bss addr:0x020dd94c local
 sPolygonMap kind:bss addr:0x020dd954 local
 sTypeNames kind:bss addr:0x020dd994 local
 sManagers kind:bss addr:0x020dd998 local
-data_020ddb04 kind:bss addr:0x020ddb04
+sInstance kind:bss addr:0x020ddb04 local
 data_020ddb08 kind:bss addr:0x020ddb08
 data_020ddb0c kind:bss addr:0x020ddb0c
 sInstance kind:bss addr:0x020ddb10 local

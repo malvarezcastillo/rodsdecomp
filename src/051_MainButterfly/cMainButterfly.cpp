@@ -451,7 +451,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                         }
                     }
                     data_020ddb30->mFlags->Clear(4014);
-                    cMap::GetInstance()->func_0204aa0c(true);
+                    cMap::GetInstance()->Unload(true);
                     if (MenuManager::GetInstance()->mUnk_EA8 != -1) {
                         MenuManager::GetInstance()->func_020617c8(1);
                     }

@@ -91,8 +91,8 @@ public:
     bool IsLoaded() const;
     const Header *GetHeader() const;
     const VecFx32 *GetVertex(u32 index) const;
-    const Block *GetBlock(u32 index) const;
-    void GetBlockData(BlockData *out, u32 index) const;
+    const Block *GetBlock(u16 index) const;
+    void GetBlockData(BlockData *out, u16 index) const;
     void GetPlane(PlaneData *out, u32 index) const;
     bool ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 &delta) const;
     bool IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &end) const;
