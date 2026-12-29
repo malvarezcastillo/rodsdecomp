@@ -3,6 +3,7 @@
 
 #include <nitro.h>
 #include <nnsys/g2d.h>
+#include <bm/dwc_backup.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -92,6 +93,54 @@ typedef void (*UtilLoadFunc)(const void *src, u32 offset, u32 size);
 typedef void (*UtilSceneFunc)(void);
 
 extern UtilMessage *gUtilMessages;
+
+// The first 0xf0 bytes of a backup page, including the editable WEP format.
+typedef struct UtilProfile {
+    u8 unk_00[0x40];
+    u8 ssid[32];
+    u8 aossSsid[32];
+    u8 wepKey[4][16];
+    u8 address[4];
+    u8 router[4];
+    u8 dns1[4];
+    u8 dns2[4];
+    u8 netmaskBits;
+    u8 aossWepKey[4][5];
+    u8 unk_e5;
+    u8 wepMode : 2;
+    u8 wepAscii : 6;
+    u8 state;
+    u8 unk_e8[7];
+    u8 connected;
+} UtilProfile; // size: 0xf0
+
+typedef union UtilPage {
+    DWCBackupPage backup;
+    UtilProfile profile;
+} UtilPage; // size: 0x100
+
+typedef struct UtilSetting {
+    UtilProfile profile;
+    u8 netmask[4];
+    u8 slot;
+    u8 autoIp;
+    u8 autoDns;
+} UtilSetting;
+
+typedef struct UtilRakuConfig {
+    u8 ssid[32];
+    int wepMode;
+    u8 unk_24[4];
+    u8 keys[4][32];
+    u8 unk_a8[0x40];
+} UtilRakuConfig; // size: 0xe8
+
+typedef struct UtilAossConfig {
+    u8 keys40[4][6];
+    u8 ssid40[33];
+    u8 keys104[4][14];
+    u8 ssid104[33];
+} UtilAossConfig;
 
 // anime.c
 void func_ov062_0217f4f4(int type);
@@ -196,6 +245,13 @@ void func_ov062_02199584(int screen, int planes);
 void func_ov062_021995e0(int screen, int window, const UtilRect *rect);
 void func_ov062_021996f8(int screen, int window, int planes, BOOL effect);
 
+// headline.c
+void func_ov062_021802f4(void);
+void func_ov062_0218036c(void);
+void func_ov062_02180380(int index);
+void func_ov062_021803dc(void);
+void func_ov062_021803f4(void);
+
 // heap_dwcutil.c
 void func_ov062_02199864(void *work);
 void func_ov062_021998a4(void);
@@ -269,6 +325,35 @@ void func_ov062_021918fc(void);
 void func_ov062_02191914(const u16 *src, int offset, int width, int height);
 void func_ov062_021919c0(const void *palette, int src, int dest);
 void func_ov062_02191a28(const void *palette);
+
+// setting.c
+void func_ov062_021925e0(void);
+void func_ov062_02192624(void);
+UtilSetting *func_ov062_02192638(void);
+void func_ov062_0219264c(BOOL enabled);
+void func_ov062_02192660(BOOL enabled);
+void func_ov062_02192674(const u8 *ssid);
+void func_ov062_021926a4(const u8 *key);
+void func_ov062_0219283c(const u8 *text);
+void func_ov062_02192858(const u8 *text);
+void func_ov062_02192874(const u8 *text);
+void func_ov062_02192894(const u8 *text);
+void func_ov062_021928b4(const u8 *text);
+void func_ov062_021928d4(u8 *ssid);
+void func_ov062_021928f8(u8 *text);
+void func_ov062_02192938(u8 *text);
+void func_ov062_02192978(u8 *text);
+void func_ov062_021929bc(u8 *text);
+void func_ov062_02192a00(u8 *text);
+u8 func_ov062_02192a44(int slot);
+void func_ov062_02192a5c(int slot);
+void func_ov062_02192b3c(void);
+void func_ov062_02192c18(const UtilRakuConfig *config);
+void func_ov062_02192d2c(const UtilAossConfig *config);
+UtilPage *func_ov062_02192e3c(void);
+void func_ov062_02192e4c(int slot);
+void func_ov062_02192e88(void);
+void func_ov062_021930a0(const u8 *text, u8 *address);
 
 // sound.c
 void func_ov062_02193144(void);
