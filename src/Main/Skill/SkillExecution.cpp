@@ -1465,8 +1465,8 @@ void SkillExecution::func_020a0e4c() {
     field->mMode         = 2;
     data_020ddb30->mMode = 6;
     menu->SetCharacterSlot(0);
-    menu->func_02061cf4(0);
-    menu->func_02061d0c(0xff);
+    menu->SetMainPage(0);
+    menu->SetGuildPage(0xff);
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 
@@ -1613,12 +1613,12 @@ bool SkillExecution::func_020a13f8(const cVecFx32 &position, fx32 speed, fx32 *t
     u16 direction;
     fx32 distance;
     if (x < 128) {
-        data_020ddbbc->func_02076edc(255, (u16) y, &origin, false);
+        data_020ddbbc->func_02076edc(255, (u16) y, &origin, 0);
         effect.mUnk_06[1] = 0x4000;
         direction         = 0xc000;
         distance          = origin.x - dest.x;
     } else {
-        data_020ddbbc->func_02076edc(0, (u16) y, &origin, false);
+        data_020ddbbc->func_02076edc(0, (u16) y, &origin, 0);
         effect.mUnk_06[1] = 0xc000;
         direction         = 0x4000;
         distance          = dest.x - origin.x;

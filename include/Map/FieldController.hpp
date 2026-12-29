@@ -21,7 +21,6 @@ public:
     void func_02076c08();
     cCharacter *PickCharacter(s32 x, s32 y, cCharacter *ignore, bool flag);
     cCharacter *PickEnemyFirst(s32 x, s32 y, cCharacter *ignore, bool flag);
-    bool func_02076edc(s32 x, s32 y, cVecFx32 *position, bool arg);
     bool func_02076edc(s32 x, s32 y, cVecFx32 *position, u16 arg);
     void ChangeMap(s32 type, s32 number, s32 position, s32 arg);
 
