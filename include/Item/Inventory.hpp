@@ -164,7 +164,7 @@ public:
     s32 GetMaxQuantity(ItemType type, s32 id, s32 carried);
     s32 GetConsumptionEffect(s32 id);
     s32 GetConsumptionType(s32 id);
-    bool UseItem(s32 slot, u32 rate, s32 id, bool show, s32 *hp, s32 *sp);
+    bool UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp);
     InventoryEntry *GetEquipmentEntry(s32 carried, s32 index);
     bool AddEquipment(ItemType type, s32 id, bool notify);
     bool AddEquipment(const Equipment *equipment, s32 carried);

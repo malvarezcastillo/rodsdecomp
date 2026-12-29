@@ -137,11 +137,13 @@ s32 cGuildManager::GetQuestResult() {
 }
 
 void cGuildManager::UpdateOrderAble(s16 town) {
-    bool available = false;
-    bool pending   = false;
+    // The original leaves list uninitialized for town IDs outside the switch.
+    s32 i, list;
+    bool unlocked;
+    s32 pages;
     s32 count      = 0;
-    // The switch has no default for other town IDs in the original.
-    s32 list;
+    bool available = false, pending = false;
+    s32 page;
     switch (town) {
         case 0:
             list  = 2;
@@ -168,12 +170,12 @@ void cGuildManager::UpdateOrderAble(s16 town) {
         case 8:
             return;
     }
-    s32 pages = (count - 1) / 6 + 1;
-    for (s32 page = 0; page < pages; ++page) {
+    pages = (count - 1) / 6 + 1;
+    for (page = 0; page < pages; ++page) {
         cQuestInfo::GetInstance()->Load(page, (s16) list);
-        for (s32 i = 0; i < 6; ++i) {
-            cQuestInfo::Quest quest = cQuestInfo::GetInstance()->mQuests[i];
-            bool unlocked           = true;
+        for (i = 0; i < 6; ++i) {
+            cQuestInfo::Quest quest = *cQuestInfo::GetInstance()->GetQuest(i);
+            unlocked                = true;
             if (!quest.mId) {
                 break;
             }
@@ -183,9 +185,9 @@ void cGuildManager::UpdateOrderAble(s16 town) {
                 }
                 if (unlocked && cQuestInfo::GetInstance()->GetState(quest.mId, true)) {
                     available = true;
-                    if (quest.mMode == 1) {
-                        pending = true;
-                    }
+                }
+                if (quest.mMode == 1) {
+                    pending = true;
                 }
                 if (quest.mFlags[3] && !data_020ddb30->mFlags->Test(quest.mFlags[3])) {
                     pending = true;
@@ -247,7 +249,7 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
     for (s32 page = 0; page < pages; ++page) {
         cQuestInfo::GetInstance()->Load(page, (s16) list);
         for (s32 i = 0; i < 6; ++i) {
-            cQuestInfo::Quest quest = cQuestInfo::GetInstance()->mQuests[i];
+            cQuestInfo::Quest quest = *cQuestInfo::GetInstance()->GetQuest(i);
             if (quest.mId == id) {
                 out->mId            = quest.mId;
                 out->mType          = quest.mType;

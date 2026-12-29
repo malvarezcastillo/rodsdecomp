@@ -1180,7 +1180,7 @@ s32 Inventory::GetConsumptionType(s32 id) {
     return item ? item->mUnk_0C : 14;
 }
 
-bool Inventory::UseItem(s32 slot, u32 rate, s32 id, bool show, s32 *hp, s32 *sp) {
+bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp) {
     bool usable                 = true;
     bool result                 = false;
     bool checkOnly              = rate > 100;

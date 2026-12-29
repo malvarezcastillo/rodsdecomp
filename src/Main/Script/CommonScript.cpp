@@ -450,15 +450,16 @@ int Lua_PartyOut(lua_State *state) {
 }
 
 int Lua_GuildPartyIn(lua_State *state) {
+    // Keep the IDs unsigned and the range checks signed for the original register allocation.
     LuaScript script(state);
-    s32 id = script.GetInt(1);
-    if (id >= 22) {
+    u32 id = script.GetInt(1);
+    if ((s32) id >= 22) {
         cGuildManager *guild = cGuildManager::GetInstance();
         u32 count            = data_020ddb30->func_02074208();
         if (count >= guild->GetMemberLimit(NULL)) {
             return 0;
         }
-        for (s32 i = 5; i < 16; ++i) {
+        for (u32 i = 5; (s32) i < 16; ++i) {
             cUnit *unit = data_020ddb30->GetUnit(i);
             u8 index    = id - 17;
             if ((unit->mFlags & 1) || (unit->mFlags & 2)) {
