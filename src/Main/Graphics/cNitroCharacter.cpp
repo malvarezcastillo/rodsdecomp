@@ -4,7 +4,8 @@
 #include <stddef.h>
 #include <typeinfo>
 
-// Fake match: without these type references the four vtables appear in a different order.
+// Fake match: without these type references the four vtables appear in a different order. The original had one more object of
+// 16 or 17 bytes here, or another small class after cNsc, that the linker dropped.
 // The linker discards the array and keeps the type records.
 extern const std::type_info *const gCharacterTypes[] = {&typeid(cNitroCharacter), &typeid(cNcg), &typeid(cNcl), &typeid(cNsc)};
 

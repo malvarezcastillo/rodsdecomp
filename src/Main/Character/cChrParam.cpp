@@ -553,14 +553,13 @@ extern u8 gFirstJobGrowth[][50][6];
 extern u8 gSecondJobGrowth[][99][6];
 
 static inline u8 GetGrowth(s32 job, u32 level, u32 stat) {
-    // Fake match: indexing with level - 1 uses a subtraction instead of the six-byte bias in the table addresses.
     if (job == 0) {
         return 0;
     }
     if (job < 8) {
-        return (gFirstJobGrowth[job - 1] + level)[-1][stat];
+        return (*(gFirstJobGrowth[job - 1] + level - 1))[stat];
     }
-    return (gSecondJobGrowth[job - 8] + level)[-1][stat];
+    return (*(gSecondJobGrowth[job - 8] + level - 1))[stat];
 }
 
 void cChrParam::func_0205cffc(StatModifiers *mods, s32 job, s32 jobLevel) {

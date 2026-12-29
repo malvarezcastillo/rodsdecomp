@@ -256,16 +256,7 @@ Cylinder cCharacter::GetCylinder() {
     fx32 offset = mUnk_3B8;
     fx32 height = vfunc_40();
     height += offset;
-    Cylinder cylinder = {};
-    // Fake match: direct VecFx32 assignment uses three individual word loads and stores.
-    struct Coordinates {
-        /* 00 */ fx32 values[3];
-        /* 0C */
-    };
-    const VecFx32 &position                             = GetPosition();
-    reinterpret_cast<Coordinates &>(cylinder.mPosition) = reinterpret_cast<const Coordinates &>(position);
-    cylinder.mRadius                                    = vfunc_34();
-    cylinder.mHeight                                    = height;
+    Cylinder cylinder = {GetPosition(), vfunc_34(), height};
     return cylinder;
 }
 
@@ -2196,10 +2187,10 @@ void cCell3DCharacter::UpdateCellOffsets() {
             break;
         }
     }
-    fx32 depth = 0;
-    // Fake match: both paths set the same depth, but omitting the test loses the comparison against motion 8.
+    fx32 depth = FX32_CONST(0);
+    // Motion 8 sets the same depth. The original still compares the motion.
     if (mUnk_3A4 == 8) {
-        depth = 0;
+        depth = FX32_CONST(0);
     }
     switch (order) {
         case 0:

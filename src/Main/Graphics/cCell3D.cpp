@@ -548,10 +548,7 @@ struct CellPolygon {
     /* 08 */
 };
 
-// Fake match: the original has this null pointer in .data.
-#pragma explicit_zero_data on
-static CellPolygon *sPolygons = NULL;
-#pragma explicit_zero_data reset
+static const CellPolygon *sPolygons = NULL;
 static fx32 sSavedZ;
 
 static void BeforeOam(NNSG2dRendererInstance *renderer, NNSG2dRenderSurface *, const NNSG2dCellData *cell, u16 index,
@@ -742,5 +739,6 @@ void cCell3D::InitPackEntry() {
     }
 }
 
-// Fake match: without the buffer type reference the RTTI records appear in a different order.
+// Fake match: without the buffer type reference the RTTI records appear in a different order. The original referred to the
+// type of one more class, but the function that did so is not in the ROM.
 extern const std::type_info *const gCellTypes[] = {&typeid(cBuffer)};

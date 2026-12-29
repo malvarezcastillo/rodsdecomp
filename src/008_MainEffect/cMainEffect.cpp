@@ -1853,10 +1853,6 @@ void cMainEffect::ShowTreasure(ItemType type, s32 id, s32 quantity) {
     mUnk_1F      = 1;
 }
 
-enum CharacterPart {
-    PART_HELMET = 2
-};
-
 void cMainEffect::SetSmithyMes() {
     MenuManager *menu = MenuManager::GetInstance();
     ItemType type     = (ItemType) menu->mSmithyItemType;
@@ -1885,13 +1881,11 @@ void cMainEffect::SetSmithyMes() {
     mUnk_1F      = 1;
 
     if (menu->mSmithyResult != 1) {
-        s32 slot              = MenuManager::GetInstance()->mEquipSlot;
-        u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(member);
+        s32 slot                    = MenuManager::GetInstance()->mEquipSlot;
+        u8 member                   = MenuManager::GetInstance()->GetCharacterSlot();
+        cCharacter *const character = data_020ddb08->GetCharacter(member);
         if (slot == SLOT_HELMET) {
-            // Fake match: with the constant 2, the compiler compares the slot before it gets the character.
-            CharacterPart part = PART_HELMET;
-            character->LoadParts(0xffff, part);
+            character->LoadParts(0xffff, 2);
         }
     }
 }

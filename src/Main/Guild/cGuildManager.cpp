@@ -224,31 +224,33 @@ void cGuildManager::StartQuestClearDemo() {
     script->mState = CAdvScript::CHANGE_SCRIPT;
 }
 
-enum QuestPages {
-    QUEST_PAGE_COUNT = 1
-};
-
 void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
     if (!out) {
         return;
     }
     // The switch has no default for other town IDs in the original.
     s32 list;
+    s32 pages = 1;
     switch (town) {
         case 0:
-            list = 2;
+            list  = 2;
+            pages = 1;
             break;
         case 1:
-            list = 3;
+            list  = 3;
+            pages = 1;
             break;
         case 2:
-            list = 4;
+            list  = 4;
+            pages = 1;
             break;
         case 3:
-            list = 5;
+            list  = 5;
+            pages = 1;
             break;
         case 4:
-            list = 6;
+            list  = 6;
+            pages = 1;
             break;
         case -1:
         case 5:
@@ -256,8 +258,6 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
             return;
     }
 
-    // Fake match: with a constant or an integer as the limit, the compiler removes the loop.
-    QuestPages pages = QUEST_PAGE_COUNT;
     for (s32 page = 0; page < pages; page++) {
         cQuestInfo::GetInstance()->Load(page, (s16) list);
         for (s32 i = 0; i < 6; i++) {

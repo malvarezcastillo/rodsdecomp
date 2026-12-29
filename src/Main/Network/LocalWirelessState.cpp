@@ -460,11 +460,7 @@ void LocalWireless::UpdateParentList(bool found, bool entry) {
         u32 remove = 3;
         for (u32 i = 0; i < 3; i++) {
             if (mFound & (1 << i)) {
-                s32 parent = i;
-                bool same  = scan->bssid[0] == gParents[parent].bssid[0] && scan->bssid[1] == gParents[parent].bssid[1] &&
-                            scan->bssid[2] == gParents[parent].bssid[2] && scan->bssid[3] == gParents[parent].bssid[3] &&
-                            scan->bssid[4] == gParents[parent].bssid[4] && scan->bssid[5] == gParents[parent].bssid[5];
-                if (same) {
+                if (WM_IsBssidEqual(scan->bssid, gParents[(s32) i].bssid)) {
                     if (!entry) {
                         remove = i;
                     } else {

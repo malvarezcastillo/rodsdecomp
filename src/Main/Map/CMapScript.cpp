@@ -723,11 +723,10 @@ void CMapScript::SummonEnemies(u32 count) {
 }
 
 void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
-    // Fake match: mwccarm otherwise reuses the saved manager for LoadUnit and swaps the manager and slot registers.
-    cCharacterManager *manager = (cCharacterManager *volatile &) data_020ddb08;
-    u8 slot                    = data_020ddb08->LoadUnit(19, enemy, 5, NULL);
+    cCharacterManager &manager = *data_020ddb08;
+    u8 slot                    = manager.LoadUnit(19, enemy, 5, NULL);
     if (slot != 255) {
-        cCharacter *character = manager->GetCharacter(slot);
+        cCharacter *character = manager.GetCharacter(slot);
         cVecFx32 pos;
         pos.x = mSpawnPositions[position].x;
         pos.y = mSpawnPositions[position].y;
@@ -736,16 +735,15 @@ void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
         character->SetAlpha(0);
         character->SetFlag(8);
         character->mStats.mSettings.mBits.mUnk_00 = 1;
-        manager->func_02055fa0(slot);
+        manager.func_02055fa0(slot);
     }
 }
 
 void CMapScript::SpawnSummon(u8 position, u8 enemy) {
-    // Fake match: mwccarm otherwise reuses the saved manager for LoadUnit and swaps the manager and slot registers.
-    cCharacterManager *manager = (cCharacterManager *volatile &) data_020ddb08;
-    u8 slot                    = data_020ddb08->LoadUnit(19, enemy, 5, NULL);
+    cCharacterManager &manager = *data_020ddb08;
+    u8 slot                    = manager.LoadUnit(19, enemy, 5, NULL);
     if (slot != 255) {
-        cCharacter *character = manager->GetCharacter(slot);
+        cCharacter *character = manager.GetCharacter(slot);
         cVecFx32 pos;
         pos.x = mSummonPositions[position].x;
         pos.y = mSummonPositions[position].y;
@@ -755,7 +753,7 @@ void CMapScript::SpawnSummon(u8 position, u8 enemy) {
         character->SetFlag(8);
         character->mStats.mSettings.mBits.mUnk_00 = 1;
         character->mStats.mSettings.mBits.mUnk_01 = 1;
-        manager->func_02055fa0(slot);
+        manager.func_02055fa0(slot);
         EffectParams params;
         params.Init();
         cVecFx32 offset(0, 0, 0);

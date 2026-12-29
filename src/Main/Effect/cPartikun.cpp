@@ -8,49 +8,57 @@
 static cPartikun::ParticleManager *sManager;
 
 static inline int AngleIndex(fx32 angle) {
-    u16 index = angle >> FX32_SHIFT;
-    // Fake match: returning the u16 directly removes a second pair of narrowing shifts before the table lookup.
-    return index & 0xffff;
+    return (u16) (angle >> FX32_SHIFT);
+}
+
+static inline fx32 SinAngle(fx32 angle) {
+    u16 index = AngleIndex(angle);
+    return FX_SinIdx(index);
+}
+
+static inline fx32 CosAngle(fx32 angle) {
+    u16 index = AngleIndex(angle);
+    return FX_CosIdx(index);
 }
 
 static void SetRotationX(MtxFx43 *matrix, fx32 angle) {
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotX43(matrix, FX_SinIdx(index), FX_CosIdx(index));
 }
 
 static void SetRotationY(MtxFx43 *matrix, fx32 angle) {
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotY43(matrix, FX_SinIdx(index), FX_CosIdx(index));
 }
 
 static void SetRotationZ(MtxFx43 *matrix, fx32 angle) {
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotZ43(matrix, FX_SinIdx(index), FX_CosIdx(index));
 }
 
 static void RotateX(MtxFx43 *matrix, fx32 angle) {
     MtxFx43 rotation;
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotX43(&rotation, FX_SinIdx(index), FX_CosIdx(index));
     MTX_Concat43(&rotation, matrix, matrix);
 }
 
 static void RotateY(MtxFx43 *matrix, fx32 angle) {
     MtxFx43 rotation;
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotY43(&rotation, FX_SinIdx(index), FX_CosIdx(index));
     MTX_Concat43(&rotation, matrix, matrix);
 }
 
 static void RotateZ(MtxFx43 *matrix, fx32 angle) {
     MtxFx43 rotation;
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotZ43(&rotation, FX_SinIdx(index), FX_CosIdx(index));
     MTX_Concat43(&rotation, matrix, matrix);
 }
 
 static void SetRotationAxis(MtxFx43 *matrix, const VecFx32 *axis, fx32 angle) {
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotAxis43(matrix, axis, FX_SinIdx(index), FX_CosIdx(index));
 }
 
@@ -61,7 +69,7 @@ static void SetRotationAxis(MtxFx43 *matrix, fx32 x, fx32 y, fx32 z, fx32 angle)
 
 static void RotateAxis(MtxFx43 *matrix, const VecFx32 *axis, fx32 angle) {
     MtxFx43 rotation;
-    int index = AngleIndex(angle);
+    u16 index = AngleIndex(angle);
     MTX_RotAxis43(&rotation, axis, FX_SinIdx(index), FX_CosIdx(index));
     MTX_Concat43(&rotation, matrix, matrix);
 }
@@ -289,22 +297,22 @@ fx32 cPartikun::Interpolate(u32 curve, fx32 a, fx32 b, fx32 time) {
             time = FX32_ONE - FX_MulInline(time, time);
             break;
         case 4:
-            time = (FX_SinIdx(AngleIndex(FX_MulInline(time, 0x10000000))) + FX32_ONE) / 2;
+            time = (SinAngle(FX_MulInline(time, 0x10000000)) + FX32_ONE) / 2;
             break;
         case 5:
-            time = FX_SinIdx(AngleIndex(FX_MulInline(time, 0x8000000)));
+            time = SinAngle(FX_MulInline(time, 0x8000000));
             break;
         case 6:
-            time = FX_SinIdx(AngleIndex(FX_MulInline(time, 0x8000000) + 0x8000000)) + FX32_ONE;
+            time = SinAngle(FX_MulInline(time, 0x8000000) + 0x8000000) + FX32_ONE;
             break;
         case 7:
-            time = (FX_CosIdx(AngleIndex(FX_MulInline(time, 0x10000000))) + FX32_ONE) / 2;
+            time = (CosAngle(FX_MulInline(time, 0x10000000)) + FX32_ONE) / 2;
             break;
         case 8:
-            time = (FX_CosIdx(AngleIndex(FX_MulInline(time, 0x8000000))) + FX32_ONE) / 2;
+            time = (CosAngle(FX_MulInline(time, 0x8000000)) + FX32_ONE) / 2;
             break;
         case 9:
-            time = (FX_CosIdx(AngleIndex(FX_MulInline(time, 0x8000000) + 0x8000000)) + FX32_ONE) / 2;
+            time = (CosAngle(FX_MulInline(time, 0x8000000) + 0x8000000) + FX32_ONE) / 2;
             break;
         case 10:
             time = Circle(time);
@@ -321,7 +329,7 @@ fx32 cPartikun::Interpolate(u32 curve, fx32 a, fx32 b, fx32 time) {
             time = FX32_ONE - Circle(time);
             break;
         case 14:
-            time = (FX_SinIdx(AngleIndex(FX_MulInline(time, 0x10000000))) * 2 + FX32_ONE) / 2;
+            time = (SinAngle(FX_MulInline(time, 0x10000000)) * 2 + FX32_ONE) / 2;
             if (time < 0) {
                 time = 0;
             } else if (time > FX32_ONE) {
@@ -329,13 +337,13 @@ fx32 cPartikun::Interpolate(u32 curve, fx32 a, fx32 b, fx32 time) {
             }
             break;
         case 15:
-            time = FX_SinIdx(AngleIndex(FX_MulInline(time, 0x8000000))) * 2;
+            time = SinAngle(FX_MulInline(time, 0x8000000)) * 2;
             if (time > FX32_ONE) {
                 time = FX32_ONE;
             }
             break;
         case 16:
-            time = FX_SinIdx(AngleIndex(FX_MulInline(time, 0x8000000) + 0x8000000)) * 2 + FX32_ONE;
+            time = SinAngle(FX_MulInline(time, 0x8000000) + 0x8000000) * 2 + FX32_ONE;
             if (time < 0) {
                 time = 0;
             }
@@ -669,7 +677,7 @@ bool cPartikun::InitParticle(Particle *p, Emitter *emitter, const cPtkResource::
 }
 
 bool cPartikun::InitMotion(Particle *p, Emitter *emitter, const cPtkResource::Emitter *data) {
-    int indexB;
+    u16 indexB;
     fx32 x, y, z, angle;
     MtxFx43 rotation;
     switch (data->mShape) {
@@ -686,7 +694,7 @@ bool cPartikun::InitMotion(Particle *p, Emitter *emitter, const cPtkResource::Em
                 x = Random(FX32_CONST(0.1), x);
                 z = Random(FX32_CONST(0.1), z);
             }
-            int index = AngleIndex(angle);
+            u16 index = AngleIndex(angle);
             x         = FX_MulInline(FX_CosIdx(index), x);
             y         = 0;
             z         = FX_MulInline(FX_SinIdx(index), z);
@@ -700,7 +708,7 @@ bool cPartikun::InitMotion(Particle *p, Emitter *emitter, const cPtkResource::Em
         case 3:
         case 4: {
             angle     = Random(0, 0x10000000);
-            int a     = AngleIndex(angle);
+            u16 a     = AngleIndex(angle);
             fx32 sinA = FX_SinIdx(a);
             fx32 cosA = FX_CosIdx(a);
             angle     = Random(0, 0x10000000);
