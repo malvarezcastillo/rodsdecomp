@@ -756,6 +756,7 @@ libs/msl/src/MSL_Runtime/compressednumbers.cpp:
     .text       start:0x02026688 end:0x020267a0
 
 libs/msl/src/MSL_Runtime/exceptionhandler.cpp:
+    complete
     .text       start:0x020267a0 end:0x02027ae4
 
 libs/msl/src/MSL_Runtime/staticinitializer.cpp:

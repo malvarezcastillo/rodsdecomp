@@ -303,6 +303,8 @@ static void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catche
     unsigned char action;
     char *p;
 
+#pragma exception_terminate
+
     for (;;) {
         if (info->action_pointer == 0) {
             FindExceptionRecord(__PopStackFrame(context, info), info);
@@ -519,9 +521,9 @@ static void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catche
             break;
         }
         case EXACTION_DESTROYVTTBASEPOINTER: {
+            int vtt_in_register;
             int in_register = *info->action_pointer & EXACTION_REGISTER;
             long vtt_offset, offset, vtt_pointer, pointer;
-            int vtt_in_register;
             char *object;
             void *dtor;
             char *vtt;
@@ -550,7 +552,11 @@ static void UnwindStack(ThrowContext *context, ExceptionInfo *info, char *catche
             p = __DecodeSignedNumber(p, &size_pointer);
             p = __DecodeUnsignedNumber(p, &element_size);
             p = DecodeAddress(p, &dtor);
-            object = in_register ? REGISTER(context, char *, pointer) : LOCAL(context, char *, pointer);
+            if (in_register) {
+                object = REGISTER(context, char *, pointer);
+            } else {
+                object = LOCAL(context, char *, pointer);
+            }
             size = size_in_register ? REGISTER(context, unsigned long, size_pointer) : LOCAL(context, unsigned long, size_pointer);
             object += size;
             for (n = size / element_size; n > 0; n--) {
@@ -643,6 +649,8 @@ static int IsInSpecification(char *extype, ex_specification *spec)
 static void HandleUnexpected(ThrowContext *context, ExceptionInfo *info, ex_specification *unexp, char *catcher)
 {
     CatchInfo *catchinfo;
+
+#pragma exception_terminate
 
     UnwindStack(context, info, catcher);
 
