@@ -128,6 +128,12 @@ namespace TownMenu {
         void InitGraphics();
         void DrawText();
         void DrawButtons();
+        u16 GetTileOffset() const {
+            return mObjChars.mTileOffset;
+        }
+        u8 GetPalette() const {
+            return mObjPalette.mFirstPalette;
+        }
         void ClearText();
         bool CheckButton(MenuTouch *touch, u8 index, u8 *result);
         void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -787,6 +793,10 @@ namespace TownMenu {
         }
     }
 
+    static inline MenuManager *GetMenu() {
+        return MenuManager::GetInstance();
+    }
+
     void cTownMenu::DrawButtons() {
         u8 i;
         if (mNextPage) {
@@ -803,25 +813,20 @@ namespace TownMenu {
                 if (mSelected == index && sButtons[i].left == mPositions[i].x) {
                     selected = true;
                 }
-                s32 sequence = 1;
-                if (!selected) {
-                    sequence = MenuManager::GetInstance()->GetButtonState(ENTRY_BUTTON + i);
-                }
-                u8 palette = mObjPalette.mFirstPalette;
-                u16 tile   = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, mPositions[i].x, mPositions[i].y,
-                                                                   tile, palette, 1, sequence, 0);
+                s32 sequence = selected ? 1 : GetMenu()->GetButtonState(ENTRY_BUTTON + i);
+                GetMenu()->GetMainOam()->DrawCell(&mCells, &mAnimations, mPositions[i].x, mPositions[i].y,
+                                                  this->GetTileOffset(), this->GetPalette(), 1, sequence, 0);
             }
         }
         if (mNextPage || mCount <= 4) {
             return;
         }
-        if (MenuManager::GetInstance()->GetButtonState(UP_BUTTON)) {
+        if (GetMenu()->GetButtonState(UP_BUTTON)) {
             DrawMainCell(&mCells, &mAnimations, 40, 9, mObjChars, mObjPalette, 1, 4, 0);
         } else {
             DrawMainAnimation(mUp, 40, 9, mObjChars, mObjPalette, 1);
         }
-        if (MenuManager::GetInstance()->GetButtonState(DOWN_BUTTON)) {
+        if (GetMenu()->GetButtonState(DOWN_BUTTON)) {
             DrawMainCell(&mCells, &mAnimations, 40, 112, mObjChars, mObjPalette, 1, 6, 0);
         } else {
             DrawMainAnimation(mDown, 40, 112, mObjChars, mObjPalette, 1);
