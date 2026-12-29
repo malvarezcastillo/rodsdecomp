@@ -5,7 +5,7 @@
 #include "Menu/cFieldMenuMode.hpp"
 
 namespace MultiMenu {
-    inline void InitMainGraphics() {
+    inline void InitMainGraphics(int bg3Priority = 3) {
         GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
         GX_SetVisibleWnd(GX_WNDMASK_NONE);
         GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
@@ -19,7 +19,7 @@ namespace MultiMenu {
         G2_SetBG2Priority(2);
         G2_BG2Mosaic(FALSE);
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0800, GX_BG_CHARBASE_0x10000);
-        G2_SetBG3Priority(3);
+        G2_SetBG3Priority(bg3Priority);
         G2_BG3Mosaic(FALSE);
         G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000, GX_BG_CHARBASE_0x18000);
         G2_BlendNone();

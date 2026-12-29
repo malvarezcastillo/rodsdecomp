@@ -3,3 +3,9 @@
     .ctor       start:0x02154ec8 end:0x02154ec8 kind:rodata align:4
     .data       start:0x02154ee0 end:0x02155360 kind:data align:32
     .bss        start:0x02155360 end:0x02155360 kind:bss align:32
+
+src/045_MultiGameOver/cMultiGameOverSingle.cpp:
+    complete
+    .text       start:0x0215334c end:0x02154ea8
+    .rodata     start:0x02154eb8 end:0x02154ec8
+    .data       start:0x02155110 end:0x02155360
