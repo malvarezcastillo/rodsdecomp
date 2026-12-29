@@ -11,6 +11,7 @@ extern "C" {
 #define UTIL_SCREEN_MAX 2
 
 #define UTIL_TASK_PRIORITY_MAX 0xff
+#define UTIL_TASK_PRIORITY_UI 120
 #define UTIL_TASK_PRIORITY_VRAM 200
 
 typedef struct UtilPoint {
@@ -84,6 +85,8 @@ typedef struct UtilCanvas {
         UtilTask *task;
     };
 } UtilCanvas; // size: 0x30
+
+typedef struct UtilMessage UtilMessage;
 
 // archive.c
 void func_ov062_02197cec(void);
@@ -191,6 +194,14 @@ void func_ov062_0219a2e0(UtilList *list, void *node);
 // main_dwcutil.c
 u8 func_ov062_02183f10(void);
 
+// message.c
+void func_ov062_02183fa8(void);
+void func_ov062_02183fe4(void);
+UtilMessage *func_ov062_02183ff8(const char *path);
+void func_ov062_02184050(UtilMessage *message);
+u16 *func_ov062_0218407c(UtilMessage *message, int id);
+u16 *func_ov062_02184094(UtilMessage *message, int id, int index, int digit);
+
 // obj.c
 void func_ov062_0219a2f0(void);
 void func_ov062_0219a3d4(void);
@@ -202,6 +213,22 @@ GXOamAttr *func_ov062_0219a46c(int screen, int index);
 void func_ov062_0219a484(void);
 UtilObjVram *func_ov062_0219a544(int screen, int count, BOOL front, int *offset);
 void func_ov062_0219a6bc(UtilObjVram *vram);
+
+// screen.c
+void func_ov062_02191870(const void *map);
+void func_ov062_021918d0(void);
+void func_ov062_021918fc(void);
+void func_ov062_02191914(const u16 *src, int offset, int width, int height);
+void func_ov062_021919c0(const void *palette, int src, int dest);
+void func_ov062_02191a28(const void *palette);
+
+// sound.c
+void func_ov062_02193144(void);
+void func_ov062_02193214(void);
+void func_ov062_02193240(int seq);
+void func_ov062_02193264(int volume);
+void func_ov062_02193284(u16 tracks, int pitch);
+void func_ov062_021932a8(void);
 
 // str.c
 int func_ov062_0219a6fc(const u8 *str, int max);
