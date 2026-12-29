@@ -238,7 +238,7 @@ void func_ov062_021994b4(UtilCanvas *canvas);
 extern const UtilRect gUtilScreenRect;
 
 void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point);
-void func_ov062_021994e4(u16 left, u16 top, u16 right, u16 bottom, UtilRect *rect);
+void func_ov062_021994e4(int left, int top, int right, int bottom, UtilRect *rect);
 void func_ov062_021994fc(const UtilPoint *position, const UtilPoint *size, UtilRect *rect);
 
 // graphics.c
@@ -399,6 +399,12 @@ void func_ov062_0219ac88(int list, UtilTask *task);
 void func_ov062_0219aca8(int list, UtilTask *task);
 void func_ov062_0219acb4(int list, UtilTask *task);
 void func_ov062_0219acf8(int list, BOOL enabled);
+
+// window.c
+void func_ov062_021944f4(int message, int type, u8 dim, int index, int digit);
+void func_ov062_02194820(void);
+int func_ov062_02194864(void);
+BOOL func_ov062_02194878(void);
 
 #ifdef __cplusplus
 }

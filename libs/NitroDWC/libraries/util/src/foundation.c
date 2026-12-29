@@ -7,7 +7,7 @@ void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point) {
     point->y = y;
 }
 
-void func_ov062_021994e4(u16 left, u16 top, u16 right, u16 bottom, UtilRect *rect) {
+void func_ov062_021994e4(int left, int top, int right, int bottom, UtilRect *rect) {
     rect->left = left;
     rect->top = top;
     rect->right = right;
