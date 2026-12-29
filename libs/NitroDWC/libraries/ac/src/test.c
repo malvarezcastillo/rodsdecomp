@@ -204,19 +204,17 @@ static u32 func_ov062_02163c7c(int bits) {
     return SOC_HtoNl(mask);
 }
 
-// Not matching yet: the original keeps config->dns1[3] in r2, the compiler in ip. About 5,200 variants from decomp-permuter
-// didn't change that. If the first two bytes of dns1 are volatile, the register is right, but address[0] is loaded too late.
-// When registers are assigned, the original has already compared address[0] before it loads dns1[2]; the compiler compares later.
 static void func_ov062_02163cd0(DWCACWork *work) {
     DWCACConfigAp *config;
     SOCInAddr dns1;
     SOCInAddr dns2;
     int sum;
 
-    if (work->apType >= DWC_AC_TYPE_USB) {
+    if (work->apType < DWC_AC_TYPE_USB) {
+        config = &work->config[func_ov062_02161bec(work->apType)];
+    } else {
         return;
     }
-    config = &work->config[func_ov062_02161bec(work->apType)];
     sum = config->dns1[0] + config->dns1[1] + config->dns1[2] + config->dns1[3];
     if (config->address[0] != 0) {
         return;

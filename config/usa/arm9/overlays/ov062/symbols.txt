@@ -67,16 +67,16 @@ func_ov062_02163790 kind:function(arm,size=0x60) addr:0x02163790 local
 func_ov062_021637f0 kind:function(arm,size=0x24) addr:0x021637f0 local
 func_ov062_02163814 kind:function(arm,size=0x88) addr:0x02163814
 func_ov062_0216389c kind:function(arm,size=0xfc) addr:0x0216389c
-func_ov062_02163998 kind:function(arm,size=0x64) addr:0x02163998
-func_ov062_021639fc kind:function(arm,size=0x90) addr:0x021639fc
-func_ov062_02163a8c kind:function(arm,size=0x2c) addr:0x02163a8c
-func_ov062_02163ab8 kind:function(arm,size=0x6c) addr:0x02163ab8
-func_ov062_02163b24 kind:function(arm,size=0x14) addr:0x02163b24
-func_ov062_02163b38 kind:function(arm,size=0x30) addr:0x02163b38
-func_ov062_02163b68 kind:function(arm,size=0xc0) addr:0x02163b68
-func_ov062_02163c28 kind:function(arm,size=0x54) addr:0x02163c28
-func_ov062_02163c7c kind:function(arm,size=0x54) addr:0x02163c7c
-func_ov062_02163cd0 kind:function(arm,size=0x88) addr:0x02163cd0
+func_ov062_02163998 kind:function(arm,size=0x64) addr:0x02163998 local
+func_ov062_021639fc kind:function(arm,size=0x90) addr:0x021639fc local
+func_ov062_02163a8c kind:function(arm,size=0x2c) addr:0x02163a8c local
+func_ov062_02163ab8 kind:function(arm,size=0x6c) addr:0x02163ab8 local
+func_ov062_02163b24 kind:function(arm,size=0x14) addr:0x02163b24 local
+func_ov062_02163b38 kind:function(arm,size=0x30) addr:0x02163b38 local
+func_ov062_02163b68 kind:function(arm,size=0xc0) addr:0x02163b68 local
+func_ov062_02163c28 kind:function(arm,size=0x54) addr:0x02163c28 local
+func_ov062_02163c7c kind:function(arm,size=0x54) addr:0x02163c7c local
+func_ov062_02163cd0 kind:function(arm,size=0x88) addr:0x02163cd0 local
 func_ov062_02163d58 kind:function(arm,size=0x38) addr:0x02163d58
 func_ov062_02163d90 kind:function(arm,size=0x28) addr:0x02163d90
 func_ov062_02163db8 kind:function(arm,size=0x4c) addr:0x02163db8
@@ -2614,7 +2614,7 @@ data_ov062_021c66b0 kind:data(any) addr:0x021c66b0 local
 data_ov062_021c66b8 kind:data(any) addr:0x021c66b8 local
 data_ov062_021c66c0 kind:data(any) addr:0x021c66c0 local
 data_ov062_021c66cc kind:data(any) addr:0x021c66cc local
-data_ov062_021c6700 kind:data(any) addr:0x021c6700
+data_ov062_021c6700 kind:data(any) addr:0x021c6700 local
 @8878 kind:data(any) addr:0x021c6758 local
 @8876 kind:data(any) addr:0x021c675b local
 data_ov062_021c6774 kind:data(any) addr:0x021c6774 local
@@ -2812,7 +2812,7 @@ no_certificate_alert kind:data(any) addr:0x021c9d8c local
 WCM_Bssid_Any kind:data(any) addr:0x021c9d94
 WCM_Essid_Any kind:data(any) addr:0x021c9d9c
 @9026 kind:data(any) addr:0x021c9dc0 local
-data_ov062_021c9dcc kind:data(any) addr:0x021c9dcc
+@8827 kind:data(any) addr:0x021c9dcc local
 data_ov062_021c9dd8 kind:data(any) addr:0x021c9dd8 local
 data_ov062_021c9ddc kind:data(any) addr:0x021c9ddc local
 data_ov062_021c9de0 kind:data(any) addr:0x021c9de0 local
