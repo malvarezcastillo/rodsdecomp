@@ -1401,13 +1401,13 @@ func_ov062_02193d50 kind:function(arm,size=0x2c) addr:0x02193d50
 func_ov062_02193d7c kind:function(arm,size=0x48) addr:0x02193d7c
 func_ov062_02193dc4 kind:function(arm,size=0x4c) addr:0x02193dc4 local
 func_ov062_02193e10 kind:function(arm,size=0x184) addr:0x02193e10
-func_ov062_02193f94 kind:function(arm,size=0x34) addr:0x02193f94
+func_ov062_02193f94 kind:function(arm,size=0x34) addr:0x02193f94 local
 func_ov062_02193fc8 kind:function(arm,size=0xe4) addr:0x02193fc8
 func_ov062_021940ac kind:function(arm,size=0x18) addr:0x021940ac
-func_ov062_021940c4 kind:function(arm,size=0x90) addr:0x021940c4
-func_ov062_02194154 kind:function(arm,size=0x158) addr:0x02194154
-func_ov062_021942ac kind:function(arm,size=0x10c) addr:0x021942ac
-func_ov062_021943b8 kind:function(arm,size=0x13c) addr:0x021943b8
+func_ov062_021940c4 kind:function(arm,size=0x90) addr:0x021940c4 local
+func_ov062_02194154 kind:function(arm,size=0x158) addr:0x02194154 local
+func_ov062_021942ac kind:function(arm,size=0x10c) addr:0x021942ac local
+func_ov062_021943b8 kind:function(arm,size=0x13c) addr:0x021943b8 local
 func_ov062_021944f4 kind:function(arm,size=0x32c) addr:0x021944f4
 func_ov062_02194820 kind:function(arm,size=0x44) addr:0x02194820
 func_ov062_02194864 kind:function(arm,size=0x14) addr:0x02194864
@@ -2764,9 +2764,9 @@ sZeroAddress kind:data(any) addr:0x021c9938 local
 sCells kind:data(any) addr:0x021c993c local
 sPalettes kind:data(any) addr:0x021c994b local
 sPositions kind:data(any) addr:0x021c995a local
-data_ov062_021c9970 kind:data(any) addr:0x021c9970
-data_ov062_021c9978 kind:data(any) addr:0x021c9978
-data_ov062_021c9984 kind:data(any) addr:0x021c9984
+sEmptyBssid kind:data(any) addr:0x021c9970 local
+sUsbId kind:data(any) addr:0x021c9978 local
+sScan kind:data(any) addr:0x021c9984 local
 sTextInset kind:data(any) addr:0x021c99c8 local
 @10377 kind:data(any) addr:0x021c99cc local
 sTopRect kind:data(any) addr:0x021c99d2 local
@@ -3880,7 +3880,7 @@ sSettings kind:bss addr:0x021d2628 local
 sSound kind:bss addr:0x021d262c local
 sMap kind:bss addr:0x021d2630 local
 sSteps kind:bss addr:0x021d2634 local
-data_ov062_021d2638 kind:bss addr:0x021d2638
+sUsb kind:bss addr:0x021d2638 local
 sWindow kind:bss addr:0x021d263c local
 data_ov062_021d2640 kind:bss addr:0x021d2640
 data_ov062_021d2644 kind:bss addr:0x021d2644
