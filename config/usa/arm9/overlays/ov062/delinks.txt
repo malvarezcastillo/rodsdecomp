@@ -253,6 +253,30 @@ libs/NitroDWC/libraries/util/src/sceneinit.c:
     .data       start:0x021cbb10 end:0x021cbcb4
     .bss        start:0x021d2578 end:0x021d257c
 
+libs/NitroDWC/libraries/util/src/scenesetaosscomplete.c:
+    complete
+    .text       start:0x02187e18 end:0x0218800c
+    .data       start:0x021cbe68 end:0x021cbe7c
+    .bss        start:0x021d25b4 end:0x021d25b8
+
+libs/NitroDWC/libraries/util/src/scenesetrakucomplete.c:
+    complete
+    .text       start:0x0218e350 end:0x0218e558
+    .data       start:0x021cc080 end:0x021cc094
+    .bss        start:0x021d25e0 end:0x021d25e4
+
+libs/NitroDWC/libraries/util/src/scenesettestcomplete.c:
+    complete
+    .text       start:0x02190814 end:0x02190a88
+    .data       start:0x021cc214 end:0x021cc228
+    .bss        start:0x021d2604 end:0x021d2608
+
+libs/NitroDWC/libraries/util/src/scenesetusbcomplete.c:
+    complete
+    .text       start:0x02190cdc end:0x02190ee8
+    .data       start:0x021cc23c end:0x021cc250
+    .bss        start:0x021d2608 end:0x021d260c
+
 libs/NitroDWC/libraries/util/src/screen.c:
     complete
     .text       start:0x02191870 end:0x02191a84

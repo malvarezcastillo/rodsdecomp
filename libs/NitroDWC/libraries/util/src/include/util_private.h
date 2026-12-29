@@ -11,6 +11,15 @@ extern "C" {
 
 #define UTIL_SCREEN_MAX 2
 
+#define UTIL_SCENE_PLANES (GX_PLANEMASK_BG0 | GX_PLANEMASK_BG2 | GX_PLANEMASK_OBJ)
+
+enum {
+    UTIL_FADE_FROM_BLACK,
+    UTIL_FADE_TO_BLACK,
+    UTIL_FADE_FROM_WHITE,
+    UTIL_FADE_TO_WHITE
+};
+
 #define UTIL_TASK_PRIORITY_MAX 0xff
 #define UTIL_TASK_PRIORITY_UI 120
 #define UTIL_TASK_PRIORITY_VRAM 200
@@ -335,8 +344,26 @@ void func_ov062_0218475c(void);
 // scenemenu.c
 void func_ov062_021849ec(void);
 
+// scenesetaosscomplete.c
+void func_ov062_02187e18(void);
+
+// scenesetlist.c
+void func_ov062_0218b3ec(void);
+
+// scenesetrakucomplete.c
+void func_ov062_0218e350(void);
+
 // scenesetselectap.c
 void func_ov062_0218eed0(void);
+
+// scenesettestcomplete.c
+void func_ov062_02190814(void);
+
+// scenesettestconfirm.c
+void func_ov062_02190a88(void);
+
+// scenesetusbcomplete.c
+void func_ov062_02190cdc(void);
 
 // screen.c
 void func_ov062_02191870(const void *map);
