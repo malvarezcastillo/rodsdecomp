@@ -42,6 +42,7 @@ struct GameData {
     /* 168C */ u8 mUnk_168C[0x28];
     /* 16B4 */ char mLoginName[32];
     /* 16D4 */ u8 mUnk_16D4[0x329];
+    /* 168C */ u8 mUnk_168C[0x371];
     /* 19FD */ u8 mUnk_19FD;
     /* 19FE */ u8 mUnk_19FE[2];
     /* 1A00 */ SaveData *mSaveData;

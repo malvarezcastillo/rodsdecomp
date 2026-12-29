@@ -318,7 +318,7 @@ bool cFieldMenuMode::vfunc_60(MenuTouch *touch, u8 index) {
 
 void cFieldMenuMode::vfunc_58() {}
 
-s32 cFieldMenuMode::vfunc_68() {
+s32 cFieldMenuMode::vfunc_68(s32 id, s32 arg, s16 *values, s32 count) {
     return 0;
 }
 

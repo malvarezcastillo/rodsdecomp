@@ -15,6 +15,7 @@ public:
     /* 0C */
 
     SkillHit();
+    ~SkillHit();
     void Start(u8 source, u8 target, cSkillObject *skill, s16 interval, u8 count);
     void Stop();
     void Update();

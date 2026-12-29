@@ -116,7 +116,7 @@ void SkillTrap::Trigger() {
     cAttack *attack       = AttackManager::GetInstance()->CreateAttack(attackData, position, 0, false, 0);
     if (attack) {
         attack->mUnk_50 = caster->mId;
-        attack->mUnk_54 = mSkill->mUnk_1EC;
+        attack->mUnk_54 = mSkill->mIndex;
         attack->func_0205f55c((data->vfunc_30() << 12) / 100);
         attack->mUnk_38 = data->vfunc_48() << 12;
     }

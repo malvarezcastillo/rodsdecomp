@@ -3,6 +3,7 @@
 #include "Character/CharacterStats.hpp"
 #include "Character/cCharacterManager.hpp"
 #include "Graphics/cBase3DObject.hpp"
+#include "Map/Collision.hpp"
 
 class cCharacter : public cBase3DObject {
 public:
@@ -112,6 +113,7 @@ public:
     void ClearFlag(u32 flag) {
         mFlags &= ~flag;
     }
+    Cylinder GetCylinder();
     void func_0204f040(s32 amount, s32 type, s32 arg);
     void func_0204ccd0(s32 hp, bool arg);
     static s32 Direction4(u16 angle);

@@ -43,7 +43,7 @@ void SkillHit::Update() {
         return;
     }
     if (!mTimer) {
-        data_020ddb08->func_02050a38(mTarget, mSource, (s16) mSkill->mUnk_1EC, 0, 0);
+        data_020ddb08->func_02050a38(mTarget, mSource, (s16) mSkill->mIndex, 0, 0);
         if (target->mUnk_3A4 != 3 && target->mUnk_3A4 != 4 && target->mUnk_3A4 != 6) {
             target->func_0204be30(7, FX32_ONE);
         }

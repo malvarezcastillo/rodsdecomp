@@ -3,11 +3,29 @@
 #include "Graphics/cBase3DObject.hpp"
 
 struct AttackData {
-    /* 00 */ u8 mUnk_00[8];
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
     /* 08 */ fx32 mRadius;
-    /* 0C */ u8 mUnk_0C[8];
+    /* 0C */ s32 mUnk_0C;
+    /* 10 */ s32 mUnk_10;
     /* 14 */ fx32 mHeight;
-    /* 18 */ u8 mUnk_18[0x40];
+    /* 18 */ s32 mUnk_18;
+    /* 1C */ s32 mUnk_1C;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2C */ s32 mUnk_2C;
+    /* 30 */ s32 mUnk_30;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+    /* 3C */ s32 mUnk_3C;
+    /* 40 */ u16 mUnk_40;
+    /* 42 */ u16 mLifetime;
+    /* 44 */ s32 mUnk_44;
+    /* 48 */ u32 mFlags;
+    /* 4C */ s32 mUnk_4C;
+    /* 50 */ s32 mUnk_50;
+    /* 54 */ s32 mUnk_54;
     /* 58 */
 };
 
@@ -38,4 +56,5 @@ public:
     static AttackManager *GetInstance();
     cAttack *CreateAttack(const AttackData *data, const VecFx32 &position, u16 arg, bool flag, u8 arg5);
     cAttack *GetAttack(u8 id);
+    void func_02060300(u8 slot, u16 skill);
 };

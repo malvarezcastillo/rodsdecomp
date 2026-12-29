@@ -2359,7 +2359,7 @@ func_0204b814 kind:function(thumb,size=0xa) addr:0x0204b814
 func_0204b820 kind:function(thumb,size=0x2c) addr:0x0204b820
 func_0204b84c kind:function(thumb,size=0xa) addr:0x0204b84c
 func_0204b858 kind:function(thumb,size=0xa) addr:0x0204b858
-func_0204b864 kind:function(thumb,size=0x58) addr:0x0204b864
+_ZN10cCharacter11GetCylinderEv kind:function(thumb,size=0x58) addr:0x0204b864
 func_0204b8bc kind:function(thumb,size=0x2f4) addr:0x0204b8bc
 func_0204bbb0 kind:function(thumb,size=0x14) addr:0x0204bbb0
 func_0204bbc4 kind:function(thumb,size=0x14) addr:0x0204bbc4
@@ -2767,7 +2767,7 @@ _ZN13EffectManager9GetEffectEt kind:function(thumb,size=0x10) addr:0x0205bbf4
 func_0205bc04 kind:function(thumb,size=0x1a) addr:0x0205bc04
 _ZN13EffectManager12UpdateEffectEii kind:function(thumb,size=0x3e) addr:0x0205bc20
 func_0205bc60 kind:function(thumb,size=0x1c) addr:0x0205bc60
-func_0205bc7c kind:function(thumb,size=0x3a) addr:0x0205bc7c
+_ZN13EffectManager13func_0205bc7cEht kind:function(thumb,size=0x3a) addr:0x0205bc7c
 _ZN13EffectManager13func_0205bcb8Ev kind:function(thumb,size=0x2a) addr:0x0205bcb8
 _ZN12EffectParams4InitEv kind:function(thumb,size=0x2c) addr:0x0205bce4
 _ZN13EffectManager13func_0205bd10Ei kind:function(thumb,size=0x24) addr:0x0205bd10
@@ -2868,7 +2868,7 @@ _ZN14cFieldMenuMode8vfunc_64EP9MenuTouchh kind:function(thumb,size=0x4) addr:0x0
 _ZN14cFieldMenuMode8vfunc_5CEP9MenuTouchh kind:function(thumb,size=0x4) addr:0x0205e8f8
 _ZN14cFieldMenuMode8vfunc_60EP9MenuTouchh kind:function(thumb,size=0x4) addr:0x0205e8fc
 _ZN14cFieldMenuMode8vfunc_58Ev kind:function(thumb,size=0x2) addr:0x0205e900
-_ZN14cFieldMenuMode8vfunc_68Ev kind:function(thumb,size=0x4) addr:0x0205e904
+_ZN14cFieldMenuMode8vfunc_68EiiPsi kind:function(thumb,size=0x4) addr:0x0205e904
 _ZN14cFieldMenuMode8vfunc_6CEv kind:function(thumb,size=0x2) addr:0x0205e908
 _Z15DrawTouchStrokePvtiit kind:function(thumb,size=0x2b4) addr:0x0205e90c
 func_0205ebc0 kind:function(thumb,size=0xb4) addr:0x0205ebc0
@@ -2906,7 +2906,7 @@ func_02060258 kind:function(thumb,size=0x30) addr:0x02060258
 _ZN13AttackManager5ClearEv kind:function(thumb,size=0x18) addr:0x02060288
 _ZN13AttackManager9GetAttackEh kind:function(thumb,size=0x20) addr:0x020602a0
 func_020602c0 kind:function(thumb,size=0x3e) addr:0x020602c0
-func_02060300 kind:function(thumb,size=0x46) addr:0x02060300
+_ZN13AttackManager13func_02060300Eht kind:function(thumb,size=0x46) addr:0x02060300
 _ZN9LuaScriptC1Ev kind:function(thumb,size=0x6) addr:0x02060348
 _ZN9LuaScriptC1EP9lua_State kind:function(thumb,size=0x4) addr:0x02060350
 _ZN9LuaScriptD1Ev kind:function(thumb,size=0x2) addr:0x02060354
@@ -3470,7 +3470,7 @@ _ZN15FieldController13func_02076c08Ev kind:function(thumb,size=0x40) addr:0x0207
 func_02076c48 kind:function(thumb,size=0x34) addr:0x02076c48
 func_02076c7c kind:function(thumb,size=0x54) addr:0x02076c7c
 func_02076cd0 kind:function(thumb,size=0x20c) addr:0x02076cd0
-func_02076edc kind:function(thumb,size=0x1d0) addr:0x02076edc
+_ZN15FieldController13func_02076edcEiiP8cVecFx32b kind:function(thumb,size=0x1d0) addr:0x02076edc
 func_020770ac kind:function(thumb,size=0x158) addr:0x020770ac
 func_02077204 kind:function(thumb,size=0x34) addr:0x02077204
 func_02077238 kind:function(thumb,size=0x10b0) addr:0x02077238
@@ -4659,18 +4659,18 @@ _ZN11SaveManager4PollEv kind:function(thumb,size=0x4c) addr:0x02096b14
 _ZN11SaveManager10SetRegionsEPKNS_6RegionEi kind:function(thumb,size=0x3a) addr:0x02096b60
 _ZN11SaveManager5StartEi kind:function(thumb,size=0x50) addr:0x02096b9c
 func_02096bec kind:function(thumb,size=0x14) addr:0x02096bec
-func_02096c00 kind:function(thumb,size=0x70) addr:0x02096c00
+_ZN12cSkillObjectC1Ev kind:function(thumb,size=0x70) addr:0x02096c00
 _ZN12cSkillObjectD1Ev kind:function(thumb,size=0x40) addr:0x02096c70
 _ZN12cSkillObjectD0Ev kind:function(thumb,size=0x48) addr:0x02096cb0
 func_02096cf8 kind:function(thumb,size=0xe4) addr:0x02096cf8
-func_02096ddc kind:function(thumb,size=0x5cc) addr:0x02096ddc
-func_020973a8 kind:function(thumb,size=0x188) addr:0x020973a8
-func_02097530 kind:function(thumb,size=0xe8) addr:0x02097530
-func_02097618 kind:function(thumb,size=0x28c) addr:0x02097618
-func_020978a4 kind:function(thumb,size=0x25c) addr:0x020978a4
+_ZN12cSkillObject13func_02096ddcEv kind:function(thumb,size=0x5cc) addr:0x02096ddc
+_ZN12cSkillObject13func_020973a8Ev kind:function(thumb,size=0x188) addr:0x020973a8
+_ZN12cSkillObject5StartEshs kind:function(thumb,size=0xe8) addr:0x02097530
+_ZN12cSkillObject5StartEshssRK8cVecFx32 kind:function(thumb,size=0x28c) addr:0x02097618
+_ZN12cSkillObject5StartEshssPK8cVecFx32jtih kind:function(thumb,size=0x25c) addr:0x020978a4
 _ZN12cSkillObject4StopEv kind:function(thumb,size=0x104) addr:0x02097b00
-func_02097c04 kind:function(thumb,size=0xa) addr:0x02097c04
-func_02097c10 kind:function(thumb,size=0xc) addr:0x02097c10
+_ZN12cSkillObject13func_02097c04Eiib kind:function(thumb,size=0xa) addr:0x02097c04
+_ZN12cSkillObject13func_02097c10Ei kind:function(thumb,size=0xc) addr:0x02097c10
 func_02097c1c kind:function(thumb,size=0x1c0) addr:0x02097c1c
 func_02097ddc kind:function(thumb,size=0xe8) addr:0x02097ddc
 func_02097ec4 kind:function(thumb,size=0x4c) addr:0x02097ec4
@@ -4697,47 +4697,47 @@ func_02098fd4 kind:function(thumb,size=0x168) addr:0x02098fd4
 func_0209913c kind:function(thumb,size=0xc4) addr:0x0209913c
 func_02099200 kind:function(thumb,size=0x90) addr:0x02099200
 func_02099290 kind:function(thumb,size=0x90) addr:0x02099290
-func_02099320 kind:function(thumb,size=0x2) addr:0x02099320
-func_02099324 kind:function(thumb,size=0x2) addr:0x02099324
-func_02099328 kind:function(thumb,size=0x84) addr:0x02099328
+_ZN8SkillHitD1Ev kind:function(thumb,size=0x2) addr:0x02099320
+_ZN9SkillTrapD1Ev kind:function(thumb,size=0x2) addr:0x02099324
+_ZN12SkillManagerC1Ev kind:function(thumb,size=0x84) addr:0x02099328
 _ZN12SkillManager11GetInstanceEv kind:function(thumb,size=0x30) addr:0x020993ac
-func_020993dc kind:function(thumb,size=0xa4) addr:0x020993dc
-func_02099480 kind:function(thumb,size=0x1a) addr:0x02099480
-func_0209949c kind:function(thumb,size=0x250) addr:0x0209949c
-func_020996ec kind:function(thumb,size=0x178) addr:0x020996ec
-func_02099864 kind:function(thumb,size=0x1a) addr:0x02099864
-func_02099880 kind:function(thumb,size=0x20) addr:0x02099880
-func_020998a0 kind:function(thumb,size=0x14) addr:0x020998a0
+_ZN12SkillManager4InitEv kind:function(thumb,size=0xa4) addr:0x020993dc
+_ZN12SkillManager13func_02099480Ev kind:function(thumb,size=0x1a) addr:0x02099480
+_ZN12SkillManager6UpdateEv kind:function(thumb,size=0x250) addr:0x0209949c
+_ZN12SkillManager4DrawEv kind:function(thumb,size=0x178) addr:0x020996ec
+_ZN12SkillManager10UpdateHitsEv kind:function(thumb,size=0x1a) addr:0x02099864
+_ZN12SkillManager13func_02099880Eiiib kind:function(thumb,size=0x20) addr:0x02099880
+_ZN12SkillManager13func_020998a0Eii kind:function(thumb,size=0x14) addr:0x020998a0
 _ZN12SkillManager13func_020998b4Ev kind:function(thumb,size=0xac) addr:0x020998b4
-func_02099960 kind:function(thumb,size=0x3e) addr:0x02099960
-func_020999a0 kind:function(thumb,size=0x50) addr:0x020999a0
-func_020999f0 kind:function(thumb,size=0x62) addr:0x020999f0
-func_02099a54 kind:function(thumb,size=0x54) addr:0x02099a54
-func_02099aa8 kind:function(thumb,size=0x88) addr:0x02099aa8
-func_02099b30 kind:function(thumb,size=0x28) addr:0x02099b30
-func_02099b58 kind:function(thumb,size=0xa8) addr:0x02099b58
-func_02099c00 kind:function(thumb,size=0x4c) addr:0x02099c00
-func_02099c4c kind:function(thumb,size=0x5c) addr:0x02099c4c
+_ZN12SkillManager10StartSkillEshs kind:function(thumb,size=0x3e) addr:0x02099960
+_ZN12SkillManager10StartSkillEshssRK8cVecFx32 kind:function(thumb,size=0x50) addr:0x020999a0
+_ZN12SkillManager10StartSkillEshssPK8cVecFx32jtih kind:function(thumb,size=0x62) addr:0x020999f0
+_ZN12SkillManager8StartHitEhhP12cSkillObjectsh kind:function(thumb,size=0x54) addr:0x02099a54
+_ZN12SkillManager9StartTrapEP12cSkillObjectRK8cVecFx32sth kind:function(thumb,size=0x88) addr:0x02099aa8
+_ZN12SkillManager11UpdateTrapsEv kind:function(thumb,size=0x28) addr:0x02099b30
+_ZN12SkillManager10CheckTrapsEv kind:function(thumb,size=0xa8) addr:0x02099b58
+_ZN12SkillManager8FindTrapEii kind:function(thumb,size=0x4c) addr:0x02099c00
+_ZN12SkillManager8FindTrapERK8cVecFx32 kind:function(thumb,size=0x5c) addr:0x02099c4c
 _ZN9SkillTrap11GetPositionEv kind:function(thumb,size=0xc) addr:0x02099ca8
 _ZN12SkillManager12TriggerTrapsERK8cVecFx32iih kind:function(thumb,size=0x50) addr:0x02099cb4
-func_02099d04 kind:function(thumb,size=0x28) addr:0x02099d04
-func_02099d2c kind:function(thumb,size=0x28) addr:0x02099d2c
-func_02099d54 kind:function(thumb,size=0x34) addr:0x02099d54
-func_02099d88 kind:function(thumb,size=0x60) addr:0x02099d88
-func_02099de8 kind:function(thumb,size=0x140) addr:0x02099de8
+_ZN12SkillManager12StartDrawingEv kind:function(thumb,size=0x28) addr:0x02099d04
+_ZN12SkillManager11StopDrawingEv kind:function(thumb,size=0x28) addr:0x02099d2c
+_ZN12SkillManager11ClearPointsEv kind:function(thumb,size=0x34) addr:0x02099d54
+_ZN12SkillManager8AddPointEii kind:function(thumb,size=0x60) addr:0x02099d88
+_ZN12SkillManager9GetCircleEP8cVecFx32Pi kind:function(thumb,size=0x140) addr:0x02099de8
 _ZN12SkillManager13func_02099f28Ett kind:function(thumb,size=0x1c) addr:0x02099f28
 _ZN12SkillManager13func_02099f44Ev kind:function(thumb,size=0xc) addr:0x02099f44
 _ZN12SkillManager13func_02099f50Et kind:function(thumb,size=0xc) addr:0x02099f50
 _ZN12SkillManager13GetAttackDataEhh kind:function(thumb,size=0x90) addr:0x02099f5c
-func_02099fec kind:function(thumb,size=0x6a) addr:0x02099fec
-func_0209a058 kind:function(thumb,size=0x10) addr:0x0209a058
-func_0209a068 kind:function(thumb,size=0x44) addr:0x0209a068
-func_0209a0ac kind:function(thumb,size=0x18) addr:0x0209a0ac
-func_0209a0c4 kind:function(thumb,size=0x20) addr:0x0209a0c4
-func_0209a0e4 kind:function(thumb,size=0x20) addr:0x0209a0e4
-func_0209a104 kind:function(thumb,size=0x328) addr:0x0209a104
+_ZN12SkillManager14StopDuplicatesEhss kind:function(thumb,size=0x6a) addr:0x02099fec
+_ZN12SkillManager9SetAttackEihh kind:function(thumb,size=0x10) addr:0x0209a058
+_ZN12SkillManager10StopAttackEi kind:function(thumb,size=0x44) addr:0x0209a068
+_ZN12SkillManager13func_0209a0acEhtt kind:function(thumb,size=0x18) addr:0x0209a0ac
+_ZN12SkillManager13func_0209a0c4Eh kind:function(thumb,size=0x20) addr:0x0209a0c4
+_ZN12SkillManager11ShakeCameraEiii kind:function(thumb,size=0x20) addr:0x0209a0e4
+_ZN12SkillManager6CanUseEihhbh kind:function(thumb,size=0x328) addr:0x0209a104
 _ZN12SkillManager13func_0209a42cEihh kind:function(thumb,size=0x8a) addr:0x0209a42c
-func_0209a4b8 kind:function(thumb,size=0x34) addr:0x0209a4b8
+_ZN12SkillManager13func_0209a4b8Ei kind:function(thumb,size=0x34) addr:0x0209a4b8
 func_0209a4ec kind:function(thumb,size=0x2c) addr:0x0209a4ec
 func_0209a518 kind:function(thumb,size=0x48) addr:0x0209a518
 func_0209a560 kind:function(thumb,size=0x2a) addr:0x0209a560
@@ -5959,31 +5959,32 @@ data_020b9a81 kind:data(any) addr:0x020b9a81
 data_020b9a8b kind:data(any) addr:0x020b9a8b
 data_020b9a9a kind:data(any) addr:0x020b9a9a
 data_020b9aae kind:data(any) addr:0x020b9aae
-data_020b9adc kind:data(any) addr:0x020b9adc
-data_020b9b34 kind:data(any) addr:0x020b9b34
-data_020b9b90 kind:data(any) addr:0x020b9b90
-data_020b9c40 kind:data(any) addr:0x020b9c40
-data_020b9cf0 kind:data(any) addr:0x020b9cf0
-data_020b9da0 kind:data(any) addr:0x020b9da0
-data_020b9e50 kind:data(any) addr:0x020b9e50
-data_020b9f00 kind:data(any) addr:0x020b9f00
-data_020b9fb0 kind:data(any) addr:0x020b9fb0
-data_020ba060 kind:data(any) addr:0x020ba060
-data_020ba110 kind:data(any) addr:0x020ba110
-data_020ba1c0 kind:data(any) addr:0x020ba1c0
-data_020ba270 kind:data(any) addr:0x020ba270
-data_020ba320 kind:data(any) addr:0x020ba320
-data_020ba3d0 kind:data(any) addr:0x020ba3d0
-data_020ba480 kind:data(any) addr:0x020ba480
-data_020ba530 kind:data(any) addr:0x020ba530
-data_020ba5e0 kind:data(any) addr:0x020ba5e0
-data_020ba690 kind:data(any) addr:0x020ba690
-data_020ba740 kind:data(any) addr:0x020ba740
-data_020ba7f0 kind:data(any) addr:0x020ba7f0
-data_020ba8a0 kind:data(any) addr:0x020ba8a0
-data_020ba950 kind:data(any) addr:0x020ba950
-data_020baa00 kind:data(any) addr:0x020baa00
-data_020baab0 kind:data(any) addr:0x020baab0
+sSpearAttack kind:data(any) addr:0x020b9adc local
+sAttackData kind:data(any) addr:0x020b9b34 local
+sAttack15 kind:data(any) addr:0x020b9b90 local
+sAttack20 kind:data(any) addr:0x020b9c40 local
+sAttack21 kind:data(any) addr:0x020b9cf0 local
+sAttack17 kind:data(any) addr:0x020b9da0 local
+sAttack22 kind:data(any) addr:0x020b9e50 local
+sAttack16 kind:data(any) addr:0x020b9f00 local
+sAttack03 kind:data(any) addr:0x020b9fb0 local
+sAttack14 kind:data(any) addr:0x020ba060 local
+sAttack13 kind:data(any) addr:0x020ba110 local
+sAttack12 kind:data(any) addr:0x020ba1c0 local
+sAttack09 kind:data(any) addr:0x020ba270 local
+sAttack18 kind:data(any) addr:0x020ba320 local
+sAttack10 kind:data(any) addr:0x020ba3d0 local
+sAttack08 kind:data(any) addr:0x020ba480 local
+sAttack07 kind:data(any) addr:0x020ba530 local
+sAttack06 kind:data(any) addr:0x020ba5e0 local
+sAttack05 kind:data(any) addr:0x020ba690 local
+sAttack04 kind:data(any) addr:0x020ba740 local
+sAttack11 kind:data(any) addr:0x020ba7f0 local
+sAttack02 kind:data(any) addr:0x020ba8a0 local
+sAttack01 kind:data(any) addr:0x020ba950 local
+sAttack00 kind:data(any) addr:0x020baa00 local
+sAttack19 kind:data(any) addr:0x020baab0 local
+data_020bab60 kind:data(any) addr:0x020bab60
 data_020bab68 kind:data(any) addr:0x020bab68
 data_020bab78 kind:data(any) addr:0x020bab78
 data_020bab7a kind:data(any) addr:0x020bab7a
@@ -7435,7 +7436,7 @@ sRecruitEquipment kind:bss addr:0x0214b547 local
 sBonuses kind:bss addr:0x0214b628 local
 sInstance kind:bss addr:0x0214bb5c local
 sInstance kind:bss addr:0x0214bb60 local
-data_0214bb64 kind:bss addr:0x0214bb64
+sInstance kind:bss addr:0x0214bb64 local
 sInstance kind:bss addr:0x0214bb68 local
 sInstance kind:bss addr:0x0214bb6c local
 sInstance kind:bss addr:0x0214bb70 local

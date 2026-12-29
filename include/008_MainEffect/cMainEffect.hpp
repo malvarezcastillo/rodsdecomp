@@ -12,6 +12,9 @@ public:
     /* 38 */ s32 mUnk_38;
     /* 3C ... */
 
+    void DrawGauge(fx32 percent, fx32 x, fx32 y, fx32 width, fx32 height, s32 a, s32 b, s32 c, s32 d);
+    void func_ov008_021573bc();
+    void func_ov008_021573c4();
     void ShowMoneyWindow();
     void HideMoneyWindow();
     void func_ov008_021553f4();

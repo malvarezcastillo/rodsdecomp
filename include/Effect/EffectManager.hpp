@@ -44,6 +44,7 @@ public:
     u16 func_0205bae0(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag, u8 type, u16 id);
     u16 func_0205bb4c(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag);
     void RemoveEffect(u16 id);
+    void func_0205bc7c(u8 slot, u16 skill);
     void func_0205bcb8();
     void UpdateEffect(s32 id, fx32 step);
     void func_0205bd10(s32 arg);

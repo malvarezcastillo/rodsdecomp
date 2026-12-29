@@ -17,6 +17,7 @@ public:
     /* 24 */
 
     SkillTrap();
+    ~SkillTrap();
     void Start(cSkillObject *skill, const cVecFx32 &position, s16 skillId, u16 lifetime, u8 side);
     void Stop();
     void Update();

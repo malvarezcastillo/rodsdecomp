@@ -2,6 +2,8 @@
 
 #include "System/Touch.hpp"
 
+class cVecFx32;
+
 class FieldController {
 public:
     /* 000 */ u8 mUnk_00[0xF7C];
@@ -16,6 +18,7 @@ public:
     void func_02079d5c();
     void func_02076bf8(u8 slot);
     void func_02076c08();
+    bool func_02076edc(s32 x, s32 y, cVecFx32 *position, bool arg);
     void ChangeMap(s32 type, s32 number, s32 position, s32 arg);
 
     void SetMode(s32 mode) {
