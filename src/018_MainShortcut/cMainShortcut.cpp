@@ -388,15 +388,12 @@ void cMainShortcut::DrawNotice() {
     }
 }
 
-// Fake match: only level 3 keeps the byte conversion before the second button state lookup.
-#pragma push
-#pragma optimization_level 3
 void cMainShortcut::DrawButtons() {
     s32 back = MenuManager::GetInstance()->GetButtonState(0);
     DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 2, (u8) back, 0);
-    u8 seq;
+    MenuButtonSequence seq;
     {
-        seq        = MenuManager::GetInstance()->GetButtonState(1) ? 8 : 7;
+        seq        = GetButtonSequence(1, SHORTCUT_BUTTON, SHORTCUT_BUTTON_DOWN);
         s32 y      = MenuManager::GetInstance()->GetButtonState(1);
         u8 palette = mObjPalette.mFirstPalette;
         u16 tile   = mObjChars.mTileOffset;
@@ -405,7 +402,7 @@ void cMainShortcut::DrawButtons() {
                                                            0);
     }
     {
-        seq        = MenuManager::GetInstance()->GetButtonState(2) ? 8 : 7;
+        seq        = GetButtonSequence(2, SHORTCUT_BUTTON, SHORTCUT_BUTTON_DOWN);
         s32 y      = MenuManager::GetInstance()->GetButtonState(2);
         u8 palette = mObjPalette.mFirstPalette;
         u16 tile   = mObjChars.mTileOffset;
@@ -446,7 +443,6 @@ void cMainShortcut::DrawButtons() {
         }
     }
 }
-#pragma pop
 
 void cMainShortcut::DrawCursor() {
     u8 x = 0, y = 192;
