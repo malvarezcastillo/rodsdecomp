@@ -898,12 +898,12 @@ s32 SkillTarget::SelectLevel(u16 elapsed) {
         u8 i;
         for (i = 0; i < mLevel + 1; i++) {
             params.mColor         = GX_RGB(colors.mRgb[i][0], colors.mRgb[i][1], colors.mRgb[i][2]);
-            mSkill->mEffectIds[i] = effects->func_0205bb4c(&params, mSkill->mCaster, offset, false);
+            mSkill->mEffectIds[i] = effects->AttachEffect(&params, mSkill->mCaster, offset, false);
             offset.x += 560;
         }
         for (; i < 4; i++) {
             params.mColor         = GX_RGB(colors.mRgb[4][0], colors.mRgb[4][1], colors.mRgb[4][2]);
-            mSkill->mEffectIds[i] = effects->func_0205bb4c(&params, mSkill->mCaster, offset, false);
+            mSkill->mEffectIds[i] = effects->AttachEffect(&params, mSkill->mCaster, offset, false);
             offset.x += 560;
         }
         mStarted = true;
@@ -959,7 +959,7 @@ void SkillTarget::AttachEffect(u16 id) {
     params.mFlags          = 0x1000;
     s16 target             = mSkill->mTarget;
     EffectManager *effects = EffectManager::GetInstance();
-    mSkill->mEffectIds[0]  = effects->func_0205bb4c(&params, target, offset, false);
+    mSkill->mEffectIds[0]  = effects->AttachEffect(&params, target, offset, false);
 }
 
 bool SkillTarget::FindEnemy(const Point &start, const Point &end) {

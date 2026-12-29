@@ -579,11 +579,11 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                             u16 slot   = mOwner - 29;
                             if (local == true) {
                                 EffectManager *manager = EffectManager::GetInstance();
-                                effect                 = manager->func_0205bae0(&params, mOwner, offset, true, 2, effectId);
+                                effect                 = manager->AttachEffect(&params, mOwner, offset, true, 2, effectId);
                             } else {
                                 params.mFlags |= 1;
                                 EffectManager *manager = EffectManager::GetInstance();
-                                effect = manager->func_0205b994(slot + 61, &params, mOwner, offset, 0, 0, 0, 0);
+                                effect                 = manager->AttachEffect(slot + 61, &params, mOwner, offset, 0, 0, 0, 0);
                                 if (effect != 0xff) {
                                     EffectManager::GetInstance()->GetEffect(effect)->mAlpha = 0;
                                 }
@@ -593,7 +593,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                             }
                         } else if (local == true) {
                             EffectManager *manager = EffectManager::GetInstance();
-                            effect                 = manager->func_0205bae0(&params, mOwner, offset, false, 2, effectId);
+                            effect                 = manager->AttachEffect(&params, mOwner, offset, false, 2, effectId);
                         }
                         if (persist && effect != 0xff) {
                             SetEffect(mCurrent, effect);
@@ -665,7 +665,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                     params.mId         = endEffect;
                     u8 slot            = character->GetId();
                     EffectManager *mgr = EffectManager::GetInstance();
-                    mgr->func_0205bb4c(&params, slot, offset, false);
+                    mgr->AttachEffect(&params, slot, offset, false);
                 }
                 entry->mState = 3;
                 break;
@@ -802,7 +802,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                     params.mFlags      = 0x1000;
                     u8 slot            = character->GetId();
                     EffectManager *mgr = EffectManager::GetInstance();
-                    mgr->func_0205bb4c(&params, slot, offset, false);
+                    mgr->AttachEffect(&params, slot, offset, false);
                 }
                 entry->mState = 3;
                 break;

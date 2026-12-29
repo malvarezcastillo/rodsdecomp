@@ -36,7 +36,7 @@ void cEffectModel::Model::Draw(DisplayList *manager) {
 }
 
 cEffectModel::cEffectModel() {
-    mUnk_20 = 0;
+    mTextureBytes = 0;
 }
 
 cEffectModel::~cEffectModel() {}

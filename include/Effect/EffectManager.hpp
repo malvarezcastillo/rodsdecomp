@@ -3,6 +3,12 @@
 #include "Graphics/cBase3DObject.hpp"
 
 struct EffectParams {
+    enum Type {
+        Cell3D,
+        Model,
+        Particle
+    };
+
     /* 00 */ u8 mType;
     /* 01 */ u8 mUnk_01;
     /* 02 */ u16 mId;
@@ -30,7 +36,7 @@ struct EffectSpawn {
 class cEffect : public cBase3DObject {
 public:
     /* 04 */ EffectParams mParams;
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ u32 mTextureBytes;
     /* 24 */ cVecFx32 mScale;
     /* 34 */ u16 mRotationX;
     /* 36 */ u16 mRotationY;
@@ -40,7 +46,7 @@ public:
     /* 3C */ cVecFx32 mOffset;
     /* 4C */ u8 mCaster;
     /* 4D */ u8 mUnk_4D;
-    /* 4E */ s16 mSkillId;
+    /* 4E */ u16 mSkillId;
     /* 50 */ union {
         u8 mFlags;
         struct {
@@ -80,17 +86,43 @@ public:
 
 class EffectManager {
 public:
+    struct Slot {
+        /* 000 */ EffectManager *mManager;
+        /* 004 */ u8 mId;
+        /* 005 */ bool mUsed;
+        /* 006 */ bool mReserved;
+        /* 008 */ u32 mStorage[0x270 / sizeof(u32)];
+        /* 278 */
+
+        inline cEffect *Construct(EffectParams *params);
+    };
+
+    /* 0000 */ u32 mTextureBytes;
+    /* 0004 */ cEffect *mEffects[64];
+    /* 0104 */ Slot mSlots[64];
+    /* 9F04 */
+
+    EffectManager();
     static EffectManager *GetInstance();
-    cEffect *GetEffect(u16 id);
-    u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg);
-    u16 func_0205b994(u16 id, EffectParams *params, u8 slot, const cVecFx32 &offset, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
-    u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg, s32 type, u16 id);
-    u16 func_0205bae0(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag, u8 type, u16 id);
-    u16 func_0205bb4c(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag);
+    Slot *AllocateSlot(u16 id);
+    void FreeSlot(Slot *slot);
+    u16 CreateEffect(EffectParams *params, const VecFx32 &position, u16 rotationX, u16 rotationY, bool mirror, bool upload);
+    u16 CreateEffect(u16 id, EffectParams *params, const VecFx32 &position, u16 rotationX, u16 rotationY, bool mirror,
+                     bool upload);
+    u16 AttachEffect(u16 id, EffectParams *params, u8 slot, const cVecFx32 &offset, u16 rotationX, u16 rotationY, bool mirror,
+                     bool upload);
+    u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool loop, s32 type, u16 id);
+    u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool loop);
+    u16 AttachEffect(EffectParams *params, u8 slot, const cVecFx32 &offset, bool loop, s32 type, u16 id);
+    u16 AttachEffect(EffectParams *params, u8 slot, const cVecFx32 &offset, bool loop);
     void RemoveEffect(u16 id);
-    void func_0205bc7c(u8 slot, u16 skill);
-    void func_0205bcb8();
+    void RemoveTransientEffects();
+    void RemoveAllEffects();
+    cEffect *GetEffect(u16 id);
+    void Update(fx32 step);
     void UpdateEffect(s32 id, fx32 step);
-    void func_0205bd10(s32 arg);
-    void func_0205bbdc();
+    void Draw();
+    void RemoveSkillEffects(u8 slot, u16 skill);
+    void RemoveSkillEffects();
+    void UploadTextures(bool beginEnd);
 };

@@ -546,7 +546,7 @@ u8 SkillImpact::CreateEffect(s32 target, u16 effect) {
     params.mId     = effect;
     params.mUnk_10 = FX32_CONST(0.5);
     cVecFx32 offset(0, 0, 0);
-    return EffectManager::GetInstance()->func_0205bb4c(&params, target, offset, false);
+    return EffectManager::GetInstance()->AttachEffect(&params, target, offset, false);
 }
 
 void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {

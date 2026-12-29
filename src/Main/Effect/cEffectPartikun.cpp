@@ -24,8 +24,8 @@ void *cEffectPartikun::operator new(size_t size, void *memory) {
 void cEffectPartikun::operator delete(void *memory) {}
 
 cEffectPartikun::cEffectPartikun() {
-    mDelay  = 0;
-    mUnk_20 = 0;
+    mDelay        = 0;
+    mTextureBytes = 0;
 }
 
 cEffectPartikun::~cEffectPartikun() {}
@@ -71,7 +71,7 @@ inline void cEffectPartikun::LoadParticle(bool mirror, bool upload) {
         manager->mTextures.UploadTextures(true);
         manager->mTextures.ClearPending(true);
     }
-    mUnk_20           = mParticle.mTextureBytes;
+    mTextureBytes     = mParticle.mTextureBytes;
     mParticle.mMirror = mirror;
     mParticle.SetAlpha(mParams.mAlpha);
     mParticle.mScale       = mParams.mUnk_0C;

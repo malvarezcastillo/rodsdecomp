@@ -456,7 +456,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                         MenuManager::GetInstance()->func_020617c8(1);
                     }
                     SkillManager::GetInstance()->func_020998b4();
-                    EffectManager::GetInstance()->func_0205bbdc();
+                    EffectManager::GetInstance()->RemoveAllEffects();
                     data_020ddb08->func_020559a4(0);
                     data_020ddb08->func_020559a4(1);
                     data_020ddb08->func_020559a4(2);

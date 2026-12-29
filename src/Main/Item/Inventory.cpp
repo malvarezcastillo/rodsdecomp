@@ -1204,7 +1204,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         params.mUnk_10         = FX32_CONST(0.5);
         params.mFlags          = 0x1000;
         EffectManager *manager = EffectManager::GetInstance();
-        manager->func_0205bb4c(&params, slot, offset, false);
+        manager->AttachEffect(&params, slot, offset, false);
     }
     cCondition *conditions = &character->mStats.mConditions;
     BOOL alive             = character->mStats.mSettings.mBits.mUnk_02 ? 0 : 1;

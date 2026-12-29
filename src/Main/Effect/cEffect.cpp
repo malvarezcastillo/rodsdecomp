@@ -2,7 +2,7 @@
 #include "Effect/EffectManager.hpp"
 
 cEffect::cEffect() {
-    mUnk_20    = 0;
+    mTextureBytes = 0;
     mRotationX = mRotationY = 0;
     mMirror                 = false;
     mAlpha                  = 31;
@@ -48,7 +48,7 @@ void cEffect::Attach(EffectParams *params, u8 slot, const cVecFx32 &offset, u16 
 }
 
 void cEffect::Reset() {
-    mUnk_20 = 0;
+    mTextureBytes = 0;
 }
 
 bool cEffect::IsActive() {

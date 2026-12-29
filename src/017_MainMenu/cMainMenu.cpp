@@ -332,7 +332,7 @@ void cMainMenu::vfunc_08() {
             params.mUnk_10 = 0x800;
             params.mFlags  = 0x1000;
             params.mUnk_0C = 0x731;
-            EffectManager::GetInstance()->func_0205b994(i + 61, &params, i + 29, pos, 0, 0, 0, 0);
+            EffectManager::GetInstance()->AttachEffect(i + 61, &params, i + 29, pos, 0, 0, 0, 0);
             cEffect *effect = EffectManager::GetInstance()->GetEffect(i + 61);
             if (effect) {
                 effect->mAlpha = 0;

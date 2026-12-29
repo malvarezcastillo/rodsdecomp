@@ -505,7 +505,7 @@ void SkillManager::StopDuplicates(u8 index, s16 skillId, s16 caster) {
         cSkillObject *skill = &mSkills[i];
         if (caster == skill->mCaster && skillId == skill->mSkillId) {
             skill->Stop();
-            EffectManager::GetInstance()->func_0205bc7c(caster, skillId);
+            EffectManager::GetInstance()->RemoveSkillEffects(caster, skillId);
             AttackManager::GetInstance()->func_02060300(caster, skillId);
         }
     }

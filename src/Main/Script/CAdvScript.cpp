@@ -551,7 +551,7 @@ void CAdvScript::Start(const char *file) {
         }
     }
     SkillManager::GetInstance()->func_020998b4();
-    EffectManager::GetInstance()->func_0205bcb8();
+    EffectManager::GetInstance()->RemoveSkillEffects();
     memset(mCallback, 0, sizeof(mCallback));
     strcpy(CAdvManager::GetInstance()->mUnk_18, file);
     mLua.LoadFile(file);

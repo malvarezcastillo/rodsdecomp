@@ -11,7 +11,7 @@ void *cEffectCell3D::operator new(size_t size, void *memory) {
 void cEffectCell3D::operator delete(void *memory) {}
 
 cEffectCell3D::cEffectCell3D() {
-    mUnk_20 = 0;
+    mTextureBytes = 0;
 }
 
 cEffectCell3D::~cEffectCell3D() {}

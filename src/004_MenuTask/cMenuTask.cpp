@@ -222,7 +222,7 @@ void cMenuTask::WaitVBlank(s32 arg) {
         GX_BeginLoadTex();
         GX_BeginLoadTexPltt();
         data_020ddb08->func_02057260(0);
-        EffectManager::GetInstance()->func_0205bd10(0);
+        EffectManager::GetInstance()->UploadTextures(0);
         func_02057e5c(0);
         GX_EndLoadTex();
         GX_EndLoadTexPltt();

@@ -525,7 +525,7 @@ void SkillExecution::func_0209e748() {
                     break;
             }
         }
-        u8 index        = EffectManager::GetInstance()->func_0205bb4c(&params, slot, offset, false);
+        u8 index        = EffectManager::GetInstance()->AttachEffect(&params, slot, offset, false);
         cEffect *effect = EffectManager::GetInstance()->GetEffect(index);
         if (effect) {
             effect->mSkillId = mSkillId;
@@ -1573,7 +1573,7 @@ u8 SkillExecution::AttachEffect(u16 id, u8 target) {
     effect.mId        = id;
     effect.mUnk_10    = FX32_CONST(0.5);
     effect.mFlags     = 0x1000;
-    u8 index          = EffectManager::GetInstance()->func_0205bb4c(&effect, target, offset, false);
+    u8 index          = EffectManager::GetInstance()->AttachEffect(&effect, target, offset, false);
     cEffect *instance = EffectManager::GetInstance()->GetEffect(index);
     if (instance) {
         instance->mCaster  = mCaster;
