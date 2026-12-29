@@ -214,7 +214,7 @@ void cMainRestart::vfunc_08() {
     data_020ddb30->mSaveData = mSaveData;
     SaveManager::GetInstance()->Start(7);
     while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
-        cTaskManager::GetInstance()->vfunc_10();
+        cTaskManager::GetInstance()->GetThread();
         func_0207be48();
         SaveManager::GetInstance()->Update();
     }

@@ -1,42 +1,14 @@
 #include "Text/cMessage.hpp"
+#include "Character/cCharacter.hpp"
 #include "Character/cUnit.hpp"
+#include "Guild/cGuildManager.hpp"
+#include "Script/CAdvManager.hpp"
 #include "Script/CAdvMessage.hpp"
 #include "System/GameData.hpp"
 #include "System/Memory.hpp"
 
 #include <stdarg.h>
 #include <stdio.h>
-
-struct GuildData {
-    /* 00 */ u8 mUnk_00[0x60];
-    /* 60 */ char mName[1];
-};
-
-struct AdventureData {
-    /* 00 */ u8 mUnk_00[0xC];
-    /* 0C */ CAdvMessage *mMessage;
-};
-
-struct MessageCharacter {
-    /* 000 */ u8 mUnk_00[0x484];
-    /* 484 */ char mName[1];
-};
-
-struct MessageCharacters {
-    /* 00 */ u8 mUnk_00[0x14];
-    /* 14 */ MessageCharacter *mCharacters[32];
-
-    MessageCharacter *Get(u8 index) {
-        if (index != 0xff) {
-            return mCharacters[index];
-        }
-        return NULL;
-    }
-};
-
-extern "C" GuildData *func_020a3360();
-extern "C" AdventureData *func_020861a8();
-extern MessageCharacters *data_020ddb08;
 
 cMessage::cMessage(s32 capacity) {
     mText = new(0, NULL, 0) u16[capacity];
@@ -130,12 +102,12 @@ void cMessage::SetMessage(s32 index, s32 page) {
             AppendUtf8(dst, ch, data_020ddb30->mUnits[1].mName, copy, length);
             ++length;
         } else if (ch == 0xfff9) {
-            AppendUtf8(dst, ch, func_020a3360()->mName, copy, length);
+            AppendUtf8(dst, ch, cGuildManager::GetInstance()->mName, copy, length);
             ++length;
         } else if (ch == 0xfff8) {
-            MessageCharacter *character = data_020ddb08->Get(func_020861a8()->mMessage->mUnk_4D0);
+            cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnk_4D0);
             if (!character) {
-                character = data_020ddb08->Get(0);
+                character = data_020ddb08->GetCharacter(0);
             }
             AppendUtf8(dst, ch, character->mName, copy, length);
             ++length;
