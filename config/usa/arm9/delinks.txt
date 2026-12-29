@@ -1309,6 +1309,14 @@ libs/NitroSystem/libraries/g3d/src/cgtool.c:
     complete
     .data       start:0x020c1188 end:0x020c11b0
 
+src/Main/Scene/cBaseSceneRTTI.cpp:
+    complete
+    .data       start:0x020c160c end:0x020c1658
+
+src/Main/Scene/cBase3DSceneRTTI.cpp:
+    complete
+    .data       start:0x020c20dc end:0x020c20f8
+
 libs/msl/src/MSL_C/critical_regions_NITRO.c:
     complete
     .bss        start:0x020d32e0 end:0x020d3400

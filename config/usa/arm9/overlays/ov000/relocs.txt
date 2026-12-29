@@ -26,11 +26,11 @@ from:0x0214bd88 kind:arm_call_thumb to:0x02073ee8 module:main
 from:0x0214bde0 kind:arm_call_thumb to:0x0207b344 module:main
 from:0x0214bdec kind:arm_call_thumb to:0x0207b1b0 module:main
 from:0x0214be04 kind:load to:0x020ddb30 module:main
-from:0x0214be08 kind:load to:0x0214beda module:overlay(0)
-from:0x0214be0c kind:load to:0x0214bedf module:overlay(0)
-from:0x0214be10 kind:load to:0x0214beec module:overlay(0)
-from:0x0214be14 kind:load to:0x0214bef8 module:overlay(0)
-from:0x0214be18 kind:load to:0x0214bf00 module:overlay(0)
+from:0x0214be08 kind:load to:0x0214bebc add:0x1e module:overlay(0)
+from:0x0214be0c kind:load to:0x0214bebc add:0x23 module:overlay(0)
+from:0x0214be10 kind:load to:0x0214bebc add:0x30 module:overlay(0)
+from:0x0214be14 kind:load to:0x0214bebc add:0x3c module:overlay(0)
+from:0x0214be18 kind:load to:0x0214bebc add:0x44 module:overlay(0)
 from:0x0214be4c kind:load to:0x020c1054 add:0x8 module:main
 from:0x0214be50 kind:load to:0x0214be40 module:overlay(0)
 from:0x0214be54 kind:load to:0x020c20dc module:main

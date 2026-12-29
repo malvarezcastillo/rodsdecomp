@@ -23,4 +23,6 @@ public:
     }
     s32 GetInt(const char *key);
     const char *GetString(const char *key);
+    s32 GetIntField(const char *format, ...);
+    const char *GetStringField(const char *format, ...);
 };
