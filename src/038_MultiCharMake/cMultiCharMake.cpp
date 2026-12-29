@@ -704,6 +704,10 @@ namespace MultiMenu {
     }
 
     template <bool face> void cMultiCharMake::DrawChoices() {
+        s32 offset, spacing;
+        u8 button;
+        u16 x, y;
+
         mMessage.SetMessage(face ? 129 : 130);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
         mMessage.SetMessage(face ? 133 : 134);
@@ -711,54 +715,50 @@ namespace MultiMenu {
         mMessage.Format(mName);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 17, 24, 0, 0);
         {
-            s32 spacing = 24;
-            s32 offset  = 0;
+            spacing = 24;
+            offset  = 0;
             if (data_020ddb30->mLanguage == 1) {
                 spacing = 0;
                 offset  = 12;
             }
-            u16 x = 126 + offset;
+            x = 126 + offset;
             mMessage.SetMessage(182);
-            s32 y = MenuManager::GetInstance()->GetButtonState(4) ? 155 : 154;
-            this->DrawMessage(mText, 32, 0, &mMessage, false, x, y, 0, spacing);
+            s32 labelY = MenuManager::GetInstance()->GetButtonState(4) ? 155 : 154;
+            this->DrawMessage(mText, 32, 0, &mMessage, false, x, labelY, 0, spacing);
         }
 
         enum {
             X_SLOT = 0,
             Y_SLOT = 4
         };
-        u8 i;
-        u16 top;
-        s32 offset, spacing;
-        for (i = 0; i < 4; ++i) {
+        for (u8 i = 0; i < 4; ++i) {
             if (this->ChoiceMotion(X_SLOT + i).type != 4) {
-                s32 choice = (mFirstFace + i) % 23;
-                spacing    = !face || choice < 9 ? 21 : 14;
-                offset     = 0;
+                s32 faceIndex = (mFirstFace + i) % 23;
+                spacing       = !face || faceIndex < 9 ? 21 : 14;
+                offset        = 0;
                 if (data_020ddb30->mLanguage == 1) {
                     spacing = 0;
-                    offset  = face ? (choice < 9 ? 12 : 9) : 8;
+                    offset  = face ? (faceIndex < 9 ? 12 : 9) : 8;
                 }
-                top = sButtons[i + 12].top + 3 + this->ChoiceMotion(Y_SLOT + i).y;
-                mMessage.SetMessage(face ? 140 + choice : 163 + (mFirstColor + i) % 8);
-                this->DrawMessage(mText, 32, 0, &mMessage, false, offset + (sButtons[i + 12].left + 12), top, 0, spacing);
+                y = sButtons[i + 12].top + 3 + this->ChoiceMotion(Y_SLOT + i).y;
+                mMessage.SetMessage(face ? 140 + faceIndex : 163 + (mFirstColor + i) % 8);
+                this->DrawMessage(mText, 32, 0, &mMessage, false, offset + (sButtons[i + 12].left + 12), y, 0, spacing);
             }
         }
         s32 sequence = MenuManager::GetInstance()->GetButtonState(0);
         DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 2, (u8) sequence, 0);
         {
-            u8 sequence = MenuManager::GetInstance()->GetButtonState(4) ? 8 : 7;
+            button      = MenuManager::GetInstance()->GetButtonState(4) ? 8 : 7;
             u8 palette  = mObjPalette.mFirstPalette;
             u16 tile    = mObjChars.mTileOffset;
-            s32 y       = MenuManager::GetInstance()->GetButtonState(4) ? 149 : 148;
-            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 120, y, tile, palette, 2, sequence, 0);
+            s32 buttonY = MenuManager::GetInstance()->GetButtonState(4) ? 149 : 148;
+            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 120, buttonY, tile, palette, 2, button,
+                                                               0);
         }
 
         for (u8 row = 0; row < 4; ++row) {
             u8 palette;
             u16 tile;
-            u8 button;
-            u16 x, y;
             u16 choice = face ? (mFirstFace + row) % 23 : (mFirstColor + row) % 8;
             if (face ? (choice >= 12 && (mLocked & sMasks[choice - 12])) : (choice >= 4 && (mLocked & sMasks[choice + 7]))) {
                 button = 41;

@@ -5,6 +5,7 @@
     .bss        start:0x02156060 end:0x02156060 kind:bss align:32
 
 src/038_MultiCharMake/cMultiCharMake.cpp:
+    complete
     .text       start:0x021510c0 end:0x02155ce0
     .rodata     start:0x02155ce0 end:0x02155dac
     .data       start:0x02155dc0 end:0x02156060
