@@ -17,8 +17,10 @@ public:
     /* 20 */ u8 mUnk_20[8];
     /* 28 */
 
-    cMessage(u16 capacity);
+    cMessage(s32 capacity);
     virtual ~cMessage();
+    void SetData(const void *data);
+    void SetMessage(s32 id, s32 page = 0);
     u16 GetChar(bool advance);
     u32 SetPosition(u32 position);
 };

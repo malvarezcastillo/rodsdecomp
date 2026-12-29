@@ -74,6 +74,7 @@ public:
     s32 GetPreviousMode();
     void func_02061d60();
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
+    void func_02061f24(s32 arg);
     void SetMenuMessage(s32 id);
     void func_020628ec(s32 index, u8 arg2, u8 arg3);
 };
