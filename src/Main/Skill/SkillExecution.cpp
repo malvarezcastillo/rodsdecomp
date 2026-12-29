@@ -267,7 +267,7 @@ void SkillExecution::Heal() {
     for (s32 i = 3; i < 13; ++i) {
         cAction *enemy = static_cast<cAction *>(characters->GetCharacter(i));
         if (enemy && enemy->GetThreatTarget() != -1 &&
-            VEC_Distance(&caster->GetPosition(), &enemy->GetPosition()) <= enemy->mUnk_1450 / 256) {
+            VEC_Distance(&caster->GetPosition(), &enemy->GetPosition()) <= enemy->mAggroRange / 256) {
             fx32 threat = FX_MulInline(amount << FX32_SHIFT, FX32_CONST(0.5));
             enemy->AddThreat(mCaster, threat);
         }
@@ -438,7 +438,7 @@ void SkillExecution::func_0209e314() {
         for (s32 i = 3; i < 13; ++i) {
             cAction *enemy = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
             if (enemy && enemy->GetThreatTarget() != -1 &&
-                VEC_Distance(&caster->GetPosition(), &enemy->GetPosition()) <= enemy->mUnk_1450 / 256) {
+                VEC_Distance(&caster->GetPosition(), &enemy->GetPosition()) <= enemy->mAggroRange / 256) {
                 fx32 threat = enemy->mThreat[(u8) mCaster];
                 enemy->SetThreat(mCaster, threat * level->mUnk_04 / 100);
             }
@@ -645,9 +645,9 @@ void SkillExecution::func_0209ecd4() {
     u8 index;
     fx32 startTime;
     if (mSkillId == 197) {
-        cAction *caster   = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-        caster->mUnk_3AC  = 0;
-        caster->mUnk_13D2 = 1;
+        cAction *caster      = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+        caster->mUnk_3AC     = 0;
+        caster->mMotionCount = 1;
     } else {
         PlayMotion(mCaster);
     }
@@ -1030,7 +1030,7 @@ void SkillExecution::func_0209fb50() {
     if (mSkillId == 94 || mSkillId == 96) {
         PlayMotion(mCaster);
     } else {
-        caster->mUnk_13D2 = 1;
+        caster->mMotionCount = 1;
     }
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     u32 cost;
@@ -1079,7 +1079,7 @@ void SkillExecution::func_0209fda8() {
     }
     mSkill->mUnk_269 = 1;
     if (count >= 0) {
-        caster->mUnk_13D2 = count;
+        caster->mMotionCount = count;
     }
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     for (s16 i = 0; i < count; i++) {
@@ -1095,13 +1095,13 @@ void SkillExecution::func_0209ff34() {
     cSkillData::Level *level = data->GetLevel(mLevel);
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     if (mSkillId == 18 || mSkillId == 19 || mSkillId == 46) {
-        caster->mUnk_3AC  = 0;
-        caster->mUnk_13D2 = 1;
+        caster->mUnk_3AC     = 0;
+        caster->mMotionCount = 1;
     } else if (mSkillId == 131) {
         caster->mUnk_3AC = 0;
         caster->func_0204be30(12, FX32_ONE);
-        caster->mUnk_13D2 = 1;
-        mSkill->mUnk_264  = 4;
+        caster->mMotionCount = 1;
+        mSkill->mUnk_264     = 4;
     } else {
         PlayMotion(mCaster);
     }
@@ -1177,7 +1177,7 @@ void SkillExecution::func_020a01e0() {
     }
     caster->mUnk_3AC = 0;
     if ((s16) count >= 0) {
-        caster->mUnk_13D2 = count;
+        caster->mMotionCount = count;
     }
     EffectParams effect;
     cVecFx32 pos;
@@ -1239,7 +1239,7 @@ void SkillExecution::func_020a046c() {
         CreateEffect(data->GetInitialEffect(), pos, FX32_ONE, FX32_CONST(0.5));
     }
     mSkill->mDirection       = caster->mDirection;
-    caster->mUnk_13D2        = 1;
+    caster->mMotionCount     = 1;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     u16 angle                = caster->mDirection;
     CreateAttack(params, pos, angle, mCaster, data->GetAttackDelay() << FX32_SHIFT);
@@ -1263,7 +1263,7 @@ void SkillExecution::func_020a0568() {
     if (data->GetTargetEffect()) {
         mSkill->AddEffect(AttachEffect(data->GetTargetEffect(), mCaster));
     }
-    caster->mUnk_13D2        = 1;
+    caster->mMotionCount     = 1;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     cAttack *attack          = CreateAttack(params, caster->GetPosition(), caster->mDirection, mCaster, 0);
     if (attack) {

@@ -69,6 +69,15 @@ public:
         /* 30 */
     };
 
+    struct Interaction {
+        /* 00 */ s32 mTag;
+        /* 04 */ s32 mType;
+        /* 08 */ s32 mItemId;
+        /* 0C */ s32 mCount;
+        /* 10 */ s32 mFlag;
+        /* 14 */
+    };
+
     /* 004 */ CharacterStats mStats;
     /* 164 */ cChrAbility mAbilities;
     /* 180 */ CharacterAppearance mAppearance;
@@ -177,13 +186,7 @@ public:
     };
     /* 460 */ union {
         char mScriptFile[32];
-        struct {
-            /* 460 */ s32 mTag;
-            /* 464 */ s32 mType;
-            /* 468 */ s32 mItemId;
-            /* 46C */ s32 mCount;
-            /* 470 */ s32 mFlag;
-        } mInteraction;
+        Interaction mInteraction;
     };
     /* 480 */ s32 mSkillId;
     /* 484 */ char mName[48];

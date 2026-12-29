@@ -446,7 +446,7 @@ void cSkillObject::Stop() {
         if (character) {
             character->mSkillId = 255;
             character->func_020a9080();
-            character->func_020ad184();
+            character->StopMoving();
             character->mSkillDelay = 0;
         }
     }
@@ -634,7 +634,7 @@ bool cSkillObject::func_020981b0() {
         }
         return false;
     }
-    s16 value = character->mUnk_13D2;
+    s16 value = character->mMotionCount;
     if (value > 0) {
         if (mSkillId == 150 && mUnk_268 != value) {
             mUnk_268 = value;
@@ -647,10 +647,10 @@ bool cSkillObject::func_020981b0() {
         if (mUnk_269) {
             fx32 speed          = character->mUnk_308;
             character->mUnk_308 = FX32_CONST(2);
-            character->func_020a918c(8, 0, mUnk_264);
+            character->UpdateAttack(8, 0, mUnk_264);
             character->mUnk_308 = speed;
         } else {
-            character->func_020a918c(8, 0, mUnk_264);
+            character->UpdateAttack(8, 0, mUnk_264);
         }
     }
     s16 id           = mSkillId;
@@ -852,10 +852,10 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
     character->SetFlag(0x40000);
     if (mSource != 1) {
         character->vfunc_58(1);
-        character->func_020aa87c(8);
+        character->SetManualAction(8);
     }
     if (target != -1) {
-        character->func_020aaaa0(target, speed, true);
+        character->MoveToTarget(target, speed, true);
     } else {
         character->Move(position, speed, false, false, flag);
     }

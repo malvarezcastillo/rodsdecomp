@@ -1001,11 +1001,11 @@ bool cCharacter::func_0204ccd0(s32 hp, bool arg) {
     }
     mEventMoveState = 0;
     if (mUnk_3B0 == 1) {
-        cAction *action   = static_cast<cAction *>(this);
-        action->mUnk_1408 = 4;
-        action->func_020aa87c(0);
-        action->mUnk_1378 = 0;
-        action->mUnk_135C = FX32_CONST(30);
+        cAction *action      = static_cast<cAction *>(this);
+        action->mActionState = 4;
+        action->SetManualAction(0);
+        action->mCurrentAction = 0;
+        action->mActionTimer   = FX32_CONST(30);
     }
     return true;
 }
@@ -1952,9 +1952,9 @@ bool cCell3DCharacter::vfunc_A8(fx32 elapsed) {
             if (++mUnk_1346 == mUnk_1347) {
                 vfunc_74();
                 cAction *action = static_cast<cAction *>(this);
-                s16 count       = action->mUnk_13D2 - 1;
+                s16 count       = action->mMotionCount - 1;
                 if (count >= 0) {
-                    action->mUnk_13D2 = count;
+                    action->mMotionCount = count;
                 }
             } else {
                 vfunc_64();
@@ -2613,7 +2613,7 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
                 cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId()));
                 if (player) {
                     player->ClearFlag(0x800);
-                    player->mUnk_1408 = 0;
+                    player->mActionState = 0;
                     FieldCursor::GetInstance()->ClearTouch();
                     data_020ddbbc->mUnk_FB5 = true;
                 }

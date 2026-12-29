@@ -1808,11 +1808,11 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
             if (defender->GetAppearance().mJob == 80) {
                 cAction *first  = static_cast<cAction *>(FindEnemy(84));
                 cAction *second = static_cast<cAction *>(FindEnemy(85));
-                if (!first->mUnk_140C) {
-                    first->func_020ae15c(7);
+                if (!first->mPart.mState) {
+                    first->SetPartState(7);
                 }
-                if (!second->mUnk_140C) {
-                    second->func_020ae15c(7);
+                if (!second->mPart.mState) {
+                    second->SetPartState(7);
                 }
             }
             cCondition *conditions = &stats->mConditions;
@@ -1826,7 +1826,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
         stats->AddHp(-amount);
         if (action && attacker->GetAppearance().mUnk_20 == 0) {
             action->AddThreat(attacker->mId, FX32_CONST(amount));
-            action->mUnk_13CC = 150;
+            action->mThreatTimer = 150;
         }
         if (sourceAction && attacker->GetAppearance().mUnk_20 == 1) {
             sourceAction->AddThreat(defender->mId, FX32_CONST(-amount));
@@ -1885,10 +1885,10 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
         defender->mBits.mShadowHidden = 1;
         defender->mUnk_450            = FX32_CONST(10);
         if (defender->mUnk_3B0 == 1) {
-            action->mUnk_1408 = 4;
-            action->func_020aa87c(0);
-            action->mUnk_1378 = 0;
-            action->mUnk_135C = FX32_CONST(30);
+            action->mActionState = 4;
+            action->SetManualAction(0);
+            action->mCurrentAction = 0;
+            action->mActionTimer   = FX32_CONST(30);
             FieldCursor::GetInstance()->Reset();
         }
         defender->mBits.mFixMotion = 1;
@@ -1961,7 +1961,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
             cVecFx32 origin   = attacker->GetPosition();
             cVecFx32 position = defender->GetPosition();
             defender->SetDirection(FX_Atan2Idx(origin.x - position.x, origin.z - position.z));
-            static_cast<cAction *>(defender)->mUnk_13D2 = 1;
+            static_cast<cAction *>(defender)->mMotionCount = 1;
             attacker->QueueEvent(target, -1, type, FX32_CONST(8));
             break;
         }
@@ -1973,7 +1973,7 @@ static inline void StopFieldMovement() {
     cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
     if (player) {
         player->mBits.mUnk_11 = 0;
-        player->mUnk_1408     = 0;
+        player->mActionState  = 0;
         FieldCursor::GetInstance()->ClearTouch();
         data_020ddbbc->mUnk_FB5 = true;
     }
@@ -2375,9 +2375,9 @@ void cCharacterManager::func_02054b28(s32 characterId, u8 slot, bool initialize)
     strcpy(character->mName, unit->mName);
     cVecFx32 position(GetGameData()->mSavedPositions[slot]);
     character->SetPosition(position);
-    character->mUnk_1450 = sUnk_020c2998;
-    character->mUnk_1448 = sUnk_020c299c;
-    GameData *game       = GetGameData();
+    character->mAggroRange   = sUnk_020c2998;
+    character->mIdleDuration = sUnk_020c299c;
+    GameData *game           = GetGameData();
     game->SetOption(1, game->IsOptionEnabled(8));
     GetGameData()->SetOption(2, true);
     GetGameData()->SetOption(4, true);

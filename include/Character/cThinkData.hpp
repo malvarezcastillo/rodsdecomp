@@ -16,9 +16,17 @@ public:
         /* 06 */
     };
 
+    struct Rule {
+        /* 00 */ u8 mTarget;
+        /* 01 */ u8 mLimit;
+        /* 02 */ u8 mAction;
+        /* 03 */ u8 mSkill;
+        /* 04 */
+    };
+
     struct CharacterTable {
         /* 00 */ u8 mCounts[4];
-        /* 04 */ u8 (*mUnk_04)[4];
+        /* 04 */ Rule *mRules;
         /* 08 */ Choice *mChoices1;
         /* 0C */ Choice *mChoices2;
         /* 10 */ GroupChoice *mChoices3;
@@ -28,7 +36,7 @@ public:
     struct EnemyTable {
         /* 00 */ u8 mCounts[4];
         /* 04 */ Choice *mChoices3;
-        /* 08 */ u8 (*mUnk_08)[4];
+        /* 08 */ Rule *mRules;
         /* 0C */ Choice *mChoices1;
         /* 10 */ GroupChoice *mChoices2;
         /* 14 */
@@ -54,5 +62,5 @@ public:
     s32 func_02084b28(u8 job, u8 index, u8 group);
     s32 func_02084b84(s32 index, bool secondHalf);
     s32 func_02084be0(s32 index, bool secondHalf);
-    s32 func_02084c3c(s32 index);
+    s32 func_02084c3c(s32 index, bool secondHalf);
 };

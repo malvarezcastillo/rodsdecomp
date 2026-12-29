@@ -602,10 +602,10 @@ void FieldController::func_02077238() {
                 if (packet && unit->mEventMoveState != 8) {
                     unit->vfunc_58(1);
                     if (unit->mUnk_3B0 == 1) {
-                        unit->func_020aa87c(0);
+                        unit->SetManualAction(0);
                     }
                     if (unit->mStats.mConditions.IsActive(5)) {
-                        unit->func_020aaa00(network->ReadMove(packet), 10);
+                        unit->Retreat(network->ReadMove(packet), 10);
                     } else {
                         unit->Move(network->ReadMove(packet), FX32_CONST(10), true, true, false);
                     }
@@ -643,8 +643,8 @@ void FieldController::func_02077238() {
                         unit->vfunc_58(1);
                         fx32 speed = manager->func_020566b0(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
                         fx32 other = manager->func_020567c4(unit->GetAppearance().mUnk_24, unit->mPerson, &unit->mAbilities);
-                        unit->func_020aa87c(2);
-                        unit->func_020aaaac(network->func_0207d8a4(packet), speed, other, false);
+                        unit->SetManualAction(2);
+                        unit->MoveToTarget(network->func_0207d8a4(packet), speed, other, false);
                         unit->mEventMoveState = 2;
                     } else {
                         unit->ClearFlag(1 << 11);
@@ -653,9 +653,9 @@ void FieldController::func_02077238() {
                 packet = network->FindPacket(id, 28, NULL);
                 if (packet) {
                     unit->vfunc_58(1);
-                    unit->func_020aa87c(1);
+                    unit->SetManualAction(1);
                     Multiplayer::GetLocalPlayerId();
-                    unit->func_020aaaa0(network->func_0207d82c(packet), FX32_CONST(110), false);
+                    unit->MoveToTarget(network->func_0207d82c(packet), FX32_CONST(110), false);
                 }
                 this->func_02078610(unit);
                 this->func_0207886c(unit);
@@ -667,20 +667,20 @@ void FieldController::func_02077238() {
                     u16 arg    = network->func_0207df50(packet);
                     u16 flag   = network->func_0207df88(packet);
                     fx32 value = network->func_0207dfc0(packet);
-                    unit->func_020aac08(type, (u8) target, arg, flag, value);
+                    unit->QueueCommand(type, (u8) target, arg, flag, value);
                 }
                 packet = network->FindPacket(id, 23, NULL);
                 if (packet) {
                     fx32 value            = network->func_0207d494(packet);
                     unit->mEventMoveState = 0;
-                    unit->func_020aac64(0, 0, value);
+                    unit->QueueMove(0, 0, value);
                 }
                 packet = network->FindPacket(id, 25, NULL);
                 if (packet) {
                     u16 arg               = network->func_0207d624(packet);
                     fx32 value            = network->func_0207d65c(packet);
                     unit->mEventMoveState = 1;
-                    unit->func_020aac64(11, arg, value);
+                    unit->QueueMove(11, arg, value);
                 }
             }
         }
@@ -1105,7 +1105,7 @@ void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
                         cAction *ally;
                         if (mCharacter != -1 &&
                             (ally = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter))) != NULL) {
-                            ally->mUnk_13D8 = target->GetId();
+                            ally->mOrderedTarget = target->GetId();
                             FieldCursor::GetInstance()->Reset();
                         } else {
                             u8 id               = target->GetId();
@@ -1129,8 +1129,8 @@ void FieldController::func_02078df8(cCharacter *character, MenuTouch *touch) {
                                 cursor->SetUnit(id, 5, true);
                                 cAction *ally = static_cast<cAction *>(target);
                                 ally->SetThink(6);
-                                ally->mUnk_13D8 = 255;
-                                mCharacter      = target->GetId();
+                                ally->mOrderedTarget = 255;
+                                mCharacter           = target->GetId();
                             }
                         }
                         break;
@@ -1439,8 +1439,8 @@ void FieldController::func_0207998c() {
                 cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
                 if (unit) {
                     unit->ClearFlag(1 << 11);
-                    unit->mUnk_1408 = 4;
-                    unit->func_020aa87c(0);
+                    unit->mActionState = 4;
+                    unit->SetManualAction(0);
                     unit->vfunc_74();
                     FieldCursor::GetInstance()->ClearTouch();
                     mUnk_FB5 = true;
@@ -1500,7 +1500,7 @@ void FieldController::func_02079d5c() {
     if (mCharacter != -1) {
         cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter));
         if (character) {
-            character->mUnk_13D8 = 255;
+            character->mOrderedTarget = 255;
             character->SetThink(2);
         }
         mCharacter = -1;
@@ -1653,7 +1653,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
         if (unit) {
             if (Multiplayer::IsActive()) {
-                unit->mUnk_1408 = 4;
+                unit->mActionState = 4;
             } else if (unit->mStats.mSettings.mBits.mUnk_02) {
                 unit->mBits.mHidden = 1;
                 unit->SetFlag(8);

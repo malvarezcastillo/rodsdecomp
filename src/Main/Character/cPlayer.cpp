@@ -2,11 +2,11 @@
 
 cPlayer::cPlayer(u8 slot, CharacterAppearance appearance) :
     cAction(slot, appearance) {
-    mUnk_143E = 0;
-    mUnk_1454 = 31;
-    mUnk_1458 = 0;
-    mUnk_145C = -1;
-    mUnk_1460 = 0;
+    mFollowState   = 0;
+    mFollowAlpha   = 31;
+    mOffscreenTime = 0;
+    mUnk_145C      = -1;
+    mUnk_1460      = 0;
 }
 
 cPlayer::~cPlayer() {}

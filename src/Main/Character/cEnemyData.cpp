@@ -135,10 +135,10 @@ void cEnemyData::Apply(u8 slot, u8 id) {
             character->mAbilities.AddSkill(skill, level, i, 7, 17, 0);
         }
     }
-    character->mUnk_1448 = enemy->mUnk_D8;
-    character->mUnk_144C = enemy->mUnk_DC;
-    character->mUnk_1450 = enemy->mUnk_E0;
-    character->mUnk_3B8  = enemy->mUnk_E8;
+    character->mIdleDuration = enemy->mUnk_D8;
+    character->mWalkDuration = enemy->mUnk_DC;
+    character->mAggroRange   = enemy->mUnk_E0;
+    character->mUnk_3B8      = enemy->mUnk_E8;
     cVecFx32 scale;
     scale.Set(enemy->mScale, enemy->mScale, FX32_ONE);
     character->mScale   = scale;

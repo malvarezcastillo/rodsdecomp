@@ -41,7 +41,7 @@ void cThinkData::LoadCharacters(const char *file, s32 job) {
     mCharacters[job] = (CharacterTable *) (data + sizeof(s32));
     for (s32 i = 0; i < mCharacterCounts[job]; ++i) {
         CharacterTable *table = &mCharacters[job][i];
-        table->mUnk_04        = (u8(*)[4])((u32) table->mUnk_04 + (u32) data);
+        table->mRules         = (Rule *) ((u32) table->mRules + (u32) data);
         table->mChoices1      = (Choice *) ((u32) table->mChoices1 + (u32) data);
         table->mChoices2      = (Choice *) ((u32) table->mChoices2 + (u32) data);
         table->mChoices3      = (GroupChoice *) ((u32) table->mChoices3 + (u32) data);
@@ -57,7 +57,7 @@ void cThinkData::LoadEnemies(const char *file) {
     mEnemies = (EnemyTable *) (data + sizeof(s32));
     for (s32 i = 0; i < mEnemyCount; ++i) {
         EnemyTable *table = &mEnemies[i];
-        table->mUnk_08    = (u8(*)[4])((u32) table->mUnk_08 + (u32) data);
+        table->mRules     = (Rule *) ((u32) table->mRules + (u32) data);
         table->mChoices3  = (Choice *) ((u32) table->mChoices3 + (u32) data);
         table->mChoices1  = (Choice *) ((u32) table->mChoices1 + (u32) data);
         table->mChoices2  = (GroupChoice *) ((u32) table->mChoices2 + (u32) data);
@@ -164,7 +164,7 @@ s32 cThinkData::func_02084be0(s32 index, bool secondHalf) {
     return result;
 }
 
-s32 cThinkData::func_02084c3c(s32 index) {
+s32 cThinkData::func_02084c3c(s32 index, bool secondHalf) {
     s8 result = -1;
     u8 count  = mEnemies[index].mCounts[2];
     for (s32 i = 0; i < count; ++i) {
