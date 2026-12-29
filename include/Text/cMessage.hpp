@@ -1,0 +1,24 @@
+#pragma once
+
+#include "types.h"
+
+class cMessage {
+public:
+    /* 00 (vtable) */
+    /* 04 */ const void *mData;
+    /* 08 */ u16 *mText;
+    /* 0C */ s32 mId;
+    /* 10 */ u32 mSize;
+    /* 14 */ u32 mPosition;
+    /* 18 */ u16 mLength;
+    /* 1A */ u16 mPageCount;
+    /* 1C */ u8 mLineSpacing;
+    /* 1E */ u16 mCapacity;
+    /* 20 */ u8 mUnk_20[8];
+    /* 28 */
+
+    cMessage(u16 capacity);
+    virtual ~cMessage();
+    u16 GetChar(bool advance);
+    u32 SetPosition(u32 position);
+};

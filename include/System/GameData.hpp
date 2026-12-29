@@ -8,7 +8,8 @@ class cUnit;
 struct GameData {
     /* 00 */ u8 mUnk_00[0x20];
     /* 20 */ s32 mLanguage;
-    /* 24 */ u8 mUnk_24[8];
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mTextSpeed;
     /* 2C */ s32 mUnk_2C;
     /* 30 */ CFlag *mFlags;
     /* 34 */ s32 mProgress;

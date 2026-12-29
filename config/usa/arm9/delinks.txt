@@ -1104,6 +1104,12 @@ libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540
 
+src/Main/Menu/cFieldMenuMode.cpp:
+    complete
+    .text       start:0x0205e378 end:0x0205e90c
+    .rodata     start:0x020b79a4 end:0x020b79c0
+    .data       start:0x020c308c end:0x020c3120
+
 libs/lua/src/lapi.c:
     complete
     .text       start:0x02065540 end:0x02065d0c
