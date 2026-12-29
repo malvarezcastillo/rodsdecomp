@@ -528,6 +528,12 @@ libs/NitroDWC/libraries/util/src/window.c:
     .rodata     start:0x021c99c8 end:0x021c9a8c
     .bss        start:0x021d263c end:0x021d2640
 
+libs/NitroDWC/libraries/util/src/dwc_mov_mbp.c:
+    complete
+    .text       start:0x0219505c end:0x02195cf4
+    .data       start:0x021cc378 end:0x021cc664
+    .bss        start:0x021d2640 end:0x021d2644
+
 libs/NitroDWC/libraries/util/src/archive.c:
     complete
     .text       start:0x02197cec end:0x02198164

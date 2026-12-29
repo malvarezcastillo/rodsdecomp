@@ -203,6 +203,21 @@ typedef struct UtilTextBox {
     u16 width, height;
 } UtilTextBox;
 
+typedef struct UtilMoveChild {
+    MBUserInfo user;
+    u8 mac[WM_SIZE_MACADDR];
+    u16 aid;
+} UtilMoveChild; // size: 0x1e
+
+typedef struct UtilMoveWireless UtilMoveWireless;
+typedef struct UtilMoveParent UtilMoveParent;
+
+enum {
+    DWCi_MOV_MBP_STATE_STOP, DWCi_MOV_MBP_STATE_IDLE, DWCi_MOV_MBP_STATE_ENTRY,
+    DWCi_MOV_MBP_STATE_DATASENDING, DWCi_MOV_MBP_STATE_REBOOTING, DWCi_MOV_MBP_STATE_COMPLETE,
+    DWCi_MOV_MBP_STATE_CANCEL, DWCi_MOV_MBP_STATE_ERROR
+};
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -276,6 +291,22 @@ UtilDeque *func_ov062_021988b4(int count, void *items, int itemSize);
 void func_ov062_021988f4(UtilDeque *deque);
 void func_ov062_02198910(UtilDeque *deque, void *item);
 void *func_ov062_02198968(UtilDeque *deque);
+
+// dwc_mov_mbp.c
+void func_ov062_0219505c(UtilMoveParent *work);
+void func_ov062_0219509c(u32 ggid, u32 tgid);
+void func_ov062_021951bc(const MBGameRegistry *registry, int channel);
+void func_ov062_02195528(void);
+BOOL func_ov062_02195608(void);
+void func_ov062_02195670(void);
+void func_ov062_02195768(void);
+int func_ov062_02195ae4(void);
+u16 func_ov062_02195af8(int index);
+const UtilMoveChild *func_ov062_02195c18(u16 aid);
+u16 func_ov062_02195c4c(const u8 *mac);
+
+// dwc_mov_wh.c
+void func_ov062_02195cf4(UtilMoveWireless *work);
 
 // dwc_moveid.c
 void func_ov062_02196e94(void *work, const UtilMoveConfig *config);
