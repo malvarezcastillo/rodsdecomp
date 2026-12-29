@@ -1,0 +1,270 @@
+#pragma once
+
+#include "Menu/MultiStart.hpp"
+
+namespace MultiMenu {
+    template <class T, int Packet> inline void CheckReady(T &menu) {
+        if (Multiplayer::GetLocalPlayerId() == 0) {
+            if (!(menu.mReady & 1) && menu.mReceived == menu.mPlayers) {
+                menu.mReady |= 1;
+            }
+            for (u32 i = 1; i < 3; ++i) {
+                if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReady & (1 << i))) {
+                    u32 offset = Network::GetInstance()->FindPacket(i, Packet, NULL);
+                    if (offset) {
+                        u16 ready;
+                        switch (Packet) {
+                            case 3:
+                                ready = Network::GetInstance()->func_020a1f34(offset);
+                                break;
+                            case 4:
+                                ready = Network::GetInstance()->func_020a2158(offset);
+                                break;
+                            case 5:
+                                ready = Network::GetInstance()->func_020a22d0(offset);
+                                break;
+                            case 6:
+                                ready = Network::GetInstance()->func_020a2430(offset);
+                                break;
+                            case 7:
+                                ready = Network::GetInstance()->func_020a2594(offset);
+                                break;
+                        }
+                        if (ready) {
+                            menu.mReady |= 1 << i;
+                        }
+                    }
+                }
+            }
+            // Equipment packets only require receipt by the host. The other stages wait for every acknowledgment.
+            if (menu.mDelay == WAITING && (Packet >= 6 ? menu.mReceived : menu.mReady) == menu.mPlayers) {
+                menu.mDelay     = START_DELAY;
+                menu.mStartTime = OS_GetTick();
+            }
+            if (menu.mDelay < WAITING) {
+                OSTick elapsed = menu.Elapsed();
+                Network::GetInstance()->func_020a1cfc(0, START_DELAY - OS_TicksToMilliSeconds(elapsed));
+            }
+        } else if (menu.mReceived == menu.mPlayers && menu.mDelay == WAITING) {
+            u32 offset = Network::GetInstance()->FindPacket(0, 16, NULL);
+            if (offset) {
+                menu.mDelay     = Network::GetInstance()->func_020a1d48(offset);
+                menu.mStartTime = OS_GetTick();
+            }
+        }
+    }
+
+    template <class T> void ExchangeAppearance(T &menu) {
+        cUnit unit;
+        GameData *game = data_020ddb30;
+        char *name     = game->mLoginName;
+        u8 gender      = game->mUnk_16CF;
+        u8 face        = game->mUnk_16D0;
+        u8 color       = game->mUnk_16D1;
+        unit           = *game->GetUnit(0);
+        CharacterAppearance appearance;
+        appearance         = unit.mAppearance;
+        appearance.mUnk_00 = (CharacterAppearance::UnitId)(16 + Multiplayer::GetLocalPlayerId());
+        appearance.mUnk_08 = gender * 23 + face;
+        appearance.mUnk_0C = gender * 8 + color;
+        appearance.mJob += gender * 17;
+        bool option = data_020ddb30->IsOptionEnabled(8);
+
+        CheckReady<T, 3>(menu);
+        for (u32 i = 0; i < 3; ++i) {
+            if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
+                if (i == Multiplayer::GetLocalPlayerId()) {
+                    cUnit *player = data_020ddb30->GetUnit(16 + i);
+                    strcpy(player->mName, name);
+                    player->SetAppearance(appearance);
+                    player->mFlags |= 1;
+                    if (option) {
+                        data_020ddb30->mOptions |= 1 << i;
+                    } else {
+                        data_020ddb30->mOptions &= ~(1 << i);
+                    }
+                    menu.mReceived |= 1 << i;
+                } else {
+                    u32 offset = Network::GetInstance()->FindPacket(i, 3, NULL);
+                    if (offset) {
+                        char otherName[27];
+                        CharacterAppearance other;
+                        Network::GetInstance()->ReadAppearance(offset, i, &other);
+                        Network::GetInstance()->func_020a1ee4(offset, otherName);
+                        cUnit *player = data_020ddb30->GetUnit(16 + i);
+                        player->SetAppearance(other);
+                        strcpy(player->mName, otherName);
+                        player->mFlags |= 1;
+                        if (Network::GetInstance()->func_020a1ea4(offset)) {
+                            data_020ddb30->mOptions |= 1 << i;
+                        } else {
+                            data_020ddb30->mOptions &= ~(1 << i);
+                        }
+                        menu.mReceived |= 1 << i;
+                    }
+                }
+            }
+        }
+        u16 id = Multiplayer::GetLocalPlayerId();
+        Network::GetInstance()->SendAppearance(id, appearance, appearance.mJob % 17, option, name,
+                                               menu.mReceived == menu.mPlayers);
+        if (menu.mDelay < WAITING && menu.mDelay < OS_TicksToMilliSeconds(menu.Elapsed())) {
+            menu.SetPage(T::APPEARANCE + 1);
+            ResetExchange(menu);
+        }
+    }
+
+    template <class T> void ExchangeStats(T &menu) {
+        cUnit unit;
+        unit = *data_020ddb30->GetUnit(0);
+        UnitStats stats;
+        stats = unit.mStats;
+        CheckReady<T, 4>(menu);
+        for (u32 i = 0; i < 3; ++i) {
+            if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
+                if (i == Multiplayer::GetLocalPlayerId()) {
+                    cUnit *player  = data_020ddb30->GetUnit(16 + i);
+                    player->mStats = stats;
+                    player->mFlags |= 1;
+                    menu.mReceived |= 1 << i;
+                } else {
+                    u32 offset = Network::GetInstance()->FindPacket(i, 4, NULL);
+                    if (offset) {
+                        UnitStats other;
+                        Network::GetInstance()->ReadStats(offset, &other);
+                        cUnit *player  = data_020ddb30->GetUnit(16 + i);
+                        player->mStats = other;
+                        player->mFlags |= 1;
+                        menu.mReceived |= 1 << i;
+                    }
+                }
+            }
+        }
+        u16 id = Multiplayer::GetLocalPlayerId();
+        Network::GetInstance()->SendStats(id, stats, menu.mReceived == menu.mPlayers);
+        if (menu.mDelay < WAITING && menu.mDelay < OS_TicksToMilliSeconds(menu.Elapsed())) {
+            menu.SetPage(T::APPEARANCE + 2);
+            ResetExchange(menu);
+        }
+    }
+
+    template <class T> void ExchangeAbilities(T &menu) {
+        s32 ids[8]   = {};
+        u8 levels[8] = {};
+        cUnit *unit  = data_020ddb30->GetUnit(0);
+        u32 count    = 0;
+        u32 i;
+        s32 skillId;
+        u8 total           = unit->mAbilityCount;
+        Ability *abilities = unit->mAbilities;
+        for (i = 0; i < total; ++i) {
+            Ability &ability = abilities[i];
+            skillId          = ability.mSkillId;
+            if (cSkillDatabase::GetInstance()->GetSkill(skillId)->vfunc_14() == 11 && count < 8) {
+                ids[count]    = ability.mSkillId;
+                levels[count] = ability.mLevel;
+                ++count;
+            }
+        }
+        CheckReady<T, 5>(menu);
+        for (u32 i = 0; i < 3; ++i) {
+            if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
+                if (i == Multiplayer::GetLocalPlayerId()) {
+                    u16 id = Multiplayer::GetLocalPlayerId();
+                    data_020ddb08->func_02055070(id);
+                    menu.mReceived |= 1 << i;
+                } else {
+                    u32 j;
+                    Ability *entry;
+                    u32 num;
+                    u32 offset = Network::GetInstance()->FindPacket(i, 5, NULL);
+                    if (offset) {
+                        Ability other[8];
+                        num = Network::GetInstance()->GetAbilityCount(offset);
+                        j   = 0;
+                        if (num) {
+                            entry = other;
+                            do {
+                                Network::GetInstance()->ReadAbility(offset, j, &entry->mSkillId, &entry->mLevel);
+                                ++j;
+                                ++entry;
+                            } while (j < num);
+                        }
+                        data_020ddb30->GetUnit(16 + i)->SetAbilities(other, num);
+                        menu.mReceived |= 1 << i;
+                    }
+                }
+            }
+        }
+        u16 id = Multiplayer::GetLocalPlayerId();
+        Network::GetInstance()->SendAbilities(id, ids, levels, count, menu.mReceived == menu.mPlayers);
+        if (menu.mDelay < WAITING && menu.mDelay < OS_TicksToMilliSeconds(menu.Elapsed())) {
+            menu.SetPage(T::APPEARANCE + 3);
+            ResetExchange(menu);
+            Inventory::GetInstance()->ClearEquipment(16);
+            Inventory::GetInstance()->ClearEquipment(17);
+            Inventory::GetInstance()->ClearEquipment(18);
+        }
+    }
+
+    template <class T, int FirstSlot> void ExchangeEquipment(T &menu) {
+        Equipment items[4];
+        for (u32 i = 0; i < 4; ++i) {
+            items[i] = *Inventory::GetInstance()->GetEquippedData(0, FirstSlot + i);
+        }
+        cUnit *unit = data_020ddb30->GetUnit(0);
+        u32 job     = unit->mAppearance.mJob % 17;
+        enum {
+            PACKET = FirstSlot == 0 ? 6 : 7
+        };
+        CheckReady<T, PACKET>(menu);
+        for (u32 i = 0; i < 3; ++i) {
+            if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
+                if (i == Multiplayer::GetLocalPlayerId()) {
+                    for (u32 j = 0; j < 4; ++j) {
+                        Inventory::GetInstance()->Equip(16 + i, FirstSlot + j, job, &items[j]);
+                    }
+                    menu.mReceived |= 1 << i;
+                } else {
+                    s32 otherJob;
+                    u32 j;
+                    u32 offset = Network::GetInstance()->FindPacket(i, PACKET, NULL);
+                    if (offset) {
+                        otherJob = data_020ddb30->GetUnit(16 + i)->mAppearance.mJob % 17;
+                        for (j = 0; j < 4; ++j) {
+                            Equipment item;
+                            if (FirstSlot == 0) {
+                                item = Network::GetInstance()->ReadEquipmentFirstHalf(offset, j);
+                            } else {
+                                item = Network::GetInstance()->ReadEquipmentSecondHalf(offset, j + 4);
+                            }
+                            Inventory::GetInstance()->Equip(16 + i, FirstSlot + j, otherJob, &item);
+                        }
+                        menu.mReceived |= 1 << i;
+                    }
+                }
+            }
+        }
+        u16 id = Multiplayer::GetLocalPlayerId();
+        if (FirstSlot == 0) {
+            Network::GetInstance()->SendEquipmentFirstHalf(id, items, menu.mReceived == menu.mPlayers);
+        } else {
+            Network::GetInstance()->SendEquipmentSecondHalf(id, items, menu.mReceived == menu.mPlayers);
+        }
+        if (menu.mDelay < WAITING && menu.mDelay < OS_TicksToMilliSeconds(menu.Elapsed())) {
+            if (FirstSlot == 0) {
+                menu.SetPage(T::APPEARANCE + 4);
+            } else {
+                data_020ddb30->CopyPartyIds();
+                data_020ddb08->func_0205540c(1);
+                menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
+                MenuManager::GetInstance()->mUnk_E9C                   = 8;
+                MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
+                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->mUnk_EF6 = 0xFFFF;
+                MenuManager::GetInstance()->func_02062994();
+            }
+            ResetExchange(menu);
+        }
+    }
+} // namespace MultiMenu

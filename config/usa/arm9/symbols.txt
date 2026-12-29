@@ -2532,7 +2532,7 @@ _ZN17cCharacterManager16ReplaceCharacterE19CharacterAppearancehib kind:function(
 _ZN17cCharacterManager8LoadUnitEihiP19CharacterAppearance kind:function(thumb,size=0x2a4) addr:0x02054884
 _ZN17cCharacterManager13func_02054b28Eihb kind:function(thumb,size=0x330) addr:0x02054b28
 _ZN17cCharacterManager13func_02054e58Eh kind:function(thumb,size=0x218) addr:0x02054e58
-_ZN17cCharacterManager13func_02055070Eh kind:function(thumb,size=0xd8) addr:0x02055070
+_ZN17cCharacterManager13func_02055070Et kind:function(thumb,size=0xd8) addr:0x02055070
 _ZN17cCharacterManager13func_02055148Et kind:function(thumb,size=0x2b8) addr:0x02055148
 _ZN17cCharacterManager13func_02055400Ev kind:function(thumb,size=0xc) addr:0x02055400
 _ZN17cCharacterManager13func_0205540cEi kind:function(thumb,size=0x4b0) addr:0x0205540c

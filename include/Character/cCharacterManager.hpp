@@ -136,7 +136,7 @@ public:
     void func_020559a4(u8 slot);
     void DeleteAllCharacters();
     void func_02054e58(u8 slot);
-    void func_02055070(u8 slot);
+    void func_02055070(u16 slot);
     void func_02055400();
     void func_0205540c(s32 arg);
 };
