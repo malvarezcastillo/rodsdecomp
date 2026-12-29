@@ -1801,8 +1801,8 @@ _ZN4cNscD1Ev kind:function(arm,size=0x14) addr:0x0203e5a8
 _ZN4cNscD0Ev kind:function(arm,size=0x1c) addr:0x0203e5bc
 _Z16DisableVramBanksv kind:function(arm,size=0x3c) addr:0x0203e5d8
 _Z13GetRandomSeedv kind:function(arm,size=0xa4) addr:0x0203e614
-func_0203e6b8 kind:function(arm,size=0x10) addr:0x0203e6b8
-func_0203e6c8 kind:function(arm,size=0x60) addr:0x0203e6c8
+_Z13SetRandomSeedy kind:function(arm,size=0x10) addr:0x0203e6b8
+_Z8Random30v kind:function(arm,size=0x60) addr:0x0203e6c8
 RandomInclusive kind:function(arm,size=0x54) addr:0x0203e728
 RandomRangeInclusive kind:function(arm,size=0x70) addr:0x0203e77c
 _ZN11cMBFadeTask5StartEit kind:function(arm,size=0x14) addr:0x0203e7ec
@@ -7584,7 +7584,7 @@ sPltInstance kind:bss addr:0x020db8e4 local
 sCurrentPlt kind:bss addr:0x020db8e8 local
 sPixInstance kind:bss addr:0x020db8ec local
 sCurrent kind:bss addr:0x020db8f0 local
-data_020db8f4 kind:bss addr:0x020db8f4
+sState kind:bss addr:0x020db8f4 local
 sReadBuffers kind:bss addr:0x020db8fc local
 gPadPressed kind:bss addr:0x020dd8fc
 gPadRepeat kind:bss addr:0x020dd8fe
