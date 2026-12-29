@@ -67,6 +67,12 @@ public:
     /* 0C */
 
     explicit cNsc(const void *src);
+    u16 GetHeight() const {
+        return mData->mHeight;
+    }
+    u16 GetWidth() const {
+        return mData->mWidth;
+    }
     virtual void SetData(const void *src);
     const u8 *GetScreen(u32 first = 0) const;
     void CopyRect(void *dst, u16 x, u16 y, u16 stride, u16 srcX, u16 srcY, u16 width, u16 height, u16 tile, u16 palette) const;

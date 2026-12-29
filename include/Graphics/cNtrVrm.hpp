@@ -108,6 +108,9 @@ public:
     virtual void Reset();
     cNtrBgScrVrmBlk();
     virtual ~cNtrBgScrVrmBlk();
+    u16 GetWidth() const {
+        return mWidth;
+    }
     void SetRows(u16 first, u16 end, u16 height);
     void SetScreen(u8 layer, u16 firstRow, u16 endRow, u32 size, u32 color, u32 charBase, u32 screenBase);
     bool IsBitmap() const;

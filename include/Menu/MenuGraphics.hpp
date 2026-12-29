@@ -99,10 +99,10 @@ inline void CopyBgScreen(cNsc &map, cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &ch
     if (queryOffset) {
         chars.GetTileOffset(layer);
     }
-    u16 stride, width, height;
-    height    = map.mData->mHeight;
-    width     = map.mData->mWidth;
-    stride    = screen.mWidth;
+    u16 height, width, stride;
+    height    = map.GetHeight();
+    width     = map.GetWidth();
+    stride    = screen.GetWidth();
     void *dst = screen.GetAddress();
     u16 tile  = chars.GetTileOffset(layer);
     map.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, palette.mFirstPalette);
