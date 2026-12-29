@@ -319,6 +319,8 @@ typedef struct UtilMoveTransfer {
     UtilMoveParent parent;
 } UtilMoveTransfer; // size: 0x1e280
 
+typedef void (*UtilApCallback)(int event, void *arg);
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -329,6 +331,15 @@ int func_ov062_02178ea4(UtilAossWork *work);
 // aosslink.c
 int func_ov062_0217b1b8(UtilAllocFunc alloc, UtilFreeFunc free);
 int func_ov062_0217b27c(void);
+
+// apc.c
+int func_ov062_0217b9d0(WMBssDesc *list, int capacity);
+BOOL func_ov062_0217ba14(const u8 *bssid, const u8 *ssid, int length, u32 options);
+BOOL func_ov062_0217bb04(void);
+BOOL func_ov062_0217bb40(void);
+BOOL func_ov062_0217bb78(void);
+BOOL func_ov062_0217bbd0(const WMBssDesc *target, const void *wep, u32 options);
+BOOL func_ov062_0217bc54(UtilApCallback callback, void *buffer, u32 size);
 
 // archive.c
 void func_ov062_02197cec(void);

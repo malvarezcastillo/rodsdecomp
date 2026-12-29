@@ -597,8 +597,8 @@ func_ov062_0217b34c kind:function(thumb,size=0x178) addr:0x0217b34c
 func_ov062_0217b4c4 kind:function(thumb,size=0x1d0) addr:0x0217b4c4
 func_ov062_0217b694 kind:function(thumb,size=0x8) addr:0x0217b694
 func_ov062_0217b69c kind:function(thumb,size=0x14) addr:0x0217b69c
-func_ov062_0217b6b0 kind:function(thumb,size=0x2b8) addr:0x0217b6b0
-func_ov062_0217b968 kind:function(thumb,size=0x68) addr:0x0217b968
+func_ov062_0217b6b0 kind:function(thumb,size=0x2b8) addr:0x0217b6b0 local
+func_ov062_0217b968 kind:function(thumb,size=0x68) addr:0x0217b968 local
 func_ov062_0217b9d0 kind:function(thumb,size=0x42) addr:0x0217b9d0
 func_ov062_0217ba14 kind:function(thumb,size=0xf0) addr:0x0217ba14
 func_ov062_0217bb04 kind:function(thumb,size=0x3c) addr:0x0217bb04
@@ -3763,9 +3763,10 @@ data_ov062_021d0e10 kind:bss addr:0x021d0e10
 data_ov062_021d0e20 kind:bss addr:0x021d0e20
 data_ov062_021d0e40 kind:bss addr:0x021d0e40
 data_ov062_021d0f00 kind:bss addr:0x021d0f00
-data_ov062_021d0f60 kind:bss addr:0x021d0f60
-data_ov062_021d0f88 kind:bss addr:0x021d0f88
-data_ov062_021d0f90 kind:bss addr:0x021d0f90
+sWork kind:bss addr:0x021d0f60 local
+sAp kind:bss addr:0x021d0f64 local
+sBssid kind:bss addr:0x021d0f88 local
+sSsid kind:bss addr:0x021d0f90 local
 data_ov062_021d0fb0 kind:bss addr:0x021d0fb0
 data_ov062_021d1000 kind:bss addr:0x021d1000
 data_ov062_021d1030 kind:bss addr:0x021d1030
