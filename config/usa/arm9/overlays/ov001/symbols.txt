@@ -20,7 +20,7 @@ func_ov001_0214d114 kind:function(thumb,size=0x1c8) addr:0x0214d114
 func_ov001_0214d2dc kind:function(thumb,size=0x4bc) addr:0x0214d2dc
 func_ov001_0214d798 kind:function(thumb,size=0x38) addr:0x0214d798
 func_ov001_0214d7d0 kind:function(thumb,size=0x620) addr:0x0214d7d0
-func_ov001_0214ddf0 kind:function(thumb,size=0x24) addr:0x0214ddf0
+_Z11CreateFieldv kind:function(thumb,size=0x24) addr:0x0214ddf0
 _ZN6cField13CharacterSizeD0Ev kind:function(thumb,size=0x12) addr:0x0214de14
 data_ov001_0214de28 kind:data(any) addr:0x0214de28
 data_ov001_0214de2c kind:data(any) addr:0x0214de2c

@@ -3450,17 +3450,17 @@ _ZN15ShortcutManager4FindEPhS0_ih kind:function(thumb,size=0x4c) addr:0x02076850
 _ZN15ShortcutManager5ClearEv kind:function(thumb,size=0x5e) addr:0x0207689c
 _ZN15ShortcutManager5ClearEhh kind:function(thumb,size=0x1e) addr:0x020768fc
 _ZN15ShortcutManager9ClearTypeEi kind:function(thumb,size=0x54) addr:0x0207691c
-func_02076970 kind:function(thumb,size=0x14) addr:0x02076970
+_ZN11FieldCursorC1Ev kind:function(thumb,size=0x14) addr:0x02076970
 _ZN11FieldCursor11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x02076984
-func_020769b0 kind:function(thumb,size=0x4a) addr:0x020769b0
-func_020769fc kind:function(thumb,size=0x38) addr:0x020769fc
-func_02076a34 kind:function(thumb,size=0x28) addr:0x02076a34
+_ZN11FieldCursor4InitEv kind:function(thumb,size=0x4a) addr:0x020769b0
+_ZN11FieldCursor13InitAnimationEP8cG2DFileI18NNSG2dCellDataBankLm1313031506EEPS0_I18NNSG2dAnimBankDataLm1312902738EE kind:function(thumb,size=0x38) addr:0x020769fc
+_ZN11FieldCursor11SetPositionERK8cVecFx32ib kind:function(thumb,size=0x28) addr:0x02076a34
 _ZN11FieldCursor7SetUnitEhib kind:function(thumb,size=0x18) addr:0x02076a5c
 _ZN11FieldCursor11SetPositionEhhi kind:function(thumb,size=0x1e) addr:0x02076a74
 _ZN11FieldCursor5ResetEv kind:function(thumb,size=0x1a) addr:0x02076a94
-func_02076ab0 kind:function(thumb,size=0x2a) addr:0x02076ab0
-func_02076adc kind:function(thumb,size=0x10) addr:0x02076adc
-func_02076aec kind:function(thumb,size=0x28) addr:0x02076aec
+_ZN11FieldCursor8SetTouchEhh kind:function(thumb,size=0x2a) addr:0x02076ab0
+_ZN11FieldCursor8GetTouchEPhS0_ kind:function(thumb,size=0x10) addr:0x02076adc
+_ZN11FieldCursor10ClearTouchEv kind:function(thumb,size=0x28) addr:0x02076aec
 func_02076b14 kind:function(thumb,size=0x70) addr:0x02076b14
 func_02076b84 kind:function(thumb,size=0x30) addr:0x02076b84
 func_02076bb4 kind:function(thumb,size=0x20) addr:0x02076bb4
@@ -3510,7 +3510,7 @@ _ZN9cTaskBase8vfunc_18Ev kind:function(thumb,size=0x2) addr:0x0207b174
 _ZN9cTaskBase8vfunc_1CEv kind:function(thumb,size=0x4) addr:0x0207b178
 _ZN9cTaskBase8vfunc_24Ev kind:function(thumb,size=0xe) addr:0x0207b17c
 _ZN9cTaskBase8vfunc_20Ev kind:function(thumb,size=0x2) addr:0x0207b18c
-func_0207b190 kind:function(thumb,size=0x10) addr:0x0207b190
+_ZN7cTaskIDC1Ev kind:function(thumb,size=0x10) addr:0x0207b190
 _ZN7cTaskIDD1Ev kind:function(thumb,size=0x2) addr:0x0207b1a0
 _ZN7cTaskIDD0Ev kind:function(thumb,size=0xc) addr:0x0207b1a4
 _ZN7cTaskID11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x0207b1b0
@@ -7384,9 +7384,9 @@ data_020ddb30 kind:bss addr:0x020ddb30
 data_020ddb34 kind:bss addr:0x020ddb34
 data_020ddb74 kind:bss addr:0x020ddb74
 sInstance kind:bss addr:0x020ddbb4 local
-data_020ddbb8 kind:bss addr:0x020ddbb8
+sInstance kind:bss addr:0x020ddbb8 local
 data_020ddbbc kind:bss addr:0x020ddbbc
-data_020ddbc0 kind:bss addr:0x020ddbc0
+sInstance kind:bss addr:0x020ddbc0 local
 sInstance kind:bss addr:0x020ddbc4 local
 sWifi kind:bss addr:0x020ddbc8 local
 sLocal kind:bss addr:0x020ddbcc local

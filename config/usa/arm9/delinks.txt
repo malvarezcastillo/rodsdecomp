@@ -1410,6 +1410,22 @@ src/Main/Menu/ShortcutManager.cpp:
     .text       start:0x0207647c end:0x02076970
     .bss        start:0x020ddbb4 end:0x020ddbb8
 
+src/Main/Map/FieldCursor.cpp:
+    complete
+    .text       start:0x02076970 end:0x02076b14
+    .bss        start:0x020ddbb8 end:0x020ddbbc
+
+src/Main/System/cTaskBase.cpp:
+    complete
+    .text       start:0x0207b0e4 end:0x0207b190
+    .data       start:0x020c47e8 end:0x020c4818
+
+src/Main/System/cTaskID.cpp:
+    complete
+    .text       start:0x0207b190 end:0x0207b290
+    .data       start:0x020c4818 end:0x020c483c
+    .bss        start:0x020ddbc0 end:0x020ddbc4
+
 src/Main/System/cTaskManager.cpp:
     complete
     .text       start:0x0207b290 end:0x0207ba74
