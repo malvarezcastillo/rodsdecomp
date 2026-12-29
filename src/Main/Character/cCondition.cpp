@@ -706,7 +706,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
                         if (slot == player) {
-                            SkillManager::GetInstance()->func_02099f28(entry->mValue2, slot);
+                            SkillManager::GetInstance()->ShowGauge(entry->mValue2, slot);
                         }
                         entry->mValue2 = 0;
                         break;
@@ -755,7 +755,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
                         if (slot == player) {
-                            SkillManager::GetInstance()->func_02099f50(entry->mValue2);
+                            SkillManager::GetInstance()->SetGaugeValue(entry->mValue2);
                         }
                         break;
                     }
@@ -790,7 +790,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
                         if (slot == player) {
-                            SkillManager::GetInstance()->func_02099f44();
+                            SkillManager::GetInstance()->HideGauge();
                         }
                         create = false;
                         break;

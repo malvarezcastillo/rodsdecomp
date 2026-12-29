@@ -55,9 +55,12 @@ public:
     void ClearPoints();
     void AddPoint(s32 x, s32 y);
     bool GetCircle(cVecFx32 *center, fx32 *radius);
-    void func_02099f28(u16 value, u16 slot);
-    void func_02099f44();
-    void func_02099f50(u16 value);
+    cVecFx32 &GetPoint(u8 index) {
+        return mPoints[index];
+    }
+    void ShowGauge(u16 value, s16 slot);
+    void HideGauge();
+    void SetGaugeValue(u16 value);
     const AttackData *GetAttackData(u8 index, u8 caster);
     void StopDuplicates(u8 index, s16 skillId, s16 caster);
     void SetAttack(s32 slot, u8 skill, u8 attack);

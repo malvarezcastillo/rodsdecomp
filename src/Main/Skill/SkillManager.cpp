@@ -236,7 +236,7 @@ void SkillManager::Draw() {
             static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())
                 ->DrawGauge(percent, FX32_CONST(x), FX32_CONST(y), FX32_CONST(32), FX32_CONST(3), 31, 16, 8, 31);
         } else {
-            func_02099f44();
+            HideGauge();
         }
     }
 }
@@ -467,18 +467,18 @@ bool SkillManager::GetCircle(cVecFx32 *center, fx32 *radius) {
     return true;
 }
 
-void SkillManager::func_02099f28(u16 value, u16 slot) {
+void SkillManager::ShowGauge(u16 value, s16 slot) {
     mGaugeMax   = value;
     mGaugeUnit  = slot;
     mGaugeValue = 0;
     mShowGauge  = true;
 }
 
-void SkillManager::func_02099f44() {
+void SkillManager::HideGauge() {
     mShowGauge = false;
 }
 
-void SkillManager::func_02099f50(u16 value) {
+void SkillManager::SetGaugeValue(u16 value) {
     mGaugeValue = value;
 }
 
@@ -669,7 +669,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
 }
 
 u16 SkillManager::func_0209a42c(s32 skillId, u8 level, u8 tier) {
-    u16 cost = cSkillDatabase::GetInstance()->GetSkill(skillId)->GetLevel(level)->mUnk_17;
+    u16 cost = cSkillDatabase::GetInstance()->GetSkill(skillId)->GetLevel(level)->mSpCost;
     if (cost == 0) {
         return cost;
     }

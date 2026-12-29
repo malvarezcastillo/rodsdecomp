@@ -15,11 +15,11 @@ public:
         /* 0E */ u16 mUnk_0E;
         /* 10 */ u16 mUnk_10;
         /* 12 */ u8 mUnk_12;
-        /* 13 */ u8 mUnk_13;
-        /* 14 */ u8 mUnk_14;
+        /* 13 */ u8 mInputTime;
+        /* 14 */ u8 mChargeTiming;
         /* 15 */ u8 mUnk_15;
         /* 16 */ u8 mUnk_16;
-        /* 17 */ u8 mUnk_17;
+        /* 17 */ u8 mSpCost;
         /* 18 */
     };
 
@@ -162,21 +162,21 @@ public:
         mMaxLevel = value;
     }
     virtual void SetLevel(s32 index, const Level &level) {
-        mLevels[index].mUnk_00 = level.mUnk_00;
-        mLevels[index].mUnk_02 = level.mUnk_02;
-        mLevels[index].mUnk_04 = level.mUnk_04;
-        mLevels[index].mUnk_06 = level.mUnk_06;
-        mLevels[index].mUnk_08 = level.mUnk_08;
-        mLevels[index].mUnk_0A = level.mUnk_0A;
-        mLevels[index].mUnk_0C = level.mUnk_0C;
-        mLevels[index].mUnk_0E = level.mUnk_0E;
-        mLevels[index].mUnk_10 = level.mUnk_10;
-        mLevels[index].mUnk_12 = level.mUnk_12;
-        mLevels[index].mUnk_13 = level.mUnk_13;
-        mLevels[index].mUnk_14 = level.mUnk_14;
-        mLevels[index].mUnk_15 = level.mUnk_15;
-        mLevels[index].mUnk_16 = level.mUnk_16;
-        mLevels[index].mUnk_17 = level.mUnk_17;
+        mLevels[index].mUnk_00       = level.mUnk_00;
+        mLevels[index].mUnk_02       = level.mUnk_02;
+        mLevels[index].mUnk_04       = level.mUnk_04;
+        mLevels[index].mUnk_06       = level.mUnk_06;
+        mLevels[index].mUnk_08       = level.mUnk_08;
+        mLevels[index].mUnk_0A       = level.mUnk_0A;
+        mLevels[index].mUnk_0C       = level.mUnk_0C;
+        mLevels[index].mUnk_0E       = level.mUnk_0E;
+        mLevels[index].mUnk_10       = level.mUnk_10;
+        mLevels[index].mUnk_12       = level.mUnk_12;
+        mLevels[index].mInputTime    = level.mInputTime;
+        mLevels[index].mChargeTiming = level.mChargeTiming;
+        mLevels[index].mUnk_15       = level.mUnk_15;
+        mLevels[index].mUnk_16       = level.mUnk_16;
+        mLevels[index].mSpCost       = level.mSpCost;
     }
 
     virtual const char *UnresolveName(const char *names) {

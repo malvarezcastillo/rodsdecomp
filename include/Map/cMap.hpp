@@ -20,5 +20,6 @@ public:
     void func_0204aa0c(bool arg);
     bool GetGround(cApfBin::Ground *out, const VecFx32 &position) const;
     bool GetGround(cApfBin::Ground *out, const Cylinder &area) const;
+    bool IntersectWalls(cApfBin::WallHit *hit, const VecFx32 &start, const VecFx32 &end) const;
     bool ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 &delta) const;
 };

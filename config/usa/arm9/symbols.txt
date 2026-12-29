@@ -2325,7 +2325,7 @@ _ZN4cMap9GetMotionEh kind:function(thumb,size=0xc) addr:0x0204ab08
 _ZNK4cMap9GetGroundEPN7cApfBin6GroundERK7VecFx32 kind:function(thumb,size=0x98) addr:0x0204ab14
 _ZNK4cMap9GetGroundEPN7cApfBin6GroundERK8Cylinder kind:function(thumb,size=0x98) addr:0x0204abac
 _ZNK4cMap15ResolveMovementEP7VecFx32RK8CylinderRKS0_ kind:function(thumb,size=0x92) addr:0x0204ac44
-func_0204acd8 kind:function(thumb,size=0x12a) addr:0x0204acd8
+_ZNK4cMap14IntersectWallsEPN7cApfBin7WallHitERK7VecFx32S5_ kind:function(thumb,size=0x12a) addr:0x0204acd8
 func_0204ae04 kind:function(thumb,size=0xc) addr:0x0204ae04
 func_0204ae10 kind:function(thumb,size=0xc) addr:0x0204ae10
 func_0204ae1c kind:function(thumb,size=0xc) addr:0x0204ae1c
@@ -3467,8 +3467,8 @@ func_02076bb4 kind:function(thumb,size=0x20) addr:0x02076bb4
 func_02076bd4 kind:function(thumb,size=0x24) addr:0x02076bd4
 _ZN15FieldController13func_02076bf8Eh kind:function(thumb,size=0xe) addr:0x02076bf8
 _ZN15FieldController13func_02076c08Ev kind:function(thumb,size=0x40) addr:0x02076c08
-func_02076c48 kind:function(thumb,size=0x34) addr:0x02076c48
-func_02076c7c kind:function(thumb,size=0x54) addr:0x02076c7c
+_ZN15FieldController13PickCharacterEiiP10cCharacterb kind:function(thumb,size=0x34) addr:0x02076c48
+_ZN15FieldController14PickEnemyFirstEiiP10cCharacterb kind:function(thumb,size=0x54) addr:0x02076c7c
 func_02076cd0 kind:function(thumb,size=0x20c) addr:0x02076cd0
 _ZN15FieldController13func_02076edcEiiP8cVecFx32b kind:function(thumb,size=0x1d0) addr:0x02076edc
 func_020770ac kind:function(thumb,size=0x158) addr:0x020770ac
@@ -4725,9 +4725,9 @@ _ZN12SkillManager11StopDrawingEv kind:function(thumb,size=0x28) addr:0x02099d2c
 _ZN12SkillManager11ClearPointsEv kind:function(thumb,size=0x34) addr:0x02099d54
 _ZN12SkillManager8AddPointEii kind:function(thumb,size=0x60) addr:0x02099d88
 _ZN12SkillManager9GetCircleEP8cVecFx32Pi kind:function(thumb,size=0x140) addr:0x02099de8
-_ZN12SkillManager13func_02099f28Ett kind:function(thumb,size=0x1c) addr:0x02099f28
-_ZN12SkillManager13func_02099f44Ev kind:function(thumb,size=0xc) addr:0x02099f44
-_ZN12SkillManager13func_02099f50Et kind:function(thumb,size=0xc) addr:0x02099f50
+_ZN12SkillManager9ShowGaugeEts kind:function(thumb,size=0x1c) addr:0x02099f28
+_ZN12SkillManager9HideGaugeEv kind:function(thumb,size=0xc) addr:0x02099f44
+_ZN12SkillManager13SetGaugeValueEt kind:function(thumb,size=0xc) addr:0x02099f50
 _ZN12SkillManager13GetAttackDataEhh kind:function(thumb,size=0x90) addr:0x02099f5c
 _ZN12SkillManager14StopDuplicatesEhss kind:function(thumb,size=0x6a) addr:0x02099fec
 _ZN12SkillManager9SetAttackEihh kind:function(thumb,size=0x10) addr:0x0209a058
@@ -4742,29 +4742,29 @@ _ZN11SkillTargetC1Ev kind:function(thumb,size=0x2c) addr:0x0209a4ec
 _ZN11SkillTarget5StartEP12cSkillObjectsh kind:function(thumb,size=0x48) addr:0x0209a518
 _ZN11SkillTarget5ResetEv kind:function(thumb,size=0x2a) addr:0x0209a560
 _ZN11SkillTarget6UpdateEv kind:function(thumb,size=0x100) addr:0x0209a58c
-func_0209a68c kind:function(thumb,size=0x142) addr:0x0209a68c
-func_0209a7d0 kind:function(thumb,size=0x19c) addr:0x0209a7d0
-func_0209a96c kind:function(thumb,size=0x1ac) addr:0x0209a96c
-func_0209ab18 kind:function(thumb,size=0x174) addr:0x0209ab18
-func_0209ac8c kind:function(thumb,size=0x170) addr:0x0209ac8c
-func_0209adfc kind:function(thumb,size=0xc4) addr:0x0209adfc
-func_0209aec0 kind:function(thumb,size=0xe4) addr:0x0209aec0
-func_0209afa4 kind:function(thumb,size=0x258) addr:0x0209afa4
-func_0209b1fc kind:function(thumb,size=0x250) addr:0x0209b1fc
-func_0209b44c kind:function(thumb,size=0x334) addr:0x0209b44c
-func_0209b780 kind:function(thumb,size=0x128) addr:0x0209b780
-func_0209b8a8 kind:function(thumb,size=0x1c0) addr:0x0209b8a8
-func_0209ba68 kind:function(thumb,size=0x9c) addr:0x0209ba68
-func_0209bb04 kind:function(thumb,size=0x62) addr:0x0209bb04
-func_0209bb68 kind:function(thumb,size=0x288) addr:0x0209bb68
-func_0209bdf0 kind:function(thumb,size=0x52) addr:0x0209bdf0
-func_0209be44 kind:function(thumb,size=0x60) addr:0x0209be44
-func_0209bea4 kind:function(thumb,size=0xf4) addr:0x0209bea4
-func_0209bf98 kind:function(thumb,size=0xa2) addr:0x0209bf98
-func_0209c03c kind:function(thumb,size=0xc0) addr:0x0209c03c
-func_0209c0fc kind:function(thumb,size=0x74) addr:0x0209c0fc
-func_0209c170 kind:function(thumb,size=0xb8) addr:0x0209c170
-func_0209c228 kind:function(thumb,size=0x7c) addr:0x0209c228
+_ZN11SkillTarget9TraceLineEt kind:function(thumb,size=0x142) addr:0x0209a68c
+_ZN11SkillTarget9CountTapsEt kind:function(thumb,size=0x19c) addr:0x0209a7d0
+_ZN11SkillTarget12SelectPointsEt kind:function(thumb,size=0x1ac) addr:0x0209a96c
+_ZN11SkillTarget15SelectCharacterEt kind:function(thumb,size=0x174) addr:0x0209ab18
+_ZN11SkillTarget10SelectAllyEt kind:function(thumb,size=0x170) addr:0x0209ac8c
+_ZN11SkillTarget11SelectEnemyEt kind:function(thumb,size=0xc4) addr:0x0209adfc
+_ZN11SkillTarget10SelectSelfEt kind:function(thumb,size=0xe4) addr:0x0209aec0
+_ZN11SkillTarget10ChargeSelfEt kind:function(thumb,size=0x258) addr:0x0209afa4
+_ZN11SkillTarget14ChargePositionEt kind:function(thumb,size=0x250) addr:0x0209b1fc
+_ZN11SkillTarget11ChargePointEt kind:function(thumb,size=0x334) addr:0x0209b44c
+_ZN11SkillTarget8DrawLineEt kind:function(thumb,size=0x128) addr:0x0209b780
+_ZN11SkillTarget10DrawCircleEt kind:function(thumb,size=0x1c0) addr:0x0209b8a8
+_ZN11SkillTarget14SelectPositionEt kind:function(thumb,size=0x9c) addr:0x0209ba68
+_ZN11SkillTarget10SelectTrapEt kind:function(thumb,size=0x62) addr:0x0209bb04
+_ZN11SkillTarget11SelectLevelEt kind:function(thumb,size=0x288) addr:0x0209bb68
+_ZN11SkillTarget12CreateEffectERK8cVecFx32tib kind:function(thumb,size=0x52) addr:0x0209bdf0
+_ZN11SkillTarget12AttachEffectEt kind:function(thumb,size=0x60) addr:0x0209be44
+_ZN11SkillTarget9FindEnemyERKNS_5PointES2_ kind:function(thumb,size=0xf4) addr:0x0209bea4
+_ZN11SkillTarget8FindTrapERKNS_5PointES2_ kind:function(thumb,size=0xa2) addr:0x0209bf98
+_ZN11SkillTarget13GetLinePointsEv kind:function(thumb,size=0xc0) addr:0x0209c03c
+_ZN11SkillTarget15PickPartyMemberEv kind:function(thumb,size=0x74) addr:0x0209c0fc
+_ZN11SkillTarget12PositionAllyEh kind:function(thumb,size=0xb8) addr:0x0209c170
+_ZN11SkillTarget9CanReviveEh kind:function(thumb,size=0x7c) addr:0x0209c228
 _ZN11SkillImpactC1Ev kind:function(thumb,size=0x10) addr:0x0209c2a4
 _ZN11SkillImpact5StartEP12cSkillObjectshs kind:function(thumb,size=0x4a) addr:0x0209c2b4
 _ZN11SkillImpact5ResetEv kind:function(thumb,size=0x24) addr:0x0209c300
@@ -5989,11 +5989,7 @@ sAttack02 kind:data(any) addr:0x020ba8a0 local
 sAttack01 kind:data(any) addr:0x020ba950 local
 sAttack00 kind:data(any) addr:0x020baa00 local
 sAttack19 kind:data(any) addr:0x020baab0 local
-data_020bab60 kind:data(any) addr:0x020bab60
-data_020bab68 kind:data(any) addr:0x020bab68
-data_020bab78 kind:data(any) addr:0x020bab78
-data_020bab7a kind:data(any) addr:0x020bab7a
-data_020bab7c kind:data(any) addr:0x020bab7c
+sTargetData kind:data(any) addr:0x020bab60 local
 @370 kind:data(any) addr:0x020bac94 local
 @392 kind:data(any) addr:0x020bacf7 local
 sInviteLimits kind:data(any) addr:0x020bad5c local

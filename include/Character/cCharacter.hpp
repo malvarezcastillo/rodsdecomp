@@ -124,7 +124,7 @@ public:
     Cylinder GetCylinder();
     void func_0204f040(s32 amount, s32 type, s32 arg);
     void func_0204ccd0(s32 hp, bool arg);
-    static s32 Direction4(u16 angle);
+    static u16 Direction4(u16 angle);
     static s32 Direction8(u16 angle);
     bool func_0204bee4(s32 motion, s32 arg);
     bool func_0204be30(s32 arg, fx32 rate);

@@ -6,25 +6,54 @@ class cSkillObject;
 
 class SkillTarget {
 public:
+    struct Point {
+        /* 00 */ u16 x;
+        /* 02 */ u16 y;
+        /* 04 */
+    };
+
     /* 00 */ cSkillObject *mSkill;
     /* 04 */ s16 mSkillId;
     /* 06 */ u8 mLevel;
     /* 07 */ u8 mType;
-    /* 08 */ u16 mUnk_08;
-    /* 0A */ u16 mUnk_0A;
-    /* 0C */ s32 mUnk_0C;
-    /* 10 */ u8 mUnk_10;
-    /* 11 */ u8 mUnk_11;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
+    /* 08 */ u16 mTime;
+    /* 0A */ u16 mChargeTime;
+    /* 0C */ fx32 mLength;
+    /* 10 */ u8 mStarted;
+    /* 11 */ u8 mAiming;
+    /* 12 */ Point mStart;
     /* 18 */ cVecFx32 mPosition;
-    /* 28 */ u8 mUnk_28;
+    /* 28 */ u8 mDragging;
     /* 2C */
 
     SkillTarget();
     void Start(cSkillObject *skill, s16 id, u8 level);
     void Reset();
     s32 Update();
+    s32 TraceLine(u16 elapsed);
+    s32 CountTaps(u16 elapsed);
+    s32 SelectPoints(u16 elapsed);
+    s32 SelectCharacter(u16 elapsed);
+    s32 SelectAlly(u16 elapsed);
+    s32 SelectEnemy(u16 elapsed);
+    s32 SelectSelf(u16 elapsed);
+    s32 ChargeSelf(u16 elapsed);
+    s32 ChargePosition(u16 elapsed);
+    s32 ChargePoint(u16 elapsed);
+    s32 DrawLine(u16 elapsed);
+    s32 DrawCircle(u16 elapsed);
+    s32 SelectPosition(u16 elapsed);
+    s32 SelectTrap(u16 elapsed);
+    s32 SelectLevel(u16 elapsed);
+
+    void CreateEffect(const cVecFx32 &position, u16 id, fx32 arg, bool append);
+    void AttachEffect(u16 id);
+    bool FindEnemy(const Point &start, const Point &end);
+    bool FindTrap(const Point &start, const Point &end);
+    bool GetLinePoints();
+    u8 PickPartyMember();
+    void PositionAlly(u8 slot);
+    bool CanRevive(u8 slot);
 };
 
 class SkillExecution {
@@ -72,7 +101,7 @@ public:
     /* 1F0 */ s16 mSkillId;
     /* 1F2 */ u8 mLevel;
     /* 1F3 */ u8 mTier;
-    /* 1F4 */ s32 mUnk_1F4;
+    /* 1F4 */ u32 mCharge;
     /* 1F8 */ s16 mCaster;
     /* 1FC */ s32 mSource;
     /* 200 */ s16 mTargetType;
@@ -80,7 +109,7 @@ public:
     /* 204 */ cVecFx32 mPositions[4];
     /* 244 */ u16 mDirection;
     /* 246 */ u8 mPointCount;
-    /* 247 */ u8 mUnk_247;
+    /* 247 */ u8 mTapCount;
     /* 248 */ fx32 mRadius;
     /* 24C */ s16 mState;
     /* 24E */ u16 mWaitTime;

@@ -41,14 +41,14 @@ void cSkillObject::Reset() {
     mSkillId    = -1;
     mLevel      = 0;
     mTier       = 4;
-    mUnk_1F4    = 0;
+    mCharge     = 0;
     mCaster     = -1;
     mSource     = 0;
     mTargetType = 0;
     mTarget     = -1;
     mPointCount = 0;
     mDirection  = 0;
-    mUnk_247    = 0;
+    mTapCount   = 0;
     mRadius     = 0;
     mWaitTime   = 0;
     for (u8 i = 0; i < 4; i++) {
@@ -101,9 +101,9 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (InMultiplayer()) {
                 sequence = multi->GetActionSequence();
-                multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mUnk_1F4);
+                multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mCharge);
             }
-            sent = Network::GetInstance()->func_0207e01c(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mUnk_1F4);
+            sent = Network::GetInstance()->func_0207e01c(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mCharge);
             break;
         }
         case 2: {
@@ -111,9 +111,9 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (InMultiplayer()) {
                 sequence = multi->GetActionSequence();
-                multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mUnk_247);
+                multi->func_02080f28(mCaster, mSkillId, mLevel, mTier, mTarget, mTapCount);
             }
-            sent = Network::GetInstance()->func_0207e01c(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mUnk_247);
+            sent = Network::GetInstance()->func_0207e01c(sequence, mCaster, true, mSkillId, mLevel, mTier, mTarget, mTapCount);
             break;
         }
         case 3: {
@@ -121,10 +121,10 @@ void cSkillObject::UpdateTargeting() {
             u8 sequence = 0;
             if (InMultiplayer()) {
                 sequence = multi->GetActionSequence();
-                multi->func_02081008(mCaster, mSkillId, mLevel, mTier, mPositions[0], mUnk_1F4);
+                multi->func_02081008(mCaster, mSkillId, mLevel, mTier, mPositions[0], mCharge);
             }
             sent = Network::GetInstance()->func_0207e0a4(sequence, mCaster, true, mSkillId, mLevel, mTier, mPositions[0],
-                                                         mUnk_1F4);
+                                                         mCharge);
             break;
         }
         case 4: {
@@ -251,7 +251,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster) {
     mTarget     = -1;
     mPointCount = 0;
     mDirection  = 0;
-    mUnk_247    = 0;
+    mTapCount   = 0;
     mRadius     = 0;
     mWaitTime   = 0;
     mUnk_25E    = 0;
@@ -274,13 +274,13 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
 
     mSkillId = skillId;
     mLevel   = level;
-    mUnk_1F4 = 1;
+    mCharge  = 1;
     mCaster  = caster;
     mSource  = 1;
     mPositions[0].Set(position);
     mPointCount = 1;
     mDirection  = 0;
-    mUnk_247    = 0;
+    mTapCount   = 0;
     mRadius     = 0;
     mUnk_25E    = 0;
     mWaitTime   = 0;
@@ -317,7 +317,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
             }
             break;
         case 19:
-            mUnk_1F4    = 2;
+            mCharge     = 2;
             mTargetType = 1;
             mTarget     = target;
             break;
@@ -339,7 +339,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
             break;
     }
     if (mSkillId == 136) {
-        mUnk_1F4 = mLevel;
+        mCharge = mLevel;
     }
     mTargeting.Start(this, mSkillId, mLevel);
     mExecution.Start(this, mSkillId, mLevel, mCaster);
@@ -377,9 +377,9 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     if (data->vfunc_0C() == 2) {
-        mUnk_247 = arg;
+        mTapCount = arg;
     } else {
-        mUnk_1F4 = arg;
+        mCharge = arg;
     }
     mTargetType = 1;
     mTarget     = target;
@@ -450,7 +450,7 @@ void cSkillObject::Stop() {
     }
     if (mState == 1) {
         SkillManager::GetInstance()->StopDrawing();
-        SkillManager::GetInstance()->func_02099f44();
+        SkillManager::GetInstance()->HideGauge();
     }
     if (mState >= 2 && mState <= 6) {
         cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
@@ -1056,7 +1056,7 @@ void cSkillObject::func_02098f20(u8 target) {
         if (weights[level][i] != 0xff) {
             total += weights[level][i];
             if (roll < total) {
-                mUnk_247 = i + 1;
+                mTapCount = i + 1;
                 break;
             }
         }
@@ -1128,9 +1128,9 @@ void cSkillObject::func_02099200(u8 target) {
         level = 2;
     }
     if (roll < weights[level][0]) {
-        mUnk_1F4 = 1;
+        mCharge = 1;
     } else {
-        mUnk_1F4 = 2;
+        mCharge = 2;
     }
 }
 
