@@ -3886,8 +3886,8 @@ func_02084c3c kind:function(thumb,size=0x52) addr:0x02084c3c
 func_02084c90 kind:function(thumb,size=0x200) addr:0x02084c90
 func_02084e90 kind:function(thumb,size=0x10) addr:0x02084e90
 func_02084ea0 kind:function(thumb,size=0x9c) addr:0x02084ea0
-func_02084f3c kind:function(thumb,size=0x7a) addr:0x02084f3c
-func_02084fb8 kind:function(thumb,size=0x198) addr:0x02084fb8
+_ZN7JobData13GetSkillCountEi kind:function(thumb,size=0x7a) addr:0x02084f3c
+_ZN7JobData13GetSkillIndexEii kind:function(thumb,size=0x198) addr:0x02084fb8
 func_02085150 kind:function(thumb,size=0x6) addr:0x02085150
 func_02085158 kind:function(thumb,size=0x6) addr:0x02085158
 func_02085160 kind:function(thumb,size=0x14) addr:0x02085160
@@ -3898,7 +3898,7 @@ func_020851b8 kind:function(thumb,size=0xe) addr:0x020851b8
 func_020851c8 kind:function(thumb,size=0x64) addr:0x020851c8
 func_0208522c kind:function(thumb,size=0x190) addr:0x0208522c
 func_020853bc kind:function(thumb,size=0x8) addr:0x020853bc
-func_020853c4 kind:function(thumb,size=0x3c) addr:0x020853c4
+_ZN11cChrAbility13GetSkillLevelEi kind:function(thumb,size=0x3c) addr:0x020853c4
 func_02085400 kind:function(thumb,size=0x3c) addr:0x02085400
 func_0208543c kind:function(thumb,size=0x3a) addr:0x0208543c
 func_02085478 kind:function(thumb,size=0x40) addr:0x02085478
@@ -4447,7 +4447,7 @@ func_02091aec kind:function(thumb,size=0x10) addr:0x02091aec
 func_02091afc kind:function(thumb,size=0x2a) addr:0x02091afc
 func_02091b28 kind:function(thumb,size=0xcc) addr:0x02091b28
 func_02091bf4 kind:function(thumb,size=0x2c) addr:0x02091bf4
-func_02091c20 kind:function(thumb,size=0xc) addr:0x02091c20
+_ZN9Inventory11GetInstanceEv kind:function(thumb,size=0xc) addr:0x02091c20
 func_02091c2c kind:function(thumb,size=0x42a) addr:0x02091c2c
 func_02092058 kind:function(thumb,size=0x20) addr:0x02092058
 func_02092078 kind:function(thumb,size=0x18) addr:0x02092078
@@ -4475,7 +4475,7 @@ func_02092b64 kind:function(thumb,size=0x128) addr:0x02092b64
 func_02092c8c kind:function(thumb,size=0x94) addr:0x02092c8c
 func_02092d20 kind:function(thumb,size=0x68) addr:0x02092d20
 func_02092d88 kind:function(thumb,size=0x68) addr:0x02092d88
-func_02092df0 kind:function(thumb,size=0x7e) addr:0x02092df0
+_ZN9Inventory11GetQuantityE8ItemTypeii kind:function(thumb,size=0x7e) addr:0x02092df0
 func_02092e70 kind:function(thumb,size=0x3a) addr:0x02092e70
 func_02092eac kind:function(thumb,size=0x24) addr:0x02092eac
 func_02092ed0 kind:function(thumb,size=0x24) addr:0x02092ed0
@@ -4945,15 +4945,15 @@ func_020a3960 kind:function(thumb,size=0x34) addr:0x020a3960
 func_020a3994 kind:function(thumb,size=0x1a) addr:0x020a3994
 func_020a39b0 kind:function(thumb,size=0xb0) addr:0x020a39b0
 func_020a3a60 kind:function(thumb,size=0x164) addr:0x020a3a60
-func_020a3bc4 kind:function(thumb,size=0x14) addr:0x020a3bc4
+_ZN10cSkillInfoC1Ev kind:function(thumb,size=0x14) addr:0x020a3bc4
 _ZN10cSkillInfoD1Ev kind:function(thumb,size=0x14) addr:0x020a3bd8
 _ZN10cSkillInfoD0Ev kind:function(thumb,size=0x1c) addr:0x020a3bec
-func_020a3c08 kind:function(thumb,size=0x30) addr:0x020a3c08
-func_020a3c38 kind:function(thumb,size=0x20) addr:0x020a3c38
-func_020a3c58 kind:function(thumb,size=0x40) addr:0x020a3c58
-func_020a3c98 kind:function(thumb,size=0x180) addr:0x020a3c98
-func_020a3e18 kind:function(thumb,size=0x2) addr:0x020a3e18
-func_020a3e1c kind:function(thumb,size=0x120) addr:0x020a3e1c
+_ZN10cSkillInfo11GetInstanceEv kind:function(thumb,size=0x30) addr:0x020a3c08
+_ZN10cSkillInfo15DestroyInstanceEv kind:function(thumb,size=0x20) addr:0x020a3c38
+_ZN10cSkillInfo4InitEv kind:function(thumb,size=0x40) addr:0x020a3c58
+_ZN10cSkillInfo4LoadEi kind:function(thumb,size=0x180) addr:0x020a3c98
+_ZN10cSkillInfo13func_020a3e18Ev kind:function(thumb,size=0x2) addr:0x020a3e18
+_ZN10cSkillInfo17CheckRequirementsEiP11cChrAbilityi kind:function(thumb,size=0x120) addr:0x020a3e1c
 func_020a3f3c kind:function(arm,size=0x68) addr:0x020a3f3c
 func_020a3fa4 kind:function(arm,size=0x98) addr:0x020a3fa4
 func_020a403c kind:function(arm,size=0x298) addr:0x020a403c
@@ -6000,7 +6000,7 @@ data_020bab7c kind:data(any) addr:0x020bab7c
 @370 kind:data(any) addr:0x020bac94 local
 @392 kind:data(any) addr:0x020bacf7 local
 data_020bad5c kind:data(any) addr:0x020bad5c
-data_020bad6c kind:data(any) addr:0x020bad6c
+@746 kind:data(any) addr:0x020bad6c local
 data_020badb0 kind:data(any) addr:0x020badb0
 data_020badc6 kind:data(any) addr:0x020badc6
 data_020badd4 kind:data(any) addr:0x020badd4
@@ -7309,36 +7309,20 @@ _ZTV13cGuildManager kind:data(any) addr:0x020c91c0
 _ZTS13cGuildManager kind:data(any) addr:0x020c91d0
 data_020c91e0 kind:data(any) addr:0x020c91e0
 data_020c91e1 kind:data(any) addr:0x020c91e1
-data_020c91e4 kind:data(any) addr:0x020c91e4
-data_020c91e8 kind:data(any) addr:0x020c91e8
-data_020c91ec kind:data(any) addr:0x020c91ec
-data_020c91f0 kind:data(any) addr:0x020c91f0
-data_020c91f8 kind:data(any) addr:0x020c91f8
-data_020c9200 kind:data(any) addr:0x020c9200
-data_020c9208 kind:data(any) addr:0x020c9208
-data_020c9210 kind:data(any) addr:0x020c9210
-data_020c9218 kind:data(any) addr:0x020c9218
-data_020c9220 kind:data(any) addr:0x020c9220
+@736 kind:data(any) addr:0x020c91e4 local
+@744 kind:data(any) addr:0x020c91e8 local
+@745 kind:data(any) addr:0x020c91ec local
+@737 kind:data(any) addr:0x020c91f0 local
+@743 kind:data(any) addr:0x020c91f8 local
+@738 kind:data(any) addr:0x020c9200 local
+@740 kind:data(any) addr:0x020c9208 local
+@741 kind:data(any) addr:0x020c9210 local
+@739 kind:data(any) addr:0x020c9218 local
+@742 kind:data(any) addr:0x020c9220 local
 _ZTI10cSkillInfo kind:data(any) addr:0x020c9228
 _ZTS10cSkillInfo kind:data(any) addr:0x020c9230
 _ZTV10cSkillInfo kind:data(any) addr:0x020c9240
-data_020c9250 kind:data(any) addr:0x020c9250
-data_020c9269 kind:data(any) addr:0x020c9269
-data_020c9277 kind:data(any) addr:0x020c9277
-data_020c9280 kind:data(any) addr:0x020c9280
-data_020c9288 kind:data(any) addr:0x020c9288
-data_020c928c kind:data(any) addr:0x020c928c
-data_020c9297 kind:data(any) addr:0x020c9297
-data_020c92a2 kind:data(any) addr:0x020c92a2
-data_020c92b0 kind:data(any) addr:0x020c92b0
-data_020c92bb kind:data(any) addr:0x020c92bb
-data_020c92c9 kind:data(any) addr:0x020c92c9
-data_020c92d4 kind:data(any) addr:0x020c92d4
-data_020c92e2 kind:data(any) addr:0x020c92e2
-data_020c92ed kind:data(any) addr:0x020c92ed
-data_020c92fb kind:data(any) addr:0x020c92fb
-data_020c9306 kind:data(any) addr:0x020c9306
-data_020c9314 kind:data(any) addr:0x020c9314
+@stringBase0 kind:data(any) addr:0x020c9250 local
 data_020c9328 kind:data(any) addr:0x020c9328
 data_020c932c kind:data(any) addr:0x020c932c
 data_020c9348 kind:data(any) addr:0x020c9348
@@ -7677,7 +7661,7 @@ _gm_ kind:bss addr:0x0214b2a0 local
 @8437 kind:bss addr:0x0214b468 local
 gHeapManager kind:bss addr:0x0214b474
 data_0214b51c kind:bss addr:0x0214b51c
-data_0214b520 kind:bss addr:0x0214b520
+gJobData kind:bss addr:0x0214b520
 data_0214b524 kind:bss addr:0x0214b524
 data_0214b528 kind:bss addr:0x0214b528
 sInstance kind:bss addr:0x0214b52c local
@@ -7695,5 +7679,5 @@ data_0214bb64 kind:bss addr:0x0214bb64
 sInstance kind:bss addr:0x0214bb68 local
 sInstance kind:bss addr:0x0214bb6c local
 data_0214bb70 kind:bss addr:0x0214bb70
-data_0214bb74 kind:bss addr:0x0214bb74
+sInstance kind:bss addr:0x0214bb74 local
 data_0214bb78 kind:bss addr:0x0214bb78

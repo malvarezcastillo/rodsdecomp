@@ -24,5 +24,6 @@ public:
     cChrAbility();
     virtual ~cChrAbility();
 
+    s32 GetSkillLevel(s32 skillId);
     u16 CopyAbilities(Ability *out, s32 list);
 };

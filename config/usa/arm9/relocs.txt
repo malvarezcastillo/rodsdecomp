@@ -21168,22 +21168,22 @@ from:0x020a3dbc kind:thumb_call to:0x020603cc module:main
 from:0x020a3dc2 kind:thumb_call to:0x02060354 module:main
 from:0x020a3dcc kind:load to:0x020bad6c module:main
 from:0x020a3dd0 kind:load to:0x020c9250 module:main
-from:0x020a3dd4 kind:load to:0x020c9269 module:main
-from:0x020a3ddc kind:load to:0x020c9277 module:main
-from:0x020a3de0 kind:load to:0x020c9280 module:main
-from:0x020a3de4 kind:load to:0x020c9288 module:main
-from:0x020a3de8 kind:load to:0x020c928c module:main
-from:0x020a3dec kind:load to:0x020c9297 module:main
-from:0x020a3df0 kind:load to:0x020c92a2 module:main
-from:0x020a3df4 kind:load to:0x020c92b0 module:main
-from:0x020a3df8 kind:load to:0x020c92bb module:main
-from:0x020a3dfc kind:load to:0x020c92c9 module:main
-from:0x020a3e00 kind:load to:0x020c92d4 module:main
-from:0x020a3e04 kind:load to:0x020c92e2 module:main
-from:0x020a3e08 kind:load to:0x020c92ed module:main
-from:0x020a3e0c kind:load to:0x020c92fb module:main
-from:0x020a3e10 kind:load to:0x020c9306 module:main
-from:0x020a3e14 kind:load to:0x020c9314 module:main
+from:0x020a3dd4 kind:load to:0x020c9250 add:0x19 module:main
+from:0x020a3ddc kind:load to:0x020c9250 add:0x27 module:main
+from:0x020a3de0 kind:load to:0x020c9250 add:0x30 module:main
+from:0x020a3de4 kind:load to:0x020c9250 add:0x38 module:main
+from:0x020a3de8 kind:load to:0x020c9250 add:0x3c module:main
+from:0x020a3dec kind:load to:0x020c9250 add:0x47 module:main
+from:0x020a3df0 kind:load to:0x020c9250 add:0x52 module:main
+from:0x020a3df4 kind:load to:0x020c9250 add:0x60 module:main
+from:0x020a3df8 kind:load to:0x020c9250 add:0x6b module:main
+from:0x020a3dfc kind:load to:0x020c9250 add:0x79 module:main
+from:0x020a3e00 kind:load to:0x020c9250 add:0x84 module:main
+from:0x020a3e04 kind:load to:0x020c9250 add:0x92 module:main
+from:0x020a3e08 kind:load to:0x020c9250 add:0x9d module:main
+from:0x020a3e0c kind:load to:0x020c9250 add:0xab module:main
+from:0x020a3e10 kind:load to:0x020c9250 add:0xb6 module:main
+from:0x020a3e14 kind:load to:0x020c9250 add:0xc4 module:main
 from:0x020a3e2a kind:thumb_call to:0x02084fb8 module:main
 from:0x020a3e34 kind:thumb_call to:0x02084f3c module:main
 from:0x020a3e40 kind:thumb_call to:0x020a3c08 module:main
