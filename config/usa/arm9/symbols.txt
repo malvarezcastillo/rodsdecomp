@@ -1804,7 +1804,7 @@ func_0203e5d8 kind:function(arm,size=0x3c) addr:0x0203e5d8
 func_0203e614 kind:function(arm,size=0xa4) addr:0x0203e614
 func_0203e6b8 kind:function(arm,size=0x10) addr:0x0203e6b8
 func_0203e6c8 kind:function(arm,size=0x60) addr:0x0203e6c8
-func_0203e728 kind:function(arm,size=0x54) addr:0x0203e728
+RandomInclusive kind:function(arm,size=0x54) addr:0x0203e728
 func_0203e77c kind:function(arm,size=0x70) addr:0x0203e77c
 func_0203e7ec kind:function(arm,size=0x14) addr:0x0203e7ec
 func_0203e800 kind:function(arm,size=0xdc) addr:0x0203e800
@@ -4548,12 +4548,12 @@ func_020949cc kind:function(thumb,size=0x50) addr:0x020949cc
 func_02094a1c kind:function(thumb,size=0x28) addr:0x02094a1c
 func_02094a44 kind:function(thumb,size=0x24) addr:0x02094a44
 func_02094a68 kind:function(thumb,size=0x28) addr:0x02094a68
-func_02094a90 kind:function(thumb,size=0x1c) addr:0x02094a90
+_ZN18cFnpcParamDatabaseC1Ev kind:function(thumb,size=0x1c) addr:0x02094a90
 _ZN18cFnpcParamDatabaseD1Ev kind:function(thumb,size=0x2) addr:0x02094aac
 _ZN18cFnpcParamDatabaseD0Ev kind:function(thumb,size=0xc) addr:0x02094ab0
-func_02094abc kind:function(thumb,size=0x30) addr:0x02094abc
-func_02094aec kind:function(thumb,size=0x38) addr:0x02094aec
-func_02094b24 kind:function(thumb,size=0x278) addr:0x02094b24
+_ZN18cFnpcParamDatabase11GetInstanceEv kind:function(thumb,size=0x30) addr:0x02094abc
+_ZN18cFnpcParamDatabase4LoadEv kind:function(thumb,size=0x38) addr:0x02094aec
+_ZN18cFnpcParamDatabase10RaiseStatsEP9UnitStatsii kind:function(thumb,size=0x278) addr:0x02094b24
 _ZN5cUnitC1Ev kind:function(thumb,size=0x14) addr:0x02094d9c
 _ZN5cUnitD1Ev kind:function(thumb,size=0x2) addr:0x02094db0
 _ZN5cUnitD0Ev kind:function(thumb,size=0xc) addr:0x02094db4
@@ -5961,7 +5961,7 @@ data_020b920b kind:data(any) addr:0x020b920b
 data_020b920e kind:data(any) addr:0x020b920e
 data_020b9212 kind:data(any) addr:0x020b9212
 data_020b9298 kind:data(any) addr:0x020b9298
-data_020b9a6c kind:data(any) addr:0x020b9a6c
+@113 kind:data(any) addr:0x020b9a6c local
 data_020b9a70 kind:data(any) addr:0x020b9a70
 data_020b9a78 kind:data(any) addr:0x020b9a78
 data_020b9a81 kind:data(any) addr:0x020b9a81
@@ -7280,10 +7280,10 @@ _ZTV10cSkillData kind:data(any) addr:0x020c8c98
 @stringBase0 kind:data(any) addr:0x020c8d58 local
 data_020c8d70 kind:data(any) addr:0x020c8d70
 _ZTI18cFnpcParamDatabase kind:data(any) addr:0x020c8d78
-data_020c8d80 kind:data(any) addr:0x020c8d80
+sGroupSizes kind:data(any) addr:0x020c8d80 local
 _ZTV18cFnpcParamDatabase kind:data(any) addr:0x020c8d8c
 _ZTS18cFnpcParamDatabase kind:data(any) addr:0x020c8d9c
-data_020c8db4 kind:data(any) addr:0x020c8db4
+@stringBase0 kind:data(any) addr:0x020c8db4 local
 _ZTS5cUnit kind:data(any) addr:0x020c8dcc
 _ZTI5cUnit kind:data(any) addr:0x020c8dd4
 _ZTV5cUnit kind:data(any) addr:0x020c8ddc
@@ -7713,7 +7713,7 @@ data_0214b540 kind:bss addr:0x0214b540
 data_0214b547 kind:bss addr:0x0214b547
 data_0214b628 kind:bss addr:0x0214b628
 data_0214ba50 kind:bss addr:0x0214ba50
-data_0214bb5c kind:bss addr:0x0214bb5c
+sInstance kind:bss addr:0x0214bb5c local
 data_0214bb60 kind:bss addr:0x0214bb60
 data_0214bb64 kind:bss addr:0x0214bb64
 sInstance kind:bss addr:0x0214bb68 local
