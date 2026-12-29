@@ -189,6 +189,15 @@ typedef struct UtilAossWork {
     u8 unk_1a9[0xc3];
 } UtilAossWork; // size: 0x26c
 
+#define UTIL_AP_MAX 20
+
+typedef struct UtilAccessPoint {
+    u8 ssid[WM_SIZE_SSID];
+    u8 bssid[WM_SIZE_BSSID];
+    u16 linkLevel;
+    u8 security;
+} UtilAccessPoint; // size: 0x2a
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -462,7 +471,15 @@ void func_ov062_0218787c(void);
 // scenesetaosscomplete.c
 void func_ov062_02187e18(void);
 
+// scenesetaplist.c
+void func_ov062_0218800c(void);
+
+// sceneseterror.c
+void func_ov062_0218adb0(void);
+void func_ov062_0218b3dc(int error);
+
 // scenesetlist.c
+void func_ov062_0218d8b8(BOOL manual);
 void func_ov062_0218b3ec(void);
 
 // scenesetlistsave.c
@@ -476,6 +493,9 @@ void func_ov062_0218e350(void);
 
 // scenesetrakuready.c
 void func_ov062_0218e578(void);
+
+// scenesetsearch.c
+void func_ov062_0218e9ec(void);
 
 // scenesetselectap.c
 void func_ov062_0218eed0(void);
@@ -516,7 +536,11 @@ void func_ov062_02191bcc(void);
 void func_ov062_02191be4(void);
 
 // search_dwcutil.c
+void func_ov062_02192148(void);
 void func_ov062_0219217c(void);
+BOOL func_ov062_021921b0(void);
+BOOL func_ov062_021922b0(void);
+int func_ov062_0219234c(UtilAccessPoint **list);
 
 // setting.c
 void func_ov062_021925e0(void);

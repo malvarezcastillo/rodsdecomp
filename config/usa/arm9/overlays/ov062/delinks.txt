@@ -352,6 +352,13 @@ libs/NitroDWC/libraries/util/src/scenesetaosscomplete.c:
     .data       start:0x021cbe68 end:0x021cbe7c
     .bss        start:0x021d25b4 end:0x021d25b8
 
+libs/NitroDWC/libraries/util/src/sceneseterror.c:
+    complete
+    .text       start:0x0218adb0 end:0x0218b3ec
+    .rodata     start:0x021c961c end:0x021c9648
+    .data       start:0x021cbf7c end:0x021cbf94
+    .bss        start:0x021d25c8 end:0x021d25cc
+
 libs/NitroDWC/libraries/util/src/scenesetlistsave.c:
     complete
     .text       start:0x0218d8c8 end:0x0218dae8
@@ -380,6 +387,19 @@ libs/NitroDWC/libraries/util/src/scenesetrakuready.c:
     .text       start:0x0218e558 end:0x0218e9ec
     .data       start:0x021cc094 end:0x021cc0d8
     .bss        start:0x021d25e4 end:0x021d25e8
+
+libs/NitroDWC/libraries/util/src/scenesetsearch.c:
+    complete
+    .text       start:0x0218e9ec end:0x0218eed0
+    .data       start:0x021cc0d8 end:0x021cc11c
+    .bss        start:0x021d25e8 end:0x021d25ec
+
+libs/NitroDWC/libraries/util/src/scenesettest.c:
+    complete
+    .text       start:0x021903c8 end:0x02190814
+    .rodata     start:0x021c98c8 end:0x021c98d4
+    .data       start:0x021cc1d0 end:0x021cc214
+    .bss        start:0x021d25fc end:0x021d2604
 
 libs/NitroDWC/libraries/util/src/scenesettestcomplete.c:
     complete
@@ -421,6 +441,12 @@ libs/NitroDWC/libraries/util/src/scrollbar.c:
     .text       start:0x02191a84 end:0x02192148
     .rodata     start:0x021c98e0 end:0x021c98e8
     .bss        start:0x021d2620 end:0x021d2624
+
+libs/NitroDWC/libraries/util/src/search_dwcutil.c:
+    complete
+    .text       start:0x02192148 end:0x021925e0
+    .rodata     start:0x021c98e8 end:0x021c9938
+    .bss        start:0x021d2624 end:0x021d2628
 
 libs/NitroDWC/libraries/util/src/setting.c:
     complete
