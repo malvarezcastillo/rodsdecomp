@@ -75,9 +75,8 @@ public:
     void UpdateSelection();
 
     s32 GetCharacterId() const {
-        // Fake match: the original reads the ID from this copy before the inventory lookup.
-        u8 slot                                       = MenuManager::GetInstance()->GetCharacterSlot();
-        const volatile CharacterAppearance appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
+        u8 slot                               = MenuManager::GetInstance()->GetCharacterSlot();
+        const CharacterAppearance &appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
         return appearance.mUnk_00;
     }
 
@@ -340,6 +339,9 @@ void cMainCheckCard::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMainPalette(block, path);
 }
 
+// Fake match: the default optimizer moves the appearance ID loads past the inventory calls in both draw methods.
+#pragma push
+#pragma opt_dead_assignments off
 void cMainCheckCard::DrawText() {
     s32 title = 71;
     switch (MenuManager::GetInstance()->mPreviousMainMenuId) {
@@ -473,6 +475,7 @@ void cMainCheckCard::DrawButtons() {
         }
     }
 }
+#pragma pop
 
 void cMainCheckCard::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
@@ -640,6 +643,9 @@ bool cMainCheckCard::vfunc_64(MenuTouch *touch, u8 index) {
     return CancelMenuButton(*this, sButtons, touch, index);
 }
 
+// Fake match: the original reads the character ID before each inventory lookup.
+#pragma push
+#pragma opt_dead_assignments off
 void cMainCheckCard::ConfirmSlot() {
     if (mFull) {
         data_020ddbd8->PlaySound(2);
@@ -667,9 +673,9 @@ void cMainCheckCard::ConfirmSlot() {
             break;
         case 4:
             MenuManager::GetInstance()->ClearButtons();
-            MenuManager::GetInstance()->mUnk_E9C                   = 8;
-            MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 20;
-            MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+            MenuManager::GetInstance()->mUnk_E9C               = 8;
+            MenuManager::GetInstance()->mMainMenu->mNextMenuId = 20;
+            MenuManager::GetInstance()->mMainMenu->vfunc_48();
             return;
         case 1:
         case 2: {
@@ -694,12 +700,13 @@ void cMainCheckCard::ConfirmSlot() {
         }
     }
     MenuManager::GetInstance()->ClearButtons();
-    MenuManager::GetInstance()->mUnk_E9C                  = 8;
-    MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
-    MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
-    MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 20;
-    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+    MenuManager::GetInstance()->mUnk_E9C              = 8;
+    MenuManager::GetInstance()->mSubMenu->mNextMenuId = 6;
+    MenuManager::GetInstance()->mSubMenu->vfunc_48();
+    MenuManager::GetInstance()->mMainMenu->mNextMenuId = 20;
+    MenuManager::GetInstance()->mMainMenu->vfunc_48();
 }
+#pragma pop
 
 void cMainCheckCard::SetPaletteFrame(u8 frame) {
     if (mCurrentPalette != frame) {
@@ -708,6 +715,9 @@ void cMainCheckCard::SetPaletteFrame(u8 frame) {
     }
 }
 
+// Fake match: the original keeps the ID in r6 across the inventory lookup and copies the appearance with ip and lr.
+#pragma push
+#pragma opt_dead_assignments off
 void cMainCheckCard::UpdateSelection() {
     ItemType type = ITEM_CONSUMPTION;
     s32 id        = 0;
@@ -733,3 +743,4 @@ void cMainCheckCard::UpdateSelection() {
         mValidSelection = false;
     }
 }
+#pragma pop

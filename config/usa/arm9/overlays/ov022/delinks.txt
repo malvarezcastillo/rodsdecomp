@@ -5,6 +5,7 @@
     .bss        start:0x021538c0 end:0x021538c0 kind:bss align:32
 
 src/022_MainCheckCard/cMainCheckCard.cpp:
+    complete
     .text       start:0x021510c0 end:0x021536cc
     .rodata     start:0x021536cc end:0x021536ec
     .data       start:0x02153700 end:0x021538c0
