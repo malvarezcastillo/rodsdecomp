@@ -344,7 +344,7 @@ def main():
 
         n.rule(
             name="disassemble",
-            command=f"{DSD} {DSD_BASE_FLAGS} dis --config-path $config_path --asm-path $output_path --ual"
+            command=f"{PYTHON} tools/disassemble.py --dsd {DSD} --config-path $config_path --asm-path $output_path"
         )
         n.newline()
 
@@ -760,7 +760,7 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
 def add_disassemble_builds(n: ninja_syntax.Writer, project: Project):
     n.build(
         inputs=project.dsd_configs(),
-        implicit=DSD,
+        implicit=[DSD, "tools/disassemble.py"],
         rule="disassemble",
         outputs="dis",
         variables={

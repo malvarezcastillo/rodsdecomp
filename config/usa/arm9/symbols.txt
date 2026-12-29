@@ -586,7 +586,7 @@ DGT_Hash2SetSource kind:function(arm,size=0x154) addr:0x0200e624
 DGT_Hash2GetDigest kind:function(arm,size=0x1fc) addr:0x0200e778
 DGT_Hash2CalcHmac kind:function(arm,size=0x94) addr:0x0200e974
 HmacCalc kind:function(arm,size=0x1b8) addr:0x0200ea08
-Hash2Constants kind:data(any) addr:0x0200ebc0
+Hash2Constants kind:data(word[5]) addr:0x0200ebc0
 DGTi_hash2_arm4_small kind:function(arm,size=0x280) addr:0x0200ebd4
 CP_SaveContext kind:function(arm,size=0x40) addr:0x0200ee54
 CPi_RestoreContext kind:function(arm,size=0x3c) addr:0x0200ee94
