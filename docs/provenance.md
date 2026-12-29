@@ -70,7 +70,7 @@ The flags are in `tools/configure.py`:
 - Each source file is either ARM or Thumb. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
-The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6. The one NitroDWC file built so far matches with 2.0/sp2p2.
+The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6.
 
 NitroWiFi only matches completely with 2.0/sp1 and sp1p2, and is built with sp1p2. `check_frag` in `network.c` differs from sp1p5 on and `CPS_Startup` also with sp2p2. With the first release of 2.0, four functions in `network.c` and two in `ssl.c` differ.
 
@@ -80,9 +80,13 @@ The RC4 library after it (`libs/libcrypto`) was built with an older compiler: `C
 
 The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2. Unlike the Nitro libraries, it was probably not compiled as C99: there, `string.h` declares `strcpy` with `restrict`, and the compiler then no longer expands `strcpy(s, "")`, as it does in `gpiSendLogin` and three other functions.
 
+NitroDWC fits 2.0/sp2p2 to sp2p4, and is built with sp2p2. `DWCi_GetMathRand32` in `dwc_common.c` multiplies 64-bit integers in the way that is new in sp2p2, and the versions before sp1p6 change between 2 and 13 other functions. It was probably not compiled as C99 either, for the same reason as the GameSpy SDK: `DWCi_SendSBMsgCommand` in `dwc_match.c` differs. One function doesn't match with any 2.0 version yet: `func_ov062_02163cd0` in `ac/src/test.c`, where a variable is in another register.
+
 The Metrowerks standard library was prebuilt too, with 2.0/sp2p3 or later: those versions give the collation table in `locale.c` a section of its own, which puts it after the strings as in the ROM, while earlier versions keep it next to the structures that use it. `DIR_MWCC_VERSIONS` builds it with sp2p3. Its C++ runtime was compiled with exceptions, since functions such as `__cxa_vec_ctor` contain catch handlers, with RTTI, since its vtables point to type info, and with an unsigned `char`, which changes `__SetupFrameInfo` and most of the exception handler. The software floating point and 64-bit integer routines were written in assembly.
 
 The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ. The reconstruction of NitroWiFi has no SSL library, so `libs/NitroWiFi/libraries/ssl` was written from the disassembly. Three functions in `ssl.c` for the server side (`CPSi_SslListen`, `ssl_listen_try` and `send_server_hello`) are not in the ROM, because the linker removes unused functions. They follow the older version in pokediamond, and are there because one of them has a static variable that still takes up space.
+
+The reconstruction of NitroDWC has C source for `account` and most of `base`. The rest is only disassembly there, so `dwc_common.c` and the libraries `ac`, `auth`, `bm` and `util` were written from the disassembly of the game.
 
 ## Libraries
 
@@ -94,7 +98,7 @@ The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntr
 | NitroSystem | Built from source. 532 of 539 functions identified. |
 | Metrowerks C library and runtime | Built from source, except `__pformatter` in `printf.c`, and `UnwindStack` and `HandleUnexpected` in `exceptionhandler.cpp`, whose files are still linked from the original code. 173 of 175 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
-| NitroDWC, without GameSpy | 357 of 1,624 functions identified. Nearly all of the rest are utility functions that only have address labels in other projects. |
+| NitroDWC, without GameSpy | 605 of 1,624 functions built from source: everything except `test.c` in `ac`, which is still linked from the original code, and most of `util`, the program for the connection settings. 379 functions identified. Most of the others only have address labels in other projects. |
 | NitroWiFi, including CPS and SSL | Built from source, 367 functions. |
 | RC4 (`libcrypto`) | Built from source, 2 functions. The name of the library comes from pokeplatinum. |
 
@@ -122,6 +126,8 @@ The names from pokeheartgold include some errors. Four were corrected here, and 
 Six names in the digest library of NitroSDK were chosen for this project, because no source for them is known: `IndexTable` and `SineTable` in `hash1.c`, `test_messages`, `test_repeats` and `test_digests` in `hash2.c`, and `Hash2Constants` in `sha1s-arm4cw.c`. The function `TestHash2` in `hash2.c` is also a reconstruction. It only exists to keep data that Nintendo's version had, and the linker drops it.
 
 In the SSL library of NitroWiFi, `session_count` and `no_certificate_alert` in `ssl.c` and `count_digits` in `biginteger.c` were chosen for this project, and so were the names of constants, structure members that no header had, parameters and local variables.
+
+In NitroDWC, the file names in `ac`, `auth`, `bm` and `util` come from the disassembly of version 2.2. Files without a counterpart there have the prefix `unk_` and their address: eight certificates and one variable in `auth`, and a queue for outgoing packets in `base`. The structures in `dwc_ac_private.h`, `wds.h`, `dwc_backup.h` and `util_private.h` were named for this project, and so was `s_bClosingStatsConnection` in `dwc_friend.c`, which version 2.2 does not have. `DWC_SimpleNetcheckAsync` in `dwc_netcheck.c` has its name and prototype from a header, but its body is a reconstruction. The linker drops it, but one of the variables is only in the right place if the function exists.
 
 In the Metrowerks C++ runtime, the file names `cxxabi_vec.cpp` and `cxxabi_dynamic_cast.cpp` were chosen for this project, by analogy with `cxxabi_rtti.cpp`.
 

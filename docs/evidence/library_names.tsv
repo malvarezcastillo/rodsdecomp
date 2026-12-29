@@ -1820,8 +1820,10 @@ ov062	0x02161694	function	DWC_AC_GetApSpotInfo	NitroDWC/ac:dwc_ac	high	unique ma
 ov062	0x021616ec	function	DWC_AC_Destroy	NitroDWC/ac:dwc_ac	high	unique masked match of 44 fixed bytes; donor: pokeplatinum asm
 ov062	0x02161728	function	DWC_AC_SetSpecifyApEx	NitroDWC/ac:dwc_ac	high	unique masked match of 84 fixed bytes; 1 matched caller(s); donor: pokeplatinum asm
 ov062	0x0216178c	function	DWC_AC_SetSpecifyAp	NitroDWC/ac:dwc_ac	high	unique masked match of 172 fixed bytes; 1 matched caller(s); donor: pokeplatinum asm
+ov062	0x02164930	function	DWC_AC_StartupGetWDSInfo	NitroDWC/ac:nintendospot	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x021649a0	function	DWC_AC_ProcessGetWDSInfo	NitroDWC/ac:nintendospot	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.96; donor: pokeplatinum asm
 ov062	0x02164cf4	function	DWC_AC_CleanupGetWDSInfo	NitroDWC/ac:nintendospot	high	unique masked match of 80 fixed bytes; donor: pokeplatinum asm
+ov062	0x02164de8	function	DWC_Init	NitroDWC/account:dwc_init	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x02164e74	function	DWCi_Acc_SetMaskBits	NitroDWC/account:dwc_account	high	unique masked match of 44 fixed bytes; 2 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
 ov062	0x02164ea0	function	DWCi_Acc_GetUserId	NitroDWC/account:dwc_account	high	unique masked match of 32 fixed bytes; 4 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C
 ov062	0x02164ec0	function	DWCi_Acc_GetPlayerId	NitroDWC/account:dwc_account	high	masked match (reloc) of 8 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C
@@ -1833,12 +1835,17 @@ ov062	0x02164f14	function	DWCi_Acc_SetFriendKey	NitroDWC/account:dwc_account	hig
 ov062	0x02164f1c	function	DWCi_Acc_SetGsProfileId	NitroDWC/account:dwc_account	high	masked match (reloc) of 8 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C
 ov062	0x02164f24	function	DWCi_Acc_GetFlags	NitroDWC/account:dwc_account	high	unique masked match of 20 fixed bytes; 4 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C; local
 ov062	0x02164f38	function	DWCi_Acc_GetFlag_DataType	NitroDWC/account:dwc_account	high	unique masked match of 12 fixed bytes; 9 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
+ov062	0x02164f48	function	DWC_IsBuddyFriendData	NitroDWC/account:dwc_account	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x02164f78	function	DWC_IsBuddyFriendData	NitroDWC/account:dwc_account	high	unique masked match of 48 fixed bytes; donor: pokediamond asm, pokeheartgold, pokeplatinum C
 ov062	0x02164fe8	function	DWC_GetFriendDataType	NitroDWC/account:dwc_account	medium	masked match (order/reloc) of 8 fixed bytes; donor: pokediamond asm, pokeheartgold, pokeplatinum C
 ov062	0x02164ff4	function	DWCi_Acc_SetFlags	NitroDWC/account:dwc_account	high	unique masked match of 20 fixed bytes; 2 matched caller(s); donor: pokediamond asm, pokeheartgold, pokeplatinum C; local
 ov062	0x0216500c	function	DWCi_Acc_SetFlag_DataType	NitroDWC/account:dwc_account	high	unique masked match of 28 fixed bytes; 5 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
 ov062	0x02165030	function	DWCi_SetBuddyFriendData	NitroDWC/account:dwc_account	high	unique masked match of 32 fixed bytes; donor: pokediamond asm, pokeheartgold, pokeplatinum C
+ov062	0x0216505c	function	DWC_ClearBuddyFlagFriendData	NitroDWC/account:dwc_account	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x0216510c	function	DWC_Acc_CreateFriendKey	NitroDWC/account:dwc_account	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x02165194	function	DWC_CheckFriendKey	NitroDWC/account:dwc_account	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.80; donor: pokeheartgold, pokeplatinum C
+ov062	0x021651b4	function	DWC_Acc_CheckFriendKey	NitroDWC/account:dwc_account	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x021651f8	function	DWC_Acc_FriendKeyToGsProfileId	NitroDWC/account:dwc_account	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216524c	function	DWC_FriendKeyToString	NitroDWC/account:dwc_account	high	unique masked match of 24 fixed bytes; 1 matched caller(s); donor: pokeplatinum C
 ov062	0x0216526c	function	DWCi_Acc_U64ToString32	NitroDWC/account:dwc_account	high	unique masked match of 108 fixed bytes; 1 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
 ov062	0x021652dc	function	DWCi_Acc_LoginIdToUserName	NitroDWC/account:dwc_account	high	unique masked match of 120 fixed bytes; 4 matched caller(s); donor: pokeheartgold, pokeplatinum C
@@ -1898,6 +1905,7 @@ ov062	0x021684b4	function	DWC_Netcheck_GetReturnCode	NitroDWC/auth:dwc_netcheck	
 ov062	0x021694ac	function	DWC_Auth_SetNasTimeDiff	NitroDWC/auth:dwc_nastime	high	unique masked match of 476 fixed bytes; 1 matched caller(s); donor: pokeplatinum asm
 ov062	0x021696c8	function	DWC_Auth_Base64Encode	NitroDWC/auth:util_base64	high	unique masked match of 380 fixed bytes; donor: pokeplatinum asm
 ov062	0x02169850	function	DWC_Auth_Base64Decode	NitroDWC/auth:util_base64	high	code differs from donor: 1 matched caller(s), sim 0.99; donor: pokeplatinum asm
+ov062	0x021699b8	function	DWC_GetLastErrorEx	NitroDWC/base:dwc_error	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x02169ab4	function	DWC_ClearError	NitroDWC/base:dwc_error	high	unique masked match of 28 fixed bytes; donor: pokeplatinum C
 ov062	0x02169ad4	function	DWCi_IsError	NitroDWC/base:dwc_error	high	masked match (reloc) of 24 fixed bytes; 10 matched caller(s); donor: pokeplatinum C
 ov062	0x02169af0	function	DWCi_SetError	NitroDWC/base:dwc_error	high	unique masked match of 20 fixed bytes; 7 matched caller(s); donor: pokeplatinum C
@@ -1921,14 +1929,21 @@ ov062	0x02169e10	function	DWC_DebugConnectInetExAsync	NitroDWC/base:dwc_connecti
 ov062	0x02169e6c	function	DWC_CheckInet	NitroDWC/base:dwc_connectinet	high	unique masked match of 80 fixed bytes; donor: pokeplatinum C
 ov062	0x02169ec4	function	DWC_ProcessInet	NitroDWC/base:dwc_connectinet	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.91; donor: pokeplatinum C
 ov062	0x02169fe0	function	DWC_GetInetStatus	NitroDWC/base:dwc_connectinet	high	code differs from donor: 4 matched caller(s), sim 0.89; donor: pokeplatinum C
+ov062	0x0216a1b4	function	DWC_CleanupInet	NitroDWC/base:dwc_connectinet	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x0216a240	function	DWC_CleanupInetAsync	NitroDWC/base:dwc_connectinet	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216a304	function	DWCi_CheckDisconnected	NitroDWC/base:dwc_connectinet	high	unique masked match of 40 fixed bytes; donor: pokeplatinum C
 ov062	0x0216a330	function	DWC_GetLinkLevel	NitroDWC/base:dwc_connectinet	medium	masked match (order) of 8 fixed bytes; donor: pokeplatinum C
 ov062	0x0216a33c	function	DWC_GetApInfo	NitroDWC/base:dwc_connectinet	high	unique masked match of 292 fixed bytes; donor: pokeplatinum C
+ov062	0x0216a49c	function	DWC_UpdateConnection	NitroDWC/base:dwc_connectinet	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x0216a514	function	DWC_GetIngamesnCheckResult	NitroDWC/base:dwc_nasfunc	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216a524	function	DWC_SetCommonKeyValueString	NitroDWC/base	high	referenced by 2 matched function(s)
 ov062	0x0216a55c	function	DWC_AddCommonKeyValueString	NitroDWC/base	high	referenced by 2 matched function(s)
 ov062	0x0216a59c	function	DWC_GetCommonValueString	NitroDWC/base	medium	referenced by 0 matched function(s) and 2 aligned
 ov062	0x0216a698	function	DWCi_GetMathRand32	NitroDWC/base	high	referenced by 5 matched function(s) and 1 aligned
 ov062	0x0216a7b8	function	DWCi_WStrLen	NitroDWC/base	high	referenced by 3 matched function(s)
+ov062	0x0216a7e4	function	DWC_InitFriendsMatch	NitroDWC/base:dwc_main	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x0216aa68	function	DWC_ShutdownFriendsMatch	NitroDWC/base:dwc_main	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x0216abd8	function	DWC_ProcessFriendsMatch	NitroDWC/base:dwc_main	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216ae58	function	DWC_LoginAsync	NitroDWC/base:dwc_main	high	unique masked match of 224 fixed bytes; donor: pokeplatinum C
 ov062	0x0216af60	function	DWC_UpdateServersAsync	NitroDWC/base:dwc_main	high	unique masked match of 148 fixed bytes; donor: pokeplatinum C
 ov062	0x0216b008	function	DWC_ConnectToAnybodyAsync	NitroDWC/base:dwc_main	high	unique masked match of 136 fixed bytes; donor: pokeplatinum C
@@ -1985,10 +2000,13 @@ ov062	0x0216cad8	function	DWCi_GPGetInfoCallback	NitroDWC/base:dwc_login	high	un
 ov062	0x0216cc7c	function	DWCi_CheckLogin	NitroDWC/base:dwc_login	high	unique masked match of 40 fixed bytes; donor: pokeplatinum C
 ov062	0x0216cca8	function	DWC_GetFriendStatus	NitroDWC	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.83; donor: pokeplatinum C
 ov062	0x0216ccc0	function	DWC_GetFriendStatusSC	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.90; donor: pokeplatinum C
+ov062	0x0216cddc	function	DWC_SetBuddyFriendCallback	NitroDWC/base:dwc_friend	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216ce08	function	DWCi_FriendInit	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.83; donor: pokeplatinum C
+ov062	0x0216cf24	function	DWCi_FriendProcess	NitroDWC/base:dwc_friend	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216d204	function	DWCi_UpdateServersAsync	NitroDWC/base:dwc_friend	high	code differs from donor: 1 matched caller(s), sim 0.98; donor: pokeplatinum C
 ov062	0x0216d2b0	function	DWCi_StopFriendProcess	NitroDWC/base:dwc_friend	high	code differs from donor: 3 matched caller(s), sim 0.68; donor: pokeplatinum C
 ov062	0x0216d338	function	DWCi_GPRecvBuddyRequestCallback	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.89; donor: pokeplatinum C
+ov062	0x0216d384	function	DWCi_GPRecvBuddyAuthCallback	NitroDWC/base:dwc_friend	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216d3b4	function	DWCi_GPRecvBuddyStatusCallback	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.97; donor: pokeplatinum C
 ov062	0x0216d438	function	DWCi_GetFriendListLen	NitroDWC/base:dwc_friend	high	code differs from donor: 1 matched caller(s), sim 0.86; donor: pokeplatinum C
 ov062	0x0216d454	function	DWCi_GetProfileIDFromList	NitroDWC/base:dwc_friend	high	code differs from donor: 1 matched caller(s), sim 0.83; donor: pokeplatinum C
@@ -2003,12 +2021,16 @@ ov062	0x0216d744	function	DWCi_UpdateFriendReq	NitroDWC/base:dwc_friend	medium	c
 ov062	0x0216da14	function	DWCi_EndUpdateServers	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.93; donor: pokeplatinum C; local
 ov062	0x0216da4c	function	DWCi_DeleteFriendFromList	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.91; donor: pokeplatinum C; local
 ov062	0x0216daa4	function	DWCi_RefreshFriendListForth	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.76; donor: pokeplatinum C; local
+ov062	0x0216db68	function	DWCi_RefreshFriendListAll	NitroDWC/base:dwc_friend	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216dcb4	function	DWCi_GPSendBuddyRequest	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.85; donor: pokeplatinum C; local
 ov062	0x0216dce8	function	DWCi_GetFriendBuddyStatus	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.91; donor: pokeplatinum C; local
 ov062	0x0216dda4	function	DWCi_HandleGPError	NitroDWC/base:dwc_friend	high	unique masked match of 112 fixed bytes; donor: pokeplatinum C; local
 ov062	0x0216de18	function	DWCi_GPProfileSearchCallback	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.84; donor: pokeplatinum C; local
 ov062	0x0216e0bc	function	DWCi_GPGetInfoCallback_RecvBuddyRequest	NitroDWC/base:dwc_friend	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.75; donor: pokeplatinum C; local
+ov062	0x0216e2ec	function	DWCi_GPGetInfoCallback_RecvAuthMessage	NitroDWC/base:dwc_friend	high	name from the ntrtwl NitroDWC source; compiled source matches
+ov062	0x0216e540	function	DWCi_GetPersCallbackLevel	NitroDWC/base:dwc_friend	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216e764	function	DWCi_NNFreeNegotiateList	NitroDWC/base:dwc_match	high	unique masked match of 32 fixed bytes; 1 matched caller(s); donor: pokeplatinum C
+ov062	0x0216e78c	function	DWC_CancelMatching	NitroDWC/base:dwc_match	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x0216e7ac	function	DWC_IsValidCancelMatching	NitroDWC/base:dwc_match	high	unique masked match of 60 fixed bytes; donor: pokeplatinum C
 ov062	0x0216e7f8	function	DWC_SetMatchingOption	NitroDWC/base:dwc_match	high	unique masked match of 308 fixed bytes; donor: pokeplatinum C
 ov062	0x0216e944	function	DWCi_MatchInit	NitroDWC/base:dwc_match	high	unique masked match of 252 fixed bytes; donor: pokeplatinum C
@@ -2127,6 +2149,7 @@ ov062	0x021770a8	function	DWCi_RecvCallback	NitroDWC/base:dwc_transport	high	uni
 ov062	0x021770e4	function	DWCi_PingCallback	NitroDWC/base:dwc_transport	high	unique masked match of 56 fixed bytes; 1 matched caller(s); donor: pokeplatinum C
 ov062	0x02177124	function	DWCi_TransportProcess	NitroDWC/base:dwc_transport	medium	code differs from donor: 0 matched caller(s), 1 aligned caller(s), sim 0.94; donor: pokeplatinum C
 ov062	0x021772bc	function	DWCi_ClearTransConnection	NitroDWC/base:dwc_transport	medium	code differs from donor: 0 matched caller(s), 2 aligned caller(s), sim 0.78; donor: pokeplatinum C
+ov062	0x02177348	function	DWCi_ShutdownTransport	NitroDWC/base:dwc_transport	high	name from the ntrtwl NitroDWC source; compiled source matches
 ov062	0x02177364	function	DWCs_GetTransConnection	NitroDWC/base:dwc_transport	high	unique masked match of 20 fixed bytes; 3 matched caller(s); donor: pokeplatinum C; local
 ov062	0x0217737c	function	DWCs_GetSendState	NitroDWC/base:dwc_transport	high	unique masked match of 24 fixed bytes; donor: pokeplatinum C; local
 ov062	0x02177398	function	DWCs_GetRecvState	NitroDWC/base:dwc_transport	high	unique masked match of 24 fixed bytes; 4 matched caller(s); donor: pokeplatinum C; local
