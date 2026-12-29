@@ -51,10 +51,10 @@ MenuData::MenuData() :
     mUnk_EBA       = false;
     mEquipped      = false;
     for (u8 i = 0; i < 3; ++i) {
-        mUnk_EBD[i] = 1;
-        mUnk_EC0[i] = 0;
-        mUnk_EC3[i] = 0;
-        mUnk_EC6[i] = 0;
+        mPartyEnabled[i] = 1;
+        mUnk_EC0[i]      = 0;
+        mUnk_EC3[i]      = 0;
+        mUnk_EC6[i]      = 0;
     }
     mUnk_EC9       = false;
     mUnk_ECA       = false;
@@ -290,7 +290,7 @@ void MenuManager::func_020626d0(const UnitStats *stats, const StatModifiers *mod
 }
 
 s32 MenuManager::GetStatColor(s32 change) {
-    if (mCharacterSlot < 3 && !mUnk_EBD[mCharacterSlot] && mUnk_EA0 == 1) {
+    if (mCharacterSlot < 3 && !mPartyEnabled[mCharacterSlot] && mUnk_EA0 == 1) {
         return 2;
     }
     if (change > 0) {
@@ -399,7 +399,7 @@ void MenuManager::func_02062be8() {
     mUnk_EB9                                  = false;
 }
 
-void MenuManager::func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers) {
+void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, StatModifiers *modifiers) {
     if (!stats || !modifiers) {
         return;
     }
@@ -424,8 +424,8 @@ void MenuManager::func_02062c38(const SaveData *save, UnitStats *stats, StatModi
     inventory->func_02094860(0, NULL);
     cChrParam::GetInstance()->func_0205cffc(&bonuses, job, base.mJobLevel);
     cChrParam::GetInstance()->func_0205d19c(job, &bonuses, &abilities);
-    this->func_02062f60(save, &bonuses);
-    this->func_02063458(save, &rates);
+    this->AddSavedEquipmentBonuses(save, &bonuses);
+    this->AddSavedEquipmentRates(save, &rates);
     inventory->GetEquippedItem(0, SLOT_LEFT_HAND, &left, NULL);
     inventory->GetEquippedItem(0, SLOT_RIGHT_HAND, &right, NULL);
     cChrParam::GetInstance()->func_0205ccdc(&base, &bonuses, &rates, job, left, right, right == ITEM_BOW, false);
@@ -452,7 +452,7 @@ void MenuManager::func_02062c38(const SaveData *save, UnitStats *stats, StatModi
     *modifiers = bonuses;
 }
 
-void MenuManager::func_02062f60(const SaveData *save, StatModifiers *modifiers) {
+void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *modifiers) {
     Refinements refineBonus = sRefinements;
     const cUnit *unit       = (const cUnit *) save->mUnits[0];
     u8 rightRate            = 50;
@@ -537,7 +537,7 @@ void MenuManager::func_02062f60(const SaveData *save, StatModifiers *modifiers) 
     }
 }
 
-void MenuManager::func_02063458(const SaveData *save, StatModifiers *modifiers) {
+void MenuManager::AddSavedEquipmentRates(const SaveData *save, StatModifiers *modifiers) {
     Inventory *inventory = (Inventory *) save->mInventory;
     modifiers->mUnk_00 += inventory->GetEquipmentBonus(0, 77, false);
     modifiers->mUnk_02 += inventory->GetEquipmentBonus(0, 79, false);
@@ -551,32 +551,32 @@ void MenuManager::func_02063458(const SaveData *save, StatModifiers *modifiers) 
     }
 }
 
-void MenuManager::func_02063508(ItemType type, s32 id) {
+void MenuManager::UpdateEquipEligibility(u8 type, u8 id) {
     if (type == ITEM_TYPE_COUNT) {
         for (s32 i = 0; i < 3; ++i) {
-            mUnk_EBD[i] = 0;
+            mPartyEnabled[i] = 0;
         }
         return;
     }
     if ((u32) type <= ITEM_CARD) {
         for (s32 i = 0; i < 3; ++i) {
-            mUnk_EBD[i] = 1;
+            mPartyEnabled[i] = 1;
         }
         return;
     }
     for (s32 i = 0; i < 3; ++i) {
-        mUnk_EBD[i]           = 0;
+        mPartyEnabled[i]      = 0;
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character) {
             bool special                   = character->IsType4();
             s32 job                        = character->mJob;
             Inventory *inventory           = Inventory::GetInstance();
-            bool canEquip                  = inventory->CanEquipType(SLOT_ARROW, job, type, id, special);
+            bool canEquip                  = inventory->CanEquipType(SLOT_ARROW, job, (ItemType) type, id, special);
             CharacterAppearance appearance = character->GetAppearance();
             if (appearance.mUnk_00 == 1 && type == ITEM_HELMET && GetGameData()->mProgress < 1400) {
                 canEquip = false;
             }
-            mUnk_EBD[i] = canEquip;
+            mPartyEnabled[i] = canEquip;
         }
     }
 }

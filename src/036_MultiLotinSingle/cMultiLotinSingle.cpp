@@ -254,7 +254,7 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->mUnk_EA0 = 5;
                     } else {
                         MenuManager *details = MenuManager::GetInstance();
-                        details->func_02063508((ItemType) (u8) mItems[mIndex].mType, mItems[mIndex].mId);
+                        details->UpdateEquipEligibility((u8) mItems[mIndex].mType, mItems[mIndex].mId);
                         ItemType type;
                         u8 id = mItems[mIndex].mId;
                         type  = mItems[mIndex].mType;

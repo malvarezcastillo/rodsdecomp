@@ -182,14 +182,14 @@ namespace WeaponShop {
         u8 id = mItems[mIndex].mId;
         type  = mItems[mIndex].mType;
         menu->SetDetailItem(type, id, 0);
-        menu->mItemId                            = 0;
-        menu->mUnk_EA0                           = 0;
-        menu->mUnk_EBA                           = false;
-        menu->mShowCharacters                    = true;
-        menu->mUnk_EBB                           = true;
-        menu->mUnk_EAC                           = 0;
-        menu->mEquipSlot                         = SLOT_ARROW;
-        menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
+        menu->mItemId                                 = 0;
+        menu->mUnk_EA0                                = 0;
+        menu->mUnk_EBA                                = false;
+        menu->mShowCharacters                         = true;
+        menu->mUnk_EBB                                = true;
+        menu->mUnk_EAC                                = 0;
+        menu->mEquipSlot                              = SLOT_ARROW;
+        menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
     }
 
     cWeaponShop::~cWeaponShop() {
@@ -425,8 +425,8 @@ namespace WeaponShop {
             }
             if ((touch->flags & 4) && menu->mPressedButton == 0) {
 
-                menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
-                menu->mUnk_EBB                           = false;
+                menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
+                menu->mUnk_EBB                                = false;
                 menu->SetButtonState(0, 1, 0);
                 menu->mUnk_E9C                                         = 7;
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
@@ -791,7 +791,7 @@ namespace WeaponShop {
 
     void cWeaponShop::UpdateDetails() {
         MenuManager *menu = MenuManager::GetInstance();
-        menu->func_02063508((ItemType) (u8) mItems[mIndex].mType, mItems[mIndex].mId);
+        menu->UpdateEquipEligibility((u8) mItems[mIndex].mType, mItems[mIndex].mId);
         if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
             ItemType type;
@@ -833,9 +833,9 @@ namespace WeaponShop {
         }
         Preview::Preview(menu->GetCharacterSlot(), equip, item, &set);
         if (canEquip) {
-            menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
+            menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
         } else {
-            menu->mUnk_EBD[menu->GetCharacterSlot()] = 0;
+            menu->mPartyEnabled[menu->GetCharacterSlot()] = 0;
         }
     }
 

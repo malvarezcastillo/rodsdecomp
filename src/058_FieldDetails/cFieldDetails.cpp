@@ -1121,7 +1121,7 @@ void cFieldDetails::DrawFaces() {
             continue;
         }
         MenuManager *menu = MenuManager::GetInstance();
-        if (menu->mUnk_EBD[(u8) i]) {
+        if (menu->mPartyEnabled[(u8) i]) {
             DrawSubCell(&mFaces[i].mCells, &mFaces[i].mAnimations, 52 + i * 64, 152, mFaces[i].mChars, mFaces[i].mPalette, 1,
                         0, 0);
         } else {

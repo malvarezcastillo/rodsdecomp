@@ -162,34 +162,34 @@ public:
 };
 
 cMainEquipSelect::cMainEquipSelect() {
-    MenuManager *menu     = MenuManager::GetInstance();
-    mSelf                 = this;
-    mMenuId               = 18;
-    mNextMenuId           = 18;
-    mState                = 0;
-    mFrameTimer           = 0;
-    mPaletteFrame         = 0;
-    mListPage             = 0;
-    mPageCount            = 8;
-    mIndex                = 0;
-    mRows                 = 0;
-    mCount                = 0;
-    mType                 = ITEM_CONSUMPTION;
-    mId                   = 0;
-    mUnk_6E               = 0xff;
-    mBackgroundLoaded     = false;
-    mHasCard              = false;
-    mHasSlots             = false;
-    mHasEquipment         = 0;
-    mCanEquip             = 0;
-    mPending              = false;
-    mSwitchSubMenu        = false;
-    menu->mShowCharacters = false;
-    menu->mUnk_EBB        = true;
-    menu->mUnk_EA0        = 1;
-    menu->mUnk_EBD[0]     = 1;
-    menu->mUnk_EBD[1]     = 1;
-    menu->mUnk_EBD[2]     = 1;
+    MenuManager *menu      = MenuManager::GetInstance();
+    mSelf                  = this;
+    mMenuId                = 18;
+    mNextMenuId            = 18;
+    mState                 = 0;
+    mFrameTimer            = 0;
+    mPaletteFrame          = 0;
+    mListPage              = 0;
+    mPageCount             = 8;
+    mIndex                 = 0;
+    mRows                  = 0;
+    mCount                 = 0;
+    mType                  = ITEM_CONSUMPTION;
+    mId                    = 0;
+    mUnk_6E                = 0xff;
+    mBackgroundLoaded      = false;
+    mHasCard               = false;
+    mHasSlots              = false;
+    mHasEquipment          = 0;
+    mCanEquip              = 0;
+    mPending               = false;
+    mSwitchSubMenu         = false;
+    menu->mShowCharacters  = false;
+    menu->mUnk_EBB         = true;
+    menu->mUnk_EA0         = 1;
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
 }
 
 cMainEquipSelect::~cMainEquipSelect() {
@@ -505,7 +505,7 @@ void cMainEquipSelect::DrawNotice() {
     message           = 262;
     switch (menu->mUnk_EB0) {
         case 0:
-            if (!menu->mUnk_EBD[menu->GetCharacterSlot()]) {
+            if (!menu->mPartyEnabled[menu->GetCharacterSlot()]) {
                 color   = 12;
                 message = 265;
             }
@@ -806,17 +806,17 @@ void cMainEquipSelect::CheckEquipment() {
     u8 member;
     u32 index;
     cCharacter *character;
-    MenuManager *menu = MenuManager::GetInstance();
-    Inventory *inv    = Inventory::GetInstance();
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
-    mHasCard          = false;
-    mCanEquip         = 0;
-    mHasSlots         = false;
+    MenuManager *menu      = MenuManager::GetInstance();
+    Inventory *inv         = Inventory::GetInstance();
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
+    mHasCard               = false;
+    mCanEquip              = 0;
+    mHasSlots              = false;
     if (mHasEquipment && !mIndex) {
-        menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
-        mCanEquip                                = 1;
+        menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
+        mCanEquip                                     = 1;
         s32 unit = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnk_00;
         if (inv->GetEquippedCard(unit, menu->mEquipSlot, 0) != 66) {
             mHasCard = true;
@@ -824,14 +824,14 @@ void cMainEquipSelect::CheckEquipment() {
         ItemType type;
         s32 id;
         inv->GetEquippedItem(unit, (EquipSlot) menu->mEquipSlot, &type, &id);
-        menu->func_02063508((ItemType) (u8) type, (u8) id);
+        menu->UpdateEquipEligibility((u8) type, (u8) id);
         if (Inventory::GetInstance()->GetCardSlotCount(type, id)) {
             mHasSlots = true;
         }
         return;
     }
     if (menu->mItemId == 0xff) {
-        menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
+        menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
         return;
     }
     ItemType type   = ITEM_CONSUMPTION;
@@ -849,11 +849,11 @@ void cMainEquipSelect::CheckEquipment() {
     }
     mCanEquip = canEquip;
     if (!mCanEquip) {
-        menu->mUnk_EBD[menu->GetCharacterSlot()] = 0;
+        menu->mPartyEnabled[menu->GetCharacterSlot()] = 0;
     } else {
-        menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
+        menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
     }
-    menu->func_02063508((ItemType) (u8) type, (u8) id);
+    menu->UpdateEquipEligibility((u8) type, (u8) id);
     if (Inventory::GetInstance()->GetCardSlotCount(type, id)) {
         mHasSlots = true;
     }
@@ -1097,10 +1097,10 @@ void cMainEquipSelect::UpdateDetails() {
 }
 
 void cMainEquipSelect::Back() {
-    MenuManager *menu = MenuManager::GetInstance();
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
+    MenuManager *menu      = MenuManager::GetInstance();
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
     menu->SetButtonState(0, 1, 0);
     menu->mUnk_E9C                                         = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 17;
@@ -1170,9 +1170,9 @@ void cMainEquipSelect::CompareEquipment() {
             menu->mUnk_EC3[i] = 0;
             menu->mUnk_EC6[i] = 0;
         }
-        menu->mUnk_EBD[0] = 0;
-        menu->mUnk_EBD[1] = 0;
-        menu->mUnk_EBD[2] = 0;
+        menu->mPartyEnabled[0] = 0;
+        menu->mPartyEnabled[1] = 0;
+        menu->mPartyEnabled[2] = 0;
         return;
     }
     EquipSlot slot = (EquipSlot) menu->mEquipSlot;
@@ -1205,7 +1205,7 @@ void cMainEquipSelect::CompareEquipment() {
         menu->mUnk_EC3[i] = down;
         menu->mUnk_EC6[i] = equipped;
     }
-    menu->func_02063508((ItemType) item.mType, item.mId);
+    menu->UpdateEquipEligibility(item.mType, item.mId);
 }
 
 void cMainEquipSelect::UpdateConditions() {

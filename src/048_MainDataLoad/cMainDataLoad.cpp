@@ -747,7 +747,7 @@ void cMainDataLoad::PreviewParty(s32 slot) {
     UnitStats stats;
     MenuManager *menu = MenuManager::GetInstance();
     StatModifiers modifiers;
-    menu->func_02062c38(&mSaveData[slot], &stats, &modifiers);
+    menu->CalculateSavedStats(&mSaveData[slot], &stats, &modifiers);
     memcpy((void *) unit, mSaveData[slot].mUnits[0], sizeof(cUnit));
     unit->mStats  = stats;
     unit->mUnk_84 = modifiers;

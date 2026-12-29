@@ -69,7 +69,7 @@ inline void cMainGuildDataSave::SelectSlot(u32 slot) {
             }
             UnitStats stats;
             StatModifiers bonuses;
-            MenuManager::GetInstance()->func_02062c38(mSaves[slot], &stats, &bonuses);
+            MenuManager::GetInstance()->CalculateSavedStats(mSaves[slot], &stats, &bonuses);
             mUnits[0].mStats  = stats;
             mUnits[0].mUnk_84 = bonuses;
         } else {
@@ -160,7 +160,7 @@ void cMainGuildDataSave::vfunc_0C() {
     if (mResults[slot] == SaveManager::SUCCESS) {
         UnitStats stats;
         StatModifiers bonuses;
-        MenuManager::GetInstance()->func_02062c38(mSaves[slot], &stats, &bonuses);
+        MenuManager::GetInstance()->CalculateSavedStats(mSaves[slot], &stats, &bonuses);
         for (s32 i = 0; i < 3; ++i) {
             s32 id = mSaves[slot]->mPartyIds[i];
             if (id != -1) {

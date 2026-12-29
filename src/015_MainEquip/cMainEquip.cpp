@@ -328,10 +328,10 @@ void cMainEquip::vfunc_08() {
         menu->mUnk_EBB = false;
     }
     for (s32 i = 0; i < 3; i++) {
-        menu->mUnk_EC0[(u8) i] = 0;
-        menu->mUnk_EC3[(u8) i] = 0;
-        menu->mUnk_EC6[(u8) i] = 0;
-        menu->mUnk_EBD[(u8) i] = 1;
+        menu->mUnk_EC0[(u8) i]      = 0;
+        menu->mUnk_EC3[(u8) i]      = 0;
+        menu->mUnk_EC6[(u8) i]      = 0;
+        menu->mPartyEnabled[(u8) i] = 1;
     }
     if (MenuManager::GetInstance()->mPreviousMainMenuId != 18) {
         if (menu->mUnk_EEC == 4) {
@@ -1243,9 +1243,9 @@ void cMainEquip::CompareEquipment() {
             menu->mUnk_EC3[i] = 0;
             menu->mUnk_EC6[i] = 0;
         }
-        menu->mUnk_EBD[0] = 1;
-        menu->mUnk_EBD[1] = 1;
-        menu->mUnk_EBD[2] = 1;
+        menu->mPartyEnabled[0] = 1;
+        menu->mPartyEnabled[1] = 1;
+        menu->mPartyEnabled[2] = 1;
         return;
     }
     id = (u8) item.mId;
@@ -1261,7 +1261,7 @@ void cMainEquip::CompareEquipment() {
         menu->mUnk_EC6[i] = equipped;
     }
 
-    menu->func_02063508((ItemType) (u8) type, (u8) id);
+    menu->UpdateEquipEligibility((u8) type, (u8) id);
 }
 
 void cMainEquip::Face::Init() {

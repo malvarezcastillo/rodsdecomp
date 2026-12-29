@@ -182,10 +182,10 @@ namespace ItemShopSell {
         for (u8 i = 0; i < 3 && data_020ddb30->mPartyIds[i] != -1; ++i) {
             ++mPartyCount;
         }
-        MenuManager *menu = MenuManager::GetInstance();
-        menu->mUnk_EBD[0] = 1;
-        menu->mUnk_EBD[1] = 1;
-        menu->mUnk_EBD[2] = 1;
+        MenuManager *menu      = MenuManager::GetInstance();
+        menu->mPartyEnabled[0] = 1;
+        menu->mPartyEnabled[1] = 1;
+        menu->mPartyEnabled[2] = 1;
         for (u8 i = 0; i < 3; ++i) {
             MenuManager::GetInstance()->mUnk_EC0[i] = 0;
             MenuManager::GetInstance()->mUnk_EC3[i] = 0;
@@ -502,8 +502,8 @@ namespace ItemShopSell {
             }
             if ((touch->flags & 4) && menu->mPressedButton == 0) {
 
-                menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
-                menu->mUnk_EBB                           = false;
+                menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
+                menu->mUnk_EBB                                = false;
                 menu->SetButtonState(0, 1, 0);
                 if (mMode == 3) {
                     menu->mUnk_E9C                                         = 8;
@@ -981,13 +981,13 @@ namespace ItemShopSell {
                     Inventory *inventory = Inventory::GetInstance();
                     inventory->GetEquipment(this->Carried(), index, &type, &id);
                 }
-                MenuManager::GetInstance()->func_02063508((ItemType) (u8) type, (u8) id);
+                MenuManager::GetInstance()->UpdateEquipEligibility((u8) type, (u8) id);
                 this->CompareEquipment();
             } else {
-                MenuManager *menu = MenuManager::GetInstance();
-                menu->mUnk_EBD[0] = 1;
-                menu->mUnk_EBD[1] = 1;
-                menu->mUnk_EBD[2] = 1;
+                MenuManager *menu      = MenuManager::GetInstance();
+                menu->mPartyEnabled[0] = 1;
+                menu->mPartyEnabled[1] = 1;
+                menu->mPartyEnabled[2] = 1;
                 for (u8 i = 0; i < 3; ++i) {
                     MenuManager::GetInstance()->mUnk_EC0[i] = 0;
                     MenuManager::GetInstance()->mUnk_EC3[i] = 0;
@@ -1031,9 +1031,9 @@ namespace ItemShopSell {
         }
         Preview::Preview(menu->GetCharacterSlot(), equip, item, &set);
         if (canEquip) {
-            menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
+            menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
         } else {
-            menu->mUnk_EBD[menu->GetCharacterSlot()] = 0;
+            menu->mPartyEnabled[menu->GetCharacterSlot()] = 0;
         }
     }
 

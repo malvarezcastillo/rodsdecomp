@@ -149,7 +149,7 @@ void cMainGuildConfirm::vfunc_08() {
             if (mResults[slot] == SaveManager::SUCCESS) {
                 StatModifiers bonuses;
                 MenuManager *menu = MenuManager::GetInstance();
-                menu->func_02062c38(mSaves[slot], &saved, &bonuses);
+                menu->CalculateSavedStats(mSaves[slot], &saved, &bonuses);
                 memcpy(&mUnit, mSaves[slot]->GetUnit(0), sizeof(cUnit));
                 mUnit.mStats  = saved;
                 mUnit.mUnk_84 = bonuses;

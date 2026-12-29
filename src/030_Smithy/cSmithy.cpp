@@ -168,9 +168,9 @@ namespace Smithy {
         menu->ReadBaseStats();
         menu->ReadBonuses();
         menu->func_02061f24(0);
-        menu->mUnk_EBB                           = true;
-        menu->mUnk_EAC                           = 0;
-        menu->mUnk_EBD[menu->GetCharacterSlot()] = 1;
+        menu->mUnk_EBB                                = true;
+        menu->mUnk_EAC                                = 0;
+        menu->mPartyEnabled[menu->GetCharacterSlot()] = 1;
     }
 
     cSmithy::~cSmithy() {

@@ -54,7 +54,7 @@ namespace MultiMenu {
             menu->mUnk_EA0 = 5;
             this->GetDetails()->ShowCard(mItems[mIndex].mId);
         } else {
-            menu->func_02063508((ItemType) (u8) mItems[mIndex].mType, mItems[mIndex].mId);
+            menu->UpdateEquipEligibility((u8) mItems[mIndex].mType, mItems[mIndex].mId);
             menu->SetDetailItem(mItems[mIndex].mType, mItems[mIndex].mId, 0);
             this->GetDetails()->ResetCard();
             if (mItems[mIndex].mType == ITEM_CONSUMPTION) {

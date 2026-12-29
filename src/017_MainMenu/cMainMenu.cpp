@@ -165,9 +165,9 @@ cMainMenu::cMainMenu() :
     MenuManager::GetInstance()->func_02061f24(1);
     MenuManager::GetInstance()->mUnk_EBB = false;
     MenuManager *menu                    = MenuManager::GetInstance();
-    menu->mUnk_EBD[0]                    = 1;
-    menu->mUnk_EBD[1]                    = 1;
-    menu->mUnk_EBD[2]                    = 1;
+    menu->mPartyEnabled[0]               = 1;
+    menu->mPartyEnabled[1]               = 1;
+    menu->mPartyEnabled[2]               = 1;
     MenuManager::GetInstance()->func_0206170c(0);
     MenuManager::GetInstance()->mCharacterSource = 0;
 }

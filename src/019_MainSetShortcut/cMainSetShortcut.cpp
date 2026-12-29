@@ -250,10 +250,10 @@ void cMainSetShortcut::vfunc_08() {
         character->mAbilities.CopyAbilities(mAbilities, 0);
     }
     for (u8 i = 0; i < 3; ++i) {
-        MenuManager::GetInstance()->mUnk_EC0[i] = 0;
-        MenuManager::GetInstance()->mUnk_EC3[i] = 0;
-        MenuManager::GetInstance()->mUnk_EC6[i] = 0;
-        MenuManager::GetInstance()->mUnk_EBD[i] = 1;
+        MenuManager::GetInstance()->mUnk_EC0[i]      = 0;
+        MenuManager::GetInstance()->mUnk_EC3[i]      = 0;
+        MenuManager::GetInstance()->mUnk_EC6[i]      = 0;
+        MenuManager::GetInstance()->mPartyEnabled[i] = 1;
     }
 }
 

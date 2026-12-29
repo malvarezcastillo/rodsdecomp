@@ -16,9 +16,9 @@
 
 namespace MultiMenu {
     inline void SetPartyDisplay(MenuManager *menu, bool enabled) {
-        menu->mUnk_EBD[0] = enabled;
-        menu->mUnk_EBD[1] = enabled;
-        menu->mUnk_EBD[2] = enabled;
+        menu->mPartyEnabled[0] = enabled;
+        menu->mPartyEnabled[1] = enabled;
+        menu->mPartyEnabled[2] = enabled;
     }
 
     inline void RestoreParty(bool networked) {

@@ -193,7 +193,7 @@ void cMainGuildDone::vfunc_08() {
             if (mResult == SaveManager::SUCCESS) {
                 StatModifiers bonuses;
                 MenuManager *menu = MenuManager::GetInstance();
-                menu->func_02062c38(mSave, &saved, &bonuses);
+                menu->CalculateSavedStats(mSave, &saved, &bonuses);
                 memcpy(&mUnit, mSave->GetUnit(0), sizeof(cUnit));
                 mUnit.mStats  = saved;
                 mUnit.mUnk_84 = bonuses;
@@ -627,7 +627,7 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                     UnitStats stats;
                     StatModifiers bonuses;
                     MenuManager *menu = MenuManager::GetInstance();
-                    menu->func_02062c38(mSave, &stats, &bonuses);
+                    menu->CalculateSavedStats(mSave, &stats, &bonuses);
                     memcpy(&mUnit, mSave->GetUnit(0), sizeof(cUnit));
                     mUnit.mStats  = stats;
                     mUnit.mUnk_84 = bonuses;

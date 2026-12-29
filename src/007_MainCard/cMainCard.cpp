@@ -1353,9 +1353,9 @@ u8 cMainCard::TouchCards(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->SetButtonState(2, 1, 0);
 
             MenuManager *menu                                      = MenuManager::GetInstance();
-            menu->mUnk_EBD[0]                                      = 1;
-            menu->mUnk_EBD[1]                                      = 1;
-            menu->mUnk_EBD[2]                                      = 1;
+            menu->mPartyEnabled[0]                                 = 1;
+            menu->mPartyEnabled[1]                                 = 1;
+            menu->mPartyEnabled[2]                                 = 1;
             MenuManager::GetInstance()->mUnk_E9C                   = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 17;
             MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
@@ -1413,9 +1413,9 @@ u8 cMainCard::TouchEquipment(MenuTouch *touch, u8 result) {
 
 void cMainCard::BackToEquip() {
     MenuManager *menu                                      = MenuManager::GetInstance();
-    menu->mUnk_EBD[0]                                      = 1;
-    menu->mUnk_EBD[1]                                      = 1;
-    menu->mUnk_EBD[2]                                      = 1;
+    menu->mPartyEnabled[0]                                 = 1;
+    menu->mPartyEnabled[1]                                 = 1;
+    menu->mPartyEnabled[2]                                 = 1;
     menu->mUnk_E9C                                         = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 17;
     MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
@@ -1428,9 +1428,9 @@ void cMainCard::BackToEquip() {
 
 void cMainCard::BackToItems() {
     MenuManager *menu                                      = MenuManager::GetInstance();
-    menu->mUnk_EBD[0]                                      = 1;
-    menu->mUnk_EBD[1]                                      = 1;
-    menu->mUnk_EBD[2]                                      = 1;
+    menu->mPartyEnabled[0]                                 = 1;
+    menu->mPartyEnabled[1]                                 = 1;
+    menu->mPartyEnabled[2]                                 = 1;
     menu->mUnk_E9C                                         = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 13;
     MenuManager::GetInstance()->GetMainMenu()->vfunc_48();

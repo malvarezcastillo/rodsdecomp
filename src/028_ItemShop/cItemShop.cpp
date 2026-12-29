@@ -164,10 +164,10 @@ namespace ItemShop {
         mState                              = 6;
         MenuManager::GetInstance()->mItemId = 0;
         this->InitPage();
-        MenuManager *menu = MenuManager::GetInstance();
-        menu->mUnk_EBD[0] = 1;
-        menu->mUnk_EBD[1] = 1;
-        menu->mUnk_EBD[2] = 1;
+        MenuManager *menu      = MenuManager::GetInstance();
+        menu->mPartyEnabled[0] = 1;
+        menu->mPartyEnabled[1] = 1;
+        menu->mPartyEnabled[2] = 1;
         for (u8 i = 0; i < 3; ++i) {
             MenuManager::GetInstance()->mUnk_EC0[i] = 0;
             MenuManager::GetInstance()->mUnk_EC3[i] = 0;

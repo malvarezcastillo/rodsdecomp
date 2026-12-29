@@ -213,7 +213,7 @@ void cMainRestart::vfunc_08() {
         UnitStats stats;
         MenuManager *menu = MenuManager::GetInstance();
         StatModifiers modifiers;
-        menu->func_02062c38(mSaveData, &stats, &modifiers);
+        menu->CalculateSavedStats(mSaveData, &stats, &modifiers);
         memcpy((void *) unit, mSaveData->mUnits[0], sizeof(cUnit));
         unit->mStats  = stats;
         unit->mUnk_84 = modifiers;

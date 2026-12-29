@@ -474,16 +474,16 @@ cMainHave::cMainHave() :
             menu->mUnk_EA0 = 0;
             break;
     }
-    mPreviousMember       = MenuManager::GetInstance()->GetCharacterSlot();
-    mMember               = mPreviousMember;
-    menu->mUnk_EBA        = false;
-    menu->mShowCharacters = false;
-    menu->mUnk_EAC        = 0;
-    menu->mEquipSlot      = 8;
-    menu->mEquipped       = false;
-    menu->mUnk_EBD[0]     = 1;
-    menu->mUnk_EBD[1]     = 1;
-    menu->mUnk_EBD[2]     = 1;
+    mPreviousMember        = MenuManager::GetInstance()->GetCharacterSlot();
+    mMember                = mPreviousMember;
+    menu->mUnk_EBA         = false;
+    menu->mShowCharacters  = false;
+    menu->mUnk_EAC         = 0;
+    menu->mEquipSlot       = 8;
+    menu->mEquipped        = false;
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
 }
 
 cMainHave::~cMainHave() {
@@ -2654,11 +2654,11 @@ void cMainHave::InitList(bool reset, bool moved) {
 }
 
 void cMainHave::InitConsumables(bool reset, bool moved) {
-    MenuManager *menu = MenuManager::GetInstance();
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
-    menu->mUnk_EA0    = 0;
+    MenuManager *menu      = MenuManager::GetInstance();
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
+    menu->mUnk_EA0         = 0;
     menu->SetButtonOffset(23, -32, 0);
     this->InitList(reset, moved);
 }
@@ -2672,21 +2672,21 @@ void cMainHave::InitEquipment(bool reset, bool moved) {
 }
 
 void cMainHave::InitSundries(bool reset, bool moved) {
-    MenuManager *menu = MenuManager::GetInstance();
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
-    menu->mUnk_EA0    = 2;
+    MenuManager *menu      = MenuManager::GetInstance();
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
+    menu->mUnk_EA0         = 2;
     menu->SetButtonOffset(23, -32, 0);
     this->InitList(reset, moved);
 }
 
 void cMainHave::InitEventItems() {
-    MenuManager *menu = MenuManager::GetInstance();
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
-    menu->mUnk_EA0    = 3;
+    MenuManager *menu      = MenuManager::GetInstance();
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
+    menu->mUnk_EA0         = 3;
     this->InitList(true, false);
 }
 
@@ -3274,11 +3274,11 @@ void cMainHave::SelectCharacter(s32 member) {
 }
 
 void cMainHave::CheckCards() {
-    MenuManager *menu = MenuManager::GetInstance();
-    Inventory *bag    = Inventory::GetInstance();
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
+    MenuManager *menu      = MenuManager::GetInstance();
+    Inventory *bag         = Inventory::GetInstance();
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
     if (menu->mUnk_EA0 == 1) {
         mHasCard                   = false;
         menu->mButtons[24].mTarget = -32;
@@ -3286,7 +3286,7 @@ void cMainHave::CheckCards() {
             ItemType type = ITEM_CONSUMPTION;
             s32 id        = 0;
             bag->GetEquipment(mCarried, menu->mItemId, &type, &id);
-            menu->func_02063508((ItemType) (u8) type, (u8) id);
+            menu->UpdateEquipEligibility((u8) type, (u8) id);
             if (mPageCount && bag->GetEquipmentCard(mCarried, menu->mItemId, 0) != 66) {
                 mHasCard                   = true;
                 menu->mButtons[24].mTarget = 0;
@@ -3307,9 +3307,9 @@ void cMainHave::Back() {
     MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
     menu->ClearNotice();
     menu->SetCharacterSlot(mPreviousMember);
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
 }
 
 void cMainHave::BackToStorage() {
@@ -3322,9 +3322,9 @@ void cMainHave::BackToStorage() {
     menu->ClearNotice();
     menu->SetCharacterSlot(this->GetLocalId());
     MenuManager::GetInstance()->func_0206170c(1);
-    menu->mUnk_EBD[0] = 1;
-    menu->mUnk_EBD[1] = 1;
-    menu->mUnk_EBD[2] = 1;
+    menu->mPartyEnabled[0] = 1;
+    menu->mPartyEnabled[1] = 1;
+    menu->mPartyEnabled[2] = 1;
 }
 
 bool cMainHave::IsEffectActive() {
@@ -3343,27 +3343,27 @@ void cMainHave::CheckTargets(ItemType type, u32 id) {
                 mTargetState[i] = 4;
             }
             if (id >= 0xffff) {
-                MenuManager::GetInstance()->mUnk_EBD[(u8) i] = 0;
+                MenuManager::GetInstance()->mPartyEnabled[(u8) i] = 0;
                 continue;
             }
             bool enabled;
             if (type == ITEM_CONSUMPTION) {
                 enabled = Inventory::GetInstance()->UseItem(i, 10000, id, false, NULL, NULL);
-                MenuManager::GetInstance()->mUnk_EBD[(u8) i] = enabled;
+                MenuManager::GetInstance()->mPartyEnabled[(u8) i] = enabled;
             } else if ((u32) type >= ITEM_KNIFE && (u32) type <= ITEM_ACCESSORY) {
                 enabled = Preview::CanEquip(i, type, id);
                 if (enabled && Preview::ChooseSlot(i, type) == SLOT_LEFT_HAND) {
                     Equipment item = *Inventory::GetInstance()->GetEquippedData(character->GetAppearance().mUnk_00, 0);
                     if (item.mType == ITEM_2H_SWORD || item.mType == ITEM_2H_SPEAR || item.mType == ITEM_2H_AX ||
                         item.mType == ITEM_KATAR || (item.mType == ITEM_BOW && type != ITEM_ARROW)) {
-                        mTargetState[i]                              = 3;
-                        MenuManager::GetInstance()->mUnk_EBD[(u8) i] = 0;
+                        mTargetState[i]                                   = 3;
+                        MenuManager::GetInstance()->mPartyEnabled[(u8) i] = 0;
                         continue;
                     }
                 }
             } else {
-                mTargetState[i]                              = 2;
-                MenuManager::GetInstance()->mUnk_EBD[(u8) i] = 0;
+                mTargetState[i]                                   = 2;
+                MenuManager::GetInstance()->mPartyEnabled[(u8) i] = 0;
                 continue;
             }
             if (enabled) {
@@ -3665,14 +3665,14 @@ void cMainHave::CompareEquipment() {
             s32 id    = Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried);
             this->CheckTargets(ITEM_CONSUMPTION, id);
         } else {
-            menu->mUnk_EBD[0] = 0;
-            menu->mUnk_EBD[1] = 0;
-            menu->mUnk_EBD[2] = 0;
+            menu->mPartyEnabled[0] = 0;
+            menu->mPartyEnabled[1] = 0;
+            menu->mPartyEnabled[2] = 0;
         }
         if (mStorage) {
-            menu->mUnk_EBD[0] = 1;
-            menu->mUnk_EBD[1] = 1;
-            menu->mUnk_EBD[2] = 1;
+            menu->mPartyEnabled[0] = 1;
+            menu->mPartyEnabled[1] = 1;
+            menu->mPartyEnabled[2] = 1;
         }
         return;
     }
@@ -3693,7 +3693,7 @@ void cMainHave::CompareEquipment() {
         menu->mUnk_EC3[i] = down;
         menu->mUnk_EC6[i] = equipped;
     }
-    menu->func_02063508((ItemType) item.mType, item.mId);
+    menu->UpdateEquipEligibility(item.mType, item.mId);
 }
 
 void cMainHave::PreviewEquipment() {

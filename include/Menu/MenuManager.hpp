@@ -59,7 +59,7 @@ public:
     /* 0EBA */ bool mUnk_EBA;
     /* 0EBB */ bool mUnk_EBB;
     /* 0EBC */ bool mEquipped;
-    /* 0EBD */ u8 mUnk_EBD[3];
+    /* 0EBD */ u8 mPartyEnabled[3];
     /* 0EC0 */ u8 mUnk_EC0[3];
     /* 0EC3 */ u8 mUnk_EC3[3];
     /* 0EC6 */ u8 mUnk_EC6[3];
@@ -239,10 +239,10 @@ public:
     void SetMenuMessage(s32 id);
     void PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 dex, u16 luk);
     void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
-    void func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
-    void func_02062f60(const SaveData *save, StatModifiers *modifiers);
-    void func_02063458(const SaveData *save, StatModifiers *modifiers);
-    void func_02063508(ItemType type, s32 id);
+    void CalculateSavedStats(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
+    void AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *modifiers);
+    void AddSavedEquipmentRates(const SaveData *save, StatModifiers *modifiers);
+    void UpdateEquipEligibility(u8 type, u8 id);
     s32 GetStatColor(s32 change);
     s32 GetQuantityColor(s32 quantity, s32 limit);
     void ClearButtons();
