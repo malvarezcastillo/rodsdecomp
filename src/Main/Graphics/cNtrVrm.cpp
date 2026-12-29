@@ -9,16 +9,30 @@ struct Dimensions {
     u16 height;
 };
 
-// The tile sizes precede an unused set of background dimensions in the same table.
-static const struct {
-    u8 tileBytes[2];
-    Dimensions dimensions[10];
-} sGraphicsSizes = {
-    {32, 64},
-    {{512, 1024}, {1024, 512}, {16, 16}, {32, 32}, {64, 64}, {128, 128}, {128, 128}, {256, 256}, {512, 256}, {512, 512}}};
+static const Dimensions sScreenSizes[]       = {{32, 32}, {64, 32}, {32, 64}, {64, 64}};
+static const Dimensions sAffineSizes[]       = {{16, 16}, {32, 32}, {64, 64}, {128, 128}};
+static const Dimensions sAffine256Sizes[]    = {{16, 16}, {32, 32}, {64, 64}, {128, 128}};
+static const Dimensions sBitmapSizes[]       = {{128, 128}, {256, 256}, {512, 256}, {512, 512}};
+static const Dimensions sDirectBitmapSizes[] = {{128, 128}, {256, 256}, {512, 256}, {512, 512}};
+static const Dimensions sLargeBitmapSizes[]  = {{512, 1024}, {1024, 512}};
+static const u8 sTileBytes[]                 = {32, 64};
+// The linker discards these overloads, but their six background size tables share one section.
 
-static const Dimensions sScreenSizes[] = {{32, 32},   {64, 32},   {32, 64}, {64, 64}, {128, 128}, {256, 256},
-                                          {512, 256}, {512, 512}, {16, 16}, {32, 32}, {64, 64},   {128, 128}};
+const Dimensions *GetScreenDimensions(GXBGScrSizeAffine size) {
+    return &sAffineSizes[size];
+}
+const Dimensions *GetScreenDimensions(GXBGScrSize256x16Pltt size) {
+    return &sAffine256Sizes[size];
+}
+const Dimensions *GetScreenDimensions(GXBGScrSize256Bmp size) {
+    return &sBitmapSizes[size];
+}
+const Dimensions *GetScreenDimensions(GXBGScrSizeDcBmp size) {
+    return &sDirectBitmapSizes[size];
+}
+const Dimensions *GetScreenDimensions(GXBGScrSizeLargeBmp size) {
+    return &sLargeBitmapSizes[size];
+}
 
 static u32 GetVramSize(u32 banks) {
     u32 size = 0;
@@ -453,12 +467,12 @@ bool cNtrObjChrVrmMngr::AllocateChars(cNtrObjChrVrmBlk *block, u32 format, u16 c
 }
 
 bool cNtrObjChrVrmMngr::AllocateCharBytes(cNtrObjChrVrmBlk *block, u32 size, u32 format) {
-    u8 tileBytes = sGraphicsSizes.tileBytes[format];
+    u8 tileBytes = sTileBytes[format];
     return this->AllocateChars(block, format, size / tileBytes, tileBytes);
 }
 
 bool cNtrObjChrVrmMngr::AllocateTiles(cNtrObjChrVrmBlk *block, u32 count, u32 format) {
-    return this->AllocateChars(block, format, count, sGraphicsSizes.tileBytes[format]);
+    return this->AllocateChars(block, format, count, sTileBytes[format]);
 }
 
 bool cNtrObjChrVrmMngr::AllocateTexture(cNtrObjChrVrmBlk *block, u32 size, u32 format) {

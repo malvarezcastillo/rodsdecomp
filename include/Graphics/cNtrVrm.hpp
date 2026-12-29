@@ -2,6 +2,11 @@
 
 #include "System/cAreaBlockManager.hpp"
 
+class cNtrBgScrVrmBlk;
+class cNtrBgChrVrmBlk;
+class cNtrObjChrVrmBlk;
+class cNtrPltRamBlk;
+
 class cNtrVrmMngr : protected cAreaBlockManager {
 public:
     /* 20 */ bool mMainEngine;
@@ -33,47 +38,6 @@ public:
 
     u32 GetOffset() const;
     bool IsAllocated() const;
-};
-
-class cNtrBgVrmBlk : public cNtrVrmBlk {
-    /* 1C */
-};
-
-class cNtrBgScrVrmBlk : public cNtrBgVrmBlk {
-public:
-    /* 1C */ u32 mType;
-    /* 20 */ u16 mWidth;
-    /* 22 */ u16 mHeight;
-    /* 24 */ u16 mFirstRow;
-    /* 26 */ u16 mEndRow;
-    /* 28 */ u16 mControl;
-    /* 2A */ u8 mLayer;
-    /* 2C */
-
-    void Init();
-    virtual void Reset();
-    cNtrBgScrVrmBlk();
-    virtual ~cNtrBgScrVrmBlk();
-    void SetRows(u16 first, u16 end, u16 height);
-    void SetScreen(u8 layer, u16 firstRow, u16 endRow, u32 size, u32 color, u32 charBase, u32 screenBase);
-    bool IsBitmap() const;
-    u8 GetTileSize() const;
-    void Release();
-};
-
-class cNtrBgChrVrmBlk : public cNtrBgVrmBlk {
-public:
-    /* 1A */ u16 mTileOffset[4];
-    /* 22 */ u16 mTileCount;
-    /* 24 */
-
-    void Init();
-    virtual void Reset();
-    cNtrBgChrVrmBlk();
-    virtual ~cNtrBgChrVrmBlk();
-    void SetTiles(u16 a, u16 b, u16 c, u16 d, u16 count, u8 tileBytes);
-    u16 GetTileOffset(u32 layer) const;
-    void Release();
 };
 
 class cNtrBgVrmMngr : public cNtrVrmMngr {
@@ -125,18 +89,44 @@ public:
     void Init(u32 bank, u32 mode);
 };
 
-class cNtrObjChrVrmBlk : public cNtrVrmBlk {
+class cNtrBgVrmBlk : public cNtrVrmBlk {
+    /* 1C */
+};
+
+class cNtrBgScrVrmBlk : public cNtrBgVrmBlk {
 public:
-    /* 1C */ u32 mFormat;
-    /* 20 */ u16 mTileOffset;
+    /* 1C */ u32 mType;
+    /* 20 */ u16 mWidth;
+    /* 22 */ u16 mHeight;
+    /* 24 */ u16 mFirstRow;
+    /* 26 */ u16 mEndRow;
+    /* 28 */ u16 mControl;
+    /* 2A */ u8 mLayer;
+    /* 2C */
+
+    void Init();
+    virtual void Reset();
+    cNtrBgScrVrmBlk();
+    virtual ~cNtrBgScrVrmBlk();
+    void SetRows(u16 first, u16 end, u16 height);
+    void SetScreen(u8 layer, u16 firstRow, u16 endRow, u32 size, u32 color, u32 charBase, u32 screenBase);
+    bool IsBitmap() const;
+    u8 GetTileSize() const;
+    void Release();
+};
+
+class cNtrBgChrVrmBlk : public cNtrBgVrmBlk {
+public:
+    /* 1A */ u16 mTileOffset[4];
     /* 22 */ u16 mTileCount;
     /* 24 */
 
     void Init();
     virtual void Reset();
-    cNtrObjChrVrmBlk();
-    virtual ~cNtrObjChrVrmBlk();
-    void SetTiles(u32 format, u16 offset, u16 count, u8 tileBytes);
+    cNtrBgChrVrmBlk();
+    virtual ~cNtrBgChrVrmBlk();
+    void SetTiles(u16 a, u16 b, u16 c, u16 d, u16 count, u8 tileBytes);
+    u16 GetTileOffset(u32 layer) const;
     void Release();
 };
 
@@ -174,19 +164,18 @@ public:
     void Init(u32 bank, u32 mapping);
 };
 
-class cNtrPltRamBlk : public cNtrVrmBlk {
+class cNtrObjChrVrmBlk : public cNtrVrmBlk {
 public:
-    /* 1A */ u16 mFirstColor;
-    /* 1C */ u16 mColorCount;
-    /* 1E */ u8 mFirstPalette;
-    /* 1F */ u8 mPaletteCount;
-    /* 20 */
+    /* 1C */ u32 mFormat;
+    /* 20 */ u16 mTileOffset;
+    /* 22 */ u16 mTileCount;
+    /* 24 */
 
     void Init();
     virtual void Reset();
-    cNtrPltRamBlk();
-    virtual ~cNtrPltRamBlk();
-    void SetPalette(u16 firstColor, u16 colorCount, u8 firstPalette, u8 paletteCount);
+    cNtrObjChrVrmBlk();
+    virtual ~cNtrObjChrVrmBlk();
+    void SetTiles(u32 format, u16 offset, u16 count, u8 tileBytes);
     void Release();
 };
 
@@ -203,6 +192,22 @@ public:
     bool AllocatePalettes(cNtrPltRamBlk *block, u16 count);
     void FreePalette(cNtrPltRamBlk *block);
     void Clear();
+};
+
+class cNtrPltRamBlk : public cNtrVrmBlk {
+public:
+    /* 1A */ u16 mFirstColor;
+    /* 1C */ u16 mColorCount;
+    /* 1E */ u8 mFirstPalette;
+    /* 1F */ u8 mPaletteCount;
+    /* 20 */
+
+    void Init();
+    virtual void Reset();
+    cNtrPltRamBlk();
+    virtual ~cNtrPltRamBlk();
+    void SetPalette(u16 firstColor, u16 colorCount, u8 firstPalette, u8 paletteCount);
+    void Release();
 };
 
 void DisableVramBanks();

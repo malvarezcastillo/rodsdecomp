@@ -1109,6 +1109,7 @@ src/Main/Graphics/cNitroTexture.cpp:
     .data       start:0x020c17e0 end:0x020c1808
 
 src/Main/Graphics/cNtrVrm.cpp:
+    complete
     .text       start:0x0203eb4c end:0x0203f868
     .rodata     start:0x020b3518 end:0x020b3574
     .data       start:0x020c1808 end:0x020c1adc
