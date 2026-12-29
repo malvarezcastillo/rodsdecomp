@@ -144,7 +144,7 @@ void MenuManager::LoadFieldMenus(bool sub, bool main) {
         } else {
             cOverlayManager::GetInstance()->Load(57);
             this->SetMenu(true, new(0, NULL, 0) cFieldGuild());
-            GetInstance()->mUnk_1014[2] = 1;
+            GetInstance()->mTownIcons = 1;
         }
         mSubLoaded = true;
     }
@@ -641,7 +641,7 @@ void MenuManager::UpdateFieldMenu() {
         this->UnloadMenu(true);
         cOverlayManager::GetInstance()->Load(57);
         this->SetMenu(true, new(0, NULL, 0) cFieldGuild());
-        GetInstance()->mUnk_1014[2] = 1;
+        GetInstance()->mTownIcons = 1;
         this->InitMenu(true);
     }
 }

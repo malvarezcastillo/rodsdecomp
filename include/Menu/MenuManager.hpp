@@ -101,7 +101,9 @@ public:
     /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
-    /* 1014 */ u8 mUnk_1014[3];
+    /* 1014 */ u8 mShowSkill;
+    /* 1015 */ u8 mUnk_1015;
+    /* 1016 */ u8 mTownIcons;
     /* 1017 */ bool mUnk_1017;
     /* 1018 */ s16 mUnk_1018;
     /* 101A */ u8 mUnk_101A[2];
@@ -218,7 +220,7 @@ public:
     }
     void func_02061f24(bool useParty);
     void func_02061fd0(s32 slot, s32 unit, bool inParty);
-    s32 GetTownIndex(s32 mapType);
+    s8 GetTownIndex(s32 mapType);
     void SetMainPage(u8 value);
     u8 GetMainPage();
     void SetGuildPage(u8 value);

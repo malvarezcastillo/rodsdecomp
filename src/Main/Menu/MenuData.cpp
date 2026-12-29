@@ -38,9 +38,9 @@ MenuData::MenuData() :
     mShowLinkLevel = false;
     mUnk_EB9       = false;
     mStatsChanged  = false;
-    mUnk_1014[0]   = 0;
-    mUnk_1014[1]   = 0;
-    mUnk_1014[2]   = 0;
+    mShowSkill     = 0;
+    mUnk_1015      = 0;
+    mTownIcons     = 0;
     mUnk_1017      = false;
     mUnk_EA0       = 0;
     mItemId        = 0;
@@ -581,7 +581,7 @@ void MenuManager::func_02063508(ItemType type, s32 id) {
     }
 }
 
-s32 MenuManager::GetTownIndex(s32 mapType) {
+s8 MenuManager::GetTownIndex(s32 mapType) {
     switch (mapType) {
         case 0:
         case 36:

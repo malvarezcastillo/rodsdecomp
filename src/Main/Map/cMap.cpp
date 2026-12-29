@@ -606,7 +606,7 @@ void cMap::CreateMultiDungeon() {
             }
         }
         for (int i = 0; i < 4; ++i) {
-            game->mUnk_1A78[i] = 0;
+            game->mGimmickData[i] = 0;
         }
         return;
     }
@@ -828,6 +828,6 @@ void cMap::CreateMultiDungeon() {
         }
     }
     for (int i = 0; i < 4; ++i) {
-        game->mUnk_1A78[i] = params[i];
+        game->mGimmickData[i] = params[i];
     }
 }

@@ -566,7 +566,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             if (defender->GetAppearance().mUnk_20 == 0) {
                 damage->mType = 1;
                 u8 id         = defender->mId;
-                static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->func_ov054_0215eb14(id, 30);
+                static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->SetHitTimer(id, 30);
             } else {
                 damage->mType = 0;
             }
@@ -606,7 +606,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
                     if (defender->GetAppearance().mUnk_20 == 0) {
                         damage->mType = 1;
                         u8 id         = defender->mId;
-                        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->func_ov054_0215eb14(id, 30);
+                        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->SetHitTimer(id, 30);
                     } else {
                         damage->mType = 0;
                     }
@@ -1802,7 +1802,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
     if (type < 6) {
         if (target < 3 && !MenuManager::GetInstance()->mSubMenu->mMenuId) {
             u8 slot = defender->mId;
-            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->func_ov054_0215eb14(slot, 30);
+            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->SetHitTimer(slot, 30);
         }
         if (type != 7) {
             if (defender->GetAppearance().mJob == 80) {

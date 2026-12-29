@@ -635,7 +635,7 @@ void GameData::UpdateDay() {
     }
 }
 
-bool GameData::func_020749a8() {
+bool GameData::IsGimmickCleared() {
     bool cleared = false;
     switch (mGimmick) {
         case 0:
@@ -643,28 +643,28 @@ bool GameData::func_020749a8() {
             cleared = true;
             break;
         case 1:
-            mUnk_1C44 = 0;
+            mGimmickRemaining = 0;
             for (s32 area = 0; area < 9; ++area) {
                 for (s32 i = 0; i < 5; ++i) {
                     if (mEnemies[area][i] != -1) {
-                        ++mUnk_1C44;
+                        ++mGimmickRemaining;
                     }
                 }
             }
-            if (mUnk_1C44 == 0) {
+            if (mGimmickRemaining == 0) {
                 cleared = true;
             }
             break;
         case 2:
-            mUnk_1C44 = 0;
+            mGimmickRemaining = 0;
             for (s32 area = 0; area < 9; ++area) {
                 for (s32 i = 0; i < 5; ++i) {
-                    if (mEnemies[area][i] == mUnk_1A78[0]) {
-                        ++mUnk_1C44;
+                    if (mEnemies[area][i] == mGimmickData[0]) {
+                        ++mGimmickRemaining;
                     }
                 }
             }
-            if (mUnk_1C44 == 0) {
+            if (mGimmickRemaining == 0) {
                 cleared = true;
             }
             break;
@@ -687,26 +687,26 @@ bool GameData::func_020749a8() {
             break;
         }
         case 5:
-            mUnk_1C44 = 0;
+            mGimmickRemaining = 0;
             for (s32 area = 0; area < 9; ++area) {
                 for (s32 i = 0; i < 5; ++i) {
                     if (mEnemies[area][i] == 83) {
-                        ++mUnk_1C44;
+                        ++mGimmickRemaining;
                     }
                 }
             }
-            if (mUnk_1C44 == 0) {
+            if (mGimmickRemaining == 0) {
                 cleared = true;
             }
             break;
         case 6:
-            mUnk_1C44 = 0;
-            for (u32 i = 0; i < mUnk_1A78[0]; ++i) {
+            mGimmickRemaining = 0;
+            for (u32 i = 0; i < mGimmickData[0]; ++i) {
                 if (!mFlags->Test(97 + i)) {
-                    ++mUnk_1C44;
+                    ++mGimmickRemaining;
                 }
             }
-            if (mUnk_1C44 == 0) {
+            if (mGimmickRemaining == 0) {
                 cleared = true;
             }
             break;
@@ -714,7 +714,7 @@ bool GameData::func_020749a8() {
             if (mFlags->Test(97)) {
                 cleared = true;
             }
-            mUnk_1C44 = mUnk_1A78[0] - mUnk_1A78[1];
+            mGimmickRemaining = mGimmickData[0] - mGimmickData[1];
             break;
         case 8:
         case 9:
@@ -742,11 +742,11 @@ void GameData::ResetMultiDungeon() {
         mRoutes[i] = 0;
     }
     memset(mEnemies, -1, sizeof(mEnemies));
-    memset(mUnk_1A78, 0, sizeof(mUnk_1A78));
-    mUnk_1C44 = 0;
-    mUnk_1A88 = 0;
-    mUnk_1A89 = 0;
-    mUnk_1A8C = 0;
+    memset(mGimmickData, 0, sizeof(mGimmickData));
+    mGimmickRemaining = 0;
+    mUnk_1A88         = 0;
+    mUnk_1A89         = 0;
+    mUnk_1A8C         = 0;
 }
 
 void GameData::func_02074bfc(s8 value) {

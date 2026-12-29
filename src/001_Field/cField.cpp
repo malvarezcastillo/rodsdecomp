@@ -757,7 +757,7 @@ void cField::UpdateNetwork(bool local, bool wifi) {
         network->func_0207d10c(multi->GetLocalId(), id, bits);
     } else if (dungeon && phase >= 2 && phase <= 5) {
         u32 index = phase - 2;
-        network->func_0207d1c4(multi->GetLocalId(), id, index, game->mUnk_1A78[index]);
+        network->func_0207d1c4(multi->GetLocalId(), id, index, game->mGimmickData[index]);
     } else if (phase == 6) {
         u16 sender = multi->GetLocalId();
         network->func_0207d3b8(sender, multi->GetCounters());
@@ -875,7 +875,7 @@ void cField::ChangeMap() {
         characters->func_020559a4(0);
         characters->func_020559a4(1);
         characters->func_020559a4(2);
-        previous = MenuManager::GetInstance()->mUnk_1014[2];
+        previous = MenuManager::GetInstance()->mTownIcons;
     }
     this->ReloadMap();
     FieldCursor::GetInstance()->Reset();
@@ -887,8 +887,8 @@ void cField::ChangeMap() {
         characters->func_02054b28(game->mPartyIds[0], 0, true);
         characters->func_02054b28(game->mPartyIds[1], 1, true);
         characters->func_02054b28(game->mPartyIds[2], 2, true);
-        if (previous != MenuManager::GetInstance()->mUnk_1014[2] && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
-            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->func_ov054_0215eae0();
+        if (previous != MenuManager::GetInstance()->mTownIcons && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
+            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ReloadIcons();
         }
     }
     if (field->mDefaultPosition) {
@@ -988,13 +988,13 @@ void cField::ChangeMap() {
         s8 type = game->mMapType;
         if (type >= 67 && type <= 69) {
             cFieldMenuMap *map = static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
-            memset(map->mUnk_4C68, 0, sizeof(map->mUnk_4C68));
-            map->mUnk_4ECC = 0;
-            map->mUnk_4ECD = 0;
-            map->mRedraw   = true;
-            s8 gimmick     = game->mGimmick;
+            memset(map->mMessages, 0, sizeof(map->mMessages));
+            map->mFirstMessage = 0;
+            map->mMessageCount = 0;
+            map->mRedraw       = true;
+            s8 gimmick         = game->mGimmick;
             if (gimmick > 0 && gimmick < 8) {
-                if (!game->func_020749a8()) {
+                if (!game->IsGimmickCleared()) {
                     static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(20, NULL, 0);
                     static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(21, NULL, 0);
                 }

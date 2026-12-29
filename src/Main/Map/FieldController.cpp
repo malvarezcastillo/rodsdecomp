@@ -251,12 +251,12 @@ static inline cFieldMenuMap *MapMenu() {
 }
 
 static inline void FinishGimmick(cCharacter *unit, u32 count) {
-    if (GetGameData()->mUnk_1A78[1] == count - 1) {
-        GetGameData()->mUnk_1A78[1] = count;
+    if (GetGameData()->mGimmickData[1] == count - 1) {
+        GetGameData()->mGimmickData[1] = count;
         unit->func_0204be30(14, FX32_ONE);
         unit->SetFlag(1 << 14);
         data_020ddbd8->PlaySound(57, -1);
-        if (GetGameData()->mUnk_1A78[0] == count) {
+        if (GetGameData()->mGimmickData[0] == count) {
             GetGameData()->mFlags->Set(97);
             MapMenu()->ShowMessage(22, NULL, 0);
         }
@@ -287,9 +287,10 @@ static inline void HandleGimmick(cCharacter *unit, u32 member) {
             break;
         case 1: {
             u32 flags = 0;
-            if (!GetGameData()->func_020749a8()) {
-                for (u32 j = 0; j < GetGameData()->mUnk_1A78[0]; ++j) {
-                    if (GetGameData()->mUnk_1A78[j + 1] == GetGameData()->mDungeonNo && !GetGameData()->mFlags->Test(97 + j)) {
+            if (!GetGameData()->IsGimmickCleared()) {
+                for (u32 j = 0; j < GetGameData()->mGimmickData[0]; ++j) {
+                    if (GetGameData()->mGimmickData[j + 1] == GetGameData()->mDungeonNo &&
+                        !GetGameData()->mFlags->Test(97 + j)) {
                         GetGameData()->mFlags->Set(97 + j);
                         unit->func_0204be30(14, FX32_ONE);
                         unit->SetFlag(1 << 14);
@@ -299,7 +300,7 @@ static inline void HandleGimmick(cCharacter *unit, u32 member) {
                         ++flags;
                     }
                 }
-                if (flags == GetGameData()->mUnk_1A78[0] && GetGameData()->func_020749a8()) {
+                if (flags == GetGameData()->mGimmickData[0] && GetGameData()->IsGimmickCleared()) {
                     MapMenu()->ShowMessage(22, NULL, 0);
                 }
             }
@@ -492,7 +493,7 @@ void FieldController::func_02077238() {
                     u16 index;
                     u32 value;
                     network->func_0207d21c(packet, &remote, &index, &value);
-                    if (remote == room && value != game->mUnk_1A78[index]) {
+                    if (remote == room && value != game->mGimmickData[index]) {
                         for (u32 j = 0; j < 32; ++j) {
                             cCharacter *unit = manager->GetCharacter(j);
                             if (unit && unit->mInteraction.mTag == 0xFDFD00) {
@@ -980,7 +981,7 @@ void FieldController::func_02078a0c(cCharacter *character, s32) {
             }
         }
         if (game->mMapType >= 67 && game->mMapType <= 69 && (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
-            MapMenu()->func_ov054_0215fba8();
+            MapMenu()->ToggleMessages();
         }
         if (game->mChangingTask || character->mBits.mUnk_13 || GetGameData()->mFlags->Test(4017)) {
             return;
@@ -1461,7 +1462,7 @@ void FieldController::func_0207998c() {
                 return;
             }
             case 4:
-                if (GetGameData()->func_020749a8() && GetGameData()->mUnk_1C != 1) {
+                if (GetGameData()->IsGimmickCleared() && GetGameData()->mUnk_1C != 1) {
                     switch (GetGameData()->func_02074c38()) {
                         case 0:
                             if (Multiplayer::GetLocalPlayerId() == 0) {
@@ -1694,7 +1695,7 @@ void FieldController::func_0207a4bc(bool fade) {
     }
     if (fade) {
         FadeManager::GetInstance()->FadeOut(true, false, 0, 8);
-        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->func_ov054_0215eb08(false);
+        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->SetGoalVisible(false);
     }
 }
 
@@ -1773,8 +1774,8 @@ void FieldController::func_0207a544() {
                 routes[i]                       = Network::GetInstance()->func_020a28a8(packet, i);
                 GetGameData()->mRoutes[(s32) i] = routes[i];
                 if (i < 4) {
-                    values[i]                         = Network::GetInstance()->func_020a2900(packet, i);
-                    GetGameData()->mUnk_1A78[(s32) i] = values[i];
+                    values[i]                            = Network::GetInstance()->func_020a2900(packet, i);
+                    GetGameData()->mGimmickData[(s32) i] = values[i];
                 }
             }
             mReadyBitmap = 1;
@@ -1821,9 +1822,9 @@ void FieldController::func_0207a544() {
                 }
                 if (i < 4) {
                     values[i] = Network::GetInstance()->func_020a2900(packet, i);
-                    if (values[i] != GetGameData()->mUnk_1A78[(s32) i]) {
-                        GetGameData()->mUnk_1A78[(s32) i] = values[i];
-                        same                              = false;
+                    if (values[i] != GetGameData()->mGimmickData[(s32) i]) {
+                        GetGameData()->mGimmickData[(s32) i] = values[i];
+                        same                                 = false;
                     }
                 }
             }
@@ -1846,7 +1847,7 @@ void FieldController::func_0207a544() {
         areas[i]  = game->mAreas[(s32) i];
         routes[i] = game->mRoutes[(s32) i];
         if (i < 4) {
-            values[i] = game->mUnk_1A78[(s32) i];
+            values[i] = game->mGimmickData[(s32) i];
         }
     }
     u16 id           = Multiplayer::GetLocalPlayerId();

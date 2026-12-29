@@ -89,13 +89,13 @@ struct GameData {
     /* 1A0A */ s8 mAreas[9];
     /* 1A13 */ u8 mRoutes[9];
     /* 1A1C */ s16 mEnemies[9][5];
-    /* 1A78 */ u32 mUnk_1A78[4];
+    /* 1A78 */ u32 mGimmickData[4];
     /* 1A88 */ s8 mUnk_1A88;
     /* 1A89 */ s8 mUnk_1A89;
     /* 1A8C */ s32 mUnk_1A8C;
     /* 1A90 */ u8 mUnk_1A90;
     /* 1A91 */ char mQuickMessages[12][36];
-    /* 1C44 */ s32 mUnk_1C44;
+    /* 1C44 */ s32 mGimmickRemaining;
     /* 1C48 */ s32 mShopPoints[5];
     /* 1C5C */ s32 mShopSpending[5];
     /* 1C70 */ u8 mUnk_1C70;
@@ -137,7 +137,7 @@ struct GameData {
     s32 AddRecruit(s32 index);
     void RemoveRecruit(s32 unit);
     void UpdateDay();
-    bool func_020749a8();
+    bool IsGimmickCleared();
     void func_02074bfc(s8 value);
     s8 func_02074c08();
     void func_02074c14(s8 value);

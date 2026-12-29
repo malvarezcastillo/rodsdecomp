@@ -474,7 +474,7 @@ void CMapScript::func_02064a3c(const cVecFx32 &) {
 
     for (s32 i = 0; i < mAreaCount; ++i) {
         Area *area = &mAreas[i];
-        if (area->mEffectIndex == 255 || (area->mAction == 4 && !GetGameData()->func_020749a8())) {
+        if (area->mEffectIndex == 255 || (area->mAction == 4 && !GetGameData()->IsGimmickCleared())) {
             continue;
         }
         cVecFx32 pos, offset;
@@ -612,15 +612,15 @@ void CMapScript::func_02064d74() {
                     }
                     break;
                 case 4:
-                    if (npc->mId == 70 && game->func_020749a8()) {
+                    if (npc->mId == 70 && game->IsGimmickCleared()) {
                         character->func_0204be30(14, FX32_ONE);
                         character->SetFlag(1 << 14);
                     }
                     break;
                 case 6:
                     if (npc->mId == 71) {
-                        for (u32 j = 0; j < game->mUnk_1A78[0]; ++j) {
-                            u32 area = game->mUnk_1A78[j + 1];
+                        for (u32 j = 0; j < game->mGimmickData[0]; ++j) {
+                            u32 area = game->mGimmickData[j + 1];
                             if (area == game->mDungeonNo) {
                                 if (game->mFlags->Test(97 + j)) {
                                     character->func_0204be30(15, FX32_ONE);
@@ -632,7 +632,7 @@ void CMapScript::func_02064d74() {
                     }
                     break;
                 case 7:
-                    if (npc->mId >= 72 && npc->mId <= 74 && game->mUnk_1A78[1] > npc->mId - 72) {
+                    if (npc->mId >= 72 && npc->mId <= 74 && game->mGimmickData[1] > npc->mId - 72) {
                         character->func_0204be30(15, FX32_ONE);
                         character->SetFlag(1 << 14);
                     }

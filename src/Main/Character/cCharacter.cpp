@@ -2435,14 +2435,14 @@ void cCharacter::vfunc_D0(const fx32 &delay, const s32 &motion) {
         } else {
             int area     = GetGameData()->mDungeonNo;
             int job      = GetAppearance().mJob;
-            bool cleared = GetGameData()->func_020749a8();
+            bool cleared = GetGameData()->IsGimmickCleared();
             for (int i = 0; i < 5; ++i) {
                 if (job == GetGameData()->mEnemies[area][i]) {
                     GetGameData()->mEnemies[area][i] = -1;
                     break;
                 }
             }
-            if (!cleared && GetGameData()->func_020749a8()) {
+            if (!cleared && GetGameData()->IsGimmickCleared()) {
                 static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(22, NULL, 0);
             }
         }
