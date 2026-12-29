@@ -445,6 +445,11 @@ void LocalWireless::SelectChannel(u8 channel, u8 busyRatio) {
     }
 }
 
+// Keep the initial loop tests and the separate short-circuit comparisons of the six BSSID bytes.
+#pragma push
+#pragma opt_rotateloops off
+#pragma opt_common_subs off
+#pragma opt_rebuildlogicals off
 void LocalWireless::UpdateParentList(bool found, bool entry) {
     if (found) {
         WMBssDesc *scan = gScanParam.scanBuf;
@@ -454,11 +459,10 @@ void LocalWireless::UpdateParentList(bool found, bool entry) {
         u32 remove = 3;
         for (u32 i = 0; i < 3; i++) {
             if (mFound & (1 << i)) {
-                bool same = scan->bssid[0] == gParents[i].bssid[0] && scan->bssid[1] == gParents[i].bssid[1];
-                same      = same && scan->bssid[2] == gParents[i].bssid[2];
-                same      = same && scan->bssid[3] == gParents[i].bssid[3];
-                same      = same && scan->bssid[4] == gParents[i].bssid[4];
-                same      = same && scan->bssid[5] == gParents[i].bssid[5];
+                s32 parent = i;
+                bool same  = scan->bssid[0] == gParents[parent].bssid[0] && scan->bssid[1] == gParents[parent].bssid[1] &&
+                            scan->bssid[2] == gParents[parent].bssid[2] && scan->bssid[3] == gParents[parent].bssid[3] &&
+                            scan->bssid[4] == gParents[parent].bssid[4] && scan->bssid[5] == gParents[parent].bssid[5];
                 if (same) {
                     if (!entry) {
                         remove = i;
@@ -489,6 +493,7 @@ void LocalWireless::UpdateParentList(bool found, bool entry) {
         mFound &= ~(u16) (1 << mParentIndex);
     }
 }
+#pragma pop
 
 void LocalWireless::UpdateChild(u16 aid, const u8 *mac, const u8 *ssid, bool connected) {
     if (connected) {
