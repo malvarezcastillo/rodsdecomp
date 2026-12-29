@@ -376,7 +376,11 @@ void func_ov062_021932a8(void);
 
 // step.c
 void func_ov062_021932d4(int step);
+void func_ov062_02193828(void);
 void func_ov062_02193868(int step);
+BOOL func_ov062_02193930(void);
+BOOL func_ov062_02193d50(void);
+void func_ov062_02193d7c(int step);
 
 // str.c
 int func_ov062_0219a6fc(const u8 *str, int max);

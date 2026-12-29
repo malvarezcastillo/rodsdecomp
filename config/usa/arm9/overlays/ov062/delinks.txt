@@ -261,6 +261,13 @@ libs/NitroDWC/libraries/util/src/sound.c:
     .data       start:0x021cc2e8 end:0x021cc300
     .bss        start:0x021d262c end:0x021d2630
 
+libs/NitroDWC/libraries/util/src/step.c:
+    complete
+    .text       start:0x021932d4 end:0x02193e10
+    .rodata     start:0x021c993c end:0x021c9970
+    .data       start:0x021cc300 end:0x021cc378
+    .bss        start:0x021d2630 end:0x021d2638
+
 libs/NitroDWC/libraries/util/src/window.c:
     complete
     .text       start:0x021944f4 end:0x0219505c
