@@ -110,6 +110,8 @@ The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer t
 
 The names from pokeheartgold include some errors. Four were corrected here, and others may remain among names that come only from that project. The file shows the source of each name.
 
+Six names in the digest library of NitroSDK were chosen for this project, because no source for them is known: `IndexTable` and `SineTable` in `hash1.c`, `test_messages`, `test_repeats` and `test_digests` in `hash2.c`, and `Hash2Constants` in `sha1s-arm4cw.c`. The function `TestHash2` in `hash2.c` is also a reconstruction. It only exists to keep data that Nintendo's version had, and the linker drops it.
+
 `operator new` takes a heap index and two more parameters that are always 0. Its declaration in `include/System/Memory.hpp` assumes that these are a file name and a line number.
 
 ## Symbols and prototypes
