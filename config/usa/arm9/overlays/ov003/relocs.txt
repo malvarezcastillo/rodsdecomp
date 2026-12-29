@@ -554,7 +554,7 @@ from:0x0214e2a0 kind:thumb_call to:0x0207b344 module:main
 from:0x0214e2b0 kind:load to:0x020ddb30 module:main
 from:0x0214e2cc kind:load to:0x020ddbbc module:main
 from:0x0214e2d4 kind:load to:0x020ddb08 module:main
-from:0x0214e2dc kind:load to:0x02150868 module:overlay(3)
+from:0x0214e2dc kind:load to:0x02150867 add:0x1 module:overlay(3)
 from:0x0214e2f0 kind:load to:0x0214d2dd module:overlay(3)
 from:0x0214e2fc kind:thumb_call_arm to:0x02008ad0 module:main
 from:0x0214e306 kind:thumb_call to:0x0214da90 module:overlay(3)
