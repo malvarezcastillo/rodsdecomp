@@ -287,9 +287,9 @@ void cMainRestart::DrawText() {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 144, 44, 0, 0);
         mMessage.SetMessage(leader->mAppearance.mJob + 7);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 144, 59, 0, 0);
-        s32 time    = mFrameCount / 3600;
-        s32 hours   = time / 60;
-        s32 minutes = time % 60;
+        s32 minutes = mFrameCount / 3600;
+        s32 hours   = minutes / 60;
+        minutes %= 60;
         if (hours > 999) {
             hours   = 999;
             minutes = 59;
