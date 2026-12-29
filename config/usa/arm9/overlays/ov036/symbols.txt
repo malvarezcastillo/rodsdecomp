@@ -45,7 +45,7 @@ _ZN9MultiMenu17cMultiLotinSingle8vfunc_58Ev kind:function(arm,size=0xe0) addr:0x
 _ZN9MultiMenu17cMultiLotinSingle10SetPaletteEh kind:function(arm,size=0x38) addr:0x02157168
 _ZN9MultiMenu17cMultiLotinSingle11ShowDetailsEv kind:function(arm,size=0x204) addr:0x021571a0
 _ZN9MultiMenu17cMultiLotinSingle16CompareEquipmentEv kind:function(arm,size=0x190) addr:0x021573a4
-@18968 kind:data(any) addr:0x02157534 local
+@19002 kind:data(any) addr:0x02157534 local
 _ZN9MultiMenu8sButtonsE kind:data(any) addr:0x02157558 local
 _ZTIN9MultiMenu17cMultiLotinSingleE kind:data(any) addr:0x021575a0
 _ZTSN9MultiMenu17cMultiLotinSingleE kind:data(any) addr:0x021575ac

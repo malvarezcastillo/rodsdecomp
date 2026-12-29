@@ -143,9 +143,8 @@ namespace MultiMenu {
         if (job < 17) {
             job += 17;
         }
-        // Fake match: direct access reuses the manager from GetCharacter across the appearance copy.
-        cCharacterManager *volatile &manager = data_020ddb08;
-        cCharacter *preview                  = manager->CreateCharacter(29, appearance, 0, true);
+        cCharacterManager &manager = *data_020ddb08;
+        cCharacter *preview        = manager.CreateCharacter(29, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
             data_020ddbbc->func_02076edc(70, (u16) (150 + sJobOffsets[job]), &position, 100);

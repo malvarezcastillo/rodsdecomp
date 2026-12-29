@@ -396,9 +396,8 @@ namespace MultiMenu {
                     MenuManager::GetInstance()->mFieldTextId = 8;
                     mBackground                              = 0;
                     if (cCharacter *character = data_020ddb08->GetCharacter(0)) {
-                        // Fake match: direct access keeps the manager from GetCharacter for the first AddExp.
-                        cCharacterManager *volatile &manager = data_020ddb08;
-                        manager->AddExp(character->GetId(), mBaseExp, false, true);
+                        cCharacterManager &manager = *data_020ddb08;
+                        manager.AddExp(character->GetId(), mBaseExp, false, true);
                         data_020ddb08->AddExp(character->GetId(), mJobExp, true, true);
                     }
                     cCharacterManager *characters = data_020ddb08;
