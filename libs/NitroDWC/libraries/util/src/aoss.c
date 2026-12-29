@@ -260,7 +260,7 @@ int func_ov062_02178ea4(UtilAossWork *work) {
     return invalid;
 }
 
-// The exchange computes both parts of the timeout again when the state changes.
+// Fake match: the original computes both parts of the timeout again when the state changes.
 #pragma push
 #pragma opt_loop_invariants off
 

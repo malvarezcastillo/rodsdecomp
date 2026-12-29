@@ -445,7 +445,8 @@ void LocalWireless::SelectChannel(u8 channel, u8 busyRatio) {
     }
 }
 
-// Keep the initial loop tests and the separate short-circuit comparisons of the six BSSID bytes.
+// Fake match: with these optimizations, the compiler drops the first loop test and combines the comparisons of the six BSSID
+// bytes.
 #pragma push
 #pragma opt_rotateloops off
 #pragma opt_common_subs off

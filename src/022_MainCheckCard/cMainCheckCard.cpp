@@ -75,7 +75,7 @@ public:
     void UpdateSelection();
 
     s32 GetCharacterId() const {
-        // Keep the ID load from this snapshot before the inventory lookup, as in the original.
+        // Fake match: the original reads the ID from this copy before the inventory lookup.
         u8 slot                                       = MenuManager::GetInstance()->GetCharacterSlot();
         const volatile CharacterAppearance appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
         return appearance.mUnk_00;

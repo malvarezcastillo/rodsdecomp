@@ -109,6 +109,7 @@ void cDisplayCellAnim::DrawCell(DisplayList *manager) {
 }
 
 static DisplayList *sDisplayList;
+// Fake match: the original has this null pointer in .data.
 #pragma explicit_zero_data on
 static cDisplayRenderObj *sObject = NULL;
 #pragma explicit_zero_data reset

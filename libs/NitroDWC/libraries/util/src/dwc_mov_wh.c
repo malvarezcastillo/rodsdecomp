@@ -584,7 +584,7 @@ static s16 func_ov062_021968a8(u16 mask) {
     return 0;
 }
 
-// Preserve the two conditional moves in the order used by the utility.
+// Fake match: the original has the two conditional moves in this order.
 #pragma push
 #pragma opt_rebuildconditionals off
 
@@ -643,7 +643,7 @@ static void func_ov062_02196a74(void *arg) {
     func_ov062_02195d30(DWCi_MOV_WH_SYSSTATE_IDLE);
 }
 
-// This check uses the SDK assertion idiom even in the final build. Keep its result after OS_Terminate.
+// Fake match: the original keeps the result of this SDK assertion idiom after OS_Terminate.
 #pragma push
 #pragma opt_dead_assignments off
 #pragma opt_propagation off

@@ -3,9 +3,11 @@
 - [Add a source file](#add-a-source-file)
 - [Match its functions](#match-its-functions)
 - [Mark it as complete](#mark-it-as-complete)
+- [Fake matches](#fake-matches)
 - [ARM and Thumb](#arm-and-thumb)
 - [Classes](#classes)
 - [Static initializers](#static-initializers)
+- [Registers and the stack](#registers-and-the-stack)
 - [Order of data](#order-of-data)
 - [Useful commands](#useful-commands)
 
@@ -21,7 +23,9 @@ src/Main/System/cOverlayManager.cpp:
 ```
 3. Run `ninja`. This creates the delinked object for that range and updates `objdiff.json`.
 
-Don't use a file name that differs only in case from one in the C library. The linker confuses `Alloc.o` with `alloc.o`, for example.
+Don't use a file name that differs only in case from one in `libs/`. The linker confuses `Alloc.o` with `alloc.o`, for example.
+
+The build converts string literals to Shift JIS. If the ROM has a text in UTF-8, write its characters as escapes.
 
 ## Match its functions
 
@@ -44,6 +48,16 @@ If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me
 When every function and all of the data match, add `complete` below the file's name in `delinks.txt` and run `ninja`. The build now links your code instead of the original, and checks the whole ROM.
 
 If only symbol names differ, `ninja apply` copies the names from your code to `symbols.txt`. It can't choose between a static variable and its section when both have the same address. In that case, rename the symbol by hand and add `local` at the end of its line.
+
+## Fake matches
+
+Some functions only match with code that the original programmers surely didn't write, such as an optimization pragma around a single function or `volatile` on an ordinary variable. The bytes are right, so their files count as complete, but the real source is still unknown. A comment that starts with `Fake match:` marks each of these places. This command lists them:
+
+```shell
+git grep -n 'Fake match:' -- src libs
+```
+
+Only add one when nothing natural works, and say in the comment what the original does. Finding the real source of one is a welcome contribution.
 
 ## ARM and Thumb
 
@@ -81,6 +95,17 @@ virtual inline u8 GetMaxLevel();
 
 The compiler generates the functions in `.init` to construct global objects and register their destructors. To get one, define a global variable whose class has a constructor. The game has two, both in the main module: `0x020ae23c` for the heaps, in `HeapManager.cpp`, and `0x020ae25c` for the inventory.
 
+## Registers and the stack
+
+The compiler chooses registers and stack slots from the form of the source. These rules come from small test files and from functions that match now:
+
+- Values that are in use at the same time get their registers in the order of their first assignments. The order of the declarations doesn't matter.
+- Local variables whose address is taken are on the stack in reverse order of their declarations.
+- When there are not enough registers, the order in which values are computed decides which stack slot each one gets. A name for a repeated expression, declared early, can swap two slots. `cCondition::Update` has an example.
+- `start += count` and a new variable `tailStart = start + count` lead to different registers in the whole function, from its first instruction on. `CFlag::SetRange` has an example.
+- `*dst++ = ch;` and `*dst = ch; ++dst;` give the same instructions with other registers. So do `x = (a ? b : c) - d;` and an `if` with two complete assignments. `cMessage.cpp` has examples of both.
+- The operands of a multiplication change places if a factor gets its own variable or the calculation moves into an inline function, as in `cApfBin::IntersectWalls`.
+
 ## Order of data
 
 The compiler sorts the static data of a file by size, so its order in the ROM is not the order in the source. This rule predicts it for the files checked so far:
@@ -88,6 +113,8 @@ The compiler sorts the static data of a file by size, so its order in the ROM is
 1. List the variables in the order of their declarations. The strings in an initializer come before the variable. The hidden constants that initialize local structures and arrays are also in the list, but strings used directly in a function are not.
 2. Reverse the list and sort it by size, smallest first, with the heap sort of the Metrowerks C library. Heap sort changes the order of elements with the same size.
 3. Variables that a function addresses together form one section, placed where its first variable is.
+
+In a file with classes, the type info takes part too. Put it in front of the reversed list: for each class in the order of declaration, including the base classes from headers, its type info, its name and its vtable. Compare the exact sizes, without padding, and sort `.data` and `.rodata` together. For `cNtrVrm.cpp`, this predicts the order of all 14 classes, including the copies that the linker drops.
 
 If variables of the same size are in the wrong order, change the order of their declarations. A missing variable, for example one that only an unused function needs, also changes the result. `hash2.c` in NitroSDK has such a case.
 

@@ -23,7 +23,7 @@ CFontManager *CFontManager::GetInstance() {
 }
 
 void CFontManager::Load() {
-    // The game reads the global pointer again when it builds each font path.
+    // Fake match: the original reads the global pointer again for each font path.
     GameData *volatile &game = data_020ddb30;
     for (s32 i = 0; i < 3; ++i) {
         if (game->mLanguage != 2 && i == 2) {

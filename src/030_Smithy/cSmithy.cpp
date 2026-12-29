@@ -105,7 +105,7 @@ namespace Smithy {
         void FreeFaces();
 
         static s32 UnitId(cCharacter *character) {
-        // Preserve the ID read from the copy before the next manager lookup.
+        // Fake match: the original reads the ID from the copy before the next manager lookup.
             const volatile CharacterAppearance appearance = character->GetAppearance();
             return appearance.mUnk_00;
         }

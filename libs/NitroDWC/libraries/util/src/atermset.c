@@ -925,7 +925,7 @@ static BOOL func_ov062_0217c700(const Scan *current, const Scan *previous, int *
     return success;
 }
 
-// The scan keeps separate counters for wireless descriptors and copied entries.
+// Fake match: the original keeps separate counters for wireless descriptors and copied entries.
 #pragma push
 #pragma opt_dead_assignments off
 
@@ -1117,7 +1117,7 @@ static u8 *func_ov062_0217cc80(u8 *payload, int *type, int *length) {
     return func_ov062_0217cc30(&pos, pos + SOC_NtoHs(*(u16 *)payload), type, length);
 }
 
-// Keep the packet start and the cursor for the final checksum separate.
+// Fake match: the original keeps the packet start and the cursor for the final checksum separate.
 #pragma push
 #pragma opt_propagation off
 
@@ -1167,7 +1167,7 @@ static int func_ov062_0217cdd8(u8 *payload, int type, const void *data, int leng
     return size;
 }
 
-// Read the packet size before advancing to the first field.
+// Fake match: the original reads the packet size before it advances to the first field.
 #pragma push
 #pragma opt_dead_assignments off
 
@@ -1446,6 +1446,7 @@ static int func_ov062_0217d350(void) {
     return result;
 }
 
+// Fake match: the original keeps an assignment without effect, which gives steps 4 and 6 the same exit.
 #pragma push
 #pragma opt_dead_assignments off
 
@@ -1628,7 +1629,7 @@ static void func_ov062_0217d8bc(void *arg) {
     func_ov062_0217f4d8();
 }
 
-// The wrap and unwrap loops both compute the 64-bit block counter by multiplication.
+// Fake match: the original computes the 64-bit block counter by multiplication in both loops.
 #pragma push
 #pragma opt_strength_reduction off
 

@@ -307,7 +307,7 @@ done:
     return result;
 }
 
-// The retail function keeps the key-slot calculation and the empty SSID loop.
+// Fake match: the original keeps the key-slot calculation and the empty SSID loop.
 #pragma push
 #pragma optimization_level 2
 #pragma opt_propagation off

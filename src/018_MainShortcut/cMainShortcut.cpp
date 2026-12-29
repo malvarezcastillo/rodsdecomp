@@ -388,7 +388,7 @@ void cMainShortcut::DrawNotice() {
     }
 }
 
-// Level 3 keeps the byte conversion before the second button state lookup.
+// Fake match: only level 3 keeps the byte conversion before the second button state lookup.
 #pragma push
 #pragma optimization_level 3
 void cMainShortcut::DrawButtons() {
