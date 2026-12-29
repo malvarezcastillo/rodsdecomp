@@ -2,7 +2,8 @@
 #include "Graphics/Oam.hpp"
 
 static const u8 sHeights[] = {8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64};
-static const u8 sWidths[]  = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
+// The width table has eight trailing zero bytes before the next referenced object. They may be padding.
+static const u8 sWidths[20] = {8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32};
 
 MenuOam::MenuOam() {
     this->Clear();
@@ -104,15 +105,15 @@ static inline bool OnScreen(int x, int y, int size, u32 affine) {
 }
 
 int MenuOam::AddObjects(const Params *params, const u16 *src, int count, int stride) {
-    s16 xBase;
-    s16 yBase;
-    if ((yBase = params->y) < -64 || yBase > 256 || (xBase = params->x) < -256 || xBase > 512) {
+    if (params->y < -64 || params->y > 256 || params->x < -256 || params->x > 512) {
         return 128 - mCount;
     }
     u16 tile       = (params->tile & GX_OAM_ATTR2_NAME_MASK) | ((params->palette << 12) & 0xf000);
     u32 flags      = params->flags;
     u32 effect     = flags & (GX_OAM_ATTR01_RSENABLE_MASK | FlipMask);
     bool transform = effect == (GX_OAM_EFFECT_AFFINE | FlipMask) || effect == (GX_OAM_EFFECT_AFFINE_DOUBLE | FlipMask);
+    s16 xBase      = params->x;
+    s16 yBase      = params->y;
     GXOamAttr *out = mObjects + mCount;
     u16 available  = 128 - mCount;
     u16 remaining  = available < count ? available : count;

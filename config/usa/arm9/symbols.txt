@@ -5333,7 +5333,6 @@ sBitmapSizes kind:data(any) addr:0x020b3552 local
 sAffine256Sizes kind:data(any) addr:0x020b3562 local
 sHeights kind:data(any) addr:0x020b3574 local
 sWidths kind:data(any) addr:0x020b3580 local
-data_020b358c kind:data(any) addr:0x020b358c
 sEnemies kind:data(any) addr:0x020b3594 local
 sCameraUp kind:data(any) addr:0x020b39a4 local
 sLights kind:data(any) addr:0x020b39e0 local
