@@ -60,7 +60,6 @@ public:
     void func_0204e874(const cVecFx32 &value);
     cVecFx32 &GetCellOffset(s32 index);
     u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, u8 sound, u8 menu);
-    void func_0204e874(const cVecFx32 &value);
     u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
     void func_0204fab8();
     void func_0204fce4();
@@ -88,7 +87,7 @@ public:
     /* 1398 */ fx32 mTargetDistance;
     /* 139C */ s32 mUnk_139C;
     /* 13A0 */ u16 mUnk_13A0;
-    /* 13A2 */ u8 mUnk_13A2[10];
+    /* 13A2 */ u8 mUnk_13A2[0xA];
     /* 13AC */ s32 mUnk_13AC;
     /* 13B0 */ s32 mUnk_13B0;
     /* 13B4 */ s32 mUnk_13B4;
@@ -104,7 +103,7 @@ public:
     /* 13D2 */ s16 mUnk_13D2;
     /* 13D4 */ s32 mUnk_13D4;
     /* 13D8 */ u8 mUnk_13D8;
-    /* 13D9 */ u8 mUnk_13D9[15];
+    /* 13D9 */ u8 mUnk_13D9[0xF];
     /* 13E8 */ u8 mUnk_13E8;
     /* 13E9 */ s8 mUnk_13E9;
     /* 13EC */ s32 mUnk_13EC;
@@ -123,7 +122,6 @@ public:
     /* 1405 */ u8 mUnk_1405[3];
     /* 1408 */ s32 mUnk_1408;
     /* 140C */ u8 mUnk_140C[0xC];
-    /* 140C */ u8 mUnk_140C[0xc];
     /* 1418 */ cVecFx32 mUnk_1418;
     /* 1428 */ u8 mUnk_1428[0x10];
     /* 1438 */ s32 mUnk_1438;

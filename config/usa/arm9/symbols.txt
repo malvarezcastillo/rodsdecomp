@@ -3574,7 +3574,7 @@ _ZN12SoundManager9PlaySoundEii kind:function(thumb,size=0x72) addr:0x0207c200
 _ZN12SoundManager9StopSoundEii kind:function(thumb,size=0x2c) addr:0x0207c274
 _ZN12SoundManager14SetSoundVolumeEii kind:function(thumb,size=0x1c) addr:0x0207c2a0
 _ZN12SoundManager12ResetEffectsEv kind:function(thumb,size=0x22) addr:0x0207c2bc
-_ZN12SoundManager12ResetChannelEv kind:function(thumb,size=0x6) addr:0x0207c2e0
+_ZN12SoundManagerC1Ev kind:function(thumb,size=0x6) addr:0x0207c2e0
 _Z10GetBgmInfoiPiS_ kind:function(thumb,size=0x18) addr:0x0207c2e8 local
 _Z12GetSoundInfoiPiS_ kind:function(thumb,size=0x18) addr:0x0207c300 local
 _ZN11SoundPlayer7GetHeapEv kind:function(thumb,size=0xc) addr:0x0207c318
@@ -6135,16 +6135,7 @@ NNS_GfdDefaultFuncAllocTexVram kind:data(any) addr:0x020c1390
 NNS_GfdDefaultFuncFreeTexVram kind:data(any) addr:0x020c1394
 NNS_GfdDefaultFuncAllocPlttVram kind:data(any) addr:0x020c1398
 NNS_GfdDefaultFuncFreePlttVram kind:data(any) addr:0x020c139c
-data_020c13a0 kind:data(any) addr:0x020c13a0
-data_020c13ac kind:data(any) addr:0x020c13ac
-data_020c13b8 kind:data(any) addr:0x020c13b8
-data_020c13c4 kind:data(any) addr:0x020c13c4
-data_020c13d0 kind:data(any) addr:0x020c13d0
-data_020c13dc kind:data(any) addr:0x020c13dc
-data_020c13e8 kind:data(any) addr:0x020c13e8
-data_020c13f4 kind:data(any) addr:0x020c13f4
-data_020c1400 kind:data(any) addr:0x020c1400
-data_020c140c kind:data(any) addr:0x020c140c
+gThinkFiles kind:data(any) addr:0x020c13a0
 _ZTI12cListElement kind:data(any) addr:0x020c1418
 _ZTI14cTexPltVrmMngr kind:data(any) addr:0x020c1420
 _ZTI11cTexVrmMngr kind:data(any) addr:0x020c142c

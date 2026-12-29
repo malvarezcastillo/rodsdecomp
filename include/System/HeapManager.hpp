@@ -35,3 +35,7 @@ public:
 };
 
 extern HeapManager gHeapManager;
+
+// Heap 3 occupies the space reserved for it by overlay 63.
+void *GetOverlayHeap();
+u32 GetOverlayHeapSize();

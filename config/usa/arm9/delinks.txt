@@ -10,6 +10,10 @@ libs/NitroSDK/libraries/init/src/crt0.c:
     complete
     .text       start:0x02000800 end:0x02000bc4
 
+src/Main/System/NitroMain.cpp:
+    complete
+    .text       start:0x02000c6c end:0x02000e84
+
 libs/NitroSDK/libraries/fx/src/fx_mtx22.c:
     complete
     .text       start:0x02000e84 end:0x02000f60
@@ -996,6 +1000,10 @@ libs/NitroSystem/libraries/gfd/src/gfd_PlttVramMan.c:
     complete
     .text       start:0x02037030 end:0x02037040
     .data       start:0x020c1398 end:0x020c13a0
+
+src/Main/System/ThinkFiles.cpp:
+    complete
+    .data       start:0x020c13a0 end:0x020c1418
 
 libs/NitroSystem/libraries/gfd/src/gfd_VramTransferManager.c:
     complete

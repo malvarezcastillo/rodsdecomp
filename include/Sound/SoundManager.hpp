@@ -17,7 +17,7 @@ public:
     bool StopSound(s32 fade, s32 channel);
     bool SetSoundVolume(s32 volume, s32 channel);
     void ResetEffects();
-    void ResetChannel();
+    SoundManager();
 
 private:
     bool LoadBgmGroup(s32 group);

@@ -51,8 +51,6 @@ inline void CFlag::Clear(s32 bit) {
 #pragma thumb on
 
 extern u8 gMapCategories[];
-void *GetOverlayHeap();
-u32 GetOverlayHeapSize();
 
 static s16 sNameCount    = 26;
 static s16 sMessageCount = 12;

@@ -207,7 +207,7 @@ void SoundManager::ResetEffects() {
     NNS_SndHeapLoadState(SoundPlayer::GetHeap(), mEffectState);
 }
 
-void SoundManager::ResetChannel() {
+SoundManager::SoundManager() {
     mChannel = 0;
 }
 

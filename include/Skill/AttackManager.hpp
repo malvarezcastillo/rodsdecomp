@@ -95,7 +95,6 @@ public:
     void GetHitPosition(cVecFx32 &out, u16 direction, const Cylinder &target);
     void SetRadiusScale(fx32 factor);
     bool Intersects(const Cylinder &target);
-    bool IsActive();
     void Hit(const VecFx32 &position, s32 type);
 };
 
