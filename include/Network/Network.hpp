@@ -7,6 +7,7 @@
 struct CharacterAppearance;
 struct UnitStats;
 struct Equipment;
+class cVecFx32;
 
 class Network {
 public:
@@ -172,6 +173,8 @@ public:
         }
         return result;
     }
+    bool SendMove(u16 sender, cVecFx32 pos);
+    inline u16 ReadWord(u32 offset, u16 packet, u32 field);
 
     bool func_020a1658(u16 sender, const char *text, u16 a, u16 b);
     bool func_020a16b0(u32 offset, char *text);

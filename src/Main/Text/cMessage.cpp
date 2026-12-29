@@ -105,7 +105,7 @@ void cMessage::SetMessage(s32 index, s32 page) {
             AppendUtf8(dst, ch, cGuildManager::GetInstance()->mName, copy, length);
             ++length;
         } else if (ch == 0xfff8) {
-            cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnk_4D0);
+            cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnitNameId);
             if (!character) {
                 character = data_020ddb08->GetCharacter(0);
             }

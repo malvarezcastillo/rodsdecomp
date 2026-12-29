@@ -1445,6 +1445,12 @@ src/Main/Script/CAdvPrimitive.cpp:
     .text       start:0x0208665c end:0x02086684
     .data       start:0x020c7248 end:0x020c7270
 
+src/Main/Script/CAdvScript.cpp:
+    complete
+    .text       start:0x02086684 end:0x0208c330
+    .rodata     start:0x020b8f80 end:0x020b8fcc
+    .data       start:0x020c7270 end:0x020c78fc
+
 src/Main/Script/CFlag.cpp:
     .text       start:0x0208c330 end:0x0208c4b8
     .data       start:0x020c78fc end:0x020c7940
@@ -1594,6 +1600,14 @@ src/Main/Graphics/cDisplayObjectRTTI.cpp:
 src/Main/Scene/cBase3DSceneRTTI.cpp:
     complete
     .data       start:0x020c20dc end:0x020c20f8
+
+src/Main/Character/cCharacterRTTI.cpp:
+    complete
+    .data       start:0x020c2798 end:0x020c27d4
+
+src/Main/Character/cActionRTTI.cpp:
+    complete
+    .data       start:0x020c29a8 end:0x020c29c0
 
 libs/msl/src/MSL_C/critical_regions_NITRO.c:
     complete

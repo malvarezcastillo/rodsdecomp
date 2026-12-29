@@ -1,6 +1,6 @@
 #pragma once
 
-#include "types.h"
+#include "System/Nitro.hpp"
 
 extern "C" {
 #include <lua.h>
@@ -17,6 +17,25 @@ public:
     ~LuaScript();
     void Open();
     void Close();
+    bool LoadFile(const char *file);
+    void Call(s32 results, const char *function, const char *format, ...);
+    int Yield() {
+        return lua_yield(mState, 0);
+    }
+    struct Argument {
+        /* 00 */ lua_State *mState;
+        /* 04 */ s32 mIndex;
+        /* 08 */
+        Argument(lua_State *state, s32 index) :
+            mState(state),
+            mIndex(index) {}
+        fx32 GetFixed() const {
+            return FX32_CONST(lua_tonumber(mState, mIndex));
+        }
+    };
+    fx32 GetFixed(s32 index) {
+        return Argument(mState, index).GetFixed();
+    }
     bool RunFile(const char *path);
     void Register(const char *name, lua_CFunction fn) {
         lua_register(mState, name, fn);

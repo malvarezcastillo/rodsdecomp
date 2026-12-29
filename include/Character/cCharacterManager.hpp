@@ -45,7 +45,10 @@ public:
     }
 
     s32 func_02050a38(u8 target, u8 source, u16 arg, s32 arg4, s32 arg5);
+    s32 LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *appearance);
     void DeleteCharacter(u8 slot);
+    void AddExp(u8 slot, s32 amount, bool job, bool arg);
+    void JobChange(s32 slot, s32 job);
     void func_02055148(u16 slot);
     void func_020558bc(s32 arg);
     void func_02055cc8(u8 slot);
@@ -56,6 +59,10 @@ public:
     void func_0204ff1c();
     void func_020559a4(u8 slot);
     void DeleteAllCharacters();
+    void func_02054e58(u8 slot);
+    void func_02055070(u8 slot);
+    void func_02055400();
+    void func_0205540c(s32 arg);
 };
 
 extern cCharacterManager *data_020ddb08;

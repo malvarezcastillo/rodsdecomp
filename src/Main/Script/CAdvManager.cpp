@@ -67,7 +67,7 @@ void CAdvManager::Update() {
             for (s32 i = 0; i < 3; ++i) {
                 cCharacter *character = data_020ddb08->GetCharacter(i);
                 if (character) {
-                    character->mUnk_3A8 = 0;
+                    character->mEventMoveState = 0;
                 }
                 data_020ddb30->RestoreConditions(i);
             }

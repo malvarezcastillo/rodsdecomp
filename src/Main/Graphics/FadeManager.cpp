@@ -43,7 +43,7 @@ void FadeManager::FadeIn(bool main, bool sub, u16 duration) {
     }
 }
 
-void FadeManager::FadeOut(bool main, bool sub, bool white, u16 duration) {
+void FadeManager::FadeOut(bool main, bool sub, s32 white, u16 duration) {
     if (mFading) {
         return;
     }

@@ -114,7 +114,7 @@ public:
     void func_02095e58(u8 value);
     void func_02095e60(s16 trust);
     void SetTrust(s16 trust);
-    void SetTrustLevel(s16 level);
+    void SetTrustLevel(s32 level);
     void func_02095ee4(u16 value);
     void Refresh(s32 hp, s32 sp);
 };

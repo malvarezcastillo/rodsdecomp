@@ -26,7 +26,8 @@ struct GameData {
     /* 38 */ s8 mMapType;
     /* 39 */ u8 mMapNo;
     /* 3A */ s8 mUnk_3A;
-    /* 3B */ u8 mUnk_3B[5];
+    /* 3B */ u8 mUnk_3B;
+    /* 3C */ s32 mUnk_3C;
     /* 40 */ VecFx32 mPartyPositions[3];
     /* 64 */ char mScript[64];
     /* A4 */ char mEnemyAnnihilationScript[64];
@@ -53,13 +54,22 @@ struct GameData {
     /* 1A91 */ char mQuickMessages[12][36];
     /* 1C41 */ u8 mUnk_1C41[0x2F];
     /* 1C70 */ u8 mUnk_1C70;
-    /* 1C71 */ u8 mUnk_1C71[0x37];
+    /* 1C71 */ u8 mUnk_1C71[0x27];
+    /* 1C98 */ u8 mChangingDistance;
+    /* 1C99 */ u8 mUnk_1C99[0xB];
+    /* 1CA4 */ u16 mCameraDistance;
+    /* 1CA6 */ u8 mUnk_1CA6[2];
     /* 1CA8 */ cVecFx32 mCameraTarget;
-    /* 1CB8 */ u8 mUnk_1CB8[0x2C];
+    /* 1CB8 */ cVecFx32 mCameraPosition;
+    /* 1CC8 */ cVecFx32 mCameraShake;
+    /* 1CD8 */ s32 mUnk_1CD8;
+    /* 1CDC */ u8 mCameraUnit;
+    /* 1CE0 */ s32 mCameraMode;
     /* 1CE4 */ float mWork[8];
-    /* 1D04 */ u8 mUnk_1D04;
+    /* 1D04 */ u8 mContinueTown;
     /* 1D05 */ u8 mMessageButtons[4];
-    /* 1D09 ... */
+    /* 1D09 */ bool mLoadUnitExtra;
+    /* 1D0A ... */
 
     bool IsOptionEnabled(s32 mask) const {
         return (mOptions & mask) != 0;
@@ -92,9 +102,18 @@ struct GameData {
     void CopyPartyIds() {
         memcpy(mUnk_F3, mPartyIds, sizeof(mPartyIds));
     }
+    void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
     void func_02074c2c(u8 value);
     u8 func_02074c38();
+    u8 GetShopGoodwill(s8 town);
+    u8 GetShopGoodwill2(s8 town);
+    void SetShopGoodwill(u8 town, u8 level, s32 amount);
+    void SetShopGoodwill2(u8 town, u8 level, s32 amount);
 };
 
 extern GameData *data_020ddb30;
+
+inline GameData *GetGameData() {
+    return data_020ddb30;
+}

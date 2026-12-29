@@ -20,7 +20,7 @@ void func_ov008_02155820(cFieldMenuMode *window, s32 arg);
 
 CAdvMessage::CAdvMessage() {
     ClearTalkInfo();
-    mUnk_4D0 = 0;
+    mUnitNameId = 0;
 }
 
 CAdvMessage::~CAdvMessage() {}

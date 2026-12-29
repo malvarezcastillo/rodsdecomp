@@ -53,7 +53,9 @@ public:
 
     // Inline virtuals declared without bodies are emitted in earlier files.
     virtual ItemType GetType() = 0;
-    virtual inline const char *GetName();
+    virtual const char *GetName() {
+        return mName;
+    }
     virtual s32 GetPrice() {
         return mPrice;
     }

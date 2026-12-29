@@ -114,6 +114,13 @@ public:
     UnitStats GetStats() {
         return mStats;
     }
+    void GetAppearance(CharacterAppearance *appearance) {
+        const CharacterAppearance *src = &mAppearance;
+        *appearance                    = *src;
+    }
+    void SetAppearance(const CharacterAppearance &appearance) {
+        mAppearance = appearance;
+    }
     CharacterAppearance GetAppearance() {
         return mAppearance;
     }

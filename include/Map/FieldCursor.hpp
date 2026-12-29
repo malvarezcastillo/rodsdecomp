@@ -11,4 +11,6 @@ public:
 
     static FieldCursor *GetInstance();
     void Reset();
+    void SetUnit(u8 slot, s32 sequence, bool start);
+    void SetPosition(u8 x, u8 y, s32 sequence);
 };

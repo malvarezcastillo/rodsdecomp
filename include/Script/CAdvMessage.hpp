@@ -17,7 +17,7 @@ public:
     /* 4C4 */ s32 mSpeakerId;
     /* 4C8 */ fx32 mUnk_4C8;
     /* 4CC */ s32 mUnk_4CC;
-    /* 4D0 */ s32 mUnk_4D0;
+    /* 4D0 */ s32 mUnitNameId;
     /* 4D4 */
 
     CAdvMessage();

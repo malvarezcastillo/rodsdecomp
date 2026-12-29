@@ -15,7 +15,8 @@ public:
 
     /* 00 */ Slot mSlots[3][4];
     /* C0 */ u8 mCurrentPage;
-    /* C1 */ u8 mUnk_C1[0xB];
+    /* C1 */ u8 mCurrentSlot;
+    /* C2 */ u8 mUnk_C2[0xA];
     /* CC */
 
     static ShortcutManager *GetInstance();
@@ -27,4 +28,6 @@ public:
     }
     bool Find(u8 *page, u8 *slot, s32 type, s32 id);
     void Clear(u8 page, u8 slot);
+    void SetPage(u8 page);
+    void SetSlot(u8 slot);
 };

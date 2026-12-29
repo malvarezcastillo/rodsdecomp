@@ -590,7 +590,7 @@ void CharacterStats::SetTrust(s16 trust) {
     mSettings.mTrust = trust;
 }
 
-void CharacterStats::SetTrustLevel(s16 level) {
+void CharacterStats::SetTrustLevel(s32 level) {
     mSettings.mTrust = cChrParam::GetInstance()->mTrustThresholds[(u16) level];
 }
 

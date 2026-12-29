@@ -52,11 +52,13 @@ public:
     /* 0EBA */ bool mUnk_EBA;
     /* 0EBB */ bool mUnk_EBB;
     /* 0EBC */ bool mEquipped;
-    /* 0EBD */ u8 mUnk_EBD[0x11];
+    /* 0EBD */ u8 mUnk_EBD[0xF];
+    /* 0ECC */ u16 mQuestView;
     /* 0ECE */ u8 mUnk_ECE;
     /* 0ECF */ bool mUnk_ECF;
     /* 0ED0 */ u8 mEditMessage;
-    /* 0ED1 */ u8 mUnk_ED1[7];
+    /* 0ED1 */ u8 mUnk_ED1[3];
+    /* 0ED4 */ s32 mUnk_ED4;
     /* 0ED8 */ bool mUnk_ED8;
     /* 0ED9 */ u8 mUnk_ED9[4];
     /* 0EDD */ s8 mUnk_EDD;
@@ -64,7 +66,8 @@ public:
     /* 0EE0 */ ItemType mDetailItemType;
     /* 0EE4 */ u8 mDetailItemId;
     /* 0EE5 */ u8 mUnk_EE5;
-    /* 0EE6 */ u8 mUnk_EE6[4];
+    /* 0EE6 */ u8 mSmithyResult;
+    /* 0EE7 */ u8 mUnk_EE7[3];
     /* 0EEA */ bool mUnk_EEA;
     /* 0EEB */ u8 mUnk_EEB;
     /* 0EEC */ s32 mUnk_EEC;
@@ -145,6 +148,9 @@ public:
     void Update(fx32 step);
     void func_02061684(s32 arg);
     void func_02061738();
+    void func_0206170c(s32 arg);
+    void func_02061914(s32 menu, s32 arg);
+    void func_020617a0(bool arg);
     s32 GetMode();
     s32 GetPreviousMode();
     void func_02061d60();

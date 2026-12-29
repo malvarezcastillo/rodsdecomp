@@ -15,7 +15,7 @@ public:
     FadeManager();
     static FadeManager *GetInstance();
     void FadeIn(bool main, bool sub, u16 duration);
-    void FadeOut(bool main, bool sub, bool white, u16 duration);
+    void FadeOut(bool main, bool sub, s32 white, u16 duration);
     bool IsFaded() const;
     void Update();
     void ApplyTargets();

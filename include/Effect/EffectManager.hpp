@@ -40,9 +40,11 @@ public:
     cEffect *GetEffect(u16 id);
     u8 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg);
     u16 func_0205b994(u16 id, EffectParams *params, u8 slot, const cVecFx32 &offset, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
+    u16 CreateEffect(EffectParams *params, const VecFx32 &position, bool arg, s32 type, u16 id);
     u16 func_0205bae0(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag, u8 type, u16 id);
     u16 func_0205bb4c(EffectParams *params, u8 slot, const cVecFx32 &offset, bool flag);
     void RemoveEffect(u16 id);
+    void func_0205bcb8();
     void UpdateEffect(s32 id, fx32 step);
     void func_0205bd10(s32 arg);
     void func_0205bbdc();

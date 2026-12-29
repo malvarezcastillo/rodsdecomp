@@ -13,6 +13,8 @@ public:
     void SetMoney(s32 amount);
     s32 CheckItemAdd(ItemType type, s32 id, s32 quantity, s32 *available, s32 storage);
     s32 GetCardQuantity(s32 id);
+    void BreakEquipment(s32 unit, EquipSlot slot);
+    bool CanUnequipAll(s32 unit);
     void CopyEquipment(s32 src, s32 dst);
     void func_02094860(s32 unit, s32 arg);
     void func_020947bc(s32 unit);
