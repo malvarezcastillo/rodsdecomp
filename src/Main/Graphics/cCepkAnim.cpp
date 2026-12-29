@@ -2,7 +2,7 @@
 #include "System/Compression.hpp"
 #include "System/cFile.hpp"
 
-// The array delete expressions emit the three complete destructors in ARM mode.
+// Fake match: without the array deletions the three complete destructors are missing here in ARM mode.
 // This wrapper itself is discarded.
 void DeleteCellFiles(cCepkAnim::CharacterFile *characters, cCepkAnim::CellFile *cells, cCepkAnim::AnimationFile *animations) {
     delete[] characters;

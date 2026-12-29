@@ -742,5 +742,5 @@ void cCell3D::InitPackEntry() {
     }
 }
 
-// Referencing the buffer type restores the original RTTI order. The linker drops this reference.
+// Fake match: without the buffer type reference the RTTI records appear in a different order.
 extern const std::type_info *const gCellTypes[] = {&typeid(cBuffer)};
