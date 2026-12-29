@@ -6,7 +6,7 @@
 
 class CellSurface : public NNSG2dRenderSurface {
 public:
-    /* 40 */
+    /* 48 */
 
     CellSurface();
     void SetView(fx32 x, fx32 y, fx32 width, fx32 height);

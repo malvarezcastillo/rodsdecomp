@@ -40,12 +40,9 @@ public:
     /* 08 */ u32 mUnk_08;
     /* 0C */ cNsbmd mModel;
     /* 20 */ cNsbtx mTexture;
-    /* 48 */ u32 mUnk_48;
-    /* 4C */ u32 mUnk_4C;
-    /* 50 */ u32 mUnk_50;
     /* 54 */ u8 mUnk_54;
     /* 55 */ u8 mUnk_55;
-    /* 58 */ u32 mUnk_58;
+    /* 58 */ u32 mVramSize;
     /* 5C */
 
     cModelResource();
@@ -55,7 +52,7 @@ public:
         return false;
     }
     virtual void Unload();
-    void func_020459c0();
+    void UpdateVramSize();
 };
 
 class cModelResourceManager : public cResourceManager {
