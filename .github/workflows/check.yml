@@ -1,0 +1,25 @@
+# Compiles all source files. The comparison with the original game needs the ROM, so it only runs on your own computer.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r tools/requirements.txt
+      - run: .venv/bin/pre-commit run --all-files --show-diff-on-failure
+      - run: .venv/bin/python tools/configure.py usa
+      - run: ninja objects
+      - run: .venv/bin/python tools/check_sources.py --config-path config/usa/arm9/config.yaml --complete
