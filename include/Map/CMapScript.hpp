@@ -99,7 +99,7 @@ public:
     /* B0 */ s8 mIconCount;
     /* B1 */ u8 mUnk_B1[3];
     /* B4 */ Icon *mIcons;
-    /* B8 */ s32 mUnk_B8;
+    /* B8 */ s32 mMapPoint;
     /* BC */ u8 mAreaEffectCount;
     /* BD */ u8 mUnk_BD[3];
     /* C0 */ SurroundEffect *mEffects;
@@ -113,7 +113,7 @@ public:
     void LoadType(const char *file);
     void Load(const char *typeFile, const char *mapFile);
     void Free();
-    void func_02064988(cVecFx32 &position);
+    bool func_02064988(cVecFx32 &position);
     void func_02064a3c(const cVecFx32 &position);
     void func_02064c44(const cVecFx32 &position);
     void RemoveEffects();

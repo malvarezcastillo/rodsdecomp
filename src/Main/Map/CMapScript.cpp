@@ -47,7 +47,7 @@ CMapScript::CMapScript() {
     mIconCount           = 0;
     mMiniMap             = new(1, NULL, 0) MiniMap;
     memset(mMiniMap->mFileName, 0, sizeof(mMiniMap->mFileName));
-    mUnk_B8          = 31;
+    mMapPoint        = 31;
     mAreaEffects     = NULL;
     mAreaEffectCount = 0;
     mEffects         = NULL;
@@ -103,7 +103,7 @@ void CMapScript::LoadType(const char *file) {
         mIcons = NULL;
     }
     mIconCount = 0;
-    mUnk_B8    = 31;
+    mMapPoint  = 31;
     mIconCount = lua.GetIntField("%s%s", "MapTypeData", "IconNum");
     mIcons     = new(0, NULL, 0) Icon[mIconCount];
     for (s32 i = 0; i < mIconCount; ++i) {
@@ -113,7 +113,7 @@ void CMapScript::LoadType(const char *file) {
         icon->mX    = lua.GetIntField("%s%s%d%s", "MapTypeData", "Icon", index, "PosX");
         icon->mY    = lua.GetIntField("%s%s%d%s", "MapTypeData", "Icon", index, "PosY");
     }
-    mUnk_B8 = lua.GetIntField("%s%s", "MapTypeData", "mUnk_B8");
+    mMapPoint = lua.GetIntField("%s%s", "MapTypeData", "MapPoint");
     lua.Close();
 }
 

@@ -213,7 +213,7 @@ void cField::vfunc_50() {
         this->InitTextureHeaps(1, sTextureSizes, sTextureBlocks);
         this->InitPaletteHeaps(1, sPaletteSizes, sTextureBlocks + 1);
         this->SetTextureHeap(0);
-        GetGameData()->InitCamera(GetGameData()->mCameraDistance, false);
+        GetGameData()->InitCamera(GetGameData()->mCamera.mDistance, false);
         Renderer::GetInstance()->SetPolygonRange(2, 62);
         data_020ddbbc->InitTransfers();
     }
@@ -308,7 +308,7 @@ void cField::vfunc_54() {
         }
         this->ReloadMap();
         if (gMapCategories[(u8) GetGameData()->mMapType] == 4) {
-            int value = CMapScript::GetInstance()->mUnk_B8;
+            int value = CMapScript::GetInstance()->mMapPoint;
             u8 type   = GetGameData()->mMapType;
             switch (MenuManager::GetInstance()->mShopTown) {
                 case 0:
@@ -333,7 +333,7 @@ void cField::vfunc_54() {
             char file[64];
             sprintf(file, "/script/dat/maptype%02d.lbn", type);
             CMapScript::GetInstance()->LoadType(file);
-            CMapScript::GetInstance()->mUnk_B8 = value;
+            CMapScript::GetInstance()->mMapPoint = value;
         }
         if (MenuManager::GetInstance()->mUnk_EDA[0]) {
             MenuManager::GetInstance()->mUnk_EDA[0] = 0;
@@ -351,7 +351,7 @@ void cField::vfunc_54() {
         cCharacter *camera = GetGameData()->GetCameraCharacter();
         cVecFx32 target;
         target.Set(camera->GetPosition() + data_020ddbbc->mOffset.mValue);
-        GetGameData()->mCameraTarget.Set(target);
+        GetGameData()->mCamera.mTarget.Set(target);
         MenuManager::GetInstance()->LoadFieldMenus(true, true);
         MenuManager::GetInstance()->func_02060a70();
         GetGameData()->mUnk_18 = 1;
@@ -383,7 +383,7 @@ void cField::PositionCharacter(int index, int position) {
     pos.Set(position == -1 ? GetGameData()->mPartyPositions[index] : CMapScript::GetInstance()->mPositions[position]);
     character->SetPosition(pos);
     target.Set(character->GetPosition() + data_020ddbbc->mOffset.mValue);
-    GetGameData()->mCameraTarget.Set(target);
+    GetGameData()->mCamera.mTarget.Set(target);
 }
 
 static inline void PlayFieldBgm(GameData *game) {
@@ -632,7 +632,7 @@ void cField::WaitVBlank(int count) {
 void cField::UpdateField() {
     this->Update();
     cVecFx32 position;
-    u8 slot               = GetGameData()->mCameraUnit;
+    u8 slot               = GetGameData()->mCamera.mUnit;
     cCharacter *character = data_020ddb08->GetCharacter(slot);
     if (!character) {
         // Fake match: without the qualifier the fallback reuses the first manager pointer.
@@ -647,7 +647,7 @@ void cField::UpdateField() {
     cVecFx32 target;
     target.Set(position + data_020ddbbc->mOffset.mValue);
     CMapScript::GetInstance()->func_02064988(target);
-    GetGameData()->mCameraTarget.Set(target);
+    GetGameData()->mCamera.mTarget.Set(target);
     CMapScript::GetInstance()->func_02064a3c(target);
     CMapScript::GetInstance()->func_02064c44(target);
 }
@@ -655,15 +655,15 @@ void cField::UpdateField() {
 void cField::UpdateCamera() {
     Renderer *renderer = Renderer::GetInstance();
     cVecFx32 position;
-    switch (GetGameData()->mCameraMode) {
+    switch (GetGameData()->mCamera.mMode) {
         case 0:
-            position.Set(GetGameData()->mCameraTarget);
+            position.Set(GetGameData()->mCamera.mTarget);
             break;
         case 1:
-            position.Set(GetGameData()->mCameraPosition);
+            position.Set(GetGameData()->mCamera.mPosition);
             break;
     }
-    position.Add(GetGameData()->mCameraShake);
+    position.Add(GetGameData()->mCamera.mShake);
     renderer->LookAtScene(position);
 }
 
@@ -977,7 +977,7 @@ void cField::ChangeMap() {
         cCharacter *camera     = characters->GetCharacter(id);
         target.Set(camera->GetPosition() + offset);
         CMapScript::GetInstance()->func_02064988(target);
-        game->mCameraTarget.Set(target);
+        game->mCamera.mTarget.Set(target);
         this->UpdateCamera();
         if (strlen(game->mScript)) {
             CAdvManager::GetInstance()->mScript->Start(game->mScript);

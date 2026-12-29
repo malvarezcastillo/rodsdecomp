@@ -330,7 +330,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
     mMapNo                    = number;
     GetGameData()->mMapType   = mMapType;
     GetGameData()->mMapNo     = mMapNo;
-    s32 value                 = CMapScript::GetInstance()->mUnk_B8;
+    s32 value                 = CMapScript::GetInstance()->mMapPoint;
     GetGameData()->mUnk_3C    = value;
 }
 
