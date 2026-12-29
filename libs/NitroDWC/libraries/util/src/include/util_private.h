@@ -198,6 +198,11 @@ typedef struct UtilAccessPoint {
     u8 security;
 } UtilAccessPoint; // size: 0x2a
 
+typedef struct UtilTextBox {
+    u16 x, y;
+    u16 width, height;
+} UtilTextBox;
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -363,6 +368,23 @@ void func_ov062_0219a0cc(void);
 void func_ov062_0219a148(void);
 void func_ov062_0219a1bc(void);
 
+// keyboard.c
+void func_ov062_021805f0(void);
+void func_ov062_02180954(void);
+int func_ov062_02180988(void);
+void func_ov062_0218099c(BOOL enabled);
+void func_ov062_021809b0(BOOL enabled);
+BOOL func_ov062_021809c4(void);
+
+// keyboard10.c
+void func_ov062_0218229c(void);
+void func_ov062_021825d8(void);
+int func_ov062_0218260c(void);
+void func_ov062_02182620(BOOL enabled);
+void func_ov062_02182634(BOOL enabled);
+void func_ov062_02182648(BOOL enabled);
+BOOL func_ov062_0218265c(void);
+
 // libaoss.c
 void func_ov062_021837f0(void);
 void func_ov062_02183900(BOOL save);
@@ -473,6 +495,12 @@ void func_ov062_02187e18(void);
 
 // scenesetaplist.c
 void func_ov062_0218800c(void);
+
+// scenesetedit32.c
+void func_ov062_021895a8(void);
+
+// sceneseteditaddress.c
+void func_ov062_0218a0e8(void);
 
 // sceneseterror.c
 void func_ov062_0218adb0(void);

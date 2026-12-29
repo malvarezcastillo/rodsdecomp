@@ -352,6 +352,20 @@ libs/NitroDWC/libraries/util/src/scenesetaosscomplete.c:
     .data       start:0x021cbe68 end:0x021cbe7c
     .bss        start:0x021d25b4 end:0x021d25b8
 
+libs/NitroDWC/libraries/util/src/scenesetedit32.c:
+    complete
+    .text       start:0x021895a8 end:0x0218a0e8
+    .rodata     start:0x021c95a4 end:0x021c95d0
+    .data       start:0x021cbe94 end:0x021cbf04
+    .bss        start:0x021d25c0 end:0x021d25c4
+
+libs/NitroDWC/libraries/util/src/sceneseteditaddress.c:
+    complete
+    .text       start:0x0218a0e8 end:0x0218adb0
+    .rodata     start:0x021c95d0 end:0x021c961c
+    .data       start:0x021cbf04 end:0x021cbf7c
+    .bss        start:0x021d25c4 end:0x021d25c8
+
 libs/NitroDWC/libraries/util/src/sceneseterror.c:
     complete
     .text       start:0x0218adb0 end:0x0218b3ec
