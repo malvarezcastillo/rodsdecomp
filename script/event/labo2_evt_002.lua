@@ -1,0 +1,11 @@
+OffGameFlag(58)
+OnGameFlag(303)
+Fadeout(true, true, 0, 60)
+WaitFade()
+OffGameFlag(4004)
+OffGameFlag(4001)
+OffGameFlag(4000)
+OffGameFlag(4006)
+OffGameFlag(4007)
+ChangeScript("/script/event/evt_0814.lbn")
+return

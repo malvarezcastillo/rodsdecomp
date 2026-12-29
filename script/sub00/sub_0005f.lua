@@ -1,0 +1,11 @@
+OnGameFlag(4000)
+OnGameFlag(4001)
+local local1 = {}
+LoadMesData("s0005f.msg")
+local1.DAIKU = SearchUnitID(20, 28)
+SetMes(0)
+WaitTime(0.5)
+ClearTalkInfo()
+UnloadMesData()
+OffGameFlag(4000)
+OffGameFlag(4001)

@@ -1,0 +1,5 @@
+LoadMesData("s0032.msg")
+SetMes(2)
+WaitTime(0.5)
+OnGameFlag(1923)
+UnloadMesData()

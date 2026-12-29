@@ -1,0 +1,78 @@
+Fadeout(true, true, 0, 60)
+WaitFade()
+do
+  local local1 = {}
+  local local2, local3, local4
+  LoadMesData("s0014f.msg")
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(13)
+
+  local function local5(arg1, arg2) -- lines 1015-1029
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local1.CLIANT_UNITID = 13
+  local1.X, local1.Y, local1.Z = GetUnitPos(SearchUnitID(20, local1.CLIANT_UNITID))
+  local1.Z = local1.Z + -0.25
+  DispExtraCharacter(false)
+  local1.HODRIL = LoadUnit(20, local1.CLIANT_UNITID)
+  SetUnitPos(local1.HODRIL, local1.X, local1.Y, local1.Z)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  RegistTalkInfoL("ホドリル ", "Hodril　", "Hodril　", local1.HODRIL)
+  local2, local3, local4 = GetUnitPos(local1.HODRIL)
+  SetUnitPos(0, local2 + 0.3, local3, local4 + 0.2)
+  SetUnitDir(0, 3)
+  SetUnitDir(local1.HODRIL, 1)
+  DPRINT("before setting camera")
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(130)
+  EventCameraMode()
+  local2, local3, local4 = local5(0, local1.HODRIL)
+  SetCameraPos(local2, local3, local4 - 0.2)
+  WaitTime(0.5)
+  Fadein(true, false, 60)
+  WaitFade()
+  SetMes(0)
+  WaitTime(0.5)
+  WaitTime(0.3)
+  SetMes(1)
+  WaitTime(0.5)
+  WaitTime(0.3)
+  SetMes(2)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  SetMes(3)
+  WaitTime(0.5)
+  WaitTime(0.4)
+  SetMes(4)
+  WaitTime(0.5)
+  MoveUnit(0, 0.8, 0, 0.2, true)
+  WaitMoveUnit(0)
+  WaitTime(0.5)
+  StartEmotion(local1.HODRIL, 10)
+  WaitTime(1)
+  EndEmotion(local1.HODRIL)
+  SetMes(5)
+  WaitTime(0.5)
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(3)
+  UnloadUnit(local1.HODRIL)
+  ClearTalkInfo()
+  DispExtraCharacter(true)
+  OnGameFlag(559)
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  UnloadMesData()
+  Fadein(true, true, 60)
+  WaitFade()
+end

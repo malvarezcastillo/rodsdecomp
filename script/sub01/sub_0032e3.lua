@@ -1,0 +1,32 @@
+LoadMesData("s0032.msg")
+SetBranch(0)
+SetMes(18)
+WaitTime(0.5)
+if GetBranchResult() == 0 then
+  SetBranch(0)
+  SetMes(21)
+  WaitTime(0.5)
+  if GetBranchResult() == 0 then
+    SetMes(22)
+    WaitTime(0.5)
+    OffGameFlag(1928)
+    OffGameFlag(1927)
+    OffGameFlag(343)
+    OffGameFlag(342)
+    SetMainQuestID(70)
+  else
+    SetMes(24)
+    WaitTime(0.5)
+    OnGameFlag(1929)
+    SetMainQuestID(73)
+  end
+else
+  SetMes(19)
+  WaitTime(0.5)
+  OffGameFlag(1928)
+  OffGameFlag(1927)
+  OffGameFlag(343)
+  OffGameFlag(342)
+  SetMainQuestID(70)
+end
+UnloadMesData()

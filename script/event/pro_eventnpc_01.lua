@@ -1,0 +1,6 @@
+local local1 = LoadUnit(21, 6, 13, 6)
+SetUnitPos(local1, -0.55, 0.8806, -0.3)
+SetUnitDir(local1, 1)
+SetUnitScriptFile(local1, "/script/event/pro_eventnpc_02.lbn")
+Fadein(true, true, 60)
+WaitFade()

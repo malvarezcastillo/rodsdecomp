@@ -1,0 +1,100 @@
+local local1 = 0
+MapInfo = {}
+MapInfo.Camera = {}
+MapInfo.Area = {}
+MapInfo.Pos = {}
+MapInfo.FixNpcInfo = {}
+MapInfo.Camera.X0 = -14
+MapInfo.Camera.Z0 = 4
+MapInfo.Camera.X1 = 4
+MapInfo.Camera.Z1 = 10
+local1 = local1 + 1
+MapInfo.Area[local1] = {
+  Type = 1,
+  X0 = -14,
+  Y0 = -2,
+  Z0 = 3.9,
+  X1 = 4,
+  Y1 = 2,
+  Z1 = 3.6999999999999997,
+  Action = 0,
+  MapType = 3,
+  MapNo = 1,
+  PosNo = -1
+}
+local1 = local1 + 1
+MapInfo.Area[local1] = {
+  Type = 1,
+  X0 = -14.1,
+  Y0 = -2,
+  Z0 = 7,
+  X1 = -14.299999999999999,
+  Y1 = 2,
+  Z1 = 10,
+  Action = 0,
+  MapType = 3,
+  MapNo = 4,
+  PosNo = -1
+}
+local1 = local1 + 1
+MapInfo.Area[local1] = {
+  Type = 1,
+  X0 = -14,
+  Y0 = -2,
+  Z0 = 10.1,
+  X1 = 4,
+  Y1 = 2,
+  Z1 = 10.299999999999999,
+  Action = 0,
+  MapType = 3,
+  MapNo = 5,
+  PosNo = -1
+}
+local1 = local1 + 1
+MapInfo.Area[local1] = {
+  Type = 1,
+  X0 = 4.1,
+  Y0 = -2,
+  Z0 = 7,
+  X1 = 4.3,
+  Y1 = 2,
+  Z1 = 10,
+  Action = 0,
+  MapType = 3,
+  MapNo = 6,
+  PosNo = -1
+}
+MapInfo.AreaNum = local1
+local1 = 1
+MapInfo.Pos[local1] = {
+  X = 0,
+  Y = 1,
+  Z = 0
+}
+local1 = local1 + 1
+MapInfo.Pos[local1] = {
+  X = 3,
+  Y = 1,
+  Z = 3
+}
+local1 = local1 + 1
+MapInfo.Pos[local1] = {
+  X = 5,
+  Y = 1,
+  Z = 5
+}
+MapInfo.PosNum = local1
+local1 = 0
+local1 = local1 + 1
+MapInfo.FixNpcInfo[local1] = {
+  ID = 6,
+  Size = 2,
+  Attr = 2,
+  ScriptName = "/script/sub00/sub_0017a.lbn",
+  X = -7.787,
+  Y = 0.0078,
+  Z = 6.8112,
+  Rot = 1
+}
+MapInfo.FixNpcInfoNum = local1
+SetFieldBgmNo(3)

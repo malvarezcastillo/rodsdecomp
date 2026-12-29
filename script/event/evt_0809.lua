@@ -1,0 +1,98 @@
+do
+  local local1 = {}
+  local1.x, local1.y, local1.z = 0
+
+  local function local2(arg1, arg2) -- lines 995-997
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
+    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  end
+
+  local function local3(arg3, arg4, arg5) -- lines 999-1005
+    local1.a, local1.b, local1.c = GetUnitPos(arg3)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+  end
+
+  local function local4(arg6) -- lines 1008-1011
+    EventCameraMode()
+    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    SetCameraPos(local1.a, local1.b, local1.c + -0.25)
+  end
+
+  ChangeMap(24, 1, 0)
+  ChangeCameraDist(120)
+  WaitTime(0.1)
+  LoadMesData("d0804.msg")
+  HideParty(1, true)
+  HideParty(2, true)
+  local1.HIROINE = LoadUnit(20, 66)
+  local1.NPC_BUKA1 = LoadUnit(20, 48)
+  local1.NPC_BUKA2 = LoadUnit(20, 48)
+  local1.ARUMA = LoadUnit(21, 9, 9, 3)
+  SetUnitPos(0, -0.46, 0.5081, -10)
+  SetUnitPos(local1.HIROINE, 0.9, 0.5081, -10.7)
+  SetUnitPos(local1.ARUMA, 0.77, 0.5081, -10.4)
+  SetUnitPos(local1.NPC_BUKA1, 1.2, 0.5081, -10.3)
+  SetUnitPos(local1.NPC_BUKA2, 1, 0.5081, -10.1)
+  SetUnitDir(0, 3)
+  SetUnitDir(local1.HIROINE, 0)
+  SetUnitDir(local1.ARUMA, 1)
+  SetUnitDir(local1.NPC_BUKA1, 3)
+  SetUnitDir(local1.NPC_BUKA2, 3)
+  RegistTalkInfoL("<HEROINE>", "<HEROINE>", "<HEROINE>", local1.HIROINE)
+  local local5, local6, local7 = GetUnitPos(local1.ARUMA)
+  local1.EFF2 = CreateEffect(local5 - 0.3, local6, local7 + 0.2, 2, 2, false, 1)
+  local1.EFF3 = CreateEffect(local5 - 0.4, local6, local7, 2, 2, false, 1)
+  local1.EFF4 = CreateEffect(local5 - 0.5, local6, local7 - 0.2, 2, 2, false, 1)
+  local1.EFF5 = CreateEffect(local5 - 0.6, local6, local7 - 0.4, 2, 2, false, 1)
+  EventCameraMode()
+  SetCameraPos(0.77, 0.5081, -10.4)
+  local3(local1.HIROINE, local1.ARUMA, 10)
+  WaitMoveCamera()
+  Fadein(true, false, 60)
+  WaitFade()
+  MoveUnit(local1.NPC_BUKA1, -0.2, 0, -0.2, true)
+  WaitMoveUnit(local1.NPC_BUKA1)
+  WaitTime(0.5)
+  MoveUnit(local1.NPC_BUKA1, 0.2, 0, 0.2, true)
+  WaitMoveUnit(local1.NPC_BUKA1)
+  MoveUnit(local1.HIROINE, 0.2, 0, 0.2, true)
+  WaitMoveUnit(local1.HIROINE)
+  WaitTime(0.5)
+  MoveUnit(local1.HIROINE, -0.15, 0, 0.05, true)
+  WaitMoveUnit(local1.HIROINE)
+  WaitTime(0.5)
+  SetMes(43)
+  MoveUnit(local1.NPC_BUKA1, -0.1, 0, -0.1, true)
+  WaitMoveUnit(local1.NPC_BUKA1)
+  WaitTime(0.5)
+  MoveUnit(local1.NPC_BUKA1, 2, 0, 0.7, true)
+  WaitTime(0.2)
+  MoveUnit(local1.HIROINE, 2, 0, 0.9, true)
+  WaitTime(0.5)
+  local2(local1.HIROINE, 30)
+  WaitMoveCamera()
+  WaitTime(1)
+  PlaySe(42)
+  Fadeout(true, false, 1, 60)
+  StopBgm(60)
+  WaitFade()
+  UnloadUnit(local1.HIROINE)
+  UnloadUnit(local1.ARUMA)
+  UnloadUnit(local1.NPC_BUKA1)
+  UnloadUnit(local1.NPC_BUKA2)
+  DeleteEffect(local1.EFF2)
+  DeleteEffect(local1.EFF3)
+  DeleteEffect(local1.EFF4)
+  DeleteEffect(local1.EFF5)
+  Set2DEffect(false)
+  UnloadMesData()
+  HideParty(1, false)
+  HideParty(2, false)
+  OffGameFlag(4000)
+  ChangeScript("/script/event/evt_0810.lbn")
+  return
+end

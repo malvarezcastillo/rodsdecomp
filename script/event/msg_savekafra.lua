@@ -1,0 +1,23 @@
+LoadMesData("msg_savekafra.msg")
+OnGameFlag(4000)
+SetBranch(0)
+SetMes(0)
+if GetBranchResult() == 0 then
+  WaitTime(0.5)
+  OffGameFlag(4000)
+  GuildMenu(1)
+  OnGameFlag(4000)
+  Fadein(true, true, 30)
+  WaitFade()
+  WaitTime(0.5)
+  UnloadMesData()
+  WaitTime(0.5)
+  LoadMesData("msg_savekafra.msg")
+  SetMes(1)
+  WaitTime(0.5)
+else
+  SetMes(1)
+  WaitTime(0.5)
+end
+UnloadMesData()
+OffGameFlag(4000)

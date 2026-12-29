@@ -1,0 +1,33 @@
+local local1 = 0
+ShopTable = {}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 3, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 4, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 6, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 8, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 10, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 11, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 12, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 16, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 17, ItemID = 30}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 18, ItemID = 16}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 18, ItemID = 48}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 19, ItemID = 4}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 20, ItemID = 6}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 21, ItemID = 38}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 15, ItemID = 19}
+ShopTable.Num = local1

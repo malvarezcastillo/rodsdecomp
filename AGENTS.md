@@ -8,4 +8,4 @@ Matching decompilation of Ragnarok DS (USA), built with ds-decomp (`dsd`), mwcca
 - Names need evidence. RTTI, matched library code and script binding names are facts, and docs/provenance.md records how they were obtained. Keep `func_<address>` for anything else until its purpose is clear, and mark guesses as guesses in the docs.
 - `config/usa/` is hand-edited after the initial analysis. Do not run `dsd init` over it.
 - Use the Python virtual environment in `.venv`.
-- The repository is public. Do not commit personal details, local paths or anything extracted from the ROM.
+- The repository is public. Do not commit personal details, local paths or files extracted from the ROM. Decompiled source, including the Lua scripts in `script/`, belongs in it.

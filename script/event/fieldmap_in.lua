@@ -1,0 +1,8 @@
+OnGameFlag(4000)
+Fadein(true, true, 30)
+WaitTime(0.5)
+Set2DEffect(true, 1)
+WaitTime(1.5)
+Set2DEffect(true, 4)
+WaitTime(0.5)
+OffGameFlag(4000)

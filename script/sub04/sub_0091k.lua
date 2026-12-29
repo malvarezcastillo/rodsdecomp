@@ -1,0 +1,73 @@
+Fadeout(true, true, 0, 60)
+WaitFade()
+do
+  local local1 = {}
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(13)
+  LoadMesData("s0091k.msg")
+
+  local function local2(arg1, arg2) -- lines 1012-1019
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local1.UNITID = 78
+  local1.X, local1.Y, local1.Z = GetUnitPos(SearchUnitID(20, local1.UNITID))
+  local1.Z = local1.Z + -0.25 + 0.2
+  DispExtraCharacter(false)
+  local1.SHAM = LoadUnit(20, local1.UNITID)
+  SetUnitPos(local1.SHAM, local1.X, local1.Y, local1.Z)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  RegistTalkInfoL("不思議な女性", "Mysterious Woman　", "Mysterious Woman　", local1.SHAM)
+  x, y, z = GetUnitPos(local1.SHAM)
+  SetUnitPos(0, x + 0.3, y, z + 0.3)
+  SetUnitDir(0, 3)
+  SetUnitDir(local1.SHAM, 1)
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(130)
+  EventCameraMode()
+  x, y, z = local2(0, local1.SHAM)
+  SetCameraPos(x, y, z - 0.25)
+  WaitTime(0.5)
+  Fadein(true, false, 60)
+  WaitFade()
+  SetMes(0)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  StartAutoEmotion(0, 10, 1.5)
+  WaitTime(2)
+  SetMes(2)
+  WaitTime(1)
+  SetMes(3)
+  WaitTime(1)
+  SetMes(4)
+  WaitTime(0.5)
+  SetMes(5)
+  WaitTime(1)
+  SetMes(6)
+  WaitTime(0.5)
+  SetMes(7)
+  WaitTime(0.5)
+  SetMes(8)
+  WaitTime(0.5)
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  UnloadUnit(local1.SHAM)
+  DispExtraCharacter(true)
+  OnGameFlag(1840)
+  ClearTalkInfo()
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  UnloadMesData()
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(9)
+  Fadein(true, true, 60)
+  WaitFade()
+end

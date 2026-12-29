@@ -1,0 +1,8 @@
+Fadein(true, true, 60)
+WaitFade()
+LoadMesData("msg_bar_master.msg")
+SetMes(3)
+WaitTime(0.5)
+SetQuestID(-1)
+SetQuestTown(-1)
+UnloadMesData()

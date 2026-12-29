@@ -1,0 +1,6 @@
+Fadein(true, true, 60)
+WaitFade()
+LoadMesData("msg_bar_master.msg")
+SetMes(20)
+WaitTime(0.5)
+UnloadMesData()

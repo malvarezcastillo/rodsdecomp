@@ -1,0 +1,67 @@
+do
+  local local1 = {}
+  local local2, local3, local4
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(13)
+  LoadMesData("s0028c.msg")
+
+  local function local5(arg1, arg2) -- lines 1013-1027
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local1.CLIANT_UNITID = 8
+  local1.X, local1.Y, local1.Z = GetUnitPos(SearchUnitID(20, local1.CLIANT_UNITID))
+  local1.Z = local1.Z + -0.25 + 0.4
+  DispExtraCharacter(false)
+  local1.ALEN = LoadUnit(20, local1.CLIANT_UNITID)
+  SetUnitPos(local1.ALEN, local1.X, local1.Y, local1.Z)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  RegistTalkInfoL("アレン ", "Allen　", "Allen　", local1.ALEN)
+  local2, local3, local4 = GetUnitPos(local1.ALEN)
+  SetUnitPos(0, local2 - 0.2, local3, local4 + 0.2)
+  SetUnitDir(0, 2)
+  SetUnitDir(local1.ALEN, 0)
+  DPRINT("before setting camera")
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(110)
+  EventCameraMode()
+  local2, local3, local4 = local5(0, local1.ALEN)
+  SetCameraPos(local2, local3, local4 - 0.2)
+  WaitTime(0.5)
+  Fadein(true, false, 60)
+  WaitFade()
+  WaitTime(1)
+  SetMes(0)
+  WaitTime(0.5)
+  SetMes(1)
+  WaitTime(0.5)
+  AddMoney(2000)
+  PlaySe(32, 127)
+  SetMes(2)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  AddClearQuestCnt()
+  AddGuildFame(50)
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  UnloadUnit(local1.ALEN)
+  ClearTalkInfo()
+  DispExtraCharacter(true)
+  StopBgm(120)
+  WaitFrame(60)
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  UnloadMesData()
+  OnGameFlag(582)
+  UpdateOrderAble(4)
+  ChangeMapDefaultPos(86, 0, 0)
+  ChangeScript("/script/quest/bar_06.lbn")
+  return
+end

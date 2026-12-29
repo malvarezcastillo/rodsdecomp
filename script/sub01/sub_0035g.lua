@@ -1,0 +1,168 @@
+Fadeout(true, true, 0, 60)
+WaitFade()
+DeleteAllEnemy()
+ClearTalkInfo()
+do
+  local local1 = {}
+  local local2, local3, local4
+  LoadMesData("s0035g.msg")
+
+  local function local5(arg1, arg2) -- lines 1010-1017
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local function local6() -- lines 1023-1085
+    Pass()
+    local1.PT1 = GetChrType(1)
+    local1.PT2 = GetChrType(2)
+    local1.x, local1.y, local1.z = GetUnitPos(0)
+    local1.dir = GetUnitDir(0)
+    if local1.dir == 6 then
+      local1.dir = 1
+    end
+    if local1.dir == 4 then
+      local1.dir = 2
+    end
+    if local1.dir == 7 then
+      local1.dir = 0
+    end
+    if local1.dir == 5 then
+      local1.dir = 0
+    end
+    if local1.PT1 ~= -1 then
+      local1.P1t = {
+        0.2,
+        -0.3,
+        -0.2,
+        -0.3,
+        -0.2,
+        0.3,
+        0.2,
+        0.3
+      }
+      SetUnitPos(1, local1.x + local1.P1t[local1.dir * 2 + 1], local1.y, local1.z + local1.P1t[local1.dir * 2 + 2])
+      SetUnitDir(1, local1.dir)
+    end
+    if local1.PT2 ~= -1 then
+      local1.P2t = {
+        0.4,
+        -0.15,
+        -0.4,
+        -0.15,
+        -0.4,
+        0.15,
+        0.4,
+        0.15
+      }
+      SetUnitPos(2, local1.x + local1.P2t[local1.dir * 2 + 1], local1.y, local1.z + local1.P2t[local1.dir * 2 + 2])
+      SetUnitDir(2, local1.dir)
+    end
+  end
+
+  local1.X, local1.Y, local1.Z = GetUnitPos(SearchUnitID(20, 38))
+  local1.Z = local1.Z + -0.25 - 0.2
+  DispExtraCharacter(false)
+  local1.HELPMAN = LoadUnit(20, 38)
+  SetUnitPos(local1.HELPMAN, local1.X, local1.Y, local1.Z)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  RegistTalkInfoL("鉱山員", "Miner　", "Miner　", local1.HELPMAN)
+  local2, local3, local4 = GetUnitPos(local1.HELPMAN)
+  SetUnitPos(0, local2 - 0.4, local3, local4)
+  SetUnitDir(0, 1)
+  SetUnitDir(local1.HELPMAN, 0)
+  HideParty(1, true)
+  HideParty(2, true)
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(130)
+  EventCameraMode()
+  local2, local3, local4 = local5(0, local1.HELPMAN)
+  SetCameraPos(local2, local3, local4 - 0.2)
+  WaitTime(0.5)
+  OffGameFlag(4001)
+  Fadein(true, false, 60)
+  WaitFade()
+  SetMes(0)
+  WaitTime(0.5)
+  local1.X, local1.Y, local1.Z = GetUnitPos(local1.HELPMAN)
+  local1.BURU_N = 0
+  while 2 > local1.BURU_N do
+    local1.cnt = 0
+    while local1.cnt < 5 do
+      local1.X = local1.X - 0.001
+      SetUnitPos(local1.HELPMAN, local1.X, local1.Y, local1.Z)
+      WaitTime(0.005)
+      local1.cnt = local1.cnt + 1
+      DPRINT("left_count", local1.cnt)
+    end
+    WaitTime(0.02)
+    local1.cnt = 0
+    while local1.cnt < 5 do
+      local1.X = local1.X + 0.001
+      SetUnitPos(local1.HELPMAN, local1.X, local1.Y, local1.Z)
+      WaitTime(0.005)
+      local1.cnt = local1.cnt + 1
+      DPRINT("right_count", local1.cnt)
+    end
+    WaitTime(0.02)
+    local1.cnt = 0
+    while local1.cnt < 3 do
+      local1.X = local1.X - 0.001
+      SetUnitPos(local1.HELPMAN, local1.X, local1.Y, local1.Z)
+      WaitTime(0.003)
+      local1.cnt = local1.cnt + 1
+      DPRINT("left_count", local1.cnt)
+    end
+    WaitTime(0.02)
+    local1.cnt = 0
+    while local1.cnt < 3 do
+      local1.X = local1.X + 0.001
+      SetUnitPos(local1.HELPMAN, local1.X, local1.Y, local1.Z)
+      WaitTime(0.003)
+      local1.cnt = local1.cnt + 1
+      DPRINT("right_count", local1.cnt)
+    end
+    WaitTime(0.02)
+    local1.BURU_N = local1.BURU_N + 1
+  end
+  WaitTime(0.5)
+  StartEmotion(local1.HELPMAN, 15)
+  WaitTime(1.5)
+  EndEmotion(local1.HELPMAN)
+  WaitTime(0.7)
+  SetMes(1)
+  WaitTime(0.5)
+  SetMes(2)
+  WaitTime(0.5)
+  SetMes(3)
+  WaitTime(0.5)
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  OnGameFlag(743)
+  UnloadUnit(local1.HELPMAN)
+  UnloadUnit(SearchUnitID(20, 38))
+  if CheckGameFlag(743) == true and CheckGameFlag(744) == true and CheckGameFlag(745) == true then
+    Fadein(true, false, 60)
+    WaitFade()
+    RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+    SetMes(4)
+    WaitTime(0.5)
+    Fadeout(true, false, 0, 60)
+    WaitFade()
+  end
+  DispExtraCharacter(true)
+  ClearTalkInfo()
+  UnloadMesData()
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  HideParty(1, false)
+  HideParty(2, false)
+  local6()
+  Fadein(true, true, 60)
+  WaitFade()
+end

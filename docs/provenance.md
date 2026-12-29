@@ -112,7 +112,7 @@ The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer t
 
 ### Sources and licences
 
-The licence of this repository (CC0) only covers the project's own work. The libraries belong to their authors:
+The licence of this repository (CC0) only covers the project's own work. The libraries and the scripts belong to their authors:
 
 | Library | Source | Licence |
 | --- | --- | --- |
@@ -121,6 +121,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 | GameSpy SDK | [nitrocaster/GameSpy](https://github.com/nitrocaster/GameSpy), taken back to the version of the game | [libs/gamespy/license.txt](../libs/gamespy/license.txt). The MD5 code has a notice of RSA Data Security. |
 | Lua | [lua.org](https://www.lua.org/) | MIT, see [libs/lua/COPYRIGHT](../libs/lua/COPYRIGHT) |
 | dlmalloc | Doug Lea | Public domain |
+| Lua scripts of the game (`script`) | Decompiled from the ROM with `tools/decompile_scripts.py` | None given. They belong to the authors of the game. |
 | RC4 (`libcrypto`) | Follows `lib/crypto` in [pret/pokeplatinum](https://github.com/pret/pokeplatinum) | None given |
 
 `tools/ninja_syntax.py` comes from Ninja and has the Apache License 2.0.

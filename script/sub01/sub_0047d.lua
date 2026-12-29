@@ -1,0 +1,11 @@
+local local1 = {}
+LoadMesData("s0047d.msg")
+local1.CLIANT = SearchUnitID(20, 56)
+RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+RegistTalkInfoL("オッタル ", "Attar　", "Attar　", local1.CLIANT)
+SetMes(0)
+WaitTime(0.5)
+SetMes(1)
+WaitTime(0.5)
+OnGameFlag(951)
+UnloadMesData()

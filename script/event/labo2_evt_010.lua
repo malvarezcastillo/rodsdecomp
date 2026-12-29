@@ -1,0 +1,7 @@
+OffGameFlag(62)
+OnGameFlag(307)
+OffGameFlag(4004)
+OffGameFlag(4001)
+OffGameFlag(4000)
+OffGameFlag(4006)
+OffGameFlag(4007)

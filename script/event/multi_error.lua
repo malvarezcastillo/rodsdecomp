@@ -1,0 +1,6 @@
+WaitFade(true)
+Fadeout(true, true, 0, 4)
+MultiStart(6)
+EnterMultiDungeon()
+Fadein(true, true, 30)
+WaitFade()

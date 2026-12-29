@@ -218,6 +218,7 @@ build_path       = root_path / "build"
 src_path         = root_path / "src"
 libs_path        = root_path / "libs"
 arm7_path        = root_path / "arm7"
+script_path      = root_path / "script"
 extract_path     = root_path / "extract"
 tools_path       = root_path / "tools"
 mwcc_root        = args.compiler or tools_path / "mwccarm"
@@ -376,6 +377,18 @@ class Project:
     def arm7_bin(self) -> Path:
         return self.game_build / "build" / "arm7.bin"
 
+    def scripts_dir(self) -> Path:
+        return self.game_build / "script"
+
+    def scripts_stamp(self) -> Path:
+        return self.game_build / "script.ok"
+
+    def rom_files_dir(self) -> Path:
+        return self.game_build / "build" / "files"
+
+    def rom_files_stamp(self) -> Path:
+        return self.game_build / "build" / "files.ok"
+
     def arm9_disassembly_dir(self) -> Path:
         return self.game_build / "asm"
 
@@ -528,8 +541,20 @@ def main():
         n.newline()
 
         n.rule(
+            name="scripts",
+            command=f"{PYTHON} tools/build_scripts.py {script_path.name} $output_path -c $sha1_file --stamp $out",
+        )
+        n.newline()
+
+        n.rule(
+            name="rom_files",
+            command=f"{PYTHON} tools/rom_files.py $extracted_path $script_path $output_path --stamp $out",
+        )
+        n.newline()
+
+        n.rule(
             name="rom_config",
-            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom config --elf $in --config $config_path && {PYTHON} tools/rom_config_arm7.py $out $arm7_bin"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom config --elf $in --config $config_path && {PYTHON} tools/rom_config.py $out arm7_bin=$arm7_bin files_dir=$files_dir"
         )
         n.newline()
 
@@ -613,6 +638,7 @@ def main():
             add_mwcc_builds(n, project, mwcc_implicit)
             add_mwasm_builds(n, project)
             add_arm7_builds(n, project)
+            add_script_builds(n, project)
             add_mwld_and_rom_builds(n, project)
             add_check_builds(n, project)
             add_objdiff_builds(n, project)
@@ -759,9 +785,44 @@ def add_arm7_builds(n: ninja_syntax.Writer, project: Project):
     n.build(
         inputs=str(project.arm7_bin()),
         rule="sha1",
-        outputs="arm7",
+        outputs="check_arm7",
         variables={
             "sha1_file": str(project.game_config / "arm7" / "arm7.sha1"),
+        },
+    )
+    n.newline()
+
+
+def add_script_builds(n: ninja_syntax.Writer, project: Project):
+    sha1_file = str(project.game_config / "script.sha1")
+    n.build(
+        inputs=sorted(str(path) for path in script_path.rglob("*.lua")),
+        implicit=["tools/build_scripts.py", sha1_file],
+        rule="scripts",
+        outputs=str(project.scripts_stamp()),
+        variables={
+            "output_path": str(project.scripts_dir()),
+            "sha1_file": sha1_file,
+        },
+    )
+    n.newline()
+
+    n.build(
+        inputs=str(project.scripts_stamp()),
+        rule="phony",
+        outputs="check_scripts",
+    )
+    n.newline()
+
+    n.build(
+        inputs=str(project.scripts_stamp()),
+        implicit=["tools/rom_files.py", str(project.baserom_config())],
+        rule="rom_files",
+        outputs=str(project.rom_files_stamp()),
+        variables={
+            "extracted_path": str(project.game_extract / "files"),
+            "script_path": str(project.scripts_dir()),
+            "output_path": str(project.rom_files_dir()),
         },
     )
     n.newline()
@@ -797,11 +858,12 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     rom_config_file = str(project.build_rom_config())
     n.build(
         inputs=elf_file,
-        implicit=[DSD, "tools/rom_config_arm7.py"],
+        implicit=[DSD, "tools/rom_config.py"],
         rule="rom_config",
         outputs=rom_config_file,
         variables={
             "arm7_bin": project.arm7_bin().name,
+            "files_dir": project.rom_files_dir().name,
             "config_path": str(project.arm9_config_yaml()),
         }
     )
@@ -810,7 +872,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     rom_file = project.build_rom()
     n.build(
         inputs=rom_config_file,
-        implicit=[DSD, BLOWFISH_KEY, str(project.arm7_bin())],
+        implicit=[DSD, BLOWFISH_KEY, str(project.arm7_bin()), str(project.rom_files_stamp())],
         rule="rom_build",
         outputs=rom_file,
     )
@@ -1008,7 +1070,7 @@ def add_check_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     n.build(
-        inputs=["check_modules", "check_symbols", "check_sources", "arm7"],
+        inputs=["check_modules", "check_symbols", "check_sources", "check_arm7", "check_scripts"],
         rule="phony",
         outputs="check",
     )

@@ -1,0 +1,143 @@
+Fadeout(true, true, 0, 60)
+WaitTime(0.5)
+DeleteAllEnemy()
+WaitFade()
+do
+  local local1 = {}
+
+  local function local2() -- lines 1005-1061
+    Pass()
+    local1.PT1 = GetChrType(1)
+    local1.PT2 = GetChrType(2)
+    local1.x, local1.y, local1.z = GetUnitPos(0)
+    local1.dir = GetUnitDir(0)
+    if local1.dir == 6 then
+      local1.dir = 1
+    elseif local1.dir == 4 then
+      local1.dir = 2
+    elseif local1.dir == 7 then
+      local1.dir = 0
+    elseif local1.dir == 5 then
+      local1.dir = 0
+    end
+    if local1.PT1 ~= -1 then
+      local1.P1t = {
+        0.2,
+        -0.3,
+        -0.2,
+        -0.3,
+        -0.2,
+        0.3,
+        0.2,
+        0.3
+      }
+      SetUnitPos(1, local1.x + local1.P1t[local1.dir * 2 + 1], local1.y, local1.z + local1.P1t[local1.dir * 2 + 2])
+      SetUnitDir(1, local1.dir)
+    end
+    if local1.PT2 ~= -1 then
+      local1.P2t = {
+        0.4,
+        -0.15,
+        -0.4,
+        -0.15,
+        -0.4,
+        0.15,
+        0.4,
+        0.15
+      }
+      SetUnitPos(2, local1.x + local1.P2t[local1.dir * 2 + 1], local1.y, local1.z + local1.P2t[local1.dir * 2 + 2])
+      SetUnitDir(2, local1.dir)
+    end
+  end
+
+  local local3, local4, local5
+  LoadMesData("s0044g.msg")
+  HideParty(1, true)
+  HideParty(2, true)
+
+  local function local6(arg1, arg2) -- lines 1079-1093
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local function local7(arg3, arg4, arg5) -- lines 1097-1135
+    local1.BACK_X = arg4
+    local1.BACK_Z = arg5
+    local1.UNIT = arg3
+    local1.COUNT = 0
+    local1.ax, local1.ay, local1.az = GetUnitPos(local1.UNIT)
+    local1.cnt = 10
+    while local1.cnt > 0 do
+      local1.ax = local1.ax + local1.BACK_X
+      local1.az = local1.az + local1.BACK_Z
+      SetUnitPos(local1.UNIT, local1.ax, local1.ay, local1.az)
+      WaitFrame(1)
+      local1.cnt = local1.cnt - 1
+    end
+  end
+
+  local1.LICIRU = LoadUnit(4, 1)
+  local1.HEROINE = LoadUnit(20, 66)
+  local1.x, local1.y, local1.z = 6.85, 0.0078, -4.25
+  SetUnitPos(local1.LICIRU, local1.x, local1.y, local1.z)
+  SetUnitPos(0, local1.x + 1.3, local1.y, local1.z + 0.5)
+  SetUnitPos(local1.HEROINE, local1.x + 1.55, local1.y, local1.z + 0.7)
+  SetUnitDir(local1.LICIRU, 3)
+  SetUnitDir(0, 3)
+  SetUnitDir(local1.HEROINE, 3)
+  local1.WAIT_TENGO = 0.4
+  local1.WAIT_LONG = 1.5
+  local1.WAIT_NORMAL = 1
+  local1.WAIT_SHORT = 0.7
+  local1.DEMOCAMERA_Z = 0.3
+  local1.FLAME_CAMERA_TOPFAST = 20
+  local1.FLAME_CAMERA_FAST = 30
+  local1.FLAME_CAMERA_NORMAL = 45
+  local1.FLAME_CAMERA_LATE = 60
+  local1.EMOON_NORMAL = 96
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(130)
+  EventCameraMode()
+  SetCameraPos(local1.x, local1.y, local1.z + -0.25)
+  WaitTime(0.5)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  OnGameFlag(4001)
+  OnGameFlag(4000)
+  Fadein(true, false, 60)
+  WaitFade()
+  WaitTime(0.5)
+  SetEventMoveSpeedRate(local1.LICIRU, 0.5)
+  MoveUnit(local1.LICIRU, -1, 0, -0.3, true)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  local1.x, local1.y, local1.z = local6(0, local1.HEROINE)
+  MoveCamera(60, local1.x, local1.y, local1.z + -0.25)
+  WaitMoveCamera()
+  WaitTime(0.5)
+  WaitTime(0.5)
+  SetMes(0)
+  WaitTime(0.5)
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  OnGameFlag(828)
+  UnloadUnit(local1.LICIRU)
+  UnloadUnit(local1.HEROINE)
+  DispExtraCharacter(true)
+  ClearTalkInfo()
+  UnloadMesData()
+  HideParty(1, false)
+  HideParty(2, false)
+  OffGameFlag(4001)
+  OffGameFlag(4000)
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  local2()
+  Fadein(true, true, 60)
+  WaitFade()
+end

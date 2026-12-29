@@ -1,0 +1,55 @@
+local local1 = 0
+ShopTable = {}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 3, ItemID = 60}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 3, ItemID = 85}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 4, ItemID = 55}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 4, ItemID = 60}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 4, ItemID = 70}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 8, ItemID = 15}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 9, ItemID = 25}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 9, ItemID = 30}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 10, ItemID = 50}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 11, ItemID = 35}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 12, ItemID = 16}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 12, ItemID = 35}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 13, ItemID = 20}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 13, ItemID = 35}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 14, ItemID = 25}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 16, ItemID = 4}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 16, ItemID = 6}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 17, ItemID = 20}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 17, ItemID = 58}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 18, ItemID = 0}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 18, ItemID = 20}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 19, ItemID = 6}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 20, ItemID = 15}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 21, ItemID = 4}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 21, ItemID = 28}
+local1 = local1 + 1
+ShopTable[local1] = {ItemType = 15, ItemID = 13}
+ShopTable.Num = local1

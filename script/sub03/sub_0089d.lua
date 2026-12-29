@@ -1,0 +1,122 @@
+Fadeout(true, true, 0, 60)
+WaitFade()
+do
+  local local1 = 0
+  local local2 = 0
+  local local3 = {}
+  local local4, local5, local6
+
+  local function local7(arg1, arg2) -- lines 999-1001
+    local3.a1, local3.b1, local3.c1 = GetUnitPos(arg1)
+    MoveCamera(arg2, local3.a1, local3.b1, local3.c1 + -0.25)
+  end
+
+  local function local8(arg3, arg4, arg5) -- lines 1003-1009
+    local3.a, local3.b, local3.c = GetUnitPos(arg3)
+    local3.aa, local3.bb, local3.cc = GetUnitPos(arg4)
+    local3.ra = (local3.a + local3.aa) / 2
+    local3.rb = (local3.b + local3.bb) / 2
+    local3.rc = (local3.c + local3.cc) / 2
+    MoveCamera(arg5, local3.ra, local3.rb, local3.rc + -0.25)
+  end
+
+  local function local9(arg6, arg7) -- lines 1011-1026
+    local3.x1, local3.y1, local3.z1 = GetUnitPos(arg6)
+    local3.x2, local3.y2, local3.z2 = GetUnitPos(arg7)
+    if local3.z1 <= local3.z2 then
+      if local3.x1 <= local3.x2 then
+        SetUnitDir(arg6, 1)
+      else
+        SetUnitDir(arg6, 0)
+      end
+    elseif local3.x1 <= local3.x2 then
+      SetUnitDir(arg6, 2)
+    else
+      SetUnitDir(arg6, 3)
+    end
+  end
+
+  DispExtraCharacter(false)
+  local3.NINA = LoadUnit(21, 93)
+  local3.x, local3.y, local3.z = 0.17, 0.0078, 1.25
+  SetUnitPos(0, local3.x - 0.2, local3.y, local3.z + 0.2)
+  SetUnitPos(local3.NINA, local3.x, local3.y, local3.z)
+  local9(0, local3.NINA)
+  local9(local3.NINA, 0)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  RegistTalkInfoL("ニーナ ", "Nina　", "Nina　", local3.NINA)
+  local3.camera = GetCameraDist()
+  EventCameraMode()
+  ChangeCameraDist(130, 1)
+  local8(0, local3.NINA, 1)
+  LoadMesData("s0089d.msg")
+  Fadein(true, false, 60)
+  WaitFade()
+  SetBranch(0)
+  SetMes(0)
+  WaitTime(0.5)
+  if GetBranchResult() == 0 then
+    if 0 >= GetInviteLimitNum() then
+      SetMes(2)
+      WaitTime(0.5)
+      SetMes(3)
+      WaitTime(0.5)
+    else
+      SetMes(4)
+      WaitTime(0.5)
+      StartEmotion(local3.NINA, 22)
+      SetMes(5)
+      WaitTime(0.5)
+      EndEmotion(local3.NINA)
+      SetBgmVolume(0, 30)
+      WaitFrame(30)
+      PlaySe(45)
+      SetMesAsync(6)
+      WaitTime(3.6)
+      SetBgmVolume(127, 30)
+      WaitMes()
+      WaitTime(0.5)
+      SetMes(7)
+      WaitTime(0.5)
+      local1 = GuildPartyIn(25)
+      local2 = 1
+      OnGameFlag(1881)
+      AddGuildFame(50)
+      AddClearQuestCnt()
+    end
+  else
+    SetMes(1)
+    WaitTime(0.5)
+  end
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  if local2 == 1 then
+    local local10 = 0
+    local local11 = 0
+    local11 = GetChrType(2)
+    if local11 ~= -1 then
+      local10 = 1
+      PartyOut(2)
+    end
+    PartyIn(2, local1)
+    LevelUp(2, 19, 1)
+    LevelUp(2, 29, 0)
+    PartyOut(2)
+    if local10 == 1 then
+      PartyIn(2, local11)
+    end
+  end
+  UnloadUnit(local3.NINA)
+  UnloadMesData()
+  ClearTalkInfo()
+  DispExtraCharacter(true)
+  ChangeCameraDist(local3.camera, 1)
+  WaitCameraDist()
+  CharCameraMode(0)
+  if CheckGameFlag(1881) == true then
+    ChangeMap(86, 0, 0)
+    SetUnitPos(0, local3.x - 0.2, local3.y, local3.z + 0.2)
+  end
+  Fadein(true, true, 60)
+  WaitFade()
+end

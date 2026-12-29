@@ -1,0 +1,10 @@
+OnGameFlag(4001)
+OnGameFlag(4004)
+OnGameFlag(4000)
+OnGameFlag(4006)
+OnGameFlag(4007)
+OffGameFlag(4000)
+ChangeScript("/script/event/evt_0813.lbn")
+do return end
+Fadein(true, false, 60)
+WaitFade()

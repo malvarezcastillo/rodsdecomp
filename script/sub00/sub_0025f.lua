@@ -1,0 +1,5 @@
+LoadMesData("s0025f.msg")
+SetMes(0)
+OnGameFlag(467)
+OffGameFlag(4004)
+UnloadMesData()

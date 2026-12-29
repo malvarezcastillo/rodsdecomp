@@ -1,0 +1,15 @@
+local local1 = {}
+local1.x, local1.y, local1.z = 0
+OpenTacticsWindow(-1)
+LoadMesData("d0435.msg")
+local1.RUCIFY = SearchUnitID(2)
+RegistTalkInfoL("ルシフィ ", "Lucifi　", "Lucifi　", local1.RUCIFY)
+SetEventMoveSpeedRate(0, 0.7)
+SetMes(0)
+WaitTime(0.5)
+SetMes(1)
+WaitTime(0.5)
+local1.x, local1.y, local1.z = GetUnitPos(0)
+MoveUnit(0, 0, 0, -1.3, true)
+WaitMoveUnit(0)
+WaitTime(0.5)

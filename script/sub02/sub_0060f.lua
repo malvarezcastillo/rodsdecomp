@@ -1,0 +1,315 @@
+Fadeout(true, true, 0, 60)
+WaitFade()
+do
+  local local1 = {}
+  local local2, local3, local4
+
+  local function local5(arg1, arg2) -- lines 1001-1015
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local function local6() -- lines 1021-1083
+    Pass()
+    local1.PT1 = GetChrType(1)
+    local1.PT2 = GetChrType(2)
+    local1.x, local1.y, local1.z = GetUnitPos(0)
+    local1.dir = GetUnitDir(0)
+    if local1.dir == 6 then
+      local1.dir = 1
+    end
+    if local1.dir == 4 then
+      local1.dir = 2
+    end
+    if local1.dir == 7 then
+      local1.dir = 0
+    end
+    if local1.dir == 5 then
+      local1.dir = 0
+    end
+    if local1.PT1 ~= -1 then
+      local1.P1t = {
+        0.2,
+        -0.3,
+        -0.2,
+        -0.3,
+        -0.2,
+        0.3,
+        0.2,
+        0.3
+      }
+      SetUnitPos(1, local1.x + local1.P1t[local1.dir * 2 + 1], local1.y, local1.z + local1.P1t[local1.dir * 2 + 2])
+      SetUnitDir(1, local1.dir)
+    end
+    if local1.PT2 ~= -1 then
+      local1.P2t = {
+        0.4,
+        -0.15,
+        -0.4,
+        -0.15,
+        -0.4,
+        0.15,
+        0.4,
+        0.15
+      }
+      SetUnitPos(2, local1.x + local1.P2t[local1.dir * 2 + 1], local1.y, local1.z + local1.P2t[local1.dir * 2 + 2])
+      SetUnitDir(2, local1.dir)
+    end
+  end
+
+  HideParty(1, true)
+  HideParty(2, true)
+  LoadMesData("s0060f.msg")
+  local1.EMOON_GIDA = 96
+  local1.WAIT_TENGO = 0.4
+  local1.WAIT_LONG = 1.5
+  local1.WAIT_NORMAL = 1
+  local1.WAIT_SHORT = 0.7
+  local1.DEMOCAMERA_Z = 0.3
+  local1.FLAME_CAMERA_FAST = 30
+  local1.FLAME_CAMERA_NORMAL = 45
+  local1.FLAME_CAMERA_LATE = 60
+  local1.EMOON_BAT = 90
+  local1.EMOON_NORMAL = 96
+  OnGameFlag(4001)
+  OnGameFlag(4004)
+  OnGameFlag(4000)
+  OnGameFlag(4006)
+  OnGameFlag(4007)
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(110)
+  ChangeMap(25, 0, 0)
+  local1.LICIRU = LoadUnit(4, 19)
+  SetUnitPos(local1.LICIRU, -9.4187, 0.0078, -10.27)
+  SetUnitDir(local1.LICIRU, 0)
+  RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
+  local2, local3, local4 = GetUnitPos(local1.LICIRU)
+  EventCameraMode()
+  SetCameraPos(local2, local3, local4 + -0.25)
+  Fadein(true, false, 60)
+  WaitFade()
+  WaitTime(1)
+  SetMes(0)
+  WaitTime(0.5)
+  SetMes(1)
+  WaitTime(0.5)
+  local1.OBAKE = LoadUnit(19, 129)
+  SetUnitAlpha(local1.OBAKE, 0, 0)
+  SetUnitPos(local1.OBAKE, -9.2187, 0.0078, -10.5694)
+  WaitFrame(1)
+  SetUnitAlpha(local1.OBAKE, 1, 1)
+  SetMes(2)
+  WaitTime(0.5)
+  SetUnitDir(local1.LICIRU, 2)
+  WaitTime(0.5)
+  StartAutoEmotion(local1.LICIRU, 19, 1)
+  PlaySe(41)
+  SetMes(3)
+  WaitTime(0.5)
+  Fadeout(true, true, 0, 60)
+  WaitFade()
+  UnloadUnit(local1.LICIRU)
+  UnloadUnit(local1.OBAKE)
+  ClearTalkInfo()
+  ClearTalkInfo()
+  ChangeMap(25, 1, 0)
+  local1.RUCIFY = LoadUnit(2, 1)
+  SetUnitPos(local1.RUCIFY, -0.8896, 0.0078, -9.2417)
+  RegistTalkInfoL("ルシフィ ", "Lucifi　", "Lucifi　", local1.RUCIFY)
+  local2, local3, local4 = GetUnitPos(local1.RUCIFY)
+  MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  Fadein(true, false, 60)
+  WaitFade()
+  StartAutoEmotion(local1.RUCIFY, 0, 1)
+  PlaySe(41)
+  SetMes(4)
+  WaitTime(0.5)
+  MoveUnit(local1.RUCIFY, -0.7, 0, 1, true)
+  Fadeout(true, true, 0, 60)
+  WaitFade()
+  UnloadUnit(local1.RUCIFY)
+  ClearTalkInfo()
+  ClearTalkInfo()
+  ChangeMap(25, 0, 0)
+  ChangeCameraDist(130, 1)
+  local1.LICIRU = LoadUnit(4, 19)
+  local1.OBAKE = LoadUnit(19, 129)
+  SetUnitPos(local1.LICIRU, -9.4187, 0.0078, -10.27)
+  SetUnitPos(local1.OBAKE, -9.2187, 0.0078, -10.3694)
+  SetUnitDir(local1.LICIRU, 2)
+  RegistTalkInfoL("リーシル ", "Lisir　", "Lisir　", local1.LICIRU)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  local2, local3, local4 = local5(local1.OBAKE, local1.LICIRU)
+  local2, local3, local4 = GetUnitPos(local1.LICIRU)
+  MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  Fadein(true, false, 60)
+  WaitFade()
+  WaitTime(0.5)
+  local1.x, local1.y, local1.z = GetUnitPos(local1.LICIRU)
+  local1.magicA = CreateEffect(local1.x, local1.y, local1.z, 2, 23)
+  PlaySe(514)
+  local1.x, local1.y, local1.z = GetUnitPos(local1.OBAKE)
+  local1.magicB = CreateEffect(local1.x, local1.y, local1.z, 2, 3, true, 0.5)
+  WaitTime(0.5)
+  MoveUnit(local1.SANDMAN2, 0.25, 0, -0.1, true)
+  SetUnitMotion(local1.LICIRU, 6)
+  WaitUnitMotion(local1.LICIRU)
+  SetUnitFixMotionFlag(local1.LICIRU, false)
+  DeleteEffect(local1.magicA)
+  DeleteEffect(local1.magicB)
+  CreateEffect(local1.x, local1.y, local1.z, 2, 50)
+  WaitFrame(10)
+  CreateEffect(local1.x, local1.y, local1.z, 2, 50)
+  WaitFrame(10)
+  CreateEffect(local1.x, local1.y, local1.z, 2, 50)
+  PlaySe(30)
+  WaitFrame(10)
+  PlaySe(30)
+  WaitFrame(10)
+  PlaySe(30)
+  WaitFrame(100)
+  StartAutoEmotion(local1.OBAKE, 25, 1, 100)
+  WaitTime(0.5)
+  SetMes(5)
+  WaitTime(0.5)
+  local1.RUCIFY = LoadUnit(2, 1)
+  RegistTalkInfoL("ルシフィ ", "Lucifi　", "Lucifi　", local1.RUCIFY)
+  SetUnitPos(local1.RUCIFY, -7.98, 0.0078, -10.55)
+  MoveUnit(local1.RUCIFY, -1, 0, 0.1, true)
+  WaitMoveUnit(local1.RUCIFY)
+  local2, local3, local4 = GetUnitPos(local1.RUCIFY)
+  MoveCamera(30, local2, local3, local4 + -0.25)
+  WaitMoveCamera()
+  WaitTime(0.2)
+  SetMes(6)
+  WaitTime(0.5)
+  SetUnitMotion(local1.RUCIFY, 3)
+  SetUnitFixMotionFlag(local1.RUCIFY, false)
+  local2, local3, local4 = GetUnitPos(local1.RUCIFY)
+  CreateEffect(local2, local3 + 0.25, local4, 2, 8)
+  PlaySe(104)
+  WaitFrame(30)
+  PlaySe(26)
+  SetUnitMotion(local1.OBAKE, 8)
+  SetUnitFixMotionFlag(local1.OBAKE, false)
+  SetUnitMotion(local1.RUCIFY, 2)
+  SetUnitFixMotionFlag(local1.RUCIFY, false)
+  WaitTime(0.2)
+  SetUnitAlpha(local1.OBAKE, 0, 0.5)
+  local2, local3, local4 = local5(local1.LICIRU, local1.RUCIFY)
+  MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  SetMes(7)
+  WaitTime(0.5)
+  local2, local3, local4 = local5(local1.LICIRU, local1.RUCIFY)
+  MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  SetMes(8)
+  WaitTime(0.5)
+  SetMes(9)
+  WaitTime(0.5)
+  SetUnitMotion(local1.RUCIFY, 1)
+  SetUnitFixMotionFlag(local1.RUCIFY, false)
+  SetMes(10)
+  WaitTime(0.5)
+  SetMes(11)
+  WaitTime(0.5)
+  SetMes(12)
+  WaitTime(0.5)
+  SetMes(13)
+  WaitTime(0.5)
+  SetUnitPos(0, -9, 0.0078, -9.1)
+  SetUnitDir(0, 3)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  local2, local3, local4 = GetUnitPos(0)
+  MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  SetMes(14)
+  WaitTime(0.5)
+  local2, local3, local4 = GetUnitPos(local1.LICIRU)
+  MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  SetUnitDir(local1.LICIRU, 1)
+  SetMes(15)
+  WaitTime(0.5)
+  local2, local3, local4 = local5(local1.LICIRU, 0)
+  MoveCamera(local1.FLAME_CAMERA_FAST, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  MoveUnit(0, -0.05, 0, -0.5, true)
+  WaitMoveUnit(0)
+  SetUnitDir(0, 3)
+  WaitMoveCamera()
+  SetMes(16)
+  WaitTime(0.5)
+  local2, local3, local4 = local5(local1.LICIRU, 0)
+  MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  SetMes(17)
+  WaitTime(0.5)
+  SetMes(18)
+  WaitTime(0.5)
+  SetMes(19)
+  WaitTime(0.5)
+  local1.BOSSa = LoadUnit(19, 129)
+  SetUnitAlpha(local1.BOSSa, 0, 0)
+  WaitFrame(1)
+  SetUnitPos(local1.BOSSa, -9.4187, 0.0078, -9.467)
+  SetUnitDir(local1.BOSSa, 1)
+  SetUnitAlpha(local1.BOSSa, 1, 1)
+  SetUnitScriptFile(local1.BOSSa, "/script/sub02/sub_0060g.lbn")
+  PlayBgm(27)
+  SetFieldBgmNo(27)
+  WaitTime(local1.WAIT_TENGO)
+  StartEmotion(0, 0, local1.EMOON_NORMAL, true)
+  SetUnitDir(0, 0)
+  WaitTime(local1.WAIT_SHORT)
+  EndEmotion(0)
+  local2, local3, local4 = local5(0, local1.BOSSa)
+  MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
+  WaitMoveCamera()
+  WaitTime(local1.WAIT_TENGO)
+  SetMes(20)
+  WaitTime(0.5)
+  SetUnitMotion(0, 2)
+  SetUnitFixMotionFlag(0, false)
+  WaitTime(local1.WAIT_TENGO)
+  SetMes(21)
+  WaitTime(0.5)
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  OnGameFlag(1973)
+  ClearTalkInfo()
+  UnloadUnit(local1.LICIRU)
+  UnloadUnit(local1.RUCIFY)
+  UnloadUnit(local1.OBAKE)
+  DispExtraCharacter(true)
+  HideParty(1, false)
+  HideParty(2, false)
+  SetWorkValue(1, GetChrType(1))
+  SetWorkValue(2, GetChrType(2))
+  SetUnitMotion(0, 1)
+  SetUnitFixMotionFlag(0, false)
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  UnloadMesData()
+  PartyOut(1)
+  PartyOut(2)
+  PartyIn(1, 4)
+  PartyIn(2, 2)
+  UnitStatusDying(1)
+  UnitStatusDying(2)
+  HideParty(1, true)
+  HideParty(2, true)
+  HideParty(1, false)
+  HideParty(2, false)
+  local6()
+  Fadein(true, true, 60)
+  WaitFade()
+  OffGameFlag(4000)
+end

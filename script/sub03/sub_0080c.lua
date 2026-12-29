@@ -1,0 +1,91 @@
+Fadeout(true, true, 0, 60)
+WaitFade()
+do
+  local local1 = {}
+  local local2, local3, local4
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(13)
+  LoadMesData("s0080c.msg")
+
+  local function local5(arg1, arg2) -- lines 1019-1033
+    local1.a, local1.b, local1.c = GetUnitPos(arg1)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg2)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    return local1.ra, local1.rb, local1.rc
+  end
+
+  local1.UNITID = 25
+  local1.X, local1.Y, local1.Z = GetUnitPos(SearchUnitID(20, local1.UNITID))
+  local1.Z = local1.Z + -0.25 + 0.25
+  local1.X = local1.X - 0.2
+  DispExtraCharacter(false)
+  local1.MAISHA = LoadUnit(20, local1.UNITID)
+  SetUnitPos(local1.MAISHA, local1.X, local1.Y, local1.Z)
+  RegistTalkInfoL("<HERO>", "<HERO>", "<HERO>", 0)
+  RegistTalkInfoL("ミーシャ ", "Misha　", "Misha　", local1.MAISHA)
+  local2, local3, local4 = GetUnitPos(local1.MAISHA)
+  SetUnitPos(0, local2 - 0.25, local3, local4 + 0.2)
+  SetUnitDir(0, 2)
+  SetUnitDir(local1.MAISHA, 0)
+  DPRINT("before setting camera")
+  local1.camera = GetCameraDist()
+  ChangeCameraDist(110)
+  EventCameraMode()
+  local2, local3, local4 = local5(0, local1.MAISHA)
+  SetCameraPos(local2, local3, local4 - 0.4)
+  WaitTime(0.5)
+  Fadein(true, false, 60)
+  WaitFade()
+  SetMes(0)
+  WaitTime(0.5)
+  SetMes(1)
+  WaitTime(0.5)
+  SetMes(2)
+  WaitTime(0.5)
+  SetMes(3)
+  WaitTime(0.5)
+  local1.ITEM_TYPE = 21
+  local1.INDEX = 48
+  local1.NUM = 1
+  if CheckItemAdd(local1.ITEM_TYPE, local1.INDEX, local1.NUM) == 0 then
+    OffGameFlag(85)
+    AddItem(local1.ITEM_TYPE, local1.INDEX, local1.NUM)
+    PlaySe(4, 127)
+    SetMes(6)
+    WaitTime(0.5)
+    SetMes(4)
+    WaitTime(0.5)
+    SetMes(5)
+    WaitTime(0.5)
+    OnGameFlag(692)
+  else
+    OnGameFlag(85)
+    SetMes(7)
+    WaitTime(0.5)
+  end
+  AddGuildFame(50)
+  AddClearQuestCnt()
+  Fadeout(true, false, 0, 60)
+  WaitFade()
+  OnGameFlag(1608)
+  SetQuestID(-1)
+  SetQuestTown(-1)
+  UnloadUnit(local1.MAISHA)
+  if CheckGameFlag(692) == true then
+    UnloadUnit(SearchUnitID(20, local1.UNITID))
+  end
+  DispExtraCharacter(true)
+  ClearTalkInfo()
+  UnloadMesData()
+  StopBgm(120)
+  WaitFrame(60)
+  PlayBgm(3)
+  ChangeCameraDist(local1.camera)
+  WaitCameraDist()
+  CharCameraMode(0)
+  Fadein(true, true, 60)
+  WaitFade()
+end

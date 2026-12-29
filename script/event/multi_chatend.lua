@@ -1,0 +1,6 @@
+Fadeout(true, true, 0, 30)
+WaitFade()
+ExitChatMultiDungeon()
+EnterMultiDungeon()
+Fadein(true, true, 30)
+WaitFade()

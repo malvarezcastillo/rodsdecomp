@@ -1,0 +1,172 @@
+OnGameFlag(1949)
+Fadeout(true, true, 0, 60)
+WaitFade()
+do
+  local local1 = {}
+
+  local function local2(arg1, arg2) -- lines 1007-1011
+    local1.a1, local1.b1, local1.c1 = GetUnitPos(arg1)
+    MoveCamera(arg2, local1.a1, local1.b1, local1.c1 + -0.25)
+  end
+
+  local function local3(arg3, arg4, arg5) -- lines 1015-1027
+    local1.a, local1.b, local1.c = GetUnitPos(arg3)
+    local1.aa, local1.bb, local1.cc = GetUnitPos(arg4)
+    local1.ra = (local1.a + local1.aa) / 2
+    local1.rb = (local1.b + local1.bb) / 2
+    local1.rc = (local1.c + local1.cc) / 2
+    MoveCamera(arg5, local1.ra, local1.rb, local1.rc + -0.25)
+  end
+
+  local function local4(arg6) -- lines 1031-1037
+    EventCameraMode()
+    local1.a, local1.b, local1.c = GetUnitPos(arg6)
+    SetCameraPos(local1.a, local1.b, local1.c + -0.25)
+  end
+
+  DispExtraCharacter(false)
+  OnGameFlag(4001)
+  OnGameFlag(4004)
+  OnGameFlag(4000)
+  OnGameFlag(4006)
+  OnGameFlag(4007)
+  SetWorkValue(5, GetChrType(1))
+  SetWorkValue(6, GetChrType(2))
+  SetWorkValue(7, GetCameraDist())
+  PartyOut(1)
+  PartyOut(2)
+  ChangeCameraDist(130, 1)
+  local1.VISERUK = LoadUnit(3, 5)
+  local1.SUC = LoadUnit(19, 54)
+  local1.INC = LoadUnit(19, 58)
+  SetUnitAlpha(local1.SUC, 0.5, 0.03333333333333333)
+  SetUnitAlpha(local1.INC, 0.5, 0.03333333333333333)
+  local1.x, local1.y, local1.z = -9.22, 0.0078, -8.1
+  local1.x2, local1.y2, local1.z2 = local1.x + 0.8, local1.y, local1.z - 1.6
+  SetWorkValue(0, local1.x)
+  SetWorkValue(1, local1.z)
+  SetUnitPos(0, -8.877, -1.0078, -8.35)
+  SetUnitPos(local1.VISERUK, local1.x - 0.4, local1.y, local1.z + 1.4)
+  SetUnitPos(local1.SUC, local1.x2 + 0.1, local1.y, local1.z2 + 0.05)
+  SetUnitPos(local1.INC, local1.x2 - 0.1, local1.y, local1.z2 - 0.05)
+  local1.x2, local1.y2, local1.z2 = GetUnitOffset(local1.INC)
+  SetUnitOffset(local1.INC, local1.x2, local1.y2 + 0.1, local1.z2)
+  local1.x2, local1.y2, local1.z2 = GetUnitOffset(local1.SUC)
+  SetUnitOffset(local1.SUC, local1.x2, local1.y2 + 0.1, local1.z2)
+  RegistTalkInfoL("ヴィセルク ", "Viselc　", "Viselc　", local1.VISERUK)
+  EventCameraMode()
+  SetCameraPos(local1.x, local1.y, local1.z + -0.25)
+  LoadMesData("s0055.msg")
+  StopBgm(120)
+  WaitFrame(60)
+  Fadein(true, false, 60)
+  WaitFade()
+  SetEventMoveSpeedRate(local1.VISERUK, 1)
+  MoveUnit(local1.VISERUK, local1.x, local1.y, local1.z)
+  WaitMoveUnit(local1.VISERUK)
+  WaitTime(0.1)
+  StartEmotion(local1.VISERUK, 0, 96, true)
+  WaitTime(1)
+  EndEmotion(local1.VISERUK)
+  local3(local1.INC, local1.SUC, 60)
+  WaitMoveCamera()
+  WaitTime(0.1)
+  PlayBgm(14)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  PlaySe(159, 64)
+  Fadeout(true, false, 1, 60)
+  local1.cnt = 0
+  local1.disp = 0
+  while 60 >= local1.cnt do
+    local1.x, local1.y, local1.z = GetUnitPos(local1.INC)
+    local1.x = local1.x + 0.0016666666666666668
+    local1.z = local1.z + 8.333333333333334E-4
+    SetUnitPos(local1.INC, local1.x, local1.y, local1.z)
+    local1.x, local1.y, local1.z = GetUnitPos(local1.SUC)
+    local1.x = local1.x - 0.0016666666666666668
+    local1.z = local1.z - 8.333333333333334E-4
+    SetUnitPos(local1.SUC, local1.x, local1.y, local1.z)
+    Pass()
+    local1.cnt = local1.cnt + 1
+    if local1.disp == 0 then
+      SetUnitDisp(local1.INC, false)
+      SetUnitDisp(local1.SUC, false)
+      local1.disp = 1
+    else
+      SetUnitDisp(local1.INC, true)
+      SetUnitDisp(local1.SUC, true)
+      local1.disp = 0
+    end
+  end
+  UnloadUnit(local1.INC)
+  SetUnitDisp(local1.SUC, true)
+  local1.x, local1.y, local1.z = GetUnitPos(local1.SUC)
+  CreateEffect(local1.x, local1.y, local1.z, 2, 128, false, 1.5)
+  WaitFade()
+  PlaySe(62)
+  SetUnitAlpha(local1.SUC, 0.7, 0.03333333333333333)
+  Fadein(true, false, 30)
+  WaitFade()
+  WaitTime(0.5)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  SetUnitMotion(local1.SUC, 7)
+  WaitUnitMotion(local1.SUC)
+  SetUnitFixMotionFlag(local1.SUC, false)
+  MoveCamera(60, 0, 0, -0.1, true)
+  ChangeCameraDist(110, 60)
+  PlaySe(58)
+  local1.x, local1.y, local1.z = GetUnitPos(local1.SUC)
+  CreateEffect(local1.x, local1.y, local1.z, 2, 214, false, 1.5)
+  Fadeout(true, false, 1, 60)
+  WaitFade()
+  WaitCameraDist()
+  ChangeCameraDist(130, 1)
+  PlaySe(92)
+  local2(local1.VISERUK, 1)
+  local1.x, local1.y, local1.z = GetUnitPos(local1.VISERUK)
+  local1.eff00 = CreateEffect(local1.x, local1.y, local1.z + 0.1, 2, 120, true, 1.5)
+  Fadein(true, false, 30)
+  WaitFade()
+  WaitTime(0.5)
+  WaitTime(0.5)
+  SetMes(31)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  Fadeout(true, false, 1, 1)
+  WaitFade()
+  CreateEffect(local1.x, local1.y, local1.z, 2, 128, false, 1.5)
+  PlaySe(4)
+  DeleteEffect(local1.eff00)
+  ChangeCameraDist(115, 1)
+  Fadein(true, false, 10)
+  SetMesAsync(34)
+  SetUnitMotion(local1.VISERUK, 7)
+  WaitMes()
+  WaitTime(0.5)
+  WaitTime(0.5)
+  PlaySe(86, 64)
+  SetUnitMotion(local1.VISERUK, 8)
+  SetUnitFixMotionFlag(local1.VISERUK, false)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  ChangeCameraDist(100, 120)
+  WaitTime(0.5)
+  WaitTime(0.5)
+  Fadeout(true, false, 1, 30)
+  WaitFade()
+  local1.x, local1.y, local1.z = GetUnitOffset(local1.SUC)
+  SetWorkValue(2, local1.x)
+  SetWorkValue(3, local1.y)
+  SetWorkValue(4, local1.z)
+  WaitCameraDist()
+  UnloadUnit(local1.VISERUK)
+  UnloadUnit(local1.SUC)
+  UnloadUnit(local1.INC)
+  ChangeScript("/script/sub02/sub_0055e.lbn")
+  return
+end
