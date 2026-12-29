@@ -902,17 +902,12 @@ namespace MultiMenu {
             DrawMainAnimation(mPageLeft, 4, 24, mObjChars, mObjPalette, 2);
         }
 
-        {
-            // Fake match: direct rectangle reads move both coordinate loads past GetInstance.
-            const u8 *xs  = (const u8 *) &sButtons + offsetof(MenuRect, left);
-            const u8 *ys  = (const u8 *) &sButtons + offsetof(MenuRect, top);
-            u32 rowOffset = (mIndex % 2 + 8) * sizeof(MenuRect);
-            left          = xs[rowOffset];
-            top           = ys[rowOffset];
-            DrawMainCell(&mCells, &mAnimations, left, top, mObjChars, mObjPalette, 0x402, 138, 0);
-        }
-        DrawMainAnimation(mRollAnim, sButtons[mIndex % 2 + 10].left + 8, sButtons[mIndex % 2 + 10].top + 8, mObjChars,
-                          mObjPalette, 2);
+        left = sButtons[mIndex % 2 + 8].left;
+        top  = sButtons[mIndex % 2 + 8].top;
+        DrawMainCell(&mCells, &mAnimations, left, top, mObjChars, mObjPalette, 0x402, 138, 0);
+        left = sButtons[mIndex % 2 + 10].left + 8;
+        top  = sButtons[mIndex % 2 + 10].top + 8;
+        DrawMainAnimation(mRollAnim, left, top, mObjChars, mObjPalette, 2);
         DrawMainCell(&mCells, &mAnimations, 196, 25, mObjChars, mObjPalette, 2, 136, 0);
         DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 2, 121, 0);
         if (++mPaletteTimer >= 8) {
