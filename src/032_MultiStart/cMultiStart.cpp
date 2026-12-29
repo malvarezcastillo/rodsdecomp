@@ -218,7 +218,7 @@ namespace MultiMenu {
     u8 cMultiStart::vfunc_5C(MenuTouch *touch, u8 result) {
         char name[27]               = {};
         u8 ssid[WM_SIZE_CHILD_SSID] = {};
-        GameData *game              = data_020ddb30;
+        GameData *game              = GetGameData();
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }

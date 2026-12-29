@@ -5,6 +5,7 @@
     .bss        start:0x02155f00 end:0x02155f00 kind:bss align:32
 
 src/032_MultiStart/cMultiStart.cpp:
+    complete
     .text       start:0x021510c0 end:0x02155cac
     .rodata     start:0x02155cac end:0x02155cc8
     .data       start:0x02155ce0 end:0x02155f00
