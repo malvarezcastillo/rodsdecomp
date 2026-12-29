@@ -21,6 +21,14 @@ public:
 
     static cMenuManager *GetInstance();
 
+    cFieldMenuMode *GetMainMenu() {
+        return mMainMenu;
+    }
+
+    cFieldMenuMode *GetSubMenu() {
+        return mSubMenu;
+    }
+
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void SetMenuMessage(s32 id);
     void func_020628ec(s32 index, u8 arg2, u8 arg3);

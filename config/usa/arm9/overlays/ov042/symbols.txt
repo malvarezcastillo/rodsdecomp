@@ -1,16 +1,16 @@
-func_ov042_021510c0 kind:function(arm,size=0x34) addr:0x021510c0
+_ZN9MultiMenu16cMultiWifiSetingC1Ev kind:function(arm,size=0x34) addr:0x021510c0
 _ZN9MultiMenu16cMultiWifiSetingD1Ev kind:function(arm,size=0x30) addr:0x021510f4
 _ZN9MultiMenu16cMultiWifiSetingD0Ev kind:function(arm,size=0x38) addr:0x02151124
-func_ov042_0215115c kind:function(arm,size=0x4) addr:0x0215115c
-func_ov042_02151160 kind:function(arm,size=0x4) addr:0x02151160
-func_ov042_02151164 kind:function(arm,size=0x4) addr:0x02151164
-func_ov042_02151168 kind:function(arm,size=0x254) addr:0x02151168
-func_ov042_021513bc kind:function(arm,size=0x8) addr:0x021513bc
-func_ov042_021513c4 kind:function(arm,size=0x8) addr:0x021513c4
-func_ov042_021513cc kind:function(arm,size=0x4) addr:0x021513cc
-func_ov042_021513d0 kind:function(arm,size=0x4) addr:0x021513d0
-func_ov042_021513d4 kind:function(arm,size=0x4) addr:0x021513d4
-data_ov042_021513d8 kind:data(any) addr:0x021513d8
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_08Ev kind:function(arm,size=0x4) addr:0x0215115c
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_0CEv kind:function(arm,size=0x4) addr:0x02151160
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_10Ev kind:function(arm,size=0x4) addr:0x02151164
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_2CEi kind:function(arm,size=0x254) addr:0x02151168
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_5CEP9MenuTouchi kind:function(arm,size=0x8) addr:0x021513bc
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_30Ev kind:function(arm,size=0x8) addr:0x021513c4
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_20Ei kind:function(arm,size=0x4) addr:0x021513cc
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_1CEv kind:function(arm,size=0x4) addr:0x021513d0
+_ZN9MultiMenu16cMultiWifiSeting8vfunc_18Ev kind:function(arm,size=0x4) addr:0x021513d4
+@8585 kind:data(any) addr:0x021513d8 local
 _ZTIN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x02151400
 _ZTSN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x0215140c
 _ZTVN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x0215142c
