@@ -703,7 +703,7 @@ void cField::UpdateTimers(bool multiplayer) {
                 if (j == GetLocalId()) {
                     continue;
                 }
-                u32 packet = network->FindPacket(j, 44, NULL);
+                u32 packet = network->FindPacket(j, Network::PACKET_GAME_OVER_TIME_LEFT, NULL);
                 if (packet) {
                     multi->SetTimer(0, network->ReadGameOverTimeLeft(packet));
                 }

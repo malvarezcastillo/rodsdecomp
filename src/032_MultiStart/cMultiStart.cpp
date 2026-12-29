@@ -602,7 +602,7 @@ namespace MultiMenu {
         u32 offset;
         mBlink = (mBlink + 1) % 60;
         for (u32 i = 0; i < 3; ++i) {
-            offset = Network::GetInstance()->FindPacket(i, 1, NULL);
+            offset = Network::GetInstance()->FindPacket(i, Network::PACKET_PLAYER, NULL);
             if (Multiplayer::GetInstance()->IsConnected(i)) {
                 if (offset) {
                     if (i == 0) {

@@ -147,7 +147,7 @@ namespace MultiMenu {
         }
         void ReadCountdown() {
             if (mReceived == mPlayers && mDelay == WAITING) {
-                u32 offset = Network::GetInstance()->FindPacket(0, 16, NULL);
+                u32 offset = Network::GetInstance()->FindPacket(0, Network::PACKET_COUNTDOWN, NULL);
                 if (offset) {
                     mDelay     = Network::GetInstance()->ReadCountdown(offset);
                     mStartTime = OS_GetTick();
@@ -531,10 +531,10 @@ namespace MultiMenu {
                     break;
             }
         }
-        CheckReady<cMultiLobby, 2>(*this, mLocalId);
+        CheckReady<cMultiLobby, Network::PACKET_FLOOR_VOTE>(*this, mLocalId);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && i != mLocalId) {
-                u32 offset = Network::GetInstance()->FindPacket(i, 2, NULL);
+                u32 offset = Network::GetInstance()->FindPacket(i, Network::PACKET_FLOOR_VOTE, NULL);
                 if (offset) {
                     u16 vote = Network::GetInstance()->ReadFloorVote(offset);
                     if (vote != mVotes[i]) {
@@ -601,7 +601,7 @@ namespace MultiMenu {
         if (mLocalId == 0) {
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReceived & (1 << i))) {
-                    offset = Network::GetInstance()->FindPacket(i, 8, NULL);
+                    offset = Network::GetInstance()->FindPacket(i, Network::PACKET_DUNGEON_LAYOUT, NULL);
                     if (offset && Network::GetInstance()->ReadDungeonLayoutReady(offset)) {
                         mReceived |= (1 << i) + 1;
                     }
@@ -609,7 +609,7 @@ namespace MultiMenu {
             }
             this->StartCountdown();
         } else if (mReceived == 0) {
-            offset = Network::GetInstance()->FindPacket(0, 8, NULL);
+            offset = Network::GetInstance()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL);
             if (offset) {
                 Network::GetInstance()->ReadDungeonLayout(offset, &floor, &type, &number, &gimmick, &start, &goal);
                 data_020ddb30->mFloor       = floor;
@@ -631,7 +631,7 @@ namespace MultiMenu {
                 mReceived = 1;
             }
         } else if (mReceived == 1) {
-            offset = Network::GetInstance()->FindPacket(0, 8, NULL);
+            offset = Network::GetInstance()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL);
             if (offset) {
                 bool same = true;
                 Network::GetInstance()->ReadDungeonLayout(offset, &floor, &type, &number, &gimmick, &start, &goal);
@@ -683,7 +683,7 @@ namespace MultiMenu {
     template <int FirstArea> void cMultiLobby::ExchangeEnemies() {
         enum {
             COUNT  = FirstArea == 0 ? 5 : 4,
-            PACKET = FirstArea == 0 ? 9 : 10
+            PACKET = FirstArea == 0 ? Network::PACKET_FIRST_ENEMY_BLOCK : Network::PACKET_SECOND_ENEMY_BLOCK
         };
 
         s16 enemies[COUNT][5];
@@ -757,13 +757,13 @@ namespace MultiMenu {
     template void cMultiLobby::ExchangeEnemies<5>();
 
     void cMultiLobby::ExchangeTokens() {
-        CheckReady<cMultiLobby, 11>(*this, mLocalId);
+        CheckReady<cMultiLobby, Network::PACKET_EXCHANGE_TOKEN>(*this, mLocalId);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(mReceived & (1 << i))) {
                 if (i == mLocalId) {
                     mReceived |= 1 << i;
                 } else {
-                    u32 offset = Network::GetInstance()->FindPacket(i, 11, NULL);
+                    u32 offset = Network::GetInstance()->FindPacket(i, Network::PACKET_EXCHANGE_TOKEN, NULL);
                     if (offset) {
                         DWCFriendData token = Network::GetInstance()->ReadExchangeToken(offset);
                         if (IsLocal()) {

@@ -304,7 +304,7 @@ void FieldController::ReceivePackets() {
             if (multi->IsConnected(peer) && peer != multi->GetLocalId()) {
                 s8 room = game->GetDungeonNo();
                 s8 remote;
-                u32 packet = network->FindPacket(peer, 17);
+                u32 packet = network->FindPacket(peer, Network::PACKET_HP_SP);
                 if (packet) {
                     u16 slot;
                     u32 hp, sp;
@@ -354,7 +354,7 @@ void FieldController::ReceivePackets() {
                         }
                     }
                 }
-                packet = network->FindPacket(peer, 18);
+                packet = network->FindPacket(peer, Network::PACKET_POSITION);
                 if (packet) {
                     u16 slot;
                     cVecFx32 pos;
@@ -364,7 +364,7 @@ void FieldController::ReceivePackets() {
                         unit->MoveTo(pos);
                     }
                 }
-                packet = network->FindPacket(peer, 21);
+                packet = network->FindPacket(peer, Network::PACKET_LAST_MAP_CHANGE);
                 if (packet) {
                     u16 current = game->GetMapCount();
                     u16 mapCount;
@@ -376,7 +376,7 @@ void FieldController::ReceivePackets() {
                         this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], position, 0);
                     }
                 }
-                packet = network->FindPacket(peer, 22);
+                packet = network->FindPacket(peer, Network::PACKET_MESSAGE_COUNTERS);
                 if (packet) {
                     u16 sequence = network->ReadMessageCounter(packet, Multiplayer::GetLocalPlayerId());
                     if (sequence < multi->GetCounter(Multiplayer::GetLocalPlayerId()) ||
@@ -388,7 +388,7 @@ void FieldController::ReceivePackets() {
                         sender->SendMessage(local, false, count, multi->GetMessage());
                     }
                 }
-                packet = network->FindPacket(peer, 19);
+                packet = network->FindPacket(peer, Network::PACKET_GIMMICK_FLAGS);
                 if (packet) {
                     u16 bits;
                     u32 limit = 0;
@@ -461,7 +461,7 @@ void FieldController::ReceivePackets() {
                         }
                     }
                 }
-                packet = network->FindPacket(peer, 20);
+                packet = network->FindPacket(peer, Network::PACKET_GIMMICK_DATA);
                 if (packet) {
                     u16 index;
                     u32 value;
@@ -511,7 +511,7 @@ void FieldController::ReceivePackets() {
         u32 index     = 0;
         u32 packet;
         do {
-            packet = network->FindPacket(id, 30, &index);
+            packet = network->FindPacket(id, Network::PACKET_EVENT, &index);
             if (!packet) {
                 break;
             }
@@ -544,7 +544,7 @@ void FieldController::ReceivePackets() {
             }
         } while (index < 32);
 
-        packet = network->FindPacket(id, 43);
+        packet = network->FindPacket(id, Network::PACKET_MESSAGE);
         if (packet) {
             bool display   = false;
             bool immediate = false;
@@ -568,7 +568,7 @@ void FieldController::ReceivePackets() {
         if ((CAdvManager::GetInstance()->mScript->IsRunning() ||
              (unit->mUnk_3B0 == 1 && !FadeManager::GetInstance()->mFading)) &&
             unit->IsDead() == false && !mIgnoreMoves) {
-            packet = network->FindPacket(id, 24);
+            packet = network->FindPacket(id, Network::PACKET_MOVE);
             if (packet && unit->mEventMoveState != 8) {
                 unit->vfunc_58(1);
                 if (unit->mUnk_3B0 == 1) {
@@ -585,7 +585,7 @@ void FieldController::ReceivePackets() {
             }
         }
         if (id < 3) {
-            packet = network->FindPacket(id, 31);
+            packet = network->FindPacket(id, Network::PACKET_REGEN);
             if (packet) {
                 s32 hp = network->ReadRegenHp(packet);
                 if (hp > 0) {
@@ -604,7 +604,7 @@ void FieldController::ReceivePackets() {
             if (unit->IsDead() != false || CAdvManager::GetInstance()->mScript->IsRunning()) {
                 continue;
             }
-            packet = network->FindPacket(id, 29);
+            packet = network->FindPacket(id, Network::PACKET_ATTACK);
             if (packet) {
                 if (Inventory::GetInstance()->HasArrows(unit->GetAppearance().mUnitId)) {
                     if (unit->mEventMoveState == 2 || unit->mEventMoveState == 0) {
@@ -650,7 +650,7 @@ void FieldController::ReceivePackets() {
                     unit->ClearFlag(1 << 11);
                 }
             }
-            packet = network->FindPacket(id, 28);
+            packet = network->FindPacket(id, Network::PACKET_INTERACT);
             if (packet) {
                 unit->vfunc_58(1);
                 unit->SetManualAction(1);
@@ -660,7 +660,7 @@ void FieldController::ReceivePackets() {
             this->ReceiveSkill(unit);
             this->ReceiveItemUse(unit);
         } else if (unit->mUnk_3B0 == 0) {
-            packet = network->FindPacket(id, 34);
+            packet = network->FindPacket(id, Network::PACKET_COMMAND);
             if (packet) {
                 u16 type      = network->ReadCommandType(packet);
                 u16 target    = network->ReadCommandTarget(packet);
@@ -669,13 +669,13 @@ void FieldController::ReceivePackets() {
                 fx32 duration = network->ReadCommandDuration(packet);
                 unit->QueueCommand(type, (u8) target, skill, level, duration);
             }
-            packet = network->FindPacket(id, 23);
+            packet = network->FindPacket(id, Network::PACKET_IDLE);
             if (packet) {
                 fx32 duration         = network->ReadIdleDuration(packet);
                 unit->mEventMoveState = 0;
                 unit->QueueMove(0, 0, duration);
             }
-            packet = network->FindPacket(id, 25);
+            packet = network->FindPacket(id, Network::PACKET_WALK);
             if (packet) {
                 u16 angle             = network->ReadWalkAngle(packet);
                 fx32 duration         = network->ReadWalkDuration(packet);
@@ -694,7 +694,7 @@ void FieldController::ReceiveSpawns() {
         return;
     }
     for (i = 0;; ++i) {
-        u32 packet = network->FindPacket(i, 32, NULL);
+        u32 packet = network->FindPacket(i, Network::PACKET_SPAWN, NULL);
         if (!packet) {
             break;
         }
@@ -703,7 +703,7 @@ void FieldController::ReceiveSpawns() {
         CMapScript::GetInstance()->SpawnEnemy(position, enemy);
     }
     for (i = 0;; ++i) {
-        u32 packet = network->FindPacket(i, 33, NULL);
+        u32 packet = network->FindPacket(i, Network::PACKET_SUMMON, NULL);
         if (!packet) {
             break;
         }
@@ -740,7 +740,7 @@ void FieldController::UpdateDungeonSync() {
         }
     } else {
         for (s32 i = 0; i < 3; ++i) {
-            u32 packet = network->FindPacket(i, 26, NULL);
+            u32 packet = network->FindPacket(i, Network::PACKET_MAP_CHANGE, NULL);
             if (packet) {
                 s8 floor = game->mFloor;
                 if (floor != (s16) network->ReadMapChangeFloor(packet)) {
@@ -765,21 +765,22 @@ void FieldController::UpdateDungeonSync() {
         case 0:
             if (!Multiplayer::GetLocalPlayerId()) {
                 for (u32 i = 0; i < 3; ++i) {
-                    if (Multiplayer::GetInstance()->IsConnected(i) && GetNetwork()->FindPacket(i, 27, NULL)) {
+                    if (Multiplayer::GetInstance()->IsConnected(i) &&
+                        GetNetwork()->FindPacket(i, Network::PACKET_DUNGEON_REQUEST, NULL)) {
                         cMap::CreateMultiDungeon();
                         game->SetDungeonSyncPhase(2);
                         this->BeginDungeonSync(true);
                         break;
                     }
                 }
-            } else if (GetNetwork()->FindPacket(0, 8, NULL)) {
+            } else if (GetNetwork()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL)) {
                 game->SetDungeonSyncPhase(2);
                 this->BeginDungeonSync(true);
             }
             break;
         case 1:
             if (Multiplayer::GetLocalPlayerId()) {
-                if (GetNetwork()->FindPacket(0, 8, NULL)) {
+                if (GetNetwork()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL)) {
                     game->SetDungeonSyncPhase(2);
                     this->BeginDungeonSync(false);
                 }
@@ -824,30 +825,30 @@ void FieldController::ReceiveSkill(cCharacter *character) {
         u8 sequence = network->ReadSkillSequence(packet);
         if ((!Multiplayer::IsActive() || RecordSkill(character, sequence)) && network->func_0207e578(packet)) {
             switch (type) {
-                case 35:
+                case Network::PACKET_TARGET_SKILL:
                     value = network->ReadSkillCharge(packet);
-                case 36:
+                case Network::PACKET_TARGET_SKILL_NO_CHARGE:
                     target = network->ReadSkillTarget(packet);
                     break;
-                case 37:
+                case Network::PACKET_POSITION_SKILL:
                     value = network->ReadSkillCharge(packet);
-                case 38:
+                case Network::PACKET_POSITION_SKILL_NO_CHARGE:
                     count     = 1;
                     points[0] = network->ReadSkillPosition(packet);
                     break;
-                case 39:
+                case Network::PACKET_LINE_SKILL:
                     count = 3;
                     for (u32 i = 0; i < 3; ++i) {
                         points[i] = network->ReadSkillLinePoint(packet, i);
                     }
                     break;
-                case 40:
+                case Network::PACKET_POINTS_SKILL:
                     count = network->ReadSkillPointCount(packet);
                     for (u32 i = 0; i < count; ++i) {
                         points[i] = network->ReadSkillPoint(packet, i);
                     }
                     break;
-                case 41:
+                case Network::PACKET_CIRCLE_SKILL:
                     count     = 1;
                     points[0] = network->ReadSkillCenter(packet);
                     scale     = FX_Div(network->ReadSkillRadius(packet), FX32_CONST(1000));
@@ -873,7 +874,7 @@ void FieldController::ReceiveItemUse(cCharacter *character) {
     Inventory *inventory       = Inventory::GetInstance();
     ShortcutManager *shortcuts = ShortcutManager::GetInstance();
     slot                       = character->GetId();
-    u32 packet                 = network->FindPacket(slot, 42, NULL);
+    u32 packet                 = network->FindPacket(slot, Network::PACKET_ITEM_USE, NULL);
     if (packet) {
         u16 target = network->ReadItemUseTarget(packet);
         u16 item   = network->ReadItemUseItem(packet);
@@ -1712,7 +1713,7 @@ static inline void WaitForPeers(FieldController *field) {
 
 static inline void ReceiveCountdown(FieldController *field) {
     if (field->mReadyBitmap == field->mAidBitmap && field->mWaitTime == 501) {
-        u32 packet = GetNetwork()->FindPacket(0, 16, NULL);
+        u32 packet = GetNetwork()->FindPacket(0, Network::PACKET_COUNTDOWN, NULL);
         if (packet) {
             field->mWaitTime  = GetNetwork()->ReadCountdown(packet);
             field->mWaitStart = OS_GetTick();
@@ -1742,7 +1743,7 @@ void FieldController::SyncDungeonLayout() {
     if (Multiplayer::GetLocalPlayerId() == 0) {
         for (u32 i = 1; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(mReadyBitmap & (1 << i))) {
-                packet = GetNetwork()->FindPacket(i, 8, NULL);
+                packet = GetNetwork()->FindPacket(i, Network::PACKET_DUNGEON_LAYOUT, NULL);
                 if (packet && GetNetwork()->ReadDungeonLayoutReady(packet)) {
                     mReadyBitmap |= (1 << i) + 1;
                 }
@@ -1750,7 +1751,7 @@ void FieldController::SyncDungeonLayout() {
         }
         WaitForPeers(this);
     } else if (mReadyBitmap == 0) {
-        packet = GetNetwork()->FindPacket(0, 8, NULL);
+        packet = GetNetwork()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL);
         if (packet) {
             GetNetwork()->ReadDungeonLayout(packet, &floor, &type, &number, &gimmick, &start, &goal);
             GetGameData()->SetFloor(floor);
@@ -1772,7 +1773,7 @@ void FieldController::SyncDungeonLayout() {
             mReadyBitmap = 1;
         }
     } else if (mReadyBitmap == 1) {
-        packet = GetNetwork()->FindPacket(0, 8, NULL);
+        packet = GetNetwork()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL);
         if (packet) {
             bool same = true;
             GetNetwork()->ReadDungeonLayout(packet, &floor, &type, &number, &gimmick, &start, &goal);
@@ -1860,7 +1861,7 @@ template <u32 First, u32 Count> static inline void LoadEnemies(s16 (*enemies)[5]
 
 template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *field) {
     s16 enemies[Count][5];
-    u32 message = First == 0 ? 9 : 10;
+    u32 message = First == 0 ? Network::PACKET_FIRST_ENEMY_BLOCK : Network::PACKET_SECOND_ENEMY_BLOCK;
     u32 packet;
     if (Multiplayer::GetLocalPlayerId() == 0) {
         for (u32 i = 1; i < 3; ++i) {

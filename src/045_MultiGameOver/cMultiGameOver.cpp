@@ -483,7 +483,7 @@ namespace MultiMenu {
             }
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReady & (1 << i))) {
-                    u32 packet = Network::GetInstance()->FindPacket(i, 15, NULL);
+                    u32 packet = Network::GetInstance()->FindPacket(i, Network::PACKET_VOTE, NULL);
                     if (packet && Network::GetInstance()->ReadVoteReady(packet)) {
                         mReady |= 1 << i;
                     }
@@ -499,7 +499,7 @@ namespace MultiMenu {
                 Network::GetInstance()->SendCountdown(0, 500 - OS_TicksToMilliSeconds(elapsed));
             }
         } else if ((mVoted & (1 << mLocalId)) && mDelay == 501) {
-            u32 packet = Network::GetInstance()->FindPacket(0, 16, NULL);
+            u32 packet = Network::GetInstance()->FindPacket(0, Network::PACKET_COUNTDOWN, NULL);
             if (packet) {
                 mDelay     = Network::GetInstance()->ReadCountdown(packet);
                 mStartTime = OS_GetTick();
@@ -508,7 +508,7 @@ namespace MultiMenu {
         }
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && i != mLocalId) {
-                u32 packet = Network::GetInstance()->FindPacket(i, 15, NULL);
+                u32 packet = Network::GetInstance()->FindPacket(i, Network::PACKET_VOTE, NULL);
                 if (packet) {
                     mChoices[i] = Network::GetInstance()->ReadVote(packet);
                     if (!(mVoted & (1 << i))) {

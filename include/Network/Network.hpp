@@ -20,6 +20,54 @@ class cVecFx32;
 
 class Network {
 public:
+    enum PacketType {
+        PACKET_PLAYER = 1,
+        PACKET_FLOOR_VOTE,
+        PACKET_APPEARANCE,
+        PACKET_STATS,
+        PACKET_ABILITIES,
+        PACKET_EQUIPMENT_FIRST_HALF,
+        PACKET_EQUIPMENT_SECOND_HALF,
+        PACKET_DUNGEON_LAYOUT,
+        PACKET_FIRST_ENEMY_BLOCK,
+        PACKET_SECOND_ENEMY_BLOCK,
+        PACKET_EXCHANGE_TOKEN,
+        PACKET_LOTIN_ITEMS,
+        PACKET_MENU_TIME_LEFT,
+        PACKET_LOTIN_ROLL,
+        PACKET_VOTE,
+        PACKET_COUNTDOWN,
+        PACKET_HP_SP,
+        PACKET_POSITION,
+        PACKET_GIMMICK_FLAGS,
+        PACKET_GIMMICK_DATA,
+        PACKET_LAST_MAP_CHANGE,
+        PACKET_MESSAGE_COUNTERS,
+        PACKET_IDLE,
+        PACKET_MOVE,
+        PACKET_WALK,
+        PACKET_MAP_CHANGE,
+        PACKET_DUNGEON_REQUEST,
+        PACKET_INTERACT,
+        PACKET_ATTACK,
+        PACKET_EVENT,
+        PACKET_REGEN,
+        PACKET_SPAWN,
+        PACKET_SUMMON,
+        PACKET_COMMAND,
+        PACKET_TARGET_SKILL,
+        PACKET_TARGET_SKILL_NO_CHARGE,
+        PACKET_POSITION_SKILL,
+        PACKET_POSITION_SKILL_NO_CHARGE,
+        PACKET_LINE_SKILL,
+        PACKET_POINTS_SKILL,
+        PACKET_CIRCLE_SKILL,
+        PACKET_ITEM_USE,
+        PACKET_MESSAGE,
+        PACKET_GAME_OVER_TIME_LEFT,
+        PACKET_TYPE_COUNT
+    };
+
     /* 000 */ u8 mPerPeer; // 0 single player, 1 local wireless, 2 Wi-Fi
     /* 002 */ u16 mLocalId;
     /* 004 */ u16 *mSend;

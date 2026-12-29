@@ -144,7 +144,7 @@ void Network::FillSendBuffer() {
     if (left && WasSent() != 1) {
         while (left) {
             u32 type  = GetPacketType(mQueue[pos]);
-            u32 words = type == 40 ? mQueue[(pos + 6) & 255] * 6 + 7 : sPacketWords[type];
+            u32 words = type == PACKET_POINTS_SKILL ? mQueue[(pos + 6) & 255] * 6 + 7 : sPacketWords[type];
             if (total + words > 82) {
                 break;
             }
@@ -235,7 +235,7 @@ void Network::Update() {
         }
         for (u32 j = 0; j < packets; ++j) {
             type = GetPacketType(data[pos]);
-            if (type >= 45) {
+            if (type >= PACKET_TYPE_COUNT) {
                 return;
             }
             mPackets[index] = GetSender(data[pos]) & 31;
@@ -243,30 +243,30 @@ void Network::Update() {
             mPackets[index] |= (pos & 255) << 13;
             mPackets[index] |= (peer & 15) << 21;
             switch (type) {
-                case 35:
+                case PACKET_TARGET_SKILL:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
-                case 36:
+                case PACKET_TARGET_SKILL_NO_CHARGE:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
-                case 37:
+                case PACKET_POSITION_SKILL:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
-                case 38:
+                case PACKET_POSITION_SKILL_NO_CHARGE:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
-                case 39:
+                case PACKET_LINE_SKILL:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
-                case 40:
+                case PACKET_POINTS_SKILL:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
-                case 41:
+                case PACKET_CIRCLE_SKILL:
                     mPackets[index] |= (data[pos + 2] & 1) << 25;
                     break;
             }
             ++index;
-            if (type == 40) {
+            if (type == PACKET_POINTS_SKILL) {
                 pos += data[pos + 6] * 6 + 7;
             } else {
                 pos += sPacketWords[type];
@@ -316,43 +316,43 @@ bool Network::FindSkillPacket(u32 sender, u32 *offset, u32 *type, bool *flag) {
         if (id == sender) {
             bool found = false;
             switch (packet) {
-                case 35:
+                case PACKET_TARGET_SKILL:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }
                     found = true;
                     break;
-                case 36:
+                case PACKET_TARGET_SKILL_NO_CHARGE:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }
                     found = true;
                     break;
-                case 37:
+                case PACKET_POSITION_SKILL:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }
                     found = true;
                     break;
-                case 38:
+                case PACKET_POSITION_SKILL_NO_CHARGE:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }
                     found = true;
                     break;
-                case 39:
+                case PACKET_LINE_SKILL:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }
                     found = true;
                     break;
-                case 40:
+                case PACKET_POINTS_SKILL:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }
                     found = true;
                     break;
-                case 41:
+                case PACKET_CIRCLE_SKILL:
                     if (flag) {
                         *flag = (mData + pos)[2] != 0;
                     }

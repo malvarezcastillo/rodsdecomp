@@ -19,25 +19,25 @@ namespace MultiMenu {
                     if (offset) {
                         u16 ready;
                         switch (Packet) {
-                            case 2:
+                            case Network::PACKET_FLOOR_VOTE:
                                 ready = Network::GetInstance()->ReadFloorReady(offset);
                                 break;
-                            case 11:
+                            case Network::PACKET_EXCHANGE_TOKEN:
                                 ready = Network::GetInstance()->ReadExchangeReady(offset);
                                 break;
-                            case 3:
+                            case Network::PACKET_APPEARANCE:
                                 ready = Network::GetInstance()->ReadAppearanceReady(offset);
                                 break;
-                            case 4:
+                            case Network::PACKET_STATS:
                                 ready = Network::GetInstance()->ReadStatsReady(offset);
                                 break;
-                            case 5:
+                            case Network::PACKET_ABILITIES:
                                 ready = Network::GetInstance()->ReadAbilitiesReady(offset);
                                 break;
-                            case 6:
+                            case Network::PACKET_EQUIPMENT_FIRST_HALF:
                                 ready = Network::GetInstance()->ReadEquipmentFirstHalfReady(offset);
                                 break;
-                            case 7:
+                            case Network::PACKET_EQUIPMENT_SECOND_HALF:
                                 ready = Network::GetInstance()->ReadEquipmentSecondHalfReady(offset);
                                 break;
                         }
@@ -48,7 +48,10 @@ namespace MultiMenu {
                 }
             }
             // Equipment packets only require receipt by the host. The other stages wait for every acknowledgment.
-            if (menu.mDelay == WAITING && (Packet == 6 || Packet == 7 ? menu.mReceived : menu.mReady) == menu.mPlayers) {
+            if (menu.mDelay == WAITING &&
+                (Packet == Network::PACKET_EQUIPMENT_FIRST_HALF || Packet == Network::PACKET_EQUIPMENT_SECOND_HALF
+                     ? menu.mReceived
+                     : menu.mReady) == menu.mPlayers) {
                 menu.mDelay     = START_DELAY;
                 menu.mStartTime = OS_GetTick();
             }
@@ -57,7 +60,7 @@ namespace MultiMenu {
                 Network::GetInstance()->SendCountdown(0, START_DELAY - OS_TicksToMilliSeconds(elapsed));
             }
         } else if (menu.mReceived == menu.mPlayers && menu.mDelay == WAITING) {
-            u32 offset = Network::GetInstance()->FindPacket(0, 16, NULL);
+            u32 offset = Network::GetInstance()->FindPacket(0, Network::PACKET_COUNTDOWN, NULL);
             if (offset) {
                 menu.mDelay     = Network::GetInstance()->ReadCountdown(offset);
                 menu.mStartTime = OS_GetTick();
@@ -84,7 +87,7 @@ namespace MultiMenu {
         }
         bool option = data_020ddb30->IsOptionEnabled(8);
 
-        CheckReady<T, 3>(menu);
+        CheckReady<T, Network::PACKET_APPEARANCE>(menu);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
@@ -99,7 +102,7 @@ namespace MultiMenu {
                     }
                     menu.mReceived |= 1 << i;
                 } else {
-                    u32 offset = Network::GetInstance()->FindPacket(i, 3, NULL);
+                    u32 offset = Network::GetInstance()->FindPacket(i, Network::PACKET_APPEARANCE, NULL);
                     if (offset) {
                         char otherName[27];
                         CharacterAppearance other;
@@ -137,7 +140,7 @@ namespace MultiMenu {
         unit = *data_020ddb30->GetUnit(ExchangeUnit<T>());
         UnitStats stats;
         stats = unit.mStats;
-        CheckReady<T, 4>(menu);
+        CheckReady<T, Network::PACKET_STATS>(menu);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
@@ -146,7 +149,7 @@ namespace MultiMenu {
                     player->mFlags |= 1;
                     menu.mReceived |= 1 << i;
                 } else {
-                    u32 offset = Network::GetInstance()->FindPacket(i, 4, NULL);
+                    u32 offset = Network::GetInstance()->FindPacket(i, Network::PACKET_STATS, NULL);
                     if (offset) {
                         UnitStats other;
                         Network::GetInstance()->ReadStats(offset, &other);
@@ -184,7 +187,7 @@ namespace MultiMenu {
                 ++count;
             }
         }
-        CheckReady<T, 5>(menu);
+        CheckReady<T, Network::PACKET_ABILITIES>(menu);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
@@ -195,7 +198,7 @@ namespace MultiMenu {
                     u32 j;
                     Ability *entry;
                     u32 num;
-                    u32 offset = Network::GetInstance()->FindPacket(i, 5, NULL);
+                    u32 offset = Network::GetInstance()->FindPacket(i, Network::PACKET_ABILITIES, NULL);
                     if (offset) {
                         Ability other[8];
                         num = Network::GetInstance()->GetAbilityCount(offset);
@@ -256,7 +259,7 @@ namespace MultiMenu {
         s32 otherJob;
         s32 job = unit->mAppearance.mJob % 17;
         enum {
-            PACKET = FirstSlot == 0 ? 6 : 7
+            PACKET = FirstSlot == 0 ? Network::PACKET_EQUIPMENT_FIRST_HALF : Network::PACKET_EQUIPMENT_SECOND_HALF
         };
         CheckReady<T, PACKET>(menu);
         u32 i, j, offset;

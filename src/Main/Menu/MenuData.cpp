@@ -364,7 +364,7 @@ void MenuManager::UpdateTime() {
         OSTick elapsed = now < mStartTick ? now + mStartTick : now - mStartTick;
         Network::GetInstance()->SendMenuTimeLeft(0, 300 - OS_TicksToSeconds(elapsed));
     } else if (GetInstance()->mTimeLimit == 301) {
-        u32 packet = Network::GetInstance()->FindPacket(0, 13, NULL);
+        u32 packet = Network::GetInstance()->FindPacket(0, Network::PACKET_MENU_TIME_LEFT, NULL);
         if (packet) {
             u16 seconds               = Network::GetInstance()->ReadMenuTimeLeft(packet);
             GetInstance()->mTimeLimit = seconds;

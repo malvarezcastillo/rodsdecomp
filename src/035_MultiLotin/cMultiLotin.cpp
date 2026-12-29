@@ -1001,7 +1001,7 @@ namespace MultiMenu {
     }
 
     inline void cMultiLotin::ReadCountdown() {
-        u32 packet = Network::GetInstance()->FindPacket(0, 16, NULL);
+        u32 packet = Network::GetInstance()->FindPacket(0, Network::PACKET_COUNTDOWN, NULL);
         if (packet) {
             mWait      = Network::GetInstance()->ReadCountdown(packet);
             mWaitStart = this->Elapsed();
@@ -1016,8 +1016,8 @@ namespace MultiMenu {
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReady & (1 << i))) {
                     u32 packet = Network::GetInstance()->FindPacket(i, Packet, NULL);
-                    if (packet && (Packet == 14 ? Network::GetInstance()->ReadLotinRollsReady(packet)
-                                                : Network::GetInstance()->ReadVoteReady(packet))) {
+                    if (packet && (Packet == Network::PACKET_LOTIN_ROLL ? Network::GetInstance()->ReadLotinRollsReady(packet)
+                                                                        : Network::GetInstance()->ReadVoteReady(packet))) {
                         mReady |= 1 << i;
                     }
                 }
@@ -1039,7 +1039,7 @@ namespace MultiMenu {
         if (!mLocalId) {
             for (u32 i = 1; i < 3; ++i) {
                 if (Multiplayer::GetInstance()->IsConnected(i) && !(mReceived & (1 << i))) {
-                    u32 packet = Network::GetInstance()->FindPacket(i, 12, NULL);
+                    u32 packet = Network::GetInstance()->FindPacket(i, Network::PACKET_LOTIN_ITEMS, NULL);
                     if (packet && Network::GetInstance()->ReadLotinItemsReady(packet)) {
                         mReceived |= (1 << i) + 1;
                     }
@@ -1053,7 +1053,7 @@ namespace MultiMenu {
                 this->SendCountdown(300);
             }
         } else if (mReceived == 0) {
-            s32 packet = Network::GetInstance()->FindPacket(0, 12, NULL);
+            s32 packet = Network::GetInstance()->FindPacket(0, Network::PACKET_LOTIN_ITEMS, NULL);
             if (packet) {
                 mCount     = Network::GetInstance()->ReadLotinCount(packet);
                 mPageCount = (mCount - 1) / 2 + 1;
@@ -1067,7 +1067,7 @@ namespace MultiMenu {
                 mReceived            = 1;
             }
         } else if (mReceived == 1) {
-            s32 packet = Network::GetInstance()->FindPacket(0, 12, NULL);
+            s32 packet = Network::GetInstance()->FindPacket(0, Network::PACKET_LOTIN_ITEMS, NULL);
             if (packet) {
                 same      = true;
                 u16 count = Network::GetInstance()->ReadLotinCount(packet);
@@ -1136,11 +1136,11 @@ namespace MultiMenu {
                     break;
             }
         }
-        this->CheckReady<14, 3000>();
+        this->CheckReady<Network::PACKET_LOTIN_ROLL, 3000>();
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i)) {
                 if (i != mLocalId) {
-                    u32 packet = Network::GetInstance()->FindPacket(i, 14, NULL);
+                    u32 packet = Network::GetInstance()->FindPacket(i, Network::PACKET_LOTIN_ROLL, NULL);
                     if (packet) {
                         receivedIndex = Network::GetInstance()->ReadLotinRollIndex(packet);
                         u16 roll      = (s16) Network::GetInstance()->ReadLotinRoll(packet);
@@ -1200,7 +1200,7 @@ namespace MultiMenu {
     inline void cMultiLotin::ReceiveVotes() {
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && i != mLocalId) {
-                u32 packet = Network::GetInstance()->FindPacket(i, 15, NULL);
+                u32 packet = Network::GetInstance()->FindPacket(i, Network::PACKET_VOTE, NULL);
                 if (packet) {
                     mChoices[i] = Network::GetInstance()->ReadVote(packet);
                     if (!(mReceived & (1 << i))) {
@@ -1215,7 +1215,7 @@ namespace MultiMenu {
         if (MenuManager::GetInstance()->mTimeLeft == 0 && mPage == 6) {
             mWait = 0;
         }
-        this->CheckReady<15, 300>();
+        this->CheckReady<Network::PACKET_VOTE, 300>();
         this->ReceiveVotes();
         if (mChoices[mLocalId] != 2) {
             Network *network = Network::GetInstance();
@@ -1233,7 +1233,7 @@ namespace MultiMenu {
         if (MenuManager::GetInstance()->mTimeLeft == 0) {
             mWait = 0;
         }
-        this->CheckReady<15, 300>();
+        this->CheckReady<Network::PACKET_VOTE, 300>();
         this->ReceiveVotes();
         Network::GetInstance()->SendVote(mLocalId, 0, mReceived == mPlayers);
         if (mWait < WAITING && mWait < OS_TicksToMilliSeconds(this->Elapsed() - mWaitStart)) {

@@ -482,29 +482,29 @@ bool cSkillObject::WaitForAction() {
     }
     cVecFx32 pos(0, 0, 0);
     switch (type) {
-        case 35:
+        case Network::PACKET_TARGET_SKILL:
             mTargetType = 1;
             {
                 s16 target = Network::GetInstance()->ReadSkillTarget(offset);
                 MoveCaster(target, pos);
             }
             break;
-        case 37:
+        case Network::PACKET_POSITION_SKILL:
             mTargetType = 0;
             pos         = Network::GetInstance()->ReadSkillPosition(offset);
             MoveCaster(-1, pos);
             break;
-        case 39:
+        case Network::PACKET_LINE_SKILL:
             mTargetType = 0;
             pos         = Network::GetInstance()->ReadSkillLinePoint(offset, 0);
             MoveCaster(-1, pos);
             break;
-        case 40:
+        case Network::PACKET_POINTS_SKILL:
             mTargetType = 0;
             pos         = Network::GetInstance()->ReadSkillPoint(offset, 0);
             MoveCaster(-1, pos);
             break;
-        case 41:
+        case Network::PACKET_CIRCLE_SKILL:
             mTargetType = 0;
             pos         = Network::GetInstance()->ReadSkillCenter(offset);
             MoveCaster(-1, pos);
