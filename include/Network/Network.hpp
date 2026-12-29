@@ -1,11 +1,12 @@
 #pragma once
 
-#include "System/Nitro.hpp"
+#include "Graphics/cVecFx32.hpp"
+
+#include <base/dwc_account.h>
 
 struct CharacterAppearance;
 struct UnitStats;
 struct Equipment;
-class cVecFx32;
 
 class Network {
 public:
@@ -333,6 +334,22 @@ public:
     bool IsState(s32 state) const;
     void SetPending(u32 request, bool enabled);
 
+    bool Init();
+    bool Start(bool parent, const u16 *info);
+    bool ConnectToParent(u8 index, const u8 *ssid);
+    bool ChangeEntry(bool enabled);
+    void func_020a43d4(bool enabled);
+    void Update();
+    void StepSharing(u8 *data);
+    int GetError() const;
+    bool Receive(u16 aid, u8 *buffer);
+    bool IsSharing() const;
+    bool IsConnected(u16 aid) const;
+    int GetLinkLevel() const;
+    void CreateExchangeToken(const DWCUserData *user, DWCFriendData *token);
+    void CreateFriendToken(const DWCUserData *user, DWCFriendData *token);
+    bool IsEqualFriendData(const DWCFriendData *first, const DWCFriendData *second);
+    bool IsValidFriendData(const DWCFriendData *data);
     bool func_020a403c(s32 arg);
     void func_020a462c(int value);
     void Reset();
@@ -360,12 +377,16 @@ class WifiConnection {
 public:
     /* 000 */ u8 mUnk_00[0xECA];
     /* ECA */ bool mUnk_ECA;
-    /* ECB */ u8 mUnk_ECB[0x19];
+    /* ECB */ u8 mUnk_ECB[0x11];
+    /* EDC */ s32 mUnk_EDC;
+    /* EE0 */ u8 mUnk_EE0[4];
     /* EE4 */ s32 mErrorCode;
     /* EE8 */ u8 mErrorIndex;
     /* EE9 */ u8 mUnk_EE9[0xA];
     /* EF3 */ bool mUnk_EF3;
-    /* EF4 */ u8 mUnk_EF4[8];
+    /* EF4 */ bool mConnected;
+    /* EF5 */ u8 mUnk_EF5[5];
+    /* EFA */ u16 mLocalId;
     /* EFC */ u16 mCharacter;
     /* EFE */ u8 mUnk_EFE[0x16];
     /* F14 */
@@ -373,18 +394,85 @@ public:
     WifiConnection();
     ~WifiConnection();
 
+    static void SetInstance(WifiConnection *instance);
+    static void ClearInstance();
     static WifiConnection *GetInstance();
+    bool Init();
+    bool func_020a5edc(DWCUserData *user, DWCFriendData *friends, int count, u8 *buffer);
+    bool func_020a5f1c(int mode);
+    void func_020a5f84();
+    void func_020a5ffc();
+    void Update();
+    bool Send(const u8 *data, u32 size);
+    u16 GetAidBitmap() const;
+    bool IsConnected(u16 aid) const;
+    int GetLinkLevel() const;
+    void CreateExchangeToken(const DWCUserData *user, DWCFriendData *token);
+    void CreateFriendToken(const DWCUserData *user, DWCFriendData *token, u64 key);
+    bool IsEqualFriendData(const DWCFriendData *first, const DWCFriendData *second);
+    bool IsValidFriendData(const DWCFriendData *data);
+    int GetProfileId(const DWCUserData *user, const DWCFriendData *data);
     void ClearError();
     void func_020a63a4(u32 index, bool increment);
     bool func_020a6400();
     bool HasFatalError();
 };
 
+struct MultiplayerEvent {
+    /* 00 */ u16 sequence;
+    /* 02 */ u8 sender;
+    /* 03 */ u8 id;
+    /* 04 */ s32 value1;
+    /* 08 */ s32 value2;
+    /* 0C */ s16 arg1;
+    /* 0E */ u16 arg2;
+    /* 10 */ u16 arg3;
+    /* 12 */ s16 arg4;
+    /* 14 */ s16 arg5;
+    /* 16 */ s16 arg6;
+    /* 18 */ s16 arg7;
+    /* 1C */
+};
+
+struct MultiplayerAction {
+    /* 00 */ u8 sequence;
+    /* 01 */ u8 type;
+    /* 02 */ bool flag;
+    /* 03 */ u8 id;
+    /* 04 */ u16 arg1;
+    /* 06 */ u16 arg2;
+    /* 08 */ u16 arg3;
+    /* 0A */ u16 arg4;
+    /* 0C */ u8 count;
+    /* 10 */ fx32 value;
+    /* 14 */ cVecFx32 positions[3];
+    /* 44 */
+};
+
 class Multiplayer {
 public:
-    /* 00 */ s32 mMode;
-    /* 04 */ bool mUnk_04;
-    /* 005 */ u8 mUnk_05[0x84B];
+    /* 000 */ s32 mMode;
+    /* 004 */ bool mUnk_04;
+    /* 006 */ u16 mCounters[3];
+    /* 00C */ char mMessage[36];
+    /* 030 */ u32 mDuration;
+    /* 034 */ OSTick mStartTime;
+    /* 03C */ u32 mDuration2;
+    /* 040 */ OSTick mStartTime2;
+    /* 048 */ bool mUnk_48;
+    /* 049 */ bool mUnk_49;
+    /* 04A */ u8 mReceive[3][168];
+    /* 242 */ u8 mSend[168];
+    /* 2EC */ MultiplayerEvent mEvents[32];
+    /* 66C */ u8 mEventSequence;
+    /* 66E */ u16 mSeenEvents[3][32];
+    /* 72E */ u8 mLastEvent;
+    /* 72F */ u8 mEventIndex;
+    /* 730 */ MultiplayerAction mActions[4];
+    /* 840 */ u8 mActionSequence;
+    /* 841 */ u8 mSeenActions[3][4];
+    /* 84D */ u8 mLastAction;
+    /* 84E */ u8 mActionIndex;
     /* 850 */
 
     Multiplayer();
@@ -393,8 +481,6 @@ public:
     WifiConnection *GetWifi() {
         return WifiConnection::GetInstance();
     }
-    s32 func_02080cf4();
-    void func_02080d78();
     static bool CreateLocal();
     static void DestroyLocal();
     static bool CreateWifi();
@@ -402,14 +488,63 @@ public:
     static void SetInstances(LocalWireless *local, WifiConnection *wifi, Multiplayer *multiplayer);
     static void ClearInstances();
     static Multiplayer *GetInstance();
-    void Update();
     void func_02080458(s32 mode);
-    u8 *GetReceiveBuffer(u32 index);
-    u8 *GetSendBuffer();
+    void Update();
+    void CheckLocalError();
+    void CheckWifiError();
     void func_02080688();
-    void func_02080c60(int arg);
     void func_02080698();
     void func_020806c0();
+    u8 *GetReceiveBuffer(u32 index);
+    u8 *GetSendBuffer();
     u16 GetLocalId();
+    u16 GetAidBitmap();
+    bool IsConnected(u16 aid);
     int GetLinkLevel();
+    void SetCounter(u32 index, u16 value);
+    u16 GetCounter(u32 index);
+    u16 IncrementCounter();
+    u16 *GetCounters();
+    void SetMessage(const char *text);
+    char *GetMessage();
+    void ResetTimers();
+    bool StartTimer(int timer);
+    void SetTimer(int timer, u32 duration);
+    u16 GetTimeLeft(int timer);
+    bool IsTimerActive(int timer);
+    bool CheckTimeout(int timer);
+
+    void CreateExchangeToken(const DWCUserData *user, DWCFriendData *token);
+    void CreateFriendToken(const DWCUserData *user, DWCFriendData *token, u64 key);
+    bool IsEqualFriendData(const DWCFriendData *first, const DWCFriendData *second);
+    bool IsValidFriendData(const DWCFriendData *data);
+    int GetProfileId(const DWCUserData *user, const DWCFriendData *data);
+    bool InitLocal();
+    bool StartLocal(bool parent, const u16 *info);
+    void func_02080c60(int arg);
+    bool ConnectLocal(u8 parent, const u8 *ssid);
+    bool SetLocalEntry(bool enabled);
+    void SetLocalError(int error);
+    s32 func_02080cf4();
+    bool InitWifi();
+    bool func_02080d14(DWCUserData *user, DWCFriendData *friends, int count);
+    bool func_02080d60(int mode);
+    void func_02080d78();
+    void func_02080d88();
+
+    void AddEvent(u8 sender, u8 id, s32 value1, s32 value2, s16 a, u16 b, u16 c, s16 d, s16 e, s16 f, s16 g);
+    MultiplayerEvent *GetLastEvent();
+    u8 GetEventSequence();
+    bool RecordEvent(u32 sender, u16 sequence);
+    void ClearEvents();
+    void func_02080f28(bool flag, u16 a, u16 b, u16 c, u16 id, u16 d);
+    void func_02081008(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, u16 d);
+    void func_020810e8(bool flag, u16 a, u16 b, u16 c, u8 count, const cVecFx32 *positions);
+    void func_0208120c(bool flag, u16 a, u16 b, u16 c, cVecFx32 first, cVecFx32 second, cVecFx32 third);
+    void func_020812e0(bool flag, u16 a, u16 b, u16 c, cVecFx32 pos, fx32 value);
+    MultiplayerAction *GetLastAction();
+    u8 GetActionSequence();
+    bool RecordAction(u32 sender, u8 sequence);
+    void ClearActions();
+    void func_020814d0();
 };

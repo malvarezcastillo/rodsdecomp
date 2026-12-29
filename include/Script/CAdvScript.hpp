@@ -27,6 +27,7 @@ public:
     void Init();
     void Reset();
     void Update();
+    void Start(const char *file);
 
     bool IsRunning() {
         return mActive == 1 && (mState == 10 || mLua.IsRunning());
