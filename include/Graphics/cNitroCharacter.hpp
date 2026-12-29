@@ -13,7 +13,6 @@ public:
     virtual void SetData(const void *src);
 };
 
-// The weak inline destructors let overlays use the copies already in main.
 class cNcg : public cNitroCharacter {
 public:
     struct Header {
@@ -28,7 +27,6 @@ public:
     /* 0C */
 
     explicit cNcg(const void *src);
-    __declspec(weak) virtual ~cNcg() {}
     virtual void SetData(const void *src);
     u32 GetSize(u32 count = 0) const;
     const u8 *GetTiles(u32 first = 0) const;
@@ -47,7 +45,6 @@ public:
     /* 0C */
 
     explicit cNcl(const void *src);
-    __declspec(weak) virtual ~cNcl() {}
     virtual void SetData(const void *src);
     u32 GetSize(u32 count = 0) const;
     const u16 *GetColors(u32 first = 0) const;
@@ -70,7 +67,6 @@ public:
     /* 0C */
 
     explicit cNsc(const void *src);
-    __declspec(weak) virtual ~cNsc() {}
     virtual void SetData(const void *src);
     const u8 *GetScreen(u32 first = 0) const;
     void CopyRect(void *dst, u16 x, u16 y, u16 stride, u16 srcX, u16 srcY, u16 width, u16 height, u16 tile, u16 palette) const;

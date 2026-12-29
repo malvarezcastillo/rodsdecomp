@@ -2,6 +2,11 @@
 #include "System/Compression.hpp"
 
 #include <stddef.h>
+#include <typeinfo>
+
+// Referencing the family together gives the original ordering of the four vtables.
+// The linker discards the array and keeps the type records.
+extern const std::type_info *const gCharacterTypes[] = {&typeid(cNitroCharacter), &typeid(cNcg), &typeid(cNcl), &typeid(cNsc)};
 
 cNitroCharacter::cNitroCharacter() :
     mDecompressed(NULL) {}
