@@ -29,19 +29,6 @@ public:
     virtual void Free();
 };
 
-// Keep overlay copies of the palette destructor weak until its main-module owner is linked.
-template <> class cG2DFile<NNSG2dPaletteData, NNS_G2D_BINFILE_SIG_PALETTEDATA> : public cG2DFileBase {
-public:
-    /* 14 */ NNSG2dPaletteData *mData;
-    /* 18 */
-
-    cG2DFile();
-    SDK_WEAK_SYMBOL virtual ~cG2DFile() {}
-    virtual bool LoadData(const void *src);
-    virtual bool Load(const char *path);
-    virtual void Free();
-};
-
 BOOL UnpackG2D(void *file, NNSG2dCellDataBank **data);
 BOOL UnpackG2D(void *file, NNSG2dAnimBankData **data);
 BOOL UnpackG2D(void *file, NNSG2dCharacterData **data);

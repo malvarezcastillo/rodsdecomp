@@ -1775,3 +1775,12 @@ libs/msl/src/MSL_C/critical_regions_NITRO.c:
 libs/msl/src/MSL_C/errno.c:
     complete
     .bss        start:0x020d3700 end:0x020d3704
+
+src/Main/Graphics/CellFileCache.cpp:
+    complete
+    .text       start:0x020a7b34 end:0x020a7eb0
+    .data       start:0x020c99a8 end:0x020c99fc
+
+src/Main/Graphics/CellPackCache.cpp:
+    complete
+    .text       start:0x020a7eb0 end:0x020a7ff4
