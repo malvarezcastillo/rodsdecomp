@@ -863,7 +863,7 @@ void SkillExecution::func_0209f4d8() {
     effect.mRotationY = caster->mDirection;
     cVecFx32 velocity;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
-    RotateY(velocity, params->mVelocityX, params->mVelocityY, params->mVelocityZ, caster->mDirection);
+    RotateY(velocity, params->mVelocity.x, params->mVelocity.y, params->mVelocity.z, caster->mDirection);
     fx32 time;
     if (mSkill->mCharge == 2) {
         time = (params->mLifetime * level->mUnk_00 / 100 - params->mLifetime) << FX32_SHIFT;
@@ -1197,7 +1197,7 @@ void SkillExecution::func_020a01e0() {
     effect.mRotationY = caster->mDirection;
     cVecFx32 velocity;
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
-    RotateY(velocity, params->mVelocityX, params->mVelocityY, params->mVelocityZ, caster->mDirection);
+    RotateY(velocity, params->mVelocity.x, params->mVelocity.y, params->mVelocity.z, caster->mDirection);
     cVecFx32 offset;
     offset.x = 0;
     offset.y = 640;
@@ -1298,7 +1298,7 @@ void SkillExecution::func_020a076c() {
     PlayMotion(mCaster);
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     fx32 time;
-    func_020a13f8(target->GetPosition(), params->mVelocityZ, &time, true);
+    func_020a13f8(target->GetPosition(), params->mVelocity.z, &time, true);
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
 

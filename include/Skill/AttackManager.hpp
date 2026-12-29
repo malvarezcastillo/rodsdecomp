@@ -18,23 +18,22 @@ struct AttackShape {
 };
 
 struct AttackData {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 00 */ s32 mType;
+    /* 04 */ fx32 mInner;
     /* 08 */ fx32 mRadius;
-    /* 0C */ s32 mUnk_0C;
-    /* 10 */ s32 mUnk_10;
+    /* 0C */ s32 mStart;
+    /* 10 */ s32 mEnd;
     /* 14 */ fx32 mHeight;
     /* 18 */ VecFx32 mOffset;
-    /* 24 */ fx32 mVelocityX;
-    /* 28 */ fx32 mVelocityY;
-    /* 2C */ fx32 mVelocityZ;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3C */ s32 mUnk_3C;
-    /* 40 */ u16 mUnk_40;
+    /* 24 */ VecFx32 mVelocity;
+    /* 30 */ fx32 mInitialRadius;
+    /* 34 */ s32 mInitialEnd;
+    /* 38 */ fx32 mInitialHeight;
+    /* 3C */ u16 mRadiusDuration;
+    /* 3E */ u16 mEndDuration;
+    /* 40 */ u16 mHeightDuration;
     /* 42 */ u16 mLifetime;
-    /* 44 */ s32 mUnk_44;
+    /* 44 */ s16 mAccelerationY;
     /* 48 */ u32 mFlags;
     /* 4C */ s32 mUnk_4C;
     /* 50 */ s32 mUnk_50;
