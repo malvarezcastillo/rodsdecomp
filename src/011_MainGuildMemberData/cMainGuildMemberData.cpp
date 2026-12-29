@@ -37,16 +37,16 @@ public:
 
     cMainGuildMemberData();
     virtual ~cMainGuildMemberData();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
     void InitGraphics();
     void DrawText();
     void DrawButtons();
@@ -74,17 +74,17 @@ cMainGuildMemberData::cMainGuildMemberData() :
 }
 
 cMainGuildMemberData::~cMainGuildMemberData() {
-    this->vfunc_1C();
+    this->Release();
     Inventory::GetInstance()->ClearInactiveBonuses();
 }
 
-void cMainGuildMemberData::vfunc_08() {
+void cMainGuildMemberData::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     MenuManager *menu = MenuManager::GetInstance();
     menu->ClearButtons();
     mPressed = ButtonCount;
@@ -117,14 +117,14 @@ void cMainGuildMemberData::InitGraphics() {
                      0, 0);
 }
 
-void cMainGuildMemberData::vfunc_0C() {
+void cMainGuildMemberData::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 5, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 2);
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuildMemberData::vfunc_10() {
+void cMainGuildMemberData::LoadGraphics() {
     s32 unit;
     UnitStats stats;
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
@@ -243,7 +243,7 @@ void cMainGuildMemberData::vfunc_10() {
     mUnitId = unit;
 }
 
-void cMainGuildMemberData::vfunc_18() {
+void cMainGuildMemberData::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -264,14 +264,14 @@ void cMainGuildMemberData::vfunc_18() {
     MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg3);
 }
 
-void cMainGuildMemberData::vfunc_1C() {
-    this->vfunc_18();
+void cMainGuildMemberData::Release() {
+    this->FreeGraphics();
     if (data_020ddb08->GetCharacter(PreviewSlot)) {
         data_020ddb08->DeleteCharacter(PreviewSlot);
     }
 }
 
-void cMainGuildMemberData::vfunc_20(s32 arg) {
+void cMainGuildMemberData::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -279,7 +279,7 @@ void cMainGuildMemberData::vfunc_20(s32 arg) {
     }
 }
 
-u8 cMainGuildMemberData::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
     u32 button = ButtonCount;
     for (u32 i = 0; i < ButtonCount; ++i) {
         if (i == 2 || MenuManager::GetInstance()->IsButtonReady(i)) {
@@ -371,10 +371,10 @@ u8 cMainGuildMemberData::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-s32 cMainGuildMemberData::vfunc_2C(fx32 step) {
+s32 cMainGuildMemberData::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -396,7 +396,7 @@ s32 cMainGuildMemberData::vfunc_2C(fx32 step) {
     return 27;
 }
 
-s32 cMainGuildMemberData::vfunc_30() {
+s32 cMainGuildMemberData::Draw() {
     switch (mState) {
         case 8:
             return 1;

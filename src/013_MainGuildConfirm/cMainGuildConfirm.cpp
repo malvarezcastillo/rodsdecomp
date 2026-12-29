@@ -53,16 +53,16 @@ cMainGuildConfirm::cMainGuildConfirm() :
 }
 
 cMainGuildConfirm::~cMainGuildConfirm() {
-    this->vfunc_1C();
+    this->Release();
 }
 
-void cMainGuildConfirm::vfunc_08() {
+void cMainGuildConfirm::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     s32 job;
     UnitStats stats, saved;
     CharacterAppearance appearance;
@@ -222,7 +222,7 @@ void cMainGuildConfirm::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainGuildConfirm::vfunc_0C() {
+void cMainGuildConfirm::AllocateScreens() {
     mSaves[0] = new(0, NULL, 0) SaveData;
     mSaves[1] = new(0, NULL, 0) SaveData;
     memset(mSaves[0], 0, sizeof(SaveData));
@@ -236,7 +236,7 @@ void cMainGuildConfirm::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuildConfirm::vfunc_10() {
+void cMainGuildConfirm::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -329,7 +329,7 @@ void cMainGuildConfirm::vfunc_10() {
     InitTextMap(mBg3, mTextChars, mTextPalette, 3);
 }
 
-void cMainGuildConfirm::vfunc_18() {
+void cMainGuildConfirm::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -359,8 +359,8 @@ void cMainGuildConfirm::vfunc_18() {
     MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg3);
 }
 
-void cMainGuildConfirm::vfunc_1C() {
-    this->vfunc_18();
+void cMainGuildConfirm::Release() {
+    this->FreeGraphics();
     // The game pairs scalar new with array delete for the two save images.
     if (mSaves[0]) {
         delete[] mSaves[0];
@@ -372,14 +372,14 @@ void cMainGuildConfirm::vfunc_1C() {
     }
 }
 
-void cMainGuildConfirm::vfunc_20(s32 arg) {
+void cMainGuildConfirm::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
     }
 }
 
-u8 cMainGuildConfirm::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
 
     if ((MenuManager::GetInstance()->GetMode() == 28 || MenuManager::GetInstance()->GetMode() == 29) &&
         mResults[MenuManager::GetInstance()->mItemId] == SaveManager::NO_RESPONSE) {
@@ -407,7 +407,7 @@ u8 cMainGuildConfirm::vfunc_5C(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released && mPressed == 0) {
                     MenuManager::GetInstance()->mUnk_E9C                   = 8;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 26;
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetMainMenu()->Close();
                     switch (MenuManager::GetInstance()->GetMode()) {
                         case 10: {
                             s32 view = MenuManager::GetInstance()->mQuestView;
@@ -461,7 +461,7 @@ u8 cMainGuildConfirm::vfunc_5C(MenuTouch *touch, u8 result) {
                         case 10:
                         case 12:
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
-                            MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                            MenuManager::GetInstance()->GetMainMenu()->Close();
                             MenuManager::GetInstance()->func_0206170c(9);
                             break;
                         case 18:
@@ -510,11 +510,11 @@ u8 cMainGuildConfirm::vfunc_5C(MenuTouch *touch, u8 result) {
     }
     return result;
 }
-s32 cMainGuildConfirm::vfunc_2C(fx32 step) {
+s32 cMainGuildConfirm::Update(fx32 step) {
     return this->UpdateFieldMenu(25);
 }
 
-s32 cMainGuildConfirm::vfunc_30() {
+s32 cMainGuildConfirm::Draw() {
     switch (mState) {
         case 8:
             return 1;

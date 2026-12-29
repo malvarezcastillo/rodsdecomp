@@ -7,11 +7,11 @@ namespace MultiMenu {
                          13, 4);
     }
 
-    void LotinMenu::vfunc_0C() {
+    void LotinMenu::AllocateScreens() {
         AllocateMainScreens(*this);
     }
 
-    void LotinMenu::vfunc_10() {
+    void LotinMenu::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {

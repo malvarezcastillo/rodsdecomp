@@ -34,7 +34,7 @@ inline void EnableMenuButton(u8 index) {
 }
 
 inline bool CheckMenuButton(cFieldMenuMode &menu, MenuTouch *touch, u8 index, u8 *result) {
-    if (menu.vfunc_60(touch, index)) {
+    if (menu.HitButton(touch, index)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(index, 1, 1);
             MenuManager::GetInstance()->mPressedButton = index;
@@ -60,7 +60,7 @@ inline bool CancelMenuButton(cFieldMenuMode &menu, const MenuRect *buttons, Menu
     if (index != 0xFF && (touch->flags & 2) &&
         (touch->x < buttons[index].left || touch->x > buttons[index].right || touch->y < buttons[index].top ||
          touch->y > buttons[index].bottom)) {
-        menu.vfunc_58();
+        menu.ResetButtons();
         return true;
     }
     return false;

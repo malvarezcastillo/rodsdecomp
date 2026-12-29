@@ -44,16 +44,16 @@ public:
 
     cMainGuildKafraSelect();
     virtual ~cMainGuildKafraSelect();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
     void InitGraphics();
     void DrawText();
     void DrawButtons();
@@ -87,16 +87,16 @@ cMainGuildKafraSelect::cMainGuildKafraSelect() :
 }
 
 cMainGuildKafraSelect::~cMainGuildKafraSelect() {
-    this->vfunc_1C();
+    this->Release();
 }
 
-void cMainGuildKafraSelect::vfunc_08() {
+void cMainGuildKafraSelect::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mPressed = 9;
     mState   = 6;
 }
@@ -128,7 +128,7 @@ void cMainGuildKafraSelect::InitGraphics() {
     G2_SetBlendAlpha(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 13, 4);
 }
 
-void cMainGuildKafraSelect::vfunc_0C() {
+void cMainGuildKafraSelect::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 1, 6, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 5, 2);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 4, 3);
@@ -136,7 +136,7 @@ void cMainGuildKafraSelect::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuildKafraSelect::vfunc_10() {
+void cMainGuildKafraSelect::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -196,7 +196,7 @@ void cMainGuildKafraSelect::vfunc_10() {
     InitTextMap(mBg3, mTextChars, mTextPalette, 3);
 }
 
-void cMainGuildKafraSelect::vfunc_18() {
+void cMainGuildKafraSelect::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -223,11 +223,11 @@ void cMainGuildKafraSelect::vfunc_18() {
     G2_SetBG0Offset(0, 0);
 }
 
-void cMainGuildKafraSelect::vfunc_1C() {
-    this->vfunc_18();
+void cMainGuildKafraSelect::Release() {
+    this->FreeGraphics();
 }
 
-void cMainGuildKafraSelect::vfunc_20(s32 arg) {
+void cMainGuildKafraSelect::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -235,7 +235,7 @@ void cMainGuildKafraSelect::vfunc_20(s32 arg) {
     }
 }
 
-u8 cMainGuildKafraSelect::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainGuildKafraSelect::HandleTouch(MenuTouch *touch, u8 result) {
     if (mSlideState != 4) {
         return result;
     }
@@ -314,10 +314,10 @@ u8 cMainGuildKafraSelect::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-s32 cMainGuildKafraSelect::vfunc_2C(fx32 step) {
+s32 cMainGuildKafraSelect::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -380,7 +380,7 @@ s32 cMainGuildKafraSelect::vfunc_2C(fx32 step) {
     return 29;
 }
 
-s32 cMainGuildKafraSelect::vfunc_30() {
+s32 cMainGuildKafraSelect::Draw() {
     switch (mState) {
         case 8:
             return 1;

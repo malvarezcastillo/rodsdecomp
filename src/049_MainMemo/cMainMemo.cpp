@@ -41,17 +41,17 @@ public:
 
     cMainMemo();
     virtual ~cMainMemo();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-    virtual bool vfunc_60(MenuTouch *touch, u8 index);
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+    virtual bool HitButton(MenuTouch *touch, u8 index);
 
     void InitGraphics();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -73,7 +73,7 @@ cMainMemo::cMainMemo() :
 }
 
 cMainMemo::~cMainMemo() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cMainMemo::InitGraphics() {
@@ -96,7 +96,7 @@ void cMainMemo::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainMemo::vfunc_0C() {
+void cMainMemo::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 4, 0, 0, 2, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 2);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 3);
@@ -105,7 +105,7 @@ void cMainMemo::vfunc_0C() {
     mRedraw = true;
 }
 
-void cMainMemo::vfunc_10() {
+void cMainMemo::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MI_CpuClear8(G2_GetBG1CharPtr(), 0x1000);
     MI_CpuClear8(G2_GetBG2CharPtr(), 0x6000);
@@ -174,22 +174,22 @@ void cMainMemo::vfunc_10() {
     }
 }
 
-void cMainMemo::vfunc_08() {
+void cMainMemo::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     MenuManager::GetInstance()->func_02061f24(0);
     mState = 6;
 }
 
-s32 cMainMemo::vfunc_2C(fx32 step) {
+s32 cMainMemo::Update(fx32 step) {
     return this->UpdateFieldMenu(35);
 }
 
-s32 cMainMemo::vfunc_30() {
+s32 cMainMemo::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -234,7 +234,7 @@ void cMainMemo::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainMemo::vfunc_20(s32 arg) {
+void cMainMemo::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -243,7 +243,7 @@ void cMainMemo::vfunc_20(s32 arg) {
     }
 }
 
-void cMainMemo::vfunc_18() {
+void cMainMemo::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -269,17 +269,17 @@ void cMainMemo::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainMemo::vfunc_1C() {
+void cMainMemo::Release() {
     if (this != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
     }
 }
 
-u8 cMainMemo::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainMemo::HandleTouch(MenuTouch *touch, u8 result) {
     s32 button = -1;
     if (touch->flags) {
         for (u32 i = 0; i < 8; ++i) {
-            if (this->vfunc_60(touch, i)) {
+            if (this->HitButton(touch, i)) {
                 button = i;
                 break;
             }
@@ -377,6 +377,6 @@ u8 cMainMemo::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainMemo::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainMemo::HitButton(MenuTouch *touch, u8 index) {
     return sButtons[index].Contains(touch);
 }

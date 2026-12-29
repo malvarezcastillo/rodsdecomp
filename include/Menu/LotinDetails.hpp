@@ -1,7 +1,7 @@
 #pragma once
 
 namespace MultiMenu {
-    bool LotinMenu::vfunc_64(MenuTouch *touch, u8 index) {
+    bool LotinMenu::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -9,7 +9,7 @@ namespace MultiMenu {
         LoadMainPalette(block, path);
     }
 
-    void LotinMenu::vfunc_58() {
+    void LotinMenu::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             EnableMenuButton(0);

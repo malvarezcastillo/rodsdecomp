@@ -57,18 +57,18 @@ namespace MultiMenu {
 
         cMultiCharMake();
         virtual ~cMultiCharMake();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void DrawMenu();
@@ -107,16 +107,16 @@ namespace MultiMenu {
     }
 
     cMultiCharMake::~cMultiCharMake() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiCharMake::vfunc_08() {
+    void cMultiCharMake::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         if (MenuManager::GetInstance()->mPreviousMainMenuId != 36) {
             strcpy(mName, data_020ddb30->mLoginName);
             mGender = data_020ddb30->mGender;
@@ -205,11 +205,11 @@ namespace MultiMenu {
                          0, 0);
     }
 
-    void cMultiCharMake::vfunc_0C() {
+    void cMultiCharMake::AllocateScreens() {
         AllocateMainScreens(*this);
     }
 
-    void cMultiCharMake::vfunc_10() {
+    void cMultiCharMake::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
@@ -272,10 +272,10 @@ namespace MultiMenu {
         }
     }
 
-    s32 cMultiCharMake::vfunc_2C(fx32 step) {
+    s32 cMultiCharMake::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -318,7 +318,7 @@ namespace MultiMenu {
         return 49;
     }
 
-    u8 cMultiCharMake::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiCharMake::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
@@ -546,7 +546,7 @@ namespace MultiMenu {
         }
         return result;
     }
-    s32 cMultiCharMake::vfunc_30() {
+    s32 cMultiCharMake::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -883,7 +883,7 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiCharMake::vfunc_20(s32 arg) {
+    void cMultiCharMake::VBlank(s32 arg) {
         CopyMainGraphics(*this);
         if (mLoadedBackground != mBackground) {
             cBuffer buffer(0);
@@ -909,8 +909,8 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiCharMake::vfunc_1C() {
-        this->vfunc_18();
+    void cMultiCharMake::Release() {
+        this->FreeGraphics();
         if (data_020ddb08->GetCharacter(29)) {
             data_020ddb08->DeleteCharacter(29);
         }
@@ -919,7 +919,7 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiCharMake::vfunc_18() {
+    void cMultiCharMake::FreeGraphics() {
         if (mObjChars.IsAllocated()) {
             ReleaseMainResources(*this);
             data_020ddb08->UploadTextures(1);
@@ -931,7 +931,7 @@ namespace MultiMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cMultiCharMake::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cMultiCharMake::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
@@ -939,7 +939,7 @@ namespace MultiMenu {
         return CheckMenuButton(*this, touch, index, result);
     }
 
-    bool cMultiCharMake::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cMultiCharMake::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -947,7 +947,7 @@ namespace MultiMenu {
         LoadMainPalette(block, path);
     }
 
-    void cMultiCharMake::vfunc_58() {
+    void cMultiCharMake::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             EnableMenuButton(0);

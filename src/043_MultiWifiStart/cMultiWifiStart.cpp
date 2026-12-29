@@ -43,18 +43,18 @@ namespace MultiMenu {
 
         cMultiWifiStart();
         virtual ~cMultiWifiStart();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void DrawText();
@@ -86,17 +86,17 @@ namespace MultiMenu {
     }
 
     cMultiWifiStart::~cMultiWifiStart() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiWifiStart::vfunc_08() {
+    void cMultiWifiStart::Init() {
         if (mState != 0) {
             return;
         }
         WifiConnection::GetInstance()->mCharacter = 0xFFFF;
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mLoadedBackground = 0;
         mUnk_61FB         = 0;
         mUnk_61FC         = 180;
@@ -112,10 +112,10 @@ namespace MultiMenu {
 #include "Menu/MultiStartGraphics.hpp"
 
 namespace MultiMenu {
-    s32 cMultiWifiStart::vfunc_2C(fx32 step) {
+    s32 cMultiWifiStart::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -178,7 +178,7 @@ namespace MultiMenu {
         return 56;
     }
 
-    u8 cMultiWifiStart::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiWifiStart::HandleTouch(MenuTouch *touch, u8 result) {
         GameData *game     = data_020ddb30;
         Multiplayer *multi = Multiplayer::GetInstance();
         if (FadeManager::GetInstance()->mFading) {
@@ -215,7 +215,7 @@ namespace MultiMenu {
         return result;
     }
 
-    s32 cMultiWifiStart::vfunc_30() {
+    s32 cMultiWifiStart::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -297,7 +297,7 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiWifiStart::vfunc_20(s32 arg) {
+    void cMultiWifiStart::VBlank(s32 arg) {
         CopyMainGraphics(*this);
         if (mLoadedBackground != mBackground) {
             cBuffer buffer(0);
@@ -317,12 +317,12 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiWifiStart::vfunc_1C() {
-        this->vfunc_18();
+    void cMultiWifiStart::Release() {
+        this->FreeGraphics();
         DeleteCharacters();
     }
 
-    void cMultiWifiStart::vfunc_18() {
+    void cMultiWifiStart::FreeGraphics() {
         FreeMainGraphics(*this);
     }
 
@@ -330,7 +330,7 @@ namespace MultiMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cMultiWifiStart::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cMultiWifiStart::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
@@ -338,7 +338,7 @@ namespace MultiMenu {
         return CheckMenuButton(*this, touch, index, result);
     }
 
-    bool cMultiWifiStart::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cMultiWifiStart::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -346,7 +346,7 @@ namespace MultiMenu {
         LoadMainPalette(block, path);
     }
 
-    void cMultiWifiStart::vfunc_58() {
+    void cMultiWifiStart::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);

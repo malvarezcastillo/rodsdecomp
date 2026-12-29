@@ -26,15 +26,15 @@ namespace TownMenu {
 
         cTownMenuSub();
         virtual ~cTownMenuSub();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
 
         void InitGraphics();
         void func_ov060_0215b630();
@@ -53,10 +53,10 @@ namespace TownMenu {
     }
 
     cTownMenuSub::~cTownMenuSub() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cTownMenuSub::vfunc_08() {
+    void cTownMenuSub::Init() {
         if (mState != 0) {
             return;
         }
@@ -64,8 +64,8 @@ namespace TownMenu {
         GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
         MenuManager::GetInstance()->GetSubBg()->Init(GX_VRAM_SUB_BG_128_C, 0);
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState  = 6;
         mRedraw = true;
     }
@@ -93,7 +93,7 @@ namespace TownMenu {
         G2S_BlendNone();
     }
 
-    void cTownMenuSub::vfunc_0C() {
+    void cTownMenuSub::AllocateScreens() {
         MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
         MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 1, 5, 2);
         MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 1);
@@ -120,7 +120,7 @@ namespace TownMenu {
             break;                                                                \
     }
 
-    void cTownMenuSub::vfunc_10() {
+    void cTownMenuSub::LoadGraphics() {
         MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         MenuManager::GetInstance()->GetSubOam()->Clear();
@@ -207,10 +207,10 @@ namespace TownMenu {
 
 #undef TOWN_BG_PATH
 
-    s32 cTownMenuSub::vfunc_2C(fx32 step) {
+    s32 cTownMenuSub::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -230,14 +230,14 @@ namespace TownMenu {
         return 8;
     }
 
-    u8 cTownMenuSub::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cTownMenuSub::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             result = 0;
         }
         return result;
     }
 
-    s32 cTownMenuSub::vfunc_30() {
+    s32 cTownMenuSub::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -261,7 +261,7 @@ namespace TownMenu {
     void cTownMenuSub::func_ov060_0215b630() {}
     void cTownMenuSub::func_ov060_0215b634() {}
 
-    void cTownMenuSub::vfunc_20(s32 arg) {
+    void cTownMenuSub::VBlank(s32 arg) {
         if (mState == 5 || mState == 6 || mState == 10) {
             MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
             MenuManager::GetInstance()->GetSubOam()->Clear();
@@ -269,11 +269,11 @@ namespace TownMenu {
         }
     }
 
-    void cTownMenuSub::vfunc_1C() {
-        this->vfunc_18();
+    void cTownMenuSub::Release() {
+        this->FreeGraphics();
     }
 
-    void cTownMenuSub::vfunc_18() {
+    void cTownMenuSub::FreeGraphics() {
         if (mObjChars.IsAllocated()) {
             this->ClearText();
             MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));

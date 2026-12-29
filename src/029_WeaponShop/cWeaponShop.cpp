@@ -97,20 +97,20 @@ namespace WeaponShop {
 
         cWeaponShop();
         virtual ~cWeaponShop();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
 
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
 
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -193,16 +193,16 @@ namespace WeaponShop {
     }
 
     cWeaponShop::~cWeaponShop() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cWeaponShop::vfunc_08() {
+    void cWeaponShop::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState                              = 6;
         MenuManager::GetInstance()->mItemId = 0;
         this->InitPage();
@@ -230,14 +230,14 @@ namespace WeaponShop {
         G2_SetBlendAlpha(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 13, 4);
     }
 
-    void cWeaponShop::vfunc_0C() {
+    void cWeaponShop::AllocateScreens() {
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 5, 1);
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 2);
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    void cWeaponShop::vfunc_10() {
+    void cWeaponShop::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
@@ -314,7 +314,7 @@ namespace WeaponShop {
         LoadMainPalette(block, path);
     }
 
-    void cWeaponShop::vfunc_58() {
+    void cWeaponShop::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(1, 1, 0);
@@ -331,10 +331,10 @@ namespace WeaponShop {
         }
     }
 
-    s32 cWeaponShop::vfunc_2C(fx32 step) {
+    s32 cWeaponShop::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -379,7 +379,7 @@ namespace WeaponShop {
                     u8 id = mItems[mIndex].mId;
                     type  = mItems[mIndex].mType;
                     MenuManager::GetInstance()->SetDetailItem(type, id, 0);
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_08();
+                    MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(true, true, 2);
                     this->UpdateDetails();
@@ -394,7 +394,7 @@ namespace WeaponShop {
                     u8 id = mItems[mIndex].mId;
                     type  = mItems[mIndex].mType;
                     MenuManager::GetInstance()->SetDetailItem(type, id, 0);
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_08();
+                    MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
                     mState                               = 5;
@@ -408,7 +408,7 @@ namespace WeaponShop {
         return 42;
     }
 
-    u8 cWeaponShop::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cWeaponShop::HandleTouch(MenuTouch *touch, u8 result) {
         s32 i;
         MenuManager *menu = MenuManager::GetInstance();
         if (FadeManager::GetInstance()->mFading || mButtonTimer > 0) {
@@ -417,7 +417,7 @@ namespace WeaponShop {
         if (mDialog) {
             return this->HandleDialog(touch, result);
         }
-        if (this->vfunc_60(touch, 0)) {
+        if (this->HitButton(touch, 0)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(0, 1, 1);
                 menu->mPressedButton = 0;
@@ -438,7 +438,7 @@ namespace WeaponShop {
                 data_020ddbd8->PlaySound(1);
             }
         }
-        if (this->vfunc_60(touch, 1)) {
+        if (this->HitButton(touch, 1)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(1, 1, 1);
                 menu->mPressedButton = 1;
@@ -450,7 +450,7 @@ namespace WeaponShop {
                 this->OpenDialog();
             }
         }
-        if (this->vfunc_60(touch, 2)) {
+        if (this->HitButton(touch, 2)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(2, 1, 1);
                 menu->mPressedButton = 2;
@@ -465,7 +465,7 @@ namespace WeaponShop {
                 data_020ddbd8->PlaySound(0);
             }
         }
-        if (this->vfunc_60(touch, 3)) {
+        if (this->HitButton(touch, 3)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(3, 1, 1);
                 menu->mPressedButton = 3;
@@ -481,7 +481,7 @@ namespace WeaponShop {
             }
         }
         for (i = 0; i < 6; ++i) {
-            if (this->vfunc_60(touch, i + 10)) {
+            if (this->HitButton(touch, i + 10)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     menu->mPressedButton = i + 10;
                     result               = 1;
@@ -498,7 +498,7 @@ namespace WeaponShop {
                 }
             }
         }
-        if (this->vfunc_60(touch, 4)) {
+        if (this->HitButton(touch, 4)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 menu->SetButtonState(4, 1, 1);
                 menu->mPressedButton = 4;
@@ -521,7 +521,7 @@ namespace WeaponShop {
             }
         }
         for (s32 i = 0; i < 3; ++i) {
-            if (mFaces[i].mLoaded && this->vfunc_60(touch, i + 5)) {
+            if (mFaces[i].mLoaded && this->HitButton(touch, i + 5)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     menu->SetButtonState(i + 5, 1, 1);
                     menu->mPressedButton = i + 5;
@@ -542,7 +542,7 @@ namespace WeaponShop {
         return result;
     }
 
-    s32 cWeaponShop::vfunc_30() {
+    s32 cWeaponShop::Draw() {
         switch (mState) {
             case 10:
                 break;
@@ -690,7 +690,7 @@ namespace WeaponShop {
         }
     }
 
-    void cWeaponShop::vfunc_20(s32 arg) {
+    void cWeaponShop::VBlank(s32 arg) {
         if (mState != 5 && mState != 6 && mState != 10) {
             return;
         }
@@ -728,14 +728,14 @@ namespace WeaponShop {
         }
     }
 
-    void cWeaponShop::vfunc_1C() {
+    void cWeaponShop::Release() {
         if (mSelf != NULL) {
-            this->vfunc_18();
+            this->FreeGraphics();
             mSelf = NULL;
         }
     }
 
-    void cWeaponShop::vfunc_18() {
+    void cWeaponShop::FreeGraphics() {
         if (!mObjChars.IsAllocated()) {
             return;
         }
@@ -891,7 +891,7 @@ namespace WeaponShop {
             MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
         }
-        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
         MenuManager::GetInstance()->mUnk_E9C              = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
@@ -905,7 +905,7 @@ namespace WeaponShop {
             }
             return result;
         }
-        if (this->vfunc_60(touch, 8)) {
+        if (this->HitButton(touch, 8)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(8, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 8;
@@ -918,7 +918,7 @@ namespace WeaponShop {
                 data_020ddbd8->PlaySound(32);
             }
         }
-        if (this->vfunc_60(touch, 9)) {
+        if (this->HitButton(touch, 9)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(9, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 9;
@@ -1058,7 +1058,7 @@ namespace WeaponShop {
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
             this->SelectCharacter();
         }
-        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
         MenuManager::GetInstance()->mUnk_E9C              = 10;
         MenuManager::GetInstance()->mUnk_EBA              = false;
@@ -1069,11 +1069,11 @@ namespace WeaponShop {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cWeaponShop::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cWeaponShop::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
-    bool cWeaponShop::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cWeaponShop::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 

@@ -38,18 +38,18 @@ namespace MultiMenu {
 
         cMultiGameOver();
         virtual ~cMultiGameOver();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void DrawOptions();
@@ -89,16 +89,16 @@ namespace MultiMenu {
     }
 
     cMultiGameOver::~cMultiGameOver() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiGameOver::vfunc_08() {
+    void cMultiGameOver::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState        = 6;
         mLoadedScreen = 1;
         mPlayers      = Multiplayer::GetInstance()->GetAidBitmap();
@@ -124,11 +124,11 @@ namespace MultiMenu {
         G2_SetBlendAlpha(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 13, 4);
     }
 
-    void cMultiGameOver::vfunc_0C() {
+    void cMultiGameOver::AllocateScreens() {
         AllocateMainScreens(*this);
     }
 
-    void cMultiGameOver::vfunc_10() {
+    void cMultiGameOver::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
@@ -184,10 +184,10 @@ namespace MultiMenu {
         }
     }
 
-    s32 cMultiGameOver::vfunc_2C(fx32 step) {
+    s32 cMultiGameOver::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -219,7 +219,7 @@ namespace MultiMenu {
         return 59;
     }
 
-    u8 cMultiGameOver::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiGameOver::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
@@ -275,7 +275,7 @@ namespace MultiMenu {
         }
     }
 
-    s32 cMultiGameOver::vfunc_30() {
+    s32 cMultiGameOver::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -391,7 +391,7 @@ namespace MultiMenu {
         DrawMainCell(&mCells, &mAnimations, 190, 0, mObjChars, mObjPalette, 2, 135, 0);
     }
 
-    void cMultiGameOver::vfunc_20(s32 arg) {
+    void cMultiGameOver::VBlank(s32 arg) {
         if (mState == 5 || mState == 6 || mState == 10) {
             MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
             MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -415,11 +415,11 @@ namespace MultiMenu {
         mLoadedScreen = mScreen;
     }
 
-    void cMultiGameOver::vfunc_1C() {
-        this->vfunc_18();
+    void cMultiGameOver::Release() {
+        this->FreeGraphics();
     }
 
-    void cMultiGameOver::vfunc_18() {
+    void cMultiGameOver::FreeGraphics() {
         FreeMainGraphics(*this);
     }
 
@@ -427,7 +427,7 @@ namespace MultiMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cMultiGameOver::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cMultiGameOver::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
@@ -435,7 +435,7 @@ namespace MultiMenu {
         return CheckMenuButton(*this, touch, index, result);
     }
 
-    bool cMultiGameOver::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cMultiGameOver::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -443,7 +443,7 @@ namespace MultiMenu {
         LoadMainPalette(block, path);
     }
 
-    void cMultiGameOver::vfunc_58() {
+    void cMultiGameOver::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(2, 1, 0);
@@ -551,7 +551,7 @@ namespace MultiMenu {
             data_020ddb30->mFloor                                  = 0;
             MenuManager::GetInstance()->mUnk_E9C                   = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
-            MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+            MenuManager::GetInstance()->GetMainMenu()->Close();
         } else {
             this->LeaveGame();
             this->SetPage(1);

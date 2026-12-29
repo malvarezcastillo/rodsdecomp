@@ -50,15 +50,15 @@ namespace FieldText {
 
         cFieldText();
         virtual ~cFieldText();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
 
         void InitGraphics();
         void DrawText();
@@ -80,16 +80,16 @@ namespace FieldText {
     }
 
     cFieldText::~cFieldText() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cFieldText::vfunc_08() {
+    void cFieldText::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState    = 6;
         mIconX    = 228 * FX32_ONE;
         mIconY    = 188 * FX32_ONE;
@@ -116,13 +116,13 @@ namespace FieldText {
         G2S_BlendNone();
     }
 
-    void cFieldText::vfunc_0C() {
+    void cFieldText::AllocateScreens() {
         MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
         MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 0, 2);
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    void cFieldText::vfunc_10() {
+    void cFieldText::LoadGraphics() {
         MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         MenuManager::GetInstance()->GetSubOam()->Clear();
@@ -182,10 +182,10 @@ namespace FieldText {
         }
     }
 
-    s32 cFieldText::vfunc_2C(fx32 step) {
+    s32 cFieldText::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -206,14 +206,14 @@ namespace FieldText {
         return 7;
     }
 
-    u8 cFieldText::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cFieldText::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             result = 0;
         }
         return result;
     }
 
-    s32 cFieldText::vfunc_30() {
+    s32 cFieldText::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -408,7 +408,7 @@ namespace FieldText {
         menu->GetSubOam()->DrawAnimation(&mIcon, mIconX >> FX32_SHIFT, mIconY >> FX32_SHIFT, tile, palette, priority);
     }
 
-    void cFieldText::vfunc_20(s32 arg) {
+    void cFieldText::VBlank(s32 arg) {
         if (mState == 5 || mState == 6 || mState == 10) {
             MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
             MenuManager::GetInstance()->GetSubOam()->Clear();
@@ -416,11 +416,11 @@ namespace FieldText {
         }
     }
 
-    void cFieldText::vfunc_1C() {
-        this->vfunc_18();
+    void cFieldText::Release() {
+        this->FreeGraphics();
     }
 
-    void cFieldText::vfunc_18() {
+    void cFieldText::FreeGraphics() {
         if (!mObjChars.IsAllocated()) {
             return;
         }

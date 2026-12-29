@@ -79,17 +79,17 @@ cMainGuildDone::cMainGuildDone() :
 }
 
 cMainGuildDone::~cMainGuildDone() {
-    this->vfunc_1C();
+    this->Release();
 }
 
-void cMainGuildDone::vfunc_08() {
+void cMainGuildDone::Init() {
     bool loaded = false;
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     s32 job;
 
     UnitStats stats;
@@ -310,7 +310,7 @@ void cMainGuildDone::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainGuildDone::vfunc_0C() {
+void cMainGuildDone::AllocateScreens() {
 
     mSave = new(0, NULL, 0) SaveData;
     memset(mSave, 0, sizeof(SaveData));
@@ -331,7 +331,7 @@ void cMainGuildDone::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuildDone::vfunc_10() {
+void cMainGuildDone::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -424,7 +424,7 @@ void cMainGuildDone::vfunc_10() {
     InitTextMap(mBg3, mTextChars, mTextPalette, 3);
 }
 
-void cMainGuildDone::vfunc_18() {
+void cMainGuildDone::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -453,15 +453,15 @@ void cMainGuildDone::vfunc_18() {
     MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg3);
 }
 
-void cMainGuildDone::vfunc_1C() {
-    this->vfunc_18();
+void cMainGuildDone::Release() {
+    this->FreeGraphics();
     if (mSave) {
         delete[] mSave;
         mSave = NULL;
     }
 }
 
-void cMainGuildDone::vfunc_20(s32 arg) {
+void cMainGuildDone::VBlank(s32 arg) {
     if (mUpdateBackground) {
         mUpdateBackground = false;
         CopyBgScreen(mScreen, mBg1, mBgChars, mBgPalette, 1, false);
@@ -478,7 +478,7 @@ void cMainGuildDone::vfunc_20(s32 arg) {
     }
 }
 
-u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
     if (mResult == SaveManager::NO_RESPONSE) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
@@ -506,7 +506,7 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                 } else {
 
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->func_0206170c(9);
                 }
                 data_020ddbd8->PlaySound(0);
@@ -514,15 +514,15 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
             }
             case 19:
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 5;
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->func_0206170c(14);
                 data_020ddbd8->PlaySound(0);
                 break;
             case 25:
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetSubMenu()->Close();
+                MenuManager::GetInstance()->GetMainMenu()->Close();
                 data_020ddb30->mMode          = 8;
                 data_020ddb30->mNameEntryType = mIndex - 1;
                 MenuManager::GetInstance()->func_0206170c(26);
@@ -530,9 +530,9 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                 break;
             case 38:
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 5;
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->func_0206170c(33);
                 data_020ddbd8->PlaySound(0);
                 break;
@@ -559,7 +559,7 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                         ReturnToFieldMenu();
                     } else {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = next;
-                        MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                        MenuManager::GetInstance()->GetMainMenu()->Close();
                         MenuManager::GetInstance()->func_0206170c(0);
                     }
                 } else if (data_020ddb30->mMode == 2) {
@@ -571,9 +571,9 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->func_0206170c(0);
                 } else {
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->func_0206170c(27);
                 }
                 Inventory::GetInstance()->UpdateBonuses(0, NULL);
@@ -581,9 +581,9 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
                 break;
             case 39:
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 5;
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->func_0206170c(33);
                 data_020ddbd8->PlaySound(0);
                 break;
@@ -666,10 +666,10 @@ u8 cMainGuildDone::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-s32 cMainGuildDone::vfunc_2C(fx32 step) {
+s32 cMainGuildDone::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -689,7 +689,7 @@ s32 cMainGuildDone::vfunc_2C(fx32 step) {
     return 26;
 }
 
-s32 cMainGuildDone::vfunc_30() {
+s32 cMainGuildDone::Draw() {
     switch (mState) {
         case 8:
             return 1;

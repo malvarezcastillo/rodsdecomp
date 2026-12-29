@@ -6,11 +6,11 @@ namespace MultiMenu {
         InitMainGraphics();
     }
 
-    void StartMenu::vfunc_0C() {
+    void StartMenu::AllocateScreens() {
         AllocateMainScreens(*this);
     }
 
-    void StartMenu::vfunc_10() {
+    void StartMenu::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {

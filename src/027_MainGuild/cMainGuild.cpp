@@ -78,18 +78,18 @@ public:
 
     cMainGuild();
     virtual ~cMainGuild();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
-    virtual void vfunc_58();
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-    virtual bool vfunc_60(MenuTouch *touch, u8 index);
-    virtual bool vfunc_64(MenuTouch *touch, u8 index);
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
+    virtual void ResetButtons();
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+    virtual bool HitButton(MenuTouch *touch, u8 index);
+    virtual bool CancelButton(MenuTouch *touch, u8 index);
 
     void BuildList();
     void UpdateSelection(bool clamp);
@@ -239,10 +239,10 @@ cMainGuild::cMainGuild() :
 }
 
 cMainGuild::~cMainGuild() {
-    this->vfunc_1C();
+    this->Release();
 }
 
-void cMainGuild::vfunc_08() {
+void cMainGuild::Init() {
     if (mState != 0) {
         return;
     }
@@ -256,8 +256,8 @@ void cMainGuild::vfunc_08() {
     menu->ClearNotice();
     this->BuildList();
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mState = 6;
     for (s32 i = 1; i <= 3; ++i) {
         menu->SetButtonOffset(i, -32, 0);
@@ -371,7 +371,7 @@ void cMainGuild::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainGuild::vfunc_0C() {
+void cMainGuild::AllocateScreens() {
     MenuManager *menu = MenuManager::GetInstance();
     menu->GetMainBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 4, 0);
     menu->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
@@ -380,7 +380,7 @@ void cMainGuild::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuild::vfunc_10() {
+void cMainGuild::LoadGraphics() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     menu->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
@@ -501,7 +501,7 @@ void cMainGuild::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMainPalette(block, path);
 }
 
-void cMainGuild::vfunc_18() {
+void cMainGuild::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -529,17 +529,17 @@ void cMainGuild::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainGuild::vfunc_1C() {
+void cMainGuild::Release() {
     if (mUnk_04) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mUnk_04 = NULL;
     }
 }
 
-s32 cMainGuild::vfunc_2C(fx32 step) {
+s32 cMainGuild::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -599,7 +599,7 @@ void cMainGuild::Swap(s32 &a, s32 &b) {
     b        = temp;
 }
 
-s32 cMainGuild::vfunc_30() {
+s32 cMainGuild::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -958,7 +958,7 @@ void cMainGuild::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuild::vfunc_20(s32 arg) {
+void cMainGuild::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         Face *face = mFaces;
         for (s32 i = 0; i < 3; i++, face++) {
@@ -972,37 +972,37 @@ void cMainGuild::vfunc_20(s32 arg) {
     mChangingPage = false;
 }
 
-u8 cMainGuild::vfunc_5C(MenuTouch *touch, u8 result) {
-    if (this->vfunc_60(touch, 0)) {
+u8 cMainGuild::HandleTouch(MenuTouch *touch, u8 result) {
+    if (this->HitButton(touch, 0)) {
         return this->HandleBack(touch, result);
     }
     MenuManager *menu = MenuManager::GetInstance();
-    if (menu->IsButtonReady(1) && this->vfunc_60(touch, 1)) {
+    if (menu->IsButtonReady(1) && this->HitButton(touch, 1)) {
         return this->HandleDetails(touch, result);
     }
     if (mPageCount > 1) {
-        if (this->vfunc_60(touch, 4)) {
+        if (this->HitButton(touch, 4)) {
             return this->HandleNext(touch, result);
         }
-        if (this->vfunc_60(touch, 5)) {
+        if (this->HitButton(touch, 5)) {
             return this->HandlePrevious(touch, result);
         }
     }
     switch (MenuManager::GetInstance()->GetMode()) {
         case 14:
-            if (data_020ddb30->mMode != 11 && menu->IsButtonReady(3) && this->vfunc_60(touch, 3)) {
+            if (data_020ddb30->mMode != 11 && menu->IsButtonReady(3) && this->HitButton(touch, 3)) {
                 return this->HandleDismiss(touch, result);
             }
         // Fall through.
         case 20:
         case 33:
-            if (menu->IsButtonReady(2) && this->vfunc_60(touch, 2)) {
+            if (menu->IsButtonReady(2) && this->HitButton(touch, 2)) {
                 return this->HandleAction(touch, result);
             }
             break;
     }
     for (s32 i = 0; i < 3; i++) {
-        if (this->vfunc_60(touch, 6 + i)) {
+        if (this->HitButton(touch, 6 + i)) {
             return this->HandleRow(i, touch, result);
         }
     }
@@ -1066,7 +1066,7 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
                     }
                 } else {
                     main->mNextMenuId = 24;
-                    main->vfunc_48();
+                    main->Close();
                     manager->func_0206170c(1);
                 }
                 break;
@@ -1074,9 +1074,9 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
             case 0:
             default:
                 main->mNextMenuId = 11;
-                main->vfunc_48();
+                main->Close();
                 sub->mNextMenuId = 1;
-                sub->vfunc_48();
+                sub->Close();
                 break;
         }
         data_020ddbd8->PlaySound(1);
@@ -1124,9 +1124,9 @@ void cMainGuild::ShowDetails() {
             if (id < 16 && (unit->mFlags & 1)) {
                 menu->mUnk_E9C   = 8;
                 sub->mNextMenuId = 1;
-                sub->vfunc_48();
+                sub->Close();
                 main->mNextMenuId = 27;
-                main->vfunc_48();
+                main->Close();
                 manager->func_0206170c(15);
                 manager->mCharacterSource = 1;
             } else {
@@ -1137,9 +1137,9 @@ void cMainGuild::ShowDetails() {
         case 20: {
             menu->mUnk_E9C   = 8;
             sub->mNextMenuId = 1;
-            sub->vfunc_48();
+            sub->Close();
             main->mNextMenuId = 27;
-            main->vfunc_48();
+            main->Close();
             manager->func_0206170c(21);
             manager->mCharacterSource = 2;
             break;
@@ -1150,9 +1150,9 @@ void cMainGuild::ShowDetails() {
             if (id < 16 && (unit->mFlags & 1)) {
                 menu->mUnk_E9C   = 8;
                 sub->mNextMenuId = 1;
-                sub->vfunc_48();
+                sub->Close();
                 main->mNextMenuId = 27;
-                main->vfunc_48();
+                main->Close();
                 manager->func_0206170c(34);
                 manager->mCharacterSource = 1;
             } else {
@@ -1166,9 +1166,9 @@ void cMainGuild::ShowDetails() {
             if (id < 16 && (unit->mFlags & 1)) {
                 menu->mUnk_E9C   = 8;
                 sub->mNextMenuId = 1;
-                sub->vfunc_48();
+                sub->Close();
                 main->mNextMenuId = 27;
-                main->vfunc_48();
+                main->Close();
                 manager->mCharacterSource = 1;
             } else {
                 success = false;
@@ -1300,7 +1300,7 @@ bool cMainGuild::Recruit(bool check) {
     MenuManager::GetInstance()->mUnk_E9C = 8;
     cFieldMenuMode *main                 = MenuManager::GetInstance()->GetMainMenu();
     main->mNextMenuId                    = 25;
-    main->vfunc_48();
+    main->Close();
     manager->func_0206170c(24);
     manager->mCharacterSource = 2;
     this->SaveSelection();
@@ -1335,12 +1335,12 @@ bool cMainGuild::ChangeJob(bool check) {
                     if (Inventory::GetInstance()->CanUnequipAll(unit->mAppearance.mUnitId)) {
                         menu->mUnk_E9C    = 8;
                         main->mNextMenuId = 25;
-                        main->vfunc_48();
+                        main->Close();
                         manager->func_0206170c(37);
                     } else {
                         menu->mUnk_E9C    = 8;
                         main->mNextMenuId = 26;
-                        main->vfunc_48();
+                        main->Close();
                         manager->func_0206170c(39);
                     }
                     manager->mCharacterSource = 1;
@@ -1417,9 +1417,9 @@ u8 cMainGuild::HandleDismiss(MenuTouch *touch, u8 result) {
                 cFieldMenuMode *sub  = MenuManager::GetInstance()->GetSubMenu();
                 menu->mUnk_E9C       = 8;
                 sub->mNextMenuId     = 5;
-                sub->vfunc_48();
+                sub->Close();
                 main->mNextMenuId = 25;
-                main->vfunc_48();
+                main->Close();
                 MenuManager *manager = MenuManager::GetInstance();
                 manager->func_0206170c(18);
                 manager->mCharacterSource = 1;
@@ -1455,7 +1455,7 @@ u8 cMainGuild::HandleRow(s32 row, MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainGuild::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainGuild::HitButton(MenuTouch *touch, u8 index) {
     if (index < 9 && this->Hit(touch, index)) {
         return true;
     }
@@ -1466,15 +1466,15 @@ bool cMainGuild::InRange(u32 value, u32 min, u32 max) {
     return value >= min && value <= max;
 }
 
-bool cMainGuild::vfunc_64(MenuTouch *touch, u8 index) {
+bool cMainGuild::CancelButton(MenuTouch *touch, u8 index) {
     if (index < 9 && (touch->flags & MenuTouch::Held) && !this->Hit(touch, index)) {
-        this->vfunc_58();
+        this->ResetButtons();
         return true;
     }
     return false;
 }
 
-void cMainGuild::vfunc_58() {
+void cMainGuild::ResetButtons() {
     MenuManager *menu = MenuManager::GetInstance();
     if (menu->mUnk_1013) {
         menu->mPressedButton = 0xff;

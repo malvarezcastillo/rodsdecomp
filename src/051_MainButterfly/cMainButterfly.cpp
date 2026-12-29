@@ -40,7 +40,7 @@ cMainButterfly::cMainButterfly() :
 }
 
 cMainButterfly::~cMainButterfly() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cMainButterfly::InitGraphics() {
@@ -69,7 +69,7 @@ void cMainButterfly::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainButterfly::vfunc_0C() {
+void cMainButterfly::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 2, 2);
@@ -78,7 +78,7 @@ void cMainButterfly::vfunc_0C() {
     mRedraw = true;
 }
 
-void cMainButterfly::vfunc_10() {
+void cMainButterfly::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MI_CpuClear8(G2_GetBG0CharPtr(), 0x6000);
     MI_CpuClear8(G2_GetBG1CharPtr(), 0x6000);
@@ -134,23 +134,23 @@ void cMainButterfly::vfunc_10() {
     }
 }
 
-void cMainButterfly::vfunc_08() {
+void cMainButterfly::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mStep        = 0;
     mPressed     = -1;
     mDestination = -1;
     mState       = 6;
 }
 
-s32 cMainButterfly::vfunc_2C(fx32 step) {
+s32 cMainButterfly::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -169,7 +169,7 @@ s32 cMainButterfly::vfunc_2C(fx32 step) {
     return 35;
 }
 
-s32 cMainButterfly::vfunc_30() {
+s32 cMainButterfly::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -272,7 +272,7 @@ void cMainButterfly::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainButterfly::vfunc_20(s32 arg) {
+void cMainButterfly::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -280,7 +280,7 @@ void cMainButterfly::vfunc_20(s32 arg) {
     }
 }
 
-void cMainButterfly::vfunc_18() {
+void cMainButterfly::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -305,13 +305,13 @@ void cMainButterfly::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainButterfly::vfunc_1C() {
+void cMainButterfly::Release() {
     if (this != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
     }
 }
 
-u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
     switch (mStep) {
         case 0: {
             s32 map                = mMap;
@@ -362,7 +362,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                             continue;
                         }
                     }
-                    if (this->vfunc_60(touch, i)) {
+                    if (this->HitButton(touch, i)) {
                         button = i;
                         break;
                     }
@@ -382,9 +382,9 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                             } else {
                                 MenuManager::GetInstance()->mUnk_E9C                  = 8;
                                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
-                                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                                MenuManager::GetInstance()->GetSubMenu()->Close();
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 13;
-                                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                                MenuManager::GetInstance()->GetMainMenu()->Close();
                             }
                             data_020ddbd8->PlaySound(1);
                         }
@@ -436,7 +436,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
             }
             break;
         case 34:
-            if (this->vfunc_60(touch, 6)) {
+            if (this->HitButton(touch, 6)) {
                 if (touch->flags == 1) {
                     mPressed = 6;
                 } else if (touch->flags == 4 && mPressed == 6) {
@@ -474,7 +474,7 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
                     ReturnToFieldMenu();
                     data_020ddbd8->PlaySound(98);
                 }
-            } else if (this->vfunc_60(touch, 7)) {
+            } else if (this->HitButton(touch, 7)) {
                 if (touch->flags == 1) {
                     mPressed = 7;
                 } else if (touch->flags == 4 && mPressed == 7) {
@@ -495,6 +495,6 @@ u8 cMainButterfly::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainButterfly::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainButterfly::HitButton(MenuTouch *touch, u8 index) {
     return sButtons[index].Contains(touch);
 }

@@ -51,7 +51,7 @@ cFieldMenu::cFieldMenu() :
 }
 
 cFieldMenu::~cFieldMenu() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cFieldMenu::InitGraphics() {
@@ -77,7 +77,7 @@ void cFieldMenu::InitGraphics() {
     G2S_SetBlendAlpha(GX_PLANEMASK_NONE, GX_PLANEMASK_BG1, 8, 8);
 }
 
-void cFieldMenu::vfunc_0C() {
+void cFieldMenu::AllocateScreens() {
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 4, 0);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 2, 0, 0, 2);
@@ -86,7 +86,7 @@ void cFieldMenu::vfunc_0C() {
     mRedraw = true;
 }
 
-void cFieldMenu::vfunc_10() {
+void cFieldMenu::LoadGraphics() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
     MI_CpuClear8(G2S_GetBG0CharPtr(), 0x6000);
@@ -201,11 +201,11 @@ void cFieldMenu::vfunc_10() {
     }
 }
 
-void cFieldMenu::vfunc_08() {
+void cFieldMenu::Init() {
     if (mState == 0) {
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mItemId = MenuManager::GetInstance()->mItemId;
         mZeny   = Inventory::GetInstance()->mZeny;
         switch (MenuManager::GetInstance()->GetMode()) {
@@ -250,10 +250,10 @@ void cFieldMenu::vfunc_08() {
     }
 }
 
-s32 cFieldMenu::vfunc_2C(fx32 step) {
+s32 cFieldMenu::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -273,7 +273,7 @@ s32 cFieldMenu::vfunc_2C(fx32 step) {
     return 1;
 }
 
-s32 cFieldMenu::vfunc_30() {
+s32 cFieldMenu::Draw() {
     switch (mState) {
         case 0:
         case 1:
@@ -973,7 +973,7 @@ void cFieldMenu::ClearText() {
     MI_CpuClearFast(mLabels, sizeof(mLabels));
 }
 
-void cFieldMenu::vfunc_20(s32 arg) {
+void cFieldMenu::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         MI_CpuCopyFast(mBars, mBarChars.GetAddress(), sizeof(mBars));
@@ -982,7 +982,7 @@ void cFieldMenu::vfunc_20(s32 arg) {
     }
 }
 
-void cFieldMenu::vfunc_18() {
+void cFieldMenu::FreeGraphics() {
     s32 i;
     if (mGaugeChars.IsAllocated()) {
         MenuManager *menu = MenuManager::GetInstance();
@@ -1025,18 +1025,18 @@ void cFieldMenu::vfunc_18() {
     }
 }
 
-void cFieldMenu::vfunc_1C() {
+void cFieldMenu::Release() {
     if (mSelf != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }
 
-bool cFieldMenu::vfunc_60(MenuTouch *touch, u8 index) {
+bool cFieldMenu::HitButton(MenuTouch *touch, u8 index) {
     return false;
 }
 
-bool cFieldMenu::vfunc_64(MenuTouch *touch, u8 index) {
+bool cFieldMenu::CancelButton(MenuTouch *touch, u8 index) {
     return false;
 }
 

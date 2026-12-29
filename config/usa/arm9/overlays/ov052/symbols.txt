@@ -2,20 +2,20 @@ _ZN13cMainPasswordC1Ev kind:function(arm,size=0x168) addr:0x021510c0
 _ZN13cMainPasswordD1Ev kind:function(arm,size=0xf0) addr:0x02151228
 _ZN13cMainPasswordD0Ev kind:function(arm,size=0xf8) addr:0x02151318
 _ZN13cMainPassword12InitGraphicsEv kind:function(arm,size=0x11c) addr:0x02151410
-_ZN13cMainPassword8vfunc_0CEv kind:function(arm,size=0x1a4) addr:0x0215152c
-_ZN13cMainPassword8vfunc_10Ev kind:function(arm,size=0x604) addr:0x021516d0
-_ZN13cMainPassword8vfunc_08Ev kind:function(arm,size=0x54) addr:0x02151cd4
-_ZN13cMainPassword8vfunc_2CEi kind:function(arm,size=0x124) addr:0x02151d28
-_ZN13cMainPassword8vfunc_30Ev kind:function(arm,size=0x60) addr:0x02151e4c
+_ZN13cMainPassword15AllocateScreensEv kind:function(arm,size=0x1a4) addr:0x0215152c
+_ZN13cMainPassword12LoadGraphicsEv kind:function(arm,size=0x604) addr:0x021516d0
+_ZN13cMainPassword4InitEv kind:function(arm,size=0x54) addr:0x02151cd4
+_ZN13cMainPassword6UpdateEi kind:function(arm,size=0x124) addr:0x02151d28
+_ZN13cMainPassword4DrawEv kind:function(arm,size=0x60) addr:0x02151e4c
 _ZN13cMainPassword11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x90) addr:0x02151eac
 _ZN13cMainPassword8DrawTextEv kind:function(arm,size=0x3cc) addr:0x02151f3c
 _ZN13cMainPassword11DrawButtonsEv kind:function(arm,size=0x1cc) addr:0x02152308
 _ZN13cMainPassword9ClearTextEv kind:function(arm,size=0x18) addr:0x021524d4
-_ZN13cMainPassword8vfunc_20Ei kind:function(arm,size=0x4c) addr:0x021524ec
-_ZN13cMainPassword8vfunc_18Ev kind:function(arm,size=0x164) addr:0x02152538
-_ZN13cMainPassword8vfunc_1CEv kind:function(arm,size=0x1c) addr:0x0215269c
-_ZN13cMainPassword8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x794) addr:0x021526b8
-_ZN13cMainPassword8vfunc_60EP9MenuTouchh kind:function(arm,size=0x64) addr:0x02152e4c
+_ZN13cMainPassword6VBlankEi kind:function(arm,size=0x4c) addr:0x021524ec
+_ZN13cMainPassword12FreeGraphicsEv kind:function(arm,size=0x164) addr:0x02152538
+_ZN13cMainPassword7ReleaseEv kind:function(arm,size=0x1c) addr:0x0215269c
+_ZN13cMainPassword11HandleTouchEP9MenuTouchh kind:function(arm,size=0x794) addr:0x021526b8
+_ZN13cMainPassword9HitButtonEP9MenuTouchh kind:function(arm,size=0x64) addr:0x02152e4c
 sButtons kind:data(any) addr:0x02152eb0 local
 _ZTI13cMainPassword kind:data(any) addr:0x02152ee0
 sEventItems kind:data(any) addr:0x02152eec local

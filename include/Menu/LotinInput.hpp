@@ -1,7 +1,7 @@
 #pragma once
 
 namespace MultiMenu {
-    void LotinMenu::vfunc_20(s32 arg) {
+    void LotinMenu::VBlank(s32 arg) {
         if (mState == 5 || mState == 6 || mState == 10) {
             MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
             MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -31,11 +31,11 @@ namespace MultiMenu {
         }
     }
 
-    void LotinMenu::vfunc_1C() {
-        this->vfunc_18();
+    void LotinMenu::Release() {
+        this->FreeGraphics();
     }
 
-    void LotinMenu::vfunc_18() {
+    void LotinMenu::FreeGraphics() {
         if (mObjChars.IsAllocated()) {
             this->ClearText();
             MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -52,7 +52,7 @@ namespace MultiMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool LotinMenu::vfunc_60(MenuTouch *touch, u8 index) {
+    bool LotinMenu::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
@@ -65,7 +65,7 @@ namespace MultiMenu {
             if (i + menu.mListPage * count >= menu.mCount) {
                 break;
             }
-            if (menu.vfunc_60(touch, first + i)) {
+            if (menu.HitButton(touch, first + i)) {
                 if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
                     MenuManager *manager = MenuManager::GetInstance();
                     manager->SetButtonState(first + i, 1, 1);

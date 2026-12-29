@@ -100,18 +100,18 @@ namespace MultiMenu {
 
         cMultiLotin();
         virtual ~cMultiLotin();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void UpdateRolls(fx32 step);
@@ -222,16 +222,16 @@ namespace MultiMenu {
     }
 
     cMultiLotin::~cMultiLotin() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiLotin::vfunc_08() {
+    void cMultiLotin::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState            = 6;
         mLoadedBackground = 0;
         if (MenuManager::GetInstance()->mPreviousMainMenuId == 26) {
@@ -288,7 +288,7 @@ namespace MultiMenu {
 #include "Menu/LotinGraphics.hpp"
 
 namespace MultiMenu {
-    s32 cMultiLotin::vfunc_2C(fx32 step) {
+    s32 cMultiLotin::Update(fx32 step) {
         if (IsLocal()) {
             Multiplayer::GetInstance()->CheckLocalError();
         } else if (IsWifi()) {
@@ -296,7 +296,7 @@ namespace MultiMenu {
         }
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -375,7 +375,7 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->SetDetailItem(type, id, 0);
                         MenuManager::GetInstance()->mUnk_EA0 = 4;
                     }
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_08();
+                    MenuManager::GetInstance()->GetSubMenu()->Init();
                     if (mItems[mIndex].mType == ITEM_CARD) {
                         this->GetDetails()->ShowCard(mItems[mIndex].mId);
                     }
@@ -385,7 +385,7 @@ namespace MultiMenu {
                     MenuManager::GetInstance()->mUnk_E9C = 5;
                 } else {
                     MenuManager::GetInstance()->LoadMenu(true, 7);
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_08();
+                    MenuManager::GetInstance()->GetSubMenu()->Init();
                     MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                     FadeManager::GetInstance()->FadeIn(false, true, 2);
                     mState                               = 5;
@@ -469,7 +469,7 @@ namespace MultiMenu {
         }
     }
 
-    u8 cMultiLotin::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiLotin::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
@@ -679,7 +679,7 @@ namespace MultiMenu {
         }
     }
 
-    s32 cMultiLotin::vfunc_30() {
+    s32 cMultiLotin::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -1304,7 +1304,7 @@ namespace MultiMenu {
             case 1:
                 MenuManager::GetInstance()->mUnk_E9C                   = 8;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->mTimeLimit = 0xFFFF;
                 break;
             case 2:

@@ -22,7 +22,7 @@ cFieldButterfly::cFieldButterfly() :
 }
 
 cFieldButterfly::~cFieldButterfly() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cFieldButterfly::InitGraphics() {
@@ -49,7 +49,7 @@ void cFieldButterfly::InitGraphics() {
     G2S_BlendNone();
 }
 
-void cFieldButterfly::vfunc_0C() {
+void cFieldButterfly::AllocateScreens() {
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 2);
@@ -58,7 +58,7 @@ void cFieldButterfly::vfunc_0C() {
     mRedraw = true;
 }
 
-void cFieldButterfly::vfunc_10() {
+void cFieldButterfly::LoadGraphics() {
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
     MI_CpuClear8(G2S_GetBG1CharPtr(), 0x6000);
     MI_CpuClear8(G2S_GetBG3CharPtr(), 0xC000);
@@ -120,23 +120,23 @@ void cFieldButterfly::vfunc_10() {
     }
 }
 
-void cFieldButterfly::vfunc_08() {
+void cFieldButterfly::Init() {
     if (mState != 0) {
         return;
     }
     GX_ResetBankForSubBGExtPltt();
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     MenuManager::GetInstance()->func_02061f24(0);
     mState = 6;
 }
 
-s32 cFieldButterfly::vfunc_2C(fx32 step) {
+s32 cFieldButterfly::Update(fx32 step) {
     return this->UpdateFieldMenu(35);
 }
 
-s32 cFieldButterfly::vfunc_30() {
+s32 cFieldButterfly::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -185,7 +185,7 @@ void cFieldButterfly::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cFieldButterfly::vfunc_20(s32 arg) {
+void cFieldButterfly::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -193,7 +193,7 @@ void cFieldButterfly::vfunc_20(s32 arg) {
     }
 }
 
-void cFieldButterfly::vfunc_18() {
+void cFieldButterfly::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -217,8 +217,8 @@ void cFieldButterfly::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cFieldButterfly::vfunc_1C() {
+void cFieldButterfly::Release() {
     if (this != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
     }
 }

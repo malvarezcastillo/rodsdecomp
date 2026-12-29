@@ -378,7 +378,7 @@ cFieldMenuMap::cFieldMenuMap() :
 }
 
 cFieldMenuMap::~cFieldMenuMap() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cFieldMenuMap::InitGraphics() {
@@ -403,12 +403,12 @@ void cFieldMenuMap::InitGraphics() {
     G2S_BlendNone();
 }
 
-void cFieldMenuMap::vfunc_0C() {
+void cFieldMenuMap::AllocateScreens() {
     mRedraw       = true;
     mShowMessages = true;
 }
 
-void cFieldMenuMap::vfunc_10() {
+void cFieldMenuMap::LoadGraphics() {
     if (mFieldChars.IsAllocated()) {
         return;
     }
@@ -483,12 +483,12 @@ void cFieldMenuMap::vfunc_10() {
     }
 }
 
-void cFieldMenuMap::vfunc_08() {
+void cFieldMenuMap::Init() {
     if (mState != 0) {
         return;
     }
     MenuManager::GetInstance()->GetSubBg()->Clear();
-    this->vfunc_6C();
+    this->ClearAllText();
     this->ClearText();
     this->ClearWarnings();
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 7);
@@ -496,18 +496,18 @@ void cFieldMenuMap::vfunc_08() {
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 9);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 1, 10);
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     if (data_020ddb30->mMultiplayerMode == 0) {
         data_020ddbbc->mChoosingMessage = false;
     }
     mState = 6;
 }
 
-s32 cFieldMenuMap::vfunc_2C(fx32 step) {
+s32 cFieldMenuMap::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -543,7 +543,7 @@ s32 cFieldMenuMap::vfunc_2C(fx32 step) {
     return 0;
 }
 
-s32 cFieldMenuMap::vfunc_30() {
+s32 cFieldMenuMap::Draw() {
     switch (mState) {
         case 0:
         case 1:
@@ -1190,11 +1190,11 @@ void cFieldMenuMap::ClearText() {
     MI_CpuClearFast(mPartyText, sizeof(mPartyText));
 }
 
-void cFieldMenuMap::vfunc_6C() {
+void cFieldMenuMap::ClearAllText() {
     MI_CpuClearFast(mSkillText, sizeof(mSkillText));
 }
 
-void cFieldMenuMap::vfunc_20(s32 arg) {
+void cFieldMenuMap::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         MenuManager::GetInstance()->GetSubOam()->Clear();
@@ -1210,7 +1210,7 @@ void cFieldMenuMap::vfunc_20(s32 arg) {
     }
 }
 
-void cFieldMenuMap::vfunc_18() {
+void cFieldMenuMap::FreeGraphics() {
     if (!mFieldChars.IsAllocated()) {
         return;
     }
@@ -1244,9 +1244,9 @@ void cFieldMenuMap::vfunc_18() {
     GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cFieldMenuMap::vfunc_1C() {
+void cFieldMenuMap::Release() {
     if (mSelf) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }

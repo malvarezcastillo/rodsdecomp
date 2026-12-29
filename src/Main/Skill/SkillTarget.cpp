@@ -1046,7 +1046,7 @@ u8 SkillTarget::PickPartyMember() {
     GetTouch(&touch);
     u8 result = 0;
     for (u8 i = 0; i < 2; ++i) {
-        if (MenuManager::GetInstance()->mMainMenu->vfunc_60(&touch, i + 10)) {
+        if (MenuManager::GetInstance()->mMainMenu->HitButton(&touch, i + 10)) {
             result = i + 1;
             break;
         }

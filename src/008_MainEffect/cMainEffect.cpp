@@ -188,7 +188,7 @@ cMainEffect::cMainEffect() :
 }
 
 cMainEffect::~cMainEffect() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cMainEffect::InitGraphics() {
@@ -212,7 +212,7 @@ void cMainEffect::InitGraphics() {
     G2_SetBlendAlpha(0, GX_PLANEMASK_BG0, 6, 6);
 }
 
-void cMainEffect::vfunc_0C() {
+void cMainEffect::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 2, 2);
@@ -221,7 +221,7 @@ void cMainEffect::vfunc_0C() {
     mRedraw = false;
 }
 
-void cMainEffect::vfunc_10() {
+void cMainEffect::LoadGraphics() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     menu->GetMainBg()->AllocateTiles(&mMessageChars, 2, 32 * 8);
@@ -325,11 +325,11 @@ void cMainEffect::vfunc_10() {
     menu->GetMainObj()->AllocateTiles(&mEmotions[1].mChars, 29, 0);
 }
 
-void cMainEffect::vfunc_08() {
+void cMainEffect::Init() {
     if (mState == 0) {
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState = 6;
         this->ClearMessage();
         this->ClearText();
@@ -337,10 +337,10 @@ void cMainEffect::vfunc_08() {
     }
 }
 
-s32 cMainEffect::vfunc_2C(fx32 step) {
+s32 cMainEffect::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -362,7 +362,7 @@ s32 cMainEffect::vfunc_2C(fx32 step) {
     return 10;
 }
 
-s32 cMainEffect::vfunc_30() {
+s32 cMainEffect::Draw() {
     switch (mState) {
         case 4:
         case 5:
@@ -1156,7 +1156,7 @@ void cMainEffect::DrawGauge(fx32 percent, fx32 x, fx32 y, fx32 width, fx32 heigh
     }
 }
 
-void cMainEffect::vfunc_54(bool printing) {
+void cMainEffect::SetPrinting(bool printing) {
     mPrinting = printing;
     this->ClearMessage();
     if (mPrinting) {
@@ -1164,7 +1164,7 @@ void cMainEffect::vfunc_54(bool printing) {
         this->StartText(3);
     } else {
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-        this->vfunc_4C();
+        this->FinishText();
     }
 }
 
@@ -1172,7 +1172,7 @@ void cMainEffect::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMainPalette(block, path);
 }
 
-s32 cMainEffect::vfunc_68(s32 id, s32 arg, s16 *values, u16 count) {
+s32 cMainEffect::DrawStroke(s32 id, s32 arg, s16 *values, u16 count) {
     if (mUnk_19) {
         *values = DrawTouchStroke(mText, mTextChars.GetTileOffset(3), id, arg, count);
         if ((u16) *values == 0xffff) {
@@ -1183,7 +1183,7 @@ s32 cMainEffect::vfunc_68(s32 id, s32 arg, s16 *values, u16 count) {
     return 0;
 }
 
-void cMainEffect::vfunc_6C() {
+void cMainEffect::ClearAllText() {
     this->ClearText();
     this->ClearMessage();
 }
@@ -1196,7 +1196,7 @@ void cMainEffect::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainEffect::vfunc_20(s32 arg) {
+void cMainEffect::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MenuManager *menu = MenuManager::GetInstance();
         MI_CpuCopyFast(menu->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
@@ -1208,7 +1208,7 @@ void cMainEffect::vfunc_20(s32 arg) {
     }
 }
 
-void cMainEffect::vfunc_18() {
+void cMainEffect::FreeGraphics() {
     s32 i;
     if (!mDigitChars.IsAllocated()) {
         return;
@@ -1263,14 +1263,14 @@ void cMainEffect::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainEffect::vfunc_1C() {
+void cMainEffect::Release() {
     if (mSelf) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }
 
-void cMainEffect::vfunc_58() {
+void cMainEffect::ResetButtons() {
     MenuManager *menu = MenuManager::GetInstance();
     if (!menu->mUnk_1013) {
         return;
@@ -1370,17 +1370,17 @@ void cMainEffect::vfunc_58() {
             menu->mShowSkill      = 0;
             cFieldMenuMap *map    = static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
             map->mBackgroundReady = false;
-            MenuManager::GetInstance()->GetSubMenu()->vfunc_6C();
-            this->vfunc_6C();
+            MenuManager::GetInstance()->GetSubMenu()->ClearAllText();
+            this->ClearAllText();
         }
         if (menu->mUnk_1015) {
             menu->mUnk_1015 = 0;
-            this->vfunc_6C();
+            this->ClearAllText();
         }
     }
 }
 
-u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
     s32 mainMenu, subMenu;
     MenuManager *menu = MenuManager::GetInstance();
     GameData *game    = data_020ddb30;
@@ -1444,7 +1444,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
     }
     if (!game->mFlags->Test(4009)) {
         for (s32 i = 0; i < 4; i++) {
-            if (this->vfunc_60(touch, i + 2) && (touch->flags & 1) && !(touch->flags & 2)) {
+            if (this->HitButton(touch, i + 2) && (touch->flags & 1) && !(touch->flags & 2)) {
                 this->PressShortcut(i);
                 result = 1;
                 if (this->SelectShortcut(i)) {
@@ -1501,7 +1501,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
             }
             if (!targeting) {
                 for (s32 i = 0; i < 2; i++) {
-                    if (data_020ddb08->GetCharacter(i + 1) && this->vfunc_60(touch, i + 10)) {
+                    if (data_020ddb08->GetCharacter(i + 1) && this->HitButton(touch, i + 10)) {
                         if ((touch->flags & 1) && !(touch->flags & 2)) {
                             this->func_ov008_02155974();
                             if (i + 10 == menu->mPressedButton) {
@@ -1523,7 +1523,7 @@ u8 cMainEffect::vfunc_5C(MenuTouch *touch, u8 result) {
                 }
                 if (mUnk_26) {
                     for (s32 i = 0; i < 4; i++) {
-                        if (!this->vfunc_60(touch, i + 14)) {
+                        if (!this->HitButton(touch, i + 14)) {
                             continue;
                         }
                         cCharacter *member = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
@@ -1719,7 +1719,7 @@ u8 cMainEffect::func_ov008_021550e4(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainEffect::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainEffect::HitButton(MenuTouch *touch, u8 index) {
     if (MenuManager::GetInstance()->IsButtonEnabled(index) && index != 0xff && touch->x >= sButtons[index].left &&
         touch->x <= sButtons[index].right && touch->y >= sButtons[index].top && touch->y <= sButtons[index].bottom) {
         return true;
@@ -1729,7 +1729,7 @@ bool cMainEffect::vfunc_60(MenuTouch *touch, u8 index) {
 
 bool cMainEffect::TouchButton(MenuTouch *touch, u8 index, u8 *result, bool reset) {
     MenuManager *menu = MenuManager::GetInstance();
-    if (this->vfunc_60(touch, index)) {
+    if (this->HitButton(touch, index)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             if (reset) {
                 this->CloseSelection();
@@ -1749,7 +1749,7 @@ bool cMainEffect::TouchButton(MenuTouch *touch, u8 index, u8 *result, bool reset
     return false;
 }
 
-bool cMainEffect::vfunc_64(MenuTouch *touch, u8 index) {
+bool cMainEffect::CancelButton(MenuTouch *touch, u8 index) {
     if (MenuManager::GetInstance()->IsButtonEnabled(index) && index != 0xff && (touch->flags & 2) &&
         (touch->x < sButtons[index].left || touch->x > sButtons[index].right || touch->y < sButtons[index].top ||
          touch->y > sButtons[index].bottom)) {
@@ -1772,7 +1772,7 @@ void cMainEffect::func_ov008_021553f4() {
 
 void cMainEffect::func_ov008_02155488() {}
 
-void cMainEffect::vfunc_4C() {
+void cMainEffect::FinishText() {
     mCharsShown = mMessage.mLength;
     mCharTimer  = 0;
     mCharDelay  = 1;
@@ -1784,10 +1784,10 @@ void cMainEffect::vfunc_4C() {
     mRedraw = true;
 }
 
-void cMainEffect::vfunc_50() {
+void cMainEffect::ShowNextPage() {
     ++mPage;
     MenuManager::GetInstance()->SetButtonState(37, 0, 0);
-    this->vfunc_54(true);
+    this->SetPrinting(true);
     mMessage.SetMessage(mMessageId, mPage);
     mHasNextPage = false;
 }
@@ -1817,7 +1817,7 @@ void cMainEffect::UnloadMessage() {
 bool cMainEffect::ShowMessage(u16 id) {
     mUnk_1C = id;
     mPage   = 0;
-    this->vfunc_54(true);
+    this->SetPrinting(true);
     data_020ddbbc->SetMode(3);
     MenuManager::GetInstance()->SetButtonState(0, 0, 0);
     MenuManager::GetInstance()->SetButtonState(1, 0, 0);
@@ -1834,7 +1834,7 @@ bool cMainEffect::ShowMessage(u16 id) {
 void cMainEffect::ShowTreasure(ItemType type, s32 id, s32 quantity) {
     mUnk_1C = 0;
     mPage   = 0;
-    this->vfunc_54(true);
+    this->SetPrinting(true);
     data_020ddbbc->SetMode(3);
     MenuManager::GetInstance()->SetButtonState(0, 0, 0);
     MenuManager::GetInstance()->SetButtonState(1, 0, 0);
@@ -1861,7 +1861,7 @@ void cMainEffect::SetSmithyMes() {
 
     mUnk_1C = 0;
     mPage   = 0;
-    this->vfunc_54(true);
+    this->SetPrinting(true);
     data_020ddbbc->SetMode(3);
     menu->SetButtonState(0, 0, 0);
     menu->SetButtonState(1, 0, 0);
@@ -1898,7 +1898,7 @@ void cMainEffect::func_ov008_02155820(bool unload) {
     if (unload) {
         this->UnloadMessage();
     }
-    MenuManager::GetInstance()->GetMainMenu()->vfunc_54(false);
+    MenuManager::GetInstance()->GetMainMenu()->SetPrinting(false);
     MenuManager::GetInstance()->SetButtonState(0, 1, 0);
     MenuManager::GetInstance()->SetButtonState(1, 1, 0);
     MenuManager::GetInstance()->SetButtonState(37, 0, 0);
@@ -1924,7 +1924,7 @@ void cMainEffect::OpenTacticsWindow(u8 id) {
 
 void cMainEffect::func_ov008_02155974() {
     mUnk_26 = false;
-    this->vfunc_58();
+    this->ResetButtons();
     this->ClearText();
     data_020ddbbc->SetMode(0);
     MenuManager::GetInstance()->SetCharacterSlot(0);
@@ -1974,7 +1974,7 @@ void cMainEffect::func_ov008_02155bf0() {
     cBuffer buffer(0);
     mUnk_40  = false;
     mShowHud = true;
-    this->vfunc_58();
+    this->ResetButtons();
     this->ClearText();
     data_020ddbbc->SetMode(0);
     G2_SetBG2Priority(2);
@@ -2120,7 +2120,7 @@ void cMainEffect::SelectBranch(s16 result) {
             break;
     }
     mBranch = -1;
-    this->vfunc_58();
+    this->ResetButtons();
     this->ClearText();
 }
 
@@ -2531,7 +2531,7 @@ void cMainEffect::Refresh() {
     if (mUnk_26) {
         this->func_ov008_02155974();
     }
-    this->vfunc_58();
+    this->ResetButtons();
 }
 
 void cMainEffect::func_ov008_0215729c(s32 arg) {
@@ -2551,11 +2551,11 @@ void cMainEffect::func_ov008_0215729c(s32 arg) {
     }
     if (MenuManager::GetInstance()->mShowSkill) {
         static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->mBackgroundReady = false;
-        MenuManager::GetInstance()->GetSubMenu()->vfunc_6C();
+        MenuManager::GetInstance()->GetSubMenu()->ClearAllText();
     }
     data_020ddbbc->SetMode(0);
     mUnk_19 = 0;
-    this->vfunc_6C();
+    this->ClearAllText();
     MenuManager::GetInstance()->mShowSkill = 0;
 }
 
@@ -2570,7 +2570,7 @@ void cMainEffect::func_ov008_021573bc() {
 
 void cMainEffect::func_ov008_021573c4() {
     mUnk_19 = 0;
-    this->vfunc_6C();
+    this->ClearAllText();
 }
 
 void cMainEffect::UpdateWarp() {

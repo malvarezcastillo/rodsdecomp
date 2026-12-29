@@ -70,20 +70,20 @@ public:
 
     cMainSkill();
     virtual ~cMainSkill();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual void vfunc_58();
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-    virtual bool vfunc_60(MenuTouch *touch, u8 index);
+    virtual void ResetButtons();
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+    virtual bool HitButton(MenuTouch *touch, u8 index);
 
-    virtual bool vfunc_64(MenuTouch *touch, u8 index);
+    virtual bool CancelButton(MenuTouch *touch, u8 index);
 
     void InitGraphics();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -147,7 +147,7 @@ cMainSkill::cMainSkill() :
 }
 
 cMainSkill::~cMainSkill() {
-    this->vfunc_1C();
+    this->Release();
     cSkillInfo::GetInstance();
     cSkillInfo::DestroyInstance();
 }
@@ -172,7 +172,7 @@ void cMainSkill::InitGraphics() {
     G2_SetBlendAlpha(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 13, 4);
 }
 
-void cMainSkill::vfunc_0C() {
+void cMainSkill::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 5, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 2);
@@ -180,7 +180,7 @@ void cMainSkill::vfunc_0C() {
     mRedraw = true;
 }
 
-void cMainSkill::vfunc_10() {
+void cMainSkill::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -244,13 +244,13 @@ void cMainSkill::vfunc_10() {
     }
 }
 
-void cMainSkill::vfunc_08() {
+void cMainSkill::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     MenuManager::GetInstance()->ResetTime();
     MenuManager::GetInstance()->mButtons[1].mOffset = -32;
     MenuManager::GetInstance()->mButtons[1].mTarget = 0;
@@ -282,10 +282,10 @@ void cMainSkill::vfunc_08() {
     this->ResetUnlocks();
 }
 
-s32 cMainSkill::vfunc_2C(fx32 step) {
+s32 cMainSkill::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -333,7 +333,7 @@ s32 cMainSkill::vfunc_2C(fx32 step) {
     return 16;
 }
 
-s32 cMainSkill::vfunc_30() {
+s32 cMainSkill::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -652,7 +652,7 @@ void cMainSkill::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainSkill::vfunc_20(s32 arg) {
+void cMainSkill::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -660,7 +660,7 @@ void cMainSkill::vfunc_20(s32 arg) {
     }
 }
 
-void cMainSkill::vfunc_18() {
+void cMainSkill::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -685,14 +685,14 @@ void cMainSkill::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainSkill::vfunc_1C() {
+void cMainSkill::Release() {
     if (mSelf != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }
 
-void cMainSkill::vfunc_58() {
+void cMainSkill::ResetButtons() {
     if (MenuManager::GetInstance()->mUnk_1013) {
         MenuManager::GetInstance()->mPressedButton = 0xFF;
         MenuManager::GetInstance()->SetButtonState(0, 1, 0);
@@ -705,7 +705,7 @@ void cMainSkill::vfunc_58() {
     }
 }
 
-u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
     if (mState != 5) {
         return result;
     }
@@ -724,7 +724,7 @@ u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
     if (mDialog != 0) {
         return this->HandleDialog(touch, result);
     }
-    if (this->vfunc_60(touch, 0)) {
+    if (this->HitButton(touch, 0)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(0, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 0;
@@ -736,43 +736,43 @@ u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
             switch (MenuManager::GetInstance()->GetMode()) {
                 case 17:
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->func_0206170c(15);
                     break;
                 case 23:
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->func_0206170c(21);
                     break;
                 case 36:
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                    MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                    MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->func_0206170c(34);
                     break;
                 default:
                     if (MenuManager::GetInstance()->mPreviousMainMenuId == 11) {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
-                        MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                        MenuManager::GetInstance()->GetMainMenu()->Close();
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                        MenuManager::GetInstance()->GetSubMenu()->Close();
                     } else {
                         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                        MenuManager::GetInstance()->GetSubMenu()->Close();
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 27;
-                        MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                        MenuManager::GetInstance()->GetMainMenu()->Close();
                     }
                     break;
             }
             data_020ddbd8->PlaySound(1);
         }
     }
-    if (mCanLearn && this->vfunc_60(touch, 1)) {
+    if (mCanLearn && this->HitButton(touch, 1)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(1, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 1;
@@ -786,7 +786,7 @@ u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
         }
     }
     if (mPageCount > 1) {
-        if (this->vfunc_60(touch, 2)) {
+        if (this->HitButton(touch, 2)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(2, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 2;
@@ -800,7 +800,7 @@ u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
                 data_020ddbd8->PlaySound(0);
             }
         }
-        if (this->vfunc_60(touch, 3)) {
+        if (this->HitButton(touch, 3)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(3, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 3;
@@ -816,7 +816,7 @@ u8 cMainSkill::vfunc_5C(MenuTouch *touch, u8 result) {
         }
     }
     for (s32 i = 0; i < 6; ++i) {
-        if (this->vfunc_60(touch, i + 6)) {
+        if (this->HitButton(touch, i + 6)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->mPressedButton = i + 6;
                 result                                     = 1;
@@ -861,7 +861,7 @@ u8 cMainSkill::HandleDialog(MenuTouch *touch, u8 result) {
         }
         return 0;
     }
-    if (this->vfunc_60(touch, 4)) {
+    if (this->HitButton(touch, 4)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(4, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 4;
@@ -875,7 +875,7 @@ u8 cMainSkill::HandleDialog(MenuTouch *touch, u8 result) {
             data_020ddbd8->PlaySound(0);
         }
     }
-    if (this->vfunc_60(touch, 5)) {
+    if (this->HitButton(touch, 5)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(5, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 5;
@@ -891,11 +891,11 @@ u8 cMainSkill::HandleDialog(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainSkill::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainSkill::HitButton(MenuTouch *touch, u8 index) {
     return HitMenuButton(sButtons, touch, index);
 }
 
-bool cMainSkill::vfunc_64(MenuTouch *touch, u8 index) {
+bool cMainSkill::CancelButton(MenuTouch *touch, u8 index) {
     return CancelMenuButton(*this, sButtons, touch, index);
 }
 

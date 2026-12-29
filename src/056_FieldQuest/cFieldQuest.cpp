@@ -93,14 +93,14 @@ public:
 
     cFieldQuest();
     virtual ~cFieldQuest();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
     void InitGraphics();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -126,7 +126,7 @@ cFieldQuest::cFieldQuest() :
 }
 
 cFieldQuest::~cFieldQuest() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cFieldQuest::InitGraphics() {
@@ -148,7 +148,7 @@ void cFieldQuest::InitGraphics() {
     G2S_BlendNone();
 }
 
-void cFieldQuest::vfunc_0C() {
+void cFieldQuest::AllocateScreens() {
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 2, 1);
     MenuManager::GetInstance()->GetSubBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 2, 2);
@@ -156,7 +156,7 @@ void cFieldQuest::vfunc_0C() {
     mRedraw = true;
 }
 
-void cFieldQuest::vfunc_10() {
+void cFieldQuest::LoadGraphics() {
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetSubOam()->Clear();
     MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
@@ -226,21 +226,21 @@ void cFieldQuest::vfunc_10() {
     InitTextTiles(mBg0, mBlankTile, mTextChars, mTextPalette);
 }
 
-void cFieldQuest::vfunc_08() {
+void cFieldQuest::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mState = 6;
 }
 
-s32 cFieldQuest::vfunc_2C(fx32 step) {
+s32 cFieldQuest::Update(fx32 step) {
     return this->UpdateFieldMenu(4);
 }
 
-s32 cFieldQuest::vfunc_30() {
+s32 cFieldQuest::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -484,7 +484,7 @@ void cFieldQuest::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cFieldQuest::vfunc_20(s32 arg) {
+void cFieldQuest::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MenuManager::GetInstance()->GetSubOam()->EndFrame();
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
@@ -492,7 +492,7 @@ void cFieldQuest::vfunc_20(s32 arg) {
     }
 }
 
-void cFieldQuest::vfunc_18() {
+void cFieldQuest::FreeGraphics() {
     if (!mBgChars.IsAllocated()) {
         return;
     }
@@ -512,9 +512,9 @@ void cFieldQuest::vfunc_18() {
     GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cFieldQuest::vfunc_1C() {
+void cFieldQuest::Release() {
     if (mSelf != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }

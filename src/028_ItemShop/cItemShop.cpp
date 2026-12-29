@@ -73,20 +73,20 @@ namespace ItemShop {
 
         cItemShop();
         virtual ~cItemShop();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
 
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
 
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -151,16 +151,16 @@ namespace ItemShop {
     }
 
     cItemShop::~cItemShop() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cItemShop::vfunc_08() {
+    void cItemShop::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState                              = 6;
         MenuManager::GetInstance()->mItemId = 0;
         this->InitPage();
@@ -196,7 +196,7 @@ namespace ItemShop {
         G2_SetBlendAlpha(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 13, 4);
     }
 
-    void cItemShop::vfunc_0C() {
+    void cItemShop::AllocateScreens() {
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 5, 1);
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 2);
@@ -204,7 +204,7 @@ namespace ItemShop {
         mRedraw = true;
     }
 
-    void cItemShop::vfunc_10() {
+    void cItemShop::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
@@ -280,10 +280,10 @@ namespace ItemShop {
         LoadMainPalette(block, path);
     }
 
-    s32 cItemShop::vfunc_2C(fx32 step) {
+    s32 cItemShop::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -326,7 +326,7 @@ namespace ItemShop {
                 u8 id = mItems[mIndex].mId;
                 type  = mItems[mIndex].mType;
                 MenuManager::GetInstance()->SetDetailItem(type, id, 0);
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_08();
+                MenuManager::GetInstance()->GetSubMenu()->Init();
                 MenuManager::GetInstance()->GetSubMenu()->mState = 5;
                 FadeManager::GetInstance()->FadeIn(true, true, 2);
                 this->UpdateDetails();
@@ -338,11 +338,11 @@ namespace ItemShop {
         return 40;
     }
 
-    u8 cItemShop::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cItemShop::HandleTouch(MenuTouch *touch, u8 result) {
         if (mDialog) {
             return this->HandleDialog(touch, result);
         }
-        if (this->vfunc_60(touch, 0)) {
+        if (this->HitButton(touch, 0)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(0, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 0;
@@ -354,7 +354,7 @@ namespace ItemShop {
                 data_020ddbd8->PlaySound(1);
             }
         }
-        if (this->vfunc_60(touch, 1)) {
+        if (this->HitButton(touch, 1)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(1, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 1;
@@ -367,7 +367,7 @@ namespace ItemShop {
             }
         }
         if (mPageCount > 1) {
-            if (this->vfunc_60(touch, 3)) {
+            if (this->HitButton(touch, 3)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->SetButtonState(3, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 3;
@@ -382,7 +382,7 @@ namespace ItemShop {
                     data_020ddbd8->PlaySound(0);
                 }
             }
-            if (this->vfunc_60(touch, 4)) {
+            if (this->HitButton(touch, 4)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->SetButtonState(4, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 4;
@@ -399,7 +399,7 @@ namespace ItemShop {
             }
         }
         for (s32 i = 0; i < 6; ++i) {
-            if (this->vfunc_60(touch, i + 9)) {
+            if (this->HitButton(touch, i + 9)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->mPressedButton = i + 9;
                     result                                     = 1;
@@ -419,7 +419,7 @@ namespace ItemShop {
         return result;
     }
 
-    s32 cItemShop::vfunc_30() {
+    s32 cItemShop::Draw() {
         switch (mState) {
             case 10:
                 break;
@@ -551,7 +551,7 @@ namespace ItemShop {
         DrawMainCell(&mCells, &mAnimations, 24, y, mObjChars, mObjPalette, 0x402, 4, 0);
     }
 
-    void cItemShop::vfunc_20(s32 arg) {
+    void cItemShop::VBlank(s32 arg) {
         if (mState != 5 && mState != 6 && mState != 10) {
             return;
         }
@@ -596,14 +596,14 @@ namespace ItemShop {
         }
     }
 
-    void cItemShop::vfunc_1C() {
+    void cItemShop::Release() {
         if (mSelf != NULL) {
-            this->vfunc_18();
+            this->FreeGraphics();
             mSelf = NULL;
         }
     }
 
-    void cItemShop::vfunc_18() {
+    void cItemShop::FreeGraphics() {
         if (!mObjChars.IsAllocated()) {
             return;
         }
@@ -657,7 +657,7 @@ namespace ItemShop {
         mConfirmed   = false;
         mQuantity    = 1;
         mRepeatTimer = 0;
-        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
         MenuManager::GetInstance()->mUnk_E9C              = 10;
         MenuManager::GetInstance()->mUnk_EBA              = true;
@@ -671,7 +671,7 @@ namespace ItemShop {
             }
             return result;
         }
-        if (this->vfunc_60(touch, 5)) {
+        if (this->HitButton(touch, 5)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(5, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 5;
@@ -685,7 +685,7 @@ namespace ItemShop {
                 data_020ddbd8->PlaySound(32);
             }
         }
-        if (this->vfunc_60(touch, 6)) {
+        if (this->HitButton(touch, 6)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(6, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 6;
@@ -707,7 +707,7 @@ namespace ItemShop {
         s32 price            = this->GetPrice(mIndex);
         u32 affordable       = Inventory::GetInstance()->mZeny / price;
         s16 limit            = affordable > remaining ? remaining : affordable;
-        if (this->vfunc_60(touch, 7)) {
+        if (this->HitButton(touch, 7)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(7, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 7;
@@ -731,7 +731,7 @@ namespace ItemShop {
                 }
             }
         }
-        if (this->vfunc_60(touch, 8)) {
+        if (this->HitButton(touch, 8)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->SetButtonState(8, 1, 1);
                 MenuManager::GetInstance()->mPressedButton = 8;
@@ -874,7 +874,7 @@ namespace ItemShop {
 
     void cItemShop::CloseDialog() {
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
-        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
         MenuManager::GetInstance()->mUnk_E9C              = 10;
         MenuManager::GetInstance()->mUnk_EBA              = false;
@@ -885,11 +885,11 @@ namespace ItemShop {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cItemShop::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cItemShop::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
-    bool cItemShop::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cItemShop::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -900,7 +900,7 @@ namespace ItemShop {
         }
     }
 
-    void cItemShop::vfunc_58() {
+    void cItemShop::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(1, 1, 0);

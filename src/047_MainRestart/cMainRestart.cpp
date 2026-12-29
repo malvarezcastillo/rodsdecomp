@@ -57,20 +57,20 @@ public:
 
     cMainRestart();
     virtual ~cMainRestart();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual void vfunc_58();
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-    virtual bool vfunc_60(MenuTouch *touch, u8 index);
+    virtual void ResetButtons();
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+    virtual bool HitButton(MenuTouch *touch, u8 index);
 
-    virtual bool vfunc_64(MenuTouch *touch, u8 index);
+    virtual bool CancelButton(MenuTouch *touch, u8 index);
 
     void InitGraphics();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -103,7 +103,7 @@ cMainRestart::cMainRestart() :
 }
 
 cMainRestart::~cMainRestart() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cMainRestart::InitGraphics() {
@@ -126,7 +126,7 @@ void cMainRestart::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainRestart::vfunc_0C() {
+void cMainRestart::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 5, 2);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 3);
@@ -135,7 +135,7 @@ void cMainRestart::vfunc_0C() {
     mRedraw = true;
 }
 
-void cMainRestart::vfunc_10() {
+void cMainRestart::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -201,7 +201,7 @@ void cMainRestart::vfunc_10() {
     mMessageId = -1;
 }
 
-void cMainRestart::vfunc_08() {
+void cMainRestart::Init() {
     if (mState != 0) {
         return;
     }
@@ -223,15 +223,15 @@ void cMainRestart::vfunc_08() {
     }
     data_020ddb30->CopyPartyIds();
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mState = 6;
 }
 
-s32 cMainRestart::vfunc_2C(fx32 step) {
+s32 cMainRestart::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -259,7 +259,7 @@ s32 cMainRestart::vfunc_2C(fx32 step) {
     return 33;
 }
 
-s32 cMainRestart::vfunc_30() {
+s32 cMainRestart::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -348,7 +348,7 @@ void cMainRestart::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainRestart::vfunc_20(s32 arg) {
+void cMainRestart::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -356,7 +356,7 @@ void cMainRestart::vfunc_20(s32 arg) {
     }
 }
 
-void cMainRestart::vfunc_18() {
+void cMainRestart::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -382,9 +382,9 @@ void cMainRestart::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainRestart::vfunc_1C() {
+void cMainRestart::Release() {
     if (this != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
         if (mSaveData) {
             // The original uses the array deallocator for this fixed-size save image.
             operator delete[](mSaveData);
@@ -393,7 +393,7 @@ void cMainRestart::vfunc_1C() {
     }
 }
 
-void cMainRestart::vfunc_58() {
+void cMainRestart::ResetButtons() {
     if (MenuManager::GetInstance()->mUnk_1013) {
         MenuManager::GetInstance()->mPressedButton = 0xFF;
         MenuManager::GetInstance()->SetButtonState(0, 1, 0);
@@ -402,7 +402,7 @@ void cMainRestart::vfunc_58() {
     }
 }
 
-u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
     switch (mStep) {
         case 0:
             if (mSaveResult == SaveManager::SUCCESS) {
@@ -426,7 +426,7 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
             }
             break;
         case 1:
-            if (this->vfunc_60(touch, 0)) {
+            if (this->HitButton(touch, 0)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 0;
@@ -437,7 +437,7 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
                     data_020ddbd8->PlaySound(0);
                 }
             }
-            if (this->vfunc_60(touch, 1)) {
+            if (this->HitButton(touch, 1)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->SetButtonState(1, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 1;
@@ -456,7 +456,7 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
             ++mStep;
             break;
         case 17:
-            if (this->vfunc_60(touch, 0)) {
+            if (this->HitButton(touch, 0)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 0;
@@ -467,7 +467,7 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
                     data_020ddbd8->PlaySound(0);
                 }
             }
-            if (this->vfunc_60(touch, 1)) {
+            if (this->HitButton(touch, 1)) {
                 if ((touch->flags & 1) && !(touch->flags & 2)) {
                     MenuManager::GetInstance()->SetButtonState(1, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 1;
@@ -567,11 +567,11 @@ u8 cMainRestart::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainRestart::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainRestart::HitButton(MenuTouch *touch, u8 index) {
     return HitMenuButton(sButtons, touch, index);
 }
 
-bool cMainRestart::vfunc_64(MenuTouch *touch, u8 index) {
+bool cMainRestart::CancelButton(MenuTouch *touch, u8 index) {
     return CancelMenuButton(*this, sButtons, touch, index);
 }
 

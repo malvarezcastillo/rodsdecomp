@@ -1,15 +1,15 @@
 _ZN9MultiMenu16cMultiWifiSetingC1Ev kind:function(arm,size=0x34) addr:0x021510c0
 _ZN9MultiMenu16cMultiWifiSetingD1Ev kind:function(arm,size=0x30) addr:0x021510f4
 _ZN9MultiMenu16cMultiWifiSetingD0Ev kind:function(arm,size=0x38) addr:0x02151124
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_08Ev kind:function(arm,size=0x4) addr:0x0215115c
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_0CEv kind:function(arm,size=0x4) addr:0x02151160
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_10Ev kind:function(arm,size=0x4) addr:0x02151164
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_2CEi kind:function(arm,size=0x254) addr:0x02151168
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x8) addr:0x021513bc
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_30Ev kind:function(arm,size=0x8) addr:0x021513c4
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_20Ei kind:function(arm,size=0x4) addr:0x021513cc
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_1CEv kind:function(arm,size=0x4) addr:0x021513d0
-_ZN9MultiMenu16cMultiWifiSeting8vfunc_18Ev kind:function(arm,size=0x4) addr:0x021513d4
+_ZN9MultiMenu16cMultiWifiSeting4InitEv kind:function(arm,size=0x4) addr:0x0215115c
+_ZN9MultiMenu16cMultiWifiSeting15AllocateScreensEv kind:function(arm,size=0x4) addr:0x02151160
+_ZN9MultiMenu16cMultiWifiSeting12LoadGraphicsEv kind:function(arm,size=0x4) addr:0x02151164
+_ZN9MultiMenu16cMultiWifiSeting6UpdateEi kind:function(arm,size=0x254) addr:0x02151168
+_ZN9MultiMenu16cMultiWifiSeting11HandleTouchEP9MenuTouchh kind:function(arm,size=0x8) addr:0x021513bc
+_ZN9MultiMenu16cMultiWifiSeting4DrawEv kind:function(arm,size=0x8) addr:0x021513c4
+_ZN9MultiMenu16cMultiWifiSeting6VBlankEi kind:function(arm,size=0x4) addr:0x021513cc
+_ZN9MultiMenu16cMultiWifiSeting7ReleaseEv kind:function(arm,size=0x4) addr:0x021513d0
+_ZN9MultiMenu16cMultiWifiSeting12FreeGraphicsEv kind:function(arm,size=0x4) addr:0x021513d4
 _ZN9MultiMenu14sUtilityConfigE kind:data(any) addr:0x021513d8 local
 _ZTIN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x02151400
 _ZTSN9MultiMenu16cMultiWifiSetingE kind:data(any) addr:0x0215140c

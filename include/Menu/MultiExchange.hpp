@@ -239,7 +239,7 @@ namespace MultiMenu {
         menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
         MenuManager::GetInstance()->mUnk_E9C                   = 8;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
-        MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetMainMenu()->Close();
         MenuManager::GetInstance()->mTimeLimit = 0xFFFF;
         MenuManager::GetInstance()->ResetTime();
     }

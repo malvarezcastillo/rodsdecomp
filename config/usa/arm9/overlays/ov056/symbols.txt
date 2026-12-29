@@ -2,18 +2,18 @@ _ZN11cFieldQuestC1Ev kind:function(arm,size=0x168) addr:0x0215a840
 _ZN11cFieldQuestD1Ev kind:function(arm,size=0xf0) addr:0x0215a9a8
 _ZN11cFieldQuestD0Ev kind:function(arm,size=0xf8) addr:0x0215aa98
 _ZN11cFieldQuest12InitGraphicsEv kind:function(arm,size=0xd4) addr:0x0215ab90
-_ZN11cFieldQuest8vfunc_0CEv kind:function(arm,size=0xc8) addr:0x0215ac64
-_ZN11cFieldQuest8vfunc_10Ev kind:function(arm,size=0x5cc) addr:0x0215ad2c
-_ZN11cFieldQuest8vfunc_08Ev kind:function(arm,size=0x44) addr:0x0215b2f8
-_ZN11cFieldQuest8vfunc_2CEi kind:function(arm,size=0x64) addr:0x0215b33c
-_ZN11cFieldQuest8vfunc_30Ev kind:function(arm,size=0x74) addr:0x0215b3a0
+_ZN11cFieldQuest15AllocateScreensEv kind:function(arm,size=0xc8) addr:0x0215ac64
+_ZN11cFieldQuest12LoadGraphicsEv kind:function(arm,size=0x5cc) addr:0x0215ad2c
+_ZN11cFieldQuest4InitEv kind:function(arm,size=0x44) addr:0x0215b2f8
+_ZN11cFieldQuest6UpdateEi kind:function(arm,size=0x64) addr:0x0215b33c
+_ZN11cFieldQuest4DrawEv kind:function(arm,size=0x74) addr:0x0215b3a0
 _ZN11cFieldQuest11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x94) addr:0x0215b414
 _ZN11cFieldQuest19func_ov056_0215b4a8Ev kind:function(arm,size=0x4) addr:0x0215b4a8
 _ZN11cFieldQuest8DrawTextEv kind:function(arm,size=0xefc) addr:0x0215b4ac
 _ZN11cFieldQuest9ClearTextEv kind:function(arm,size=0x18) addr:0x0215c3a8
-_ZN11cFieldQuest8vfunc_20Ei kind:function(arm,size=0x58) addr:0x0215c3c0
-_ZN11cFieldQuest8vfunc_18Ev kind:function(arm,size=0x110) addr:0x0215c418
-_ZN11cFieldQuest8vfunc_1CEv kind:function(arm,size=0x2c) addr:0x0215c528
+_ZN11cFieldQuest6VBlankEi kind:function(arm,size=0x58) addr:0x0215c3c0
+_ZN11cFieldQuest12FreeGraphicsEv kind:function(arm,size=0x110) addr:0x0215c418
+_ZN11cFieldQuest7ReleaseEv kind:function(arm,size=0x2c) addr:0x0215c528
 _ZN11cFieldQuest12FormatNumberEs kind:function(arm,size=0xd8) addr:0x0215c554
 sDigitEn8 kind:data(any) addr:0x0215c640 local
 sDigitEn2 kind:data(any) addr:0x0215c642 local

@@ -50,20 +50,20 @@ public:
 
     cMainCheckCard();
     virtual ~cMainCheckCard();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual void vfunc_58();
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-    virtual bool vfunc_60(MenuTouch *touch, u8 index);
+    virtual void ResetButtons();
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+    virtual bool HitButton(MenuTouch *touch, u8 index);
 
-    virtual bool vfunc_64(MenuTouch *touch, u8 index);
+    virtual bool CancelButton(MenuTouch *touch, u8 index);
 
     void InitGraphics();
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
@@ -143,7 +143,7 @@ cMainCheckCard::cMainCheckCard() :
 }
 
 cMainCheckCard::~cMainCheckCard() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cMainCheckCard::InitGraphics() {
@@ -167,7 +167,7 @@ void cMainCheckCard::InitGraphics() {
     G2_SetBlendAlpha(0, GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3, 13, 4);
 }
 
-void cMainCheckCard::vfunc_0C() {
+void cMainCheckCard::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 5, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 4, 2);
@@ -175,7 +175,7 @@ void cMainCheckCard::vfunc_0C() {
     mRedraw = true;
 }
 
-void cMainCheckCard::vfunc_10() {
+void cMainCheckCard::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -242,13 +242,13 @@ void cMainCheckCard::vfunc_10() {
     }
 }
 
-void cMainCheckCard::vfunc_08() {
+void cMainCheckCard::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mSlot = MenuManager::GetInstance()->mEquipSlot;
     if (mSlot == 6 && MenuManager::GetInstance()->mUnk_EDD == 1) {
         mSlot = 7;
@@ -287,10 +287,10 @@ void cMainCheckCard::vfunc_08() {
     mState = 6;
 }
 
-s32 cMainCheckCard::vfunc_2C(fx32 step) {
+s32 cMainCheckCard::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -314,7 +314,7 @@ s32 cMainCheckCard::vfunc_2C(fx32 step) {
     return 21;
 }
 
-s32 cMainCheckCard::vfunc_30() {
+s32 cMainCheckCard::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -471,7 +471,7 @@ void cMainCheckCard::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainCheckCard::vfunc_20(s32 arg) {
+void cMainCheckCard::VBlank(s32 arg) {
     if (mState == 5 || mState == 6 || mState == 10) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MenuManager::GetInstance()->GetMainOam()->Clear();
@@ -479,7 +479,7 @@ void cMainCheckCard::vfunc_20(s32 arg) {
     }
 }
 
-void cMainCheckCard::vfunc_18() {
+void cMainCheckCard::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -505,14 +505,14 @@ void cMainCheckCard::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainCheckCard::vfunc_1C() {
+void cMainCheckCard::Release() {
     if (mSelf != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }
 
-void cMainCheckCard::vfunc_58() {
+void cMainCheckCard::ResetButtons() {
     if (MenuManager::GetInstance()->mUnk_1013) {
         MenuManager::GetInstance()->mPressedButton = 0xFF;
         MenuManager::GetInstance()->SetButtonState(0, 1, 0);
@@ -521,7 +521,7 @@ void cMainCheckCard::vfunc_58() {
     }
 }
 
-u8 cMainCheckCard::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainCheckCard::HandleTouch(MenuTouch *touch, u8 result) {
     bool multi = false;
     if (Multiplayer::GetInstance()) {
         multi = true;
@@ -534,7 +534,7 @@ u8 cMainCheckCard::vfunc_5C(MenuTouch *touch, u8 result) {
         return result;
     }
 
-    if (this->vfunc_60(touch, 0)) {
+    if (this->HitButton(touch, 0)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(0, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 0;
@@ -576,15 +576,15 @@ u8 cMainCheckCard::vfunc_5C(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->mUnk_E9C = 8;
             if (!keepSub) {
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = subMenu;
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetSubMenu()->Close();
             }
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = mainMenu;
-            MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+            MenuManager::GetInstance()->GetMainMenu()->Close();
             data_020ddbd8->PlaySound(1);
         }
     }
     for (s32 i = 0; i < 4; ++i) {
-        if (this->vfunc_60(touch, i + 2)) {
+        if (this->HitButton(touch, i + 2)) {
             if ((touch->flags & 1) && !(touch->flags & 2)) {
                 MenuManager::GetInstance()->mPressedButton = i + 2;
                 result                                     = 1;
@@ -610,14 +610,14 @@ u8 cMainCheckCard::vfunc_5C(MenuTouch *touch, u8 result) {
             }
         }
     }
-    if (mShowButton && this->vfunc_60(touch, 1)) {
+    if (mShowButton && this->HitButton(touch, 1)) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             MenuManager::GetInstance()->SetButtonState(1, 1, 1);
             MenuManager::GetInstance()->mPressedButton = 1;
             result                                     = 1;
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
-            this->vfunc_58();
+            this->ResetButtons();
             MenuManager::GetInstance()->SetButtonState(1, 1, 0);
             this->ConfirmSlot();
         }
@@ -625,11 +625,11 @@ u8 cMainCheckCard::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainCheckCard::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainCheckCard::HitButton(MenuTouch *touch, u8 index) {
     return HitMenuButton(sButtons, touch, index);
 }
 
-bool cMainCheckCard::vfunc_64(MenuTouch *touch, u8 index) {
+bool cMainCheckCard::CancelButton(MenuTouch *touch, u8 index) {
     return CancelMenuButton(*this, sButtons, touch, index);
 }
 
@@ -662,7 +662,7 @@ void cMainCheckCard::ConfirmSlot() {
             MenuManager::GetInstance()->ClearButtons();
             MenuManager::GetInstance()->mUnk_E9C               = 8;
             MenuManager::GetInstance()->mMainMenu->mNextMenuId = 20;
-            MenuManager::GetInstance()->mMainMenu->vfunc_48();
+            MenuManager::GetInstance()->mMainMenu->Close();
             return;
         case 1:
         case 2: {
@@ -689,9 +689,9 @@ void cMainCheckCard::ConfirmSlot() {
     MenuManager::GetInstance()->ClearButtons();
     MenuManager::GetInstance()->mUnk_E9C              = 8;
     MenuManager::GetInstance()->mSubMenu->mNextMenuId = 6;
-    MenuManager::GetInstance()->mSubMenu->vfunc_48();
+    MenuManager::GetInstance()->mSubMenu->Close();
     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 20;
-    MenuManager::GetInstance()->mMainMenu->vfunc_48();
+    MenuManager::GetInstance()->mMainMenu->Close();
 }
 
 void cMainCheckCard::SetPaletteFrame(u8 frame) {

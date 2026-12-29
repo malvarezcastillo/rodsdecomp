@@ -34,7 +34,7 @@ cMainPassword::cMainPassword() :
 }
 
 cMainPassword::~cMainPassword() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cMainPassword::InitGraphics() {
@@ -63,7 +63,7 @@ void cMainPassword::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainPassword::vfunc_0C() {
+void cMainPassword::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 0, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 2, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 4, 2);
@@ -83,7 +83,7 @@ void cMainPassword::vfunc_0C() {
     script.Close();
 }
 
-void cMainPassword::vfunc_10() {
+void cMainPassword::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MI_CpuClear8(G2_GetBG0CharPtr(), 0x6000);
     MI_CpuClear8(G2_GetBG1CharPtr(), 0x6000);
@@ -153,22 +153,22 @@ void cMainPassword::vfunc_10() {
     }
 }
 
-void cMainPassword::vfunc_08() {
+void cMainPassword::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mPressed   = -1;
     mSelection = -1;
     mState     = 6;
 }
 
-s32 cMainPassword::vfunc_2C(fx32 step) {
+s32 cMainPassword::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -188,7 +188,7 @@ s32 cMainPassword::vfunc_2C(fx32 step) {
             MenuManager *menu = MenuManager::GetInstance();
             menu->LoadMenu(true, id);
             MenuManager::GetInstance()->GetSubMenu()->mState = 0;
-            MenuManager::GetInstance()->GetSubMenu()->vfunc_08();
+            MenuManager::GetInstance()->GetSubMenu()->Init();
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
             MenuManager::GetInstance()->mUnk_E9C              = 5;
@@ -201,7 +201,7 @@ s32 cMainPassword::vfunc_2C(fx32 step) {
     return 35;
 }
 
-s32 cMainPassword::vfunc_30() {
+s32 cMainPassword::Draw() {
     switch (mState) {
         case 8:
             return 1;
@@ -294,7 +294,7 @@ void cMainPassword::ClearText() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainPassword::vfunc_20(s32 arg) {
+void cMainPassword::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -302,7 +302,7 @@ void cMainPassword::vfunc_20(s32 arg) {
     }
 }
 
-void cMainPassword::vfunc_18() {
+void cMainPassword::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -328,13 +328,13 @@ void cMainPassword::vfunc_18() {
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cMainPassword::vfunc_1C() {
+void cMainPassword::Release() {
     if (this != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
     }
 }
 
-u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
     s32 button;
     u32 i;
     MenuManager *menu = MenuManager::GetInstance();
@@ -347,9 +347,9 @@ u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
                 menu->mUnk_EAC                                         = 1;
                 menu->mUnk_E9C                                         = 8;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
-                MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                MenuManager::GetInstance()->GetSubMenu()->Close();
                 data_020ddbd8->PlaySound(0);
             }
             break;
@@ -373,7 +373,7 @@ u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
             button = -1;
             if (touch->flags) {
                 for (i = 0; i <= 4; ++i) {
-                    if (this->vfunc_60(touch, i)) {
+                    if (this->HitButton(touch, i)) {
                         button = i;
                         break;
                     }
@@ -390,9 +390,9 @@ u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
                             menu->mUnk_EAC                                         = 1;
                             menu->mUnk_E9C                                         = 8;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
-                            MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+                            MenuManager::GetInstance()->GetMainMenu()->Close();
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-                            MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+                            MenuManager::GetInstance()->GetSubMenu()->Close();
                             data_020ddbd8->PlaySound(1);
                         }
                         break;
@@ -468,7 +468,7 @@ u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
             button = -1;
             if (touch->flags) {
                 for (i = 0; i <= 4; ++i) {
-                    if (this->vfunc_60(touch, i)) {
+                    if (this->HitButton(touch, i)) {
                         button = i;
                         break;
                     }
@@ -496,6 +496,6 @@ u8 cMainPassword::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cMainPassword::vfunc_60(MenuTouch *touch, u8 index) {
+bool cMainPassword::HitButton(MenuTouch *touch, u8 index) {
     return sButtons[index].Contains(touch);
 }

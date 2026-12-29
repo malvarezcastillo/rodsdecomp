@@ -37,15 +37,15 @@ namespace MultiMenu {
 
         cMultiWifiSeting();
         virtual ~cMultiWifiSeting();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
     };
 
     cMultiWifiSeting::cMultiWifiSeting() {
@@ -55,14 +55,14 @@ namespace MultiMenu {
     }
 
     cMultiWifiSeting::~cMultiWifiSeting() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiWifiSeting::vfunc_08() {}
-    void cMultiWifiSeting::vfunc_0C() {}
-    void cMultiWifiSeting::vfunc_10() {}
+    void cMultiWifiSeting::Init() {}
+    void cMultiWifiSeting::AllocateScreens() {}
+    void cMultiWifiSeting::LoadGraphics() {}
 
-    s32 cMultiWifiSeting::vfunc_2C(fx32 step) {
+    s32 cMultiWifiSeting::Update(fx32 step) {
         if (mState == 8) {
             return 60;
         }
@@ -111,15 +111,15 @@ namespace MultiMenu {
         return 58;
     }
 
-    u8 cMultiWifiSeting::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiWifiSeting::HandleTouch(MenuTouch *touch, u8 result) {
         return result;
     }
 
-    s32 cMultiWifiSeting::vfunc_30() {
+    s32 cMultiWifiSeting::Draw() {
         return 0;
     }
 
-    void cMultiWifiSeting::vfunc_20(s32 arg) {}
-    void cMultiWifiSeting::vfunc_1C() {}
-    void cMultiWifiSeting::vfunc_18() {}
+    void cMultiWifiSeting::VBlank(s32 arg) {}
+    void cMultiWifiSeting::Release() {}
+    void cMultiWifiSeting::FreeGraphics() {}
 } // namespace MultiMenu

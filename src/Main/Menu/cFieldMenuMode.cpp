@@ -26,17 +26,17 @@ cFieldMenuMode::cFieldMenuMode() {
 
 cFieldMenuMode::~cFieldMenuMode() {}
 
-void cFieldMenuMode::vfunc_08() {}
-void cFieldMenuMode::vfunc_0C() {}
-void cFieldMenuMode::vfunc_10() {}
+void cFieldMenuMode::Init() {}
+void cFieldMenuMode::AllocateScreens() {}
+void cFieldMenuMode::LoadGraphics() {}
 
 void cFieldMenuMode::vfunc_14() {
-    this->vfunc_10();
+    this->LoadGraphics();
 }
 
-void cFieldMenuMode::vfunc_18() {}
-void cFieldMenuMode::vfunc_1C() {}
-void cFieldMenuMode::vfunc_20(s32 arg) {}
+void cFieldMenuMode::FreeGraphics() {}
+void cFieldMenuMode::Release() {}
+void cFieldMenuMode::VBlank(s32 arg) {}
 
 s32 cFieldMenuMode::vfunc_24() {
     return 0;
@@ -46,11 +46,11 @@ s32 cFieldMenuMode::vfunc_28() {
     return 0;
 }
 
-s32 cFieldMenuMode::vfunc_2C(fx32 step) {
+s32 cFieldMenuMode::Update(fx32 step) {
     return 0xFF;
 }
 
-s32 cFieldMenuMode::vfunc_30() {
+s32 cFieldMenuMode::Draw() {
     return 0;
 }
 
@@ -59,11 +59,11 @@ void cFieldMenuMode::vfunc_38() {}
 void cFieldMenuMode::vfunc_3C() {}
 void cFieldMenuMode::vfunc_40() {}
 
-void cFieldMenuMode::vfunc_44() {
+void cFieldMenuMode::Open() {
     mState = 6;
 }
 
-void cFieldMenuMode::vfunc_48() {
+void cFieldMenuMode::Close() {
     mState = 7;
 }
 
@@ -178,7 +178,7 @@ u16 cFieldMenuMode::DrawMessage(void *tiles, u16 stride, s32 color, cMessage *me
         for (s32 i = length; i < mCharsShown + length; ++i) {
             u16 c = message->GetChar(true);
             if (c == 0 || c == 0xFFFC) {
-                this->vfunc_4C();
+                this->FinishText();
                 break;
             }
             if (c == '\n' || c == 0xA || x >= right) {
@@ -286,7 +286,7 @@ bool cFieldMenuMode::AdvanceText(cMessage *message, bool enabled) {
     return false;
 }
 
-void cFieldMenuMode::vfunc_4C() {
+void cFieldMenuMode::FinishText() {
     mCharsShown = 90;
     mCharTimer  = 0;
     mCharDelay  = 1;
@@ -301,25 +301,25 @@ void cFieldMenuMode::StartText(u8 delay) {
     mPrinting = true;
 }
 
-void cFieldMenuMode::vfunc_50() {}
-void cFieldMenuMode::vfunc_54(bool printing) {}
+void cFieldMenuMode::ShowNextPage() {}
+void cFieldMenuMode::SetPrinting(bool printing) {}
 
-bool cFieldMenuMode::vfunc_64(MenuTouch *touch, u8 index) {
+bool cFieldMenuMode::CancelButton(MenuTouch *touch, u8 index) {
     return false;
 }
 
-u8 cFieldMenuMode::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cFieldMenuMode::HandleTouch(MenuTouch *touch, u8 result) {
     return result;
 }
 
-bool cFieldMenuMode::vfunc_60(MenuTouch *touch, u8 index) {
+bool cFieldMenuMode::HitButton(MenuTouch *touch, u8 index) {
     return false;
 }
 
-void cFieldMenuMode::vfunc_58() {}
+void cFieldMenuMode::ResetButtons() {}
 
-s32 cFieldMenuMode::vfunc_68(s32 id, s32 arg, s16 *values, u16 count) {
+s32 cFieldMenuMode::DrawStroke(s32 id, s32 arg, s16 *values, u16 count) {
     return 0;
 }
 
-void cFieldMenuMode::vfunc_6C() {}
+void cFieldMenuMode::ClearAllText() {}

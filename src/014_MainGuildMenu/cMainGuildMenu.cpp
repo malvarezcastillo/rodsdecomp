@@ -41,16 +41,16 @@ public:
 
     cMainGuildMenu();
     virtual ~cMainGuildMenu();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
 
-    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
+    virtual u8 HandleTouch(MenuTouch *touch, u8 result);
     void InitGraphics();
     void OpenMemberList();
     void DrawText();
@@ -74,16 +74,16 @@ cMainGuildMenu::cMainGuildMenu() :
 }
 
 cMainGuildMenu::~cMainGuildMenu() {
-    this->vfunc_1C();
+    this->Release();
 }
 
-void cMainGuildMenu::vfunc_08() {
+void cMainGuildMenu::Init() {
     if (mState != 0) {
         return;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     MenuManager::GetInstance()->ClearNotice();
     mPressed = 7;
     data_020ddb08->SaveUnit(0);
@@ -121,7 +121,7 @@ void cMainGuildMenu::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainGuildMenu::vfunc_0C() {
+void cMainGuildMenu::AllocateScreens() {
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 1, 6, 0);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 5, 1);
     MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 4, 2);
@@ -129,7 +129,7 @@ void cMainGuildMenu::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuildMenu::vfunc_10() {
+void cMainGuildMenu::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -215,7 +215,7 @@ void cMainGuildMenu::vfunc_10() {
     InitTextMap(mBg3, mTextChars, mTextPalette, 3);
 }
 
-void cMainGuildMenu::vfunc_18() {
+void cMainGuildMenu::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -239,11 +239,11 @@ void cMainGuildMenu::vfunc_18() {
     MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg3);
 }
 
-void cMainGuildMenu::vfunc_1C() {
-    this->vfunc_18();
+void cMainGuildMenu::Release() {
+    this->FreeGraphics();
 }
 
-void cMainGuildMenu::vfunc_20(s32 arg) {
+void cMainGuildMenu::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -261,7 +261,7 @@ void cMainGuildMenu::OpenMemberList() {
     menu->func_0206170c(sModes[index]);
 }
 
-u8 cMainGuildMenu::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
     u32 button = 7;
     for (u32 i = 0; i < 7; ++i) {
         if (this->Hit(*touch, sButtons[i])) {
@@ -407,10 +407,10 @@ u8 cMainGuildMenu::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-s32 cMainGuildMenu::vfunc_2C(fx32 step) {
+s32 cMainGuildMenu::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -430,7 +430,7 @@ s32 cMainGuildMenu::vfunc_2C(fx32 step) {
     return 24;
 }
 
-s32 cMainGuildMenu::vfunc_30() {
+s32 cMainGuildMenu::Draw() {
     switch (mState) {
         case 8:
             return 1;

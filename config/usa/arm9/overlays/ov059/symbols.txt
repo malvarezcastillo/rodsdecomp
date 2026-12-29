@@ -1,18 +1,18 @@
 _ZN9FieldText10cFieldTextC1Ev kind:function(arm,size=0xdc) addr:0x0215a840
 _ZN9FieldText10cFieldTextD1Ev kind:function(arm,size=0xbc) addr:0x0215a91c
 _ZN9FieldText10cFieldTextD0Ev kind:function(arm,size=0xc4) addr:0x0215a9d8
-_ZN9FieldText10cFieldText8vfunc_08Ev kind:function(arm,size=0x78) addr:0x0215aa9c
+_ZN9FieldText10cFieldText4InitEv kind:function(arm,size=0x78) addr:0x0215aa9c
 _ZN9FieldText10cFieldText12InitGraphicsEv kind:function(arm,size=0xbc) addr:0x0215ab14
-_ZN9FieldText10cFieldText8vfunc_0CEv kind:function(arm,size=0x98) addr:0x0215abd0
-_ZN9FieldText10cFieldText8vfunc_10Ev kind:function(arm,size=0x4a8) addr:0x0215ac68
-_ZN9FieldText10cFieldText8vfunc_2CEi kind:function(arm,size=0x6c) addr:0x0215b110
-_ZN9FieldText10cFieldText8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x20) addr:0x0215b17c
-_ZN9FieldText10cFieldText8vfunc_30Ev kind:function(arm,size=0x90) addr:0x0215b19c
+_ZN9FieldText10cFieldText15AllocateScreensEv kind:function(arm,size=0x98) addr:0x0215abd0
+_ZN9FieldText10cFieldText12LoadGraphicsEv kind:function(arm,size=0x4a8) addr:0x0215ac68
+_ZN9FieldText10cFieldText6UpdateEi kind:function(arm,size=0x6c) addr:0x0215b110
+_ZN9FieldText10cFieldText11HandleTouchEP9MenuTouchh kind:function(arm,size=0x20) addr:0x0215b17c
+_ZN9FieldText10cFieldText4DrawEv kind:function(arm,size=0x90) addr:0x0215b19c
 _ZN9FieldText10cFieldText8DrawTextEv kind:function(arm,size=0x104c) addr:0x0215b22c
 _ZN9FieldText10cFieldText11DrawButtonsEv kind:function(arm,size=0x110) addr:0x0215c278
-_ZN9FieldText10cFieldText8vfunc_20Ei kind:function(arm,size=0x5c) addr:0x0215c388
-_ZN9FieldText10cFieldText8vfunc_1CEv kind:function(arm,size=0x14) addr:0x0215c3e4
-_ZN9FieldText10cFieldText8vfunc_18Ev kind:function(arm,size=0x15c) addr:0x0215c3f8
+_ZN9FieldText10cFieldText6VBlankEi kind:function(arm,size=0x5c) addr:0x0215c388
+_ZN9FieldText10cFieldText7ReleaseEv kind:function(arm,size=0x14) addr:0x0215c3e4
+_ZN9FieldText10cFieldText12FreeGraphicsEv kind:function(arm,size=0x15c) addr:0x0215c3f8
 _ZN9FieldText10cFieldText9ClearTextEv kind:function(arm,size=0x18) addr:0x0215c554
 _ZN9FieldText10cFieldText11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x94) addr:0x0215c56c
 _ZN9FieldText12sFloorStrideE kind:data(any) addr:0x0215c620 local

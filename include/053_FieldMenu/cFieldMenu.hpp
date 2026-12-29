@@ -53,16 +53,16 @@ public:
 
     cFieldMenu();
     virtual ~cFieldMenu();
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32 arg);
-    virtual s32 vfunc_2C(fx32 step);
-    virtual s32 vfunc_30();
-    virtual bool vfunc_60(MenuTouch *touch, u8 index);
-    virtual bool vfunc_64(MenuTouch *touch, u8 index);
+    virtual void Init();
+    virtual void AllocateScreens();
+    virtual void LoadGraphics();
+    virtual void FreeGraphics();
+    virtual void Release();
+    virtual void VBlank(s32 arg);
+    virtual s32 Update(fx32 step);
+    virtual s32 Draw();
+    virtual bool HitButton(MenuTouch *touch, u8 index);
+    virtual bool CancelButton(MenuTouch *touch, u8 index);
 
     void InitGraphics();
     void DrawBar(u8 *tiles, u32 value, u32 max, u8 color, cNtrPltRamBlk *palette);

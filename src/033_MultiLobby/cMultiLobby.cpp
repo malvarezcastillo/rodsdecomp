@@ -49,18 +49,18 @@ namespace MultiMenu {
 
         cMultiLobby();
         virtual ~cMultiLobby();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         enum {
             MULTIPLAYER_LOBBY = true,
@@ -165,16 +165,16 @@ namespace MultiMenu {
     }
 
     cMultiLobby::~cMultiLobby() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiLobby::vfunc_08() {
+    void cMultiLobby::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState            = 6;
         mLoadedBackground = 0;
         this->SetPage(0);
@@ -199,7 +199,7 @@ namespace MultiMenu {
 #include "Menu/MultiStartGraphics.hpp"
 
 namespace MultiMenu {
-    s32 cMultiLobby::vfunc_2C(fx32 step) {
+    s32 cMultiLobby::Update(fx32 step) {
         if (IsLocal()) {
             Multiplayer::GetInstance()->CheckLocalError();
         } else if (IsWifi()) {
@@ -207,7 +207,7 @@ namespace MultiMenu {
         }
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -273,7 +273,7 @@ namespace MultiMenu {
         return 46;
     }
 
-    u8 cMultiLobby::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiLobby::HandleTouch(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
@@ -282,7 +282,7 @@ namespace MultiMenu {
         }
         if (mPage == 0) {
             for (s32 i = 0; i < 2; ++i) {
-                if (this->vfunc_60(touch, i + 4)) {
+                if (this->HitButton(touch, i + 4)) {
                     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
                         MenuManager::GetInstance()->mPressedButton = i + 4;
                         MenuManager::GetInstance()->SetButtonState(i + 4, 1, 1);
@@ -302,7 +302,7 @@ namespace MultiMenu {
                 }
             }
         } else if (mPage == 1) {
-            if (this->vfunc_60(touch, 0) && mVotes[mLocalId] == NO_VOTE) {
+            if (this->HitButton(touch, 0) && mVotes[mLocalId] == NO_VOTE) {
                 if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 0;
@@ -317,7 +317,7 @@ namespace MultiMenu {
             if (mReceived != mPlayers) {
                 u8 count = mLastFloorOption + 1;
                 for (s32 i = 0; i < count; ++i) {
-                    if (this->vfunc_60(touch, i + 1)) {
+                    if (this->HitButton(touch, i + 1)) {
                         if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
                             MenuManager::GetInstance()->mPressedButton = i + 1;
                             MenuManager::GetInstance()->SetButtonState(i + 1, 1, 1);
@@ -338,7 +338,7 @@ namespace MultiMenu {
         return result;
     }
 
-    s32 cMultiLobby::vfunc_30() {
+    s32 cMultiLobby::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -433,7 +433,7 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiLobby::vfunc_20(s32 arg) {
+    void cMultiLobby::VBlank(s32 arg) {
         CopyMainGraphics(*this);
         if (mLoadedBackground != mBackground) {
             cBuffer buffer(0);
@@ -453,11 +453,11 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiLobby::vfunc_1C() {
-        this->vfunc_18();
+    void cMultiLobby::Release() {
+        this->FreeGraphics();
     }
 
-    void cMultiLobby::vfunc_18() {
+    void cMultiLobby::FreeGraphics() {
         FreeMainGraphics(*this);
     }
 
@@ -465,11 +465,11 @@ namespace MultiMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cMultiLobby::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cMultiLobby::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
-    bool cMultiLobby::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cMultiLobby::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -477,7 +477,7 @@ namespace MultiMenu {
         LoadMainPalette(block, path);
     }
 
-    void cMultiLobby::vfunc_58() {
+    void cMultiLobby::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);

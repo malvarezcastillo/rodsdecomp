@@ -104,10 +104,10 @@ cMainGuildDataSave::cMainGuildDataSave() :
 }
 
 cMainGuildDataSave::~cMainGuildDataSave() {
-    this->vfunc_1C();
+    this->Release();
 }
 
-void cMainGuildDataSave::vfunc_08() {
+void cMainGuildDataSave::Init() {
     if (mState != 0) {
         return;
     }
@@ -122,8 +122,8 @@ void cMainGuildDataSave::vfunc_08() {
         mSelection = MenuManager::GetInstance()->mItemId;
     }
     this->InitGraphics();
-    this->vfunc_0C();
-    this->vfunc_10();
+    this->AllocateScreens();
+    this->LoadGraphics();
     mPressed                 = 3;
     data_020ddb30->mSaveData = NULL;
     mState                   = 6;
@@ -149,7 +149,7 @@ void cMainGuildDataSave::InitGraphics() {
     G2_BlendNone();
 }
 
-void cMainGuildDataSave::vfunc_0C() {
+void cMainGuildDataSave::AllocateScreens() {
     mSaves[0] = new(0, NULL, 0) SaveData;
     mSaves[1] = new(0, NULL, 0) SaveData;
     memset(mSaves[0], 0, sizeof(SaveData));
@@ -176,7 +176,7 @@ void cMainGuildDataSave::vfunc_0C() {
     MI_CpuClearFast(mText, sizeof(mText));
 }
 
-void cMainGuildDataSave::vfunc_10() {
+void cMainGuildDataSave::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
     cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
@@ -250,7 +250,7 @@ void cMainGuildDataSave::vfunc_10() {
     InitTextMap(mBg3, mTextChars, mTextPalette, 3);
 }
 
-void cMainGuildDataSave::vfunc_18() {
+void cMainGuildDataSave::FreeGraphics() {
     if (!mObjChars.IsAllocated()) {
         return;
     }
@@ -272,8 +272,8 @@ void cMainGuildDataSave::vfunc_18() {
     MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg3);
 }
 
-void cMainGuildDataSave::vfunc_1C() {
-    this->vfunc_18();
+void cMainGuildDataSave::Release() {
+    this->FreeGraphics();
     // The game pairs scalar new with array delete for the two save images.
     if (mSaves[0]) {
         delete[] mSaves[0];
@@ -285,7 +285,7 @@ void cMainGuildDataSave::vfunc_1C() {
     }
 }
 
-void cMainGuildDataSave::vfunc_20(s32 arg) {
+void cMainGuildDataSave::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
@@ -293,7 +293,7 @@ void cMainGuildDataSave::vfunc_20(s32 arg) {
     }
 }
 
-u8 cMainGuildDataSave::vfunc_5C(MenuTouch *touch, u8 result) {
+u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
     if (mResults[0] == SaveManager::NO_RESPONSE || mResults[1] == SaveManager::NO_RESPONSE) {
         if (FadeManager::GetInstance()->mFading) {
             return 0;
@@ -399,10 +399,10 @@ u8 cMainGuildDataSave::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 
-s32 cMainGuildDataSave::vfunc_2C(fx32 step) {
+s32 cMainGuildDataSave::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -422,7 +422,7 @@ s32 cMainGuildDataSave::vfunc_2C(fx32 step) {
     return 28;
 }
 
-s32 cMainGuildDataSave::vfunc_30() {
+s32 cMainGuildDataSave::Draw() {
     switch (mState) {
         case 8:
             return 1;

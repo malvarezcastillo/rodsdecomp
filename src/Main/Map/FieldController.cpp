@@ -733,7 +733,7 @@ void FieldController::UpdateDungeonSync() {
                     GetGameData()->mDungeonNo = GetGameData()->mStart;
                     GameData *dungeon         = GetGameData();
                     this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], 0, 0);
-                    MenuManager::GetInstance()->GetMainMenu()->vfunc_58();
+                    MenuManager::GetInstance()->GetMainMenu()->ResetButtons();
                     break;
                 }
             }
@@ -928,8 +928,8 @@ void FieldController::HandleTouch(cCharacter *character, MenuTouch *touch) {
 
 static inline void CheckMenuButton(MenuTouch *touch) {
     u8 button = MenuManager::GetInstance()->mPressedButton;
-    if (MainEffect()->vfunc_64(touch, button)) {
-        MainEffect()->vfunc_58();
+    if (MainEffect()->CancelButton(touch, button)) {
+        MainEffect()->ResetButtons();
     }
 }
 
@@ -1011,7 +1011,7 @@ void FieldController::HandlePadInput(cCharacter *character, s32) {
             if (mMode == 1) {
                 MenuManager::GetInstance()->func_020617c8(1);
             }
-            MainEffect()->vfunc_58();
+            MainEffect()->ResetButtons();
             FieldCursor::GetInstance()->Reset();
             GetNetwork()->SendMove(character->GetId(), pos);
         }
@@ -1063,11 +1063,11 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
     action.mTarget = 255;
     action.mPosition.Set(0, 0, 0);
     if (MenuManager::GetInstance()->mUnk_1013) {
-        u8 result = MainEffect()->vfunc_5C(touch, 0);
+        u8 result = MainEffect()->HandleTouch(touch, 0);
         if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
             FieldCursor::GetInstance()->mEnabled = false;
             if (!result) {
-                MainEffect()->vfunc_58();
+                MainEffect()->ResetButtons();
                 FieldCursor::GetInstance()->mEnabled = true;
             }
         }
@@ -1218,16 +1218,16 @@ void FieldController::HandleMenuTouch(cCharacter *, MenuTouch *touch) {
             mUnk_F82 = 0;
         }
     } else if (menu->mState == 5 && !MenuManager::GetInstance()->IsFieldMenuFading()) {
-        u8 result = menu->vfunc_5C(touch, 0);
+        u8 result = menu->HandleTouch(touch, 0);
         if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
-            menu->vfunc_58();
+            menu->ResetButtons();
         }
-        menu->vfunc_64(touch, MenuManager::GetInstance()->mPressedButton);
+        menu->CancelButton(touch, MenuManager::GetInstance()->mPressedButton);
     }
 }
 
 void FieldController::HandleSkillTouch(cCharacter *, MenuTouch *touch) {
-    if (!MainEffect()->vfunc_5C(touch, 0)) {
+    if (!MainEffect()->HandleTouch(touch, 0)) {
         SkillManager::GetInstance()->UpdateTargeting();
     }
 }
@@ -1235,7 +1235,7 @@ void FieldController::HandleSkillTouch(cCharacter *, MenuTouch *touch) {
 void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
     if (MainEffect()->mPrinting && MainEffect()->GetCharDelay()) {
         if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
-            MainEffect()->vfunc_4C();
+            MainEffect()->FinishText();
         }
     } else if (!MainEffect()->mPrinting && !MainEffect()->GetCharDelay() && !MainEffect()->GetCharTimer()) {
         if (MainEffect()->mUnk_27) {
@@ -1256,7 +1256,7 @@ void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
                     MainEffect()->func_ov008_02155820(false);
                 }
             } else {
-                MainEffect()->vfunc_50();
+                MainEffect()->ShowNextPage();
             }
         }
     }
@@ -1267,9 +1267,9 @@ void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
 }
 
 void FieldController::HandleTacticsTouch(cCharacter *, MenuTouch *touch) {
-    u8 result = MainEffect()->vfunc_5C(touch, 0);
+    u8 result = MainEffect()->HandleTouch(touch, 0);
     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
-        MainEffect()->vfunc_58();
+        MainEffect()->ResetButtons();
         MainEffect()->func_ov008_02155974();
         this->SetMode(0);
         return;
@@ -1278,7 +1278,7 @@ void FieldController::HandleTacticsTouch(cCharacter *, MenuTouch *touch) {
 }
 
 void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
-    if (MainEffect()->vfunc_5C(touch, 0)) {
+    if (MainEffect()->HandleTouch(touch, 0)) {
         return;
     }
     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
@@ -1288,12 +1288,12 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
             mPickingItemTarget = true;
             return;
         }
-        MainEffect()->vfunc_58();
+        MainEffect()->ResetButtons();
         this->SetMode(0);
         if (GetGameData()->mMultiplayerMode == 0 && !GetGameData()->mFlags->Test(4011)) {
             u8 slot = 0;
             for (u8 i = 0; i < 2; ++i) {
-                if (MainEffect()->vfunc_60(touch, 10 + i)) {
+                if (MainEffect()->HitButton(touch, 10 + i)) {
                     slot = i + 1;
                     break;
                 }
@@ -1305,7 +1305,7 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
             }
         }
     } else if (mPickingItemTarget && (touch->flags & MenuTouch::Released)) {
-        MainEffect()->vfunc_58();
+        MainEffect()->ResetButtons();
         this->SetMode(0);
         mPickingItemTarget = false;
         cCharacter *target = data_020ddbbc->PickCharacter(touch->x, touch->y, NULL, true);
@@ -1635,7 +1635,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
             FadeManager::GetInstance()->FadeOut(true, previous != type, 0, 8);
         }
-        MainEffect()->vfunc_58();
+        MainEffect()->ResetButtons();
         if (multi) {
             multi->ResetTimers();
             multi->ClearEvents();
@@ -1937,6 +1937,6 @@ void FieldController::SyncSecondEnemyBlock() {
         GetGameData()->mDungeonNo = GetGameData()->mStart;
         GameData *dungeon         = GetGameData();
         this->ChangeMap(dungeon->mDungeonType, dungeon->mAreas[dungeon->mDungeonNo], 0, 0);
-        MenuManager::GetInstance()->GetMainMenu()->vfunc_58();
+        MenuManager::GetInstance()->GetMainMenu()->ResetButtons();
     }
 }

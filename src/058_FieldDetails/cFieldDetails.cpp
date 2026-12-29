@@ -153,7 +153,7 @@ cFieldDetails::cFieldDetails() :
 }
 
 cFieldDetails::~cFieldDetails() {
-    this->vfunc_1C();
+    this->Release();
 }
 
 void cFieldDetails::InitGraphics() {
@@ -179,7 +179,7 @@ void cFieldDetails::InitGraphics() {
     G2S_BlendNone();
 }
 
-void cFieldDetails::vfunc_0C() {
+void cFieldDetails::AllocateScreens() {
     MenuManager *menu = MenuManager::GetInstance();
     menu->GetSubBg()->AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 4, 0);
     menu->GetSubBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 1);
@@ -189,7 +189,7 @@ void cFieldDetails::vfunc_0C() {
     mRedraw = true;
 }
 
-void cFieldDetails::vfunc_10() {
+void cFieldDetails::LoadGraphics() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
     menu->GetSubOam()->Clear();
@@ -331,12 +331,12 @@ void cFieldDetails::vfunc_10() {
     }
 }
 
-void cFieldDetails::vfunc_08() {
+void cFieldDetails::Init() {
     if (mState == 0) {
         GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState       = 6;
         s32 category = MenuManager::GetInstance()->mUnk_EA0;
         if (category != 8 && category != 5) {
@@ -354,10 +354,10 @@ void cFieldDetails::vfunc_08() {
     }
 }
 
-s32 cFieldDetails::vfunc_2C(fx32 step) {
+s32 cFieldDetails::Update(fx32 step) {
     switch (mState) {
         case 0:
-            this->vfunc_08();
+            this->Init();
             break;
         case 1:
         case 2:
@@ -390,7 +390,7 @@ s32 cFieldDetails::vfunc_2C(fx32 step) {
     return 4;
 }
 
-s32 cFieldDetails::vfunc_30() {
+s32 cFieldDetails::Draw() {
     switch (mState) {
         case 0:
         case 1:
@@ -1148,7 +1148,7 @@ void cFieldDetails::ClearTiles(s32 x, s32 y, s32 width, s32 height) {
     MI_CpuClearFast(mText + offset, width * height * 32 - offset);
 }
 
-void cFieldDetails::vfunc_20(s32 arg) {
+void cFieldDetails::VBlank(s32 arg) {
     if (mState == 5 || mState == 6) {
         MenuManager::GetInstance()->GetSubOam()->EndFrame();
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
@@ -1164,7 +1164,7 @@ void cFieldDetails::vfunc_20(s32 arg) {
     }
 }
 
-void cFieldDetails::vfunc_18() {
+void cFieldDetails::FreeGraphics() {
     if (!mBgChars.IsAllocated()) {
         return;
     }
@@ -1206,9 +1206,9 @@ void cFieldDetails::vfunc_18() {
     GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
-void cFieldDetails::vfunc_1C() {
+void cFieldDetails::Release() {
     if (mSelf != NULL) {
-        this->vfunc_18();
+        this->FreeGraphics();
         mSelf = NULL;
     }
 }

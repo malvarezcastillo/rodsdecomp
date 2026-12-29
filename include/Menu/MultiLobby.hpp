@@ -8,9 +8,9 @@ namespace MultiMenu {
         MenuManager::GetInstance()->mUnk_EB9                  = true;
         MenuManager::GetInstance()->mUnk_E9C                  = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
-        MenuManager::GetInstance()->GetSubMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetSubMenu()->Close();
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
-        MenuManager::GetInstance()->GetMainMenu()->vfunc_48();
+        MenuManager::GetInstance()->GetMainMenu()->Close();
         MenuManager::GetInstance()->ClearButtons();
         MenuManager::GetInstance()->ClearNotice();
     }

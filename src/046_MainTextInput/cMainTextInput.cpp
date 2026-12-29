@@ -41,18 +41,18 @@ namespace TextInput {
 
         cMainTextInput();
         virtual ~cMainTextInput();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void DrawText();
@@ -73,16 +73,16 @@ namespace TextInput {
     }
 
     cMainTextInput::~cMainTextInput() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMainTextInput::vfunc_08() {
+    void cMainTextInput::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         if (MenuManager::GetInstance()->mEditMessage == 0) {
             s32 capacity = 8;
             if (data_020ddb30->mLanguage == 1) {
@@ -125,14 +125,14 @@ namespace TextInput {
         G2_BlendNone();
     }
 
-    void cMainTextInput::vfunc_0C() {
+    void cMainTextInput::AllocateScreens() {
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 2, 0);
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 0, 1);
         MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 0, 2);
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    void cMainTextInput::vfunc_10() {
+    void cMainTextInput::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
@@ -183,10 +183,10 @@ namespace TextInput {
         }
     }
 
-    s32 cMainTextInput::vfunc_2C(fx32 step) {
+    s32 cMainTextInput::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -224,7 +224,7 @@ namespace TextInput {
         return 36;
     }
 
-    u8 cMainTextInput::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMainTextInput::HandleTouch(MenuTouch *touch, u8 result) {
         Multiplayer *multi = Multiplayer::GetInstance();
         if (FadeManager::GetInstance()->mFading) {
             return 0;
@@ -273,7 +273,7 @@ namespace TextInput {
         return result;
     }
 
-    s32 cMainTextInput::vfunc_30() {
+    s32 cMainTextInput::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -334,16 +334,16 @@ namespace TextInput {
         }
     }
 
-    void cMainTextInput::vfunc_20(s32 arg) {
+    void cMainTextInput::VBlank(s32 arg) {
         MultiMenu::CopyMainGraphics(*this);
     }
 
-    void cMainTextInput::vfunc_1C() {
-        this->vfunc_18();
+    void cMainTextInput::Release() {
+        this->FreeGraphics();
         MultiMenu::DeleteCharacters();
     }
 
-    void cMainTextInput::vfunc_18() {
+    void cMainTextInput::FreeGraphics() {
         if (!mObjChars.IsAllocated()) {
             return;
         }
@@ -370,7 +370,7 @@ namespace TextInput {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cMainTextInput::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cMainTextInput::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
@@ -378,7 +378,7 @@ namespace TextInput {
         return CheckMenuButton(*this, touch, index, result);
     }
 
-    bool cMainTextInput::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cMainTextInput::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -386,7 +386,7 @@ namespace TextInput {
         LoadMainPalette(block, path);
     }
 
-    void cMainTextInput::vfunc_58() {
+    void cMainTextInput::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(1, 1, 0);

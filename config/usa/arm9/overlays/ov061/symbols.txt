@@ -2,18 +2,18 @@ _ZN15cFieldButterflyC1Ev kind:function(arm,size=0x154) addr:0x0215a840
 _ZN15cFieldButterflyD1Ev kind:function(arm,size=0xfc) addr:0x0215a994
 _ZN15cFieldButterflyD0Ev kind:function(arm,size=0x104) addr:0x0215aa90
 _ZN15cFieldButterfly12InitGraphicsEv kind:function(arm,size=0x104) addr:0x0215ab94
-_ZN15cFieldButterfly8vfunc_0CEv kind:function(arm,size=0x110) addr:0x0215ac98
-_ZN15cFieldButterfly8vfunc_10Ev kind:function(arm,size=0x450) addr:0x0215ada8
-_ZN15cFieldButterfly8vfunc_08Ev kind:function(arm,size=0x58) addr:0x0215b1f8
-_ZN15cFieldButterfly8vfunc_2CEi kind:function(arm,size=0x64) addr:0x0215b250
-_ZN15cFieldButterfly8vfunc_30Ev kind:function(arm,size=0x60) addr:0x0215b2b4
+_ZN15cFieldButterfly15AllocateScreensEv kind:function(arm,size=0x110) addr:0x0215ac98
+_ZN15cFieldButterfly12LoadGraphicsEv kind:function(arm,size=0x450) addr:0x0215ada8
+_ZN15cFieldButterfly4InitEv kind:function(arm,size=0x58) addr:0x0215b1f8
+_ZN15cFieldButterfly6UpdateEi kind:function(arm,size=0x64) addr:0x0215b250
+_ZN15cFieldButterfly4DrawEv kind:function(arm,size=0x60) addr:0x0215b2b4
 _ZN15cFieldButterfly11LoadPaletteEP13cNtrPltRamBlkPKc kind:function(arm,size=0x94) addr:0x0215b314
 _ZN15cFieldButterfly19func_ov061_0215b3a8Ev kind:function(arm,size=0x4) addr:0x0215b3a8
 _ZN15cFieldButterfly11DrawSpritesEv kind:function(arm,size=0x194) addr:0x0215b3ac
 _ZN15cFieldButterfly9ClearTextEv kind:function(arm,size=0x18) addr:0x0215b540
-_ZN15cFieldButterfly8vfunc_20Ei kind:function(arm,size=0x58) addr:0x0215b558
-_ZN15cFieldButterfly8vfunc_18Ev kind:function(arm,size=0x188) addr:0x0215b5b0
-_ZN15cFieldButterfly8vfunc_1CEv kind:function(arm,size=0x1c) addr:0x0215b738
+_ZN15cFieldButterfly6VBlankEi kind:function(arm,size=0x58) addr:0x0215b558
+_ZN15cFieldButterfly12FreeGraphicsEv kind:function(arm,size=0x188) addr:0x0215b5b0
+_ZN15cFieldButterfly7ReleaseEv kind:function(arm,size=0x1c) addr:0x0215b738
 sMapPoints kind:data(any) addr:0x0215b760 local
 _ZTI15cFieldButterfly kind:data(any) addr:0x0215b76c
 _ZTS15cFieldButterfly kind:data(any) addr:0x0215b778

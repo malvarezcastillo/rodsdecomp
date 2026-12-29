@@ -314,7 +314,7 @@ void MenuManager::ClearButtons() {
         mButtons[i].mOffset  = 0;
         mButtons[i].mTarget  = 0;
     }
-    GetInstance()->GetMainMenu()->vfunc_58();
+    GetInstance()->GetMainMenu()->ResetButtons();
 }
 
 void MenuManager::SetButtonState(u8 index, u8 enabled, u8 pressed) {

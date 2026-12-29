@@ -42,18 +42,18 @@ namespace MultiMenu {
 
         explicit cMultiWifiLink(s32 mode);
         virtual ~cMultiWifiLink();
-        virtual void vfunc_08();
-        virtual void vfunc_0C();
-        virtual void vfunc_10();
-        virtual void vfunc_18();
-        virtual void vfunc_1C();
-        virtual void vfunc_20(s32 arg);
-        virtual s32 vfunc_2C(fx32 step);
-        virtual s32 vfunc_30();
-        virtual void vfunc_58();
-        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
-        virtual bool vfunc_60(MenuTouch *touch, u8 index);
-        virtual bool vfunc_64(MenuTouch *touch, u8 index);
+        virtual void Init();
+        virtual void AllocateScreens();
+        virtual void LoadGraphics();
+        virtual void FreeGraphics();
+        virtual void Release();
+        virtual void VBlank(s32 arg);
+        virtual s32 Update(fx32 step);
+        virtual s32 Draw();
+        virtual void ResetButtons();
+        virtual u8 HandleTouch(MenuTouch *touch, u8 result);
+        virtual bool HitButton(MenuTouch *touch, u8 index);
+        virtual bool CancelButton(MenuTouch *touch, u8 index);
 
         void InitGraphics();
         void DrawText();
@@ -113,16 +113,16 @@ namespace MultiMenu {
     }
 
     cMultiWifiLink::~cMultiWifiLink() {
-        this->vfunc_1C();
+        this->Release();
     }
 
-    void cMultiWifiLink::vfunc_08() {
+    void cMultiWifiLink::Init() {
         if (mState != 0) {
             return;
         }
         this->InitGraphics();
-        this->vfunc_0C();
-        this->vfunc_10();
+        this->AllocateScreens();
+        this->LoadGraphics();
         mState = 6;
         this->SetStep(mStep);
         MenuManager::GetInstance()->mShowLinkLevel = true;
@@ -132,11 +132,11 @@ namespace MultiMenu {
         InitMainGraphics();
     }
 
-    void cMultiWifiLink::vfunc_0C() {
+    void cMultiWifiLink::AllocateScreens() {
         AllocateMainScreens(*this);
     }
 
-    void cMultiWifiLink::vfunc_10() {
+    void cMultiWifiLink::LoadGraphics() {
         MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
@@ -197,10 +197,10 @@ namespace MultiMenu {
         }
     }
 
-    s32 cMultiWifiLink::vfunc_2C(fx32 step) {
+    s32 cMultiWifiLink::Update(fx32 step) {
         switch (mState) {
             case 0:
-                this->vfunc_08();
+                this->Init();
                 break;
             case 1:
             case 2:
@@ -258,7 +258,7 @@ namespace MultiMenu {
         return 55;
     }
 
-    u8 cMultiWifiLink::vfunc_5C(MenuTouch *touch, u8 result) {
+    u8 cMultiWifiLink::HandleTouch(MenuTouch *touch, u8 result) {
         bool check = true;
         if (FadeManager::GetInstance()->mFading) {
             return 0;
@@ -273,7 +273,7 @@ namespace MultiMenu {
                     break;
                 case 11:
                     this->SetStep(20);
-                    this->vfunc_58();
+                    this->ResetButtons();
                     check = false;
                     break;
                 case 13:
@@ -293,7 +293,7 @@ namespace MultiMenu {
                     break;
                 case 17:
                     this->SetStep(21);
-                    this->vfunc_58();
+                    this->ResetButtons();
                     check = false;
                     break;
             }
@@ -342,7 +342,7 @@ namespace MultiMenu {
         return result;
     }
 
-    s32 cMultiWifiLink::vfunc_30() {
+    s32 cMultiWifiLink::Draw() {
         switch (mState) {
             case 8:
                 return 1;
@@ -484,16 +484,16 @@ namespace MultiMenu {
         }
     }
 
-    void cMultiWifiLink::vfunc_20(s32 arg) {
+    void cMultiWifiLink::VBlank(s32 arg) {
         CopyMainGraphics(*this);
     }
 
-    void cMultiWifiLink::vfunc_1C() {
-        this->vfunc_18();
+    void cMultiWifiLink::Release() {
+        this->FreeGraphics();
         DeleteCharacters();
     }
 
-    void cMultiWifiLink::vfunc_18() {
+    void cMultiWifiLink::FreeGraphics() {
         FreeMainGraphics(*this);
     }
 
@@ -501,7 +501,7 @@ namespace MultiMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-    bool cMultiWifiLink::vfunc_60(MenuTouch *touch, u8 index) {
+    bool cMultiWifiLink::HitButton(MenuTouch *touch, u8 index) {
         return HitMenuButton(sButtons, touch, index);
     }
 
@@ -509,7 +509,7 @@ namespace MultiMenu {
         return CheckMenuButton(*this, touch, index, result);
     }
 
-    bool cMultiWifiLink::vfunc_64(MenuTouch *touch, u8 index) {
+    bool cMultiWifiLink::CancelButton(MenuTouch *touch, u8 index) {
         return CancelMenuButton(*this, sButtons, touch, index);
     }
 
@@ -517,7 +517,7 @@ namespace MultiMenu {
         LoadMainPalette(block, path);
     }
 
-    void cMultiWifiLink::vfunc_58() {
+    void cMultiWifiLink::ResetButtons() {
         if (MenuManager::GetInstance()->mUnk_1013) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(0, 1, 0);

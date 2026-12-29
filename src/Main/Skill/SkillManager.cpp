@@ -222,7 +222,7 @@ void SkillManager::Update() {
 void SkillManager::Draw() {
     if (mDrawing) {
         s16 value = 0;
-        MenuManager::GetInstance()->GetMainMenu()->vfunc_68(13, 1, &value, 100);
+        MenuManager::GetInstance()->GetMainMenu()->DrawStroke(13, 1, &value, 100);
     }
     if (mShowGauge) {
         s32 progress          = mGaugeValue * 100 / mGaugeMax;

@@ -165,7 +165,7 @@ void MenuManager::LoadStatusMenus() {
 
 void MenuManager::UnloadMenus() {
     if (mMainLoaded) {
-        mMainMenu->vfunc_1C();
+        mMainMenu->Release();
     }
     if (mMainMenu) {
         delete mMainMenu;
@@ -174,7 +174,7 @@ void MenuManager::UnloadMenus() {
     cOverlayManager::GetInstance()->Unload(1);
     mMainLoaded = false;
     if (mSubLoaded) {
-        mSubMenu->vfunc_1C();
+        mSubMenu->Release();
     }
     if (mSubMenu) {
         delete mSubMenu;
@@ -217,9 +217,9 @@ void MenuManager::UnloadMenu(bool sub) {
 
 void MenuManager::InitMenu(bool sub) {
     if (sub) {
-        mSubMenu->vfunc_08();
+        mSubMenu->Init();
     } else {
-        mMainMenu->vfunc_08();
+        mMainMenu->Init();
     }
 }
 
@@ -258,16 +258,16 @@ void MenuManager::func_02060a70() {
         GX_SetBankForBGExtPltt(GX_VRAM_BGEXTPLTT_0123_E);
         GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_32_H, GX_VRAM_SUB_OBJ_16_I);
     }
-    mMainMenu->vfunc_08();
-    mSubMenu->vfunc_08();
+    mMainMenu->Init();
+    mSubMenu->Init();
 }
 
 void MenuManager::ReleaseMenus(bool sub, bool main) {
     if (main) {
-        mMainMenu->vfunc_1C();
+        mMainMenu->Release();
     }
     if (sub) {
-        mSubMenu->vfunc_1C();
+        mSubMenu->Release();
     }
 }
 
@@ -523,35 +523,35 @@ void MenuManager::LoadMenu(bool sub, s32 id) {
         mSubMenu->mState = 0;
     } else {
         this->SetMenu(sub, menu);
-        mMainMenu->vfunc_58();
+        mMainMenu->ResetButtons();
         mMainMenu->mState = 0;
     }
 }
 
 void MenuManager::Draw() {
     if (mMainMenu) {
-        mMainMenu->vfunc_30();
+        mMainMenu->Draw();
     }
     if (mSubMenu) {
-        mSubMenu->vfunc_30();
+        mSubMenu->Draw();
     }
 }
 
 void MenuManager::Update(fx32 step) {
-    if (mMainMenu && mMainMenu->vfunc_2C(step) == 60) {
+    if (mMainMenu && mMainMenu->Update(step) == 60) {
         this->LoadMenu(false, mMainMenu->mNextMenuId);
     }
-    if (mSubMenu && mSubMenu->vfunc_2C(step) == 60) {
+    if (mSubMenu && mSubMenu->Update(step) == 60) {
         this->LoadMenu(true, mSubMenu->mNextMenuId);
     }
 }
 
 void MenuManager::func_02061684(s32 arg) {
     if (mMainMenu) {
-        mMainMenu->vfunc_20(arg);
+        mMainMenu->VBlank(arg);
     }
     if (mSubMenu) {
-        mSubMenu->vfunc_20(arg);
+        mSubMenu->VBlank(arg);
     }
 }
 
