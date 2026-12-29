@@ -27,4 +27,7 @@ public:
     u32 GetTextureSize() const;
     u8 *GetPalette();
     u32 GetPaletteSize() const;
+
+private:
+    bool LoadBuffer();
 };
