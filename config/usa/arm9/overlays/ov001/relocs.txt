@@ -431,7 +431,6 @@ from:0x0214ce08 kind:thumb_call_arm to:0x020498a8 module:main
 from:0x0214ce20 kind:thumb_call_arm to:0x020498a8 module:main
 from:0x0214ce40 kind:load to:0x020d46f8 add:0x4c module:main
 from:0x0214ce44 kind:load to:0x020ddb08 module:main
-from:0x0214ce4c kind:load to:0x020f0081 module:main
 from:0x0214ce64 kind:thumb_call_arm to:0x0202b5e8 module:main
 from:0x0214ce68 kind:thumb_call to:0x0207b344 module:main
 from:0x0214ce6c kind:thumb_call to:0x0207b71c module:main

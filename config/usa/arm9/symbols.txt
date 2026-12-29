@@ -3577,29 +3577,29 @@ func_0207c2bc kind:function(thumb,size=0x22) addr:0x0207c2bc
 func_0207c2e0 kind:function(thumb,size=0x6) addr:0x0207c2e0
 func_0207c2e8 kind:function(thumb,size=0x18) addr:0x0207c2e8
 func_0207c300 kind:function(thumb,size=0x18) addr:0x0207c300
-func_0207c318 kind:function(thumb,size=0xc) addr:0x0207c318
-func_0207c324 kind:function(thumb,size=0x1c) addr:0x0207c324
-func_0207c340 kind:function(thumb,size=0xc) addr:0x0207c340
-func_0207c34c kind:function(thumb,size=0xc) addr:0x0207c34c
-func_0207c358 kind:function(thumb,size=0xa8) addr:0x0207c358
-func_0207c400 kind:function(thumb,size=0x5c) addr:0x0207c400
-func_0207c45c kind:function(thumb,size=0x14) addr:0x0207c45c
-func_0207c470 kind:function(thumb,size=0x1c) addr:0x0207c470
-func_0207c48c kind:function(thumb,size=0x6) addr:0x0207c48c
-func_0207c494 kind:function(thumb,size=0xb0) addr:0x0207c494
-func_0207c544 kind:function(thumb,size=0x8) addr:0x0207c544
-func_0207c54c kind:function(thumb,size=0xc) addr:0x0207c54c
-func_0207c558 kind:function(thumb,size=0x42) addr:0x0207c558
-func_0207c59c kind:function(thumb,size=0x8) addr:0x0207c59c
-func_0207c5a4 kind:function(thumb,size=0xc) addr:0x0207c5a4
-func_0207c5b0 kind:function(thumb,size=0x5c) addr:0x0207c5b0
-func_0207c60c kind:function(thumb,size=0x8) addr:0x0207c60c
-func_0207c614 kind:function(thumb,size=0xc) addr:0x0207c614
-func_0207c620 kind:function(thumb,size=0x34) addr:0x0207c620
-func_0207c654 kind:function(thumb,size=0x8) addr:0x0207c654
-func_0207c65c kind:function(thumb,size=0x26) addr:0x0207c65c
-func_0207c684 kind:function(thumb,size=0x8) addr:0x0207c684
-func_0207c68c kind:function(thumb,size=0x18) addr:0x0207c68c
+_ZN11SoundPlayer7GetHeapEv kind:function(thumb,size=0xc) addr:0x0207c318
+_ZN11SoundPlayer8IsStreamEi kind:function(thumb,size=0x1c) addr:0x0207c324 local
+_ZN11SoundPlayer9GetHandleEi kind:function(thumb,size=0xc) addr:0x0207c340 local
+_ZN11SoundPlayer9GetStreamEi kind:function(thumb,size=0xc) addr:0x0207c34c local
+_ZN11SoundPlayer4InitEv kind:function(thumb,size=0xa8) addr:0x0207c358
+_ZN11SoundPlayer8ShutdownEv kind:function(thumb,size=0x5c) addr:0x0207c400
+_ZN11SoundPlayer6UpdateEv kind:function(thumb,size=0x14) addr:0x0207c45c
+_ZN11SoundPlayer9LoadGroupEi kind:function(thumb,size=0x1c) addr:0x0207c470
+_ZN11SoundPlayer18GetSequenceArchiveEi kind:function(thumb,size=0x6) addr:0x0207c48c local
+_ZN11SoundPlayer4PlayEii kind:function(thumb,size=0xb0) addr:0x0207c494 local
+_ZN11SoundPlayer7PlayBgmEii kind:function(thumb,size=0x8) addr:0x0207c544
+_ZN11SoundPlayer10PlayEffectEii kind:function(thumb,size=0xc) addr:0x0207c54c
+_ZN11SoundPlayer4StopEii kind:function(thumb,size=0x42) addr:0x0207c558 local
+_ZN11SoundPlayer7StopBgmEii kind:function(thumb,size=0x8) addr:0x0207c59c
+_ZN11SoundPlayer10StopEffectEii kind:function(thumb,size=0xc) addr:0x0207c5a4
+_ZN11SoundPlayer9SetVolumeEiii kind:function(thumb,size=0x5c) addr:0x0207c5b0 local
+_ZN11SoundPlayer12SetBgmVolumeEiii kind:function(thumb,size=0x8) addr:0x0207c60c
+_ZN11SoundPlayer15SetEffectVolumeEiii kind:function(thumb,size=0xc) addr:0x0207c614
+_ZN11SoundPlayer9GetVolumeEi kind:function(thumb,size=0x34) addr:0x0207c620 local
+_ZN11SoundPlayer12GetBgmVolumeEi kind:function(thumb,size=0x8) addr:0x0207c654
+_ZN11SoundPlayer9IsPlayingEi kind:function(thumb,size=0x26) addr:0x0207c65c
+_ZN11SoundPlayer12IsBgmPlayingEi kind:function(thumb,size=0x8) addr:0x0207c684
+_ZN11SoundPlayer7GetTickEi kind:function(thumb,size=0x18) addr:0x0207c68c
 func_0207c6a4 kind:function(thumb,size=0x98) addr:0x0207c6a4
 func_0207c73c kind:function(thumb,size=0x2c) addr:0x0207c73c
 _ZN7Network11GetInstanceEv kind:function(thumb,size=0xc) addr:0x0207c768
@@ -6862,8 +6862,9 @@ _ZTI7cThread kind:data(any) addr:0x020c48b4
 _ZTS7cThread kind:data(any) addr:0x020c48bc
 _ZTV7cThread kind:data(any) addr:0x020c48c8
 _ZTV10cThreadObj kind:data(any) addr:0x020c48d8
-data_020c48f4 kind:data(any) addr:0x020c48f4
-data_020c48fc kind:data(any) addr:0x020c48fc
+_ZN11SoundPlayer13sInitialStateE kind:data(any) addr:0x020c48f4 local
+_ZN11SoundPlayer11sReadyStateE kind:data(any) addr:0x020c48f8 local
+@stringBase0 kind:data(any) addr:0x020c48fc local
 data_020c4914 kind:data(any) addr:0x020c4914
 data_020c49c8 kind:data(any) addr:0x020c49c8
 _ZTI6cMutex kind:data(any) addr:0x020c49e8
@@ -7606,19 +7607,14 @@ sLocal kind:bss addr:0x020ddbcc local
 sMultiplayer kind:bss addr:0x020ddbd0 local
 sInstance kind:bss addr:0x020ddbd4 local
 data_020ddbd8 kind:bss addr:0x020ddbd8
-data_020ddbdc kind:bss addr:0x020ddbdc
-data_020ddbe4 kind:bss addr:0x020ddbe4
-data_020ddc24 kind:bss addr:0x020ddc24
-data_020ddc64 kind:bss addr:0x020ddc64
-data_020ddca4 kind:bss addr:0x020ddca4
-data_020ddce4 kind:bss addr:0x020ddce4
-data_020ddd78 kind:bss addr:0x020ddd78
-data_020e0fde kind:bss addr:0x020e0fde
-data_020e1f07 kind:bss addr:0x020e1f07
-data_020ef022 kind:bss addr:0x020ef022
-data_020f0081 kind:bss addr:0x020f0081
-data_020f0c09 kind:bss addr:0x020f0c09
-data_02100236 kind:bss addr:0x02100236
+_ZN11SoundPlayer11sStreamMaskE kind:bss addr:0x020ddbdc local
+_ZN11SoundPlayer5sHeapE kind:bss addr:0x020ddbe0 local
+_ZN11SoundPlayer9sStreamIdE kind:bss addr:0x020ddbe4 local
+_ZN11SoundPlayer13sStreamOffsetE kind:bss addr:0x020ddc24 local
+_ZN11SoundPlayer8sHandlesE kind:bss addr:0x020ddc64 local
+_ZN11SoundPlayer8sStreamsE kind:bss addr:0x020ddca4 local
+_ZN11SoundPlayer8sArchiveE kind:bss addr:0x020ddce4 local
+_ZN11SoundPlayer11sHeapBufferE kind:bss addr:0x020ddd78 local
 data_02149578 kind:bss addr:0x02149578
 data_02149580 kind:bss addr:0x02149580
 data_021495a0 kind:bss addr:0x021495a0

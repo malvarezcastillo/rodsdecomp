@@ -15621,7 +15621,6 @@ from:0x021c9608 kind:load to:0x02192894 module:overlay(62)
 from:0x021c960c kind:load to:0x021928b4 module:overlay(62)
 from:0x021c98c8 kind:load to:0x021907f0 module:overlay(62)
 from:0x021c98cc kind:load to:0x02190804 module:overlay(62)
-from:0x021c9c08 kind:load to:0x020e1f07 module:main
 from:0x021c9d84 kind:load to:0x021cf26c module:overlay(62)
 from:0x021c9d88 kind:load to:0x021cf264 module:overlay(62)
 from:0x021c9dd8 kind:load to:0x021c9e24 module:overlay(62)
