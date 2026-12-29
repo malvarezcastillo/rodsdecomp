@@ -1250,6 +1250,11 @@ src/Main/Map/Cylinder.cpp:
     complete
     .text       start:0x020497fc end:0x02049cb0
 
+src/Main/Script/LuaScript.cpp:
+    complete
+    .text       start:0x02060348 end:0x02060728
+    .data       start:0x020c33a4 end:0x020c33cc
+
 src/Main/Menu/MenuManager.cpp:
     complete
     .text       start:0x02060728 end:0x020619d0

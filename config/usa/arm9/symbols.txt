@@ -2918,14 +2918,14 @@ _ZN9LuaScript4CallEiPKcS1_z kind:function(thumb,size=0xc4) addr:0x02060478
 _ZN9LuaScript11GetIntFieldEPKcz kind:function(thumb,size=0x3c) addr:0x0206053c
 _ZN9LuaScript13GetFixedFieldEPKcz kind:function(thumb,size=0x70) addr:0x02060578
 _ZN9LuaScript14GetStringFieldEPKcz kind:function(thumb,size=0x3a) addr:0x020605e8
-func_02060624 kind:function(thumb,size=0x2e) addr:0x02060624
+_ZN9LuaScript9GetNumberEPKc kind:function(thumb,size=0x2e) addr:0x02060624
 _ZN9LuaScript6GetIntEPKc kind:function(thumb,size=0xc) addr:0x02060654
 _ZN9LuaScript9GetStringEPKc kind:function(thumb,size=0x2c) addr:0x02060660
-func_0206068c kind:function(thumb,size=0x70) addr:0x0206068c
+_ZN9LuaScript10PushFieldsEPKcPc kind:function(thumb,size=0x70) addr:0x0206068c
 Lua_DPRINT kind:function(thumb,size=0x4) addr:0x020606fc
 Lua_TraceOn kind:function(thumb,size=0x4) addr:0x02060700
 Lua_TraceOff kind:function(thumb,size=0x4) addr:0x02060704
-func_02060708 kind:function(thumb,size=0x1e) addr:0x02060708
+_Z8LuaAllocPvS_mm kind:function(thumb,size=0x1e) addr:0x02060708 local
 _ZN11MenuManagerC1Ev kind:function(thumb,size=0x50) addr:0x02060728
 _ZN11MenuManager11GetInstanceEv kind:function(thumb,size=0x30) addr:0x02060778
 _ZN11MenuManager14LoadFieldMenusEbb kind:function(thumb,size=0xf8) addr:0x020607a8
@@ -6443,9 +6443,7 @@ _ZTV11cPlayerBase kind:data(any) addr:0x020c3258
 _ZTS7cAttack kind:data(any) addr:0x020c3350
 _ZTI7cAttack kind:data(any) addr:0x020c335c
 _ZTV7cAttack kind:data(any) addr:0x020c3368
-data_020c33a4 kind:data(any) addr:0x020c33a4
-data_020c33ab kind:data(any) addr:0x020c33ab
-data_020c33b3 kind:data(any) addr:0x020c33b3
+@stringBase0 kind:data(any) addr:0x020c33a4 local
 _ZTI13cFieldDetails kind:data(any) addr:0x020c33cc
 _ZTI10cFieldMenu kind:data(any) addr:0x020c33d8
 _ZTS10cFieldMenu kind:data(any) addr:0x020c33e4

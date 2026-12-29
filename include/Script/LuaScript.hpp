@@ -1,6 +1,7 @@
 #pragma once
 
 #include "System/Nitro.hpp"
+#include <stdarg.h>
 
 extern "C" {
 #include <lua.h>
@@ -74,9 +75,11 @@ public:
     s32 GetMemoryUsage() {
         return lua_gc(mState, LUA_GCCOUNTB, 0) + (lua_gc(mState, LUA_GCCOUNT, 0) << 10);
     }
+    lua_Number GetNumber(const char *key);
     s32 GetInt(const char *key);
     const char *GetString(const char *key);
     s32 GetIntField(const char *format, ...);
     fx32 GetFixedField(const char *format, ...);
     const char *GetStringField(const char *format, ...);
+    s32 PushFields(const char *format, va_list args);
 };
