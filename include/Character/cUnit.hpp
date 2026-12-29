@@ -110,6 +110,15 @@ public:
     void SetAbilities(cChrAbility *abilities);
     void SetAbilities(AbilityData data);
     void SetAbilities(const Ability *abilities, u8 count);
-    void func_02094e94(u8 arg);
+    void InitSettings(s32 growthIndex);
+    UnitStats GetStats() {
+        return mStats;
+    }
+    CharacterAppearance GetAppearance() {
+        return mAppearance;
+    }
+    UnitSettings GetSettings() {
+        return mSettings;
+    }
     void SetHpSp(s32 hp, s32 sp);
 };

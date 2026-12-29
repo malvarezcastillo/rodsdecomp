@@ -40,7 +40,7 @@ void cUnit::SetAbilities(const Ability *abilities, u8 count) {
     }
 }
 
-void cUnit::func_02094e94(u8 arg) {
+void cUnit::InitSettings(s32 growthIndex) {
     mSettings.mUnk_00      = 0;
     mSettings.mUnk_04      = 5;
     mSettings.mUnk_08      = 0;
@@ -65,7 +65,7 @@ void cUnit::func_02094e94(u8 arg) {
     mSettings.mUnk_34      = 0;
     mSettings.mGrowthIndex = 0;
     mSettings.mTrust       = 300;
-    mSettings.mGrowthIndex = arg;
+    mSettings.mGrowthIndex = growthIndex;
 }
 
 void cUnit::SetHpSp(s32 hp, s32 sp) {

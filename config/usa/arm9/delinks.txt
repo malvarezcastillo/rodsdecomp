@@ -1466,6 +1466,11 @@ src/Main/Character/cCondition.cpp:
     .rodata     start:0x020b901c end:0x020b9088
     .data       start:0x020c79dc end:0x020c7a04
 
+src/Main/Script/CommonScript.cpp:
+    .text       start:0x0208e2fc end:0x020909b4
+    .data       start:0x020c7a04 end:0x020c7e30
+    .bss        start:0x0214b530 end:0x0214b534
+
 src/Main/Item/cItemDatabase.cpp:
     complete
     .text       start:0x020909b4 end:0x020915d0

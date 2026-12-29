@@ -34,6 +34,12 @@ private:
     /* 1F */ bool mStopped[2];
     /* 21 */ bool mEnabled;
     /* 24 */
+    s32 PlaySound(s32 id, s32 channel = -1);
+    bool StopSound(s32 fade, s32 channel);
+    bool PlayBgm(s32 id, bool restart);
+    bool StopBgm(s32 fade);
+    void SetBgmVolume(s32 volume, s32 frames);
+    void SetSoundVolume(s32 volume, s32 channel);
 };
 
 extern SoundManager *data_020ddbd8;

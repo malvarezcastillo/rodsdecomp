@@ -15,7 +15,14 @@ public:
     /* 010 */ u32 *mFirstJobExp;
     /* 014 */ u32 *mSecondJobExp;
     /* 018 */ u8 *mStatusPoints;
-    /* 01C */ u8 mUnk_1C[0x30];
+    /* 01C */ u8 mUnk_1C[8];
+    /* 024 */ UnitStats *mStats;
+    /* 028 */ CharacterAppearance *mAppearances;
+    /* 02C */ u8 mUnk_2C[4];
+    /* 030 */ AbilityData *mAbilities;
+    /* 034 */ u8 *mUnk_34;
+    /* 038 */ s32 *mGrowthIndices;
+    /* 03C */ u8 mUnk_3C[0x10];
     /* 04C */ u16 mTrustThresholds[5];
     /* 056 */ u8 mUnk_56[10];
     /* 060 */ s16 mFameThresholds[17];
@@ -36,6 +43,10 @@ public:
     void func_0205cdb8(StatModifiers *bonuses, u8 slot, s32 arg3, bool arg4, bool arg5, bool arg6);
     void func_0205d954(StatModifiers *rates, u32 id, s32 arg3);
     void func_0205dc98(UnitStats *stats, UnitStats *base, s32 arg3, u8 slot);
+    void func_0205cffc(StatModifiers *mods, s32 job, s8 jobLevel);
+    void func_0205d328(StatModifiers *mods, s32 unit, s32 arg);
+    void func_0205ccdc(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 job, s32 left, s32 right, bool special,
+                       bool arg);
     s32 GetTrustLevel(u16 trust);
 
     u8 GetMaxBaseLevel() {

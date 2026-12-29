@@ -18,6 +18,33 @@ public:
     void Open();
     void Close();
     bool RunFile(const char *path);
+    void Register(const char *name, lua_CFunction fn) {
+        lua_register(mState, name, fn);
+    }
+    s32 GetCount() {
+        return lua_gettop(mState);
+    }
+    s32 GetInt(s32 index) {
+        return (s32) lua_tonumber(mState, index);
+    }
+    float GetFloat(s32 index) {
+        return (float) lua_tonumber(mState, index);
+    }
+    bool GetBool(s32 index) {
+        return lua_toboolean(mState, index) != 0;
+    }
+    const char *GetString(s32 index) {
+        return lua_tostring(mState, index);
+    }
+    void PushInt(s32 value) {
+        lua_pushnumber(mState, value);
+    }
+    void PushFloat(float value) {
+        lua_pushnumber(mState, value);
+    }
+    void PushBool(bool value) {
+        lua_pushboolean(mState, value);
+    }
     void GetGlobal(const char *key) {
         lua_getglobal(mState, key);
     }

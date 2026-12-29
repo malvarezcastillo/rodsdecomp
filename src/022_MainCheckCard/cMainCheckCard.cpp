@@ -85,7 +85,7 @@ public:
         bool special = false;
         if (MenuManager::GetInstance()->mUnk_EEC != 0) {
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            if (data_020ddb08->GetCharacter(slot)->mUnk_1A8 == 12) {
+            if (data_020ddb08->GetCharacter(slot)->mJob == 12) {
                 special = true;
             }
         }
@@ -681,7 +681,7 @@ void cMainCheckCard::ConfirmSlot() {
                 inventory->GetEquippedItem(character, static_cast<EquipSlot>(mSlot), &type, &id);
             } else {
                 u8 slot              = MenuManager::GetInstance()->GetCharacterSlot();
-                s32 job              = data_020ddb08->GetCharacter(slot)->mUnk_1A8;
+                s32 job              = data_020ddb08->GetCharacter(slot)->mJob;
                 u16 item             = MenuManager::GetInstance()->mItemId;
                 Inventory *inventory = Inventory::GetInstance();
                 s32 index            = inventory->FindEquipment(mStorage, mSlot, item, job == 12, false);

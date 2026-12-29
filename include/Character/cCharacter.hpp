@@ -9,8 +9,8 @@ public:
     /* 004 */ CharacterStats mStats;
     /* 164 */ cChrAbility mAbilities;
     /* 180 */ CharacterAppearance mAppearance;
-    /* 1A8 */ s32 mUnk_1A8;
-    /* 1AC */ u8 mUnk_1AC[4];
+    /* 1A8 */ s32 mJob;
+    /* 1AC */ s32 mPerson;
     /* 1B0 */ u8 mId;
     /* 1B1 */ u8 mUnk_1B1[0x14F];
     /* 300 */ fx32 mUnk_300;

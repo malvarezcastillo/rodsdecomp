@@ -29,9 +29,9 @@ struct GameData {
     /* 3B */ u8 mUnk_3B[5];
     /* 40 */ VecFx32 mPartyPositions[3];
     /* 64 */ char mScript[64];
-    /* A4 */ u8 mUnk_A4[0x40];
-    /* E4 */ CFlag *mUnk_E4;
-    /* E8 */ u8 mUnk_E8[4];
+    /* A4 */ char mEnemyAnnihilationScript[64];
+    /* E4 */ CFlag *mMapFlags;
+    /* E8 */ s32 mFieldBgm;
     /* EC */ cUnit *mUnits;
     /* F0 */ s8 mPartyIds[3];
     /* F3 */ u8 mUnk_F3[3];
@@ -41,13 +41,23 @@ struct GameData {
     /* 19FE */ u8 mUnk_19FE[2];
     /* 1A00 */ SaveData *mSaveData;
     /* 1A04 */ s8 mFloor;
-    /* 1A05 */ u8 mUnk_1A05[0x8C];
+    /* 1A05 */ s8 mDungeonType;
+    /* 1A06 */ s8 mDungeonNo;
+    /* 1A07 */ s8 mGimmick;
+    /* 1A08 */ s8 mStart;
+    /* 1A09 */ s8 mGoal;
+    /* 1A0A */ s8 mAreas[9];
+    /* 1A13 */ u8 mRoutes[9];
+    /* 1A1C */ s16 mEnemies[9][5];
+    /* 1A76 */ u8 mUnk_1A76[0x1B];
     /* 1A91 */ char mQuickMessages[12][36];
     /* 1C41 */ u8 mUnk_1C41[0x2F];
     /* 1C70 */ u8 mUnk_1C70;
     /* 1C71 */ u8 mUnk_1C71[0x37];
     /* 1CA8 */ cVecFx32 mCameraTarget;
-    /* 1CB8 */ u8 mUnk_1CB8[0x4D];
+    /* 1CB8 */ u8 mUnk_1CB8[0x2C];
+    /* 1CE4 */ float mWork[8];
+    /* 1D04 */ u8 mUnk_1D04;
     /* 1D05 */ u8 mMessageButtons[4];
     /* 1D09 ... */
 
@@ -77,6 +87,7 @@ struct GameData {
         return &mUnits[id];
     }
     void SavePartyPositions();
+    void ResetMultiDungeon();
     s32 LoadSaveData(const SaveData *save);
     void CopyPartyIds() {
         memcpy(mUnk_F3, mPartyIds, sizeof(mPartyIds));

@@ -251,7 +251,7 @@ void cMainInterrupt::DrawText() {
     cCharacter *leader = data_020ddb08->GetCharacter(0);
     mMessage.Format(leader->mName);
     this->DrawMessage(mText, 32, 1, &mMessage, false, 144, 44, 0, 0);
-    mMessage.SetMessage(leader->mUnk_1A8 + 6);
+    mMessage.SetMessage(leader->mJob + 6);
     this->DrawMessage(mText, 32, 1, &mMessage, false, 144, 59, 0, 0);
     s32 base    = leader->mStats.GetBaseLevel();
     s32 job     = leader->mStats.GetJobLevel();
