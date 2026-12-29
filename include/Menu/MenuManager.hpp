@@ -38,7 +38,7 @@ public:
     /* 0E6C */ u8 mUnk_E6C[0x24];
     /* 0E90 */ bool mStatsChanged;
     /* 0E91 */ u8 mMainPage;
-    /* 0E92 */ u8 mUnk_E92;
+    /* 0E92 */ u8 mGuildPage;
     /* 0E93 */ u8 mCharacterSlot;
     /* 0E94 */ u16 mItemId;
     /* 0E96 */ u8 mUnk_E96[2];
@@ -185,7 +185,8 @@ public:
     s32 GetTownIndex(s32 mapType);
     void SetMainPage(u8 value);
     u8 GetMainPage();
-    void func_02061d0c(u8 value);
+    void SetGuildPage(u8 value);
+    u8 GetGuildPage();
     void ApplyStats();
     UnitStats *GetStats() {
         return &mStats;

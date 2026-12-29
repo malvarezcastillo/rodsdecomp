@@ -37,6 +37,9 @@ public:
     cGuildManager();
     virtual ~cGuildManager();
     static cGuildManager *GetInstance();
+    s32 GetKafra() const {
+        return mKafra;
+    }
     void Init();
     void ResetOrder();
     s32 AddFame(s32 amount);

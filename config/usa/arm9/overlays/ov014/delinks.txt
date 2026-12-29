@@ -3,3 +3,9 @@
     .ctor       start:0x02152bd4 end:0x02152bd4 kind:rodata align:4
     .data       start:0x02152be0 end:0x02152e20 kind:data align:32
     .bss        start:0x02152e20 end:0x02152e20 kind:bss align:32
+
+src/014_MainGuildMenu/cMainGuildMenu.cpp:
+    complete
+    .text       start:0x021510c0 end:0x02152bbc
+    .rodata     start:0x02152bbc end:0x02152bd4
+    .data       start:0x02152be0 end:0x02152e20
