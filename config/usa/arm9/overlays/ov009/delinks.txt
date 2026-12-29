@@ -2,3 +2,8 @@
     .ctor       start:0x02152d64 end:0x02152d64 kind:rodata align:4
     .data       start:0x02152d80 end:0x02153000 kind:data align:32
     .bss        start:0x02153000 end:0x02153000 kind:bss align:32
+
+src/009_MainGuildKafraSelect/cMainGuildKafraSelect.cpp:
+    complete
+    .text       start:0x021510c0 end:0x02152d64
+    .data       start:0x02152d80 end:0x02153000
