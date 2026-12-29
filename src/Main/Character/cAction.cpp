@@ -2183,14 +2183,14 @@ s32 cAction::ChooseSkill(s32 rule) {
             }
             break;
         case 8:
-            if (abilities->SelectUltimateSkill()) {
+            if (abilities->func_02085e08()) {
                 skill = SelectSkill(this, abilities);
             }
             break;
     }
     if (skill == 111 && !mIgnoreOrders && mTactics == 13) {
         skill = -1;
-        if (abilities->SelectFreeAttackSkill()) {
+        if (abilities->func_02085f10()) {
             skill = SelectSkill(this, abilities);
         }
     }

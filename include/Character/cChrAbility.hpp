@@ -53,9 +53,9 @@ public:
     bool SelectHighestWeight();
     bool SelectHighestSpCost();
     bool SelectLowestSpCost();
-    bool SelectUltimateSkill();
+    bool func_02085e08();
     bool SelectHighestPower();
-    bool SelectFreeAttackSkill();
+    bool func_02085f10();
 
 private:
     inline cAbilityList *GetList(s32 skillId);

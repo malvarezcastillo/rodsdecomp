@@ -3915,9 +3915,9 @@ _ZN11cChrAbility24SelectStrongestOfElementE12ElementRatesi kind:function(thumb,s
 _ZN11cChrAbility19SelectHighestWeightEv kind:function(thumb,size=0x86) addr:0x02085c18
 _ZN11cChrAbility19SelectHighestSpCostEv kind:function(thumb,size=0xb2) addr:0x02085ca0
 _ZN11cChrAbility18SelectLowestSpCostEv kind:function(thumb,size=0xb4) addr:0x02085d54
-_ZN11cChrAbility19SelectUltimateSkillEv kind:function(thumb,size=0x6a) addr:0x02085e08
+_ZN11cChrAbility13func_02085e08Ev kind:function(thumb,size=0x6a) addr:0x02085e08
 _ZN11cChrAbility18SelectHighestPowerEv kind:function(thumb,size=0x9a) addr:0x02085e74
-_ZN11cChrAbility21SelectFreeAttackSkillEv kind:function(thumb,size=0x70) addr:0x02085f10
+_ZN11cChrAbility13func_02085f10Ev kind:function(thumb,size=0x70) addr:0x02085f10
 _ZN12cAbilityListC1Eihhht kind:function(thumb,size=0x2c) addr:0x02085f80
 _ZN12cAbilityListD1Ev kind:function(thumb,size=0x14) addr:0x02085fac
 _ZN12cAbilityListD0Ev kind:function(thumb,size=0x1c) addr:0x02085fc0
