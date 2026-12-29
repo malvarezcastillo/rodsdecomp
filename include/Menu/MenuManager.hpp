@@ -42,7 +42,7 @@ public:
     /* 0E92 */ u8 mGuildPage;
     /* 0E93 */ u8 mCharacterSlot;
     /* 0E94 */ u16 mItemId;
-    /* 0E96 */ u16 mUnk_E96;
+    /* 0E96 */ u16 mCardIndex;
     /* 0E98 */ u8 mShortcutPage;
     /* 0E99 */ u8 mShortcutSlot;
     /* 0E9A */ u8 mUnk_E9A[2];

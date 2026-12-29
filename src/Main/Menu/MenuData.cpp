@@ -44,7 +44,7 @@ MenuData::MenuData() :
     mUnk_1017      = false;
     mUnk_EA0       = 0;
     mItemId        = 0;
-    mUnk_E96       = 0;
+    mCardIndex     = 0;
     mShortcutPage  = 0;
     mShortcutSlot  = 0;
     mEquipSlot     = 0;

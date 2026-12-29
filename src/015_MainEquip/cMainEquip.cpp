@@ -335,7 +335,7 @@ void cMainEquip::vfunc_08() {
     }
     if (MenuManager::GetInstance()->mPreviousMainMenuId != 18) {
         if (menu->mUnk_EEC == 4) {
-            u32 card             = menu->mUnk_E96;
+            u32 card             = menu->mCardIndex;
             Inventory *inv       = Inventory::GetInstance();
             s32 id               = inv->GetCardId(card);
             cItemDatabase *items = cItemDatabase::GetInstance();
