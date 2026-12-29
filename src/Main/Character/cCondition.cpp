@@ -24,7 +24,7 @@ cCondition::~cCondition() {
 void cCondition::Init() {
     mAilments  = NULL;
     mModifiers = NULL;
-    for (s32 i = 0; i < 53; i++) {
+    for (s32 i = 0; i < COUNT; i++) {
         mActive[i] = 0;
     }
     mPending      = 0;
@@ -102,7 +102,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
     if (HasExclusive()) {
         return false;
     }
-    if (id >= 7 && id <= 10) {
+    if (id >= PETRIFY && id <= SLEEP) {
         ClearAilments();
     }
     Entry *last = GetList(id);
@@ -113,7 +113,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
                 last->mValue    = value;
                 last->mValue2   = value2;
                 last->mState    = 0;
-                if (id >= 1 && id <= 10) {
+                if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
                     mColorTimer = COLOR_TIME;
                     mPrevious   = 0;
                     mCurrent    = id;
@@ -136,7 +136,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
     entry->mDuration = duration;
     entry->mTimer    = 0;
     if (!last) {
-        if (id >= 1 && id <= 10) {
+        if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
             mAilments    = entry;
             entry->mNext = NULL;
         } else {
@@ -149,7 +149,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
     }
     // The unsigned index keeps the compiler from caching the array base across calls.
     mActive[(u32) id] = true;
-    if (id >= 1 && id <= 10) {
+    if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
         mColorTimer = COLOR_TIME;
         mPrevious   = 0;
         mCurrent    = id;
@@ -202,7 +202,7 @@ bool cCondition::Remove(s32 id) {
         }
         if (entry->mId == id) {
             mActive[(u32) id] = false;
-            if (id >= 1 && id <= 10) {
+            if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
                 if (mAilments->mNext) {
                     Entry *old = mAilments;
                     mAilments  = mAilments->mNext;
@@ -247,7 +247,7 @@ bool cCondition::Remove(s32 id) {
                 if (old) {
                     delete old;
                 }
-                if (id >= 1 && id <= 10) {
+                if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
                     if (entry) {
                         mUnk_54 = entry->mId;
                     } else {
@@ -300,11 +300,11 @@ void cCondition::Update(fx32 elapsed) {
         }
         UpdateEntries(elapsed);
     } else if (HasAny()) {
-        if (mActive[34]) {
-            mColor = GetColor(34);
+        if (mActive[KYRIE_ELEISON]) {
+            mColor = GetColor(KYRIE_ELEISON);
             data_020ddb08->GetCharacter(mOwner)->mFlags |= 0x400;
-        } else if (mActive[32]) {
-            mColor = GetColor(32);
+        } else if (mActive[ENERGY_COAT]) {
+            mColor = GetColor(ENERGY_COAT);
             data_020ddb08->GetCharacter(mOwner)->mFlags |= 0x400;
         } else {
             mColor = GetColor(0);
@@ -318,11 +318,11 @@ void cCondition::Update(fx32 elapsed) {
 }
 
 u16 cCondition::GetColor(s32 id) {
-    static const u16 colors[53] = {0x7fff, 0x6d38, 0x69ac, 0x14a5, 0x313b, 0x0ed9, 0x122e, 0x5294, 0x72e4, 0x2abf, 0x522d,
-                                   0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
-                                   0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x3fde,
-                                   0x7fff, 0x3fde, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
-                                   0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff};
+    static const u16 colors[COUNT] = {0x7fff, 0x6d38, 0x69ac, 0x14a5, 0x313b, 0x0ed9, 0x122e, 0x5294, 0x72e4, 0x2abf, 0x522d,
+                                      0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+                                      0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x3fde,
+                                      0x7fff, 0x3fde, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
+                                      0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff};
     return colors[id];
 }
 
@@ -336,7 +336,7 @@ bool cCondition::HasAilments() {
 }
 
 bool cCondition::HasAny() {
-    for (s32 i = 0; i < 53; i++) {
+    for (s32 i = 0; i < COUNT; i++) {
         if (mActive[i]) {
             return true;
         }
@@ -352,7 +352,7 @@ s32 cCondition::LastAilment() {
     s32 id = entry->mId;
     while (entry->mNext) {
         entry = entry->mNext;
-        if (entry->mId <= 10) {
+        if (entry->mId <= LAST_AILMENT) {
             id = entry->mId;
         }
     }
@@ -367,7 +367,7 @@ s32 cCondition::GetReplacedAilment() {
     s32 id = entry->mId;
     while (entry->mNext) {
         entry = entry->mNext;
-        if (entry->mId <= 10) {
+        if (entry->mId <= LAST_AILMENT) {
             id = entry->mId;
             break;
         }
@@ -403,57 +403,57 @@ void cCondition::RefreshStats() {
         }
     }
     for (Entry *entry = mAilments; entry; entry = entry->mNext) {
-        if (entry->mId == 4) {
+        if (entry->mId == CURSE) {
             bonuses.mLuk = -stats.mLuk;
             character->mStats.SetBonuses(&bonuses);
         }
     }
     for (Entry *entry = mModifiers; entry; entry = entry->mNext) {
         switch (entry->mId) {
-            case 14:
-            case 15:
+            case ONE_HAND_QUICKEN:
+            case TWO_HAND_QUICKEN:
                 rates.mAttackSpeed += entry->mValue;
                 break;
-            case 17:
+            case PROVOKE:
                 rates.mDefense -= entry->mValue;
                 rates.mAttack += entry->mValue2;
                 break;
-            case 24:
+            case QUAGMIRE:
                 rates.mAgi -= entry->mValue;
                 rates.mDex -= entry->mValue;
                 break;
-            case 25:
+            case ANGELUS:
                 rates.mDefense += entry->mValue;
                 break;
-            case 22:
+            case REVERSED_BLESSING:
                 rates.mStr -= 50;
                 rates.mInt -= 50;
                 rates.mDex -= 50;
                 break;
-            case 27:
-            case 28:
+            case ADRENALINE_RUSH:
+            case FULL_ADRENALINE_RUSH:
                 rates.mAttackSpeed += entry->mValue;
                 break;
-            case 29:
+            case OVER_THRUST:
                 rates.mAttack += entry->mValue;
                 break;
-            case 38:
+            case SOLAR_PROTECTION:
                 rates.mDefense += entry->mValue;
                 break;
-            case 40:
+            case STELLAR_PROTECTION:
                 rates.mAttackSpeed += entry->mValue;
                 break;
-            case 42:
+            case SHADOW_QUICKEN:
                 rates.mAttackSpeed += entry->mValue;
                 break;
-            case 49:
+            case ATTACK_SPEED_UP:
                 rates.mAttackSpeed += entry->mValue;
                 break;
-            case 51:
+            case ATTACK_UP:
                 bonuses.mAttack += entry->mValue;
                 character->mStats.SetBonuses(&bonuses);
                 break;
-            case 52:
+            case MAGIC_ATTACK_UP:
                 bonuses.mMagicAttack += entry->mValue;
                 character->mStats.SetBonuses(&bonuses);
                 break;
@@ -521,35 +521,35 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                 persist     = false;
                 animate     = false;
                 switch (entry->mId) {
-                    case 1:
+                    case POISON:
                         effectId = 26;
                         break;
-                    case 2:
+                    case SILENCE:
                         animation = 10;
                         animate   = true;
                         break;
-                    case 3:
+                    case BLIND:
                         effectId = 27;
                         break;
-                    case 4:
+                    case CURSE:
                         effectId = 28;
                         break;
-                    case 5:
+                    case CONFUSION:
                         animation = 1;
                         animate   = true;
                         break;
-                    case 6:
+                    case UNDEAD:
                         effectId = 29;
                         break;
-                    case 9:
+                    case STUN:
                         effectId = 30;
                         persist  = true;
                         break;
-                    case 10:
+                    case SLEEP:
                         effectId = 31;
                         persist  = true;
                         break;
-                    case 8:
+                    case FREEZE:
                         if (local) {
                             effectId = 16;
                             persist  = true;
@@ -614,7 +614,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                     break;
                 }
                 switch (entry->mId) {
-                    case 1:
+                    case POISON:
                         entry->mTimer += elapsed;
                         if (entry->mTimer >= FX32_CONST(cChrParam::GetInstance()->mHpDrainInterval)) {
                             entry->mTimer      = 0;
@@ -629,8 +629,8 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                             }
                         }
                         break;
-                    case 2:
-                    case 5:
+                    case SILENCE:
+                    case CONFUSION:
                         if (mEffectActive) {
                             entry->mTimer += elapsed;
                             if (entry->mTimer >= FX32_CONST(120)) {
@@ -648,10 +648,10 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                 bool create = true;
 
                 switch (entry->mId) {
-                    case 8:
+                    case FREEZE:
                         endEffect = 17;
                         break;
-                    case 4:
+                    case CURSE:
                         create = false;
                         break;
                     default:
@@ -693,14 +693,14 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
         switch (entry->mState) {
             case 0:
                 switch (entry->mId) {
-                    case 31:
+                    case STEALTH:
                         character->SetFlag(cCharacter::FLAG_HIDING);
                         // The original clears and resets bit zero in one assignment.
                         character->mFlags = (character->mFlags & ~1) | 1;
                         character->SetFlag(cCharacter::FLAG_SHADOW_HIDDEN);
                         character->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
                         break;
-                    case 48: {
+                    case AUTO_COUNTER: {
                         character->SetFlag(cCharacter::FLAG_INPUT_LOCKED);
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
@@ -721,23 +721,23 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                     break;
                 }
                 switch (entry->mId) {
-                    case 33:
+                    case LEX_AETERNA:
                         entry->mDuration += elapsed;
                         break;
-                    case 35:
+                    case MAXIMIZE_POWER:
                         entry->mTimer += elapsed;
                         if (entry->mTimer >= FX32_CONST(60 * entry->mValue)) {
                             if (character->mStats.mBase.mSp > 0) {
                                 character->mStats.AddSp(-1);
                                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                             } else {
-                                RequestRemoval(35);
+                                RequestRemoval(MAXIMIZE_POWER);
                             }
                             entry->mTimer = 0;
                         }
                         break;
-                    case 41:
-                    case 42:
+                    case DARK_BREATH:
+                    case SHADOW_QUICKEN:
                         entry->mTimer += elapsed;
                         if (entry->mTimer >= FX32_CONST(60 * entry->mValue2)) {
                             if (character->mStats.GetHp() > 5) {
@@ -749,7 +749,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                             entry->mTimer = 0;
                         }
                         break;
-                    case 48: {
+                    case AUTO_COUNTER: {
                         ++entry->mValue2;
                         s32 player = LocalId();
                         u8 slot    = character->GetId();
@@ -758,7 +758,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                         }
                         break;
                     }
-                    case 13:
+                    case NOVICE_ATTACK:
                         if (entry->mTimer < FX32_CONST(20)) {
                             entry->mTimer += elapsed;
                             entry->mDuration += elapsed;
@@ -774,7 +774,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                 bool create = false;
                 s32 effectId;
                 switch (entry->mId) {
-                    case 31:
+                    case STEALTH:
                         character->ClearFlag(cCharacter::FLAG_HIDING);
                         character->ClearFlag(cCharacter::FLAG_HIDDEN);
                         if (!(character->mStats.mSettings.mEnemyFlags & 0x20)) {
@@ -784,7 +784,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
                         effectId = 113;
                         create   = true;
                         break;
-                    case 48: {
+                    case AUTO_COUNTER: {
                         character->ClearFlag(cCharacter::FLAG_INPUT_LOCKED);
                         s32 player = LocalId();
                         u8 slot    = character->GetId();

@@ -313,13 +313,13 @@ void SkillExecution::CureConditions() {
     if (condition) {
         conditions->RequestRemoval(condition);
     } else {
-        conditions->RequestRemoval(2);
-        conditions->RequestRemoval(3);
-        conditions->RequestRemoval(5);
-        conditions->RequestRemoval(7);
-        conditions->RequestRemoval(8);
-        conditions->RequestRemoval(9);
-        conditions->RequestRemoval(10);
+        conditions->RequestRemoval(cCondition::SILENCE);
+        conditions->RequestRemoval(cCondition::BLIND);
+        conditions->RequestRemoval(cCondition::CONFUSION);
+        conditions->RequestRemoval(cCondition::PETRIFY);
+        conditions->RequestRemoval(cCondition::FREEZE);
+        conditions->RequestRemoval(cCondition::STUN);
+        conditions->RequestRemoval(cCondition::SLEEP);
     }
     mSkill->mDuration = data->GetLevel(mLevel)->mDuration << FX32_SHIFT;
 }
@@ -398,19 +398,19 @@ void SkillExecution::ApplyCondition() {
     cCondition *conditions   = &stats->mConditions;
     s32 condition            = data->GetCondition();
     switch (condition) {
-        case 48:
+        case cCondition::AUTO_COUNTER:
             caster->PlayMotion(cCharacter::MOTION_BATTLE_STAND, FX32_ONE);
             caster->SetFlag(cCharacter::FLAG_INPUT_LOCKED);
             break;
-        case 36:
+        case cCondition::CELESTIAL_HEAT:
             caster->PlayMotion(12, FX32_ONE);
             break;
-        case 37:
+        case cCondition::CELESTIAL_WRATH:
             caster->PlayMotion(10, FX32_ONE);
             break;
-        case 38:
-        case 39:
-        case 40:
+        case cCondition::SOLAR_PROTECTION:
+        case cCondition::LUNAR_PROTECTION:
+        case cCondition::STELLAR_PROTECTION:
             caster->PlayMotion(11, FX32_ONE);
             break;
         default:
@@ -418,11 +418,11 @@ void SkillExecution::ApplyCondition() {
             break;
     }
     if (mSkillId == 17 || mSkillId == 13 || mSkillId == 158) {
-        conditions->RequestRemoval(14);
-        conditions->RequestRemoval(15);
-        conditions->RequestRemoval(27);
-        conditions->RequestRemoval(28);
-        conditions->RequestRemoval(42);
+        conditions->RequestRemoval(cCondition::ONE_HAND_QUICKEN);
+        conditions->RequestRemoval(cCondition::TWO_HAND_QUICKEN);
+        conditions->RequestRemoval(cCondition::ADRENALINE_RUSH);
+        conditions->RequestRemoval(cCondition::FULL_ADRENALINE_RUSH);
+        conditions->RequestRemoval(cCondition::SHADOW_QUICKEN);
     }
     if (data->GetInitialEffect()) {
         AttachEffect(data->GetInitialEffect(), target->GetId());
@@ -430,7 +430,8 @@ void SkillExecution::ApplyCondition() {
     if (mSkillId == 68 &&
         (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == UnitSettings::RACE_DEMON)) {
         if (!(stats->mSettings.mEnemyFlags & 0x10)) {
-            conditions->Add(22, level->mConditionDuration << FX32_SHIFT, level->mValue, level->mValue2);
+            conditions->Add(cCondition::REVERSED_BLESSING, level->mConditionDuration << FX32_SHIFT, level->mValue,
+                            level->mValue2);
         }
     } else {
         conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, level->mValue, level->mValue2);
@@ -534,7 +535,8 @@ void SkillExecution::EnchantWeapon() {
                 mSkill->mEffectIds[0] = index;
             }
         }
-        target->mStats.mConditions.Add(45, level->mConditionDuration << FX32_SHIFT, type, level->mConditionRate);
+        target->mStats.mConditions.Add(cCondition::WEAPON_ELEMENT, level->mConditionDuration << FX32_SHIFT, type,
+                                       level->mConditionRate);
     }
     mSkill->mDuration = level->mDuration << FX32_SHIFT;
 }

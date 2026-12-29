@@ -694,7 +694,7 @@ static inline cFieldMenuMap *GetFieldMap() {
 static inline bool CannotSeeTarget(cAction *unit, cCharacter *target) {
     bool hidden           = false;
     CharacterStats *stats = &unit->mStats;
-    if (target->mStats.mConditions.IsActive(31) && unit->mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
+    if (target->mStats.mConditions.IsActive(cCondition::STEALTH) && unit->mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
         unit->mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
         hidden = true;
     }
@@ -1148,7 +1148,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         break;
                     }
                 }
-                if (!mStats.mConditions.IsActive(5)) {
+                if (!mStats.mConditions.IsActive(cCondition::CONFUSION)) {
                     this->UpdateDirection();
                 }
                 this->StopMoving();
@@ -1453,7 +1453,7 @@ bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
     if (mFollowAlpha < 31) {
         return false;
     }
-    if (mStats.mConditions.IsActive(5)) {
+    if (mStats.mConditions.IsActive(cCondition::CONFUSION)) {
         return false;
     }
     bool useSkills = true;
@@ -1580,7 +1580,7 @@ bool cAction::ChoosePartyAction(fx32 &elapsed) {
     if (mFollowAlpha < 31) {
         return false;
     }
-    if (mStats.mConditions.IsActive(5)) {
+    if (mStats.mConditions.IsActive(cCondition::CONFUSION)) {
         return false;
     }
     s32 person        = mPerson;
@@ -1740,7 +1740,7 @@ bool cAction::ChooseEnemyAction(fx32 &elapsed) {
     if (mActionPending) {
         return false;
     }
-    if (mStats.mConditions.IsActive(5)) {
+    if (mStats.mConditions.IsActive(cCondition::CONFUSION)) {
         return false;
     }
     bool second = false;
@@ -1984,8 +1984,9 @@ s32 cAction::GetThreatTarget() {
             continue;
         }
         CharacterStats *stats = &mStats;
-        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
-            mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
+        if (character->mStats.mConditions.IsActive(cCondition::STEALTH) &&
+            mStats.mSettings.mRace != UnitSettings::RACE_DEMON && mStats.mSettings.mRace != UnitSettings::RACE_INSECT &&
+            !(stats->mSettings.mEnemyFlags & 0x10)) {
             continue;
         }
         fx32 threat = mThreat[(u8) i];
@@ -2330,8 +2331,9 @@ s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
             continue;
         }
         CharacterStats *stats = &mStats;
-        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
-            mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
+        if (character->mStats.mConditions.IsActive(cCondition::STEALTH) &&
+            mStats.mSettings.mRace != UnitSettings::RACE_DEMON && mStats.mSettings.mRace != UnitSettings::RACE_INSECT &&
+            !(stats->mSettings.mEnemyFlags & 0x10)) {
             continue;
         }
         if (!best) {
@@ -2425,8 +2427,9 @@ s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
             continue;
         }
         CharacterStats *stats = &mStats;
-        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
-            mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
+        if (character->mStats.mConditions.IsActive(cCondition::STEALTH) &&
+            mStats.mSettings.mRace != UnitSettings::RACE_DEMON && mStats.mSettings.mRace != UnitSettings::RACE_INSECT &&
+            !(stats->mSettings.mEnemyFlags & 0x10)) {
             continue;
         }
         if (!best) {
@@ -2605,8 +2608,10 @@ s8 cAction::FindLowTarget(s8 rule, u8 limit, u32 first, u32 last) {
 }
 
 static inline bool HasStatus(cCondition *conditions) {
-    return conditions->IsActive(2) || conditions->IsActive(9) || conditions->IsActive(10) || conditions->IsActive(7) ||
-           conditions->IsActive(8) || conditions->IsActive(5) || conditions->IsActive(3);
+    return conditions->IsActive(cCondition::SILENCE) || conditions->IsActive(cCondition::STUN) ||
+           conditions->IsActive(cCondition::SLEEP) || conditions->IsActive(cCondition::PETRIFY) ||
+           conditions->IsActive(cCondition::FREEZE) || conditions->IsActive(cCondition::CONFUSION) ||
+           conditions->IsActive(cCondition::BLIND);
 }
 
 s8 cAction::FindConditionTarget(s32 condition, u32 first, u32 last) {
@@ -2633,12 +2638,12 @@ s8 cAction::FindConditionTarget(s32 condition, u32 first, u32 last) {
                 }
                 break;
             case 27:
-                if (conditions->IsActive(1)) {
+                if (conditions->IsActive(cCondition::POISON)) {
                     return i;
                 }
                 break;
             case 28:
-                if (conditions->IsActive(1) && i == 0) {
+                if (conditions->IsActive(cCondition::POISON) && i == 0) {
                     return i;
                 }
                 break;

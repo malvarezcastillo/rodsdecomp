@@ -281,7 +281,7 @@ static inline Multiplayer *GetMultiplayer() {
 
 static inline void ClearConditions(cCharacter *unit) {
     CharacterStats *stats = &unit->mStats;
-    for (s32 i = 0; i < 53; ++i) {
+    for (s32 i = 0; i < cCondition::COUNT; ++i) {
         stats->mConditions.RequestRemoval(i);
     }
 }
@@ -574,7 +574,7 @@ void FieldController::ReceivePackets() {
                 if (unit->mUnk_3B0 == 1) {
                     unit->SetManualAction(0);
                 }
-                if (unit->mStats.mConditions.IsActive(5)) {
+                if (unit->mStats.mConditions.IsActive(cCondition::CONFUSION)) {
                     unit->Retreat(network->ReadMove(packet), 10);
                 } else {
                     unit->Move(network->ReadMove(packet), FX32_CONST(10), true, true, false);

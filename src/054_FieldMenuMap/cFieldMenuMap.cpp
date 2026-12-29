@@ -924,7 +924,7 @@ void cFieldMenuMap::DrawMarkers() {
         if (!character) {
             continue;
         }
-        if (character->mBits.mHidden && !character->mStats.mConditions.IsActive(31)) {
+        if (character->mBits.mHidden && !character->mStats.mConditions.IsActive(cCondition::STEALTH)) {
             continue;
         }
         if (i != Multiplayer::GetLocalPlayerId()) {
@@ -1400,34 +1400,34 @@ void cFieldMenuMap::UpdateStatusPalette(u8 slot, s32 condition) {
     }
     s32 offset;
     switch (condition) {
-        case 1:
+        case cCondition::POISON:
             offset = 2;
             break;
-        case 2:
+        case cCondition::SILENCE:
             offset = 8;
             break;
-        case 3:
+        case cCondition::BLIND:
             offset = 14;
             break;
-        case 4:
+        case cCondition::CURSE:
             offset = 20;
             break;
-        case 5:
+        case cCondition::CONFUSION:
             offset = 26;
             break;
-        case 6:
+        case cCondition::UNDEAD:
             offset = 34;
             break;
-        case 7:
+        case cCondition::PETRIFY:
             offset = 40;
             break;
-        case 8:
+        case cCondition::FREEZE:
             offset = 46;
             break;
-        case 9:
+        case cCondition::STUN:
             offset = 52;
             break;
-        case 10:
+        case cCondition::SLEEP:
             offset = 58;
             break;
         default:

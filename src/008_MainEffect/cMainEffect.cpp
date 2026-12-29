@@ -718,7 +718,7 @@ void cMainEffect::DrawControls() {
         cCharacterManager *chars = data_020ddb08;
         cCharacter *character    = chars->GetCharacter(local);
         u16 sequence;
-        if (character->mStats.mConditions.mActive[3]) {
+        if (character->mStats.mConditions.mActive[cCondition::BLIND]) {
             sequence = 42;
         } else {
             sequence = menu->GetButtonState(1) ? 3 : 2;
@@ -1425,7 +1425,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
         cCharacterManager *chars = data_020ddb08;
         cCharacter *character    = chars->GetCharacter(local);
         if (character->mStats.GetHp() > 0 && !character->mStats.mSettings.mBits.mDead) {
-            if (character->mStats.mConditions.mActive[3]) {
+            if (character->mStats.mConditions.mActive[cCondition::BLIND]) {
                 data_020ddbd8->PlaySound(2);
             } else {
                 game->ChangeCameraDistance(0, 0);

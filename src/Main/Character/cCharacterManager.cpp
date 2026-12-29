@@ -561,9 +561,9 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     amount   = 0;
     hit      = false;
     critical = false;
-    if (to->IsActive(48) && index == 0xff && attacker->mAppearance.mWeaponType != 4) {
+    if (to->IsActive(cCondition::AUTO_COUNTER) && index == 0xff && attacker->mAppearance.mWeaponType != 4) {
         roll = RandomRangeInclusive(0, 100);
-        if (roll <= to->GetValue(48)) {
+        if (roll <= to->GetValue(cCondition::AUTO_COUNTER)) {
             damage->mType  = 7;
             damage->mFlags = 4;
             return false;
@@ -578,7 +578,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     }
     guaranteed    = false;
     criticalRange = 100;
-    if (to->IsActive(10)) {
+    if (to->IsActive(cCondition::SLEEP)) {
         criticalRange = params->mUnk_104;
     }
     if (to->HasExclusive()) {
@@ -619,11 +619,11 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         } else {
             flee     = toStats->GetFlee();
             accuracy = fromStats->GetHit();
-            if (from->IsActive(3)) {
+            if (from->IsActive(cCondition::BLIND)) {
                 accuracyFactor = FX_Div(FX32_CONST(100 - params->mUnk_E8), FX32_CONST(100));
                 accuracy       = FX_MulInline(FX32_CONST(flee), accuracyFactor) >> FX32_SHIFT;
             }
-            if (to->IsActive(3)) {
+            if (to->IsActive(cCondition::BLIND)) {
                 fleeFactor = FX_Div(FX32_CONST(100 - params->mUnk_EC), FX32_CONST(100));
                 flee       = FX_MulInline(FX32_CONST(accuracy), fleeFactor) >> FX32_SHIFT;
             }
@@ -672,7 +672,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     }
     if (critical) {
         amount += fromStats->GetMaxAttack();
-    } else if (from->IsActive(35)) {
+    } else if (from->IsActive(cCondition::MAXIMIZE_POWER)) {
         amount += fromStats->GetMaxAttack();
     } else {
         amount += RandomRangeInclusive(fromStats->GetMinAttack(), fromStats->GetMaxAttack());
@@ -683,18 +683,18 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     if (!critical && !IgnoresDefense(attacker, defender)) {
         vit     = toStats->GetVit();
         defense = toStats->GetDefense() + GetDefenseBonus(source, target);
-        if (to->IsActive(1)) {
+        if (to->IsActive(cCondition::POISON)) {
             defense -= defense * params->mUnk_E4 / 100;
-        } else if (to->IsActive(7)) {
+        } else if (to->IsActive(cCondition::PETRIFY)) {
             defense -= defense * params->mUnk_F8 / 100;
-        } else if (to->IsActive(8)) {
+        } else if (to->IsActive(cCondition::FREEZE)) {
             defense -= defense * params->mUnk_100 / 100;
         }
         if (equipped && inventory->GetEquipmentBonus(unit, 101, false)) {
             amount = amount * (defense + vit) / 100;
         } else {
             amount = amount * (100 - defense) / 100 - vit;
-            if (!from->IsActive(35)) {
+            if (!from->IsActive(cCondition::MAXIMIZE_POWER)) {
                 amount -= RandomRangeInclusive(0, vit);
             }
         }
@@ -714,15 +714,15 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     amount = amount * rate / 100;
     CharacterStats::Values4 values;
     SetPhysicalRates(values, toStats->mSettings.mPhysicalRates);
-    if (to->IsActive(6)) {
+    if (to->IsActive(cCondition::UNDEAD)) {
         int row                                 = 0;
         const CharacterStats::Values4 &physical = params->mConditionRates[row].mPhysical;
         SetPhysicalRates(values, physical.mValues);
-    } else if (to->IsActive(8)) {
+    } else if (to->IsActive(cCondition::FREEZE)) {
         int row                                 = 1;
         const CharacterStats::Values4 &physical = params->mConditionRates[row].mPhysical;
         SetPhysicalRates(values, physical.mValues);
-    } else if (to->IsActive(7)) {
+    } else if (to->IsActive(cCondition::PETRIFY)) {
         int row                                 = 2;
         const CharacterStats::Values4 &physical = params->mConditionRates[row].mPhysical;
         SetPhysicalRates(values, physical.mValues);
@@ -754,16 +754,16 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             if (skill == 58) {
                 switch ((u8) RandomRangeInclusive(0, 3)) {
                     case 0:
-                        condition = 1;
+                        condition = cCondition::POISON;
                         break;
                     case 1:
-                        condition = 2;
+                        condition = cCondition::SILENCE;
                         break;
                     case 2:
-                        condition = 10;
+                        condition = cCondition::SLEEP;
                         break;
                     case 3:
-                        condition = 5;
+                        condition = cCondition::CONFUSION;
                         break;
                 }
             }
@@ -773,24 +773,24 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
                 damage->mCondition = condition;
             }
         } else {
-            if (from->IsActive(45)) {
+            if (from->IsActive(cCondition::WEAPON_ELEMENT)) {
                 applied       = false;
                 int condition = 0;
-                switch (from->GetValue(45)) {
+                switch (from->GetValue(cCondition::WEAPON_ELEMENT)) {
                     case 5:
-                        condition = 1;
-                        applied   = RollSkillCondition(102, 0, defender, condition, from->GetValue2(45), &damage->mDuration,
-                                                       abilities);
+                        condition = cCondition::POISON;
+                        applied = RollSkillCondition(102, 0, defender, condition, from->GetValue2(cCondition::WEAPON_ELEMENT),
+                                                     &damage->mDuration, abilities);
                         break;
                     case 7:
-                        condition = 3;
-                        applied   = RollSkillCondition(159, 0, defender, condition, from->GetValue2(45), &damage->mDuration,
-                                                       abilities);
+                        condition = cCondition::BLIND;
+                        applied = RollSkillCondition(159, 0, defender, condition, from->GetValue2(cCondition::WEAPON_ELEMENT),
+                                                     &damage->mDuration, abilities);
                         break;
                     case 8:
-                        condition = 10;
-                        applied   = RollSkillCondition(173, 0, defender, condition, from->GetValue2(45), &damage->mDuration,
-                                                       abilities);
+                        condition = cCondition::SLEEP;
+                        applied = RollSkillCondition(173, 0, defender, condition, from->GetValue2(cCondition::WEAPON_ELEMENT),
+                                                     &damage->mDuration, abilities);
                         break;
                 }
                 if (applied) {
@@ -902,9 +902,9 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
     }
     amount      = RandomRangeInclusive(attacker->mStats.GetMinMagicAttack(), attacker->mStats.GetMaxMagicAttack());
     int defense = stats->GetMagicDefense();
-    if (conditions->IsActive(7)) {
+    if (conditions->IsActive(cCondition::PETRIFY)) {
         defense += defense * params->mUnk_F4 / 100;
-    } else if (conditions->IsActive(8)) {
+    } else if (conditions->IsActive(cCondition::FREEZE)) {
         defense += defense * params->mUnk_FC / 100;
     }
     int factor = 100 - defense;
@@ -953,8 +953,8 @@ void cCharacterManager::GetWeaponElements(int *right, int *left, u8 slot) {
     cCondition *conditions = &stats->mConditions;
     int unit               = character->GetAppearance().mUnitId;
     int equipped           = unit >= 0 && unit <= 18 ? 1 : 0;
-    if (conditions->IsActive(45)) {
-        int value = conditions->GetValue(45);
+    if (conditions->IsActive(cCondition::WEAPON_ELEMENT)) {
+        int value = conditions->GetValue(cCondition::WEAPON_ELEMENT);
         *right    = value;
         *left     = value;
         return;
@@ -1056,14 +1056,14 @@ int cCharacterManager::GetElementRate(int element, cCharacter *attacker, Charact
     cCondition *conditions = &target->mConditions;
     source                 = attacker->GetAppearance().mUnitId;
     ElementRates rates     = target->mSettings.mElementRates;
-    if (conditions->IsActive(6)) {
+    if (conditions->IsActive(cCondition::UNDEAD)) {
         const ElementRates *row = &params->mConditionRates[0].mElement;
         CopyRates(rates, *row);
-    } else if (conditions->IsActive(8)) {
+    } else if (conditions->IsActive(cCondition::FREEZE)) {
         int index               = 1;
         const ElementRates *row = &params->mConditionRates[index].mElement;
         CopyRates(rates, *row);
-    } else if (conditions->IsActive(7)) {
+    } else if (conditions->IsActive(cCondition::PETRIFY)) {
         int index               = 2;
         const ElementRates *row = &params->mConditionRates[index].mElement;
         CopyRates(rates, *row);
@@ -1240,7 +1240,7 @@ bool cCharacterManager::RollSkillCondition(s32 skill, u8 level, cCharacter *targ
     int dex, mdef, intelligence, vit;
     CharacterStats *stats = &target->mStats;
     unit                  = target->GetAppearance().mUnitId;
-    if ((stats->mSettings.mEnemyFlags & 16) && condition <= 10) {
+    if ((stats->mSettings.mEnemyFlags & 16) && condition <= cCondition::LAST_AILMENT) {
         return false;
     }
     vit          = stats->GetVit();
@@ -1250,50 +1250,50 @@ bool cCharacterManager::RollSkillCondition(s32 skill, u8 level, cCharacter *targ
     dex          = stats->GetDex();
     int agi      = stats->GetAgi();
     switch (condition) {
-        case 1:
+        case cCondition::POISON:
             *duration = 600 * DurationFactor(vit);
             *duration /= 100;
-            return RollCondition(unit, 1, chance, vit, *duration, luk);
-        case 2:
+            return RollCondition(unit, cCondition::POISON, chance, vit, *duration, luk);
+        case cCondition::SILENCE:
             *duration = 300 * DurationFactor(luk);
             *duration /= 100;
-            return RollCondition(unit, 2, chance, luk, *duration, luk);
-        case 9:
+            return RollCondition(unit, cCondition::SILENCE, chance, luk, *duration, luk);
+        case cCondition::STUN:
             *duration = 30 * DurationFactor(vit);
             *duration /= 100;
-            return RollCondition(unit, 9, chance, vit, *duration, luk);
-        case 4:
+            return RollCondition(unit, cCondition::STUN, chance, vit, *duration, luk);
+        case cCondition::CURSE:
             *duration = 300 * DurationFactor(luk);
             *duration /= 100;
-            return RollCondition(unit, 4, chance, luk, *duration, luk);
-        case 10:
+            return RollCondition(unit, cCondition::CURSE, chance, luk, *duration, luk);
+        case cCondition::SLEEP:
             *duration = 300 * DurationFactor(intelligence);
             *duration /= 100;
-            return RollCondition(unit, 10, chance, intelligence, *duration, luk);
-        case 7:
+            return RollCondition(unit, cCondition::SLEEP, chance, intelligence, *duration, luk);
+        case cCondition::PETRIFY:
             *duration = (340 - mdef) / 2;
-            return RollCondition(unit, 7, chance, mdef, *duration, luk);
-        case 8:
+            return RollCondition(unit, cCondition::PETRIFY, chance, mdef, *duration, luk);
+        case cCondition::FREEZE:
             if (skill == 53) {
                 return false;
             }
             *duration = data->mConditionDuration / 60;
             *duration = *duration * 10 * DurationFactor(mdef);
             *duration /= 100;
-            return RollCondition(unit, 8, chance, mdef, *duration, luk);
-        case 5:
+            return RollCondition(unit, cCondition::FREEZE, chance, mdef, *duration, luk);
+        case cCondition::CONFUSION:
             *duration = 300 * DurationFactor(intelligence);
             *duration /= 100;
-            return RollCondition(unit, 5, chance, intelligence, *duration, luk);
-        case 3:
+            return RollCondition(unit, cCondition::CONFUSION, chance, intelligence, *duration, luk);
+        case cCondition::BLIND:
             *duration = 300 * DurationFactor(dex);
             *duration /= 100;
-            return RollCondition(unit, 3, chance, dex, *duration, luk);
-        case 6:
+            return RollCondition(unit, cCondition::BLIND, chance, dex, *duration, luk);
+        case cCondition::UNDEAD:
             *duration = 300 * DurationFactor(vit);
             *duration /= 100;
-            return RollCondition(unit, 6, chance, vit, *duration, luk);
-        case 11:
+            return RollCondition(unit, cCondition::UNDEAD, chance, vit, *duration, luk);
+        case cCondition::ANKLE_SNARE:
             *duration = data->mConditionDuration / 6 - agi;
             if (*duration < 10) {
                 *duration = 10;
@@ -1315,7 +1315,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     }
     const u8 priorities[11] = {0, 4, 1, 3, 5, 2, 6, 7, 9, 10, 8};
     u32 priority            = 0;
-    if (condition <= 10) {
+    if (condition <= cCondition::LAST_AILMENT) {
         priority = priorities[condition];
     }
     CharacterStats *stats = &target->mStats;
@@ -1333,7 +1333,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 30 * DurationFactor(vit);
         *duration /= 100;
-        if (RollCondition(unit, 9, chance, vit, *duration, luk)) {
+        if (RollCondition(unit, cCondition::STUN, chance, vit, *duration, luk)) {
             return 9;
         }
     }
@@ -1345,7 +1345,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
         *duration = 10;
         *duration = *duration * 10 * DurationFactor(mdef);
         *duration /= 100;
-        if (RollCondition(unit, 8, chance, mdef, *duration, luk)) {
+        if (RollCondition(unit, cCondition::FREEZE, chance, mdef, *duration, luk)) {
             return 8;
         }
     }
@@ -1356,7 +1356,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 300 * DurationFactor(intelligence);
         *duration /= 100;
-        if (RollCondition(unit, 10, chance, intelligence, *duration, luk)) {
+        if (RollCondition(unit, cCondition::SLEEP, chance, intelligence, *duration, luk)) {
             return 10;
         }
     }
@@ -1367,7 +1367,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 170 * mdef;
         *duration /= 20;
-        if (RollCondition(unit, 7, chance, mdef, *duration, luk)) {
+        if (RollCondition(unit, cCondition::PETRIFY, chance, mdef, *duration, luk)) {
             return 7;
         }
     }
@@ -1378,7 +1378,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 300 * DurationFactor(vit);
         *duration /= 100;
-        if (RollCondition(unit, 6, chance, vit, *duration, luk)) {
+        if (RollCondition(unit, cCondition::UNDEAD, chance, vit, *duration, luk)) {
             return 6;
         }
     }
@@ -1389,7 +1389,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 300 * DurationFactor(luk);
         *duration /= 100;
-        if (RollCondition(unit, 4, chance, luk, *duration, luk)) {
+        if (RollCondition(unit, cCondition::CURSE, chance, luk, *duration, luk)) {
             return 4;
         }
     }
@@ -1400,7 +1400,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 600 * DurationFactor(vit);
         *duration /= 100;
-        if (RollCondition(unit, 1, chance, vit, *duration, luk)) {
+        if (RollCondition(unit, cCondition::POISON, chance, vit, *duration, luk)) {
             return 1;
         }
     }
@@ -1411,7 +1411,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 300 * DurationFactor(dex);
         *duration /= 100;
-        if (RollCondition(unit, 3, chance, dex, *duration, luk)) {
+        if (RollCondition(unit, cCondition::BLIND, chance, dex, *duration, luk)) {
             return 3;
         }
     }
@@ -1422,7 +1422,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 300 * DurationFactor(intelligence);
         *duration /= 100;
-        if (RollCondition(unit, 5, chance, intelligence, *duration, luk)) {
+        if (RollCondition(unit, cCondition::CONFUSION, chance, intelligence, *duration, luk)) {
             return 5;
         }
     }
@@ -1433,7 +1433,7 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
     if (chance > 0) {
         *duration = 300 * DurationFactor(luk);
         *duration /= 100;
-        if (RollCondition(unit, 2, chance, luk, *duration, luk)) {
+        if (RollCondition(unit, cCondition::SILENCE, chance, luk, *duration, luk)) {
             return 2;
         }
     }
@@ -1441,48 +1441,48 @@ int cCharacterManager::GetWeaponCondition(cCharacter *attacker, cCharacter *targ
 }
 
 bool cCharacterManager::RollCondition(u8 unit, int condition, int rate, int resistance, int duration, u16 luck) {
-    if (condition < 1 || condition > 10 || resistance >= 100 || duration <= 0) {
+    if (condition < cCondition::FIRST_AILMENT || condition > cCondition::LAST_AILMENT || resistance >= 100 || duration <= 0) {
         return false;
     }
     int bonus = 0;
     if (unit <= 18) {
         switch (condition) {
-            case 1:
+            case cCondition::POISON:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 60, false);
                 break;
-            case 2:
+            case cCondition::SILENCE:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 61, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 103, false);
                 break;
-            case 9:
+            case cCondition::STUN:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 68, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 103, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 130, false);
                 break;
-            case 4:
+            case cCondition::CURSE:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 63, false);
                 break;
-            case 10:
+            case cCondition::SLEEP:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 69, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 103, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 131, false);
                 break;
-            case 7:
+            case cCondition::PETRIFY:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 66, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 103, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 129, false);
                 break;
-            case 8:
+            case cCondition::FREEZE:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 67, false);
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 128, false);
                 break;
-            case 5:
+            case cCondition::CONFUSION:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 64, false);
                 break;
-            case 3:
+            case cCondition::BLIND:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 62, false);
                 break;
-            case 6:
+            case cCondition::UNDEAD:
                 bonus += Inventory::GetInstance()->GetEquipmentBonus(unit, 65, false);
                 break;
         }
@@ -1503,31 +1503,31 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
     CharacterStats *dest   = &target->mStats;
     cCondition *from       = &source->mConditions;
     cCondition *to         = &dest->mConditions;
-    if (to->IsActive(36)) {
+    if (to->IsActive(cCondition::CELESTIAL_HEAT)) {
         int type = source->mSettings.mCelestialType;
-        if (type == to->GetValue2(36)) {
-            rate -= to->GetValue(36);
+        if (type == to->GetValue2(cCondition::CELESTIAL_HEAT)) {
+            rate -= to->GetValue(cCondition::CELESTIAL_HEAT);
         }
     }
-    if (from->IsActive(37)) {
+    if (from->IsActive(cCondition::CELESTIAL_WRATH)) {
         int type = dest->mSettings.mCelestialType;
-        if (type == from->GetValue2(37)) {
-            rate += from->GetValue(37);
+        if (type == from->GetValue2(cCondition::CELESTIAL_WRATH)) {
+            rate += from->GetValue(cCondition::CELESTIAL_WRATH);
         }
     }
-    if (to->IsActive(33)) {
+    if (to->IsActive(cCondition::LEX_AETERNA)) {
         rate *= 2;
-        to->RequestRemoval(33);
+        to->RequestRemoval(cCondition::LEX_AETERNA);
     }
     if (!magic) {
-        if (to->IsActive(32)) {
+        if (to->IsActive(cCondition::ENERGY_COAT)) {
             int maximum = target->mStats.mBase.mMaxSp;
-            int sp      = to->GetValue2(32) * maximum / 1000;
+            int sp      = to->GetValue2(cCondition::ENERGY_COAT) * maximum / 1000;
             if (target->mStats.mBase.mSp >= sp) {
                 target->mStats.AddSp(-sp);
-                rate -= to->GetValue(32);
+                rate -= to->GetValue(cCondition::ENERGY_COAT);
             } else {
-                to->RequestRemoval(32);
+                to->RequestRemoval(cCondition::ENERGY_COAT);
             }
         }
         melee = true;
@@ -1541,13 +1541,13 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
         } else if (attacker->mAppearance.mWeaponType == 4) {
             melee = false;
         }
-        if (to->IsActive(46) && melee) {
+        if (to->IsActive(cCondition::SAFETY_WALL) && melee) {
             return 0;
         }
-        if (to->IsActive(47) && !melee) {
+        if (to->IsActive(cCondition::PNEUMA) && !melee) {
             return 0;
         }
-        if (to->IsActive(31)) {
+        if (to->IsActive(cCondition::STEALTH)) {
             valid = false;
             if (index != 0xff) {
                 int skill        = SkillManager::GetInstance()->mSkills[index].mSkillId;
@@ -1569,10 +1569,10 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
                 return 0;
             }
         }
-        if (to->IsActive(34)) {
+        if (to->IsActive(cCondition::KYRIE_ELEISON)) {
             rate = 0;
         }
-    } else if (to->IsActive(31)) {
+    } else if (to->IsActive(cCondition::STEALTH)) {
         int unit = target->GetAppearance().mUnitId;
         if (unit >= 0 && unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             return 0;
@@ -1885,12 +1885,12 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
                 }
             }
             cCondition *conditions = &stats->mConditions;
-            conditions->RequestRemoval(5);
-            conditions->RequestRemoval(10);
-            conditions->RequestRemoval(7);
-            conditions->RequestRemoval(8);
-            conditions->RequestRemoval(31);
-            conditions->RequestRemoval(48);
+            conditions->RequestRemoval(cCondition::CONFUSION);
+            conditions->RequestRemoval(cCondition::SLEEP);
+            conditions->RequestRemoval(cCondition::PETRIFY);
+            conditions->RequestRemoval(cCondition::FREEZE);
+            conditions->RequestRemoval(cCondition::STEALTH);
+            conditions->RequestRemoval(cCondition::AUTO_COUNTER);
         }
         stats->AddHp(-amount);
         if (action && attacker->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
@@ -1905,7 +1905,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
         action->AddThreat(attacker->mId, FX32_CONST(5));
     }
     CharacterStats *from = &attacker->mStats;
-    from->mConditions.RequestRemoval(31);
+    from->mConditions.RequestRemoval(cCondition::STEALTH);
     defender->AddDamageNumber((u16) amount, type, 0);
     if (hp) {
         from->AddHp(hp);
@@ -1935,11 +1935,11 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
     }
     if (!stats->GetHp() && defender->IsDead() == false) {
         u16 local = Multiplayer::GetLocalPlayerId();
-        if (defender->mId == local && stats->mConditions.IsActive(48)) {
+        if (defender->mId == local && stats->mConditions.IsActive(cCondition::AUTO_COUNTER)) {
             SkillManager::GetInstance()->HideGauge();
             defender->mBits.mInputLocked = 0;
         }
-        if (stats->mConditions.IsActive(31)) {
+        if (stats->mConditions.IsActive(cCondition::STEALTH)) {
             defender->mBits.mHiding = 0;
             defender->mBits.mHidden = 0;
             if (!(stats->mSettings.mEnemyFlags & 32)) {
@@ -1948,7 +1948,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             defender->mBits.mNoCharacterCollision = 0;
         }
         cCondition *conditions = &stats->mConditions;
-        for (int i = 0; i < 53; ++i) {
+        for (int i = 0; i < cCondition::COUNT; ++i) {
             conditions->RequestRemoval(i);
             conditions->Remove(i);
         }
@@ -2029,7 +2029,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             defender->QueueEvent(source, amount, type, FX32_CONST(5));
             break;
         case 4: {
-            stats->mConditions.RequestRemoval(48);
+            stats->mConditions.RequestRemoval(cCondition::AUTO_COUNTER);
             cVecFx32 origin   = attacker->GetPosition();
             cVecFx32 position = defender->GetPosition();
             defender->SetDirection(FX_Atan2Idx(origin.x - position.x, origin.z - position.z));
@@ -2164,7 +2164,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
             continue;
         }
         fx32 interval = FX32_CONST(300);
-        if (stats->mConditions.IsActive(30)) {
+        if (stats->mConditions.IsActive(cCondition::MAGNIFICAT)) {
             interval = (u32) interval / 2;
         }
         if (character->mSpRegenTime >= interval) {
@@ -2189,7 +2189,8 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
             network->SendRegen(i, 0, sp);
             character->mSpRegenTime = 0;
             MenuManager::GetInstance()->RedrawFieldMenu();
-        } else if (!stats->mConditions.IsActive(35) && !stats->mConditions.IsActive(31)) {
+        } else if (!stats->mConditions.IsActive(cCondition::MAXIMIZE_POWER) &&
+                   !stats->mConditions.IsActive(cCondition::STEALTH)) {
             int unit = character->GetAppearance().mUnitId;
             if (!Inventory::GetInstance()->GetEquipmentBonus(unit, 119, false)) {
                 character->mSpRegenTime += elapsed;
@@ -2220,7 +2221,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                 recover                 = true;
             }
         }
-        if (!stats->mConditions.IsActive(1) && recover) {
+        if (!stats->mConditions.IsActive(cCondition::POISON) && recover) {
             if (character->mHpRegenTime >= FX32_CONST(300)) {
                 stats->GetHp();
                 int vit     = stats->mBase.mVit;
@@ -3230,7 +3231,7 @@ cCharacter *cCharacterManager::FindNearestEnemy(const cVecFx32 &position) {
     int selected = 0xff;
     for (u16 i = 3; i < 13; ++i) {
         cCharacter *enemy = mCharacters[i];
-        if (enemy && enemy->mStats.GetHp() > 0 && !enemy->mStats.mConditions.IsActive(31)) {
+        if (enemy && enemy->mStats.GetHp() > 0 && !enemy->mStats.mConditions.IsActive(cCondition::STEALTH)) {
             fx32 distance = VEC_Distance(&enemy->GetPosition(), &position);
             if (distance < nearest) {
                 nearest  = distance;

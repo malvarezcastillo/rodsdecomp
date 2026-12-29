@@ -533,13 +533,13 @@ bool cSkillObject::WaitForMovement() {
     }
     character->ClearFlag(cCharacter::FLAG_CAST_PENDING);
     cCondition *conditions = &character->mStats.mConditions;
-    if (mSkillId == 93 && conditions->IsActive(31)) {
-        conditions->RequestRemoval(31);
+    if (mSkillId == 93 && conditions->IsActive(cCondition::STEALTH)) {
+        conditions->RequestRemoval(cCondition::STEALTH);
         Stop();
         return true;
     }
-    if (mSkillId == 123 && conditions->IsActive(35)) {
-        conditions->RequestRemoval(35);
+    if (mSkillId == 123 && conditions->IsActive(cCondition::MAXIMIZE_POWER)) {
+        conditions->RequestRemoval(cCondition::MAXIMIZE_POWER);
         Stop();
         return true;
     }
@@ -872,7 +872,7 @@ bool cSkillObject::IsCanceled() {
         return true;
     }
     cCondition *conditions = &character->mStats.mConditions;
-    if (conditions->IsActive(2)) {
+    if (conditions->IsActive(cCondition::SILENCE)) {
         return true;
     }
     if (conditions->HasExclusive()) {

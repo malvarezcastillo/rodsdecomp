@@ -413,7 +413,7 @@ s32 SkillTarget::SelectEnemy(u16 elapsed) {
             result = 1;
             if (mSkillId == 86) {
                 cCondition *conditions = &target->mStats.mConditions;
-                if (conditions->IsActive(8) || conditions->IsActive(7)) {
+                if (conditions->IsActive(cCondition::FREEZE) || conditions->IsActive(cCondition::PETRIFY)) {
                     result = 7;
                 }
             }
@@ -432,7 +432,7 @@ s32 SkillTarget::SelectSelf(u16 elapsed) {
         result = 7;
         if (mSkillId == 93) {
             cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
-            if (character->mStats.mConditions.IsActive(31)) {
+            if (character->mStats.mConditions.IsActive(cCondition::STEALTH)) {
                 mSkill->mTarget = character->GetId();
                 return 1;
             }

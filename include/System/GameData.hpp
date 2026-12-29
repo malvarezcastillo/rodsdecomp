@@ -101,7 +101,7 @@ struct GameData {
     struct SavedConditions {
         /* 000 */ s32 mUnitId;
         /* 004 */ u8 mCount;
-        /* 008 */ cCondition::SavedEntry mEntries[53];
+        /* 008 */ cCondition::SavedEntry mEntries[cCondition::COUNT];
         /* 284 */
     };
 

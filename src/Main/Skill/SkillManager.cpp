@@ -564,7 +564,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     }
     u16 cost               = GetSpCost(skillId, level, tier);
     cCondition *conditions = &character->mStats.mConditions;
-    if (conditions->IsActive(31)) {
+    if (conditions->IsActive(cCondition::STEALTH)) {
         if (skillId == 93) {
             cost = 0;
         } else if (skillId != 101) {
@@ -578,7 +578,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     if (character->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY && cost > character->mStats.mBase.mSp) {
         return false;
     }
-    if (conditions->IsActive(2)) {
+    if (conditions->IsActive(cCondition::SILENCE)) {
         return false;
     }
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER && data->GetWeaponMask() != 0x1FFF) {
@@ -601,10 +601,10 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     s32 value = data_020ddb30->mDayKind;
     switch (skillId) {
         case 101:
-            if (!conditions->IsActive(31)) {
+            if (!conditions->IsActive(cCondition::STEALTH)) {
                 return false;
             }
-            if (!conditions->GetValue(31)) {
+            if (!conditions->GetValue(cCondition::STEALTH)) {
                 return false;
             }
             break;

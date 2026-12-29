@@ -496,53 +496,53 @@ void cChrParam::CalcBonuses(StatModifiers *mods, s32 slot, EquipmentSet *equipme
         return;
     }
     cCondition *conditions = &stats->mConditions;
-    if (conditions->IsActive(16)) {
-        mods->mStr += conditions->GetValue(16);
+    if (conditions->IsActive(cCondition::CRAZY_UPROAR)) {
+        mods->mStr += conditions->GetValue(cCondition::CRAZY_UPROAR);
     }
-    if (conditions->IsActive(18)) {
-        u8 value = conditions->GetValue(18);
+    if (conditions->IsActive(cCondition::IMPROVE_CONCENTRATION)) {
+        u8 value = conditions->GetValue(cCondition::IMPROVE_CONCENTRATION);
         mods->mAgi += value;
         mods->mDex += value;
     }
-    if (conditions->IsActive(19)) {
-        mods->mAgi += conditions->GetValue(19);
+    if (conditions->IsActive(cCondition::INCREASE_AGILITY)) {
+        mods->mAgi += conditions->GetValue(cCondition::INCREASE_AGILITY);
     }
-    if (conditions->IsActive(21)) {
-        u8 value = conditions->GetValue(21);
+    if (conditions->IsActive(cCondition::BLESSING)) {
+        u8 value = conditions->GetValue(cCondition::BLESSING);
         mods->mStr += value;
         mods->mInt += value;
         mods->mDex += value;
     }
-    if (conditions->IsActive(20)) {
-        mods->mAttack += conditions->GetValue(20);
+    if (conditions->IsActive(cCondition::IMPOSITIO_MANUS)) {
+        mods->mAttack += conditions->GetValue(cCondition::IMPOSITIO_MANUS);
     }
-    if (conditions->IsActive(23)) {
-        mods->mStr += conditions->GetValue(23);
+    if (conditions->IsActive(cCondition::RUNNING)) {
+        mods->mStr += conditions->GetValue(cCondition::RUNNING);
     }
-    if (conditions->IsActive(26)) {
-        mods->mLuk += conditions->GetValue(26);
+    if (conditions->IsActive(cCondition::GLORIA)) {
+        mods->mLuk += conditions->GetValue(cCondition::GLORIA);
     }
-    if (conditions->IsActive(39)) {
-        mods->mFlee += conditions->GetValue(39);
+    if (conditions->IsActive(cCondition::LUNAR_PROTECTION)) {
+        mods->mFlee += conditions->GetValue(cCondition::LUNAR_PROTECTION);
     }
-    if (conditions->IsActive(41)) {
-        mods->mStr += conditions->GetValue(41);
+    if (conditions->IsActive(cCondition::DARK_BREATH)) {
+        mods->mStr += conditions->GetValue(cCondition::DARK_BREATH);
     }
-    if (conditions->IsActive(43)) {
-        u8 value = conditions->GetValue(43);
+    if (conditions->IsActive(cCondition::SPIRITUAL_PROTECTION)) {
+        u8 value = conditions->GetValue(cCondition::SPIRITUAL_PROTECTION);
         mods->mDefense += value;
         mods->mMagicDefense += value;
     }
-    if (conditions->IsActive(44)) {
-        mods->mMagicAttack += conditions->GetValue(44);
+    if (conditions->IsActive(cCondition::SPIRITUAL_WRATH)) {
+        mods->mMagicAttack += conditions->GetValue(cCondition::SPIRITUAL_WRATH);
     }
-    if (stats->mConditions.IsActive(51)) {
-        mods->mAttack += conditions->GetValue(51);
+    if (stats->mConditions.IsActive(cCondition::ATTACK_UP)) {
+        mods->mAttack += conditions->GetValue(cCondition::ATTACK_UP);
     }
-    if (stats->mConditions.IsActive(52)) {
-        mods->mMagicAttack += conditions->GetValue(52);
+    if (stats->mConditions.IsActive(cCondition::MAGIC_ATTACK_UP)) {
+        mods->mMagicAttack += conditions->GetValue(cCondition::MAGIC_ATTACK_UP);
     }
-    if (useParty && stats->mConditions.IsActive(4)) {
+    if (useParty && stats->mConditions.IsActive(cCondition::CURSE)) {
         UnitStats base;
         stats->GetBase(&base);
         mods->mLuk = -base.mLuk;
@@ -833,10 +833,16 @@ void cChrParam::UpdateStatChange(UnitStats *stats, UnitStats *base, UnitStats *o
     modified.mAttackSpeed    = stats->mAttackSpeed * rates.mAttackSpeed / 100;
     bool up                  = false;
     bool down                = false;
-    if (character->mConditions.IsActive(51) || character->mConditions.IsActive(52) || character->mConditions.IsActive(16) ||
-        character->mConditions.IsActive(18) || character->mConditions.IsActive(19) || character->mConditions.IsActive(21) ||
-        character->mConditions.IsActive(23) || character->mConditions.IsActive(26) || character->mConditions.IsActive(39) ||
-        character->mConditions.IsActive(41) || character->mConditions.IsActive(43) || character->mConditions.IsActive(44)) {
+    if (character->mConditions.IsActive(cCondition::ATTACK_UP) ||
+        character->mConditions.IsActive(cCondition::MAGIC_ATTACK_UP) ||
+        character->mConditions.IsActive(cCondition::CRAZY_UPROAR) ||
+        character->mConditions.IsActive(cCondition::IMPROVE_CONCENTRATION) ||
+        character->mConditions.IsActive(cCondition::INCREASE_AGILITY) ||
+        character->mConditions.IsActive(cCondition::BLESSING) || character->mConditions.IsActive(cCondition::RUNNING) ||
+        character->mConditions.IsActive(cCondition::GLORIA) || character->mConditions.IsActive(cCondition::LUNAR_PROTECTION) ||
+        character->mConditions.IsActive(cCondition::DARK_BREATH) ||
+        character->mConditions.IsActive(cCondition::SPIRITUAL_PROTECTION) ||
+        character->mConditions.IsActive(cCondition::SPIRITUAL_WRATH)) {
         up = true;
     }
     {

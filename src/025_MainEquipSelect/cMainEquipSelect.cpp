@@ -1202,16 +1202,18 @@ void cMainEquipSelect::UpdateConditions() {
     ItemType type = ITEM_CONSUMPTION;
     s32 unit      = character->GetAppearance().mUnitId;
     Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &type, NULL);
-    if (character->mStats.mConditions.IsActive(14) && type != ITEM_1H_SWORD) {
-        character->mStats.mConditions.Remove(14);
+    if (character->mStats.mConditions.IsActive(cCondition::ONE_HAND_QUICKEN) && type != ITEM_1H_SWORD) {
+        character->mStats.mConditions.Remove(cCondition::ONE_HAND_QUICKEN);
     }
-    if (character->mStats.mConditions.IsActive(15) && type != ITEM_2H_SWORD) {
-        character->mStats.mConditions.Remove(15);
+    if (character->mStats.mConditions.IsActive(cCondition::TWO_HAND_QUICKEN) && type != ITEM_2H_SWORD) {
+        character->mStats.mConditions.Remove(cCondition::TWO_HAND_QUICKEN);
     }
-    if (character->mStats.mConditions.IsActive(27) && type != ITEM_1H_AX && type != ITEM_2H_AX && type != ITEM_CLUB) {
-        character->mStats.mConditions.Remove(27);
+    if (character->mStats.mConditions.IsActive(cCondition::ADRENALINE_RUSH) && type != ITEM_1H_AX && type != ITEM_2H_AX &&
+        type != ITEM_CLUB) {
+        character->mStats.mConditions.Remove(cCondition::ADRENALINE_RUSH);
     }
-    if (character->mStats.mConditions.IsActive(29) && type != ITEM_1H_AX && type != ITEM_2H_AX && type != ITEM_CLUB) {
-        character->mStats.mConditions.Remove(29);
+    if (character->mStats.mConditions.IsActive(cCondition::OVER_THRUST) && type != ITEM_1H_AX && type != ITEM_2H_AX &&
+        type != ITEM_CLUB) {
+        character->mStats.mConditions.Remove(cCondition::OVER_THRUST);
     }
 }

@@ -565,8 +565,8 @@ void GameData::SaveConditions(u8 id) {
     cCondition *conditions         = &character->mStats.mConditions;
     CharacterAppearance appearance = character->GetAppearance();
     mSavedConditions[id].mUnitId   = appearance.mUnitId;
-    mSavedConditions[id].mCount    = conditions->CopyTo(mSavedConditions[id].mEntries, 53);
-    for (u8 i = 1; i < 53; ++i) {
+    mSavedConditions[id].mCount    = conditions->CopyTo(mSavedConditions[id].mEntries, cCondition::COUNT);
+    for (u8 i = 1; i < cCondition::COUNT; ++i) {
         if (!conditions->IsActive(i)) {
             continue;
         }

@@ -164,17 +164,17 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
     }
     if ((data->GetCategory() == cSkillData::CATEGORY_PHYSICAL_DEBUFF ||
          data->GetCategory() == cSkillData::CATEGORY_MAGIC_DEBUFF) &&
-        conditions->IsActive(31)) {
+        conditions->IsActive(cCondition::STEALTH)) {
         return;
     }
     if (mSkillId == 121 || mSkillId == 125) {
-        conditions->RequestRemoval(14);
-        conditions->RequestRemoval(15);
-        conditions->RequestRemoval(27);
-        conditions->RequestRemoval(28);
-        conditions->RequestRemoval(42);
+        conditions->RequestRemoval(cCondition::ONE_HAND_QUICKEN);
+        conditions->RequestRemoval(cCondition::TWO_HAND_QUICKEN);
+        conditions->RequestRemoval(cCondition::ADRENALINE_RUSH);
+        conditions->RequestRemoval(cCondition::FULL_ADRENALINE_RUSH);
+        conditions->RequestRemoval(cCondition::SHADOW_QUICKEN);
     }
-    if (condition >= 11) {
+    if (condition >= cCondition::FIRST_MODIFIER) {
         conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, level->mValue, level->mValue2);
     } else {
         if (conditions->IsActive(condition)) {
@@ -302,7 +302,7 @@ void SkillImpact::HitMagnusExorcismus(s16 target, s16 attack, bool flag) {
         return;
     }
     if (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == UnitSettings::RACE_DEMON) {
-        if (stats->mConditions.IsActive(31)) {
+        if (stats->mConditions.IsActive(cCondition::STEALTH)) {
             mCooldown[target] = 180;
             return;
         }
@@ -478,7 +478,7 @@ void SkillImpact::HitConditionTrap(s16 target, s16 attack, bool flag) {
             return;
         }
     }
-    if (stats->mConditions.IsActive(31)) {
+    if (stats->mConditions.IsActive(cCondition::STEALTH)) {
         return;
     }
     HitReaction(character);
@@ -507,7 +507,7 @@ void SkillImpact::RevealHidden(s16 target, s16 attack, bool flag) {
     if (!level->mValue && !character->mBits.mHiding) {
         return;
     }
-    character->mStats.mConditions.RequestRemoval(31);
+    character->mStats.mConditions.RequestRemoval(cCondition::STEALTH);
     if (level->mValue && data_020ddb08->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
         HitReaction(character);
     }
@@ -525,10 +525,10 @@ void SkillImpact::ApplyProtection(s16 target, s16 attack, bool flag) {
     cCharacter *character    = data_020ddb08->GetCharacter(target);
     cCondition *conditions   = &character->mStats.mConditions;
     s32 condition            = data->GetCondition();
-    if (condition == 46) {
-        conditions->RequestRemoval(47);
+    if (condition == cCondition::SAFETY_WALL) {
+        conditions->RequestRemoval(cCondition::PNEUMA);
     } else {
-        conditions->RequestRemoval(46);
+        conditions->RequestRemoval(cCondition::SAFETY_WALL);
     }
     conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, 0, 0);
     mCooldown[target] = 0;

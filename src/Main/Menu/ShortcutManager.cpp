@@ -187,7 +187,7 @@ void ShortcutManager::Update() {
                 slot->mUsable = 0;
                 continue;
             }
-            if (conditions->IsActive(31)) {
+            if (conditions->IsActive(cCondition::STEALTH)) {
                 if (slot->mType == 1) {
                     slot->mUsable = 0;
                     continue;

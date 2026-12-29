@@ -1081,10 +1081,10 @@ bool cCharacter::Update(fx32 elapsed) {
         }
         speed = FX_MulInline(speed, mEventMoveSpeedRate);
     } else {
-        if (conditions->IsActive(19)) {
-            speed += FX_MulInline(speed, (conditions->GetValue2(19) << FX32_SHIFT) / 100);
+        if (conditions->IsActive(cCondition::INCREASE_AGILITY)) {
+            speed += FX_MulInline(speed, (conditions->GetValue2(cCondition::INCREASE_AGILITY) << FX32_SHIFT) / 100);
         }
-        if (conditions->IsActive(50)) {
+        if (conditions->IsActive(cCondition::SPEED_UP)) {
             speed += FX_MulInline(speed, FX32_ONE / 10);
         }
         if (GetAppearance().mKind != CharacterAppearance::KIND_HUMAN_NPC && mAppearance.mUnitId >= 0 &&
@@ -1095,13 +1095,13 @@ bool cCharacter::Update(fx32 elapsed) {
                 speed += (bonus << FX32_SHIFT) / 100;
             }
         }
-        if (conditions->IsActive(24)) {
-            speed = FX_MulInline(speed, ((100 - conditions->GetValue2(24)) << FX32_SHIFT) / 100);
+        if (conditions->IsActive(cCondition::QUAGMIRE)) {
+            speed = FX_MulInline(speed, ((100 - conditions->GetValue2(cCondition::QUAGMIRE)) << FX32_SHIFT) / 100);
         }
-        if (conditions->IsActive(12)) {
+        if (conditions->IsActive(cCondition::GRIMTOOTH)) {
             speed = FX_Div(speed, FX32_CONST(2));
         }
-        if (conditions->IsActive(4)) {
+        if (conditions->IsActive(cCondition::CURSE)) {
             speed = FX_Div(FX32_CONST(cChrParam::GetInstance()->mUnk_F0), FX32_CONST(100));
         }
         if (mJob == 12) {
@@ -1111,13 +1111,13 @@ bool cCharacter::Update(fx32 elapsed) {
                 speed += FX32_CONST(cSkillDatabase::GetInstance()->GetSkill(91)->GetLevel(level)->mPower) / 100;
             }
         }
-        if (conditions->IsActive(11)) {
+        if (conditions->IsActive(cCondition::ANKLE_SNARE)) {
             speed = 0;
         }
-        if (conditions->IsActive(13) && conditions->GetValue(13)) {
+        if (conditions->IsActive(cCondition::NOVICE_ATTACK) && conditions->GetValue(cCondition::NOVICE_ATTACK)) {
             speed = 0;
         }
-        if (conditions->IsActive(31) && !conditions->GetValue(31)) {
+        if (conditions->IsActive(cCondition::STEALTH) && !conditions->GetValue(cCondition::STEALTH)) {
             speed = 0;
         }
     }

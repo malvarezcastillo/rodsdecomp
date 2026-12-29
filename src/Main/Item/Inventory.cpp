@@ -1210,7 +1210,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
     cCondition *conditions = &character->mStats.mConditions;
     BOOL alive             = character->mStats.mSettings.mBits.mDead ? 0 : 1;
     bool dead              = alive == 0;
-    if (dead == true || conditions->IsActive(8) || conditions->IsActive(7)) {
+    if (dead == true || conditions->IsActive(cCondition::FREEZE) || conditions->IsActive(cCondition::PETRIFY)) {
         usable = false;
     }
     switch (type) {
@@ -1252,17 +1252,17 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             }
             break;
         case 2:
-            if (usable && (conditions->IsActive(1))) {
+            if (usable && (conditions->IsActive(cCondition::POISON))) {
                 if (!checkOnly) {
                     if (show) {
-                        conditions->RequestRemoval(1);
+                        conditions->RequestRemoval(cCondition::POISON);
                     } else {
-                        conditions->Remove(1);
+                        conditions->Remove(cCondition::POISON);
                         cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
                         if (copy) {
 
-                            copy->mStats.mConditions.RequestRemoval(1);
-                            copy->mStats.mConditions.Remove(1);
+                            copy->mStats.mConditions.RequestRemoval(cCondition::POISON);
+                            copy->mStats.mConditions.Remove(cCondition::POISON);
                         }
                     }
                 }
@@ -1270,30 +1270,30 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             }
             break;
         case 3:
-            if (usable &&
-                (conditions->IsActive(1) || conditions->IsActive(2) || conditions->IsActive(3) || conditions->IsActive(5))) {
+            if (usable && (conditions->IsActive(cCondition::POISON) || conditions->IsActive(cCondition::SILENCE) ||
+                           conditions->IsActive(cCondition::BLIND) || conditions->IsActive(cCondition::CONFUSION))) {
                 if (!checkOnly) {
                     if (show) {
-                        conditions->RequestRemoval(1);
-                        conditions->RequestRemoval(2);
-                        conditions->RequestRemoval(3);
-                        conditions->RequestRemoval(5);
+                        conditions->RequestRemoval(cCondition::POISON);
+                        conditions->RequestRemoval(cCondition::SILENCE);
+                        conditions->RequestRemoval(cCondition::BLIND);
+                        conditions->RequestRemoval(cCondition::CONFUSION);
                     } else {
-                        conditions->Remove(1);
-                        conditions->Remove(2);
-                        conditions->Remove(3);
-                        conditions->Remove(5);
+                        conditions->Remove(cCondition::POISON);
+                        conditions->Remove(cCondition::SILENCE);
+                        conditions->Remove(cCondition::BLIND);
+                        conditions->Remove(cCondition::CONFUSION);
                         cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
                         if (copy) {
                             cCondition *other = &copy->mStats.mConditions;
-                            other->RequestRemoval(1);
-                            other->RequestRemoval(2);
-                            other->RequestRemoval(3);
-                            other->RequestRemoval(5);
-                            other->Remove(1);
-                            other->Remove(2);
-                            other->Remove(3);
-                            other->Remove(5);
+                            other->RequestRemoval(cCondition::POISON);
+                            other->RequestRemoval(cCondition::SILENCE);
+                            other->RequestRemoval(cCondition::BLIND);
+                            other->RequestRemoval(cCondition::CONFUSION);
+                            other->Remove(cCondition::POISON);
+                            other->Remove(cCondition::SILENCE);
+                            other->Remove(cCondition::BLIND);
+                            other->Remove(cCondition::CONFUSION);
                         }
                     }
                     character->ClearEffect();
@@ -1337,17 +1337,17 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             }
             break;
         case 7:
-            if (usable && (conditions->IsActive(4))) {
+            if (usable && (conditions->IsActive(cCondition::CURSE))) {
                 if (!checkOnly) {
                     if (show) {
-                        conditions->RequestRemoval(4);
+                        conditions->RequestRemoval(cCondition::CURSE);
                     } else {
-                        conditions->Remove(4);
+                        conditions->Remove(cCondition::CURSE);
                         cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
                         if (copy) {
 
-                            copy->mStats.mConditions.RequestRemoval(4);
-                            copy->mStats.mConditions.Remove(4);
+                            copy->mStats.mConditions.RequestRemoval(cCondition::CURSE);
+                            copy->mStats.mConditions.Remove(cCondition::CURSE);
                         }
                     }
                 }
@@ -1356,10 +1356,11 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             break;
 
         case 8:
-            if (!dead &&
-                (conditions->IsActive(1) || conditions->IsActive(2) || conditions->IsActive(3) || conditions->IsActive(4) ||
-                 conditions->IsActive(5) || conditions->IsActive(6) || conditions->IsActive(7) || conditions->IsActive(8) ||
-                 conditions->IsActive(9) || conditions->IsActive(10))) {
+            if (!dead && (conditions->IsActive(cCondition::POISON) || conditions->IsActive(cCondition::SILENCE) ||
+                          conditions->IsActive(cCondition::BLIND) || conditions->IsActive(cCondition::CURSE) ||
+                          conditions->IsActive(cCondition::CONFUSION) || conditions->IsActive(cCondition::UNDEAD) ||
+                          conditions->IsActive(cCondition::PETRIFY) || conditions->IsActive(cCondition::FREEZE) ||
+                          conditions->IsActive(cCondition::STUN) || conditions->IsActive(cCondition::SLEEP))) {
                 if (!checkOnly) {
                     for (s32 i = 1; i < 11; ++i) {
                         conditions->RequestRemoval(i);
@@ -1412,7 +1413,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         case 10:
             if (usable) {
                 if (!checkOnly) {
-                    character->mStats.mConditions.Add(49, FX32_CONST(3600), 10, 0);
+                    character->mStats.mConditions.Add(cCondition::ATTACK_SPEED_UP, FX32_CONST(3600), 10, 0);
                 }
                 result = true;
             }
@@ -1420,7 +1421,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         case 11:
             if (usable) {
                 if (!checkOnly) {
-                    character->mStats.mConditions.Add(50, FX32_CONST(1200), 0, 0);
+                    character->mStats.mConditions.Add(cCondition::SPEED_UP, FX32_CONST(1200), 0, 0);
                 }
                 result = true;
             }
@@ -1428,7 +1429,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         case 12:
             if (usable) {
                 if (!checkOnly) {
-                    character->mStats.mConditions.Add(51, FX32_CONST(3600), 20, 0);
+                    character->mStats.mConditions.Add(cCondition::ATTACK_UP, FX32_CONST(3600), 20, 0);
                 }
                 result = true;
             }
@@ -1436,7 +1437,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         case 13:
             if (usable) {
                 if (!checkOnly) {
-                    character->mStats.mConditions.Add(52, FX32_CONST(3600), 20, 0);
+                    character->mStats.mConditions.Add(cCondition::MAGIC_ATTACK_UP, FX32_CONST(3600), 20, 0);
                 }
                 result = true;
             }

@@ -605,26 +605,26 @@ void CharacterStats::Refresh(s32 hp, s32 sp) {
     SetHp(hp);
     SetSp(sp);
     SetDead(false);
-    mConditions.RequestRemoval(1);
-    mConditions.RequestRemoval(2);
-    mConditions.RequestRemoval(3);
-    mConditions.RequestRemoval(4);
-    mConditions.RequestRemoval(5);
-    mConditions.RequestRemoval(6);
-    mConditions.RequestRemoval(7);
-    mConditions.RequestRemoval(8);
-    mConditions.RequestRemoval(9);
-    mConditions.RequestRemoval(10);
-    mConditions.Remove(1);
-    mConditions.Remove(2);
-    mConditions.Remove(3);
-    mConditions.Remove(4);
-    mConditions.Remove(5);
-    mConditions.Remove(6);
-    mConditions.Remove(7);
-    mConditions.Remove(8);
-    mConditions.Remove(9);
-    mConditions.Remove(10);
+    mConditions.RequestRemoval(cCondition::POISON);
+    mConditions.RequestRemoval(cCondition::SILENCE);
+    mConditions.RequestRemoval(cCondition::BLIND);
+    mConditions.RequestRemoval(cCondition::CURSE);
+    mConditions.RequestRemoval(cCondition::CONFUSION);
+    mConditions.RequestRemoval(cCondition::UNDEAD);
+    mConditions.RequestRemoval(cCondition::PETRIFY);
+    mConditions.RequestRemoval(cCondition::FREEZE);
+    mConditions.RequestRemoval(cCondition::STUN);
+    mConditions.RequestRemoval(cCondition::SLEEP);
+    mConditions.Remove(cCondition::POISON);
+    mConditions.Remove(cCondition::SILENCE);
+    mConditions.Remove(cCondition::BLIND);
+    mConditions.Remove(cCondition::CURSE);
+    mConditions.Remove(cCondition::CONFUSION);
+    mConditions.Remove(cCondition::UNDEAD);
+    mConditions.Remove(cCondition::PETRIFY);
+    mConditions.Remove(cCondition::FREEZE);
+    mConditions.Remove(cCondition::STUN);
+    mConditions.Remove(cCondition::SLEEP);
 }
 
 CharacterStats::CharacterStats() {

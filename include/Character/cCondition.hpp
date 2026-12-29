@@ -4,6 +4,67 @@
 
 class cCondition {
 public:
+    // The modifiers are named after the skill that starts them, the last four after their effect.
+    enum Id {
+        POISON = 1,
+        SILENCE,
+        BLIND,
+        CURSE,
+        CONFUSION,
+        UNDEAD,
+        PETRIFY,
+        FREEZE,
+        STUN,
+        SLEEP,
+        ANKLE_SNARE,
+        GRIMTOOTH,
+        NOVICE_ATTACK,
+        ONE_HAND_QUICKEN,
+        TWO_HAND_QUICKEN,
+        CRAZY_UPROAR,
+        PROVOKE,
+        IMPROVE_CONCENTRATION,
+        INCREASE_AGILITY,
+        IMPOSITIO_MANUS,
+        BLESSING,
+        REVERSED_BLESSING,
+        RUNNING,
+        QUAGMIRE,
+        ANGELUS,
+        GLORIA,
+        ADRENALINE_RUSH,
+        FULL_ADRENALINE_RUSH,
+        OVER_THRUST,
+        MAGNIFICAT,
+        STEALTH,
+        ENERGY_COAT,
+        LEX_AETERNA,
+        KYRIE_ELEISON,
+        MAXIMIZE_POWER,
+        CELESTIAL_HEAT,
+        CELESTIAL_WRATH,
+        SOLAR_PROTECTION,
+        LUNAR_PROTECTION,
+        STELLAR_PROTECTION,
+        DARK_BREATH,
+        SHADOW_QUICKEN,
+        SPIRITUAL_PROTECTION,
+        SPIRITUAL_WRATH,
+        WEAPON_ELEMENT,
+        SAFETY_WALL,
+        PNEUMA,
+        AUTO_COUNTER,
+        ATTACK_SPEED_UP,
+        SPEED_UP,
+        ATTACK_UP,
+        MAGIC_ATTACK_UP,
+        COUNT,
+
+        FIRST_AILMENT  = POISON,
+        LAST_AILMENT   = SLEEP,
+        FIRST_MODIFIER = ANKLE_SNARE
+    };
+
     struct Entry {
         /* 00 */ s32 mId;
         /* 04 */ fx32 mDuration;
@@ -32,7 +93,7 @@ public:
     /* 00 (vtable) */
     /* 04 */ Entry *mAilments;
     /* 08 */ Entry *mModifiers;
-    /* 0C */ bool mActive[53];
+    /* 0C */ bool mActive[COUNT];
     /* 44 */ s32 mPending;
     /* 48 */ bool mEffectActive;
     /* 4C */ s32 mPrevious;
@@ -78,10 +139,10 @@ public:
     }
 
     Entry *GetList(s32 id) {
-        return id >= 1 && id <= 10 ? mAilments : mModifiers;
+        return id >= FIRST_AILMENT && id <= LAST_AILMENT ? mAilments : mModifiers;
     }
 
     bool HasExclusive() {
-        return (mActive[7] | mActive[8] | mActive[9] | mActive[10]) != 0;
+        return (mActive[PETRIFY] | mActive[FREEZE] | mActive[STUN] | mActive[SLEEP]) != 0;
     }
 };
