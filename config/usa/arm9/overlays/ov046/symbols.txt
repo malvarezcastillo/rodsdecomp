@@ -1,4 +1,4 @@
-func_ov046_021510c0 kind:function(arm,size=0xfc) addr:0x021510c0
+_ZN9TextInput14cMainTextInputC1Ev kind:function(arm,size=0xfc) addr:0x021510c0
 _ZN9TextInput14cMainTextInputD1Ev kind:function(arm,size=0xc8) addr:0x021511bc
 _ZN9TextInput14cMainTextInputD0Ev kind:function(arm,size=0xd0) addr:0x02151284
 func_ov046_02151354 kind:function(arm,size=0x158) addr:0x02151354

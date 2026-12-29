@@ -10,6 +10,7 @@ public:
     /* 0060 */ u8 mUnk_60[0x685C];
     /* 68BC */
 
+    cFieldDetails();
     void Refresh();
     void func_ov058_0215e648();
     void func_ov058_0215e94c();

@@ -177,8 +177,8 @@ public:
         mUnk_EE5        = arg;
     }
 
-    void func_020607a8(s32 arg, s32 arg2);
-    void func_020608a0();
+    void LoadFieldMenus(bool sub, bool main);
+    void LoadStatusMenus();
     void UnloadMenus();
     void SetMenu(bool sub, cFieldMenuMode *menu);
     void UnloadMenu(bool sub);
@@ -197,8 +197,8 @@ public:
     void RedrawFieldMenu();
     void func_0206170c(s32 arg);
     void func_020617c8(s32 arg);
-    void func_0206181c();
-    bool func_0206196c();
+    void UpdateFieldMenu();
+    bool IsFieldMenuFading();
     void func_02061914(s32 menu, s32 arg);
     void func_020617a0(bool arg);
     s32 GetMode();

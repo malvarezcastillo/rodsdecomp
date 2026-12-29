@@ -1,4 +1,4 @@
-func_ov054_0215a840 kind:function(arm,size=0x2ec) addr:0x0215a840
+_ZN13cFieldMenuMapC1Ev kind:function(arm,size=0x2ec) addr:0x0215a840
 func_ov054_0215ab2c kind:function(arm,size=0x2c) addr:0x0215ab2c
 func_ov054_0215ab58 kind:function(arm,size=0x30) addr:0x0215ab58
 _ZN13cFieldMenuMapD1Ev kind:function(arm,size=0x1e8) addr:0x0215ab88
@@ -35,7 +35,7 @@ func_ov054_0215ec3c kind:function(arm,size=0x68) addr:0x0215ec3c
 func_ov054_0215eca4 kind:function(arm,size=0x174) addr:0x0215eca4
 func_ov054_0215ee18 kind:function(arm,size=0x2e8) addr:0x0215ee18
 func_ov054_0215f100 kind:function(arm,size=0xb0) addr:0x0215f100
-func_ov054_0215f1b0 kind:function(arm,size=0x28) addr:0x0215f1b0
+_ZN13cFieldMenuMap7RefreshEv kind:function(arm,size=0x28) addr:0x0215f1b0
 func_ov054_0215f1d8 kind:function(arm,size=0x60) addr:0x0215f1d8
 func_ov054_0215f238 kind:function(arm,size=0x484) addr:0x0215f238
 func_ov054_0215f6bc kind:function(arm,size=0x13c) addr:0x0215f6bc

@@ -75,7 +75,7 @@ public:
     void func_0207ad7c();
 
     void SetMode(s32 mode) {
-        if (mMode != mode) {
+        if (mMode != 0) {
             this->func_02079d5c();
         }
         mMode = mode;

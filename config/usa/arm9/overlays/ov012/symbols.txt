@@ -1,4 +1,4 @@
-func_ov012_021510c0 kind:function(arm,size=0x1e4) addr:0x021510c0
+_ZN14cMainGuildDoneC1Ev kind:function(arm,size=0x1e4) addr:0x021510c0
 func_ov012_021512a4 kind:function(arm,size=0x2c) addr:0x021512a4
 func_ov012_021512d0 kind:function(arm,size=0x30) addr:0x021512d0
 _ZN14cMainGuildDoneD1Ev kind:function(arm,size=0x124) addr:0x02151300

@@ -1,4 +1,4 @@
-func_ov032_021510c0 kind:function(arm,size=0x104) addr:0x021510c0
+_ZN9MultiMenu11cMultiStartC1Ev kind:function(arm,size=0x104) addr:0x021510c0
 _ZN9MultiMenu11cMultiStartD1Ev kind:function(arm,size=0xd4) addr:0x021511c4
 _ZN9MultiMenu11cMultiStartD0Ev kind:function(arm,size=0xdc) addr:0x02151298
 func_ov032_02151374 kind:function(arm,size=0x1e0) addr:0x02151374

@@ -1,4 +1,4 @@
-func_ov043_021510c0 kind:function(arm,size=0xf4) addr:0x021510c0
+_ZN9MultiMenu15cMultiWifiStartC1Ev kind:function(arm,size=0xf4) addr:0x021510c0
 _ZN9MultiMenu15cMultiWifiStartD1Ev kind:function(arm,size=0xd4) addr:0x021511b4
 _ZN9MultiMenu15cMultiWifiStartD0Ev kind:function(arm,size=0xdc) addr:0x02151288
 func_ov043_02151364 kind:function(arm,size=0x94) addr:0x02151364

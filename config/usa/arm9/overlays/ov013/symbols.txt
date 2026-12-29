@@ -1,4 +1,4 @@
-func_ov013_021510c0 kind:function(arm,size=0x1a8) addr:0x021510c0
+_ZN17cMainGuildConfirmC1Ev kind:function(arm,size=0x1a8) addr:0x021510c0
 func_ov013_02151268 kind:function(arm,size=0x2c) addr:0x02151268
 func_ov013_02151294 kind:function(arm,size=0x30) addr:0x02151294
 _ZN17cMainGuildConfirmD1Ev kind:function(arm,size=0x108) addr:0x021512c4

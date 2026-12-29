@@ -1,4 +1,4 @@
-func_ov008_021510c0 kind:function(thumb,size=0x288) addr:0x021510c0
+_ZN11cMainEffectC1Ev kind:function(thumb,size=0x288) addr:0x021510c0
 func_ov008_02151348 kind:function(thumb,size=0x24) addr:0x02151348
 func_ov008_0215136c kind:function(thumb,size=0x24) addr:0x0215136c
 func_ov008_02151390 kind:function(thumb,size=0x24) addr:0x02151390
@@ -89,8 +89,8 @@ func_ov008_02156ebc kind:function(thumb,size=0x148) addr:0x02156ebc
 func_ov008_02157004 kind:function(thumb,size=0x18) addr:0x02157004
 func_ov008_0215701c kind:function(thumb,size=0x1d4) addr:0x0215701c
 func_ov008_021571f0 kind:function(thumb,size=0x84) addr:0x021571f0
-func_ov008_02157274 kind:function(thumb,size=0x28) addr:0x02157274
-func_ov008_0215729c kind:function(thumb,size=0xec) addr:0x0215729c
+_ZN11cMainEffect7RefreshEv kind:function(thumb,size=0x28) addr:0x02157274
+_ZN11cMainEffect19func_ov008_0215729cEi kind:function(thumb,size=0xec) addr:0x0215729c
 func_ov008_02157388 kind:function(thumb,size=0x34) addr:0x02157388
 _ZN11cMainEffect19func_ov008_021573bcEv kind:function(thumb,size=0x6) addr:0x021573bc
 _ZN11cMainEffect19func_ov008_021573c4Ev kind:function(thumb,size=0xe) addr:0x021573c4

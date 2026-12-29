@@ -10,5 +10,7 @@ public:
     /* 81C9 */ u8 mUnk_81C9[0x4B];
     /* 8214 */
 
+    cFieldMenu();
+    bool IsFading();
     void func_ov053_0215e5cc();
 };

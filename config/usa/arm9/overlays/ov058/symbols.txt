@@ -1,4 +1,4 @@
-func_ov058_0215a840 kind:function(thumb,size=0x2f8) addr:0x0215a840
+_ZN13cFieldDetailsC1Ev kind:function(thumb,size=0x2f8) addr:0x0215a840
 func_ov058_0215ab38 kind:function(thumb,size=0x24) addr:0x0215ab38
 func_ov058_0215ab5c kind:function(thumb,size=0x24) addr:0x0215ab5c
 func_ov058_0215ab80 kind:function(thumb,size=0xe) addr:0x0215ab80

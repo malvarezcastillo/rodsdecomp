@@ -10,7 +10,12 @@ public:
     /* 2E */ s16 mBranchResult;
     /* 30 */ u8 mUnk_30[8];
     /* 38 */ s32 mUnk_38;
-    /* 3C ... */
+    /* 003C */ u8 mUnk_3C[0x9124];
+    /* 9160 */
+
+    cMainEffect();
+    void Refresh();
+    void func_ov008_0215729c(s32 arg);
 
     void DrawGauge(fx32 percent, fx32 x, fx32 y, fx32 width, fx32 height, s32 a, s32 b, s32 c, s32 d);
     void func_ov008_021573bc();

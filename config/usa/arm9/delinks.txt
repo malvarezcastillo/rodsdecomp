@@ -1250,6 +1250,12 @@ src/Main/Map/Cylinder.cpp:
     complete
     .text       start:0x020497fc end:0x02049cb0
 
+src/Main/Menu/MenuManager.cpp:
+    complete
+    .text       start:0x02060728 end:0x020619d0
+    .data       start:0x020c33cc end:0x020c3404
+    .bss        start:0x020ddb1c end:0x020ddb20
+
 libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540
@@ -1314,10 +1320,6 @@ src/Main/Menu/cFieldMenuMode.cpp:
     .text       start:0x0205e378 end:0x0205e90c
     .rodata     start:0x020b79a4 end:0x020b79c0
     .data       start:0x020c308c end:0x020c3120
-
-src/Main/Menu/cFieldMenuRTTI.cpp:
-    complete
-    .data       start:0x020c33d8 end:0x020c33f4
 
 libs/lua/src/lapi.c:
     complete

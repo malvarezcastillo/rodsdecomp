@@ -1,4 +1,4 @@
-func_ov050_021510c0 kind:function(arm,size=0x16c) addr:0x021510c0
+_ZN8TownMenu9cTownMenuC1Ev kind:function(arm,size=0x16c) addr:0x021510c0
 _ZN8TownMenu9cTownMenuD1Ev kind:function(arm,size=0x13c) addr:0x0215122c
 _ZN8TownMenu9cTownMenuD0Ev kind:function(arm,size=0x144) addr:0x02151368
 func_ov050_021514ac kind:function(arm,size=0x1dc) addr:0x021514ac
