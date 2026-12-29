@@ -35,14 +35,13 @@ public:
         /* 08 */
     };
     struct Wall {
-        /* 00 */ u8 mUnk_00[6];
+        /* 00 */ u16 mVertices[3];
         /* 06 */ u16 mPlane;
-        /* 08 */ u8 mUnk_08[8];
+        /* 08 */ fx32 mMinY;
+        /* 0C */ fx32 mMaxY;
         /* 10 */ fx32 mDistance;
-        /* 14 */ fx32 mStart;
-        /* 18 */ fx32 mUnk_18;
-        /* 1C */ fx32 mEnd;
-        /* 20 */ fx32 mUnk_20;
+        /* 14 */ fx32 mAlong[3];
+        /* 20 */ u8 mOrder[3];
         /* 24 */
     };
     struct Floor {
@@ -52,7 +51,7 @@ public:
         /* 0C */ fx32 mMaxX;
         /* 10 */ fx32 mMinZ;
         /* 14 */ fx32 mMaxZ;
-        /* 18 */ u8 mUnk_18[3];
+        /* 18 */ u8 mVertexFlags[3];
         /* 1B */ u8 mSurface;
         /* 1C */
     };

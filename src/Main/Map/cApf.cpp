@@ -70,6 +70,153 @@ static inline fx32 LengthXZ(fx32 x, fx32 z) {
     return CP_GetSqrtResult32();
 }
 
+// Start the edge length calculation while computing the signed area.
+static inline fx32 WallEdgeCross(fx32 ax, fx32 ay, fx32 bx, fx32 by, fx32 along, fx32 height) {
+    fx32 dx = bx - ax;
+    fx32 dy = by - ay;
+    CP_SetSqrt64((s64) dy * dy + (s64) dx * dx);
+    fx32 cross = FX_MUL(dx, height - ay) - FX_MUL(dy, along - ax);
+    return cross;
+}
+
+bool cApfBin::ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 &delta) const {
+    if (!this->IsLoaded()) {
+        return false;
+    }
+    VecFx32 movement = delta;
+    bool hit;
+    fx32 y;
+    fx32 height;
+    s64 radiusSq;
+    fx32 radius          = area.mRadius;
+    radiusSq             = (s64) radius * radius;
+    fx32 x               = area.mPosition.x;
+    y                    = area.mPosition.y;
+    fx32 z               = area.mPosition.z;
+    height               = area.mHeight;
+    hit                  = false;
+    const Header *header = this->GetHeader();
+    for (u16 i = 0; i < header->mBlockCount; ++i) {
+        const Block *block = this->GetBlock(i);
+        if (!block->mWallCount || !block->mBounds.OverlapsMovement(area, movement)) {
+            continue;
+        }
+        BlockData data;
+        this->GetBlockData(&data, i);
+        for (u16 j = 0; j < block->mWallCount; ++j) {
+            const Wall &wall = data.mWalls[j];
+            PlaneData plane;
+            this->GetPlane(&plane, wall.mPlane);
+            // Work in the wall plane, measuring distance along the normal and along the wall.
+            fx32 distance      = wall.mDistance;
+            fx32 nx            = plane.mNormal->x;
+            fx32 nz            = plane.mNormal->z;
+            fx32 endX          = x + movement.x;
+            fx32 endZ          = z + movement.z;
+            fx32 endDistance   = FX_MUL(endX, nx) + FX_MUL(endZ, nz) - distance;
+            fx32 startDistance = FX_MUL(x, nx) + FX_MUL(z, nz) - distance;
+            if (endDistance - startDistance >= 0 || endDistance <= -radius || radius <= endDistance) {
+                continue;
+            }
+            fx32 min   = wall.mAlong[0];
+            fx32 max   = wall.mAlong[2];
+            fx32 along = FX_MUL(endX, nz) - FX_MUL(endZ, nx);
+            fx32 left  = along - radius;
+            fx32 right = along + radius;
+            if (right <= min || max <= left) {
+                continue;
+            }
+            fx32 bottom = y + movement.y;
+            fx32 top    = bottom + height;
+            fx32 minY   = wall.mMinY;
+            fx32 maxY   = wall.mMaxY;
+            if (top <= minY || maxY <= bottom) {
+                continue;
+            }
+            fx32 ax = wall.mAlong[wall.mOrder[0]];
+            fx32 ay = mVertices[wall.mVertices[0]].y;
+            fx32 bx = wall.mAlong[wall.mOrder[1]];
+            fx32 by = mVertices[wall.mVertices[1]].y;
+            fx32 cx = wall.mAlong[wall.mOrder[2]];
+            fx32 cy = mVertices[wall.mVertices[2]].y;
+            if (bottom >= minY) {
+                if (bx - ax < 0) {
+                    fx32 cross = WallEdgeCross(ax, ay, bx, by, along, bottom + radius);
+                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
+                        continue;
+                    }
+                }
+                if (cx - bx < 0) {
+                    fx32 cross = WallEdgeCross(bx, by, cx, cy, along, bottom + radius);
+                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
+                        continue;
+                    }
+                }
+                if (ax - cx < 0) {
+                    fx32 cross = WallEdgeCross(cx, cy, ax, ay, along, bottom + radius);
+                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
+                        continue;
+                    }
+                }
+            } else if (top <= maxY) {
+                if (bx - ax > 0) {
+                    fx32 cross = WallEdgeCross(ax, ay, bx, by, along, top - radius);
+                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
+                        continue;
+                    }
+                }
+                if (cx - bx > 0) {
+                    fx32 cross = WallEdgeCross(bx, by, cx, cy, along, top - radius);
+                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
+                        continue;
+                    }
+                }
+                if (ax - cx > 0) {
+                    fx32 cross = WallEdgeCross(cx, cy, ax, ay, along, top - radius);
+                    if (cross < 0 && -cross >= FX_MUL((fx32) CP_GetSqrtResult32(), radius)) {
+                        continue;
+                    }
+                }
+            }
+            // At either end, project onto a circle about the endpoint.
+            fx32 normal;
+            if (min <= along && along <= max) {
+                normal = radius;
+            } else if (along < min) {
+                fx32 diff   = min - along;
+                s64 squared = (s64) endDistance * endDistance + (s64) diff * diff;
+                if (squared > radiusSq) {
+                    continue;
+                }
+                CP_SetSqrt64(squared);
+                fx64c scale = FX_DivFx64c(radius, CP_GetSqrtResult32());
+                along       = min - FX_MUL32x64C(diff, scale);
+                normal      = FX_MUL32x64C(endDistance, scale);
+            } else {
+                fx32 diff   = along - max;
+                s64 squared = (s64) endDistance * endDistance + (s64) diff * diff;
+                if (squared > radiusSq) {
+                    continue;
+                }
+                CP_SetSqrt64(squared);
+                fx64c scale = FX_DivFx64c(radius, CP_GetSqrtResult32());
+                along       = max + FX_MUL32x64C(diff, scale);
+                normal      = FX_MUL32x64C(endDistance, scale);
+            }
+            normal += distance;
+            hit        = true;
+            movement.x = FX_MUL(along, nz) + FX_MUL(normal, nx) - x;
+            movement.z = FX_MUL(along, -nx) + FX_MUL(normal, nz) - z;
+        }
+    }
+    if (hit) {
+        out->x = movement.x;
+        out->y = movement.y;
+        out->z = movement.z;
+    }
+    return hit;
+}
+
 bool cApfBin::IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &end) const {
     if (!this->IsLoaded()) {
         return false;
@@ -113,10 +260,10 @@ bool cApfBin::IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &
             }
             fx32 sa    = FX_MUL(a.x, nz) - FX_MUL(a.z, nx);
             fx32 sb    = FX_MUL(b.x, nz) - FX_MUL(b.z, nx);
-            min        = wall.mStart;
-            max        = wall.mEnd;
+            min        = wall.mAlong[0];
+            max        = wall.mAlong[2];
             fx32 t     = FX_Div(-da, db - da);
-            fx32 along = sa + FX_MUL(t, sb - sa);
+            fx32 along = sa + FX_MUL(sb - sa, t);
             if (along < min || max < along) {
                 continue;
             }
@@ -129,8 +276,8 @@ bool cApfBin::IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &
                     hitDistance = wall.mDistance;
                     hitNormal   = plane.mNormal;
                 }
-                b.x = a.x + FX_MUL(t, b.x - a.x);
-                b.z = a.z + FX_MUL(t, b.z - a.z);
+                b.x = a.x + FX_MUL(b.x - a.x, t);
+                b.z = a.z + FX_MUL(b.z - a.z, t);
             }
         }
     }
@@ -189,6 +336,149 @@ bool cApfBin::GetGround(Ground *out, const VecFx32 &position) const {
                 hit     = true;
                 normal  = n;
                 surface = floor->mSurface;
+            }
+        }
+    }
+    if (hit) {
+        out->mHeight  = best;
+        out->mNormal  = *normal;
+        out->mSurface = surface;
+    }
+    return hit;
+}
+
+static inline bool InsideFloorEdge(fx32 x, fx32 z, const VecFx32 &origin, fx32 dx, fx32 dz) {
+    return (s64) dz * (x - origin.x) - (s64) dx * (z - origin.z) >= 0;
+}
+
+static inline bool WithinRadius(fx32 x, fx32 z, const VecFx32 &v, s64 radiusSq) {
+    fx32 dx = x - v.x;
+    fx32 dz = z - v.z;
+    return (s64) dz * dz + (s64) dx * dx < radiusSq;
+}
+
+static inline fx32 FloorEdgeHeight(const VecFx32 &a, const VecFx32 &b, fx32 dx, fx32 dz, const u8 *flags, int first,
+                                   int second, fx32 x, fx32 z, fx32 radius, s64 radiusSq, fx32 limit, fx32 best) {
+    fx32 px      = x - a.x;
+    fx32 pz      = z - a.z;
+    s64 dxSq     = (s64) dx * dx;
+    s64 dzSq     = (s64) dz * dz;
+    s64 lengthSq = dxSq + dzSq;
+    s64 cross    = (s64) dx * pz - (s64) dz * px;
+    // Project the cylinder onto the edge in XZ. A nonpositive discriminant misses the edge.
+    s64 det = radiusSq * lengthSq - cross * cross;
+    if (det > 0) {
+        fx32 dy = b.y - a.y;
+        if (flags[first] && flags[second]) {
+            if (!dy) {
+                return a.y;
+            }
+            s64 nx = (s64) -dx * dy;
+            s64 ny = (s64) dx * dx + (s64) dz * dz;
+            s64 nz = (s64) -dz * dy;
+            CP_SetSqrt64(nx * nx + ny * ny + nz * nz);
+            s64 plane = nx * (x - a.x) + nz * (z - a.z) - ny * a.y;
+            s64 slope = (s64) radius * (nx * nx + nz * nz);
+            s64 norm  = CP_GetSqrtResult32();
+            CP_SetDiv64_64(norm * plane - slope, -ny * norm);
+            return CP_GetDivResult32();
+        } else {
+            s64 edgeSq = dxSq + (s64) dy * dy + dzSq;
+            // The hardware square root takes a 64-bit operand. Restore the shift below.
+            CP_SetSqrt64((det >> 8) * (edgeSq >> 8));
+            s64 dot  = (s64) dx * px + (s64) dz * pz;
+            s64 rise = dy * dot + ((s64) CP_GetSqrtResult32() << 8);
+            CP_SetDiv64_64(rise, lengthSq);
+            fx32 h    = CP_GetDivResult32();
+            s64 along = dot + (s64) h * dy;
+            if (0 < along && along < edgeSq && h < limit) {
+                return h + a.y - radius;
+            }
+        }
+    }
+    return best;
+}
+
+bool cApfBin::GetGround(Ground *out, const Cylinder &area) const {
+    if (!this->IsLoaded()) {
+        return false;
+    }
+    u16 i;
+    u16 j;
+    // The ground query reduces the cylinder radius by 58 fixed-point units.
+    fx32 radius           = area.mRadius - 0x3a;
+    bool hit              = false;
+    fx32 best             = FX32_MIN;
+    const VecFx16 *normal = NULL;
+    u8 surface            = 0;
+    fx32 limit            = area.mPosition.y + area.mHeight;
+    fx32 x                = area.mPosition.x;
+    fx32 z                = area.mPosition.z;
+    s64 radiusSq          = (s64) radius * radius;
+    fx32 minX             = x - radius;
+    fx32 maxX             = x + radius;
+    fx32 minZ             = z - radius;
+    fx32 maxZ             = z + radius;
+    const Header *header  = this->GetHeader();
+    for (i = 0; i < header->mBlockCount; ++i) {
+        const Block *block = this->GetBlock(i);
+        if (!block->mBounds.OverlapsXZ(area)) {
+            continue;
+        }
+        BlockData data;
+        this->GetBlockData(&data, i);
+        for (j = 0; j < block->mFloorCount; ++j) {
+            const Floor *floor = &data.mFloors[j];
+            if (maxX < floor->mMinX || floor->mMaxX < minX || maxZ < floor->mMinZ || floor->mMaxZ < minZ) {
+                continue;
+            }
+            const Plane &plane = mPlanes[floor->mPlane];
+            const VecFx16 *n   = mNormals + plane.mNormal;
+            fx32 px            = x - FX_MUL(radius, n->x);
+            fx32 pz            = z - FX_MUL(radius, n->z);
+            const VecFx32 &a   = mVertices[floor->mVertices[0]];
+            const VecFx32 &b   = mVertices[floor->mVertices[1]];
+            const VecFx32 &c   = mVertices[floor->mVertices[2]];
+            fx32 abX           = b.x - a.x;
+            fx32 abZ           = b.z - a.z;
+            // The three half-plane tests select the face, one vertex, or one edge.
+            bool ab  = InsideFloorEdge(px, pz, a, abX, abZ);
+            fx32 bcX = c.x - b.x;
+            fx32 bcZ = c.z - b.z;
+            bool bc  = InsideFloorEdge(px, pz, b, bcX, bcZ);
+            fx32 caX = a.x - c.x;
+            fx32 caZ = a.z - c.z;
+            bool ca  = InsideFloorEdge(px, pz, c, caX, caZ);
+            fx32 height;
+            if (ab && bc && ca) {
+                height = FX_Div(-(plane.mOffset + (FX_MUL(n->x, px) + FX_MUL(n->z, pz))), n->y);
+            } else {
+                height = best;
+                if (!ab && bc && !ca) {
+                    if (WithinRadius(x, z, a, radiusSq)) {
+                        height = a.y;
+                    }
+                } else if (!ab && !bc && ca) {
+                    if (WithinRadius(x, z, b, radiusSq)) {
+                        height = b.y;
+                    }
+                } else if (ab && !bc && !ca) {
+                    if (WithinRadius(x, z, c, radiusSq)) {
+                        height = c.y;
+                    }
+                } else if (!ab && bc && ca) {
+                    height = FloorEdgeHeight(a, b, abX, abZ, floor->mVertexFlags, 0, 1, x, z, radius, radiusSq, limit, best);
+                } else if (ab && !bc && ca) {
+                    height = FloorEdgeHeight(b, c, bcX, bcZ, floor->mVertexFlags, 1, 2, x, z, radius, radiusSq, limit, best);
+                } else if (ab && bc && !ca) {
+                    height = FloorEdgeHeight(c, a, caX, caZ, floor->mVertexFlags, 2, 0, x, z, radius, radiusSq, limit, best);
+                }
+            }
+            if (height > best && height < limit) {
+                best    = height;
+                normal  = n;
+                surface = floor->mSurface;
+                hit     = true;
             }
         }
     }
