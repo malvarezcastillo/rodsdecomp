@@ -30,7 +30,7 @@ void cQuestInfo::Init() {
     }
 }
 
-void cQuestInfo::Load(s32 page, s32 list) {
+void cQuestInfo::Load(s32 page, s16 list) {
     func_020a3220();
     LuaScript script;
     script.Open();

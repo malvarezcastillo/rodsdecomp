@@ -52,6 +52,7 @@ public:
     virtual ~CAdvScript();
     s32 Init();
     void Reset();
+    void Start(const char *file);
     void Update();
     void Start(const char *file);
     void WaitDecide();

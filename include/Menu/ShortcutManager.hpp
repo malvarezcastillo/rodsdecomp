@@ -17,9 +17,6 @@ public:
     /* C0 */ u8 mCurrentPage;
     /* C1 */ u8 mCurrentSlot;
     /* C2 */ u8 mUnk_C2[0xA];
-    /* C0 */ u8 mPage;
-    /* C1 */ u8 mSlot;
-    /* C2 */ u8 mUnk_C2[10];
     /* CC */
 
     static ShortcutManager *GetInstance();

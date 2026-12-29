@@ -3,3 +3,10 @@
     .ctor       start:0x02154548 end:0x02154548 kind:rodata align:4
     .data       start:0x02154560 end:0x02154780 kind:data align:32
     .bss        start:0x02154780 end:0x021547a0 kind:bss align:32
+
+src/026_MainQuest/cMainQuest.cpp:
+    complete
+    .text       start:0x021510c0 end:0x021544a4
+    .rodata     start:0x021544a4 end:0x02154548
+    .data       start:0x02154560 end:0x02154780
+    .bss        start:0x02154780 end:0x021547a0

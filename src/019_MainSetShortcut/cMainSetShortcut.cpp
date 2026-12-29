@@ -411,7 +411,7 @@ void cMainSetShortcut::DrawItems() {
         }
         mItemMessage.SetMessage(Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, i, 1));
         this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 51 + i % 6 * 16, 0, 0);
-        s32 count            = Inventory::GetInstance()->GetQuantityAt(ITEM_CONSUMPTION, i, 1);
+        s32 count            = Inventory::GetInstance()->GetItemCount(ITEM_CONSUMPTION, i, 1);
         s32 id               = Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, i, 1);
         Inventory *inventory = Inventory::GetInstance();
         s32 limit            = inventory->GetMaxQuantity(ITEM_CONSUMPTION, id, 1);

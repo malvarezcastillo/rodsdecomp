@@ -29,8 +29,11 @@ public:
 
     static cQuestInfo *GetInstance();
     void Init();
-    void Load(s32 page, s32 list);
+    void Load(s32 page, s16 list);
     void func_020a3220();
+    Quest *GetQuest(u32 row) {
+        return &mQuests[row];
+    }
     u8 GetState(s32 quest, bool byId);
     void SetState(s32 quest, u8 state, bool byId);
 };
