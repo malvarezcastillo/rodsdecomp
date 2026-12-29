@@ -2,6 +2,7 @@
 
 #include "Graphics/cNitroCharacter.hpp"
 #include "Menu/MenuManager.hpp"
+#include "Menu/cFieldMenuMode.hpp"
 #include "System/GameData.hpp"
 
 enum MenuButtonSequence {
@@ -9,11 +10,14 @@ enum MenuButtonSequence {
     MAIN_MENU_BUTTON_DOWN     = 5,
     SHORTCUT_BUTTON           = 7,
     SHORTCUT_BUTTON_DOWN      = 8,
+    DETAILS_BUTTON            = 9,
+    DETAILS_BUTTON_DOWN       = 10,
     MAIN_MENU_BUTTON_DISABLED = 13,
     DIALOG_BUTTON             = 17,
     DIALOG_BUTTON_DOWN        = 18,
     ACTION_BUTTON             = 91,
-    ACTION_BUTTON_DOWN        = 92
+    ACTION_BUTTON_DOWN        = 92,
+    DETAILS_BUTTON_DISABLED   = 142
 };
 
 inline MenuButtonSequence GetButtonSequence(u8 index, MenuButtonSequence normal, MenuButtonSequence pressed) {
@@ -144,6 +148,27 @@ inline void DrawMainCell(MenuCells *cells, MenuAnimations *animations, s16 x, s1
     tile              = chars.mTileOffset;
     MenuManager *menu = MenuManager::GetInstance();
     menu->GetMainOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
+}
+
+inline void DrawDetailsButton(u8 index, const bool &switching, MenuCells *cells, MenuAnimations *animations,
+                              const cNtrObjChrVrmBlk &chars, const cNtrPltRamBlk &colors) {
+    u8 palette;
+    u16 tile;
+    bool details = false;
+    if (MenuManager::GetInstance()->GetButtonState(index) || switching ||
+        MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
+        details = true;
+    }
+    u8 sequence;
+    if (!MenuManager::GetInstance()->mUnk_EDA[2] && !details) {
+        sequence = DETAILS_BUTTON_DISABLED;
+    } else {
+        sequence = details ? DETAILS_BUTTON_DOWN : DETAILS_BUTTON;
+    }
+    palette           = colors.mFirstPalette;
+    tile              = chars.mTileOffset;
+    MenuManager *menu = MenuManager::GetInstance();
+    menu->GetMainOam()->DrawCell(cells, animations, 224, 0, tile, palette, 2, sequence, 0);
 }
 
 inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, const cNtrObjChrVrmBlk &chars,

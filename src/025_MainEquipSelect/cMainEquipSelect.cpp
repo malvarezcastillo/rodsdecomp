@@ -96,25 +96,6 @@ public:
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
     void DrawText();
     void DrawNotice();
-    void DrawDetailsButton() {
-        u8 palette;
-        u16 tile;
-        bool details = false;
-        if (MenuManager::GetInstance()->GetButtonState(6) || mSwitchSubMenu ||
-            MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
-            details = true;
-        }
-        u8 sequence;
-        if (!MenuManager::GetInstance()->mUnk_EDA[2] && !details) {
-            sequence = 142;
-        } else {
-            sequence = details ? 10 : 9;
-        }
-        palette          = mObjPalette.mFirstPalette;
-        tile             = mObjChars.mTileOffset;
-        MenuManager *oam = MenuManager::GetInstance();
-        oam->GetMainOam()->DrawCell(&mCells, &mAnimations, 224, 0, tile, palette, 2, sequence, 0);
-    }
     void DrawButtons();
     void ClearText();
     void SetPaletteFrame(u8 frame);
@@ -535,7 +516,7 @@ void cMainEquipSelect::DrawButtons() {
     } else {
         DrawMainCell(&mCells, &mAnimations, 44, 152, mObjChars, mObjPalette, 3, 145, 0);
     }
-    this->DrawDetailsButton();
+    DrawDetailsButton(6, mSwitchSubMenu, &mCells, &mAnimations, mObjChars, mObjPalette);
     if (mPageCount > 1) {
         if (MenuManager::GetInstance()->GetButtonState(4)) {
             DrawMainCell(&mCells, &mAnimations, 228, 24, mObjChars, mObjPalette, 2, 22, 0);

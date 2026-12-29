@@ -638,7 +638,7 @@ void cMainStatus::DrawButtons() {
     if (menu->GetButtonState(3) || MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
         active = true;
     }
-    this->DrawCell(menu, 224, 0, active ? 10 : 9);
+    this->DrawCell(menu, 224, 0, active ? DETAILS_BUTTON_DOWN : DETAILS_BUTTON);
     s32 back = menu->GetButtonState(0);
     this->DrawCell(menu, 224, 176, back);
     this->DrawStatButtons(menu, stats->mStr, 0, 48);

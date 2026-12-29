@@ -1807,7 +1807,7 @@ void cMainHave::DrawTargetButtons() {
     if (menu->GetButtonState(15) || mSwitchSubMenu || MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
         details = true;
     }
-    sequence = details ? 10 : 9;
+    sequence = details ? DETAILS_BUTTON_DOWN : DETAILS_BUTTON;
     menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 224, 0, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2, sequence,
                                  0);
 

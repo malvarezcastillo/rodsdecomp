@@ -114,25 +114,6 @@ public:
     void DrawText();
     void DrawNotice();
 
-    void DrawDetailsButton() {
-        u8 palette;
-        u16 tile;
-        bool details = false;
-        if (MenuManager::GetInstance()->GetButtonState(1) || mSwitchSubMenu ||
-            MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
-            details = true;
-        }
-        u8 sequence;
-        if (!MenuManager::GetInstance()->mUnk_EDA[2] && !details) {
-            sequence = 142;
-        } else {
-            sequence = details ? 10 : 9;
-        }
-        palette          = mObjPalette.mFirstPalette;
-        tile             = mObjChars.mTileOffset;
-        MenuManager *oam = MenuManager::GetInstance();
-        oam->GetMainOam()->DrawCell(&mCells, &mAnimations, 224, 0, tile, palette, 2, sequence, 0);
-    }
     void DrawButtons();
     void ClearText();
     void SetPaletteFrame(u8 frame);
@@ -570,7 +551,7 @@ void cMainEquip::DrawButtons() {
 
     if (this->IsPartyMenu()) {
         if (!mCardMode) {
-            this->DrawDetailsButton();
+            DrawDetailsButton(1, mSwitchSubMenu, &mCells, &mAnimations, mObjChars, mObjPalette);
         }
         s32 i;
         Face *face = mFaces;
