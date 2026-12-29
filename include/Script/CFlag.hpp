@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#include <string.h>
+
 class CFlag {
 public:
     /* 00 (vtable) */
@@ -12,9 +14,11 @@ public:
     CFlag(s32 count, s32 heap);
     virtual ~CFlag();
 
-    // Inline virtuals declared without bodies are emitted in earlier files.
+    // Set is emitted in an earlier file.
     virtual inline void Set(s32 bit);
-    virtual inline void Clear(s32 bit);
+    virtual void Clear(s32 bit) {
+        mWords[bit / 32] &= ~(1u << (bit % 32));
+    }
     virtual void Toggle(s32 bit) {
         mWords[bit / 32] ^= 1u << (bit % 32);
     }
@@ -24,10 +28,16 @@ public:
     virtual s32 GetBitCount() {
         return mBitCount;
     }
-    virtual inline void ClearAll();
+    virtual void ClearAll() {
+        memset(mWords, 0, mBitCount / 32 * sizeof(u32));
+    }
     virtual void SetRange(s32 start, s32 count, bool value);
-    virtual inline void CopyFrom(const void *src);
-    virtual inline void CopyTo(void *dst);
+    virtual void CopyFrom(const void *src) {
+        memcpy(mWords, src, mBitCount / 32 * sizeof(u32));
+    }
+    virtual void CopyTo(void *dst) {
+        memcpy(dst, mWords, mBitCount / 32 * sizeof(u32));
+    }
 
 private:
     void SetPartial(s32 start, s32 bits, bool value) {

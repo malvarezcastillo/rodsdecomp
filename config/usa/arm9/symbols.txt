@@ -6617,7 +6617,7 @@ sGimmickHp kind:data(any) addr:0x020c3450 local
 @2294 kind:data(any) addr:0x020c4004 local
 @2295 kind:data(any) addr:0x020c402c local
 @2296 kind:data(any) addr:0x020c404c local
-@18158 kind:data(any) addr:0x020c4068 local
+@18493 kind:data(any) addr:0x020c4068 local
 sMessageCount kind:data(any) addr:0x020c406a local
 sNameCount kind:data(any) addr:0x020c406c local
 sKorean kind:data(any) addr:0x020c406e local

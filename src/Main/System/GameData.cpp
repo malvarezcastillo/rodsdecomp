@@ -32,22 +32,6 @@
 #include <stdio.h>
 #include <string.h>
 
-inline void CFlag::ClearAll() {
-    memset(mWords, 0, mBitCount / 32 * sizeof(u32));
-}
-
-inline void CFlag::CopyTo(void *dst) {
-    memcpy(dst, mWords, mBitCount / 32 * sizeof(u32));
-}
-
-inline void CFlag::CopyFrom(const void *src) {
-    memcpy(mWords, src, mBitCount / 32 * sizeof(u32));
-}
-
-inline void CFlag::Clear(s32 bit) {
-    mWords[bit / 32] &= ~(1u << (bit % 32));
-}
-
 #pragma thumb on
 
 extern u8 gMapCategories[];
@@ -611,15 +595,20 @@ void GameData::RestoreConditions(u8 id) {
     }
     cCondition *conditions         = &character->mStats.mConditions;
     CharacterAppearance appearance = character->GetAppearance();
-    if (appearance.mUnk_00 != mSavedConditions[id].mUnitId) {
+    if (appearance.mUnk_00 != mSavedConditions[(s32) id].mUnitId) {
         return;
     }
-    for (u8 i = 0; i < mSavedConditions[id].mCount; ++i) {
-        cCondition::SavedEntry *entry = &mSavedConditions[id].mEntries[i];
-        if (entry->mId != 31) {
+    u8 i = 0;
+    if (i >= mSavedConditions[id].mCount) {
+        return;
+    }
+    cCondition::SavedEntry *entries = mSavedConditions[id].mEntries;
+    do {
+        cCondition::SavedEntry *entry = &entries[i];
+        if (entries[(s32) i].mId != 31) {
             conditions->Add(entry->mId, entry->mDuration, entry->mValue, entry->mValue2);
         }
-    }
+    } while (++i < mSavedConditions[id].mCount);
 }
 
 void GameData::UpdateDay() {
