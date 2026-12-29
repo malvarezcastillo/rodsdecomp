@@ -68,7 +68,7 @@ public:
     void DrawBar(u8 *tiles, u32 value, u32 max, u8 color, cNtrPltRamBlk *palette);
     void DrawNumber(s32 value, s16 x, s16 y, s32 color);
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
-    void DrawAttribute(void *tiles, u16 stride, u16 value, s32 bonus, s32 color, s32 bonusColor, u16 x, u16 y, s32 font,
+    void DrawAttribute(void *tiles, u16 stride, u16 value, s16 bonus, s32 color, s32 bonusColor, u16 x, u16 y, s32 font,
                        bool zero);
     void DrawStat(void *tiles, u16 stride, s32 value, s16 bonus, s32 color, u16 x, u16 y, s32 font);
     void DrawIcons();

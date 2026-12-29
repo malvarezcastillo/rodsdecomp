@@ -86,7 +86,6 @@ void cFieldMenu::vfunc_0C() {
     mRedraw = true;
 }
 
-// Not matching yet: two instructions in front of the call that gets the tile offset of BG1 are in the other order.
 void cFieldMenu::vfunc_10() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
@@ -158,7 +157,10 @@ void cFieldMenu::vfunc_10() {
     {
         buffer.Load("sis1500_menu_bg2_nsc.bin");
         cNsc file(buffer.mData);
-        CopyBgScreen(file, mBg1, mBgChars, mBgPalette, 1, false);
+        u8 height = file.GetHeight();
+        u8 width  = file.GetWidth();
+        file.CopyRect(mBg1.GetAddress(), 0, 0, mBg1.GetWidth(), 0, 0, width, height, mBgChars.GetTileOffset(1),
+                      mBgPalette.mFirstPalette);
     }
     {
         buffer.Load("sis1500_menu_bg1_nsc.bin");
@@ -407,8 +409,7 @@ void cFieldMenu::LoadPalette(cNtrPltRamBlk *block, const char *path) {
     LoadSubPalette(block, path);
 }
 
-// Not matching yet: the original saves the stride on the stack before it loads the bonus, the compiler after.
-void cFieldMenu::DrawAttribute(void *tiles, u16 stride, u16 value, s32 bonus, s32 color, s32 bonusColor, u16 x, u16 y,
+void cFieldMenu::DrawAttribute(void *tiles, u16 stride, u16 value, s16 bonus, s32 color, s32 bonusColor, u16 x, u16 y,
                                s32 font, bool zero) {
     char text[8];
     if (bonus > 99 || bonus < -99) {
