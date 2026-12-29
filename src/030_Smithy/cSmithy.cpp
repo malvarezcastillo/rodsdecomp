@@ -651,7 +651,7 @@ namespace Smithy {
         }
         cChrParam *params = cChrParam::GetInstance();
         character->mStats.GetBase(&stats);
-        params->func_0205cdb8(&bonuses, character->mId, 0, true, false, true);
+        params->func_0205cdb8(&bonuses, character->mId, NULL, true, false, true);
         params->func_0205da28(&rates, character->mId, 0, true);
         params->func_0205cbd4(&stats, &bonuses, &rates, character->mId, character->IsType4(), 0);
         menu->SetButtonState(0, 1, 0);

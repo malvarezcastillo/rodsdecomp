@@ -393,7 +393,7 @@ void cCondition::RefreshStats() {
         {
             u8 slot           = character->GetId();
             cChrParam *params = cChrParam::GetInstance();
-            params->func_0205cdb8(&initial, slot, 0, false, true, true);
+            params->func_0205cdb8(&initial, slot, NULL, false, true, true);
         }
         {
             bool special      = character->IsType4();
@@ -462,7 +462,7 @@ void cCondition::RefreshStats() {
     {
         u8 slot           = character->GetId();
         cChrParam *params = cChrParam::GetInstance();
-        params->func_0205cdb8(&bonuses, slot, 0, true, false, true);
+        params->func_0205cdb8(&bonuses, slot, NULL, true, false, true);
     }
     if (id <= 18) {
         character->mStats.GetBase(&modified);

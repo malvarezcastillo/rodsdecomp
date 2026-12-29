@@ -194,7 +194,7 @@ void MenuManager::func_02061f24(bool useParty) {
     character->mStats.GetBase(&mStats);
     u8 slot           = character->GetId();
     cChrParam *params = cChrParam::GetInstance();
-    params->func_0205cdb8(&mBonuses, slot, 0, useParty, false, true);
+    params->func_0205cdb8(&mBonuses, slot, NULL, useParty, false, true);
     slot   = character->GetId();
     params = cChrParam::GetInstance();
     params->func_0205da28(&mRates, slot, 0, useParty);
@@ -216,7 +216,7 @@ void MenuManager::func_02061fd0(s32 slot, s32 unit, bool inParty) {
     }
     character->mStats.GetBase(&mStats);
     cChrParam *params = cChrParam::GetInstance();
-    params->func_0205cdb8(&mBonuses, slot, 0, inParty, false, true);
+    params->func_0205cdb8(&mBonuses, slot, NULL, inParty, false, true);
     params = cChrParam::GetInstance();
     params->func_0205da28(&mRates, slot, 0, inParty);
     bool special = character->IsType4();
@@ -234,7 +234,7 @@ void MenuManager::RecalculateStats(bool useParty) {
     cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
-    params->func_0205cdb8(&bonuses, slot, 0, useParty, false, true);
+    params->func_0205cdb8(&bonuses, slot, NULL, useParty, false, true);
     slot   = character->GetId();
     params = cChrParam::GetInstance();
     params->func_0205da28(&rates, slot, 0, useParty);
@@ -272,7 +272,7 @@ void MenuManager::PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 
     cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
-    params->func_0205cdb8(&bonuses, slot, 0, false, true, true);
+    params->func_0205cdb8(&bonuses, slot, NULL, false, true, true);
     MI_CpuFill16(&rates, 100, sizeof(rates));
     CharacterAppearance appearance = character->GetAppearance();
     params                         = cChrParam::GetInstance();

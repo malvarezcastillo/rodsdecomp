@@ -42,7 +42,6 @@ public:
     s16 func_0205c310(s32 index, ElementRates values);
     void func_0205cbd4(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, u8 slot, bool arg5, s32 arg6);
     void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
-    void func_0205cdb8(StatModifiers *bonuses, s32 slot, s32 arg3, bool arg4, bool arg5, bool arg6);
     void func_0205cdb8(StatModifiers *bonuses, s32 slot, EquipmentSet *equipment, bool arg4, bool arg5, bool arg6);
     void func_0205d954(StatModifiers *rates, u32 id, s32 arg3);
     void func_0205da28(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty);
