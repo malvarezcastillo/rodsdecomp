@@ -182,15 +182,15 @@ void MenuManager::UpdateTransition() {
 }
 
 void MenuManager::ReadBaseStats() {
-    data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.GetBase(&mStats);
+    gCharacterManager->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.GetBase(&mStats);
 }
 
 void MenuManager::ReadBonuses() {
-    data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.GetBonuses(&mBonuses);
+    gCharacterManager->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.GetBonuses(&mBonuses);
 }
 
 void MenuManager::CalculateStats(bool useParty) {
-    cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
+    cCharacter *character = gCharacterManager->GetCharacter(GetInstance()->GetCharacterSlot());
     character->mStats.GetBase(&mStats);
     u8 slot           = character->GetId();
     cChrParam *params = cChrParam::GetInstance();
@@ -206,7 +206,7 @@ void MenuManager::CalculateStats(bool useParty) {
 
 void MenuManager::CalculateMemberStats(s32 slot, s32 unit, bool inParty) {
     ItemType left, right;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if ((u32) unit <= 18 && (GetGameData()->GetUnit(unit)->mFlags & 1)) {
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &left, NULL);
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &right, NULL);
@@ -226,12 +226,12 @@ void MenuManager::CalculateMemberStats(s32 slot, s32 unit, bool inParty) {
 }
 
 void MenuManager::ApplyStats() {
-    data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.SetBase(&mStats);
+    gCharacterManager->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.SetBase(&mStats);
 }
 
 void MenuManager::RecalculateStats(bool useParty) {
     StatModifiers bonuses, rates;
-    cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
+    cCharacter *character = gCharacterManager->GetCharacter(GetInstance()->GetCharacterSlot());
     CharacterStats &stats = character->mStats;
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
@@ -270,7 +270,7 @@ void MenuManager::PreviewStats(u16 str, u16 agi, u16 vit, u16 intelligence, u16 
     mStats.mInt           = intelligence;
     mStats.mDex           = dex;
     mStats.mLuk           = luk;
-    cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
+    cCharacter *character = gCharacterManager->GetCharacter(GetInstance()->GetCharacterSlot());
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
     params->CalcBonuses(&bonuses, slot, NULL, false, true, true);
@@ -572,7 +572,7 @@ void MenuManager::UpdateEquipEligibility(u8 type, u8 id) {
     }
     for (s32 i = 0; i < 3; ++i) {
         mPartyEnabled[i]      = 0;
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             bool special                   = character->UsesBow();
             s32 job                        = character->mJob;

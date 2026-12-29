@@ -17,13 +17,13 @@
 
 #pragma thumb on
 
-extern u16 data_020c4ce8[];
+extern u16 gConsumptionIcons[];
 extern u16 gEquipmentIcons[];
 extern u16 gSundriesIcons[];
 extern u16 gCardArtIds[];
 
 extern u16 gEventItemIcons[];
-extern u16 data_020c515c[];
+extern u16 gSkillIcons[];
 
 // The three sets of gesture labels are UTF-8. Their order in memory depends on the sizes of all static data.
 static s16 sSkillStride  = 20;
@@ -114,17 +114,17 @@ static const char *sSkillInputs[] = {
 
 cFieldDetails::cFieldDetails() :
     mExtPalette(false),
-    mConsumption(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mConsumption(64 * gGameData->GetTextCapacityMultiplier()),
     mConsumptionBuffer(0),
-    mEquipment(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mEquipment(64 * gGameData->GetTextCapacityMultiplier()),
     mEquipmentBuffer(0),
-    mSundries(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mSundries(64 * gGameData->GetTextCapacityMultiplier()),
     mSundriesBuffer(0),
-    mEvent(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mEvent(64 * gGameData->GetTextCapacityMultiplier()),
     mEventBuffer(0),
-    mCard(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mCard(64 * gGameData->GetTextCapacityMultiplier()),
     mCardBuffer(0),
-    mSkill(116 * data_020ddb30->GetTextCapacityMultiplier()),
+    mSkill(116 * gGameData->GetTextCapacityMultiplier()),
     mSkillBuffer(0),
     mFade(1, 0) {
     mSelf         = this;
@@ -200,7 +200,7 @@ void cFieldDetails::LoadGraphics() {
     MI_CpuClear8(G2S_GetBG3CharPtr(), 0xC000);
     MI_CpuClear8(G2S_GetBG0ScrPtr(), 0x2800);
     menu->GetSubBg()->AllocateTiles(&mTextChars, 1, 32 * 24);
-    FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/bg"));
+    FS_ChangeDir(gGameData->Get2DPath("/up_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1500_menu_bg_ncl.bin");
@@ -218,7 +218,7 @@ void cFieldDetails::LoadGraphics() {
         CopyBgScreen(map, mBg1, mBgChars, mBgPalette, 1, false);
     }
 
-    FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/cell"));
+    FS_ChangeDir(gGameData->Get2DPath("/up_menu/cell"));
     {
         MenuCharacters chars;
         chars.Load("sis1501_gauge.NCGR");
@@ -251,10 +251,10 @@ void cFieldDetails::LoadGraphics() {
     this->LoadFaces();
     {
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
+        palette.Load(gGameData->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
         LoadObjPalette(menu->GetSubObjPalette(), &mGrayPalette, &palette);
     }
-    FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/cell"));
+    FS_ChangeDir(gGameData->Get2DPath("/up_menu/cell"));
     s8 offsets[10] = {1, 1, 2, 2, 3, 3, 1, 2, 3, 0};
     for (s32 i = 0; i < 10; i++) {
         mPalettes[i].mFrame     = 0;
@@ -276,7 +276,7 @@ void cFieldDetails::LoadGraphics() {
     mExtPalette.AllocatePalettes(&mCardPalette, 16);
     menu->GetSubBg()->AllocateTiles(&mCardChars, 8, 192);
     this->LoadBackground(menu->mDetailCategory);
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mBlankTile.IsAllocated()) {
         menu->GetSubBg()->AllocateTiles(&mBlankTile, 1, 1);
     }
@@ -291,40 +291,40 @@ void cFieldDetails::LoadGraphics() {
     }
 
     if (!mConsumptionBuffer.mData) {
-        mConsumptionBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mConsumptionBuffer.LoadFile(gGameData->GetLocalizedPath("msg_consumption.msg", 0));
         mConsumption.SetData(mConsumptionBuffer.mData);
         mConsumption.SetMessage(0);
         this->ResetText();
         mConsumption.mLineSpacing = 4;
     }
     if (!mEquipmentBuffer.mData) {
-        mEquipmentBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment.msg", 0));
+        mEquipmentBuffer.LoadFile(gGameData->GetLocalizedPath("msg_equipment.msg", 0));
         mEquipment.SetData(mEquipmentBuffer.mData);
         mEquipment.SetMessage(0);
         mEquipment.mLineSpacing = 4;
     }
     if (!mSundriesBuffer.mData) {
-        mSundriesBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+        mSundriesBuffer.LoadFile(gGameData->GetLocalizedPath("msg_sundries.msg", 0));
         mSundries.SetData(mSundriesBuffer.mData);
         mSundries.SetMessage(0);
         this->ResetText();
         mSundries.mLineSpacing = 4;
     }
     if (!mEventBuffer.mData) {
-        mEventBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_eventitem.msg", 0));
+        mEventBuffer.LoadFile(gGameData->GetLocalizedPath("msg_eventitem.msg", 0));
         mEvent.SetData(mEventBuffer.mData);
         mEvent.SetMessage(0);
         this->ResetText();
         mEvent.mLineSpacing = 4;
     }
     if (!mCardBuffer.mData) {
-        mCardBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
+        mCardBuffer.LoadFile(gGameData->GetLocalizedPath("msg_card.msg", 0));
         mCard.SetData(mCardBuffer.mData);
         mCard.SetMessage(0);
         mCard.mLineSpacing = 4;
     }
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill.msg", 0));
+        mSkillBuffer.LoadFile(gGameData->GetLocalizedPath("msg_skill.msg", 0));
         mSkill.SetData(mSkillBuffer.mData);
         mSkill.SetMessage(0);
         mSkill.mLineSpacing = 4;
@@ -424,7 +424,7 @@ void cFieldDetails::DrawIcons() {
     MenuManager *menu = MenuManager::GetInstance();
     if (menu->mShowLinkLevel) {
         u8 sequence = 17;
-        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
+        if (gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             sequence = 21;
         }
         s32 level = 0;
@@ -506,7 +506,7 @@ void cFieldDetails::DrawIcons() {
 void cFieldDetails::DrawStatus() {
     for (s32 i = 0; i < 3; i++) {
         u8 count              = 0;
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
@@ -573,7 +573,7 @@ void cFieldDetails::DrawStatusText() {
     menu->SetMenuMessage(15);
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 34, 74, 0, 0);
     offset = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         offset = -4;
     }
     menu->SetMenuMessage(159);
@@ -689,7 +689,7 @@ static inline void DrawEquipmentStats(cFieldDetails *details, MenuManager *menu,
 void cFieldDetails::DrawEquipment() {
     MenuManager *menu             = MenuManager::GetInstance();
     cItemDatabase *items          = cItemDatabase::GetInstance();
-    cCharacterManager *characters = data_020ddb08;
+    cCharacterManager *characters = gCharacterManager;
     s16 power, secondary;
     s32 rank;
     Inventory *inventory = Inventory::GetInstance();
@@ -820,7 +820,7 @@ void cFieldDetails::DrawCard() {
     id = mCardId;
     mCard.SetMessage(132 + cItemDatabase::GetInstance()->GetItem(ITEM_CARD, id)->GetCardSlotType());
     s32 width = 12;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         width = 6;
     }
     this->DrawMessage(mText, 32, 1, &mCard, false, 142 + mCard.GetCenterOffset(width, 96), 164, 248, 172, 0, 0);
@@ -908,7 +908,7 @@ void cFieldDetails::DrawShopItem() {
 }
 
 static inline const char *SkillInput(s32 input) {
-    return (sSkillInputs + input)[sSkillStride * data_020ddb30->mLanguage];
+    return (sSkillInputs + input)[sSkillStride * gGameData->mLanguage];
 }
 
 static inline bool UnitActive(const cUnit *unit) {
@@ -931,12 +931,12 @@ void cFieldDetails::DrawSkill() {
         case 0:
         default: {
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            tier    = data_020ddb08->GetCharacter(slot)->mAbilities.GetSkillTier(id);
+            tier    = gCharacterManager->GetCharacter(slot)->mAbilities.GetSkillTier(id);
             break;
         }
         case 1: {
             u8 slot     = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit *unit = data_020ddb30->GetUnit(slot);
+            cUnit *unit = gGameData->GetUnit(slot);
             bool active = UnitActive(unit);
             // Fake match: one check drops the second conditional branch before the ability search.
             if (!active) {
@@ -1080,7 +1080,7 @@ void cFieldDetails::DrawSkill() {
         }
     }
     s32 width = 12;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         width = 6;
     }
     s32 x = mSkill.GetCenterOffset(width, 120) + 142;
@@ -1117,7 +1117,7 @@ void cFieldDetails::DrawShortcutSkill() {
 
 void cFieldDetails::DrawFaces() {
     for (s32 i = 0; i < 3; i++) {
-        if (!mFaces[i].mLoaded || !data_020ddb08->GetCharacter(i)) {
+        if (!mFaces[i].mLoaded || !gCharacterManager->GetCharacter(i)) {
             continue;
         }
         MenuManager *menu = MenuManager::GetInstance();
@@ -1244,7 +1244,7 @@ void cFieldDetails::LoadItemIcon() {
             }
             case 1:
                 if (menu->mEquipped) {
-                    unit                 = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
+                    unit                 = gCharacterManager->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
                     EquipSlot slot       = (EquipSlot) menu->mEquipSlot;
                     Inventory *inventory = Inventory::GetInstance();
                     inventory->GetEquippedItem(unit, slot, &type, &equipmentId);
@@ -1253,7 +1253,7 @@ void cFieldDetails::LoadItemIcon() {
                     Inventory *inventory = Inventory::GetInstance();
                     inventory->GetEquipment(mCarried, index, &type, &equipmentId);
                 } else {
-                    cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
+                    cCharacter *character = gCharacterManager->GetCharacter(menu->GetCharacterSlot());
                     bool arrow            = character->UsesBow();
                     s32 job               = character->mJob;
                     u16 item              = menu->mItemId;
@@ -1301,30 +1301,30 @@ void cFieldDetails::LoadItemIcon() {
 
     switch (category) {
         case 1:
-            FS_ChangeDir(data_020ddb30->Get2DPath("/item_icon"));
+            FS_ChangeDir(gGameData->Get2DPath("/item_icon"));
             sprintf(prefix, "iic");
             icon = gEquipmentIcons[(u8) type - ITEM_KNIFE];
             break;
         case 0:
-            FS_ChangeDir(data_020ddb30->Get2DPath("/item_icon"));
+            FS_ChangeDir(gGameData->Get2DPath("/item_icon"));
             sprintf(prefix, "iic");
-            icon = data_020c4ce8[(u8) id];
+            icon = gConsumptionIcons[(u8) id];
             break;
         case 2:
-            FS_ChangeDir(data_020ddb30->Get2DPath("/item_icon"));
+            FS_ChangeDir(gGameData->Get2DPath("/item_icon"));
             sprintf(prefix, "iic");
             icon = gSundriesIcons[(u8) id];
             break;
         case 3:
-            FS_ChangeDir(data_020ddb30->Get2DPath("/item_icon"));
+            FS_ChangeDir(gGameData->Get2DPath("/item_icon"));
             sprintf(prefix, "iic");
             icon = gEventItemIcons[(u8) id];
             break;
         case 6:
         case 7:
-            FS_ChangeDir(data_020ddb30->Get2DPath("/skill_icon"));
+            FS_ChangeDir(gGameData->Get2DPath("/skill_icon"));
             sprintf(prefix, "sic");
-            icon = data_020c515c[(u8) id];
+            icon = gSkillIcons[(u8) id];
             break;
     }
 
@@ -1349,11 +1349,11 @@ void cFieldDetails::LoadDetailIcon() {
     MenuManager *menu = MenuManager::GetInstance();
     ItemType type     = menu->mDetailItemType;
     u8 id             = menu->mDetailItemId;
-    FS_ChangeDir(data_020ddb30->Get2DPath("/item_icon"));
+    FS_ChangeDir(gGameData->Get2DPath("/item_icon"));
     u16 icon;
     switch (type) {
         case ITEM_CONSUMPTION:
-            icon = data_020c4ce8[id];
+            icon = gConsumptionIcons[id];
             break;
         case ITEM_SUNDRIES:
             icon = gSundriesIcons[id];
@@ -1392,7 +1392,7 @@ void cFieldDetails::LoadCard(u8 id) {
     cBuffer buffer(0);
     char path[256] = {};
     {
-        sprintf(path, data_020ddb30->Get2DPath("/card/mca%04x_ncl.bin"), gCardArtIds[id]);
+        sprintf(path, gGameData->Get2DPath("/card/mca%04x_ncl.bin"), gCardArtIds[id]);
         buffer.Load(path);
         cNcl palette(buffer.mData);
         s32 size = palette.GetSize();
@@ -1402,14 +1402,14 @@ void cFieldDetails::LoadCard(u8 id) {
         GXS_EndLoadBGExtPltt();
     }
     {
-        sprintf(path, data_020ddb30->Get2DPath("/card/mca%04x_ncg.bin"), gCardArtIds[id]);
+        sprintf(path, gGameData->Get2DPath("/card/mca%04x_ncg.bin"), gCardArtIds[id]);
         buffer.Load(path);
         cNcg chars(buffer.mData);
         s32 size = chars.GetSize();
         MI_CpuCopyFast(chars.GetTiles(), mCardChars.GetAddress(), size);
     }
     {
-        sprintf(path, data_020ddb30->Get2DPath("/card/mca%04x_nsc.bin"), gCardArtIds[id]);
+        sprintf(path, gGameData->Get2DPath("/card/mca%04x_nsc.bin"), gCardArtIds[id]);
         buffer.Load(path);
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg3, mCardChars, mCardPalette, 3, false);
@@ -1419,7 +1419,7 @@ void cFieldDetails::LoadCard(u8 id) {
 void cFieldDetails::LoadStatusBackground() {
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1531_stse_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1531_stse_bg1_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg2, mBgChars, mBgPalette, 2, false);
     }
@@ -1428,8 +1428,8 @@ void cFieldDetails::LoadStatusBackground() {
 
 void cFieldDetails::LoadItemBackground() {
     cBuffer bg0(0), bg1(0);
-    bg0.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1532_1_bg0_nsc.bin"));
-    bg1.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1532_1_bg1_nsc.bin"));
+    bg0.Load(gGameData->Get2DPath("/up_menu/bg/sis1532_1_bg0_nsc.bin"));
+    bg1.Load(gGameData->Get2DPath("/up_menu/bg/sis1532_1_bg1_nsc.bin"));
     cNsc map0(bg0.mData), map1(bg1.mData);
     s32 i;
     u16 *map   = (u16 *) mBg2.GetAddress();
@@ -1449,7 +1449,7 @@ void cFieldDetails::LoadItemBackground() {
 void cFieldDetails::LoadEquipmentBackground() {
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1532_0_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1532_0_bg1_nsc.bin"));
         s32 i;
         u16 *map   = (u16 *) mBg2.GetAddress();
         u16 tile   = mBgChars.GetTileOffset(2);
@@ -1461,7 +1461,7 @@ void cFieldDetails::LoadEquipmentBackground() {
         CopyBgScreen(screen, mBg2, mBgChars, mBgPalette, 2, false);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1532_0_bg0_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1532_0_bg0_nsc.bin"));
         cNsc screen(buffer.mData);
         CopyBgScreen(screen, mBg3, mBgChars, mBgPalette, 2, false);
     }
@@ -1472,7 +1472,7 @@ void cFieldDetails::LoadEquipmentBackground() {
 void cFieldDetails::LoadCardBackground() {
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1534_cash_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1534_cash_bg1_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg2, mBgChars, mBgPalette, 2, false);
     }
@@ -1483,7 +1483,7 @@ void cFieldDetails::LoadCardBackground() {
 void cFieldDetails::LoadSkillBackground() {
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1521_skli_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1521_skli_bg1_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg2, mBgChars, mBgPalette, 2, false);
     }
@@ -1494,7 +1494,7 @@ void cFieldDetails::LoadSkillBackground() {
 void cFieldDetails::LoadShortcutBackground() {
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1533_sksh_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1533_sksh_bg1_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg2, mBgChars, mBgPalette, 2, false);
     }
@@ -1653,7 +1653,7 @@ void cFieldDetails::LoadCategory(s32 category) {
 void cFieldDetails::LoadFaces() {
     for (s32 i = 0; i < 3; i++) {
         char path[512]        = {};
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             mFaces[i].mLoaded = false;
             continue;
@@ -1663,11 +1663,11 @@ void cFieldDetails::LoadFaces() {
         u8 color                       = appearance.mPalette % 8;
         u8 face                        = appearance.mHead % 23;
         u16 id                         = 0x1600 + gender * 0x80 + face;
-        FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+        FS_ChangeDir(gGameData->Get2DPath("/up_menu/face"));
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         MenuCharacters chars;
         chars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         MenuPalette palette;
         palette.Load(path);
         LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mFaces[i].mChars, &chars);
@@ -1697,7 +1697,7 @@ void cFieldDetails::UpdateSkillIcons(u8 set) {
         return;
     }
     MenuManager *menu = MenuManager::GetInstance();
-    FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/cell"));
+    FS_ChangeDir(gGameData->Get2DPath("/up_menu/cell"));
     MenuCharacters chars;
     menu->GetSubOam()->Clear();
     menu->GetSubOam()->DrawCell(&mItemCells, &mItemAnimations, 4, 28, mItemChars.mTileOffset, mItemPalette.mFirstPalette, 0, 0,
@@ -1775,7 +1775,7 @@ void cFieldDetails::AllocateIcons() {
         menu->GetSubObj()->AllocateTiles(&mIconChars, 190, 0);
         menu->GetSubObjPalette()->AllocatePalettes(&mIconPalette, 4);
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1521_skli.NCLR"));
+        palette.Load(gGameData->Get2DPath("/up_menu/cell/sis1521_skli.NCLR"));
         LoadObjPalette(menu->GetSubObjPalette(), &mIconPalette, &palette);
     }
 }
@@ -1788,7 +1788,7 @@ void cFieldDetails::LoadIcons(s32 index) {
     char path[128];
     MenuCharacters chars;
     MenuPalette palette;
-    FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/cell"));
+    FS_ChangeDir(gGameData->Get2DPath("/up_menu/cell"));
     const char *names[3][2] = {{sActiveIcon, sActiveIcon}, {sPassiveIcon, sActiveIcon}, {sStatusIcon, sStatusIcon}};
     sprintf(path, "%s.NCGR", names[index][0]);
     chars.Load(path);

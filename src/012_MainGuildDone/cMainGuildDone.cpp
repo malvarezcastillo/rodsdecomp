@@ -22,7 +22,7 @@ extern "C" void HaltSystem();
 static GuildCell sCells[] = {{20, 216, 40}, {9, 228, 160}};
 
 inline void cMainGuildDone::ReadSlot() {
-    data_020ddb30->mSaveData = mSave;
+    gGameData->mSaveData = mSave;
     if (MenuManager::GetInstance()->mItemId == 0) {
         SaveManager::GetInstance()->Start(3);
     } else {
@@ -52,7 +52,7 @@ inline void cMainGuildDone::InitFaces() {
 }
 
 cMainGuildDone::cMainGuildDone() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
     mFaceCount(0),
     mBgBuffer(0),
@@ -123,26 +123,26 @@ void cMainGuildDone::Init() {
             break;
         }
         case 38: {
-            data_020ddb08->StorePartyMember(0);
-            data_020ddb08->StorePartyMember(1);
-            data_020ddb08->StorePartyMember(2);
+            gCharacterManager->StorePartyMember(0);
+            gCharacterManager->StorePartyMember(1);
+            gCharacterManager->StorePartyMember(2);
             u8 slot     = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit unit  = *data_020ddb30->GetUnit(slot);
+            cUnit unit  = *gGameData->GetUnit(slot);
             s32 current = unit.mAppearance.mJob % 17;
-            data_020ddb08->JobChange(unit.mAppearance.mUnitId, current + 7);
-            data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[0], 0, true);
-            data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[1], 1, true);
-            data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[2], 2, true);
+            gCharacterManager->JobChange(unit.mAppearance.mUnitId, current + 7);
+            gCharacterManager->AddPartyMember(gGameData->mPartyIds[0], 0, true);
+            gCharacterManager->AddPartyMember(gGameData->mPartyIds[1], 1, true);
+            gCharacterManager->AddPartyMember(gGameData->mPartyIds[2], 2, true);
         }
     // Fall through to the updated unit's stats.
         case 19: {
             ItemType left, right;
             MenuManager *selection = MenuManager::GetInstance();
             u8 slot                = selection->GetCharacterSlot();
-            stats                  = data_020ddb30->GetUnit(slot)->mStats;
+            stats                  = gGameData->GetUnit(slot)->mStats;
             selection              = MenuManager::GetInstance();
             slot                   = selection->GetCharacterSlot();
-            appearance             = data_020ddb30->GetUnit(slot)->mAppearance;
+            appearance             = gGameData->GetUnit(slot)->mAppearance;
             job                    = appearance.mJob;
             job %= 17;
             memset(&mods, 0, sizeof(mods));
@@ -167,9 +167,9 @@ void cMainGuildDone::Init() {
             inv->GetEquippedItem(menu->GetCharacterSlot(), SLOT_RIGHT_HAND, &right, NULL);
             cChrParam::GetInstance()->CalcStats(&stats, &mods, &rates, job, left, right, appearance.mKind == 4, false);
             slot = MenuManager::GetInstance()->GetCharacterSlot();
-            mMessage.Format(data_020ddb30->GetUnit(slot)->mName);
+            mMessage.Format(gGameData->GetUnit(slot)->mName);
             slot                  = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit *unit           = data_020ddb30->GetUnit(slot);
+            cUnit *unit           = gGameData->GetUnit(slot);
             MenuManager *messages = MenuManager::GetInstance();
             messages->SetJobMessage(unit->mAppearance.mJob % 17);
             if (MenuManager::GetInstance()->GetMode() == 19) {
@@ -239,13 +239,13 @@ void cMainGuildDone::Init() {
     switch (MenuManager::GetInstance()->GetMode()) {
         case 19: {
             MenuManager *menu = MenuManager::GetInstance();
-            GameData *data    = data_020ddb30;
+            GameData *data    = gGameData;
             data->RemoveRecruit(menu->GetCharacterSlot());
             break;
         }
         case 25: {
             MenuManager *menu = MenuManager::GetInstance();
-            GameData *data    = data_020ddb30;
+            GameData *data    = gGameData;
             mIndex            = data->AddRecruit(menu->GetCharacterSlot());
             break;
         }
@@ -267,7 +267,7 @@ void cMainGuildDone::Init() {
         case 30:
         case 31: {
             u16 slot = MenuManager::GetInstance()->mItemId;
-            data_020ddb30->SavePartyPositions();
+            gGameData->SavePartyPositions();
             if (slot == 0) {
                 SaveManager::GetInstance()->Start(2);
             } else {
@@ -334,7 +334,7 @@ void cMainGuildDone::AllocateScreens() {
 void cMainGuildDone::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -349,7 +349,7 @@ void cMainGuildDone::LoadGraphics() {
     mAnimations.Load("sis151d_short_ic.NANR");
     mCursor.Init(mCells.mData, mAnimations.mData, NULL);
     mCursor.SetSequence(9, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     char path[64];
     {
@@ -411,9 +411,9 @@ void cMainGuildDone::LoadGraphics() {
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     }
     buffer.Free();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        sprintf(path, data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        sprintf(path, gGameData->GetLocalizedPath("msg_quest_name.msg", 0));
         mMessageBuffer.LoadFile(path);
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
@@ -509,7 +509,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->SetMode(9);
                 }
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 break;
             }
             case 19:
@@ -518,15 +518,15 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->SetMode(14);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 break;
             case 25:
                 MenuManager::GetInstance()->GetSubMenu()->Close();
                 MenuManager::GetInstance()->GetMainMenu()->Close();
-                data_020ddb30->mMode          = 8;
-                data_020ddb30->mNameEntryType = mIndex - 1;
+                gGameData->mMode          = 8;
+                gGameData->mNameEntryType = mIndex - 1;
                 MenuManager::GetInstance()->SetMode(26);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 break;
             case 38:
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 5;
@@ -534,14 +534,14 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->SetMode(33);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 break;
             case 32:
                 if (MenuManager::GetInstance()->mReturnMenuId != 255 && MenuManager::GetInstance()->mReturnMenuId != 39) {
                     s32 next                                  = MenuManager::GetInstance()->mReturnMenuId;
                     MenuManager::GetInstance()->mReturnMenuId = 255;
-                    if (data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
-                        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
+                    if (gGameData->mMultiplayerMode && (next == 59 || next == 47)) {
+                        if (gGameData->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
                             ChangeMainMenu(45);
                             MenuManager::GetInstance()->SetMode(0);
                         } else {
@@ -554,19 +554,19 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->SetMode(0);
                             }
                         }
-                    } else if (!data_020ddb30->mMultiplayerMode && (next == 59 || next == 47)) {
-                        data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
+                    } else if (!gGameData->mMultiplayerMode && (next == 59 || next == 47)) {
+                        gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                         ReturnToFieldMenu();
                     } else {
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = next;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
                         MenuManager::GetInstance()->SetMode(0);
                     }
-                } else if (data_020ddb30->mMode == 2) {
+                } else if (gGameData->mMode == 2) {
                     ReturnToFieldMenu(8, 1);
                     MenuManager::GetInstance()->SetMode(0);
-                    data_020ddbd8->StopBgm(30);
-                } else if (data_020ddb30->mMode == 10) {
+                    gSoundManager->StopBgm(30);
+                } else if (gGameData->mMode == 10) {
                     ReturnToFieldMenu(8);
                     MenuManager::GetInstance()->SetMode(0);
                 } else {
@@ -577,7 +577,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->SetMode(27);
                 }
                 Inventory::GetInstance()->UpdateBonuses(0, NULL);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 break;
             case 39:
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 5;
@@ -585,7 +585,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->SetMode(33);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 break;
         }
     }
@@ -598,7 +598,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->SetMode(32);
                 switch (SaveManager::GetInstance()->mResult) {
                     case SaveManager::SUCCESS:
-                        data_020ddbd8->PlaySound(33);
+                        gSoundManager->PlaySound(33);
                         mPrompt = 376;
                         break;
                     case SaveManager::FAILURE:
@@ -616,7 +616,7 @@ u8 cMainGuildDone::HandleTouch(MenuTouch *touch, u8 result) {
                 if (mResult != mPreviousResult) {
                     mPreviousResult   = mResult;
                     mUpdateBackground = true;
-                    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+                    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
                     char path[64];
                     sprintf(path, "sis152b_sak%d_bg1_nsc.bin", this->GetBackgroundIndex());
                     mBgBuffer.Free();
@@ -759,11 +759,11 @@ void cMainGuildDone::DrawText() {
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
 
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            mMessage.Format(data_020ddb30->GetUnit(slot)->mName);
+            mMessage.Format(gGameData->GetUnit(slot)->mName);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 60, 43, 0, 0);
 
             slot                  = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit *unit           = data_020ddb30->GetUnit(slot);
+            cUnit *unit           = gGameData->GetUnit(slot);
             MenuManager *messages = MenuManager::GetInstance();
             messages->SetJobMessage(unit->mAppearance.mJob % 17);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mJobMessage, false, 60, 59, 0, 0);
@@ -775,7 +775,7 @@ void cMainGuildDone::DrawText() {
             this->DrawString(mText, 32, 1, text, 165, 61, 1, 8);
 
             u8 index      = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit current = *data_020ddb30->GetUnit(index);
+            cUnit current = *gGameData->GetUnit(index);
             if (current.mFlags & 1) {
                 s32 job = current.mAppearance.mJob;
                 job %= 17;
@@ -929,7 +929,7 @@ void cMainGuildDone::ClearText() {
 }
 
 void cMainGuildDone::LoadFaces(bool deferred) {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (u32 i = 0; i < 3; ++i) {
 
@@ -945,7 +945,7 @@ void cMainGuildDone::LoadFaces(bool deferred) {
             case 19:
             case 38: {
                 u8 slot    = MenuManager::GetInstance()->GetCharacterSlot();
-                appearance = data_020ddb30->GetUnit(slot)->mAppearance;
+                appearance = gGameData->GetUnit(slot)->mAppearance;
                 break;
             }
             case 30:
@@ -972,7 +972,7 @@ void cMainGuildDone::LoadFaces(bool deferred) {
         u16 id    = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         mFaces[i].mPalette.Load(path);
         sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);

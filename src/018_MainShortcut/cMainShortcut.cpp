@@ -12,8 +12,8 @@
 
 #include <stdio.h>
 
-extern u16 data_020c515c[];
-extern u16 data_020c4ce8[];
+extern u16 gSkillIcons[];
+extern u16 gConsumptionIcons[];
 
 static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
 
@@ -119,9 +119,9 @@ public:
 };
 
 cMainShortcut::cMainShortcut() :
-    mSkillMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mSkillMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mSkillBuffer(0),
-    mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mItemBuffer(0) {
     mSelf                                       = this;
     mMenuId                                     = 14;
@@ -168,7 +168,7 @@ void cMainShortcut::LoadGraphics() {
     MenuManager *menu = MenuManager::GetInstance();
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     menu->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -188,7 +188,7 @@ void cMainShortcut::LoadGraphics() {
     mAnimations.Load("sis151d_short_ic.NANR");
     mCursor.Init(mCells.mData, mAnimations.mData, NULL);
     mCursor.SetSequence(2, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/effect"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/effect"));
     {
         MenuCharacters file;
         file.Load("sis1503_count.NCGR");
@@ -203,7 +203,7 @@ void cMainShortcut::LoadGraphics() {
     mDigitCells.Load("sis1503_count.NCER");
     mDigitAnimations.Load("sis1503_count.NANR");
     this->LoadIcons();
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -233,9 +233,9 @@ void cMainShortcut::LoadGraphics() {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill_sub.msg", 0));
+        mSkillBuffer.LoadFile(gGameData->GetLocalizedPath("msg_skill_sub.msg", 0));
         mSkillMessage.SetData(mSkillBuffer.mData);
         mSkillMessage.SetMessage(0);
         mUnk_304 = 0;
@@ -243,7 +243,7 @@ void cMainShortcut::LoadGraphics() {
         mSkillMessage.mLineSpacing = 4;
     }
     if (!mItemBuffer.mData) {
-        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
         mUnk_304 = 0;
@@ -353,7 +353,7 @@ void cMainShortcut::DrawText() {
     if (MenuManager::GetInstance()->mButtons[1].mOffset == 0) {
         MenuManager::GetInstance()->SetMenuMessage(152);
         s32 offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 9;
         }
         s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 107 : 106;
@@ -362,7 +362,7 @@ void cMainShortcut::DrawText() {
     if (MenuManager::GetInstance()->mButtons[2].mOffset == 0) {
         MenuManager::GetInstance()->SetMenuMessage(153);
         s32 spacing = 24;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         s32 y = MenuManager::GetInstance()->GetButtonState(2) ? 107 : 106;
@@ -572,7 +572,7 @@ u8 cMainShortcut::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
             MenuManager::GetInstance()->GetMainMenu()->Close();
             MenuManager::GetInstance()->ClearNotice();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     if (this->HitButton(touch, 1)) {
@@ -584,7 +584,7 @@ u8 cMainShortcut::HandleTouch(MenuTouch *touch, u8 result) {
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
             MenuManager::GetInstance()->SetButtonState(1, 1, 0);
             this->OpenSlot();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 2)) {
@@ -596,7 +596,7 @@ u8 cMainShortcut::HandleTouch(MenuTouch *touch, u8 result) {
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 2) {
             MenuManager::GetInstance()->SetButtonState(2, 1, 0);
             this->ClearSlot();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     for (s32 row = 0; row < 3; ++row) {
@@ -612,7 +612,7 @@ u8 cMainShortcut::HandleTouch(MenuTouch *touch, u8 result) {
                     } else {
                         this->SelectSlot(row, slot);
                     }
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -665,11 +665,11 @@ void cMainShortcut::LoadIcons() {
                 continue;
             }
             if (shortcut->mType == 0) {
-                const char *format = data_020ddb30->Get2DPath("/skill_icon/sic%04x.ntrp");
-                sprintf(path, format, data_020c515c[shortcut->mId]);
+                const char *format = gGameData->Get2DPath("/skill_icon/sic%04x.ntrp");
+                sprintf(path, format, gSkillIcons[shortcut->mId]);
             } else {
-                const char *format = data_020ddb30->Get2DPath("/item_icon/iic%04x.ntrp");
-                sprintf(path, format, data_020c4ce8[shortcut->mId]);
+                const char *format = gGameData->Get2DPath("/item_icon/iic%04x.ntrp");
+                sprintf(path, format, gConsumptionIcons[shortcut->mId]);
             }
             mPacks[row][slot].Load(path);
             MenuCharacters chars;

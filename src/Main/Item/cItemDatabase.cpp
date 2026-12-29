@@ -45,7 +45,7 @@ cItemDatabase *cItemDatabase::GetInstance() {
 
 void cItemDatabase::Load() {
     char path[64];
-    sprintf(path, "/script/dbs/item%s.ldb", data_020ddb30->GetLanguageSuffix(data_020ddb30->mLanguage));
+    sprintf(path, "/script/dbs/item%s.ldb", gGameData->GetLanguageSuffix(gGameData->mLanguage));
     cBuffer buffer(0);
     buffer.Load(path, 0);
 

@@ -48,11 +48,11 @@ void SkillExecution::Reset() {
 }
 
 void SkillExecution::Execute() {
-    cAction *caster         = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster         = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     caster->mSkillId        = 255;
     caster->mEventMoveState = 0;
     if (mSkill->mTarget != -1 && mSkill->IsTargetedMagic()) {
-        cAction *target = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+        cAction *target = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
         u32 unit        = target->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             MenuManager::GetInstance()->mSubMenu->mRedraw = true;
@@ -65,7 +65,7 @@ void SkillExecution::Execute() {
         cVecFx32 position = mSkill->mPositions[0];
         s16 slot          = mSkill->mTarget;
         if (slot != -1 && slot != mCaster) {
-            position = data_020ddb08->GetCharacter(slot)->GetPosition();
+            position = gCharacterManager->GetCharacter(slot)->GetPosition();
         }
         caster->SetDirection(FX_Atan2Idx(position.x - origin.x, position.z - origin.z));
     }
@@ -206,7 +206,7 @@ void SkillExecution::Execute() {
         if (caster->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && data->GetSoundId() == 0xffff) {
             cEnemyData::GetInstance()->PlaySound(0, (u8) caster->GetAppearance().mJob);
         } else if (data->GetSoundId()) {
-            SoundManager *sound = data_020ddbd8;
+            SoundManager *sound = gSoundManager;
             u16 id              = data->GetSoundId();
             sound->PlaySound(id, -1);
         }
@@ -239,9 +239,9 @@ void SkillExecution::Heal() {
     cSkillData::Level *level = data->GetLevel(mLevel);
     s32 amount;
     // Keeping the manager for the threat loop preserves the original stack layout.
-    cCharacterManager *characters = data_020ddb08;
-    cCharacter *caster            = data_020ddb08->GetCharacter(mCaster);
-    cCharacter *target            = data_020ddb08->GetCharacter(mSkill->mTarget);
+    cCharacterManager *characters = gCharacterManager;
+    cCharacter *caster            = gCharacterManager->GetCharacter(mCaster);
+    cCharacter *target            = gCharacterManager->GetCharacter(mSkill->mTarget);
     PlayMotion(mCaster);
     amount = (caster->mStats.GetBaseLevel() + caster->mStats.GetInt()) / 8 * ((mLevel + 1) * 8 + 4);
     if (mSkillId == 168) {
@@ -249,7 +249,7 @@ void SkillExecution::Heal() {
     }
     if (mSkillId == 69 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         AttachEffect(data->GetHitEffect(), target->GetId());
-        if (data_020ddb30->mGimmick == 9 && mSkill->mTarget >= 3) {
+        if (gGameData->mGimmick == 9 && mSkill->mTarget >= 3) {
             return;
         }
         u32 unit = target->GetAppearance().mUnitId;
@@ -279,13 +279,13 @@ void SkillExecution::Revive() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
+    cAction *target          = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     if (mSkillId == 81 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         s32 amount;
         AttachEffect(data->GetHitEffect(), target->GetId());
-        if (data_020ddb30->mGimmick == 9 && mSkill->mTarget >= 3) {
+        if (gGameData->mGimmick == 9 && mSkill->mTarget >= 3) {
             return;
         }
         u32 unit = target->GetAppearance().mUnitId;
@@ -294,7 +294,7 @@ void SkillExecution::Revive() {
         } else {
             amount = level->mPower + (caster->mStats.GetBaseLevel() + caster->mStats.GetInt());
         }
-        data_020ddb08->SendEvent(mCaster, mSkill->mTarget, 0, 0, amount, 0, 0, 0, 0, 0, 0);
+        gCharacterManager->SendEvent(mCaster, mSkill->mTarget, 0, 0, amount, 0, 0, 0, 0, 0, 0);
     } else {
         AttachEffect(data->GetTargetEffect(), target->GetId());
         target->Revive(level->mValue * target->mStats.GetMaxHp() / 100, true);
@@ -305,7 +305,7 @@ void SkillExecution::Revive() {
 void SkillExecution::CureConditions() {
     s16 id                 = mSkillId;
     cSkillData *data       = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *target        = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *target        = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     cCondition *conditions = &target->mStats.mConditions;
     PlayMotion(mCaster);
     AttachEffect(data->GetTargetEffect(), target->GetId());
@@ -358,7 +358,7 @@ void SkillExecution::RestoreHp() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *target          = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     AttachEffect(data->GetTargetEffect(), target->GetId());
     s16 amount = level->mValue;
@@ -371,8 +371,8 @@ void SkillExecution::RestoreSp() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
+    cAction *target          = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     u16 effect = data->GetTargetEffect();
     s16 amount;
@@ -392,8 +392,8 @@ void SkillExecution::ApplyCondition() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
+    cAction *target          = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     CharacterStats *stats    = &target->mStats;
     cCondition *conditions   = &stats->mConditions;
     s32 condition            = data->GetCondition();
@@ -438,7 +438,7 @@ void SkillExecution::ApplyCondition() {
     }
     if (mSkillId == 5) {
         for (s32 i = 3; i < 13; ++i) {
-            cAction *enemy = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+            cAction *enemy = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
             if (enemy && enemy->GetThreatTarget() != -1 &&
                 VEC_Distance(&caster->GetPosition(), &enemy->GetPosition()) <= enemy->mAggroRange / 256) {
                 fx32 threat = enemy->mThreat[(u8) mCaster];
@@ -490,15 +490,15 @@ void SkillExecution::EnchantWeapon() {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     u8 slot                  = mSkill->mTarget;
-    cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
+    cAction *target          = static_cast<cAction *>(gCharacterManager->GetCharacter(slot));
     PlayMotion(mCaster);
     u8 type = data->GetElement();
     if (mSkillId == 79 && target->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         AttachEffect(data->GetHitEffect(), slot);
-        if (data_020ddb30->mGimmick == 9 && slot >= 3) {
+        if (gGameData->mGimmick == 9 && slot >= 3) {
             return;
         }
-        data_020ddb08->SendEvent(mCaster, slot, 0, 0, (s16) level->mPower, 0, 0, 0, 0, 0, 0);
+        gCharacterManager->SendEvent(mCaster, slot, 0, 0, (s16) level->mPower, 0, 0, 0, 0, 0, 0);
     } else {
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
@@ -588,7 +588,7 @@ void SkillExecution::CreateWall() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     if (caster->GetAppearance().mJob != 84 && caster->GetAppearance().mJob != 85) {
         PlayMotion(mCaster);
     }
@@ -648,7 +648,7 @@ void SkillExecution::StrikePositions() {
     u8 index;
     fx32 startTime;
     if (mSkillId == 197) {
-        cAction *caster      = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+        cAction *caster      = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
         caster->mUnk_3AC     = 0;
         caster->mMotionCount = 1;
     } else {
@@ -717,7 +717,7 @@ void SkillExecution::StrikeLine() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     PlayMotion(mCaster);
     u8 interval = data->GetAttackInterval();
     EffectParams effect;
@@ -851,7 +851,7 @@ void SkillExecution::ShootMagic() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     u32 job                  = caster->GetAppearance().mJob;
     if (job != 84 && job != 85) {
         PlayMotion(mCaster);
@@ -896,7 +896,7 @@ void SkillExecution::ShootMagic() {
             }
         } else {
             u16 angle         = 0;
-            cCharacter *enemy = data_020ddb08->FindEnemy(80);
+            cCharacter *enemy = gCharacterManager->FindEnemy(80);
             switch (cCharacter::Direction4(enemy->mDirection)) {
                 case 0:
                     angle = 0xe38f;
@@ -993,7 +993,7 @@ void SkillExecution::CastMagnusExorcismus() {
 void SkillExecution::StrikeTarget() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *target  = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     if (mSkillId == 176) {
         AttachEffect(data->GetTargetEffect(), target->GetId());
@@ -1014,7 +1014,7 @@ void SkillExecution::StrikeTarget() {
 void SkillExecution::Attack() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster  = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     caster->mUnk_3AC = 0;
     if (mSkillId == 130) {
         caster->PlayMotion(11, FX32_ONE);
@@ -1027,7 +1027,7 @@ void SkillExecution::Attack() {
         CreateEffect(data->GetInitialEffect(), pos, FX32_ONE, FX32_CONST(0.5));
     }
     if (data->GetTargetEffect()) {
-        pos = data_020ddb08->GetCharacter(mSkill->mTarget)->GetPosition();
+        pos = gCharacterManager->GetCharacter(mSkill->mTarget)->GetPosition();
         CreateEffect(data->GetTargetEffect(), pos, FX32_ONE, FX32_CONST(0.5));
     }
     if (mSkillId == 94 || mSkillId == 96) {
@@ -1067,7 +1067,7 @@ finish:
 void SkillExecution::AttackRepeatedly() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster  = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     caster->mUnk_3AC = 0;
     cVecFx32 pos;
     s16 count = mSkill->mTapCount;
@@ -1096,7 +1096,7 @@ void SkillExecution::AttackArea() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     if (mSkillId == 18 || mSkillId == 19 || mSkillId == 46) {
         caster->mUnk_3AC     = 0;
         caster->mMotionCount = 1;
@@ -1173,7 +1173,7 @@ void SkillExecution::Shoot() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     u16 count                = level->mHitCount;
     if (data->GetTargetType() == 2) {
         count = mSkill->mTapCount;
@@ -1234,7 +1234,7 @@ void SkillExecution::Shoot() {
 void SkillExecution::AttackWithKnockBack() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster  = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     caster->mUnk_3AC = 0;
     cVecFx32 pos;
     pos = caster->GetPosition();
@@ -1253,7 +1253,7 @@ void SkillExecution::ChargeAttack() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     caster->mUnk_3AC         = 0;
     if (mSkillId == 129 || mSkillId == 133) {
         caster->PlayMotion(10, FX32_ONE);
@@ -1297,7 +1297,7 @@ void SkillExecution::ChargeAttack() {
 void SkillExecution::CastBlitzBeat() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *target  = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     const AttackData *params = SkillManager::GetInstance()->GetAttackData(data->GetAttackIndex(), mCaster);
     fx32 time;
@@ -1308,8 +1308,8 @@ void SkillExecution::CastBlitzBeat() {
 void SkillExecution::CastFalconArrow() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *caster  = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
+    cAction *target  = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     const AttackData *params;
     caster->PlayMotion(cCharacter::MOTION_SKILL, FX32_ONE);
     EffectManager *effects = EffectManager::GetInstance();
@@ -1350,7 +1350,7 @@ void SkillExecution::SetDamageTrap() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     s32 side                 = caster->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
@@ -1364,7 +1364,7 @@ void SkillExecution::SetConditionTrap() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
+    cAction *caster          = static_cast<cAction *>(gCharacterManager->GetCharacter(mCaster));
     s32 side                 = caster->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
@@ -1409,7 +1409,7 @@ void SkillExecution::SpringTrap() {
 void SkillExecution::ShowMonsterProperty() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *target  = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     AttachEffect(data->GetTargetEffect(), target->GetId());
     target->mStats.mSettings.mBits.mAnalyzed = 1;
@@ -1423,7 +1423,7 @@ void SkillExecution::StealItem() {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cAction *target          = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
+    cAction *target          = static_cast<cAction *>(gCharacterManager->GetCharacter(mSkill->mTarget));
     PlayMotion(mCaster);
     AttachEffect(data->GetInitialEffect(), mCaster);
     u16 chance = level->mValue;
@@ -1436,7 +1436,7 @@ void SkillExecution::StealItem() {
     if (Multiplayer::IsActive()) {
         chance = 0;
     }
-    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_LOBBY) {
+    if (gGameData->mMapType >= GameData::MAP_TOWER_LOW && gGameData->mMapType <= GameData::MAP_TOWER_LOBBY) {
         chance = 0;
     }
     if ((u16) RandomRangeInclusive(1, 100) <= chance) {
@@ -1452,7 +1452,7 @@ void SkillExecution::StealItem() {
 void SkillExecution::Teleport() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    data_020ddb30->mFlags->Set(GameData::FLAG_WARP_BY_SKILL);
+    gGameData->mFlags->Set(GameData::FLAG_WARP_BY_SKILL);
     MenuManager *menu = MenuManager::GetInstance();
     menu->ClearButtons();
     menu->SetButtonState(0, 1, 0);
@@ -1461,12 +1461,12 @@ void SkillExecution::Teleport() {
     MenuManager::GetInstance()->mSubMenu->mState       = 7;
     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 37;
     MenuManager::GetInstance()->mMainMenu->mState      = 7;
-    FieldController *field                             = data_020ddbbc;
+    FieldController *field                             = gFieldController;
     if (field->mMode != FieldController::MODE_FIELD) {
         field->DeselectCharacter();
     }
-    field->mMode         = FieldController::MODE_MENU;
-    data_020ddb30->mMode = 6;
+    field->mMode     = FieldController::MODE_MENU;
+    gGameData->mMode = 6;
     menu->SetCharacterSlot(0);
     menu->SetMainPage(0);
     menu->SetGuildPage(0xff);
@@ -1616,12 +1616,12 @@ bool SkillExecution::SendFalcon(const cVecFx32 &position, fx32 speed, fx32 *time
     u16 direction;
     fx32 distance;
     if (x < 128) {
-        data_020ddbbc->ScreenToWorld(255, (u16) y, &origin, 0);
+        gFieldController->ScreenToWorld(255, (u16) y, &origin, 0);
         effect.mRotationY = 0x4000;
         direction         = 0xc000;
         distance          = origin.x - dest.x;
     } else {
-        data_020ddbbc->ScreenToWorld(0, (u16) y, &origin, 0);
+        gFieldController->ScreenToWorld(0, (u16) y, &origin, 0);
         effect.mRotationY = 0xc000;
         direction         = 0x4000;
         distance          = dest.x - origin.x;
@@ -1654,7 +1654,7 @@ bool SkillExecution::SendFalcon(const cVecFx32 &position, fx32 speed, fx32 *time
 }
 
 void SkillExecution::PlayMotion(u8 slot) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (character->GetAppearance().mJob == 79) {
         if (mSkillId == 33 || mSkillId == 34 || mSkillId == 32 || mSkillId == 40) {
             character->PlayMotion(16, FX32_ONE);

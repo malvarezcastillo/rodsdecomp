@@ -16,20 +16,20 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-            mPalette.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
+            mPalette.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
             mPaletteAddress = (u16 *) HW_OBJ_PLTT;
             mPaletteAddress += (mObjPalette.mFirstPalette + 1) * 16;
             mCurrentPalette = 8;
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
 
         mPageRight.Init(mCells.mData, mAnimations.mData, NULL);
         mPageRight.SetSequence(19, true);
@@ -39,47 +39,47 @@ namespace MultiMenu {
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
 
         InitTextMap(mBg1, mTextChars, mTextPalette, 1);
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
         }
         if (!mSundriesBuffer.mData) {
-            mSundriesBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+            mSundriesBuffer.LoadFile(gGameData->GetLocalizedPath("msg_sundries.msg", 0));
             mSundries.SetData(mSundriesBuffer.mData);
             mSundries.SetMessage(0);
             mSundries.mLineSpacing = 4;
         }
         if (!mCardBuffer.mData) {
-            mCardBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_card.msg", 0));
+            mCardBuffer.LoadFile(gGameData->GetLocalizedPath("msg_card.msg", 0));
             mCards.SetData(mCardBuffer.mData);
             mCards.SetMessage(0);
             mCards.mLineSpacing = 4;

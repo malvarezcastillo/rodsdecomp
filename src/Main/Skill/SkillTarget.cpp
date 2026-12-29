@@ -202,14 +202,14 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
     SkillManager *manager = SkillManager::GetInstance();
     if (!mStarted) {
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
-            cCharacter *target = data_020ddbbc->PickEnemyFirst(touch.x, touch.y, NULL, true);
+            cCharacter *target = gFieldController->PickEnemyFirst(touch.x, touch.y, NULL, true);
             if (target && target->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                 mSkill->mTarget = target->GetId();
             } else {
                 result = 7;
             }
         } else if (touch.flags & MenuTouch::Released) {
-            cCharacter *target = data_020ddbbc->PickEnemyFirst(touch.x, touch.y, NULL, true);
+            cCharacter *target = gFieldController->PickEnemyFirst(touch.x, touch.y, NULL, true);
             if (target && mSkill->mTarget == target->GetId()) {
                 manager->ShowGauge(level->mInputTime, mSkill->mCaster);
                 mStarted = true;
@@ -225,7 +225,7 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
             if (mSkill->mTapCount >= level->mHitCount) {
                 manager->HideGauge();
                 if (mSkillId == 150) {
-                    data_020ddb08->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
+                    gCharacterManager->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
                 }
                 return 2;
             }
@@ -234,7 +234,7 @@ s32 SkillTarget::CountTaps(u16 elapsed) {
             manager->HideGauge();
             if (mSkill->mTapCount) {
                 if (mSkillId == 150) {
-                    data_020ddb08->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
+                    gCharacterManager->GetCharacter(mSkill->mCaster)->PlayMotion(10, FX32_ONE);
                 }
                 result = 2;
             } else {
@@ -268,7 +268,7 @@ s32 SkillTarget::SelectPoints(u16 elapsed) {
         case 0:
             if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
                 cVecFx32 pos;
-                data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+                gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
                 CreateEffect(pos, mSkill->mPointCount + 185, FX32_CONST(0.5), true);
                 if (!mStarted) {
                     s16 caster            = mSkill->mCaster;
@@ -285,7 +285,7 @@ s32 SkillTarget::SelectPoints(u16 elapsed) {
                 EffectManager *effects = EffectManager::GetInstance();
                 cEffect *effect        = effects->GetEffect(effectId);
                 cVecFx32 pos;
-                data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+                gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
                 effect->MoveTo(pos);
             } else if (touch.flags & MenuTouch::Released) {
                 u8 effectId            = mSkill->mEffectIds[mSkill->mPointCount];
@@ -312,7 +312,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
     GetTouch(&touch);
     if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
         result             = 7;
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (target) {
             if (!target->mBits.mHidden) {
                 if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(target->GetId())) {
@@ -329,7 +329,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
                 if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(slot)) {
                     return 7;
                 }
-                cCharacter *character = data_020ddb08->GetCharacter(slot);
+                cCharacter *character = gCharacterManager->GetCharacter(slot);
                 if (!character) {
                     return 7;
                 }
@@ -341,7 +341,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
             }
         }
     } else if (touch.flags & MenuTouch::Released) {
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && mSkill->mTarget == target->GetId()) {
             result = 1;
         } else if (mSkill->mTarget != -1) {
@@ -359,7 +359,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
     GetTouch(&touch);
     if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
         result             = 7;
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && target->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
             if (!target->mBits.mHidden) {
                 if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(target->GetId())) {
@@ -374,7 +374,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
                 if (data->GetExecutionType() == cSkillData::EXECUTION_REVIVE && !CanRevive(slot)) {
                     return 7;
                 }
-                cCharacter *character = data_020ddb08->GetCharacter(slot);
+                cCharacter *character = gCharacterManager->GetCharacter(slot);
                 if (!character) {
                     return 7;
                 }
@@ -386,7 +386,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
             }
         }
     } else if (touch.flags & MenuTouch::Released) {
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && mSkill->mTarget == target->GetId()) {
             result = 1;
         } else if (mSkill->mTarget != -1) {
@@ -401,14 +401,14 @@ s32 SkillTarget::SelectEnemy(u16 elapsed) {
     MenuTouch touch;
     GetTouch(&touch);
     if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
-        cCharacter *target = data_020ddbbc->PickEnemyFirst(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickEnemyFirst(touch.x, touch.y, NULL, true);
         if (target && target->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
             mSkill->mTarget = target->GetId();
         } else {
             result = 7;
         }
     } else if (touch.flags & MenuTouch::Released) {
-        cCharacter *target = data_020ddbbc->PickEnemyFirst(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickEnemyFirst(touch.x, touch.y, NULL, true);
         if (target && mSkill->mTarget == target->GetId()) {
             result = 1;
             if (mSkillId == 86) {
@@ -431,19 +431,19 @@ s32 SkillTarget::SelectSelf(u16 elapsed) {
     if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
         result = 7;
         if (mSkillId == 93) {
-            cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
+            cCharacter *character = gCharacterManager->GetCharacter(mSkill->mCaster);
             if (character->mStats.mConditions.IsActive(cCondition::STEALTH)) {
                 mSkill->mTarget = character->GetId();
                 return 1;
             }
         }
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && target->mId == mSkill->mCaster) {
             mSkill->mTarget = target->mId;
             result          = 0;
         }
     } else if (touch.flags & MenuTouch::Released) {
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && mSkill->mTarget == target->GetId()) {
             result = 1;
         } else if (mSkill->mTarget != -1) {
@@ -462,7 +462,7 @@ s32 SkillTarget::ChargeSelf(u16 elapsed) {
     GetTouch(&touch);
     if (!mStarted) {
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
-            cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+            cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
             if (!target || target->mId != mSkill->mCaster) {
                 result = 7;
             } else {
@@ -484,7 +484,7 @@ s32 SkillTarget::ChargeSelf(u16 elapsed) {
                         mSkill->RemoveEffect(0);
                         if (mSkillId == 11) {
                             cVecFx32 pos;
-                            pos = data_020ddb08->GetCharacter(mSkill->mTarget)->GetPosition();
+                            pos = gCharacterManager->GetCharacter(mSkill->mTarget)->GetPosition();
                             mSkill->AddPosition(pos);
                             result = 3;
                         } else {
@@ -495,7 +495,7 @@ s32 SkillTarget::ChargeSelf(u16 elapsed) {
             }
             return result;
         }
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (!target || mSkill->mTarget != target->GetId()) {
             result = 7;
         } else {
@@ -529,7 +529,7 @@ s32 SkillTarget::ChargeSelf(u16 elapsed) {
                             result = 0;
                         } else if (mSkillId == 11) {
                             cVecFx32 pos;
-                            pos = data_020ddb08->GetCharacter(mSkill->mTarget)->GetPosition();
+                            pos = gCharacterManager->GetCharacter(mSkill->mTarget)->GetPosition();
                             mSkill->AddPosition(pos);
                             result = 3;
                         } else {
@@ -554,7 +554,7 @@ s32 SkillTarget::ChargePosition(u16 elapsed) {
     GetTouch(&touch);
     if (!mStarted) {
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
-            cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+            cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
             if (!target || target->mId != mSkill->mCaster) {
                 result = 7;
             } else {
@@ -571,8 +571,8 @@ s32 SkillTarget::ChargePosition(u16 elapsed) {
             mTime += elapsed;
             if ((touch.flags & MenuTouch::Released) || mTime >= level->mInputTime) {
                 cVecFx32 pos;
-                data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
-                cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
+                gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
+                cCharacter *character = gCharacterManager->GetCharacter(mSkill->mCaster);
                 cVecFx32 direction(pos - character->GetPosition());
                 direction.Normalize();
                 direction *= FX32_ONE * 5 / 32;
@@ -587,7 +587,7 @@ s32 SkillTarget::ChargePosition(u16 elapsed) {
             mSkill->RemoveEffect(0);
             return 7;
         }
-        cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch.x, touch.y, NULL, true);
         if (!target || mSkill->mTarget != target->GetId()) {
             switch (mSkill->mCharge) {
                 case 1:
@@ -636,7 +636,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
     if (!mStarted) {
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
             cVecFx32 pos;
-            data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+            gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
             CreateEffect(pos, 12, FX32_CONST(0.5), false);
             mStarted = true;
         }
@@ -646,7 +646,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
             EffectManager *effects = EffectManager::GetInstance();
             cEffect *effect        = effects->GetEffect(effectId);
             cVecFx32 pos;
-            data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+            gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
             effect->MoveTo(pos);
         } else if (touch.flags & MenuTouch::Released) {
             s32 result = 7;
@@ -670,7 +670,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                         EffectManager *effects = EffectManager::GetInstance();
                         cEffect *effect        = effects->GetEffect(effectId);
                         cVecFx32 pos           = effect->GetPosition();
-                        cCharacter *target     = data_020ddbbc->PickEnemyFirst(touch.previousX, touch.previousY, NULL, true);
+                        cCharacter *target = gFieldController->PickEnemyFirst(touch.previousX, touch.previousY, NULL, true);
                         if (target && target->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                             pos = target->GetPosition();
                         }
@@ -692,7 +692,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                     if (mSkillId != 129) {
                         mSkill->RemoveEffect(0);
                         cVecFx32 pos;
-                        data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+                        gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
                         CreateEffect(pos, 13, FX32_CONST(0.5), false);
                     }
                     mSkill->mCharge = 1;
@@ -704,7 +704,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                     if (mSkillId != 129) {
                         mSkill->RemoveEffect(0);
                         cVecFx32 pos;
-                        data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+                        gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
                         fx32 scale = FX32_CONST(0.5);
                         if (mType == 13) {
                             scale = FX32_ONE;
@@ -720,7 +720,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                     if (mChargeTime >= sTargetData.mChargeFrames[timing][2]) {
                         mSkill->RemoveEffect(0);
                         cVecFx32 pos;
-                        data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+                        gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
                         CreateEffect(pos, 153, FX32_CONST(0.5), false);
                         mSkill->mCharge = 3;
                     }
@@ -845,7 +845,7 @@ s32 SkillTarget::SelectPosition(u16 elapsed) {
         result           = 7;
         if (data->GetCategory() != cSkillData::CATEGORY_TRAP || !SkillManager::GetInstance()->FindTrap(touch.x, touch.y)) {
             cVecFx32 pos;
-            data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
+            gFieldController->ScreenToWorld(touch.x, touch.y, &pos, 0);
             if (mSkill->SnapToGround(pos)) {
                 mSkill->AddPosition(pos);
                 result = 3;
@@ -892,7 +892,7 @@ s32 SkillTarget::SelectLevel(u16 elapsed) {
         params.mScale = FX32_CONST(0.4);
         params.mDepthOffset += FX32_CONST(3);
         params.mFlags         = 0x1000;
-        cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
+        cCharacter *character = gCharacterManager->GetCharacter(mSkill->mCaster);
         offset.y -= FX_MulInline(character->vfunc_3C(), FX32_CONST(0.25));
         offset.x -= 840;
         u8 i;
@@ -914,7 +914,7 @@ s32 SkillTarget::SelectLevel(u16 elapsed) {
             return 7;
         }
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
-            cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
+            cCharacter *character = gCharacterManager->GetCharacter(mSkill->mCaster);
             cVecFx32 pos;
             pos = character->GetPosition();
             pos.y -= FX_MulInline(character->vfunc_3C(), FX32_CONST(0.25));
@@ -974,7 +974,7 @@ bool SkillTarget::FindEnemy(const Point &start, const Point &end) {
     points[4].x = (points[1].x + points[2].x) / 2;
     points[4].y = (points[1].y + points[2].y) / 2;
     for (u8 i = 0; i < 5; ++i) {
-        target = data_020ddbbc->PickEnemyFirst(points[i].x, points[i].y, NULL, true);
+        target = gFieldController->PickEnemyFirst(points[i].x, points[i].y, NULL, true);
         if (target && target->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
             cVecFx32 pos = target->GetPosition();
             if (mSkill->SnapToGround(pos)) {
@@ -1036,10 +1036,10 @@ bool SkillTarget::GetLinePoints() {
 }
 
 u8 SkillTarget::PickPartyMember() {
-    if (data_020ddb30->mMultiplayerMode) {
+    if (gGameData->mMultiplayerMode) {
         return 0;
     }
-    if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
+    if (gGameData->mFlags->Test(GameData::FLAG_NO_PARTY_PICKING)) {
         return 0;
     }
     MenuTouch touch;
@@ -1055,8 +1055,8 @@ u8 SkillTarget::PickPartyMember() {
 }
 
 void SkillTarget::PositionAlly(u8 slot) {
-    cCharacter *target    = data_020ddb08->GetCharacter(slot);
-    cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
+    cCharacter *target    = gCharacterManager->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(mSkill->mCaster);
     u16 direction         = cCharacter::Direction4(character->mDirection + 0x8000);
     fx32 radius           = FX32_ONE / 32;
     radius += character->vfunc_34();
@@ -1073,7 +1073,7 @@ void SkillTarget::PositionAlly(u8 slot) {
 }
 
 bool SkillTarget::CanRevive(u8 slot) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return false;
     }

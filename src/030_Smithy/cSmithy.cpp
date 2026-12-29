@@ -13,7 +13,7 @@
 #include <nitro/fs.h>
 #include <stdio.h>
 
-extern u16 data_020c4cc0[4][5];
+extern u16 gCardSlotSequences[4][5];
 
 namespace Smithy {
 
@@ -97,13 +97,13 @@ namespace Smithy {
         void Refine();
         void DrawCostLabels(s32 spacing) {
             s32 x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 5;
             }
             MenuManager::GetInstance()->SetMenuMessage(332);
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 3;
             }
             MenuManager::GetInstance()->SetMenuMessage(338);
@@ -111,14 +111,14 @@ namespace Smithy {
         }
         void DrawDialogLabels(s32 spacing) {
             s32 x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 8;
             }
             MenuManager::GetInstance()->SetMenuMessage(134);
             s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 151 : 150;
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             MenuManager::GetInstance()->SetMenuMessage(135);
@@ -141,7 +141,7 @@ namespace Smithy {
     };
 
     cSmithy::cSmithy() :
-        mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mItemBuffer(0) {
         MenuManager *menu = MenuManager::GetInstance();
         mSelf             = this;
@@ -160,7 +160,7 @@ namespace Smithy {
         mButtonTimer      = 0;
         mCharacterSlot    = 0;
         mPartyCount       = 0;
-        for (u8 i = 0; i < 3 && data_020ddb30->mPartyIds[i] != -1; ++i) {
+        for (u8 i = 0; i < 3 && gGameData->mPartyIds[i] != -1; ++i) {
             ++mPartyCount;
         }
         menu->mUnk_EBA        = false;
@@ -219,65 +219,65 @@ namespace Smithy {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-            mPalette.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
+            mPalette.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
             mPaletteAddress = (u16 *) HW_OBJ_PLTT;
             mPaletteAddress += (mObjPalette.mFirstPalette + 1) * 16;
             mCurrentPalette = 8;
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
         mIcon.Init(mCells.mData, mAnimations.mData, NULL);
         mIcon.SetSequence(52, true);
         this->LoadFaces();
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
+            file.Load(gGameData->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mGrayPalette, &file);
         }
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
             cNcg file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mBgChars, 8, 32 * 32);
             MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2, false);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1905_sese_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1905_sese_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
         }
         mBackgroundLoaded = true;
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mItemBuffer.mData) {
-            mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+            mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_equipment_name.msg", 0));
             mItemMessage.SetData(mItemBuffer.mData);
             this->ResetText();
             mItemMessage.mLineSpacing = 4;
@@ -349,7 +349,7 @@ namespace Smithy {
                 MenuManager::GetInstance()->SetSmithyResult(0, 0, 0, 0);
                 MenuManager::GetInstance()->SetButtonState(0, 1, 0);
                 ReturnToFieldMenu();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
         }
         for (s32 i = 0; i < 8; ++i) {
@@ -366,7 +366,7 @@ namespace Smithy {
                         mRow                                   = i;
                         MenuManager::GetInstance()->mEquipSlot = i;
                         MenuManager::GetInstance()->mItemId    = i;
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 }
             }
@@ -381,7 +381,7 @@ namespace Smithy {
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == i + 3) {
                     MenuManager::GetInstance()->ClearButtons();
                     MenuManager::GetInstance()->SetButtonState(i + 3, 1, 0);
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                     mCharacterSlot = i;
                     MenuManager::GetInstance()->SetCharacterSlot(i);
                     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
@@ -443,7 +443,7 @@ namespace Smithy {
                 s32 slots        = cards->GetCardSlotCount(type, id);
                 if (slots != 0) {
                     s32 count         = Inventory::GetInstance()->CountEquippedCards(unit, i);
-                    u16 sequence      = data_020c4cc0[slots - 1][count];
+                    u16 sequence      = gCardSlotSequences[slots - 1][count];
                     u8 palette        = mObjPalette.mFirstPalette;
                     u16 tile          = mObjChars.mTileOffset;
                     MenuManager *menu = MenuManager::GetInstance();
@@ -474,7 +474,7 @@ namespace Smithy {
         }
         DrawMainCell(&mCells, &mAnimations, 16, y, mObjChars, mObjPalette, 0x402, 5, 0);
         for (s32 i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (mFaces[i].mLoaded && character) {
                 s32 priority = mCharacterSlot == i ? 0 : 3;
                 if (mCharacterSlot == i) {
@@ -504,18 +504,18 @@ namespace Smithy {
         cBuffer buffer(0);
         if (mDialog) {
             if (mConfirmStep == 2) {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis150b_shih_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis150b_shih_bg1_nsc.bin"));
                 cNsc file(buffer.mData);
                 CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
             } else {
                 MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBgChars);
                 {
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
                     cNcg file(buffer.mData);
                     CopyMainBgChars(mBgChars, file, 8);
                 }
                 {
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
                     cNsc file(buffer.mData);
                     CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
                 }
@@ -523,12 +523,12 @@ namespace Smithy {
         } else {
             MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBgChars);
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
                 cNcg file(buffer.mData);
                 CopyMainBgChars(mBgChars, file, 8);
             }
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1905_sese_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1905_sese_bg1_nsc.bin"));
                 cNsc file(buffer.mData);
                 CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
             }
@@ -538,8 +538,8 @@ namespace Smithy {
         if (mSelf != NULL) {
             this->FreeGraphics();
             for (s32 i = 0; i < 3; ++i) {
-                if (data_020ddb08->GetCharacter(i + 29)) {
-                    data_020ddb08->DeleteCharacter(i + 29);
+                if (gCharacterManager->GetCharacter(i + 29)) {
+                    gCharacterManager->DeleteCharacter(i + 29);
                 }
             }
             mSelf = NULL;
@@ -577,14 +577,14 @@ namespace Smithy {
         s32 id         = 0;
         EquipSlot slot = (EquipSlot) MenuManager::GetInstance()->mEquipSlot;
         if (!Inventory::GetInstance()->GetEquippedItem(unit, slot, &type, &id)) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             return;
         }
         if (!Inventory::GetInstance()->GetRefineCost(unit, slot)) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             return;
         }
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         s32 level    = Inventory::GetInstance()->GetEquippedRefine(unit, slot);
         mConfirmStep = 1;
         u32 price    = Inventory::GetInstance()->GetRefineCost(unit, slot);
@@ -605,7 +605,7 @@ namespace Smithy {
     u8 cSmithy::HandleDialog(MenuTouch *touch, u8 result) {
         if (mConfirmStep == 0) {
             if (touch->flags & 4) {
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 this->CloseDialog();
             }
             return result;
@@ -634,7 +634,7 @@ namespace Smithy {
                 MenuManager::GetInstance()->SetButtonState(2, 1, 0);
                 MenuManager::GetInstance()->mNoticeTime = 1;
                 this->CloseDialog();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
         }
         return result;
@@ -651,21 +651,21 @@ namespace Smithy {
         menu                  = MenuManager::GetInstance();
         slot                  = menu->mEquipSlot;
         s32 member            = menu->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(member);
+        cCharacter *character = gCharacterManager->GetCharacter(member);
         unit                  = UnitId(character);
         if (mConfirmStep == 1) {
             mConfirmStep      = 2;
             mBackgroundLoaded = false;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return;
         }
-        data_020ddbd8->PlaySound(32);
+        gSoundManager->PlaySound(32);
         inventory->SubtractMoney(inventory->GetRefineCost(unit, slot));
         ItemType type = ITEM_CONSUMPTION;
         s32 id        = 0;
         s32 level     = inventory->GetEquippedRefine(unit, slot);
         inventory->GetEquippedItem(unit, (EquipSlot) slot, &type, &id);
-        u8 town = menu->GetTownIndex(data_020ddb30->mMapType);
+        u8 town = menu->GetTownIndex(gGameData->mMapType);
         if (inventory->Refine(town, unit, slot)) {
             menu->SetSmithyResult(1, type, id, level + 1);
         } else {
@@ -684,8 +684,8 @@ namespace Smithy {
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-        data_020ddb30->mMode = 7;
+        gFieldController->SetMode(FieldController::MODE_FIELD);
+        gGameData->mMode = 7;
     }
 
     void cSmithy::DrawDialogText() {
@@ -702,7 +702,7 @@ namespace Smithy {
         mItemMessage.SetMessage(inventory->GetEquipmentNameId(type, id));
         this->DrawMessage(mText, 32, 1, &mItemMessage, false, 29, 42, 0, 0);
         s32 spacing = 24;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         if (mConfirmStep == 0) {
@@ -775,7 +775,7 @@ namespace Smithy {
         ItemType type                         = ITEM_CONSUMPTION;
         s32 id                                = 0;
         u8 member                             = menu->GetCharacterSlot();
-        cCharacter *character                 = data_020ddb08->GetCharacter(member);
+        cCharacter *character                 = gCharacterManager->GetCharacter(member);
         const CharacterAppearance &appearance = character->GetAppearance();
         s32 unit                              = appearance.mUnitId;
         EquipSlot slot                        = (EquipSlot) menu->mEquipSlot;
@@ -788,7 +788,7 @@ namespace Smithy {
             Inventory *equipped = Inventory::GetInstance();
             s32 count           = equipped->CountEquippedCards(unit, index);
             menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 216, 40, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2,
-                                         (*(data_020c4cc0 + slots - 1))[count], 0);
+                                         (*(gCardSlotSequences + slots - 1))[count], 0);
         }
     }
 
@@ -832,7 +832,7 @@ namespace Smithy {
         cCharacter *character;
         s32 slot  = MenuManager::GetInstance()->mEquipSlot;
         u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-        character = data_020ddb08->GetCharacter(member);
+        character = gCharacterManager->GetCharacter(member);
         u32 unit  = UnitId(character);
         Inventory::GetInstance()->BreakEquipment(unit, (EquipSlot) slot);
         if (slot != SLOT_RIGHT_HAND && slot != SLOT_LEFT_HAND) {
@@ -856,7 +856,7 @@ namespace Smithy {
     void cSmithy::LoadFaces() {
         for (s32 i = 0; i < 3; ++i) {
             char path[512]        = {0};
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (!character) {
                 mFaces[i].mLoaded = false;
                 continue;
@@ -866,11 +866,11 @@ namespace Smithy {
             u8 face                        = appearance.mHead % 23;
             u8 palette                     = appearance.mPalette % 8;
             u16 file                       = face + (0x1600 + gender * 128);
-            FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+            FS_ChangeDir(gGameData->Get2DPath("/up_menu/face"));
             sprintf(path, "sis%4x_%d_%c.NCGR", file, face + 1, gender == 0 ? 'm' : 'f');
             MenuCharacters chars;
             chars.Load(path);
-            sprintf(path, "%s", data_020c4d54[palette]);
+            sprintf(path, "%s", gFacePalettes[palette]);
             MenuPalette colors;
             colors.Load(path);
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mFaces[i].mChars, &chars);

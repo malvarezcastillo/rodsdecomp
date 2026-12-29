@@ -70,7 +70,7 @@ public:
 
 cMainGuildKafraSelect::cMainGuildKafraSelect() :
     mExtPalettes(true),
-    mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
     mKafra(0),
     mPressed(0),
@@ -139,7 +139,7 @@ void cMainGuildKafraSelect::AllocateScreens() {
 void cMainGuildKafraSelect::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -156,7 +156,7 @@ void cMainGuildKafraSelect::LoadGraphics() {
     }
     mCells.Load("sis1505_icon.NCER");
     mAnimations.Load("sis1505_icon.NANR");
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     char path[64] = {0};
     {
@@ -184,9 +184,9 @@ void cMainGuildKafraSelect::LoadGraphics() {
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mKafraChars, 1, 192);
     this->LoadKafra();
     buffer.Free();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_kafra.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_kafra.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_250 = 0;
@@ -273,13 +273,13 @@ u8 cMainGuildKafraSelect::HandleTouch(MenuTouch *touch, u8 result) {
                     if (mKafra == button) {
                         mConfirm = 1;
                         this->FadeOut();
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     } else {
                         mSlideState                          = 2;
                         mKafra                               = button;
                         s32 kafra                            = mKafra;
                         cGuildManager::GetInstance()->mKafra = kafra;
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 }
                 break;
@@ -289,7 +289,7 @@ u8 cMainGuildKafraSelect::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released && mPressed == 6) {
                     mConfirm = 1;
                     this->FadeOut();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 7:
@@ -297,7 +297,7 @@ u8 cMainGuildKafraSelect::HandleTouch(MenuTouch *touch, u8 result) {
                     mPressed = 7;
                 } else if (touch->flags == MenuTouch::Released && mPressed == 7) {
                     this->Finish();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 8:
@@ -306,7 +306,7 @@ u8 cMainGuildKafraSelect::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == MenuTouch::Released && mPressed == 8) {
                     mConfirm = 0;
                     this->FadeOut();
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
                 break;
         }
@@ -406,7 +406,7 @@ void cMainGuildKafraSelect::DrawText() {
             this->DrawMessage(mText, 32, 0, &mMessage, false, 30, 51 + i * 16, 0, 0);
         }
         s32 spacing = 24;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         MenuManager::GetInstance()->SetMenuMessage(136);
@@ -423,7 +423,7 @@ void cMainGuildKafraSelect::DrawText() {
             s32 spacing = 24;
             // Both languages use the same inset. Keeping the two assignments preserves the variable.
             s32 x = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 x       = 8;
             }
@@ -434,7 +434,7 @@ void cMainGuildKafraSelect::DrawText() {
         }
         {
             s32 x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             MenuManager::GetInstance()->SetMenuMessage(135);
@@ -509,7 +509,7 @@ void cMainGuildKafraSelect::FadeOut() {
 
 void cMainGuildKafraSelect::LoadSelectionScreen() {
     cBuffer buffer(0);
-    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis180b_kafr_bg1_nsc.bin"));
+    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis180b_kafr_bg1_nsc.bin"));
     cNsc file(buffer.mData);
     CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2, false);
     buffer.Free();
@@ -517,7 +517,7 @@ void cMainGuildKafraSelect::LoadSelectionScreen() {
 
 void cMainGuildKafraSelect::LoadConfirmScreen() {
     cBuffer buffer(0);
-    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis150b_shih_bg1_nsc.bin"));
+    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis150b_shih_bg1_nsc.bin"));
     cNsc file(buffer.mData);
     CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2, false);
     buffer.Free();
@@ -539,7 +539,7 @@ void cMainGuildKafraSelect::LoadKafra() {
     {
         s32 kafra            = cGuildManager::GetInstance()->GetKafra();
         cGuildManager *guild = cGuildManager::GetInstance();
-        sprintf(path, data_020ddb30->Get2DPath("/kafra/sis188%d_kaf_0%d_ncl.bin"), guild->GetKafra(), kafra + 1);
+        sprintf(path, gGameData->Get2DPath("/kafra/sis188%d_kaf_0%d_ncl.bin"), guild->GetKafra(), kafra + 1);
         buffer.Load(path);
         cNcl file(buffer.mData);
         s32 size = file.GetSize();
@@ -551,7 +551,7 @@ void cMainGuildKafraSelect::LoadKafra() {
     {
         s32 kafra            = cGuildManager::GetInstance()->GetKafra();
         cGuildManager *guild = cGuildManager::GetInstance();
-        sprintf(path, data_020ddb30->Get2DPath("/kafra/sis188%d_kaf_0%d_ncg.bin"), guild->GetKafra(), kafra + 1);
+        sprintf(path, gGameData->Get2DPath("/kafra/sis188%d_kaf_0%d_ncg.bin"), guild->GetKafra(), kafra + 1);
         buffer.Load(path);
         cNcg file(buffer.mData);
         s32 size = file.GetSize();
@@ -560,7 +560,7 @@ void cMainGuildKafraSelect::LoadKafra() {
     {
         s32 kafra            = cGuildManager::GetInstance()->GetKafra();
         cGuildManager *guild = cGuildManager::GetInstance();
-        sprintf(path, data_020ddb30->Get2DPath("/kafra/sis188%d_kaf_0%d_nsc.bin"), guild->GetKafra(), kafra + 1);
+        sprintf(path, gGameData->Get2DPath("/kafra/sis188%d_kaf_0%d_nsc.bin"), guild->GetKafra(), kafra + 1);
         buffer.Load(path);
         u16 *map = (u16 *) mBg0.GetAddress();
         u16 tile = mKafraChars.GetTileOffset(0) | (mKafraPalette.mFirstPalette << 12);
@@ -579,8 +579,8 @@ void cMainGuildKafraSelect::Finish() {
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-    data_020ddb30->mMode = 7;
+    gFieldController->SetMode(FieldController::MODE_FIELD);
+    gGameData->mMode = 7;
     MenuManager::GetInstance()->SetMode(0);
 }
 

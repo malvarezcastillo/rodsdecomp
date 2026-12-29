@@ -69,7 +69,7 @@ namespace MultiMenu {
     };
 
     cMultiMsgEdit::cMultiMsgEdit() :
-        mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 50;
         mNextMenuId = 50;
@@ -113,20 +113,20 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-            mPalette.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
+            mPalette.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
             mPaletteAddress = (u16 *) HW_OBJ_PLTT;
             mPaletteAddress += (mObjPalette.mFirstPalette + 1) * 16;
             mUnk_6364 = 8;
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
 
         mNext.Init(mCells.mData, mAnimations.mData, NULL);
         mNext.SetSequence(19, true);
@@ -137,38 +137,38 @@ namespace MultiMenu {
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1988_mesh_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1988_mesh_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -208,7 +208,7 @@ namespace MultiMenu {
         }
         if (mView == 0 && this->CheckButton(touch, 0, &result)) {
             ReturnToFieldMenu();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
             return result;
         }
         if (mView == 0 && this->CheckButton(touch, 1, &result)) {
@@ -216,38 +216,38 @@ namespace MultiMenu {
             MenuManager *menu  = MenuManager::GetInstance();
             menu->mEditMessage = message;
             ChangeMainMenu(36);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mView == 0 && this->CheckButton(touch, 3, &result)) {
             mCurrentPage = (mCurrentPage + mNumPages - 1) % mNumPages;
             mSelection   = mCurrentPage * 4;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mView == 0 && this->CheckButton(touch, 2, &result)) {
             mCurrentPage = (mCurrentPage + 1) % mNumPages;
             mSelection   = mCurrentPage * 4;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         u8 row;
         if (mView == 0 && this->CheckRow(touch, &result, &row)) {
             mSelection = mCurrentPage * 4 + row;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (gPadPressed & PAD_BUTTON_A) {
             this->AssignMessage(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         } else if (gPadPressed & PAD_BUTTON_B) {
             this->AssignMessage(1);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         } else if (gPadPressed & PAD_BUTTON_X) {
             this->AssignMessage(2);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         } else if (gPadPressed & PAD_BUTTON_Y) {
             this->AssignMessage(3);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         return result;
     }
@@ -287,7 +287,7 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 197, 27, 0, 0);
         s32 spacing = 24;
         s32 offset  = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             offset  = 8;
         }
@@ -297,14 +297,14 @@ namespace MultiMenu {
                           spacing);
 
         spacing = 12;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         for (u8 i = mCurrentPage * 4; i < (mCurrentPage + 1) * 4; ++i) {
             if (i >= 12) {
                 break;
             }
-            mMessage.Format(data_020ddb30->mQuickMessages[i]);
+            mMessage.Format(gGameData->mQuickMessages[i]);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 62, 51 + (i % 4) * 24, 0, spacing);
         }
 
@@ -332,7 +332,7 @@ namespace MultiMenu {
         for (u8 i = 0; i < 4; ++i) {
             u8 palette;
             u16 tile;
-            u8 id = data_020ddb30->mMessageButtons[i];
+            u8 id = gGameData->mMessageButtons[i];
             if (id >= 4 * mCurrentPage && id < 4 * (mCurrentPage + 1)) {
                 palette = mObjPalette.mFirstPalette;
                 tile    = mObjChars.mTileOffset;
@@ -426,10 +426,10 @@ namespace MultiMenu {
 
     void cMultiMsgEdit::AssignMessage(u8 button) {
         for (u8 i = 0; i < 4; ++i) {
-            if (mSelection == data_020ddb30->mMessageButtons[i] && i != button) {
-                data_020ddb30->mMessageButtons[i] = data_020ddb30->mMessageButtons[button];
+            if (mSelection == gGameData->mMessageButtons[i] && i != button) {
+                gGameData->mMessageButtons[i] = gGameData->mMessageButtons[button];
             }
         }
-        data_020ddb30->mMessageButtons[button] = mSelection;
+        gGameData->mMessageButtons[button] = mSelection;
     }
 } // namespace MultiMenu

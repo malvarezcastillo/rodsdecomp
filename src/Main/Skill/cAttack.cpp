@@ -179,7 +179,7 @@ bool cAttack::Update(fx32 elapsed) {
         mPosition.Add(mOrigin);
     }
     if (mFollowedCharacter != 255) {
-        cCharacter *target = data_020ddb08->GetCharacter(mFollowedCharacter);
+        cCharacter *target = gCharacterManager->GetCharacter(mFollowedCharacter);
         if (!target || target->mStats.GetHp() == 0) {
             mRemove = 1;
         } else {

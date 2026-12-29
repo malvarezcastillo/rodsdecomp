@@ -72,7 +72,7 @@ namespace FieldText {
     };
 
     cFieldText::cFieldText() :
-        mMessage(80 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(80 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 7;
         mNextMenuId = 7;
@@ -129,53 +129,53 @@ namespace FieldText {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1970_multi.NCGR"));
+            file.Load(gGameData->Get2DPath("/up_menu/cell/sis1970_multi.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1970_multi.NCLR"));
+            file.Load(gGameData->Get2DPath("/up_menu/cell/sis1970_multi.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &file);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1970_multi.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1970_multi.NANR"));
+        mCells.Load(gGameData->Get2DPath("/up_menu/cell/sis1970_multi.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/up_menu/cell/sis1970_multi.NANR"));
 
         mIcon.Init(mCells.mData, mAnimations.mData, NULL);
         mIcon.SetSequence(8, true);
         cBuffer buffer(0);
         if (MenuManager::GetInstance()->mFieldTextId == 38) {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncl.bin"));
             cNcl file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
             MI_CpuCopyFast(file.GetColors(), mBgPalette.GetAddress(), size);
         } else {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
             MI_CpuCopyFast(file.GetColors(), mBgPalette.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1960_text_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1960_text_bg_ncg.bin"));
             cNcg file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
             MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1960_text_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1960_text_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -265,14 +265,14 @@ namespace FieldText {
                 this->ShowText(9, 84);
                 break;
             case 7: {
-                u8 floor = data_020ddb30->mFloor;
+                u8 floor = gGameData->mFloor;
                 if (floor == 15 || floor == 30) {
-                    mMessage.Format(sFloorMessages[sFloorStride * data_020ddb30->mLanguage], floor);
+                    mMessage.Format(sFloorMessages[sFloorStride * gGameData->mLanguage], floor);
                     this->DrawMessage(mText, 32, 12, &mMessage, false, 84, 76, 0, 0);
-                    mMessage.Format((sFloorMessages + 1)[sFloorStride * data_020ddb30->mLanguage], floor + 1);
+                    mMessage.Format((sFloorMessages + 1)[sFloorStride * gGameData->mLanguage], floor + 1);
                     this->DrawMessage(mText, 32, 1, &mMessage, false, 42, 92, 0, 0);
                 } else {
-                    mMessage.Format(sFloorMessages[sFloorStride * data_020ddb30->mLanguage], floor);
+                    mMessage.Format(sFloorMessages[sFloorStride * gGameData->mLanguage], floor);
                     this->DrawMessage(mText, 32, 12, &mMessage, false, 84, 92, 0, 0);
                 }
             } break;
@@ -283,7 +283,7 @@ namespace FieldText {
                 this->ShowText(22, 92, 72);
                 break;
             case 10:
-                if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_NONE) {
+                if (gGameData->mMultiplayerMode == Multiplayer::MODE_NONE) {
                     mMessage.SetMessage(18);
                 } else {
                     mMessage.SetMessage(17);
@@ -391,7 +391,7 @@ namespace FieldText {
     void cFieldText::DrawButtons() {
         if (MenuManager::GetInstance()->mShowLinkLevel) {
             u8 sequence = 0;
-            if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
+            if (gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI) {
                 sequence = 4;
             }
             s32 level = 0;

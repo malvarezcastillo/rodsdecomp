@@ -100,11 +100,11 @@ void cCell3D::LoadPalette(u32 kind, u32 id, u32 part, u32 head) {
             sprintf(path, "/chr/emotion/emo_%02x.NCLR", id);
             break;
     }
-    mPaletteFile = data_020ddb30->mCellFiles.Load(path, CellFileCache::Palette, 0);
+    mPaletteFile = gGameData->mCellFiles.Load(path, CellFileCache::Palette, 0);
     if (mPaletteFile == -1) {
         return;
     }
-    PaletteFile *file          = static_cast<PaletteFile *>(data_020ddb30->mCellFiles.mEntries[mPaletteFile].mFile);
+    PaletteFile *file          = static_cast<PaletteFile *>(gGameData->mCellFiles.mEntries[mPaletteFile].mFile);
     NNSG2dPaletteData *palette = file->mData;
     NNSG2dPaletteCompressInfo *compressed;
     u32 size;
@@ -136,7 +136,7 @@ void cCell3D::FreePalette() {
         mPlttKey = 0;
         NNS_G2dInitImagePaletteProxy(&mPaletteProxy);
     }
-    data_020ddb30->mCellFiles.Release(mPaletteFile);
+    gGameData->mCellFiles.Release(mPaletteFile);
 }
 
 cCell3D::cCell3D() :
@@ -243,11 +243,11 @@ void cCell3D::LoadFiles(u32 kind, u32 id, u32 part, int bank, u32 variant, u32 s
     int heap = CellHeap(part);
     char path[128];
     this->GetPath(path, kind, id, part, bank, variant, slot, "NCER");
-    mCells[bank] = data_020ddb30->mCellFiles.Load(path, CellFileCache::Cells, heap);
+    mCells[bank] = gGameData->mCellFiles.Load(path, CellFileCache::Cells, heap);
     this->GetPath(path, kind, id, part, bank, variant, slot, "NANR");
-    mAnimations[bank] = data_020ddb30->mCellFiles.Load(path, CellFileCache::Animations, heap);
+    mAnimations[bank] = gGameData->mCellFiles.Load(path, CellFileCache::Animations, heap);
     this->GetPath(path, kind, id, part, bank, variant, slot, "NCBR");
-    mCharacters[bank] = data_020ddb30->mCellFiles.Load(path, CellFileCache::Characters, heap);
+    mCharacters[bank] = gGameData->mCellFiles.Load(path, CellFileCache::Characters, heap);
     if (!NNS_G2dCellDataBankHasVramTransferData(this->GetCellBank(bank))) {
         NNSG2dCharacterData *data     = this->GetCharData(bank);
         mTexKey                       = NNS_GfdAllocTexVram(this->GetCharData(bank)->szByte, FALSE, 0);
@@ -279,8 +279,8 @@ void cCell3D::LoadPack(u32 id, u32 part, u32 variant, u32 slot) {
             sprintf(path, "/chrex/acce/%02x/a%02x_%02x.cepk", id, id, variant + slot * 17);
             break;
     }
-    mPack = data_020ddb30->mCellPacks.Load(path, heap);
-    mPackAnim.SetPack(data_020ddb30->mCellPacks.mEntries[mPack].mPack);
+    mPack = gGameData->mCellPacks.Load(path, heap);
+    mPackAnim.SetPack(gGameData->mCellPacks.mEntries[mPack].mPack);
     if (mPackAnim.SetSequence(0, 0)) {
         this->InitPackEntry();
     }
@@ -330,13 +330,13 @@ void cCell3D::GetPath(char *path, u32 kind, u32 id, u32 part, int bank, u32 vari
 }
 
 void cCell3D::FreeFiles() {
-    data_020ddb30->mCellFiles.Release(mCells[0]);
-    data_020ddb30->mCellFiles.Release(mCells[1]);
-    data_020ddb30->mCellFiles.Release(mAnimations[0]);
-    data_020ddb30->mCellFiles.Release(mAnimations[1]);
-    data_020ddb30->mCellFiles.Release(mCharacters[0]);
-    data_020ddb30->mCellFiles.Release(mCharacters[1]);
-    data_020ddb30->mCellPacks.Release(mPack);
+    gGameData->mCellFiles.Release(mCells[0]);
+    gGameData->mCellFiles.Release(mCells[1]);
+    gGameData->mCellFiles.Release(mAnimations[0]);
+    gGameData->mCellFiles.Release(mAnimations[1]);
+    gGameData->mCellFiles.Release(mCharacters[0]);
+    gGameData->mCellFiles.Release(mCharacters[1]);
+    gGameData->mCellPacks.Release(mPack);
     this->FreePalette();
     for (int i = 0; i < 2; ++i) {
         mCells[i]      = -1;
@@ -610,7 +610,7 @@ void cCell3D::UploadTexture() {
             }
         }
     }
-    PaletteFile *file          = static_cast<PaletteFile *>(data_020ddb30->mCellFiles.mEntries[mPaletteFile].mFile);
+    PaletteFile *file          = static_cast<PaletteFile *>(gGameData->mCellFiles.mEntries[mPaletteFile].mFile);
     NNSG2dPaletteData *palette = file->mData;
     if (palette) {
         GX_LoadTexPltt(palette->pRawData, NNS_GfdGetPlttKeyAddr(mPlttKey), NNS_GfdGetPlttKeySize(mPlttKey));
@@ -690,7 +690,7 @@ NNSG2dCellDataBank *cCell3D::GetCellBank(int bank) const {
     if (index == -1) {
         return NULL;
     }
-    return static_cast<CellFile *>(data_020ddb30->mCellFiles.mEntries[index].mFile)->mData;
+    return static_cast<CellFile *>(gGameData->mCellFiles.mEntries[index].mFile)->mData;
 }
 
 NNSG2dAnimBankData *cCell3D::GetAnimBank(int bank) const {
@@ -698,7 +698,7 @@ NNSG2dAnimBankData *cCell3D::GetAnimBank(int bank) const {
     if (index == -1) {
         return NULL;
     }
-    return static_cast<AnimationFile *>(data_020ddb30->mCellFiles.mEntries[index].mFile)->mData;
+    return static_cast<AnimationFile *>(gGameData->mCellFiles.mEntries[index].mFile)->mData;
 }
 
 NNSG2dCharacterData *cCell3D::GetCharData(int bank) const {
@@ -706,7 +706,7 @@ NNSG2dCharacterData *cCell3D::GetCharData(int bank) const {
     if (index == -1) {
         return NULL;
     }
-    return static_cast<CharacterFile *>(data_020ddb30->mCellFiles.mEntries[index].mFile)->mData;
+    return static_cast<CharacterFile *>(gGameData->mCellFiles.mEntries[index].mFile)->mData;
 }
 
 void cCell3D::InitPackEntry() {

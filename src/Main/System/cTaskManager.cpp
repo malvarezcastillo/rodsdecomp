@@ -142,7 +142,7 @@ void cTaskManager::EndFrame() {
     } else {
         OS_WaitVBlankIntr();
     }
-    data_020ddbd8->Update();
+    gSoundManager->Update();
 }
 
 void cTaskManager::OnVBlank() {
@@ -221,12 +221,12 @@ void cTaskManager::Run() {
             this->GetThread()->Sleep();
         }
         --mResetLocks;
-        data_020ddb30->mChangingTask = false;
+        gGameData->mChangingTask = false;
         OS_SetThreadPriority(&this->GetThread()->mThread, 1);
         mCurrentTask = mNextTask;
         OS_SleepThreadDirect(&this->GetThread()->mThread, NULL);
-        mCurrentTask                 = NULL;
-        data_020ddb30->mChangingTask = true;
+        mCurrentTask             = NULL;
+        gGameData->mChangingTask = true;
         ++mResetLocks;
         OS_SetThreadPriority(&this->GetThread()->mThread, 17);
         for (;;) {
@@ -248,10 +248,10 @@ void cTaskManager::Run() {
 }
 
 extern "C" void HaltSystem() {
-    data_020ddbd8->StopBgm(0);
-    data_020ddbd8->StopSound(0, -1);
+    gSoundManager->StopBgm(0);
+    gSoundManager->StopSound(0, -1);
     for (int i = 0; i < 20; i++) {
-        data_020ddbd8->Update();
+        gSoundManager->Update();
         OS_Sleep(16);
     }
     for (;;) {

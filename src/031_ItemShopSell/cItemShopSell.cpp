@@ -14,7 +14,7 @@
 #include "Network/Network.hpp"
 #include <stdio.h>
 
-extern u16 data_020c4cc0[4][5];
+extern u16 gCardSlotSequences[4][5];
 
 namespace ItemShopSell {
 
@@ -144,7 +144,7 @@ namespace ItemShopSell {
     };
 
     cItemShopSell::cItemShopSell(s32 mode) :
-        mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mItemBuffer(0) {
         mSelf = this;
         switch (mode) {
@@ -179,7 +179,7 @@ namespace ItemShopSell {
         mPartyCount                            = 0;
         mSwitchSubMenu                         = false;
         mCharacterSlot                         = 0;
-        for (u8 i = 0; i < 3 && data_020ddb30->mPartyIds[i] != -1; ++i) {
+        for (u8 i = 0; i < 3 && gGameData->mPartyIds[i] != -1; ++i) {
             ++mPartyCount;
         }
         MenuManager *menu      = MenuManager::GetInstance();
@@ -274,21 +274,21 @@ namespace ItemShopSell {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(mCarried ? data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR")
-                               : data_020ddb30->Get2DPath("/down_menu/cell/sis1505_giic.NCLR"));
+            file.Load(mCarried ? gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR")
+                               : gGameData->Get2DPath("/down_menu/cell/sis1505_giic.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-            mPalette.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
+            mPalette.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
             mPaletteAddress = (u16 *) HW_OBJ_PLTT;
             mPaletteAddress += (mObjPalette.mFirstPalette + 1) * 16;
             mCurrentPalette = 8;
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
         mNext.Init(mCells.mData, mAnimations.mData, NULL);
         mNext.SetSequence(19, true);
         mPrevious.Init(mCells.mData, mAnimations.mData, NULL);
@@ -301,46 +301,46 @@ namespace ItemShopSell {
         mIcon.SetSequence(52, true);
         cBuffer buffer(0);
         {
-            buffer.Load(mCarried ? data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin")
-                                 : data_020ddb30->Get2DPath("/down_menu/bg/sis1801_gime_bg_ncl.bin"));
+            buffer.Load(mCarried ? gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin")
+                                 : gGameData->Get2DPath("/down_menu/bg/sis1801_gime_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
             cNcg file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mBgChars, 8, 32 * 32);
             MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2, false);
         }
         {
             if (mMode == 0 || mMode == 2 || mMode == 3) {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1902_sail_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1902_sail_bg1_nsc.bin"));
             } else {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1904_sail_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1904_sail_bg1_nsc.bin"));
             }
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
         }
         mBackgroundLoaded = true;
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mItemBuffer.mData) {
-            mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+            mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_sundries.msg", 0));
             mItemMessage.SetData(mItemBuffer.mData);
             mItemMessage.SetMessage(0);
             mItemMessage.mLineSpacing = 4;
@@ -452,7 +452,7 @@ namespace ItemShopSell {
                     this->GetDetails()->LoadBackground(0);
                     this->CheckCards();
                     this->UpdateDetails();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -471,7 +471,7 @@ namespace ItemShopSell {
                     this->GetDetails()->LoadBackground(1);
                     this->CheckCards();
                     this->UpdateDetails();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -491,7 +491,7 @@ namespace ItemShopSell {
                     this->CheckCards();
                     this->UpdateDetails();
                 }
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         if (this->HitButton(touch, 0)) {
@@ -516,12 +516,12 @@ namespace ItemShopSell {
                     menu->mTransition                                      = 7;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
-                    data_020ddb30->mMode                                   = 7;
-                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
+                    gGameData->mMode                                       = 7;
+                    gFieldController->SetMode(FieldController::MODE_FIELD);
                 }
                 MenuManager::GetInstance()->GetSubMenu()->mState  = 7;
                 MenuManager::GetInstance()->GetMainMenu()->mState = 7;
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
         }
         if (this->HitButton(touch, 1)) {
@@ -549,7 +549,7 @@ namespace ItemShopSell {
                     mListPage = (mListPage + 1) % mPageCount;
                     this->ResetPage();
                     this->UpdateSelection();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
             if (this->HitButton(touch, 4)) {
@@ -564,7 +564,7 @@ namespace ItemShopSell {
                     mListPage = (mListPage + mPageCount - 1) % mPageCount;
                     this->ResetPage();
                     this->UpdateSelection();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -581,7 +581,7 @@ namespace ItemShopSell {
                     } else {
                         mRow = i;
                         this->UpdateSelection();
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 }
             }
@@ -602,7 +602,7 @@ namespace ItemShopSell {
                     MenuManager::GetInstance()->GetSubMenu()->Close();
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -647,7 +647,7 @@ namespace ItemShopSell {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 116, 28, 0, 0);
         s32 spacing = 24;
         s32 x       = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 8;
         }
@@ -749,7 +749,7 @@ namespace ItemShopSell {
                 if (slots) {
                     inventory    = Inventory::GetInstance();
                     s32 count    = inventory->CountEquipmentCards(this->Carried(), index);
-                    u16 sequence = data_020c4cc0[slots - 1][count];
+                    u16 sequence = gCardSlotSequences[slots - 1][count];
                     DrawMainCell(&mCells, &mAnimations, 191, 48 + i % 6 * 16, mObjChars, mObjPalette, 1, sequence, 0);
                 }
             } else if (MenuManager::GetInstance()->mDetailCategory == 2) {
@@ -854,21 +854,21 @@ namespace ItemShopSell {
         cBuffer buffer(0);
         if (mDialog) {
             if (mConfirmed) {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
                 cNsc file(buffer.mData);
                 CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
             } else {
                 MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBgChars);
                 {
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
                     cNcg file(buffer.mData);
                     CopyMainBgChars(mBgChars, file, 8);
                 }
                 {
                     if (MenuManager::GetInstance()->mDetailCategory == 1) {
-                        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
+                        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
                     } else {
-                        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1900_shop_bg1_nsc.bin"));
+                        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1900_shop_bg1_nsc.bin"));
                     }
                     cNsc file(buffer.mData);
                     CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
@@ -877,15 +877,15 @@ namespace ItemShopSell {
         } else {
             MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBgChars);
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
                 cNcg file(buffer.mData);
                 CopyMainBgChars(mBgChars, file, 8);
             }
             {
                 if (mMode == 0 || mMode == 2 || mMode == 3) {
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1902_sail_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1902_sail_bg1_nsc.bin"));
                 } else {
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1904_sail_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1904_sail_bg1_nsc.bin"));
                 }
                 cNsc file(buffer.mData);
                 CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
@@ -1008,7 +1008,7 @@ namespace ItemShopSell {
         ItemType type;
         s32 id;
         MenuManager *menu     = MenuManager::GetInstance();
-        cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
+        cCharacter *character = gCharacterManager->GetCharacter(menu->GetCharacterSlot());
         index                 = menu->mItemId;
         for (i = 0; i < 8; ++i) {
             s32 unit      = character->GetAppearance().mUnitId;
@@ -1069,13 +1069,13 @@ namespace ItemShopSell {
     void cItemShopSell::OpenDialog() {
         u16 index = mListPage * 6 + mRow;
         if (index >= mCount) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             s32 timer                               = mCount > 0 ? 1 : 0;
             MenuManager::GetInstance()->mNoticeTime = timer;
             return;
         }
         if (this->GetPrice(index) == 0) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             if (MenuManager::GetInstance()->mDetailCategory == 0) {
                 MenuManager::GetInstance()->mNotice = 50;
             } else if (MenuManager::GetInstance()->mDetailCategory == 1) {
@@ -1086,7 +1086,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mConfirmed   = false;
         mQuantity    = 1;
         mRepeatTimer = 0;
@@ -1119,7 +1119,7 @@ namespace ItemShopSell {
                 MenuManager::GetInstance()->SetButtonState(9, 1, 0);
                 mBackgroundLoaded = false;
                 mConfirmed        = true;
-                data_020ddbd8->PlaySound(32);
+                gSoundManager->PlaySound(32);
             }
         }
         if (this->HitButton(touch, 10)) {
@@ -1132,7 +1132,7 @@ namespace ItemShopSell {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(10, 1, 0);
                 this->CloseDialog();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
         }
         if (MenuManager::GetInstance()->mDetailCategory == 1) {
@@ -1157,13 +1157,13 @@ namespace ItemShopSell {
                     mRepeatTimer = 6;
                     mRepeated    = true;
                     mQuantity    = mQuantity < limit ? mQuantity + 1 : 1;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 } else if (touch->flags & 4) {
                     MenuManager::GetInstance()->ClearButtons();
                     MenuManager::GetInstance()->SetButtonState(11, 1, 0);
                     if (!mRepeated) {
                         mQuantity = mQuantity < limit ? mQuantity + 1 : 1;
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
@@ -1181,14 +1181,14 @@ namespace ItemShopSell {
                     mRepeatTimer = 6;
                     mRepeated    = true;
                     mQuantity    = mQuantity > 1 ? mQuantity - 1 : limit;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 if (touch->flags & 4) {
                     MenuManager::GetInstance()->ClearButtons();
                     MenuManager::GetInstance()->SetButtonState(12, 1, 0);
                     if (!mRepeated) {
                         mQuantity = mQuantity > 1 ? mQuantity - 1 : limit;
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
@@ -1272,14 +1272,14 @@ namespace ItemShopSell {
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
         s32 spacing = 24;
         s32 x       = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 5;
         }
         MenuManager::GetInstance()->SetMenuMessage(332);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
         x = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 3;
         }
@@ -1340,14 +1340,14 @@ namespace ItemShopSell {
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
         s32 spacing = 24;
         s32 x       = 8;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 5;
         }
         MenuManager::GetInstance()->SetMenuMessage(332);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
         x = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 3;
         }
@@ -1357,7 +1357,7 @@ namespace ItemShopSell {
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 29, 42, 0, 0);
         if (!mConfirmed) {
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 x       = 8;
             }
@@ -1365,7 +1365,7 @@ namespace ItemShopSell {
             s32 y = MenuManager::GetInstance()->GetButtonState(9) ? 151 : 150;
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             MenuManager::GetInstance()->SetMenuMessage(135);
@@ -1510,7 +1510,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mNoticeTime = 0;
         }
         mItemBuffer.Free();
-        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
     }
@@ -1528,7 +1528,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mNoticeTime = 0;
         }
         mItemBuffer.Free();
-        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+        mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_equipment_name.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
     }
@@ -1546,7 +1546,7 @@ namespace ItemShopSell {
             MenuManager::GetInstance()->mNoticeTime = 0;
         }
         mItemBuffer.Free();
-        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_sundries.msg", 0));
+        mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_sundries.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
     }
@@ -1603,7 +1603,7 @@ namespace ItemShopSell {
             s32 id;
             this->GetItem(index, &type, &id, NULL);
             price                 = Inventory::GetInstance()->GetSellPrice(type, id);
-            cCharacter *character = data_020ddb08->GetCharacter(0);
+            cCharacter *character = gCharacterManager->GetCharacter(0);
             if (character) {
                 s32 level = character->mAbilities.GetSkillLevel(110);
                 if (level != 0xFF) {

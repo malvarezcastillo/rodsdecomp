@@ -11,4 +11,4 @@ struct MenuFace {
     /* 64 */
 };
 
-extern const char *data_020c4d54[];
+extern const char *gFacePalettes[];

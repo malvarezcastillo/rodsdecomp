@@ -158,7 +158,7 @@ int Lua_BreakUnitEquipment(lua_State *state);
 }
 
 static inline s32 Language() {
-    return data_020ddb30->mLanguage;
+    return gGameData->mLanguage;
 }
 
 static inline cMainEffect *MainEffect() {
@@ -346,7 +346,7 @@ void CAdvScript::Update() {
     if (!IsRunning()) {
         return;
     }
-    GameData *game = data_020ddb30;
+    GameData *game = gGameData;
     s32 frames     = cTaskManager::GetInstance()->mHalfFrameRate ? 2 : 1;
     if (mCallback[0]) {
         mLua.Call(1, mCallback, NULL);
@@ -365,7 +365,7 @@ void CAdvScript::Update() {
         position.x = mCameraPath[0].x + FX_MulInline(mCameraPath[1].x - mCameraPath[0].x, t);
         position.y = mCameraPath[0].y + FX_MulInline(mCameraPath[1].y - mCameraPath[0].y, t);
         position.z = mCameraPath[0].z + FX_MulInline(mCameraPath[1].z - mCameraPath[0].z, t);
-        data_020ddb30->mCamera.mPosition.Set(position);
+        gGameData->mCamera.mPosition.Set(position);
     }
     if (mShakeTime > 0) {
         cVecFx32 shake;
@@ -396,7 +396,7 @@ void CAdvScript::Update() {
             shake.x     = FX_MulInline(shake.x, FX32_CONST(0.25));
             shake.z     = FX_MulInline(shake.z, FX32_CONST(0.1));
         }
-        data_020ddb30->mCamera.mShake.Set(shake);
+        gGameData->mCamera.mShake.Set(shake);
     }
     bool resume = false;
     switch (mState) {
@@ -430,7 +430,7 @@ void CAdvScript::Update() {
             }
             break;
         case WAIT_CAMERA_DISTANCE:
-            if (!data_020ddb30->mCamera.mChangingDistance) {
+            if (!gGameData->mCamera.mChangingDistance) {
                 resume = true;
             }
             break;
@@ -445,7 +445,7 @@ void CAdvScript::Update() {
             }
             break;
         case WAIT_UNIT_MOVE:
-            if (data_020ddb08->GetCharacter(mWaitId)->mEventMoveState != 1) {
+            if (gCharacterManager->GetCharacter(mWaitId)->mEventMoveState != 1) {
                 resume = true;
             }
             break;
@@ -474,7 +474,7 @@ void CAdvScript::Update() {
             break;
         }
         case WAIT_UNIT_MOTION:
-            if (!data_020ddb08->GetCharacter(mWaitId)->vfunc_98()) {
+            if (!gCharacterManager->GetCharacter(mWaitId)->vfunc_98()) {
                 resume = true;
             }
             break;
@@ -514,7 +514,7 @@ void CAdvScript::Update() {
             }
             break;
         case WAIT_UNIT_ALPHA: {
-            cCharacter *character = data_020ddb08->GetCharacter(mWaitId);
+            cCharacter *character = gCharacterManager->GetCharacter(mWaitId);
             if (character->mAlphaTime == character->mAlphaDuration) {
                 resume = true;
             }
@@ -535,17 +535,17 @@ void CAdvScript::Update() {
 void CAdvScript::Start(const char *file) {
     cTaskManager::GetInstance()->mHalfFrameRate = false;
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             character->Stand();
         }
-        s32 map = data_020ddb30->mMapType;
+        s32 map = gGameData->mMapType;
         if ((map < 67 || map > 69) && map != 74) {
-            data_020ddb30->SaveConditions(i);
+            gGameData->SaveConditions(i);
         }
     }
     for (s32 i = 0; i < 13; i++) {
-        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(i));
+        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(i));
         if (character) {
             character->ClearDamageNumbers();
         }
@@ -566,7 +566,7 @@ void CAdvScript::WaitDecide() {
 void CAdvScript::MoveCamera(fx32 duration, fx32 x, fx32 y, fx32 z) {
     mMoveDuration = duration;
     mMoveTime     = mMoveDuration;
-    mCameraPath[0].Set(data_020ddb30->mCamera.mPosition);
+    mCameraPath[0].Set(gGameData->mCamera.mPosition);
     mCameraPath[1].Set(x, y, z);
 }
 
@@ -718,7 +718,7 @@ int Lua_ClearTalkInfoL(lua_State *state) {
     names[1] = lua.GetString(2);
     names[2] = lua.GetString(3);
     if (count == 3) {
-        s32 language         = data_020ddb30->mLanguage;
+        s32 language         = gGameData->mLanguage;
         CAdvManager *manager = CAdvManager::GetInstance();
         manager->mMessage->RegisterTalkInfo(names[language], -1, FX32_CONST(100), 0);
     }
@@ -734,7 +734,7 @@ int Lua_SetUnitNameID(lua_State *state) {
 
 int Lua_SetLoadUnitExtraFlag(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mLoadUnitExtra = lua.GetBool(1);
+    gGameData->mLoadUnitExtra = lua.GetBool(1);
     return 0;
 }
 
@@ -775,8 +775,8 @@ int Lua_WaitTime(lua_State *state) {
 
 int Lua_GoToWorldMap(lua_State *state) {
     LuaScript lua(state);
-    data_020ddbbc->ChangeMap(GameData::MAP_WORLD, 0, 0, 0);
-    data_020ddb30->mMapPoint                    = lua.GetInt(1);
+    gFieldController->ChangeMap(GameData::MAP_WORLD, 0, 0, 0);
+    gGameData->mMapPoint                        = lua.GetInt(1);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MAP_CHANGE;
     return lua.Yield();
 }
@@ -786,7 +786,7 @@ int Lua_ChangeMap(lua_State *state) {
     s32 position = lua.GetInt(3);
     s32 number   = lua.GetInt(2);
     s32 type     = lua.GetInt(1);
-    data_020ddbbc->ChangeMap(type, number, position, 0);
+    gFieldController->ChangeMap(type, number, position, 0);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MAP_CHANGE;
     return lua.Yield();
 }
@@ -796,9 +796,9 @@ int Lua_ChangeMapDefaultPos(lua_State *state) {
     s32 position = lua.GetInt(3);
     s32 number   = lua.GetInt(2);
     s32 type     = lua.GetInt(1);
-    data_020ddbbc->ChangeMap(type, number, position, 0);
+    gFieldController->ChangeMap(type, number, position, 0);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MAP_CHANGE;
-    data_020ddbbc->mDefaultPosition             = true;
+    gFieldController->mDefaultPosition          = true;
     return lua.Yield();
 }
 
@@ -848,7 +848,7 @@ int Lua_DispExtraCharacter(lua_State *state) {
     LuaScript lua(state);
     bool show = lua.GetBool(1);
     for (s32 i = 3; i < 32; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             if (show) {
                 character->ClearFlag(cCharacter::FLAG_HIDDEN);
@@ -867,10 +867,10 @@ int Lua_DispExtraCharacter(lua_State *state) {
 int Lua_DeleteAllEnemy(lua_State *state) {
     LuaScript lua(state);
     for (s32 i = 3; i < 13; ++i) {
-        data_020ddb08->DeleteCharacter(i);
+        gCharacterManager->DeleteCharacter(i);
     }
     CMapScript::GetInstance()->mSpawned = 0;
-    data_020ddb30->mFlags->Set(GameData::FLAG_NO_SPAWNS);
+    gGameData->mFlags->Set(GameData::FLAG_NO_SPAWNS);
     return 0;
 }
 
@@ -893,8 +893,8 @@ static inline void ChangeDungeonMap(GameData *game, FieldController *field) {
 
 int Lua_EnterMultiDungeon(lua_State *state) {
     LuaScript lua(state);
-    GameData *game         = data_020ddb30;
-    FieldController *field = data_020ddbbc;
+    GameData *game         = gGameData;
+    FieldController *field = gFieldController;
     BOOL multi             = false;
     if (Multiplayer::GetInstance()) {
         multi = true;
@@ -911,17 +911,17 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             game->mCamera.mMode = 0;
             game->ResetMultiDungeon();
             cVecFx32 origin(0, 0, 0);
-            data_020ddb08->GetCharacter(0)->MoveTo(origin);
+            gCharacterManager->GetCharacter(0)->MoveTo(origin);
             field->ChangeMap(GameData::MAP_TOWER_LOBBY, 0, -1, 0);
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
-            if (data_020ddb30->GetDungeonSyncPhase()) {
-                data_020ddb30->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
+            if (gGameData->GetDungeonSyncPhase()) {
+                gGameData->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
             }
             game->mFlags->Clear(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
         } else {
             cMap::CreateMultiDungeon();
-            data_020ddb08->CreateLocalParty();
+            gCharacterManager->CreateLocalParty();
             ChangeDungeonMap(game, field);
         }
     } else {
@@ -929,7 +929,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
         field->ResetOffset();
         game->mCamera.mUnit = LocalId();
         game->mCamera.mMode = 0;
-        data_020ddb08->CreateNetworkParty(1);
+        gCharacterManager->CreateNetworkParty(1);
         ChangeDungeonMap(game, field);
     }
     return lua.Yield();
@@ -937,7 +937,7 @@ int Lua_EnterMultiDungeon(lua_State *state) {
 
 int Lua_GetMultiDungeonEnd(lua_State *state) {
     LuaScript lua(state);
-    s8 floor = data_020ddb30->mFloor;
+    s8 floor = gGameData->mFloor;
     if (floor == 127) {
         lua.PushInt(1);
         return 1;
@@ -952,7 +952,7 @@ int Lua_GetMultiDungeonEnd(lua_State *state) {
 
 int Lua_MultiStart(lua_State *state) {
     LuaScript lua(state);
-    GameData *game = data_020ddb30;
+    GameData *game = gGameData;
     MenuManager::GetInstance();
     switch (lua.GetInt(1)) {
         case 0:
@@ -1005,16 +1005,16 @@ int Lua_MultiStart(lua_State *state) {
             MenuManager::GetInstance()->ChangeMenus(50, 7);
             break;
         case 4:
-            data_020ddb08->SaveUnit(0);
-            data_020ddb08->CreateNetworkUnit(0);
-            data_020ddb08->CopyLeaderAbilities(0);
+            gCharacterManager->SaveUnit(0);
+            gCharacterManager->CreateNetworkUnit(0);
+            gCharacterManager->CopyLeaderAbilities(0);
             game->CopyPartyIds();
-            data_020ddb08->CreateLocalParty();
+            gCharacterManager->CreateLocalParty();
             game->mFloor = 0;
             MenuManager::GetInstance()->ChangeMenus(46, 7);
             break;
         case 5: {
-            cCharacterManager *manager = data_020ddb08;
+            cCharacterManager *manager = gCharacterManager;
             Multiplayer::GetInstance();
             for (s32 i = 0; i < 3; i++) {
                 cCharacter *character = manager->GetCharacter(i);
@@ -1043,9 +1043,9 @@ int Lua_MultiLotin(lua_State *state) {
 
 int Lua_ExitChatMultiDungeon(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mFloor = 0;
-    s32 id                = LocalId();
-    data_020ddb08->RestoreParty(id);
+    gGameData->mFloor = 0;
+    s32 id            = LocalId();
+    gCharacterManager->RestoreParty(id);
     MenuManager::GetInstance()->RefreshFieldMenus();
     Multiplayer::GetInstance()->DisconnectWifi();
     MenuManager::GetInstance()->mFieldTextId = 18;
@@ -1056,14 +1056,14 @@ int Lua_ExitChatMultiDungeon(lua_State *state) {
 
 int Lua_EventCameraMode(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mCamera.mMode = 1;
+    gGameData->mCamera.mMode = 1;
     return 0;
 }
 
 int Lua_CharCameraMode(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mCamera.mUnit = lua.GetInt(1);
-    data_020ddb30->mCamera.mMode = 0;
+    gGameData->mCamera.mUnit = lua.GetInt(1);
+    gGameData->mCamera.mMode = 0;
     return 0;
 }
 
@@ -1073,13 +1073,13 @@ int Lua_SetCameraPos(lua_State *state) {
     pos.x = lua.GetFixed(1);
     pos.y = lua.GetFixed(2);
     pos.z = lua.GetFixed(3);
-    data_020ddb30->mCamera.mPosition.Set(pos);
+    gGameData->mCamera.mPosition.Set(pos);
     return 0;
 }
 
 int Lua_GetCameraPos(lua_State *state) {
     LuaScript lua(state);
-    VecFx32 pos = data_020ddb30->mCamera.mPosition;
+    VecFx32 pos = gGameData->mCamera.mPosition;
     lua.PushFloat(FX_FX32_TO_F32(pos.x));
     lua.PushFloat(FX_FX32_TO_F32(pos.y));
     lua.PushFloat(FX_FX32_TO_F32(pos.z));
@@ -1091,18 +1091,18 @@ int Lua_ChangeCameraDist(lua_State *state) {
     s32 count = lua.GetCount();
     if (count == 1) {
         u16 distance = lua.GetInt(1);
-        data_020ddb30->ChangeCameraDistance(distance, 0);
+        gGameData->ChangeCameraDistance(distance, 0);
     } else if (count == 2) {
         s32 arg      = lua.GetInt(2);
         u16 distance = lua.GetInt(1);
-        data_020ddb30->ChangeCameraDistance(distance, arg);
+        gGameData->ChangeCameraDistance(distance, arg);
     }
     return 0;
 }
 
 int Lua_GetCameraDist(lua_State *state) {
     LuaScript lua(state);
-    lua.PushInt(data_020ddb30->mCamera.mDistance);
+    lua.PushInt(gGameData->mCamera.mDistance);
     return 1;
 }
 
@@ -1121,7 +1121,7 @@ int Lua_MoveCamera(lua_State *state) {
     fx32 z        = lua.GetFixed(4);
     bool relative = count == 4 ? false : lua.GetBool(5);
     if (relative) {
-        VecFx32 pos = data_020ddb30->mCamera.mPosition;
+        VecFx32 pos = gGameData->mCamera.mPosition;
         x += pos.x;
         y += pos.y;
         z += pos.z;
@@ -1155,10 +1155,10 @@ int Lua_LoadUnit(lua_State *state) {
     u8 id     = lua.GetInt(2);
     s32 slot;
     if (count == 2) {
-        slot = data_020ddb08->LoadUnit(type, id, 2, NULL);
+        slot = gCharacterManager->LoadUnit(type, id, 2, NULL);
     } else if (count == 3) {
         s32 arg = lua.GetInt(3);
-        slot    = data_020ddb08->LoadUnit(type, id, arg, NULL);
+        slot    = gCharacterManager->LoadUnit(type, id, arg, NULL);
     } else if (count == 4) {
         CharacterAppearance appearance;
         appearance.mUnitId     = static_cast<CharacterAppearance::UnitId>(lua.GetInt(1));
@@ -1170,7 +1170,7 @@ int Lua_LoadUnit(lua_State *state) {
         appearance.mShield     = 0xFFFF;
         appearance.mSize       = 1;
         appearance.mWeaponType = 0;
-        slot                   = data_020ddb08->LoadUnit(type, id, 2, &appearance);
+        slot                   = gCharacterManager->LoadUnit(type, id, 2, &appearance);
     } else {
         CharacterAppearance appearance;
         appearance.mJob        = lua.GetInt(2);
@@ -1182,7 +1182,7 @@ int Lua_LoadUnit(lua_State *state) {
         appearance.mShield     = 0xFFFF;
         appearance.mSize       = 1;
         appearance.mWeaponType = 0;
-        slot                   = data_020ddb08->LoadUnit(type, id, arg, &appearance);
+        slot                   = gCharacterManager->LoadUnit(type, id, arg, &appearance);
     }
     lua.PushInt(slot);
     return 1;
@@ -1191,7 +1191,7 @@ int Lua_LoadUnit(lua_State *state) {
 int Lua_UnloadUnit(lua_State *state) {
     LuaScript lua(state);
     u8 slot = lua.GetInt(1);
-    data_020ddb08->DeleteCharacter(slot);
+    gCharacterManager->DeleteCharacter(slot);
     return 0;
 }
 
@@ -1201,7 +1201,7 @@ int Lua_SearchUnitID(lua_State *state) {
     if (count == 1) {
         s32 type                   = lua.GetInt(1);
         s32 slot                   = -1;
-        cCharacterManager *manager = data_020ddb08;
+        cCharacterManager *manager = gCharacterManager;
         for (s32 i = 0; i < 32; ++i) {
             cCharacter *character = manager->GetCharacter(i);
             if (character) {
@@ -1220,7 +1220,7 @@ int Lua_SearchUnitID(lua_State *state) {
     s32 limit = count > 2 ? lua.GetInt(3) : 1;
     s32 found = 0;
     for (s32 i = 0; i < 32; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             CharacterAppearance appearance = character->GetAppearance();
             if (appearance.mUnitId == type && appearance.mJob == job) {
@@ -1239,11 +1239,11 @@ int Lua_SearchUnitID(lua_State *state) {
 
 int Lua_SetUnitDisp(lua_State *state) {
     LuaScript lua(state);
-    s32 slot                                         = lua.GetInt(1);
-    bool enabled                                     = lua.GetBool(2);
-    data_020ddb08->GetCharacter(slot)->mBits.mHidden = !enabled;
-    if (enabled == true || !(data_020ddb08->GetCharacter(slot)->mStats.mSettings.mEnemyFlags & 0x20)) {
-        data_020ddb08->GetCharacter(slot)->mBits.mShadowHidden = !enabled;
+    s32 slot                                             = lua.GetInt(1);
+    bool enabled                                         = lua.GetBool(2);
+    gCharacterManager->GetCharacter(slot)->mBits.mHidden = !enabled;
+    if (enabled == true || !(gCharacterManager->GetCharacter(slot)->mStats.mSettings.mEnemyFlags & 0x20)) {
+        gCharacterManager->GetCharacter(slot)->mBits.mShadowHidden = !enabled;
     }
     return 0;
 }
@@ -1252,19 +1252,19 @@ int Lua_SetUnitShadowDisp(lua_State *state) {
     LuaScript lua(state);
     s32 slot              = lua.GetInt(1);
     bool enabled          = lua.GetBool(2);
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (enabled == true || !(character->mStats.mSettings.mEnemyFlags & 0x20)) {
-        data_020ddb08->GetCharacter(slot)->mBits.mShadowHidden = !enabled;
+        gCharacterManager->GetCharacter(slot)->mBits.mShadowHidden = !enabled;
     }
     return 0;
 }
 
 int Lua_SetUnitFloor(lua_State *state) {
     LuaScript lua(state);
-    s32 slot                                            = lua.GetInt(1);
-    bool enabled                                        = lua.GetBool(2);
-    data_020ddb08->GetCharacter(slot)->mBits.mNoFloor   = !enabled;
-    data_020ddb08->GetCharacter(slot)->mBits.mNoGravity = !enabled;
+    s32 slot                                                = lua.GetInt(1);
+    bool enabled                                            = lua.GetBool(2);
+    gCharacterManager->GetCharacter(slot)->mBits.mNoFloor   = !enabled;
+    gCharacterManager->GetCharacter(slot)->mBits.mNoGravity = !enabled;
     return 0;
 }
 
@@ -1278,13 +1278,13 @@ int Lua_SetUnitPos(lua_State *state) {
     pos.x = lua.GetFixed(2);
     pos.y = lua.GetFixed(3);
     pos.z = lua.GetFixed(4);
-    data_020ddb08->GetCharacter(slot)->MoveTo(pos);
+    gCharacterManager->GetCharacter(slot)->MoveTo(pos);
     return 0;
 }
 
 int Lua_GetUnitPos(lua_State *state) {
     LuaScript lua(state);
-    VecFx32 pos = data_020ddb08->GetCharacter(lua.GetInt(1))->GetPosition();
+    VecFx32 pos = gCharacterManager->GetCharacter(lua.GetInt(1))->GetPosition();
     lua.PushFloat(FX_FX32_TO_F32(pos.x));
     lua.PushFloat(FX_FX32_TO_F32(pos.y));
     lua.PushFloat(FX_FX32_TO_F32(pos.z));
@@ -1301,7 +1301,7 @@ int Lua_SetUnitOffset(lua_State *state) {
     pos.x                 = lua.GetFixed(2);
     pos.y                 = lua.GetFixed(3);
     pos.z                 = lua.GetFixed(4);
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     character->mOffset.x  = pos.x;
     character->mOffset.y  = pos.y;
     character->mOffset.z  = pos.z;
@@ -1310,7 +1310,7 @@ int Lua_SetUnitOffset(lua_State *state) {
 
 int Lua_GetUnitOffset(lua_State *state) {
     LuaScript lua(state);
-    VecFx32 pos = data_020ddb08->GetCharacter(lua.GetInt(1))->mOffset;
+    VecFx32 pos = gCharacterManager->GetCharacter(lua.GetInt(1))->mOffset;
     lua.PushFloat(FX_FX32_TO_F32(pos.x));
     lua.PushFloat(FX_FX32_TO_F32(pos.y));
     lua.PushFloat(FX_FX32_TO_F32(pos.z));
@@ -1347,7 +1347,7 @@ int Lua_SetUnitDir(lua_State *state) {
             angle = 0xC000;
             break;
     }
-    data_020ddb08->GetCharacter(lua.GetInt(1))->SetDirection(angle);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->SetDirection(angle);
     return 0;
 }
 
@@ -1356,9 +1356,9 @@ int Lua_GetUnitDir(lua_State *state) {
     s32 slot = lua.GetInt(1);
     s32 direction;
     if (slot == LocalId()) {
-        direction = cCharacter::Direction8(data_020ddb08->GetCharacter(slot)->mDirection);
+        direction = cCharacter::Direction8(gCharacterManager->GetCharacter(slot)->mDirection);
     } else {
-        direction = cCharacter::Direction4(data_020ddb08->GetCharacter(slot)->mDirection);
+        direction = cCharacter::Direction4(gCharacterManager->GetCharacter(slot)->mDirection);
     }
     lua.PushInt(direction);
     return 1;
@@ -1374,9 +1374,9 @@ int Lua_MoveUnit(lua_State *state) {
     pos.z         = lua.GetFixed(4);
     bool relative = count == 4 ? false : lua.GetBool(5);
     if (relative) {
-        pos.Add(data_020ddb08->GetCharacter(slot)->GetPosition());
+        pos.Add(gCharacterManager->GetCharacter(slot)->GetPosition());
     }
-    cCharacter *character      = data_020ddb08->GetCharacter(slot);
+    cCharacter *character      = gCharacterManager->GetCharacter(slot);
     character->mEventMoveState = 1;
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         character->mUnk_3AC = 0;
@@ -1399,7 +1399,7 @@ int Lua_WaitMoveUnit(lua_State *state) {
 int Lua_SetUnitThink(lua_State *state) {
     LuaScript lua(state);
     s32 value = lua.GetInt(2);
-    dynamic_cast<cAction *>(data_020ddb08->GetCharacter(lua.GetInt(1)))->SetThink(value);
+    dynamic_cast<cAction *>(gCharacterManager->GetCharacter(lua.GetInt(1)))->SetThink(value);
     return 0;
 }
 
@@ -1407,16 +1407,16 @@ int Lua_StartEmotion(lua_State *state) {
     LuaScript lua(state);
     s32 count = lua.GetCount();
     if (count == 2) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), 0, 0, 0, 0, 1);
     } else if (count == 3) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), 0, lua.GetFixed(3) / 256, 0, 0, 1);
     } else if (count == 4) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), 0, lua.GetFixed(3) / 256, 0, lua.GetBool(4), 1);
     } else {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), 0, lua.GetFixed(3) / 256, lua.GetFixed(5) / 256, lua.GetBool(4), 1);
     }
     return 0;
@@ -1426,16 +1426,16 @@ int Lua_StartAutoEmotion(lua_State *state) {
     LuaScript lua(state);
     s32 count = lua.GetCount();
     if (count == 3) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, 0, 0, 0, 1);
     } else if (count == 4) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, 0, 0, 1);
     } else if (count == 5) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, 0, lua.GetBool(5), 1);
     } else {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))
             ->StartEmotion(lua.GetInt(2), lua.GetFixed(3) * 60, lua.GetFixed(4) / 256, lua.GetFixed(6) / 256, lua.GetBool(5),
                            1);
     }
@@ -1444,7 +1444,7 @@ int Lua_StartAutoEmotion(lua_State *state) {
 
 int Lua_EndEmotion(lua_State *state) {
     LuaScript lua(state);
-    static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(lua.GetInt(1)))->EndEmotion();
+    static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(lua.GetInt(1)))->EndEmotion();
     return 0;
 }
 
@@ -1452,10 +1452,10 @@ int Lua_SetUnitMotion(lua_State *state) {
     LuaScript lua(state);
     const s32 motions[]   = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
     s32 motion            = motions[lua.GetInt(2)];
-    cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(lua.GetInt(1));
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_NPC && character->GetAppearance().mJob == 58 &&
         motion == 14) {
-        data_020ddbd8->PlaySound(44, -1);
+        gSoundManager->PlaySound(44, -1);
     }
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC ||
         character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
@@ -1471,9 +1471,9 @@ int Lua_SetUnitMotion(lua_State *state) {
             }
         }
     }
-    data_020ddb08->GetCharacter(lua.GetInt(1))->ClearFlag(cCharacter::FLAG_FIX_MOTION);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->PlayMotion(motion, FX32_ONE);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->SetFlag(cCharacter::FLAG_FIX_MOTION);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->ClearFlag(cCharacter::FLAG_FIX_MOTION);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->PlayMotion(motion, FX32_ONE);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->SetFlag(cCharacter::FLAG_FIX_MOTION);
     return 0;
 }
 
@@ -1488,27 +1488,27 @@ int Lua_WaitUnitMotion(lua_State *state) {
 
 int Lua_SetUnitFixMotionFlag(lua_State *state) {
     LuaScript lua(state);
-    bool fix                                                     = lua.GetBool(2);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->mBits.mFixMotion = fix;
+    bool fix                                                         = lua.GetBool(2);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->mBits.mFixMotion = fix;
     return 0;
 }
 
 int Lua_SetUnitScriptFile(lua_State *state) {
     LuaScript lua(state);
     const char *name = lua.GetString(2);
-    strcpy(data_020ddb08->GetCharacter(lua.GetInt(1))->mScriptFile, name);
+    strcpy(gCharacterManager->GetCharacter(lua.GetInt(1))->mScriptFile, name);
     return 0;
 }
 
 int Lua_GetUnitName(lua_State *state) {
     LuaScript lua(state);
-    lua_pushstring(lua.mState, data_020ddb08->GetCharacter(lua.GetInt(1))->mName);
+    lua_pushstring(lua.mState, gCharacterManager->GetCharacter(lua.GetInt(1))->mName);
     return 1;
 }
 
 int Lua_AddTrust(lua_State *state) {
     LuaScript lua(state);
-    cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(lua.GetInt(1));
     s32 value             = lua.GetInt(2);
     CharacterStats *stats = &character->mStats;
     stats->SetTrust(stats->mSettings.mTrust + value);
@@ -1517,7 +1517,7 @@ int Lua_AddTrust(lua_State *state) {
 
 int Lua_SetTrustLv(lua_State *state) {
     LuaScript lua(state);
-    cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(lua.GetInt(1));
     s32 value             = lua.GetInt(2);
     character->mStats.SetTrustLevel(value);
     return 0;
@@ -1525,8 +1525,8 @@ int Lua_SetTrustLv(lua_State *state) {
 
 int Lua_SetEventMoveSpeedRate(lua_State *state) {
     LuaScript lua(state);
-    fx32 rate                                                       = lua.GetFixed(2);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->mEventMoveSpeedRate = rate;
+    fx32 rate                                                           = lua.GetFixed(2);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->mEventMoveSpeedRate = rate;
     return 0;
 }
 
@@ -1534,14 +1534,14 @@ int Lua_LoadParts(lua_State *state) {
     LuaScript lua(state);
     s32 arg = lua.GetInt(3);
     s32 id  = lua.GetInt(2);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->LoadParts(id, arg);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->LoadParts(id, arg);
     return 0;
 }
 
 int Lua_UnloadParts(lua_State *state) {
     LuaScript lua(state);
     s32 arg = lua.GetInt(2);
-    data_020ddb08->GetCharacter(lua.GetInt(1))->UnloadParts(arg);
+    gCharacterManager->GetCharacter(lua.GetInt(1))->UnloadParts(arg);
     return 0;
 }
 
@@ -1549,7 +1549,7 @@ int Lua_JobChange(lua_State *state) {
     LuaScript lua(state);
     s32 job  = lua.GetInt(2);
     s32 slot = lua.GetInt(1);
-    data_020ddb08->JobChange(slot, job);
+    gCharacterManager->JobChange(slot, job);
     return 0;
 }
 
@@ -1564,7 +1564,7 @@ int Lua_SetUnitAlpha(lua_State *state) {
     LuaScript lua(state);
     s32 count             = lua.GetCount();
     u8 alpha              = (lua.GetFixed(2) * 31) >> FX32_SHIFT;
-    cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(lua.GetInt(1));
     if (count == 2) {
         character->mTargetAlpha   = alpha;
         character->mAlphaDuration = 0;
@@ -1583,15 +1583,15 @@ int Lua_SetUnitAlpha(lua_State *state) {
 int Lua_AddBaseExp(lua_State *state) {
     LuaScript lua(state);
     s32 count             = lua.GetCount();
-    cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(lua.GetInt(1));
     if (character) {
         s32 amount = lua.GetInt(2);
         if (count == 2) {
-            data_020ddb08->AddExp(character->GetId(), amount, false, true);
+            gCharacterManager->AddExp(character->GetId(), amount, false, true);
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         } else if (count == 3) {
             bool arg = lua.GetBool(3);
-            data_020ddb08->AddExp(character->GetId(), amount, false, arg);
+            gCharacterManager->AddExp(character->GetId(), amount, false, arg);
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         }
     }
@@ -1601,15 +1601,15 @@ int Lua_AddBaseExp(lua_State *state) {
 int Lua_AddJobExp(lua_State *state) {
     LuaScript lua(state);
     s32 count             = lua.GetCount();
-    cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(lua.GetInt(1));
     if (character) {
         s32 amount = lua.GetInt(2);
         if (count == 2) {
-            data_020ddb08->AddExp(character->GetId(), amount, true, true);
+            gCharacterManager->AddExp(character->GetId(), amount, true, true);
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         } else if (count == 3) {
             bool arg = lua.GetBool(3);
-            data_020ddb08->AddExp(character->GetId(), amount, true, arg);
+            gCharacterManager->AddExp(character->GetId(), amount, true, arg);
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
         }
     }
@@ -1666,8 +1666,8 @@ int Lua_WaitUnitAlpha(lua_State *state) {
 
 int Lua_NameEntry(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mNameEntryType               = lua.GetInt(1) + 1;
-    data_020ddb30->mMode                        = 8;
+    gGameData->mNameEntryType                   = lua.GetInt(1) + 1;
+    gGameData->mMode                            = 8;
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_NAME_ENTRY;
     return lua.Yield();
 }
@@ -1676,13 +1676,13 @@ int Lua_GuildMenu(lua_State *state) {
     LuaScript lua(state);
     s32 id = lua.GetInt(1);
     if (id == 0) {
-        data_020ddb30->mMode = 9;
+        gGameData->mMode = 9;
     } else if (id == 1) {
-        data_020ddb30->mMode = 10;
+        gGameData->mMode = 10;
     } else if (id == 2) {
-        data_020ddb30->mMode = 11;
+        gGameData->mMode = 11;
     } else if (id == 3) {
-        data_020ddb30->mMode = 15;
+        gGameData->mMode = 15;
     }
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_GUILD_MENU;
     return lua.Yield();
@@ -1717,9 +1717,9 @@ int Lua_GetShopGoodwill(lua_State *state) {
     s32 town = lua.GetInt(2);
     s32 value;
     if (type == 0) {
-        value = data_020ddb30->GetShopGoodwill(town);
+        value = gGameData->GetShopGoodwill(town);
     } else {
-        value = data_020ddb30->GetShopGoodwill2(town);
+        value = gGameData->GetShopGoodwill2(town);
     }
     lua.PushInt(value);
     return 1;
@@ -1732,9 +1732,9 @@ int Lua_SetShopGoodwill(lua_State *state) {
     s32 level  = lua.GetInt(3);
     s32 amount = lua.GetInt(4);
     if (type == 0) {
-        data_020ddb30->SetShopGoodwill(town, level, amount);
+        gGameData->SetShopGoodwill(town, level, amount);
     } else {
-        data_020ddb30->SetShopGoodwill2(town, level, amount);
+        gGameData->SetShopGoodwill2(town, level, amount);
     }
     return 0;
 }
@@ -1890,7 +1890,7 @@ int Lua_Wait2DEffect(lua_State *state) {
 
 int Lua_StartStaffroll(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mMode = 14;
+    gGameData->mMode = 14;
     return 0;
 }
 
@@ -1985,12 +1985,12 @@ int Lua_StartQuestView(lua_State *state) {
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-    FieldController *field                                 = data_020ddbbc;
+    FieldController *field                                 = gFieldController;
     if (field->mMode) {
         field->DeselectCharacter();
     }
     field->mMode                                = FieldController::MODE_MENU;
-    data_020ddb30->mMode                        = 6;
+    gGameData->mMode                            = 6;
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_QUEST_VIEW;
     return 0;
 }
@@ -2033,12 +2033,12 @@ int Lua_LevelUp(lua_State *state) {
     s32 slot              = lua.GetInt(1);
     s32 count             = lua.GetInt(2);
     s32 type              = lua.GetInt(3);
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (type == 0) {
         for (s32 i = 0; i < count; ++i) {
             u8 level   = character->mStats.GetBaseLevel();
             u32 amount = cChrParam::GetInstance()->GetBaseExp(level);
-            data_020ddb08->AddExp(character->GetId(), amount, false, false);
+            gCharacterManager->AddExp(character->GetId(), amount, false, false);
         }
         character->mStats.SetBaseExp(0);
     } else {
@@ -2046,7 +2046,7 @@ int Lua_LevelUp(lua_State *state) {
             s32 level  = character->mStats.GetJobLevel();
             s32 job    = character->mJob;
             u32 amount = cChrParam::GetInstance()->GetJobExp(job, level);
-            data_020ddb08->AddExp(character->GetId(), amount, true, false);
+            gCharacterManager->AddExp(character->GetId(), amount, true, false);
         }
         character->mStats.SetJobExp(0);
     }
@@ -2056,7 +2056,7 @@ int Lua_LevelUp(lua_State *state) {
 
 int Lua_SetContinueTown(lua_State *state) {
     LuaScript lua(state);
-    data_020ddb30->mContinueTown = lua.GetInt(1);
+    gGameData->mContinueTown = lua.GetInt(1);
     return 0;
 }
 
@@ -2082,7 +2082,7 @@ int Lua_BreakUnitEquipment(lua_State *state) {
     s32 id         = lua.GetInt(1);
     EquipSlot slot = (EquipSlot) lua.GetInt(2);
     CharacterAppearance appearance;
-    data_020ddb30->GetUnit(id)->GetAppearance(&appearance);
+    gGameData->GetUnit(id)->GetAppearance(&appearance);
     Inventory::GetInstance()->BreakEquipment(id, slot);
     switch (slot) {
         case SLOT_RIGHT_HAND:
@@ -2101,6 +2101,6 @@ int Lua_BreakUnitEquipment(lua_State *state) {
             break;
     }
     Inventory::GetInstance()->UpdateBonuses(id, NULL);
-    data_020ddb30->GetUnit(id)->SetAppearance(appearance);
+    gGameData->GetUnit(id)->SetAppearance(appearance);
     return 0;
 }

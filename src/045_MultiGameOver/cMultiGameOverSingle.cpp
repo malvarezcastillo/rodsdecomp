@@ -56,7 +56,7 @@ namespace MultiMenu {
     };
 
     cMultiGameOverSingle::cMultiGameOverSingle() :
-        mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(64 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 59;
         mNextMenuId = 59;
@@ -100,51 +100,51 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -184,26 +184,26 @@ namespace MultiMenu {
             return 0;
         }
         if (mPage == 0 && this->CheckButton(touch, 2, &result)) {
-            data_020ddb30->mFloor                                  = 0;
+            gGameData->mFloor                                      = 0;
             MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
             MenuManager::GetInstance()->GetMainMenu()->Close();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 0 && this->CheckButton(touch, 3, &result)) {
-            data_020ddb08->RestoreParty(0);
+            gCharacterManager->RestoreParty(0);
             MenuManager::GetInstance()->RefreshFieldMenus();
-            data_020ddb30->mFloor = 127;
+            gGameData->mFloor = 127;
             this->SetPage(1);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 2 && this->CheckButton(touch, 0, &result)) {
             this->SetPage(3);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 2 && this->CheckButton(touch, 1, &result)) {
             this->SetPage(1);
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
         return result;
     }
@@ -227,7 +227,7 @@ namespace MultiMenu {
                 mScreen                                  = 0;
                 break;
             case 3:
-                data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
+                gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                 ReturnToFieldMenu();
                 break;
         }
@@ -299,7 +299,7 @@ namespace MultiMenu {
         {
             s32 spacing = 24;
             s32 x       = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 x       = 8;
             }
@@ -309,7 +309,7 @@ namespace MultiMenu {
         }
         {
             s32 x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             mMessage.SetMessage(180);
@@ -346,10 +346,10 @@ namespace MultiMenu {
         cBuffer buffer(0);
         switch (mScreen) {
             case 0:
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
                 break;
             case 1:
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
                 break;
             default:
                 return;

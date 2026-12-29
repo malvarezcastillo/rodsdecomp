@@ -130,7 +130,7 @@ namespace MultiMenu {
         void Choose(u8 state) {
             mItems[mIndex].mState = state;
             mDelay                = 20 * FX32_ONE;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             s16 next = Rewards::FindNext(mItems, mIndex, mCount);
             if (next != -1) {
                 mListPage = next / 6;
@@ -139,9 +139,9 @@ namespace MultiMenu {
             }
         }
         void LeaveDungeon() {
-            data_020ddb08->RestoreParty(0);
+            gCharacterManager->RestoreParty(0);
             MenuManager::GetInstance()->RefreshFieldMenus();
-            data_020ddb30->mFloor = 127;
+            gGameData->mFloor = 127;
             this->SetPage(6);
         }
         void ShowActions(u8 fieldText) {
@@ -153,11 +153,11 @@ namespace MultiMenu {
     };
 
     cMultiLotinSingle::cMultiLotinSingle() :
-        mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(64 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0),
-        mSundries(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mSundries(40 * gGameData->GetTextCapacityMultiplier()),
         mSundriesBuffer(0),
-        mCards(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mCards(40 * gGameData->GetTextCapacityMultiplier()),
         mCardBuffer(0) {
         mMenuId     = 47;
         mNextMenuId = 47;
@@ -183,7 +183,7 @@ namespace MultiMenu {
                    MenuManager::GetInstance()->mPreviousMainMenuId == 28) {
             this->SetPage(7);
         } else {
-            Rewards::Load(data_020ddb30->mFloor / 5 - 1, mItems, &mCount, &mBaseExp, &mJobExp, mBonusTypes, mBonusIds);
+            Rewards::Load(gGameData->mFloor / 5 - 1, mItems, &mCount, &mBaseExp, &mJobExp, mBonusTypes, mBonusIds);
             for (u8 i = 0; i < 3; ++i) {
                 if (Rewards::SkipBonus((ItemType) mBonusTypes[i], mBonusIds[i])) {
                     mBonusTypes[i] = 0xFF;
@@ -336,25 +336,25 @@ namespace MultiMenu {
                     this->SetPage(4);
                     break;
             }
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 3 && this->CheckButton(touch, 2, &result)) {
             mListPage = (mListPage + mPageCount - 1) % mPageCount;
             mIndex    = mListPage * 6;
             this->ShowDetails();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 3 && this->CheckButton(touch, 1, &result)) {
             mListPage = (mListPage + 1) % mPageCount;
             mIndex    = mListPage * 6;
             this->ShowDetails();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         u8 row;
         if (mPage == 3 && this->CheckRow(touch, &result, &row)) {
             mIndex = mListPage * 6 + row;
             this->ShowDetails();
-            data_020ddbd8->PlaySound(3);
+            gSoundManager->PlaySound(3);
         }
         if (mItems[mIndex].mState == LotinItem::PENDING && mPage == 3 && this->CheckButton(touch, 3, &result)) {
             this->Choose(LotinItem::TAKE);
@@ -366,19 +366,19 @@ namespace MultiMenu {
             MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
             MenuManager::GetInstance()->GetMainMenu()->Close();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if ((mPage == 5 || mPage == 8) && this->CheckButton(touch, 14, &result)) {
             this->LeaveDungeon();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 7 && this->CheckButton(touch, 5, &result)) {
             this->SetPage(9);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (mPage == 7 && this->CheckButton(touch, 6, &result)) {
             this->SetPage(6);
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
         return result;
     }
@@ -395,12 +395,12 @@ namespace MultiMenu {
                 if (mBaseExp != 0 || mJobExp != 0) {
                     MenuManager::GetInstance()->mFieldTextId = 8;
                     mBackground                              = 0;
-                    if (cCharacter *character = data_020ddb08->GetCharacter(0)) {
-                        cCharacterManager &manager = *data_020ddb08;
+                    if (cCharacter *character = gCharacterManager->GetCharacter(0)) {
+                        cCharacterManager &manager = *gCharacterManager;
                         manager.AddExp(character->GetId(), mBaseExp, false, true);
-                        data_020ddb08->AddExp(character->GetId(), mJobExp, true, true);
+                        gCharacterManager->AddExp(character->GetId(), mJobExp, true, true);
                     }
-                    cCharacterManager *characters = data_020ddb08;
+                    cCharacterManager *characters = gCharacterManager;
                     characters->SaveUnit(0);
                     characters->CopyToLeader(0);
                 } else {
@@ -463,7 +463,7 @@ namespace MultiMenu {
                 this->ShowActions(14);
                 break;
             case 9:
-                data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
+                gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                 ReturnToFieldMenu();
                 break;
         }
@@ -540,7 +540,7 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 0, &mMessage, false, 210, 3, 0, 0);
         s32 spacing = 24;
         s32 offset  = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             offset  = 10;
         }
@@ -550,7 +550,7 @@ namespace MultiMenu {
         s32 y = menu->GetButtonState(3) ? 157 : 156;
         this->DrawMessage(mText, 32, 0, &mMessage, false, x, y, 0, 0);
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 8;
         }
         x = 142 + offset;
@@ -585,7 +585,7 @@ namespace MultiMenu {
                 this->DrawMessage(mText, 32, 0, &names->mMenuMessage, false, 29, 51 + (i % 6) * 16, 0, 0);
                 s32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
                 if (slots) {
-                    u16 sequence = data_020c4cc0[slots - 1][0];
+                    u16 sequence = gCardSlotSequences[slots - 1][0];
                     u8 palette   = mObjPalette.mFirstPalette;
                     u16 tile     = mObjChars.mTileOffset;
                     MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 188, 48 + (i % 6) * 16, tile,

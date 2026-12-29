@@ -126,7 +126,7 @@ namespace MultiMenu {
         mState            = 6;
         mLoadedBackground = 3;
         mKeypad.Read();
-        DWCUserData *user = data_020ddb30->GetWifiUser();
+        DWCUserData *user = gGameData->GetWifiUser();
         mFriendKey        = Multiplayer::GetInstance()->GetWifi()->CreateFriendKey(user);
         this->ClearCode();
         this->SetPage(0);
@@ -146,20 +146,20 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-            mPaletteAnim.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
+            mPaletteAnim.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
             mPaletteAddress = (u16 *) HW_OBJ_PLTT;
             mPaletteAddress += (mObjPalette.mFirstPalette + 1) * 16;
             mUnk_6478 = 8;
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
 
         mNextPage.Init(mCells.mData, mAnimations.mData, NULL);
         mNextPage.SetSequence(19, true);
@@ -172,38 +172,38 @@ namespace MultiMenu {
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -265,17 +265,17 @@ namespace MultiMenu {
         if ((mPage == 0 || mPage == 1 || mPage == 5) && this->CheckButton(touch, 0, &result)) {
             if (mPage == 0) {
                 ChangeMainMenu(51);
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
                 return result;
             }
             this->SetPage(0);
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
             return result;
         }
         if (mPage == 0 && this->CheckButton(touch, 7, &result)) {
             this->InitList();
             this->SetPage(1);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 0 && this->CheckButton(touch, 8, &result)) {
@@ -284,7 +284,7 @@ namespace MultiMenu {
             } else {
                 this->SetPage(4);
             }
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         u8 row;
@@ -294,53 +294,53 @@ namespace MultiMenu {
         if (mPage == 1 && this->CheckButton(touch, 6, &result) && mPageCount > 1) {
             mListPage  = (mListPage + mPageCount - 1) % mPageCount;
             mSelection = mListPage * 4;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 1 && this->CheckButton(touch, 5, &result) && mPageCount > 1) {
             mListPage  = (mListPage + 1) % mPageCount;
             mSelection = mListPage * 4;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
-        if (mPage == 1 && data_020ddb30->GetFriendCount() && this->CheckButton(touch, 1, &result)) {
+        if (mPage == 1 && gGameData->GetFriendCount() && this->CheckButton(touch, 1, &result)) {
             this->SetPage(2);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 2 && this->CheckButton(touch, 2, &result)) {
-            DWCFriendData entry = data_020ddb30->GetFriend(mSelection);
-            data_020ddb30->UpdateFriend(&entry, 0, NULL);
+            DWCFriendData entry = gGameData->GetFriend(mSelection);
+            gGameData->UpdateFriend(&entry, 0, NULL);
             this->SetPage(3);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 2 && this->CheckButton(touch, 3, &result)) {
             this->SetPage(1);
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
             return result;
         }
         if (mPage == 3 && (touch->flags & MenuTouch::Released)) {
             this->InitList();
             this->SetPage(1);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 0 && this->CheckButton(touch, 9, &result)) {
             if (!mFriendKey) {
                 this->SetPage(11);
-            } else if (data_020ddb30->GetFriendCount() < 20) {
+            } else if (gGameData->GetFriendCount() < 20) {
                 this->ClearCode();
                 this->SetPage(5);
             } else {
                 this->SetPage(8);
             }
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 4 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 5) {
@@ -348,43 +348,43 @@ namespace MultiMenu {
         }
         if (mPage == 5 && mLength == 12 && this->CheckButton(touch, 4, &result)) {
             this->RegisterFriend();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 6 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(12);
-            data_020ddb30->SavePartyPositions();
-            if (data_020ddb30->mSaveSlot == 0) {
+            gGameData->SavePartyPositions();
+            if (gGameData->mSaveSlot == 0) {
                 SaveManager::GetInstance()->Start(2);
             } else {
                 SaveManager::GetInstance()->Start(4);
             }
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 7 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(5);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 8 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 9 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 10 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 11 && (touch->flags & MenuTouch::Released)) {
             this->SetPage(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
 
@@ -396,22 +396,22 @@ namespace MultiMenu {
         mKeypad.Check(47, 56, 15, 15, 20);
         if (mKeypad.Released() && mKeypad.mButton == 20) {
             this->MoveLeft();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         mKeypad.Check(63, 56, 15, 15, 21);
         if (mKeypad.Released() && mKeypad.mButton == 21) {
             this->MoveRight();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         mKeypad.Check(79, 56, 32, 15, 22);
         if (mKeypad.Released() && mKeypad.mButton == 22) {
             this->Backspace();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
         mKeypad.Check(111, 56, 32, 15, 23);
         if (mKeypad.Released() && mKeypad.mButton == 23) {
             this->DeleteDigit();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
         if (mKeypad.Pressed(48, 72, 159, 15)) {
             u8 key = (mKeypad.mTouch.x - 48) / 16;
@@ -432,7 +432,7 @@ namespace MultiMenu {
                 mDigits[mCursor - 1] = digit;
             }
             this->MoveRight();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
 
@@ -488,13 +488,13 @@ namespace MultiMenu {
         }
         key += mDigits[i];
         s32 page;
-        DWCUserData *user = data_020ddb30->GetWifiUser();
+        DWCUserData *user = gGameData->GetWifiUser();
         if (Multiplayer::GetInstance()->GetWifi()->CheckFriendKey(user, key) && mFriendKey != key) {
             DWCFriendData token;
-            GameData *game     = data_020ddb30;
+            GameData *game     = gGameData;
             Multiplayer *multi = Multiplayer::GetInstance();
             multi->CreateFriendToken(game->GetWifiUser(), &token, key);
-            page = data_020ddb30->UpdateFriend(&token, 1, NULL) ? 6 : 9;
+            page = gGameData->UpdateFriend(&token, 1, NULL) ? 6 : 9;
         } else {
             page = 7;
         }
@@ -609,7 +609,7 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
         {
             s32 spacing = 24;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
             }
             mMessage.SetMessage(181);
@@ -620,7 +620,7 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 209, 27, 0, 0);
 
         DWCFriendData *friends;
-        GameData *game     = data_020ddb30;
+        GameData *game     = gGameData;
         Multiplayer *multi = Multiplayer::GetInstance();
         friends            = game->GetFriends();
         for (u8 i = mListPage * 4; i < (mListPage + 1) * 4; ++i) {
@@ -631,7 +631,7 @@ namespace MultiMenu {
                 case DWC_FRIENDDATA_FRIEND_KEY:
                     if (game->GetFriendName(i)[0]) {
                         s32 spacing = 12;
-                        if (data_020ddb30->mLanguage == 1) {
+                        if (gGameData->mLanguage == 1) {
                             spacing = 0;
                         }
                         mMessage.Format(game->GetFriendName(i));
@@ -646,7 +646,7 @@ namespace MultiMenu {
                     char *name = game->GetFriendName(i);
                     if (name[0]) {
                         s32 spacing = 12;
-                        if (data_020ddb30->mLanguage == 1) {
+                        if (gGameData->mLanguage == 1) {
                             spacing = 0;
                         }
                         mMessage.Format(game->GetFriendName(i));
@@ -695,7 +695,7 @@ namespace MultiMenu {
         {
             s32 spacing = 24;
             s32 x       = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 x       = 8;
             }
@@ -705,7 +705,7 @@ namespace MultiMenu {
         }
         {
             s32 x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             mMessage.SetMessage(180);
@@ -714,14 +714,14 @@ namespace MultiMenu {
         }
         mMessage.SetMessage(97);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 75, 0, 0);
-        DWCFriendData entry = data_020ddb30->GetFriend(mSelection);
+        DWCFriendData entry = gGameData->GetFriend(mSelection);
         switch (Multiplayer::GetInstance()->GetWifi()->GetFriendDataType(&entry)) {
             case DWC_FRIENDDATA_NODATA:
                 break;
             case DWC_FRIENDDATA_LOGIN_ID:
             case DWC_FRIENDDATA_FRIEND_KEY:
-                if (data_020ddb30->GetFriendName(mSelection)[0]) {
-                    mMessage.Format(data_020ddb30->GetFriendName(mSelection));
+                if (gGameData->GetFriendName(mSelection)[0]) {
+                    mMessage.Format(gGameData->GetFriendName(mSelection));
                     this->DrawMessage(mText, 32, 1, &mMessage, false, 48, 40, 0, 12);
                 } else {
                     u64 key = Multiplayer::GetInstance()->GetWifi()->GetFriendKey(&entry);
@@ -730,9 +730,9 @@ namespace MultiMenu {
                 }
                 break;
             case DWC_FRIENDDATA_GS_PROFILE_ID: {
-                char *name = data_020ddb30->GetFriendName(mSelection);
+                char *name = gGameData->GetFriendName(mSelection);
                 if (name[0]) {
-                    mMessage.Format(data_020ddb30->GetFriendName(mSelection));
+                    mMessage.Format(gGameData->GetFriendName(mSelection));
                     this->DrawMessage(mText, 32, 1, &mMessage, false, 48, 40, 0, 12);
                 } else {
                     mMessage.Format("%d%d%d%d%d%d%d%d%d%d%d%d", name[1], name[2], name[3], name[4], name[5], name[6], name[7],
@@ -782,7 +782,7 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
         {
             s32 spacing = 24;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
             }
             mMessage.SetMessage(6);
@@ -902,16 +902,16 @@ namespace MultiMenu {
             cBuffer buffer(0);
             switch (mBackground) {
                 case 0:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
                     break;
                 case 1:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1982_wifr_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1982_wifr_bg1_nsc.bin"));
                     break;
                 case 3:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
                     break;
                 case 2:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1983_wico_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1983_wico_bg1_nsc.bin"));
                     break;
                 default:
                     return;
@@ -969,7 +969,7 @@ namespace MultiMenu {
 
     bool cMultiWifiFriend::CheckFriend(MenuTouch *touch, u8 *result, u8 *row) {
         for (u8 i = 0; i < 4; ++i) {
-            if (i + 4 * mListPage >= data_020ddb30->GetFriendCount()) {
+            if (i + 4 * mListPage >= gGameData->GetFriendCount()) {
                 break;
             }
             if (this->HitButton(touch, i + 10)) {
@@ -1012,8 +1012,8 @@ namespace MultiMenu {
         }
     }
     void cMultiWifiFriend::InitList() {
-        mPageCount = (data_020ddb30->GetFriendCount() - 1) / 4 + 1;
-        mPageCount = data_020ddb30->GetFriendCount() ? mPageCount : 1;
+        mPageCount = (gGameData->GetFriendCount() - 1) / 4 + 1;
+        mPageCount = gGameData->GetFriendCount() ? mPageCount : 1;
         mSelection = 0;
         mListPage  = 0;
     }
@@ -1030,7 +1030,7 @@ namespace MultiMenu {
                 mBackground                              = 3;
                 break;
             case 1:
-                if (data_020ddb30->GetFriendCount()) {
+                if (gGameData->GetFriendCount()) {
                     MenuManager::GetInstance()->mFieldTextId = 20;
                 } else {
                     MenuManager::GetInstance()->mFieldTextId = 22;

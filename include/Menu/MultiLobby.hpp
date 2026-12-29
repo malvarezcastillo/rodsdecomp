@@ -17,21 +17,21 @@ namespace MultiMenu {
     inline void SelectStartingFloor(s32 option) {
         switch (option) {
             case 0:
-                data_020ddb30->mFloor = 0;
+                gGameData->mFloor = 0;
                 break;
             case 1:
-                data_020ddb30->mFloor = 15;
+                gGameData->mFloor = 15;
                 break;
             case 2:
-                data_020ddb30->mFloor = 30;
+                gGameData->mFloor = 30;
                 break;
         }
     }
     inline void EnterDungeon() {
         ReturnToFieldMenu();
-        data_020ddb30->mMapType = data_020ddb30->mDungeonType;
-        data_020ddb30->mMapNo   = data_020ddb30->mAreas[data_020ddb30->mDungeonNo];
-        data_020ddb30->mPosNo   = 0;
+        gGameData->mMapType = gGameData->mDungeonType;
+        gGameData->mMapNo   = gGameData->mAreas[gGameData->mDungeonNo];
+        gGameData->mPosNo   = 0;
     }
     template <class T> inline void DrawLobbyActions(T &menu) {
         if (menu.mMotion.mSlots[0].type != 4) {

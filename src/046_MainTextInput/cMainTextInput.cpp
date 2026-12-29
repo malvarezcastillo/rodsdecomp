@@ -64,7 +64,7 @@ namespace TextInput {
     };
 
     cMainTextInput::cMainTextInput() :
-        mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0),
         mKeyboard(mTextInput, 14, "\0") {
         mMenuId     = 36;
@@ -85,17 +85,17 @@ namespace TextInput {
         this->LoadGraphics();
         if (MenuManager::GetInstance()->mEditMessage == 0) {
             s32 capacity = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 14;
             }
             mKeyboard.Start(capacity, MenuManager::GetInstance()->mLoginName);
             this->SetPage(PLAYER_NAME);
         } else if (MenuManager::GetInstance()->mEditMessage >= 1 && MenuManager::GetInstance()->mEditMessage <= 12) {
             s32 capacity = 11;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 22;
             }
-            mKeyboard.Start(capacity, data_020ddb30->mQuickMessages[MenuManager::GetInstance()->mEditMessage - 1]);
+            mKeyboard.Start(capacity, gGameData->mQuickMessages[MenuManager::GetInstance()->mEditMessage - 1]);
             this->SetPage(QUICK_MESSAGE);
         } else if (MenuManager::GetInstance()->mEditMessage == 13) {
             mKeyboard.Start(11, "\0");
@@ -137,46 +137,46 @@ namespace TextInput {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCGR"));
+            file.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCLR"));
+            file.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NANR"));
+        mCells.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NANR"));
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBgChars, file, 12);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -213,7 +213,7 @@ namespace TextInput {
                         Multiplayer *multi = Multiplayer::GetInstance();
                         u16 sender         = multi->GetLocalId();
                         network->SendMessageCounters(sender, multi->GetCounters());
-                        data_020ddbbc->ReceivePackets();
+                        gFieldController->ReceivePackets();
                         break;
                     }
                     case PAGE_COUNT:
@@ -232,7 +232,7 @@ namespace TextInput {
         if (mKeyboard.mDone) {
             switch (mPage) {
                 case QUICK_MESSAGE:
-                    strcpy(data_020ddb30->mQuickMessages[MenuManager::GetInstance()->mEditMessage - 1], mTextInput);
+                    strcpy(gGameData->mQuickMessages[MenuManager::GetInstance()->mEditMessage - 1], mTextInput);
                     ChangeMainMenu(50);
                     break;
                 case PLAYER_NAME:
@@ -241,7 +241,7 @@ namespace TextInput {
                     break;
                 case CHAT: {
                     multi->SetMessage(mTextInput);
-                    u8 sender        = data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId())->GetId();
+                    u8 sender        = gCharacterManager->GetCharacter(Multiplayer::GetLocalPlayerId())->GetId();
                     Network *network = Network::GetInstance();
                     network->SendMessage(sender, true, multi->IncrementCounter(), mTextInput);
                     mKeyboard.SetText("\0");
@@ -252,22 +252,22 @@ namespace TextInput {
             }
         }
         if (mPage == QUICK_MESSAGE && this->CheckButton(touch, 1, &result)) {
-            mKeyboard.SetText(data_020ddb30->GetDefaultMessage(MenuManager::GetInstance()->mEditMessage - 1));
-            data_020ddbd8->PlaySound(0);
+            mKeyboard.SetText(gGameData->GetDefaultMessage(MenuManager::GetInstance()->mEditMessage - 1));
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == PLAYER_NAME && this->CheckButton(touch, 0, &result)) {
             ChangeMainMenu(49);
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
             return result;
         }
         if (mPage == CHAT && this->CheckButton(touch, 0, &result)) {
             MenuManager::GetInstance()->mTransition                = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-            data_020ddb30->mMode = 7;
-            data_020ddbd8->PlaySound(1);
+            gFieldController->SetMode(FieldController::MODE_FIELD);
+            gGameData->mMode = 7;
+            gSoundManager->PlaySound(1);
             return result;
         }
         return result;

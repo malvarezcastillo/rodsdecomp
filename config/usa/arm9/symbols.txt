@@ -5483,7 +5483,7 @@ sLists78 kind:data(any) addr:0x020b3e8a local
 sModelTypes kind:data(any) addr:0x020b3ebc local
 data_020b4300 kind:data(any) addr:0x020b4300
 gMapModelTypes kind:data(any) addr:0x020b4306
-data_020b4580 kind:data(any) addr:0x020b4580
+gScene3DSettings kind:data(any) addr:0x020b4580
 sShadowSize kind:data(any) addr:0x020b4888 local
 sAttackCounts kind:data(any) addr:0x020b488c local
 sCommands5_3 kind:data(any) addr:0x020b4898 local
@@ -6792,18 +6792,18 @@ sTaekwonSkills kind:data(any) addr:0x020c4c41 local
 sAcolyteSkills kind:data(any) addr:0x020c4c58 local
 gEquipmentIcons kind:data(any) addr:0x020c4c72
 data_020c4c98 kind:data(any) addr:0x020c4c98
-data_020c4cc0 kind:data(any) addr:0x020c4cc0
-data_020c4ce8 kind:data(any) addr:0x020c4ce8
+gCardSlotSequences kind:data(any) addr:0x020c4cc0
+gConsumptionIcons kind:data(any) addr:0x020c4ce8
 sHeadgear kind:data(any) addr:0x020c4d14 local
-data_020c4d54 kind:data(any) addr:0x020c4d54
+gFacePalettes kind:data(any) addr:0x020c4d54
 gSundriesIcons kind:data(any) addr:0x020c4d9c
 gMapCategories kind:data(any) addr:0x020c4dea
 gCardArtIds kind:data(any) addr:0x020c4e4a
 sDualWield kind:data(any) addr:0x020c4ece local
 gEventItemIcons kind:data(any) addr:0x020c4f5e
 sShields kind:data(any) addr:0x020c4ff4 local
-data_020c509e kind:data(any) addr:0x020c509e
-data_020c515c kind:data(any) addr:0x020c515c
+gMapNameMessages kind:data(any) addr:0x020c509e
+gSkillIcons kind:data(any) addr:0x020c515c
 sWeapons kind:data(any) addr:0x020c52e4 local
 gFirstJobGrowth kind:data(any) addr:0x020c547c
 gSecondJobGrowth kind:data(any) addr:0x020c5cb0
@@ -7260,7 +7260,7 @@ sPolygonMap kind:bss addr:0x020dd954 local
 sTypeNames kind:bss addr:0x020dd994 local
 sManagers kind:bss addr:0x020dd998 local
 sInstance kind:bss addr:0x020ddb04 local
-data_020ddb08 kind:bss addr:0x020ddb08
+gCharacterManager kind:bss addr:0x020ddb08
 sManager kind:bss addr:0x020ddb0c local
 sInstance kind:bss addr:0x020ddb10 local
 sInstance kind:bss addr:0x020ddb14 local
@@ -7278,19 +7278,19 @@ sMessageKr01 kind:bss addr:0x020ddb2b local
 sMessageKr08 kind:bss addr:0x020ddb2c local
 sMessageKr07 kind:bss addr:0x020ddb2d local
 sMessageKr11 kind:bss addr:0x020ddb2e local
-data_020ddb30 kind:bss addr:0x020ddb30
+gGameData kind:bss addr:0x020ddb30
 s2DPath kind:bss addr:0x020ddb34 local
 sLocalizedPath kind:bss addr:0x020ddb74 local
 sInstance kind:bss addr:0x020ddbb4 local
 sInstance kind:bss addr:0x020ddbb8 local
-data_020ddbbc kind:bss addr:0x020ddbbc
+gFieldController kind:bss addr:0x020ddbbc
 sInstance kind:bss addr:0x020ddbc0 local
 sInstance kind:bss addr:0x020ddbc4 local
 sWifi kind:bss addr:0x020ddbc8 local
 sLocal kind:bss addr:0x020ddbcc local
 sMultiplayer kind:bss addr:0x020ddbd0 local
 sInstance kind:bss addr:0x020ddbd4 local
-data_020ddbd8 kind:bss addr:0x020ddbd8
+gSoundManager kind:bss addr:0x020ddbd8
 _ZN11SoundPlayer11sStreamMaskE kind:bss addr:0x020ddbdc local
 _ZN11SoundPlayer5sHeapE kind:bss addr:0x020ddbe0 local
 _ZN11SoundPlayer9sStreamIdE kind:bss addr:0x020ddbe4 local

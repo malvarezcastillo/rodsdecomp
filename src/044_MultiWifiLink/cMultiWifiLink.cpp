@@ -79,8 +79,8 @@ namespace MultiMenu {
             return Multiplayer::GetInstance()->GetWifi()->IsDirty(user);
         }
         void StartSave() {
-            data_020ddb30->SavePartyPositions();
-            if (data_020ddb30->mSaveSlot == 0) {
+            gGameData->SavePartyPositions();
+            if (gGameData->mSaveSlot == 0) {
                 SaveManager::GetInstance()->Start(2);
             } else {
                 SaveManager::GetInstance()->Start(4);
@@ -88,7 +88,7 @@ namespace MultiMenu {
         }
         void Connect() {
             this->SetStep(12);
-            GameData *data     = data_020ddb30;
+            GameData *data     = gGameData;
             Multiplayer *multi = Multiplayer::GetInstance();
             DWCUserData *user  = data->GetWifiUser();
             multi->ConnectWifi(user, data->GetFriends(), 20);
@@ -96,7 +96,7 @@ namespace MultiMenu {
     };
 
     cMultiWifiLink::cMultiWifiLink(s32 mode) :
-        mMessage(200 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(200 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         if (mode == 0) {
             mStep = 0;
@@ -141,16 +141,16 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
 
         mNext.Init(mCells.mData, mAnimations.mData, NULL);
         mNext.SetSequence(52, true);
@@ -159,38 +159,38 @@ namespace MultiMenu {
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -281,7 +281,7 @@ namespace MultiMenu {
                     Multiplayer::GetInstance()->CloseWifi();
                     break;
                 case 15:
-                    if (Multiplayer::GetInstance()->GetWifi()->mChanged || IsProfileDirty(data_020ddb30->GetWifiUser())) {
+                    if (Multiplayer::GetInstance()->GetWifi()->mChanged || IsProfileDirty(gGameData->GetWifiUser())) {
                         this->SetStep(6);
                         this->StartSave();
                     } else {
@@ -306,7 +306,7 @@ namespace MultiMenu {
                         this->Connect();
                         break;
                     case 19:
-                        data_020ddb30->SetWifiSavePending(true);
+                        gGameData->SetWifiSavePending(true);
                         // Fall through.
                     case 18:
                         this->Connect();
@@ -319,7 +319,7 @@ namespace MultiMenu {
                         Multiplayer::GetInstance()->CloseWifi();
                         break;
                 }
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (this->CheckButton(touch, 1, &result)) {
                 switch (mStep) {
@@ -336,7 +336,7 @@ namespace MultiMenu {
                         ChangeMainMenu(56);
                         break;
                 }
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
         }
         return result;
@@ -383,7 +383,7 @@ namespace MultiMenu {
             case 22: {
                 s32 spacing = 24;
                 s32 x       = 8;
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     spacing = 0;
                     x       = 8;
                 }
@@ -393,7 +393,7 @@ namespace MultiMenu {
             }
                 {
                     s32 x = 0;
-                    if (data_020ddb30->mLanguage == 1) {
+                    if (gGameData->mLanguage == 1) {
                         x = 12;
                     }
                     mMessage.SetMessage(180);
@@ -544,18 +544,18 @@ namespace MultiMenu {
     }
 
     void cMultiWifiLink::CheckUserData() {
-        DWCUserData *user = data_020ddb30->GetWifiUser();
+        DWCUserData *user = gGameData->GetWifiUser();
         if (!Multiplayer::GetInstance()->GetWifi()->CheckUserData(user)) {
-            user = data_020ddb30->GetWifiUser();
+            user = gGameData->GetWifiUser();
             Multiplayer::GetInstance()->GetWifi()->CreateUserData(user);
         }
-        user = data_020ddb30->GetWifiUser();
+        user = gGameData->GetWifiUser();
         Multiplayer::GetInstance()->GetWifi()->ReportUserData(user);
         this->SetStep(2);
     }
 
     void cMultiWifiLink::CheckProfile() {
-        DWCUserData *user = data_020ddb30->GetWifiUser();
+        DWCUserData *user = gGameData->GetWifiUser();
         if (Multiplayer::GetInstance()->GetWifi()->HasProfile(user)) {
             this->SetStep(3);
         } else {
@@ -564,24 +564,24 @@ namespace MultiMenu {
     }
 
     void cMultiWifiLink::CheckConsole() {
-        DWCUserData *user = data_020ddb30->GetWifiUser();
+        DWCUserData *user = gGameData->GetWifiUser();
         if (Multiplayer::GetInstance()->GetWifi()->CheckValidConsole(user)) {
             this->SetStep(18);
         } else {
             this->SetStep(11);
-            data_020ddb30->SetWifiSavePending(true);
+            gGameData->SetWifiSavePending(true);
         }
     }
 
     void cMultiWifiLink::ResetProfile() {
         DWCFriendData friends[20];
-        MI_CpuCopy8(data_020ddb30->GetFriends(), friends, sizeof(friends));
-        DWCUserData *user = data_020ddb30->GetWifiUser();
+        MI_CpuCopy8(gGameData->GetFriends(), friends, sizeof(friends));
+        DWCUserData *user = gGameData->GetWifiUser();
         Multiplayer::GetInstance()->GetWifi()->CreateUserData(user);
-        user = data_020ddb30->GetWifiUser();
+        user = gGameData->GetWifiUser();
         Multiplayer::GetInstance()->GetWifi()->ReportUserData(user);
-        MI_CpuCopy8(friends, data_020ddb30->GetFriends(), sizeof(friends));
-        DWCFriendData *data = data_020ddb30->GetFriends();
+        MI_CpuCopy8(friends, gGameData->GetFriends(), sizeof(friends));
+        DWCFriendData *data = gGameData->GetFriends();
         for (u32 i = 0; i < 20; ++i) {
             Multiplayer::GetInstance()->GetWifi()->ClearBuddyFlag(&data[i]);
         }
@@ -589,10 +589,10 @@ namespace MultiMenu {
 
     void cMultiWifiLink::WaitForLink() {
         if (Multiplayer::GetInstance()->GetWifi()->mLoggedIn) {
-            if (data_020ddb30->IsWifiSavePending()) {
-                data_020ddb30->SetWifiSavePending(false);
+            if (gGameData->IsWifiSavePending()) {
+                gGameData->SetWifiSavePending(false);
                 this->SetStep(4);
-                DWCUserData *user = data_020ddb30->GetWifiUser();
+                DWCUserData *user = gGameData->GetWifiUser();
                 Multiplayer::GetInstance()->GetWifi()->ClearDirtyFlag(user);
                 this->StartSave();
             } else {
@@ -603,7 +603,7 @@ namespace MultiMenu {
 
     void cMultiWifiLink::WaitForDisconnect() {
         if (!Multiplayer::GetInstance()->GetWifi()->mLoggedIn) {
-            data_020ddb30->CompactFriends();
+            gGameData->CompactFriends();
             this->SetStep(15);
         }
     }

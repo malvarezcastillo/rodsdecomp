@@ -37,7 +37,7 @@ static void DrawKeys(const char *text, void *tiles, cMessage *message, u16 x, u1
 static void DrawInput(const char *text, void *tiles, cMessage *message, u16 x, u16 y, bool fixed) {
     Font *font  = &CFontManager::GetInstance()->mFonts[0];
     s32 spacing = 16;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 8;
     }
     message->Format(text);

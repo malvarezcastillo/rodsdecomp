@@ -70,13 +70,13 @@ namespace MultiMenu {
 
     template <class T> void ExchangeAppearance(T &menu) {
         cUnit unit;
-        GameData *game                = data_020ddb30;
-        cCharacterManager *characters = data_020ddb08;
+        GameData *game                = gGameData;
+        cCharacterManager *characters = gCharacterManager;
         char *name                    = game->mLoginName;
         u8 gender                     = game->mGender;
         u8 face                       = game->mFace;
         u8 color                      = game->mColor;
-        unit                          = *data_020ddb30->GetUnit(ExchangeUnit<T>());
+        unit                          = *gGameData->GetUnit(ExchangeUnit<T>());
         CharacterAppearance appearance;
         appearance          = unit.mAppearance;
         appearance.mUnitId  = (CharacterAppearance::UnitId)(16 + Multiplayer::GetLocalPlayerId());
@@ -85,20 +85,20 @@ namespace MultiMenu {
         if (!T::MULTIPLAYER_LOBBY) {
             appearance.mJob += gender * 17;
         }
-        bool option = data_020ddb30->IsOptionEnabled(8);
+        bool option = gGameData->IsOptionEnabled(8);
 
         CheckReady<T, Network::PACKET_APPEARANCE>(menu);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
-                    cUnit *player = data_020ddb30->GetUnit(16 + i);
+                    cUnit *player = gGameData->GetUnit(16 + i);
                     strcpy(player->mName, name);
                     player->SetAppearance(appearance);
                     player->mFlags |= 1;
                     if (option) {
-                        data_020ddb30->mOptions |= 1 << i;
+                        gGameData->mOptions |= 1 << i;
                     } else {
-                        data_020ddb30->mOptions &= ~(1 << i);
+                        gGameData->mOptions &= ~(1 << i);
                     }
                     menu.mReceived |= 1 << i;
                 } else {
@@ -108,14 +108,14 @@ namespace MultiMenu {
                         CharacterAppearance other;
                         Network::GetInstance()->ReadAppearance(offset, i, &other);
                         Network::GetInstance()->ReadAppearanceName(offset, otherName);
-                        cUnit *player = data_020ddb30->GetUnit(16 + i);
+                        cUnit *player = gGameData->GetUnit(16 + i);
                         player->SetAppearance(other);
                         strcpy(player->mName, otherName);
                         player->mFlags |= 1;
                         if (Network::GetInstance()->ReadAppearanceOption(offset)) {
-                            data_020ddb30->mOptions |= 1 << i;
+                            gGameData->mOptions |= 1 << i;
                         } else {
-                            data_020ddb30->mOptions &= ~(1 << i);
+                            gGameData->mOptions &= ~(1 << i);
                         }
                         if (T::MULTIPLAYER_LOBBY) {
                             cCharacter *character = characters->GetCharacter(i);
@@ -137,14 +137,14 @@ namespace MultiMenu {
 
     template <class T> void ExchangeStats(T &menu) {
         cUnit unit;
-        unit = *data_020ddb30->GetUnit(ExchangeUnit<T>());
+        unit = *gGameData->GetUnit(ExchangeUnit<T>());
         UnitStats stats;
         stats = unit.mStats;
         CheckReady<T, Network::PACKET_STATS>(menu);
         for (u32 i = 0; i < 3; ++i) {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
-                    cUnit *player  = data_020ddb30->GetUnit(16 + i);
+                    cUnit *player  = gGameData->GetUnit(16 + i);
                     player->mStats = stats;
                     player->mFlags |= 1;
                     menu.mReceived |= 1 << i;
@@ -153,7 +153,7 @@ namespace MultiMenu {
                     if (offset) {
                         UnitStats other;
                         Network::GetInstance()->ReadStats(offset, &other);
-                        cUnit *player  = data_020ddb30->GetUnit(16 + i);
+                        cUnit *player  = gGameData->GetUnit(16 + i);
                         player->mStats = other;
                         player->mFlags |= 1;
                         menu.mReceived |= 1 << i;
@@ -176,8 +176,8 @@ namespace MultiMenu {
         u32 count = 0;
         u32 i;
         s32 skillId;
-        Ability *abilities = data_020ddb30->GetUnit(ExchangeUnit<T>())->mAbilities;
-        u8 total           = data_020ddb30->GetUnit(ExchangeUnit<T>())->mAbilityCount;
+        Ability *abilities = gGameData->GetUnit(ExchangeUnit<T>())->mAbilities;
+        u8 total           = gGameData->GetUnit(ExchangeUnit<T>())->mAbilityCount;
         for (i = 0; i < total; ++i) {
             Ability &ability = abilities[i];
             skillId          = ability.mSkillId;
@@ -192,7 +192,7 @@ namespace MultiMenu {
             if (Multiplayer::GetInstance()->IsConnected(i) && !(menu.mReceived & (1 << i))) {
                 if (i == Multiplayer::GetLocalPlayerId()) {
                     u16 id = Multiplayer::GetLocalPlayerId();
-                    data_020ddb08->CopyLeaderAbilities(id);
+                    gCharacterManager->CopyLeaderAbilities(id);
                     menu.mReceived |= 1 << i;
                 } else {
                     u32 j;
@@ -211,7 +211,7 @@ namespace MultiMenu {
                                 ++entry;
                             } while (j < num);
                         }
-                        data_020ddb30->GetUnit(16 + i)->SetAbilities(other, num);
+                        gGameData->GetUnit(16 + i)->SetAbilities(other, num);
                         menu.mReceived |= 1 << i;
                     }
                 }
@@ -237,8 +237,8 @@ namespace MultiMenu {
     }
 
     template <class T> inline void FinishEquipmentExchange(T &menu) {
-        data_020ddb30->CopyPartyIds();
-        data_020ddb08->CreateNetworkParty(1);
+        gGameData->CopyPartyIds();
+        gCharacterManager->CreateNetworkParty(1);
         menu.SetLocalCharacter(Multiplayer::GetLocalPlayerId());
         MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 46;
@@ -254,7 +254,7 @@ namespace MultiMenu {
         for (u32 i = 0; i < 4; ++i) {
             items[i] = *Inventory::GetInstance()->GetEquippedData(ExchangeUnit<T>(), FirstSlot + i);
         }
-        cUnit *unit = data_020ddb30->GetUnit(ExchangeUnit<T>());
+        cUnit *unit = gGameData->GetUnit(ExchangeUnit<T>());
         s32 playerId;
         s32 otherJob;
         s32 job = unit->mAppearance.mJob % 17;
@@ -274,7 +274,7 @@ namespace MultiMenu {
                     offset = Network::GetInstance()->FindPacket(i, PACKET, NULL);
                     if (offset) {
                         playerId = 16 + i;
-                        otherJob = data_020ddb30->GetUnit(playerId)->mAppearance.mJob % 17;
+                        otherJob = gGameData->GetUnit(playerId)->mAppearance.mJob % 17;
                         for (j = 0; j < 4; ++j) {
                             Equipment item;
                             if (FirstSlot == 0) {

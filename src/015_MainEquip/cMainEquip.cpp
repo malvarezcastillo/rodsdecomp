@@ -16,7 +16,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern u16 data_020c4cc0[4][5];
+extern u16 gCardSlotSequences[4][5];
 
 static const MenuRect sButtons[]          = {{224, 176, 255, 192}, {224, 0, 255, 15},   {6, 15, 46, 41},     {42, 15, 82, 41},
                                              {78, 15, 118, 41},    {15, 40, 239, 55},   {15, 56, 239, 71},   {15, 72, 239, 87},
@@ -233,7 +233,7 @@ void cMainEquip::AllocateScreens() {
 void cMainEquip::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -253,11 +253,11 @@ void cMainEquip::LoadGraphics() {
 
     this->InitFaces();
     MenuPalette gray;
-    gray.Load(data_020ddb30->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
-    gray.Load(data_020ddb30->Get2DPath("/up_menu/face/sis1788_gray_f.NCLR"));
+    gray.Load(gGameData->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
+    gray.Load(gGameData->Get2DPath("/up_menu/face/sis1788_gray_f.NCLR"));
     LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mGrayMale, &gray);
     LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mGrayFemale, &gray);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load(MenuManager::GetInstance()->mCharacterSource ? "sis1801_gime_bg_ncl.bin" : "sis1506_menu_bg_ncl.bin");
@@ -285,7 +285,7 @@ void cMainEquip::LoadGraphics() {
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
 
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
 
     InitTextMap(mBg1, mTextChars, mTextPalette, 1);
 }
@@ -451,7 +451,7 @@ void cMainEquip::DrawText() {
     s32 unit;
     if (!MenuManager::GetInstance()->mCharacterSource) {
         u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-        unit      = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
+        unit      = gCharacterManager->GetCharacter(member)->GetAppearance().mUnitId;
     } else {
         unit = MenuManager::GetInstance()->GetCharacterSlot();
     }
@@ -467,7 +467,7 @@ void cMainEquip::DrawText() {
             u32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
             if (slots) {
                 s32 count    = Inventory::GetInstance()->CountEquippedCards(unit, i);
-                u16 sequence = data_020c4cc0[slots - 1][count];
+                u16 sequence = gCardSlotSequences[slots - 1][count];
                 DrawMainCell(&mCells, &mAnimations, 224, 40 + 16 * i, mObjChars, mObjPalette, 1, sequence, 0);
             }
         }
@@ -485,7 +485,7 @@ void cMainEquip::DrawNotice() {
         color   = 12;
         if (slot != 6) {
             u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-            if (data_020ddb08->GetCharacter(member)->mJob == 12 && slot == 0 && (mHasSlot || mSecondWeapon)) {
+            if (gCharacterManager->GetCharacter(member)->mJob == 12 && slot == 0 && (mHasSlot || mSecondWeapon)) {
                 message = 247;
                 color   = 0;
             } else if (mHasSlot) {
@@ -562,7 +562,7 @@ void cMainEquip::DrawButtons() {
         s32 i;
         Face *face = mFaces;
         for (i = 0; i < 3; face++, i++) {
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (!character) {
                 continue;
             }
@@ -604,7 +604,7 @@ void cMainEquip::DrawButtons() {
         s32 i;
         s32 slot              = MenuManager::GetInstance()->mEquipSlot;
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(member);
+        cCharacter *character = gCharacterManager->GetCharacter(member);
         ItemType type         = ITEM_CONSUMPTION;
         s32 unit              = character->GetAppearance().mUnitId;
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &type, NULL);
@@ -673,8 +673,8 @@ void cMainEquip::FreeGraphics() {
 void cMainEquip::Release() {
     if (mSelf) {
         this->FreeGraphics();
-        if (data_020ddb08->GetCharacter(29)) {
-            data_020ddb08->DeleteCharacter(29);
+        if (gCharacterManager->GetCharacter(29)) {
+            gCharacterManager->DeleteCharacter(29);
         }
         mSelf = NULL;
     }
@@ -703,7 +703,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
          MenuManager::GetInstance()->mPreviousMainMenuId == 21 || MenuManager::GetInstance()->mPreviousMainMenuId == 10) &&
         MenuManager::GetInstance()->mCanSelectCharacter) {
         for (s32 i = 0; i < 3; i++) {
-            if (!data_020ddb08->GetCharacter(i)) {
+            if (!gCharacterManager->GetCharacter(i)) {
                 continue;
             }
             s32 button = i + 2;
@@ -720,13 +720,13 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                             local = Multiplayer::GetInstance()->GetLocalId();
                         }
                         if (i != local) {
-                            data_020ddbd8->PlaySound(2);
+                            gSoundManager->PlaySound(2);
                             continue;
                         }
                     }
                     this->SelectCharacter(i);
                     mButtonTimer = 10;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return 1;
                 }
             }
@@ -752,7 +752,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->mTransition          = 10;
                 FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
                 mSwitchSubMenu = true;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -769,7 +769,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                         s32 slot = MenuManager::GetInstance()->mEquipSlot;
                         if (slot < 6) {
                             u8 member = MenuManager::GetInstance()->GetCharacterSlot();
-                            if (data_020ddb08->GetCharacter(member)->mJob == 12 && slot == 0) {
+                            if (gCharacterManager->GetCharacter(member)->mJob == 12 && slot == 0) {
                                 if ((i == 0 && mHasSlot) || (i == 1 && mSecondWeapon)) {
                                     if (i == 1) {
                                         MenuManager::GetInstance()->mSlotOverride = 2;
@@ -777,18 +777,18 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                                     MenuManager::GetInstance()->mTransition                = 8;
                                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                                     MenuManager::GetInstance()->GetMainMenu()->Close();
-                                    data_020ddbd8->PlaySound(0);
+                                    gSoundManager->PlaySound(0);
                                     return 1;
                                 }
                             } else if (slot == i && mHasSlot) {
                                 MenuManager::GetInstance()->mTransition                = 8;
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                                 MenuManager::GetInstance()->GetMainMenu()->Close();
-                                data_020ddbd8->PlaySound(0);
+                                gSoundManager->PlaySound(0);
                                 return 1;
 
                             } else {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                             }
                         } else if (slot == 6 && ((i == 6 && mHasSlot) || (i == 7 && mSecondAccessory))) {
                             if (i == 7) {
@@ -798,22 +798,22 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->mTransition                = 8;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                             MenuManager::GetInstance()->GetMainMenu()->Close();
-                            data_020ddbd8->PlaySound(0);
+                            gSoundManager->PlaySound(0);
                             return 1;
 
                         } else {
-                            data_020ddbd8->PlaySound(2);
+                            gSoundManager->PlaySound(2);
                         }
                     } else if (this->IsPartyMenu()) {
                         if (MenuManager::GetInstance()->mNotice != 21) {
                             this->OpenSlot(i);
                         } else {
-                            data_020ddbd8->PlaySound(2);
+                            gSoundManager->PlaySound(2);
                         }
                     }
                 } else if (mCardMode) {
                     mSlot = i;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 } else {
                     this->SelectSlot(i);
                     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
@@ -883,7 +883,7 @@ u8 cMainEquip::HandleTouch(MenuTouch *touch, u8 result) {
                     }
                     break;
             }
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     return result;
@@ -908,7 +908,7 @@ void cMainEquip::SelectCharacter(u8 member) {
     s32 slot;
     MenuManager *menu = MenuManager::GetInstance();
     slot              = menu->mEquipSlot;
-    if (data_020ddb30->mPartyIds[member] != -1) {
+    if (gGameData->mPartyIds[member] != -1) {
         if (member == menu->GetCharacterSlot()) {
             return;
         }
@@ -917,7 +917,7 @@ void cMainEquip::SelectCharacter(u8 member) {
         menu->CalculateStats(true);
         this->CheckSlots();
         if (!mCardMode) {
-            cCharacter *character = data_020ddb08->GetCharacter(member);
+            cCharacter *character = gCharacterManager->GetCharacter(member);
             bool available        = true;
             if (slot < 8) {
                 s32 unit  = character->GetAppearance().mUnitId;
@@ -968,7 +968,7 @@ void cMainEquip::CheckSlots() {
         case 16:
         case 35:
             unit = MenuManager::GetInstance()->GetCharacterSlot();
-            job  = data_020ddb30->GetUnit(unit)->mAppearance.mJob % 17;
+            job  = gGameData->GetUnit(unit)->mAppearance.mJob % 17;
             break;
         case 22:
             return;
@@ -977,7 +977,7 @@ void cMainEquip::CheckSlots() {
             if (MenuManager::GetInstance()->mPreviousMainMenuId == 27) {
                 for (u32 i = 0; i < 3; i++) {
                     MenuManager *menu = MenuManager::GetInstance();
-                    s32 id            = data_020ddb30->mPartyIds[(u8) i];
+                    s32 id            = gGameData->mPartyIds[(u8) i];
                     if (id == menu->GetCharacterSlot()) {
                         member = i;
                         break;
@@ -988,9 +988,9 @@ void cMainEquip::CheckSlots() {
             }
             if (member == 0xff) {
                 unit = MenuManager::GetInstance()->GetCharacterSlot();
-                job  = data_020ddb30->GetUnit(unit)->mAppearance.mJob % 17;
+                job  = gGameData->GetUnit(unit)->mAppearance.mJob % 17;
             } else {
-                cCharacter *character = data_020ddb08->GetCharacter(member);
+                cCharacter *character = gCharacterManager->GetCharacter(member);
                 unit                  = character->GetAppearance().mUnitId;
                 job                   = character->mJob;
             }
@@ -1009,29 +1009,29 @@ void cMainEquip::CheckSlots() {
     if (type == ITEM_2H_SWORD || type == ITEM_2H_SPEAR || type == ITEM_2H_AX || type == ITEM_KATAR) {
         mLeftDisabled = true;
     }
-    if (unit == 1 && data_020ddb30->mProgress < 1400) {
+    if (unit == 1 && gGameData->mProgress < 1400) {
         mHelmetDisabled = true;
     }
 }
 
 void cMainEquip::OpenSlot(s32 slot) {
     if (slot == 0 && mRightDisabled) {
-        data_020ddbd8->PlaySound(2);
+        gSoundManager->PlaySound(2);
         return;
     }
     if (slot == 1 && mLeftDisabled) {
-        data_020ddbd8->PlaySound(2);
+        gSoundManager->PlaySound(2);
         return;
     }
     if (slot == 2 && mHelmetDisabled) {
-        data_020ddbd8->PlaySound(2);
+        gSoundManager->PlaySound(2);
         return;
     }
     MenuManager::GetInstance()->ClearButtons();
     MenuManager::GetInstance()->mTransition                = 8;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 18;
     MenuManager::GetInstance()->GetMainMenu()->Close();
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
 }
 
 void cMainEquip::SelectSlot(s32 slot) {
@@ -1058,19 +1058,19 @@ void cMainEquip::SelectSlot(s32 slot) {
     s32 job;
     switch (MenuManager::GetInstance()->mCharacterSource) {
         case 0: {
-            cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
+            cCharacter *character = gCharacterManager->GetCharacter(menu->GetCharacterSlot());
             appearance            = character->GetAppearance();
             job                   = character->mJob;
             unit                  = appearance.mUnitId;
             break;
         }
         case 1:
-            appearance = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mAppearance;
+            appearance = gGameData->GetUnit(menu->GetCharacterSlot())->mAppearance;
             job        = appearance.mJob % 17;
             unit       = appearance.mUnitId;
             break;
         default:
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return;
     }
     if (!mCardMode) {
@@ -1100,7 +1100,7 @@ void cMainEquip::SelectSlot(s32 slot) {
     if (!MenuManager::GetInstance()->mCharacterSource) {
         this->CompareEquipment();
     }
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
 }
 
 void cMainEquip::UpdateDetailsButton(s32 slot) {
@@ -1110,7 +1110,7 @@ void cMainEquip::UpdateDetailsButton(s32 slot) {
     }
     s32 enabled = 0;
     u8 member   = MenuManager::GetInstance()->GetCharacterSlot();
-    s32 unit    = data_020ddb08->GetCharacter(member)->GetAppearance().mUnitId;
+    s32 unit    = gCharacterManager->GetCharacter(member)->GetAppearance().mUnitId;
     ItemType type;
     s32 id;
     if (Inventory::GetInstance()->GetEquippedItem(unit, (EquipSlot) slot, &type, &id)) {
@@ -1138,7 +1138,7 @@ void cMainEquip::UpdateDetailsButton(s32 slot) {
 
 void cMainEquip::CheckCardSlots() {
     u8 member                        = MenuManager::GetInstance()->GetCharacterSlot();
-    cCharacter *character            = data_020ddb08->GetCharacter(member);
+    cCharacter *character            = gCharacterManager->GetCharacter(member);
     CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
     s32 slot                         = MenuManager::GetInstance()->mEquipSlot;
     if (slot == 1 && character->mJob == 12) {
@@ -1173,7 +1173,7 @@ void cMainEquip::InitFaces() {
 }
 
 void cMainEquip::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     Face *face = mFaces;
     for (s32 i = 0; i < 3; i++, face++) {
         face->SetCharacter(i);
@@ -1222,7 +1222,7 @@ void cMainEquip::CompareEquipment() {
     if (slot == 8) {
         return;
     }
-    CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
+    CharacterAppearance::UnitId unit = gCharacterManager->GetCharacter(menu->GetCharacterSlot())->GetAppearance().mUnitId;
     Equipment item;
     item = *Inventory::GetInstance()->GetEquippedData(unit, slot);
     u32 id;
@@ -1265,7 +1265,7 @@ void cMainEquip::Face::Init() {
 void cMainEquip::Face::Load(s32 index) {
     this->Free();
     mLoaded               = true;
-    cCharacter *character = data_020ddb08->GetCharacter(index);
+    cCharacter *character = gCharacterManager->GetCharacter(index);
     if (!character) {
         return;
     }
@@ -1279,7 +1279,7 @@ void cMainEquip::Face::Load(s32 index) {
     sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, sex);
     mChars.Load(path);
     u8 color = appearance.mPalette % 8 + gender * 8;
-    strcpy(path, data_020c4d54[color]);
+    strcpy(path, gFacePalettes[color]);
     mPalette.Load(path);
     sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, sex);
     mCells.Load(path);

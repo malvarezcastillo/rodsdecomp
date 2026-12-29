@@ -91,4 +91,4 @@ public:
     }
 };
 
-extern FieldController *data_020ddbbc;
+extern FieldController *gFieldController;

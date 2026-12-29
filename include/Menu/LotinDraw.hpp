@@ -1,12 +1,12 @@
 #pragma once
 
-extern u16 data_020c4cc0[4][5];
+extern u16 gCardSlotSequences[4][5];
 
 namespace MultiMenu {
     inline void DrawNextLabel(LotinMenu &menu) {
         s32 spacing = 24;
         s32 offset  = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             offset  = 6;
         }
@@ -138,7 +138,7 @@ namespace MultiMenu {
                 menu.DrawMessage(menu.mText, 32, 0, &names->mMenuMessage, false, 33, 43 + row * 24, 0, 0);
                 s32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
                 if (slots) {
-                    s32 sequence = data_020c4cc0[slots - 1][0];
+                    s32 sequence = gCardSlotSequences[slots - 1][0];
                     DrawMainCell(&menu.mCells, &menu.mAnimations, 214, 40 + row * 24, menu.mObjChars, menu.mObjPalette, 1,
                                  sequence, 0);
                 }
@@ -198,7 +198,7 @@ namespace MultiMenu {
             s32 offset;
             s32 spacing = 24;
             offset      = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset  = 8;
                 spacing = 0;
             }
@@ -208,7 +208,7 @@ namespace MultiMenu {
         }
         {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 12;
             }
             menu.mMessage.SetMessage(180);

@@ -56,7 +56,7 @@ namespace MultiMenu {
     };
 
     cMultiError::cMultiError() :
-        mMessage(120 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(120 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 48;
         mNextMenuId = 48;
@@ -82,7 +82,7 @@ namespace MultiMenu {
         G2S_SetBG2Offset(0, 0);
 
         u16 slot = 0;
-        switch (data_020ddb30->mMultiplayerMode) {
+        switch (gGameData->mMultiplayerMode) {
             case 0:
                 break;
             case 1:
@@ -95,7 +95,7 @@ namespace MultiMenu {
                 break;
         }
         if (slot != 0xFFFF) {
-            cCharacterManager *characters = data_020ddb08;
+            cCharacterManager *characters = gCharacterManager;
             cCharacter *character         = characters->GetCharacter(slot);
             if (character != NULL) {
                 character->mStats.Refresh(0xFFFF, 0xFFFF);
@@ -103,8 +103,8 @@ namespace MultiMenu {
                 characters->CopyToLeader(slot);
             }
         }
-        if (data_020ddb30->GetDungeonSyncPhase()) {
-            data_020ddb30->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
+        if (gGameData->GetDungeonSyncPhase()) {
+            gGameData->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
         }
     }
 
@@ -121,49 +121,49 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
         mIcon.Init(mCells.mData, mAnimations.mData, NULL);
         mIcon.SetSequence(52, true);
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         InitTextMap(mBg1, mTextChars, mTextPalette, 1);
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -197,18 +197,18 @@ namespace MultiMenu {
 
     u8 cMultiError::HandleTouch(MenuTouch *touch, u8 result) {
         s32 i;
-        GameData *game = data_020ddb30;
+        GameData *game = gGameData;
         Multiplayer *multi;
-        cCharacterManager *characters = data_020ddb08;
+        cCharacterManager *characters = gCharacterManager;
         multi                         = Multiplayer::GetInstance();
         if (FadeManager::GetInstance()->mFading) {
             return 0;
         }
         if (game->mMultiplayerMode == Multiplayer::MODE_WIFI && WifiConnection::GetInstance()->HasFatalError()) {
-            data_020ddbd8->StopBgm(0);
-            data_020ddbd8->StopSound(0, -1);
+            gSoundManager->StopBgm(0);
+            gSoundManager->StopSound(0, -1);
             for (i = 0; i < 20; ++i) {
-                data_020ddbd8->Update();
+                gSoundManager->Update();
                 OS_Sleep(16);
             }
             OS_Terminate();
@@ -269,7 +269,7 @@ namespace MultiMenu {
     }
 
     void cMultiError::DrawText() {
-        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
+        if (gGameData->mMultiplayerMode == Multiplayer::MODE_LOCAL) {
             mMessage.SetMessage(183);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
             if (Multiplayer::GetInstance()->GetLocalError() == 1) {
@@ -279,7 +279,7 @@ namespace MultiMenu {
                 mMessage.SetMessage(56);
                 this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 43, 0, 0);
             }
-        } else if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
+        } else if (gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             mMessage.SetMessage(184);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
             if (Multiplayer::GetInstance()->GetWifi()->HasTimedOut()) {
@@ -303,8 +303,7 @@ namespace MultiMenu {
 
     void cMultiError::DrawIcon() {
         bool visible = true;
-        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI &&
-            Multiplayer::GetInstance()->GetWifi()->HasFatalError()) {
+        if (gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI && Multiplayer::GetInstance()->GetWifi()->HasFatalError()) {
             visible = false;
         }
         if (visible) {

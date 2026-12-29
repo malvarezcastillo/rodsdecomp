@@ -142,10 +142,10 @@ cField::~cField() {
         cMap::GetInstance()->Unload(true);
         SkillManager::GetInstance()->StopAll();
         EffectManager::GetInstance()->RemoveAllEffects();
-        data_020ddb08->StorePartyMember(0);
-        data_020ddb08->StorePartyMember(1);
-        data_020ddb08->StorePartyMember(2);
-        data_020ddb08->DeleteAllCharacters();
+        gCharacterManager->StorePartyMember(0);
+        gCharacterManager->StorePartyMember(1);
+        gCharacterManager->StorePartyMember(2);
+        gCharacterManager->DeleteAllCharacters();
         AttackManager::GetInstance()->Clear();
         FieldCursor::GetInstance()->Reset();
         MenuManager::GetInstance()->UnloadMenus();
@@ -189,8 +189,8 @@ int cField::Init() {
     if (!MenuManager::GetInstance()->GetSubMenu() || MenuManager::GetInstance()->mPreviousMainMenuId != 11) {
         FieldCursor::GetInstance()->Init();
     }
-    data_020ddbbc->ReceivePackets();
-    data_020ddbbc->ReceiveSpawns();
+    gFieldController->ReceivePackets();
+    gFieldController->ReceiveSpawns();
     BOOL running = CAdvManager::GetInstance()->mScript->IsRunning() ? TRUE : FALSE;
     if (!running) {
         cTaskManager::GetInstance()->mHalfFrameRate = true;
@@ -215,7 +215,7 @@ void cField::InitScene() {
         this->SetTextureHeap(0);
         GetGameData()->InitCamera(GetGameData()->mCamera.mDistance, false);
         Renderer::GetInstance()->SetPolygonRange(2, 62);
-        data_020ddbbc->InitTransfers();
+        gFieldController->InitTransfers();
     }
 }
 
@@ -229,14 +229,14 @@ static inline void LoadMap(bool loadScript) {
 
 void cField::LoadData() {
     if (!GetGameData()->mFieldLoaded) {
-        data_020ddbbc->SetUnitSlot(GetLocalId());
-        data_020ddbbc->ResetOffset();
-        cCharacterManager *characters = data_020ddb08;
+        gFieldController->SetUnitSlot(GetLocalId());
+        gFieldController->ResetOffset();
+        cCharacterManager *characters = gCharacterManager;
         if (!GetGameData()->mMultiplayerMode) {
             characters->AddPartyMember(0, 0, true);
             characters->AddPartyMember(GetGameData()->mPartyIds[1], 1, true);
             characters->AddPartyMember(GetGameData()->mPartyIds[2], 2, true);
-            data_020ddbbc->GetUnit()->mUnk_3B0 = 1;
+            gFieldController->GetUnit()->mUnk_3B0 = 1;
         } else {
             characters->CreateNetworkParty(1);
         }
@@ -288,7 +288,7 @@ void cField::LoadData() {
                 pos.y = y;
                 pos.z = z;
                 for (u8 i = 0; i < 3; ++i) {
-                    cCharacter *character = data_020ddb08->GetCharacter(i);
+                    cCharacter *character = gCharacterManager->GetCharacter(i);
                     if (character) {
                         character->SetPosition(pos);
                     }
@@ -302,7 +302,7 @@ void cField::LoadData() {
                 MenuManager::GetInstance()->LoadMessages();
                 MenuManager::GetInstance()->LoadMenu(true, 8);
                 MenuManager::GetInstance()->LoadMenu(false, 39);
-                data_020ddbbc->SetMode(FieldController::MODE_MENU);
+                gFieldController->SetMode(FieldController::MODE_MENU);
                 GetGameData()->mMode = 6;
                 return;
             }
@@ -345,13 +345,13 @@ void cField::LoadData() {
                 this->PositionCharacter(i, GetGameData()->mPosNo);
             }
         }
-        data_020ddb08->DeleteEnemies();
-        data_020ddb08->DeleteNpcs();
+        gCharacterManager->DeleteEnemies();
+        gCharacterManager->DeleteNpcs();
         CMapScript::GetInstance()->SpawnEnemies();
         CMapScript::GetInstance()->LoadNpcs();
         cCharacter *camera = GetGameData()->GetCameraCharacter();
         cVecFx32 target;
-        target.Set(camera->GetPosition() + data_020ddbbc->mOffset.mValue);
+        target.Set(camera->GetPosition() + gFieldController->mOffset.mValue);
         GetGameData()->mCamera.mTarget.Set(target);
         MenuManager::GetInstance()->LoadFieldMenus(true, true);
         MenuManager::GetInstance()->InitMenus();
@@ -370,7 +370,7 @@ void cField::LoadData() {
             // The original checks map type 6 twice.
             if (GetGameData()->mMapType == GameData::MAP_GUILD_1 || GetGameData()->mMapType == GameData::MAP_GUILD_2 ||
                 GetGameData()->mMapType == GameData::MAP_GUILD_2) {
-                data_020ddb08->DeleteNpcs();
+                gCharacterManager->DeleteNpcs();
                 CMapScript::GetInstance()->LoadNpcs();
             }
         }
@@ -381,21 +381,21 @@ void cField::LoadData() {
 
 void cField::PositionCharacter(int index, int position) {
     cVecFx32 pos, target;
-    cCharacter *character = data_020ddb08->GetCharacter(index);
+    cCharacter *character = gCharacterManager->GetCharacter(index);
     pos.Set(position == -1 ? GetGameData()->mPartyPositions[index] : CMapScript::GetInstance()->mPositions[position]);
     character->SetPosition(pos);
-    target.Set(character->GetPosition() + data_020ddbbc->mOffset.mValue);
+    target.Set(character->GetPosition() + gFieldController->mOffset.mValue);
     GetGameData()->mCamera.mTarget.Set(target);
 }
 
 static inline void PlayFieldBgm(GameData *game) {
     int bgm = game->mFieldBgm;
     if (bgm != -1) {
-        if (bgm != data_020ddbd8->GetBgmId(0)) {
-            data_020ddbd8->PlayBgm(bgm, false);
+        if (bgm != gSoundManager->GetBgmId(0)) {
+            gSoundManager->PlayBgm(bgm, false);
         }
     } else {
-        data_020ddbd8->StopBgm(0);
+        gSoundManager->StopBgm(0);
     }
 }
 
@@ -453,7 +453,7 @@ void cField::Update() {
             PrepareMenu(1);
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(FieldController::MODE_MENU);
+            gFieldController->SetMode(FieldController::MODE_MENU);
             cTaskID::GetInstance()->mNext = 3;
             FadeManager::GetInstance()->FadeOut(true, false, 0, 8);
             mRunning = 0;
@@ -465,7 +465,7 @@ void cField::Update() {
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(FieldController::MODE_MENU);
+            gFieldController->SetMode(FieldController::MODE_MENU);
             cTaskID::GetInstance()->mNext = 3;
             if (GetGameData()->mMode == 10) {
                 FadeManager::GetInstance()->FadeOut(true, true, 0, 8);
@@ -480,7 +480,7 @@ void cField::Update() {
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(FieldController::MODE_MENU);
+            gFieldController->SetMode(FieldController::MODE_MENU);
             cTaskID::GetInstance()->mNext = 3;
             FadeManager::GetInstance()->FadeOut(true, true, 0, 1);
             mRunning = 0;
@@ -497,55 +497,55 @@ void cField::UpdateWorld() {
     this->UpdateNetwork(local, wifi);
     int count   = cTaskManager::GetInstance()->mHalfFrameRate ? 2 : 1;
     bool fading = FadeManager::GetInstance()->mFading;
-    data_020ddbbc->GetUnit();
+    gFieldController->GetUnit();
     for (int i = 0; i < count; ++i) {
         cMap::GetInstance()->Update(FX32_ONE);
         EffectManager::GetInstance()->Update(FX32_ONE);
         AttackManager::GetInstance()->Update(FX32_ONE);
         SkillManager::GetInstance()->UpdateHits();
-        if (!data_020ddbbc->mPaused) {
+        if (!gFieldController->mPaused) {
             if (!fading || CAdvManager::GetInstance()->mScript->IsRunning()) {
                 if (i == 0) {
-                    data_020ddbbc->Update(FX32_ONE);
+                    gFieldController->Update(FX32_ONE);
                 }
                 SkillManager::GetInstance()->CheckTraps();
-                data_020ddb08->CheckAttacks();
-                data_020ddb08->UpdateEvents(FX32_ONE);
+                gCharacterManager->CheckAttacks();
+                gCharacterManager->UpdateEvents(FX32_ONE);
                 if (i == 0) {
-                    data_020ddbbc->ReceivePackets();
+                    gFieldController->ReceivePackets();
                 }
             }
-            data_020ddb08->Update(FX32_ONE);
+            gCharacterManager->Update(FX32_ONE);
             if (i == 0) {
-                data_020ddbbc->ReceiveSpawns();
+                gFieldController->ReceiveSpawns();
             }
         }
         SkillManager::GetInstance()->Update();
     }
     if (cTaskID::GetInstance()->mNext != 2) {
-        data_020ddbbc->SetMode(FieldController::MODE_MENU);
+        gFieldController->SetMode(FieldController::MODE_MENU);
         mRunning = 0;
     }
-    data_020ddb08->MoveCharacters(count << FX32_SHIFT);
+    gCharacterManager->MoveCharacters(count << FX32_SHIFT);
     ShortcutManager::GetInstance()->Update();
     if (GetGameData()->mMode != 6) {
-        data_020ddbbc->CheckAreas();
+        gFieldController->CheckAreas();
     }
-    data_020ddbbc->UpdateDungeonSync();
+    gFieldController->UpdateDungeonSync();
     MenuManager::GetInstance()->Update(FX32_ONE);
     GetGameData()->UpdateCameraDistance();
 }
 
 void cField::Draw() {
-    if (!data_020ddbbc->mUnk_F82) {
-        data_020ddb08->DrawShadows();
+    if (!gFieldController->mUnk_F82) {
+        gCharacterManager->DrawShadows();
         if (mDrawCollision) {
             cMap::GetInstance()->DrawCollision();
         }
         if (mDrawMap) {
             cMap::GetInstance()->Draw();
         }
-        data_020ddb08->Draw();
+        gCharacterManager->Draw();
         if (mDrawCharacterSize) {
             Renderer::GetInstance()->Add(&mCharacterSize);
             AttackManager::GetInstance();
@@ -555,7 +555,7 @@ void cField::Draw() {
         Renderer::GetInstance()->Draw();
     } else {
         for (int i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+            cCharacter *character = gCharacterManager->GetCharacter(i + 29);
             if (character) {
                 character->Draw();
             }
@@ -569,7 +569,7 @@ int cField::Exit() {
     cTaskManager::GetInstance()->mHalfFrameRate = false;
     int mode                                    = GetGameData()->mMode;
     if (mode != 6 && mode != 8 && mode != 14 && mode != 9 && mode != 10 && mode != 11) {
-        data_020ddbd8->StopBgm(15);
+        gSoundManager->StopBgm(15);
         if (mode == 15) {
             GetGameData()->mMode = 10;
         }
@@ -589,7 +589,7 @@ void cField::CharacterSize::Draw(DisplayList *manager) {
     G3_PushMtx();
     G3_LoadMtx43(NNS_G3dGlbGetCameraMtx());
     for (int i = 0; i < 32; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             Cylinder cylinder = character->GetCylinder();
             G3_PushMtx();
@@ -617,7 +617,7 @@ void cField::WaitVBlank(int count) {
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
     GX_BeginLoadTexPltt();
-    data_020ddb08->UploadTextures(0);
+    gCharacterManager->UploadTextures(0);
     EffectManager::GetInstance()->UploadTextures(false);
     cModelResourceManager::UploadAllTextures(false);
     cPartikun::UploadTextures(false);
@@ -635,9 +635,9 @@ void cField::UpdateField() {
     this->UpdateWorld();
     cVecFx32 position;
     u8 slot               = GetGameData()->mCamera.mUnit;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
-        cCharacterManager &manager = *data_020ddb08;
+        cCharacterManager &manager = *gCharacterManager;
         character                  = manager.GetCharacter(0);
     }
     if (character) {
@@ -646,7 +646,7 @@ void cField::UpdateField() {
         position.Set(0, 0, 0);
     }
     cVecFx32 target;
-    target.Set(position + data_020ddbbc->mOffset.mValue);
+    target.Set(position + gFieldController->mOffset.mValue);
     CMapScript::GetInstance()->ClampCamera(target);
     GetGameData()->mCamera.mTarget.Set(target);
     CMapScript::GetInstance()->UpdateAreaEffects(target);
@@ -669,7 +669,7 @@ void cField::UpdateCamera() {
 }
 
 void cField::ApplySceneSettings(bool initialize) {
-    mSettings = data_020b4580[mSettingsIndex];
+    mSettings = gScene3DSettings[mSettingsIndex];
     this->ApplySettings(&mSettings);
     this->UpdateCamera();
 }
@@ -684,7 +684,7 @@ void cField::UpdateTimers(bool multiplayer) {
     if (multiplayer && !network->WasSent()) {
         Multiplayer *multi            = Multiplayer::GetInstance();
         GameData *game                = GetGameData();
-        cCharacterManager *characters = data_020ddb08;
+        cCharacterManager *characters = gCharacterManager;
         MenuManager::GetInstance();
         int alive = 0;
         for (int i = 0; i < 3; ++i) {
@@ -742,7 +742,7 @@ void cField::UpdateNetwork(bool local, bool wifi) {
     u16 player;
     Multiplayer *multi            = Multiplayer::GetInstance();
     GameData *game                = GetGameData();
-    cCharacterManager *characters = data_020ddb08;
+    cCharacterManager *characters = gCharacterManager;
     MenuManager::GetInstance();
     bool dungeon = game->mMapType != GameData::MAP_TOWER_CHAT;
     multi->GetLocalId();
@@ -858,9 +858,9 @@ void cField::ChangeMap() {
     }
     u8 previous;
     int leader;
-    GameData &game                = *data_020ddb30;
-    FieldController *field        = data_020ddbbc;
-    cCharacterManager *characters = data_020ddb08;
+    GameData &game                = *gGameData;
+    FieldController *field        = gFieldController;
+    cCharacterManager *characters = gCharacterManager;
     u8 oldCategory                = gMapCategories[field->mPreviousMapType];
     u8 category                   = gMapCategories[(u8) game.mMapType];
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 10 &&
@@ -949,7 +949,7 @@ void cField::ChangeMap() {
         if (GetGameData()->mFlags->Test(GameData::FLAG_FLY_WING_USED)) {
             GetGameData()->mFlags->Clear(GameData::FLAG_FLY_WING_USED);
             {
-                cCharacter *character = data_020ddb08->GetCharacter(1);
+                cCharacter *character = gCharacterManager->GetCharacter(1);
                 if (character) {
                     cVecFx32 pos;
                     pos = position;
@@ -960,7 +960,7 @@ void cField::ChangeMap() {
                 }
             }
             {
-                cCharacter *character = data_020ddb08->GetCharacter(2);
+                cCharacter *character = gCharacterManager->GetCharacter(2);
                 if (character) {
                     cVecFx32 pos;
                     pos = position;

@@ -96,7 +96,7 @@ public:
         cFieldMenu *menu = dynamic_cast<cFieldMenu *>(MenuManager::GetInstance()->GetSubMenu());
         if (mSaveResult[mSelection] == SaveManager::SUCCESS) {
             if (reload) {
-                data_020ddb08->RemovePartyMember(0);
+                gCharacterManager->RemovePartyMember(0);
                 this->PreviewParty(mSelection);
             }
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
@@ -106,7 +106,7 @@ public:
             }
         } else {
             if (reload) {
-                data_020ddb08->RemovePartyMember(0);
+                gCharacterManager->RemovePartyMember(0);
             }
             MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
             if (menu) {
@@ -181,7 +181,7 @@ void cMainDataLoad::AllocateScreens() {
 void cMainDataLoad::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -209,7 +209,7 @@ void cMainDataLoad::LoadGraphics() {
         }
     }
     this->LoadFaces();
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -232,9 +232,9 @@ void cMainDataLoad::LoadGraphics() {
         CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2, false);
     }
     buffer.Free();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         this->ResetText();
@@ -267,7 +267,7 @@ void cMainDataLoad::Init() {
     if (mSaveResult[mSelection] == SaveManager::SUCCESS) {
         this->PreviewParty(mSelection);
     }
-    data_020ddb30->CopyPartyIds();
+    gGameData->CopyPartyIds();
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
@@ -351,7 +351,7 @@ s32 cMainDataLoad::Draw() {
         }
         if (mStep >= 16 && mStep < 32) {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 2;
             }
             s32 y = MenuManager::GetInstance()->GetButtonState(3) ? 155 : 154;
@@ -359,7 +359,7 @@ s32 cMainDataLoad::Draw() {
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 76 + offset, y, 0, 0);
 
             offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 12;
             }
             y = MenuManager::GetInstance()->GetButtonState(4) ? 155 : 154;
@@ -524,12 +524,12 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                         if (mSelection != slot) {
                             mSelection = slot;
                             this->UpdatePartyPreview(true);
-                            data_020ddbd8->PlaySound(0);
+                            gSoundManager->PlaySound(0);
                         } else if (mSaveResult[mSelection] == SaveManager::SUCCESS) {
                             ++mStep;
-                            data_020ddbd8->PlaySound(0);
+                            gSoundManager->PlaySound(0);
                         } else {
-                            data_020ddbd8->PlaySound(2);
+                            gSoundManager->PlaySound(2);
                         }
                     }
                 }
@@ -541,15 +541,15 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                     result                                     = 1;
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
-                    data_020ddb30->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
-                    data_020ddbd8->PlaySound(1);
+                    gGameData->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
+                    gSoundManager->PlaySound(1);
                     MenuManager::GetInstance()->mTransition                = 8;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-                    data_020ddb30->mMode = 0;
+                    gFieldController->SetMode(FieldController::MODE_FIELD);
+                    gGameData->mMode = 0;
                     Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 }
             }
@@ -586,22 +586,22 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 3) {
                     cTaskID::GetInstance()->mNext = 2;
-                    data_020ddbd8->PlaySound(33);
-                    data_020ddbd8->StopBgm(20);
-                    data_020ddb08->RemovePartyMember(0);
-                    data_020ddb30->LoadSaveData(&mSaveData[mSelection]);
-                    data_020ddb30->mPosNo = -1;
-                    data_020ddb30->CopyPartyIds();
+                    gSoundManager->PlaySound(33);
+                    gSoundManager->StopBgm(20);
+                    gCharacterManager->RemovePartyMember(0);
+                    gGameData->LoadSaveData(&mSaveData[mSelection]);
+                    gGameData->mPosNo = -1;
+                    gGameData->CopyPartyIds();
                     MenuManager::GetInstance()->mTransition                = 7;
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
+                    gFieldController->SetMode(FieldController::MODE_FIELD);
                     if (mSaveData[mSelection].mProgress == 0) {
-                        data_020ddb30->mMode = 1;
+                        gGameData->mMode = 1;
                     } else {
-                        data_020ddb30->mMode = 7;
+                        gGameData->mMode = 7;
                     }
                     mStep = 0x100;
                 }
@@ -613,7 +613,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                     result                                     = 1;
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 4) {
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     ++mStep;
                 }
             }
@@ -644,7 +644,7 @@ bool cMainDataLoad::CancelButton(MenuTouch *touch, u8 index) {
 }
 
 void cMainDataLoad::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (s32 slot = 0; slot < 2; ++slot) {
         for (s32 i = 0; i < 3; ++i) {
@@ -661,7 +661,7 @@ void cMainDataLoad::LoadFaces() {
             u16 id                         = 0x1600 + gender * 0x80 + face;
             sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
             mFaces[slot][i].mChars.Load(path);
-            sprintf(path, "%s", data_020c4d54[color]);
+            sprintf(path, "%s", gFacePalettes[color]);
             mFaces[slot][i].mPalette.Load(path);
             sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
             mFaces[slot][i].mCells.Load(path);
@@ -707,7 +707,7 @@ void cMainDataLoad::LoadBackground(s32 screen, bool copy) {
     char name[64];
     // The two screens are the slot list and the confirmation dialog.
     const char *path;
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     switch (screen) {
         case 0: {
             s32 index = 0;
@@ -743,7 +743,7 @@ void cMainDataLoad::CopyBackground() {
 }
 
 void cMainDataLoad::PreviewParty(s32 slot) {
-    cUnit *unit = data_020ddb30->GetUnit(0);
+    cUnit *unit = gGameData->GetUnit(0);
     UnitStats stats;
     MenuManager *menu = MenuManager::GetInstance();
     StatModifiers modifiers;
@@ -751,7 +751,7 @@ void cMainDataLoad::PreviewParty(s32 slot) {
     memcpy((void *) unit, mSaveData[slot].mUnits[0], sizeof(cUnit));
     unit->mStats   = stats;
     unit->mBonuses = modifiers;
-    data_020ddb08->AddPartyMember(0, 0, false);
+    gCharacterManager->AddPartyMember(0, 0, false);
     MenuManager::GetInstance()->SetStats(&stats, &modifiers);
 }
 

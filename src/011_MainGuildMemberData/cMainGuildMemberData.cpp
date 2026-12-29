@@ -63,7 +63,7 @@ static GuildCell sCells[]     = {{2, 24, 48}, {91, 44, 152}, {91, 148, 152}, {0,
 static GuildButton sButtons[] = {{44, 152, 72, 20}, {148, 152, 72, 20}, {224, 176, 32, 16}};
 
 cMainGuildMemberData::cMainGuildMemberData() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
     mPressed(0),
     mUnitId(0) {
@@ -129,7 +129,7 @@ void cMainGuildMemberData::LoadGraphics() {
     UnitStats stats;
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -142,7 +142,7 @@ void cMainGuildMemberData::LoadGraphics() {
     }
     mCells.Load("sis1505_icon.NCER");
     mAnimations.Load("sis1505_icon.NANR");
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1801_gime_bg_ncl.bin");
@@ -170,9 +170,9 @@ void cMainGuildMemberData::LoadGraphics() {
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
     buffer.Free();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_gminfo.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_gminfo.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_1E0 = 0;
@@ -190,11 +190,11 @@ void cMainGuildMemberData::LoadGraphics() {
         case 15:
         case 34: {
             u8 id      = MenuManager::GetInstance()->GetCharacterSlot();
-            appearance = data_020ddb30->GetUnit(id)->mAppearance;
+            appearance = gGameData->GetUnit(id)->mAppearance;
             id         = MenuManager::GetInstance()->GetCharacterSlot();
-            stats      = data_020ddb30->GetUnit(id)->mStats;
+            stats      = gGameData->GetUnit(id)->mStats;
             unit       = MenuManager::GetInstance()->GetCharacterSlot();
-            inParty    = data_020ddb30->IsInParty(unit);
+            inParty    = gGameData->IsInParty(unit);
             ItemType type;
             s32 itemId;
             if (Inventory::GetInstance()->GetEquippedItem(unit, SLOT_HELMET, &type, &itemId)) {
@@ -205,7 +205,7 @@ void cMainGuildMemberData::LoadGraphics() {
             }
             if (inParty) {
                 for (s32 i = 0; i < 3; ++i) {
-                    if (unit == data_020ddb08->GetCharacter(i)->GetAppearance().mUnitId) {
+                    if (unit == gCharacterManager->GetCharacter(i)->GetAppearance().mUnitId) {
                         slot = i;
                         break;
                     }
@@ -224,10 +224,10 @@ void cMainGuildMemberData::LoadGraphics() {
             break;
         }
     }
-    cCharacter *preview = data_020ddb08->CreateCharacter(PreviewSlot, appearance, 0, true);
+    cCharacter *preview = gCharacterManager->CreateCharacter(PreviewSlot, appearance, 0, true);
     if (preview) {
         cVecFx32 position;
-        data_020ddbbc->ScreenToWorld(74, 130, &position, 136);
+        gFieldController->ScreenToWorld(74, 130, &position, 136);
         if (appearance.mJob == 32) {
             position.z += 4;
         }
@@ -266,8 +266,8 @@ void cMainGuildMemberData::FreeGraphics() {
 
 void cMainGuildMemberData::Release() {
     this->FreeGraphics();
-    if (data_020ddb08->GetCharacter(PreviewSlot)) {
-        data_020ddb08->DeleteCharacter(PreviewSlot);
+    if (gCharacterManager->GetCharacter(PreviewSlot)) {
+        gCharacterManager->DeleteCharacter(PreviewSlot);
     }
 }
 
@@ -313,7 +313,7 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->SetMode(35);
                             break;
                     }
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 1:
@@ -338,7 +338,7 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->SetMode(36);
                             break;
                     }
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 2:
@@ -363,7 +363,7 @@ u8 cMainGuildMemberData::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->SetMode(33);
                             break;
                     }
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
                 break;
         }
@@ -443,7 +443,7 @@ void cMainGuildMemberData::DrawText() {
     }
     spacing = 24;
     x       = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 0;
         x       = -2;
     }
@@ -454,7 +454,7 @@ void cMainGuildMemberData::DrawText() {
     menu->SetMenuMessage(178);
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 139 + x, 80, 0, spacing);
     if (IsSavedUnit(mUnitId)) {
-        cUnit *unit = data_020ddb30->GetUnit(mUnitId);
+        cUnit *unit = gGameData->GetUnit(mUnitId);
         settings    = unit->mSettings;
         index       = unit->mPerson;
         if (mUnitId >= 1 && mUnitId <= 4) {
@@ -476,7 +476,7 @@ void cMainGuildMemberData::DrawText() {
         s32 y = mPressed == 0 ? 1 : 0;
         menu->SetMenuMessage(428);
         s32 gap = 15;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             gap = 0;
         }
         this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 47, 156 + y, 0, gap);

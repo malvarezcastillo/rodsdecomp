@@ -61,7 +61,7 @@ public:
 };
 
 cMainOption::cMainOption() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
     mMenuId                                     = 31;
     mNextMenuId                                 = 31;
@@ -111,7 +111,7 @@ void cMainOption::AllocateScreens() {
 void cMainOption::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -134,7 +134,7 @@ void cMainOption::LoadGraphics() {
         mRight[i].Init(mCells.mData, mAnimations.mData, NULL);
         mRight[i].SetSequence(23, true);
     }
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -166,9 +166,9 @@ void cMainOption::LoadGraphics() {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_option.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_option.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_58 = 0;
@@ -244,9 +244,9 @@ void cMainOption::DrawText() {
     }
     s32 offset;
     s32 option;
-    option = (data_020ddb30->mOptions & 8) ? 1 : 0;
+    option = (gGameData->mOptions & 8) ? 1 : 0;
     offset = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         if (option == 1) {
             offset = 6;
         } else {
@@ -257,13 +257,13 @@ void cMainOption::DrawText() {
     this->DrawMessage(mText, 32, 0, &mMessage, false, option ? offset + 170 : offset + 154, 38, 0, 0);
 
     offset = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         offset -= 2;
     }
-    mMessage.SetMessage(5 + data_020ddb30->GetTextSpeed());
+    mMessage.SetMessage(5 + gGameData->GetTextSpeed());
     this->DrawMessage(mText, 32, 0, &mMessage, false, offset + 172, 70, 0, 0);
 
-    option = data_020ddb30->IsOptionEnabled(16);
+    option = gGameData->IsOptionEnabled(16);
     mMessage.SetMessage(8 + option);
     this->DrawMessage(mText, 32, 0, &mMessage, false, 176, 102, 0, 0);
 }
@@ -359,7 +359,7 @@ u8 cMainOption::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->Close();
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
             MenuManager::GetInstance()->GetSubMenu()->Close();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     for (s32 i = 0; i < 6; ++i) {
@@ -374,21 +374,21 @@ u8 cMainOption::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->SetButtonState(index, 1, 0);
                 switch (i % 3) {
                     case 0:
-                        data_020ddb30->mOptions ^= 8;
-                        data_020ddb30->SetOption(1, data_020ddb30->IsOptionEnabled(8));
+                        gGameData->mOptions ^= 8;
+                        gGameData->SetOption(1, gGameData->IsOptionEnabled(8));
                         break;
                     case 1:
                         if (i / 3 == 0) {
-                            data_020ddb30->mTextSpeed = (data_020ddb30->mTextSpeed + 2) % 3;
+                            gGameData->mTextSpeed = (gGameData->mTextSpeed + 2) % 3;
                         } else {
-                            data_020ddb30->mTextSpeed = (data_020ddb30->mTextSpeed + 4) % 3;
+                            gGameData->mTextSpeed = (gGameData->mTextSpeed + 4) % 3;
                         }
                         break;
                     case 2:
-                        data_020ddb30->mOptions ^= 16;
+                        gGameData->mOptions ^= 16;
                         break;
                 }
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }

@@ -28,7 +28,7 @@ s32 CAdvMessage::Init() {
 void CAdvMessage::Update() {}
 
 void CAdvMessage::LoadMesData(const char *file) {
-    GameData *game         = data_020ddb30;
+    GameData *game         = gGameData;
     cFieldMenuMode *window = MenuManager::GetInstance()->mMainMenu;
     const char *path       = game->GetLocalizedPath(file, 0);
     static_cast<cMainEffect *>(window)->LoadMessage(path);
@@ -57,9 +57,9 @@ void CAdvMessage::RegisterTalkInfo(const char *name, s32 id, fx32 offsetY, s32 o
     memset(buffer, 0, sizeof(buffer));
     u16 *dst = buffer;
     if (strcmp(name, "<HERO>") == 0) {
-        name = data_020ddb30->mUnits[0].mName;
+        name = gGameData->mUnits[0].mName;
     } else if (strcmp(name, "<HEROINE>") == 0) {
-        name = data_020ddb30->mUnits[1].mName;
+        name = gGameData->mUnits[1].mName;
     }
     for (;;) {
         u16 ch;

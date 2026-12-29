@@ -114,7 +114,7 @@ The [open-source GameSpy SDK](https://github.com/nitrocaster/GameSpy) is newer t
 | `Lua_*` | Verified. The name each function is registered with. See [scripts.md](scripts.md). |
 | Lua, dlmalloc and the GameSpy SDK | Verified. Compiled from source. |
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
-| Everything else, such as the methods of `cOverlayManager` | Chosen for this project. |
+| Everything else, such as the methods of `cOverlayManager` | Chosen for this project, from what the code does. Some are [guesses](#guesses). |
 
 [evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for each library name. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. Names with low certainty, which only rest on similarity to code that has changed, are not used in `symbols.txt` until the source confirms them.
 
@@ -129,6 +129,19 @@ In NitroDWC, the file names in `ac`, `auth`, `bm` and `util` come from the disas
 In the Metrowerks C++ runtime, the file names `cxxabi_vec.cpp` and `cxxabi_dynamic_cast.cpp` were chosen for this project, by analogy with `cxxabi_rtti.cpp`.
 
 `operator new` takes a heap index and two more parameters that are always 0. Its declaration in `include/System/Memory.hpp` assumes that these are a file name and a line number.
+
+### Guesses
+
+The code shows what these functions, members and constants do, but not clearly what they are for. A better name is welcome.
+
+| Area | Names |
+| --- | --- |
+| Network | `SetSent`, `WasSent`, `SendLastMapChange`, `ReadLastMapChange`, `SendDungeonRequest`, `ClearBuffers`, `IsBusy`, `IsReady`, `UpdateTimeouts`, `GetNextDungeonNo`, `GetNextPosition` |
+| Field and map | `UpdateOverlayHeap`, `mExitRequest`, `mPaused`, `FLAG_QUEST_CLEARED`, `FLAG_RETURN_TO_TOWN_MENU`, `FLAG_FLY_WING_USED` |
+| Characters | `UpdateStates`, `StorePartyMember`, `SaveNetworkUnit`, `ActivateEnemy`, `GetRetreatRange`, `IsStanding`, `HasMotionFlag`, `SetMotionFlag`, `TurnTo`, `UpdateThink`, `SelectHighestPriority`, `GetSkillMessage`, `GetSkillDetailMessage`, `mRebirthCount`, `mInitialStatusPoints`, `mHitCooldown`, `mMotionSet`, `FLAG_OWN_COLOR`, `FLAG_CAST_PENDING`, `REVERSED_BLESSING` |
+| Skills | `IsTargetedMagic`, `CreateFinalAttack`, `StrikePositions`, `StrikeLine`, `ShootMagic`, `CastAreaMagic`, `mValue`, `mValue2`, `mChargedValue`, `CATEGORY_PHYSICAL_BUFF`, `CATEGORY_MAGIC_BUFF`, `CATEGORY_PHYSICAL_DEBUFF`, `CATEGORY_MAGIC_DEBUFF` |
+| Menus | `CancelShortcutSkill`, `mCanSelectCharacter`, `mHasEventPosition`, `mSlotOverride`, `mCardMode`, `DrawStatusText`, `mNewCharacter` |
+| System and graphics | `GetMovementScale`, `SetMovementScale`, `IsBg0As3D`, `GetPhysicalType`, `AllocateBlock`, `InitScene` |
 
 ## Symbols and prototypes
 

@@ -114,7 +114,7 @@ public:
         bool ready = false;
         if (quest->mBeforeClear == -1) {
             ready = true;
-        } else if (quest->mBeforeClear != -1 && data_020ddb30->mFlags->Test(quest->mBeforeClear)) {
+        } else if (quest->mBeforeClear != -1 && gGameData->mFlags->Test(quest->mBeforeClear)) {
             ready = true;
         }
         return ready;
@@ -150,7 +150,7 @@ public:
 };
 
 cMainQuest::cMainQuest() :
-    mQuestName(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mQuestName(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
     mSelf                                       = this;
     mMenuId                                     = 22;
@@ -209,7 +209,7 @@ void cMainQuest::AllocateScreens() {
 void cMainQuest::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -230,7 +230,7 @@ void cMainQuest::LoadGraphics() {
     mNext.SetSequence(19, true);
     mPrevious.Init(mCells.mData, mAnimations.mData, NULL);
     mPrevious.SetSequence(20, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     char path[64];
     {
@@ -264,9 +264,9 @@ void cMainQuest::LoadGraphics() {
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
     mBackgroundLoaded = true;
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_quest_name.msg", 0));
         mQuestName.SetData(mMessageBuffer.mData);
         mQuestName.SetMessage(0);
         mQuestName.mLineSpacing = 4;
@@ -424,7 +424,7 @@ void cMainQuest::LoadPalette(cNtrPltRamBlk *block, const char *path) {
 void cMainQuest::DrawText() {
     // The original also fetches the menu manager before taking the game data pointer.
     MenuManager::GetInstance();
-    GameData *data = data_020ddb30;
+    GameData *data = gGameData;
     s32 title, notice;
     s32 current;
     s32 color = 0;
@@ -438,7 +438,7 @@ void cMainQuest::DrawText() {
         }
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 44, 30, 0, 0);
         s32 spacing = 24;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         MenuManager::GetInstance()->SetMenuMessage(191);
@@ -517,7 +517,7 @@ void cMainQuest::DrawText() {
             }
         } else {
             bool ready = this->HasPrerequisite(quest);
-            if (quest->mProgress && quest->mProgress <= data_020ddb30->mProgress && ready) {
+            if (quest->mProgress && quest->mProgress <= gGameData->mProgress && ready) {
                 this->DrawSideQuest(quest, current, 51 + i * 16);
             } else {
                 this->DrawUnknownQuest(51 + i * 16);
@@ -531,7 +531,7 @@ void cMainQuest::DrawButtons() {
     bool complete;
     s32 visible;
     MenuManager *menu = MenuManager::GetInstance();
-    data              = data_020ddb30;
+    data              = gGameData;
     s16 list          = menu->mQuestView;
     if (MenuManager::GetInstance()->GetMode() == 9) {
         u8 sequence = menu->GetButtonState(3) ? 14 : 13;
@@ -641,7 +641,7 @@ void cMainQuest::VBlank(s32 arg) {
         MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
         if (!mBackgroundLoaded) {
             cBuffer buffer(0);
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1525_qujo_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1525_qujo_bg1_nsc.bin"));
             {
                 cNsc screen(buffer.mData);
                 CopyBgScreen(screen, mBg3, mBgChars, mBgPalette, 3, false);
@@ -726,8 +726,8 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-                    data_020ddb30->mMode = 7;
+                    gFieldController->SetMode(FieldController::MODE_FIELD);
+                    gGameData->mMode = 7;
                     this->MarkPagesViewed();
                     char path[64];
                     sprintf(path, "/script/quest/bar_07.lbn");
@@ -744,7 +744,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                 MenuManager::GetInstance()->GetSubMenu()->Close();
             }
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     if (MenuManager::GetInstance()->GetMode() == 9) {
@@ -760,7 +760,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 menu->SetButtonState(3, 1, 0);
                 this->ConfirmQuest();
                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     } else {
@@ -782,7 +782,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 this->LoadPage();
                 menu->mItemId                                     = mListPage * 6 + mRow;
                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         if (list == 0 && this->HitButton(touch, 2)) {
@@ -804,7 +804,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 this->LoadPage();
                 menu->mItemId                                     = mListPage * 6 + mRow;
                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -822,7 +822,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 mListPage = (mListPage + 1) % mPageCount;
                 this->LoadPage();
                 this->SelectFirstRow();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         if (this->HitButton(touch, 5)) {
@@ -838,7 +838,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                 mListPage = (mListPage + mPageCount - 1) % mPageCount;
                 this->LoadPage();
                 this->SelectFirstRow();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -855,11 +855,11 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                     if (MenuManager::GetInstance()->GetMode() == 9) {
                         this->ConfirmQuest();
                     }
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 } else {
                     mRow = i;
                     this->UpdateSelection();
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             }
         }
@@ -891,16 +891,16 @@ void cMainQuest::ConfirmQuest() {
     u8 row                   = mRow;
     cQuestInfo::Quest *quest = cQuestInfo::GetInstance()->GetQuest(row);
     ready                    = this->HasPrerequisite(quest);
-    if (quest->mProgress > data_020ddb30->mProgress || !ready) {
+    if (quest->mProgress > gGameData->mProgress || !ready) {
         MenuManager::GetInstance()->mNotice     = 20;
         MenuManager::GetInstance()->mNoticeTime = 120;
         return;
     }
     // The first flag is read even though only the third one blocks confirmation.
     if (quest->mFlags[0]) {
-        data_020ddb30->mFlags->Test(quest->mFlags[0]);
+        gGameData->mFlags->Test(quest->mFlags[0]);
     }
-    if (quest->mFlags[2] && data_020ddb30->mFlags->Test(quest->mFlags[2])) {
+    if (quest->mFlags[2] && gGameData->mFlags->Test(quest->mFlags[2])) {
         MenuManager::GetInstance()->mNotice     = 20;
         MenuManager::GetInstance()->mNoticeTime = 120;
         return;
@@ -962,12 +962,12 @@ void cMainQuest::MarkPagesViewed() {
         for (s32 i = 0; i < 6; ++i) {
             cQuestInfo::Quest *quest = cQuestInfo::GetInstance()->GetQuest(i);
             if (list == 1) {
-                if (quest->mFlags[0] && data_020ddb30->mFlags->Test(quest->mFlags[0])) {
+                if (quest->mFlags[0] && gGameData->mFlags->Test(quest->mFlags[0])) {
                     cQuestInfo::GetInstance()->SetState(quest->mId, 0, true);
                 }
             } else {
                 bool ready = this->HasPrerequisite(quest);
-                if (quest->mProgress <= data_020ddb30->mProgress && ready) {
+                if (quest->mProgress <= gGameData->mProgress && ready) {
                     cQuestInfo::GetInstance()->SetState(quest->mId, 0, true);
                 }
             }
@@ -980,7 +980,7 @@ void cMainQuest::MarkPagesViewed() {
 }
 
 void cMainQuest::CheckMainCompletion() {
-    if (data_020ddb30->mProgress >= 1400) {
+    if (gGameData->mProgress >= 1400) {
         mMainComplete = true;
     }
 }
@@ -997,7 +997,7 @@ void cMainQuest::CheckSideCompletion() {
                 info->Load(i / 6, list);
             }
             s32 flag = cQuestInfo::GetInstance()->mQuests[i % 6].mFlags[2];
-            if (flag && data_020ddb30->mFlags->Test(flag)) {
+            if (flag && gGameData->mFlags->Test(flag)) {
                 ++count;
             }
         }
@@ -1024,7 +1024,7 @@ void cMainQuest::FindMainQuest() {
         mMainRow  = 0;
         return;
     }
-    if (data_020ddb30->mProgress >= 1400) {
+    if (gGameData->mProgress >= 1400) {
         mMainPage = 14;
         mMainRow  = 0;
         return;

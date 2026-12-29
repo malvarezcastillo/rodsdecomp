@@ -247,9 +247,9 @@ bool cFieldMenuMode::AdvanceText(cMessage *message, bool enabled) {
     if (enabled) {
         if (mCharTimer == 0 && mCharDelay != 0) {
             mCharTimer = mCharDelay;
-            if (data_020ddb30->mTextSpeed == 0) {
+            if (gGameData->mTextSpeed == 0) {
                 ++mCharsShown;
-            } else if (data_020ddb30->mTextSpeed == 1) {
+            } else if (gGameData->mTextSpeed == 1) {
                 if (mCharsShown < message->mLength) {
                     mCharsShown += 3;
                     if (mCharsShown > message->mLength) {

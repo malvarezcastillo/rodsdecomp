@@ -83,7 +83,7 @@ namespace MultiMenu {
 
         void PrepareCharacter() {
             this->StartExchange();
-            cCharacterManager *characters = data_020ddb08;
+            cCharacterManager *characters = gCharacterManager;
             characters->SaveUnit(Multiplayer::GetLocalPlayerId());
             characters->CopyToLeader(Multiplayer::GetLocalPlayerId());
         }
@@ -157,7 +157,7 @@ namespace MultiMenu {
     };
 
     cMultiLobby::cMultiLobby() :
-        mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 46;
         mNextMenuId = 46;
@@ -179,8 +179,8 @@ namespace MultiMenu {
         mLoadedBackground = 0;
         this->SetPage(0);
         mLocalId         = Multiplayer::GetLocalPlayerId();
-        mChooseFloor     = data_020ddb30->mFloor == 0;
-        mLastFloorOption = data_020ddb30->GetLastFloorOption();
+        mChooseFloor     = gGameData->mFloor == 0;
+        mLastFloorOption = gGameData->GetLastFloorOption();
         for (u32 i = 0; i < 3; ++i) {
             mVotes[i] = NO_VOTE;
         }
@@ -297,7 +297,7 @@ namespace MultiMenu {
                         } else if (i == 1) {
                             this->PrepareCharacter();
                         }
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
@@ -311,7 +311,7 @@ namespace MultiMenu {
                 if ((touch->flags & MenuTouch::Released) && MenuManager::GetInstance()->mPressedButton == 0) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 0);
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
             }
             if (mReceived != mPlayers) {
@@ -329,7 +329,7 @@ namespace MultiMenu {
                             if (!(mReceived & (1 << mLocalId))) {
                                 mReceived |= 1 << mLocalId;
                             }
-                            data_020ddbd8->PlaySound(0);
+                            gSoundManager->PlaySound(0);
                         }
                     }
                 }
@@ -439,10 +439,10 @@ namespace MultiMenu {
             cBuffer buffer(0);
             switch (mBackground) {
                 case 0:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
                     break;
                 case 1:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1981_loby_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1981_loby_bg1_nsc.bin"));
                     break;
                 default:
                     return;
@@ -612,20 +612,20 @@ namespace MultiMenu {
             offset = Network::GetInstance()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL);
             if (offset) {
                 Network::GetInstance()->ReadDungeonLayout(offset, &floor, &type, &number, &gimmick, &start, &goal);
-                data_020ddb30->mFloor       = floor;
-                data_020ddb30->mDungeonType = type;
-                data_020ddb30->mDungeonNo   = number;
-                data_020ddb30->mGimmick     = gimmick;
-                data_020ddb30->mStart       = start;
-                data_020ddb30->mGoal        = goal;
+                gGameData->mFloor       = floor;
+                gGameData->mDungeonType = type;
+                gGameData->mDungeonNo   = number;
+                gGameData->mGimmick     = gimmick;
+                gGameData->mStart       = start;
+                gGameData->mGoal        = goal;
                 for (u32 i = 0; i < 9; ++i) {
-                    areas[i]                        = Network::GetInstance()->ReadDungeonArea(offset, i);
-                    data_020ddb30->mAreas[(s32) i]  = areas[i];
-                    routes[i]                       = Network::GetInstance()->ReadDungeonRoutes(offset, i);
-                    data_020ddb30->mRoutes[(s32) i] = routes[i];
+                    areas[i]                    = Network::GetInstance()->ReadDungeonArea(offset, i);
+                    gGameData->mAreas[(s32) i]  = areas[i];
+                    routes[i]                   = Network::GetInstance()->ReadDungeonRoutes(offset, i);
+                    gGameData->mRoutes[(s32) i] = routes[i];
                     if (i < 4) {
-                        values[i]                            = Network::GetInstance()->ReadDungeonGimmickData(offset, i);
-                        data_020ddb30->mGimmickData[(s32) i] = values[i];
+                        values[i]                        = Network::GetInstance()->ReadDungeonGimmickData(offset, i);
+                        gGameData->mGimmickData[(s32) i] = values[i];
                     }
                 }
                 mReceived = 1;
@@ -658,7 +658,7 @@ namespace MultiMenu {
         } else {
             this->ReadCountdown();
         }
-        GameData *game = data_020ddb30;
+        GameData *game = gGameData;
         floor          = game->mFloor;
         type           = game->mDungeonType;
         number         = game->mDungeonNo;
@@ -706,7 +706,7 @@ namespace MultiMenu {
                     for (u32 j = 0; j < 5; ++j) {
                         enemies[i][j] = FirstArea == 0 ? Network::GetInstance()->ReadFirstEnemyBlock(offset, i, j)
                                                        : Network::GetInstance()->ReadSecondEnemyBlock(offset, i, j);
-                        data_020ddb30->mEnemies[(s32) (i + FirstArea)][(s32) j] = enemies[i][j];
+                        gGameData->mEnemies[(s32) (i + FirstArea)][(s32) j] = enemies[i][j];
                     }
                 }
                 mReceived = 1;
@@ -731,7 +731,7 @@ namespace MultiMenu {
         }
         for (u32 i = 0; i < COUNT; ++i) {
             for (u32 j = 0; j < 5; ++j) {
-                enemies[i][j] = data_020ddb30->mEnemies[(s32) (i + FirstArea)][(s32) j];
+                enemies[i][j] = gGameData->mEnemies[(s32) (i + FirstArea)][(s32) j];
             }
         }
         if (FirstArea == 0) {
@@ -743,8 +743,8 @@ namespace MultiMenu {
             if (FirstArea == 0) {
                 this->SetPage(9);
             } else {
-                data_020ddb30->mFlags->SetRange(GameData::FLAG_SWITCHES, 3, false);
-                GameData *game     = data_020ddb30;
+                gGameData->mFlags->SetRange(GameData::FLAG_SWITCHES, 3, false);
+                GameData *game     = gGameData;
                 Multiplayer *multi = Multiplayer::GetInstance();
                 multi->CreateExchangeToken(game->GetWifiUser(), &mToken);
                 this->SetPage(10);
@@ -767,9 +767,9 @@ namespace MultiMenu {
                     if (offset) {
                         DWCFriendData token = Network::GetInstance()->ReadExchangeToken(offset);
                         if (IsLocal()) {
-                            data_020ddb30->UpdateFriend(&token, 1, data_020ddb30->GetUnit(16 + i)->mName);
+                            gGameData->UpdateFriend(&token, 1, gGameData->GetUnit(16 + i)->mName);
                         } else if (IsWifi()) {
-                            data_020ddb30->UpdateFriendName(&token, data_020ddb30->GetUnit(16 + i)->mName);
+                            gGameData->UpdateFriendName(&token, gGameData->GetUnit(16 + i)->mName);
                         }
                         mReceived |= 1 << i;
                     }

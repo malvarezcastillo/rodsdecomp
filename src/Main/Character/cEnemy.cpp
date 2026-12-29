@@ -33,7 +33,7 @@ u8 cEnemy::vfunc_70() {
 }
 
 void cEnemy::FacePlayer() {
-    cCharacter *player = data_020ddb08->GetCharacter(0);
+    cCharacter *player = gCharacterManager->GetCharacter(0);
     fx32 dx            = player->GetPosition().x - this->GetPosition().x;
     fx32 dz            = player->GetPosition().z - this->GetPosition().z;
     u16 angle          = FX_Atan2Idx(dx, dz);
@@ -41,7 +41,7 @@ void cEnemy::FacePlayer() {
 }
 
 bool cEnemy::CanSeePlayer() {
-    cCharacter *player = data_020ddb08->GetCharacter(0);
+    cCharacter *player = gCharacterManager->GetCharacter(0);
     if (player && VEC_Distance(&this->GetPosition(), &player->GetPosition()) <= FX32_CONST(0.75)) {
         cApfBin::WallHit hit;
         if (!cMap::GetInstance()->IntersectWalls(&hit, this->GetPosition(), player->GetPosition())) {

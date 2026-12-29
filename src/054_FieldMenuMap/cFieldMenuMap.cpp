@@ -344,9 +344,9 @@ cFieldMenuMap::cFieldMenuMap() :
     mFieldScreen(NULL),
     mSkillBuffer(0),
     mSkillScreen(NULL),
-    mTown(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mTown(24 * gGameData->GetTextCapacityMultiplier()),
     mTownBuffer(0),
-    mMap(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMap(24 * gGameData->GetTextCapacityMultiplier()),
     mMapBuffer(0) {
     mSelf       = this;
     mMenuId     = 0;
@@ -420,47 +420,47 @@ void cFieldMenuMap::LoadGraphics() {
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mNameChars, sizeof(mNameText), 0);
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mSkillChars, sizeof(mSkillText), 0);
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mWarningChars, sizeof(mWarnings), 0);
-    this->LoadMap(data_020ddb30->mMapType, data_020ddb30->mMapNo, false);
+    this->LoadMap(gGameData->mMapType, gGameData->mMapNo, false);
     this->LoadFaces();
     this->LoadIcons();
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1502_fld_bg_ncl.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1502_fld_bg_ncl.bin"));
         cNcl palette(buffer.mData);
         palette.GetSize();
         MenuManager::GetInstance()->GetSubBgPalette()->AllocatePalettes(&mBgPalette, 5);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), 5 * 32);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1502_fld_bg_ncg.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1502_fld_bg_ncg.bin"));
         cNcg chars(buffer.mData);
         u32 size = chars.GetSize();
         MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 2, size);
         MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
     }
-    mFieldBuffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1502_fld_bg2_nsc.bin"));
+    mFieldBuffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1502_fld_bg2_nsc.bin"));
     mFieldScreen.SetData(mFieldBuffer.mData);
     CopyBgScreen(mFieldScreen, mBg1, mBgChars, mBgPalette, 1, false);
-    mSkillBuffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1521_skli_bg2_nsc.bin"));
+    mSkillBuffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1521_skli_bg2_nsc.bin"));
     mSkillScreen.SetData(mSkillBuffer.mData);
     mBackgroundReady = true;
     MenuPalette palette;
-    palette.Load(data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    palette.Load(gGameData->GetLocalizedPath("font.NCLR", 0));
     LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mFontPalette, &palette);
     if (!mMapBuffer.mData) {
-        mMapBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_map.msg", 0));
+        mMapBuffer.LoadFile(gGameData->GetLocalizedPath("msg_map.msg", 0));
         mMap.SetData(mMapBuffer.mData);
         mMap.SetMessage(0);
         mMap.mLineSpacing = 4;
     }
     if (!mTownBuffer.mData) {
-        mTownBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_town_menu_sub.msg", 0));
+        mTownBuffer.LoadFile(gGameData->GetLocalizedPath("msg_town_menu_sub.msg", 0));
         mTown.SetData(mTownBuffer.mData);
         mTown.SetMessage(0);
         mTown.mLineSpacing = 4;
     }
     this->ResetText();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mBlankTile.IsAllocated()) {
         MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mBlankTile, 3, 1);
     }
@@ -498,8 +498,8 @@ void cFieldMenuMap::Init() {
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
-    if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_NONE) {
-        data_020ddbbc->mChoosingMessage = false;
+    if (gGameData->mMultiplayerMode == Multiplayer::MODE_NONE) {
+        gFieldController->mChoosingMessage = false;
     }
     mState = 6;
 }
@@ -522,7 +522,7 @@ s32 cFieldMenuMap::Update(fx32 step) {
             return 60;
         case 5:
             mMarker.Tick(FX32_ONE);
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 mLowHp.Tick(FX32_ONE);
                 mDead.Tick(FX32_ONE);
             }
@@ -562,7 +562,7 @@ s32 cFieldMenuMap::Draw() {
                 this->DrawParty();
                 this->DrawText();
                 mRedraw = false;
-            } else if (data_020ddbbc->mChoosingMessage) {
+            } else if (gFieldController->mChoosingMessage) {
                 MI_CpuClearFast(mText, sizeof(mText));
                 this->DrawText();
             }
@@ -591,10 +591,10 @@ static inline bool UseDefaultMessages() {
 }
 
 void cFieldMenuMap::DrawText() {
-    if (!MenuManager::GetInstance()->mTownIcons || data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY) {
+    if (!MenuManager::GetInstance()->mTownIcons || gGameData->mMapType == GameData::MAP_TOWER_LOBBY) {
         if (mShowMessages) {
             s32 count = mMessageCount;
-            if (data_020ddbbc->mChoosingMessage && (u32) count >= 3) {
+            if (gFieldController->mChoosingMessage && (u32) count >= 3) {
                 count = 2;
             }
             for (s32 i = 0; i < count; i++) {
@@ -610,10 +610,10 @@ void cFieldMenuMap::DrawText() {
                     x = this->DrawMessage(mText, 32, message->mColors[j], &mMap, false, x, y, 0, 0);
                 }
             }
-            if (data_020ddbbc->mChoosingMessage) {
+            if (gFieldController->mChoosingMessage) {
                 if (cTaskManager::GetInstance()->mUpdateCount % 20 < 10) {
-                    GameData *game = data_020ddb30;
-                    s32 index      = data_020ddbbc->mMessageIndex;
+                    GameData *game = gGameData;
+                    s32 index      = gFieldController->mMessageIndex;
                     const char *text;
                     if (UseDefaultMessages()) {
                         text = game->GetDefaultMessage(index);
@@ -628,7 +628,7 @@ void cFieldMenuMap::DrawText() {
                 }
             }
         } else {
-            GameData *game         = data_020ddb30;
+            GameData *game         = gGameData;
             FieldMessages *strings = &sFieldMessages[game->mLanguage];
             s32 gimmick            = game->mGimmick;
             if (gimmick == 0) {
@@ -683,28 +683,28 @@ void cFieldMenuMap::DrawText() {
         mMap.SetMessage(map->mMsgIndex);
     }
     s32 width = 12;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         width = 6;
     }
     this->DrawShortMessage(nameText, 4, 1, &mMap, 0, 0, 0, width);
-    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_HIGH) {
-        mMap.Format("%dF", data_020ddb30->mFloor);
+    if (gGameData->mMapType >= GameData::MAP_TOWER_LOW && gGameData->mMapType <= GameData::MAP_TOWER_HIGH) {
+        mMap.Format("%dF", gGameData->mFloor);
         this->DrawShortMessage(nameText, 4, 1, &mMap, 200, 0, 0, width);
     }
-    if (!MenuManager::GetInstance()->mTownIcons || data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY) {
+    if (!MenuManager::GetInstance()->mTownIcons || gGameData->mMapType == GameData::MAP_TOWER_LOBBY) {
         return;
     }
     MenuManager *menu = MenuManager::GetInstance();
-    s8 town           = menu->GetTownIndex(data_020ddb30->mMapType);
-    mTown.SetMessage(data_020ddb30->GetShopGoodwill(town));
+    s8 town           = menu->GetTownIndex(gGameData->mMapType);
+    mTown.SetMessage(gGameData->GetShopGoodwill(town));
     this->DrawMessage(mText, 32, 1, &mTown, false, 10, 4, 0, 0);
     menu = MenuManager::GetInstance();
-    town = menu->GetTownIndex(data_020ddb30->mMapType);
-    mTown.SetMessage(4 + data_020ddb30->GetShopGoodwill2(town));
+    town = menu->GetTownIndex(gGameData->mMapType);
+    mTown.SetMessage(4 + gGameData->GetShopGoodwill2(town));
     this->DrawMessage(mText, 32, 1, &mTown, false, 10, 18, 0, 0);
     s32 id    = 9;
     menu      = MenuManager::GetInstance();
-    town      = menu->GetTownIndex(data_020ddb30->mMapType);
+    town      = menu->GetTownIndex(gGameData->mMapType);
     s8 status = cGuildManager::GetInstance()->mOrderAble[town];
     if (status == 1) {
         id = 8;
@@ -788,7 +788,7 @@ void cFieldMenuMap::DrawIcons() {
         }
     } else {
         params.flags = 1;
-        if (data_020ddb30->mMapFlags->Test(mMapType) && !MenuManager::GetInstance()->mShowSkill) {
+        if (gGameData->mMapFlags->Test(mMapType) && !MenuManager::GetInstance()->mShowSkill) {
             s32 count = (u8) CMapScript::GetInstance()->mIconCount;
             for (s32 i = 0; i < count; i++) {
                 CMapScript::Icon *icon = &CMapScript::GetInstance()->mIcons[i];
@@ -802,9 +802,9 @@ void cFieldMenuMap::DrawIcons() {
             }
             if (mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH &&
                 !FadeManager::GetInstance()->mFading) {
-                s32 gimmick = data_020ddb30->mGimmick;
-                s32 goal    = data_020ddb30->mGoal;
-                if (data_020ddb30->IsGimmickCleared() && gimmick != 3 && gimmick != 8 && mShowGoal) {
+                s32 gimmick = gGameData->mGimmick;
+                s32 goal    = gGameData->mGoal;
+                if (gGameData->IsGimmickCleared() && gimmick != 3 && gimmick != 8 && mShowGoal) {
                     {
                         u8 palette        = mFieldPalette.mFirstPalette;
                         u16 tile          = mFieldChars.mTileOffset;
@@ -817,7 +817,7 @@ void cFieldMenuMap::DrawIcons() {
             }
         }
         if ((mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) ||
-            data_020ddb30->mMapType == GameData::MAP_TOWER_CHAT) {
+            gGameData->mMapType == GameData::MAP_TOWER_CHAT) {
             s32 sequence = -1;
             if (MultiplayerMode(1)) {
                 sequence = 15;
@@ -854,7 +854,7 @@ void cFieldMenuMap::DrawIcons() {
                     break;
             }
         }
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
@@ -865,7 +865,7 @@ void cFieldMenuMap::DrawIcons() {
         s32 x             = shift + 4;
         menu->GetSubOam()->DrawCell(&mFieldCells, &mFieldAnimations, x, 28 + i * 40, tile, palette, 2, sequence, 0);
         DrawSubCell(&mFaces[i].mCells, &mFaces[i].mAnimations, x, 28 + i * 40, mFaces[i].mChars, mFaces[i].mPalette, 1, 0, 0);
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             if (mParty[i].mHp == 1 || mParty[i].mHp == 2) {
                 DrawSubAnimation(&mLowHp, 8, 33 + i * 40, mFieldChars, mFieldPalette);
             } else if (mParty[i].mHp == 3) {
@@ -906,21 +906,21 @@ void cFieldMenuMap::DrawIcons() {
     if (MenuManager::GetInstance()->mHasEventPosition) {
         return;
     }
-    if (data_020ddb30->mChangingTask == true && mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) {
+    if (gGameData->mChangingTask == true && mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) {
         return;
     }
     this->DrawMarkers();
 }
 
 void cFieldMenuMap::DrawMarkers() {
-    if (!data_020ddb30->mMapFlags->Test(mMapType)) {
+    if (!gGameData->mMapFlags->Test(mMapType)) {
         return;
     }
-    if (data_020ddb30->mGimmick == 8) {
+    if (gGameData->mGimmick == 8) {
         return;
     }
     for (u32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
@@ -963,7 +963,7 @@ void cFieldMenuMap::DrawMarkers() {
         s32 x = (pos.x - originX) * 128 / map->mInterval;
         s32 y = (pos.z - originZ) * 128 / map->mInterval;
         if (mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) {
-            s32 room = data_020ddb30->mDungeonNo;
+            s32 room = gGameData->mDungeonNo;
             x += (room % 3) * 32 - 32;
             y += (room / 3) * 32 - 32;
         } else if (mMapType == GameData::MAP_TOWER_LOBBY) {
@@ -976,7 +976,7 @@ void cFieldMenuMap::DrawMarkers() {
 }
 
 static inline const char *SkillInput(s32 input) {
-    return (sSkillInputs + input)[sSkillStride * data_020ddb30->mLanguage];
+    return (sSkillInputs + input)[sSkillStride * gGameData->mLanguage];
 }
 
 void cFieldMenuMap::DrawSkill() {
@@ -990,7 +990,7 @@ void cFieldMenuMap::DrawSkill() {
     if (Multiplayer::GetInstance()) {
         slot = Multiplayer::GetInstance()->GetLocalId();
     }
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (id != 255) {
         if (id == 136) {
             icon = 10;
@@ -1077,7 +1077,7 @@ void cFieldMenuMap::DrawSkill() {
             mCharsShown = mMap.mLength;
             MI_CpuClearFast(text, sizeof(mSkillText));
             s32 width = 12;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 width = 6;
             }
             mSkillX = mMap.GetCenterOffset(width, 120);
@@ -1098,13 +1098,13 @@ void cFieldMenuMap::DrawSkill() {
 void cFieldMenuMap::DrawParty() {
     char text[16];
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
         this->SetHp(i, character->mStats.GetHpPercent());
         this->SetSp(i, character->mStats.GetSpPercent());
-        if (data_020ddb30->mLanguage != 1) {
+        if (gGameData->mLanguage != 1) {
             u8 *warning = mWarnings[i];
             if (mParty[i].mHp == 1 || mParty[i].mHp == 2) {
                 MenuManager::GetInstance()->SetMenuMessage(219);
@@ -1117,7 +1117,7 @@ void cFieldMenuMap::DrawParty() {
         mMap.Format(character->mName);
         s32 font = 1;
         u16 y    = i * 40 + 7;
-        if (data_020ddb30->mLanguage == 2) {
+        if (gGameData->mLanguage == 2) {
             font = 2;
             y -= 3;
         }
@@ -1289,7 +1289,7 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
     }
     if (!force) {
         if (type >= GameData::MAP_TOWER_LOW && type <= GameData::MAP_TOWER_HIGH) {
-            if (mFloor == data_020ddb30->mFloor) {
+            if (mFloor == gGameData->mFloor) {
                 return;
             }
         } else if (mMapType == type) {
@@ -1302,22 +1302,22 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
         return;
     }
     {
-        sprintf(path, data_020ddb30->Get2DPath("/up_menu/map/%s_ncl.bin"), map->mFileName);
+        sprintf(path, gGameData->Get2DPath("/up_menu/map/%s_ncl.bin"), map->mFileName);
         buffer.Load(path);
         cNcl palette(buffer.mData);
         s32 size = palette.GetSize();
         MI_CpuCopyFast(palette.GetColors(), mMapPalette.GetAddress(), size);
     }
     {
-        sprintf(path, data_020ddb30->Get2DPath("/up_menu/map/%s_ncg.bin"), map->mFileName);
+        sprintf(path, gGameData->Get2DPath("/up_menu/map/%s_ncg.bin"), map->mFileName);
         buffer.Load(path);
         cNcg chars(buffer.mData);
         s32 size = chars.GetSize();
         MI_CpuCopyFast(chars.GetTiles(), mMapChars.GetAddress(), size);
     }
     if (type < GameData::MAP_TOWER_LOW || type > GameData::MAP_TOWER_HIGH) {
-        if (data_020ddb30->mMapFlags->Test(type)) {
-            sprintf(path, data_020ddb30->Get2DPath("/up_menu/map/%s_nsc.bin"), map->mFileName);
+        if (gGameData->mMapFlags->Test(type)) {
+            sprintf(path, gGameData->Get2DPath("/up_menu/map/%s_nsc.bin"), map->mFileName);
             buffer.Load(path);
             cNsc screen(buffer.mData);
             s32 tile = mMapChars.GetTileOffset(2);
@@ -1327,23 +1327,23 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
             MI_CpuClearFast(mBg2.GetAddress(), 32 * 24 * 2);
         }
     } else {
-        if (data_020ddb30->mGimmick == 8) {
+        if (gGameData->mGimmick == 8) {
             MI_CpuClearFast(mBg2.GetAddress(), 32 * 24 * 2);
             return;
         }
         s32 dungeon = type - 67;
         cBuffer areas[9];
         for (s32 i = 0; i < 9; i++) {
-            const char *format = data_020ddb30->Get2DPath("/up_menu/map/d07%02d%02d_minimap_nsc.bin");
-            sprintf(path, format, dungeon, data_020ddb30->mAreas[i]);
+            const char *format = gGameData->Get2DPath("/up_menu/map/d07%02d%02d_minimap_nsc.bin");
+            sprintf(path, format, dungeon, gGameData->mAreas[i]);
             areas[i].Load(path);
         }
         MI_CpuClearFast(mBg2.GetAddress(), 32 * 24 * 2);
         s32 tile    = mMapChars.GetTileOffset(2);
         s32 palette = mMapPalette.mFirstPalette;
-        if (data_020ddb30->mGimmick != 3) {
+        if (gGameData->mGimmick != 3) {
             for (s32 i = 0; i < 9; i++) {
-                if (!data_020ddb30->mRoutes[i]) {
+                if (!gGameData->mRoutes[i]) {
                     u16 *dst = (u16 *) mBg2.GetAddress();
                     s32 y    = i / 3;
                     y        = y * 4 + 4;
@@ -1374,7 +1374,7 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
         if (!mUnk_4BFF) {
             mUnk_4BFF = true;
         } else {
-            mFloor = data_020ddb30->mFloor;
+            mFloor = gGameData->mFloor;
         }
     }
 }
@@ -1439,7 +1439,7 @@ void cFieldMenuMap::UpdateStatusPalette(u8 slot, s32 condition) {
 
 void cFieldMenuMap::UpdatePalettes() {
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             this->UpdateStatusPalette(i, character->mStats.mConditions.mUnk_54);
         }
@@ -1447,7 +1447,7 @@ void cFieldMenuMap::UpdatePalettes() {
 }
 
 void cFieldMenuMap::CycleAilment(u8 slot) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return;
     }
@@ -1481,7 +1481,7 @@ void cFieldMenuMap::UpdateBackground() {
         CopyBgScreen(mFieldScreen, mBg1, mBgChars, mBgPalette, 1, false);
         GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     }
-    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_HIGH) {
+    if (gGameData->mMapType >= GameData::MAP_TOWER_LOW && gGameData->mMapType <= GameData::MAP_TOWER_HIGH) {
         this->SetMessageDisplay(mShowMessages);
     }
     mSkillDrawn = false;
@@ -1490,7 +1490,7 @@ void cFieldMenuMap::UpdateBackground() {
 void cFieldMenuMap::LoadFaces() {
     for (s32 i = 0; i < 3; i++) {
         char path[512]        = {};
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             mFaces[i].mLoaded = false;
             mStatusColors[i]  = NULL;
@@ -1501,17 +1501,17 @@ void cFieldMenuMap::LoadFaces() {
         u8 color                       = appearance.mPalette % 8;
         u8 face                        = appearance.mHead % 23;
         u16 id                         = 0x1600 + gender * 0x80 + face;
-        sprintf(path, data_020ddb30->Get2DPath("/up_menu/face/sis%4x_%d_%c.NCGR"), id, face + 1, gender == 0 ? 'm' : 'f');
+        sprintf(path, gGameData->Get2DPath("/up_menu/face/sis%4x_%d_%c.NCGR"), id, face + 1, gender == 0 ? 'm' : 'f');
         MenuCharacters chars;
         chars.Load(path);
         LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mFaces[i].mChars, &chars);
-        sprintf(path, data_020ddb30->Get2DPath("/up_menu/face/%s"), data_020c4d54[color]);
+        sprintf(path, gGameData->Get2DPath("/up_menu/face/%s"), gFacePalettes[color]);
         MenuPalette palette;
         palette.Load(path);
         LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mFaces[i].mPalette, &palette);
-        sprintf(path, data_020ddb30->Get2DPath("/up_menu/face/sis%4x_%d_%c.NCER"), id, face + 1, gender == 0 ? 'm' : 'f');
+        sprintf(path, gGameData->Get2DPath("/up_menu/face/sis%4x_%d_%c.NCER"), id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);
-        sprintf(path, data_020ddb30->Get2DPath("/up_menu/face/sis%4x_%d_%c.NANR"), id, face + 1, gender == 0 ? 'm' : 'f');
+        sprintf(path, gGameData->Get2DPath("/up_menu/face/sis%4x_%d_%c.NANR"), id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mAnimations.Load(path);
         mFaces[i].mLoaded = true;
     }
@@ -1550,7 +1550,7 @@ void cFieldMenuMap::InitStatusPalettes() {
 static inline void InitAnimations(cFieldMenuMap *menu) {
     menu->mMarker.Init(menu->mFieldCells.mData, menu->mFieldAnimations.mData, NULL);
     menu->mMarker.SetSequence(26, true);
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         menu->mLowHp.Init(menu->mFieldCells.mData, menu->mFieldAnimations.mData, NULL);
         menu->mLowHp.SetSequence(28, true);
         menu->mDead.Init(menu->mFieldCells.mData, menu->mFieldAnimations.mData, NULL);
@@ -1563,13 +1563,13 @@ void cFieldMenuMap::LoadIcons() {
     if (mFieldChars.IsAllocated()) {
         return;
     }
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/cell"));
     MenuCharacters chars;
     MenuPalette palette;
     u8 town = MenuManager::GetInstance()->mTownIcons;
     if (town) {
         s32 tiles = 145;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             tiles = 157;
         }
         chars.Load("sis152e_fld_obj.NCGR");
@@ -1588,7 +1588,7 @@ void cFieldMenuMap::LoadIcons() {
     } else {
         s32 tiles = 145;
         chars.Load("sis152e_fld_obj.NCGR");
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             tiles = 157;
         }
         MenuManager::GetInstance()->GetSubObj()->AllocateTiles(&mFieldChars, tiles, 0);
@@ -1606,7 +1606,7 @@ void cFieldMenuMap::LoadIcons() {
         mIconAnimations.Load("sis1521_skli.NANR");
         InitAnimations(this);
     }
-    mAnimationPalette.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_anim.NCLR"));
+    mAnimationPalette.Load(gGameData->Get2DPath("/up_menu/cell/sis152e_anim.NCLR"));
     this->InitStatusPalettes();
 }
 
@@ -1616,7 +1616,7 @@ void cFieldMenuMap::FreeIcons() {
     mIconCells.Free();
     mIconAnimations.Free();
     mMarker.Reset();
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         mLowHp.Reset();
         mDead.Reset();
     }
@@ -1645,7 +1645,7 @@ void cFieldMenuMap::ShowMessage(s32 kind, const char *name, s32 arg) {
     message->mColors[1] = sMessageColors[kind];
     message->mColors[2] = sMessageColors[kind];
     memset(message->mText, 0, sizeof(message->mText));
-    FieldMessages *strings = &sFieldMessages[data_020ddb30->mLanguage];
+    FieldMessages *strings = &sFieldMessages[gGameData->mLanguage];
     switch (kind) {
         case 1:
             strcpy(message->mText[0], name);
@@ -1709,16 +1709,16 @@ void cFieldMenuMap::ShowMessage(s32 kind, const char *name, s32 arg) {
             message->mColors[0] = 3;
             break;
         case 20:
-            if (data_020ddb30->mGimmick > 0 && data_020ddb30->mGimmick < 8) {
+            if (gGameData->mGimmick > 0 && gGameData->mGimmick < 8) {
                 sprintf(message->mText[0], strings->mDungeon->mWarpCondition);
             } else {
                 sprintf(message->mText[0], strings->mDungeon->mAreaInfo);
             }
             break;
         case 21: {
-            s32 gimmick = data_020ddb30->mGimmick;
+            s32 gimmick = gGameData->mGimmick;
             if (gimmick == 2) {
-                s32 enemy = data_020ddb30->mGimmickData[0];
+                s32 enemy = gGameData->mGimmickData[0];
                 sprintf(message->mText[0], strings->mDungeon->mGimmicks[gimmick],
                         cEnemyData::GetInstance()->mEnemies[enemy].mName);
             } else {

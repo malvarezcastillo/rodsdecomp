@@ -106,9 +106,9 @@ public:
 };
 
 cMainSetShortcut::cMainSetShortcut() :
-    mSkillMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mSkillMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mSkillBuffer(0),
-    mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mItemBuffer(0) {
     mSelf                                       = this;
     mMenuId                                     = 15;
@@ -166,7 +166,7 @@ void cMainSetShortcut::AllocateScreens() {
 void cMainSetShortcut::LoadGraphics() {
     MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -187,7 +187,7 @@ void cMainSetShortcut::LoadGraphics() {
     mNext.SetSequence(19, true);
     mPrevious.Init(mCells.mData, mAnimations.mData, NULL);
     mPrevious.SetSequence(20, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -210,21 +210,21 @@ void cMainSetShortcut::LoadGraphics() {
         CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2, false);
     }
     mBackgroundLoaded = true;
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     u16 *map = (u16 *) mBg1.GetAddress();
     u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
     for (u16 i = 0; i < 32 * 24; ++i) {
         map[i] = i + tile;
     }
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill_sub.msg", 0));
+        mSkillBuffer.LoadFile(gGameData->GetLocalizedPath("msg_skill_sub.msg", 0));
         mSkillMessage.SetData(mSkillBuffer.mData);
         mSkillMessage.SetMessage(0);
         this->ResetText();
         mSkillMessage.mLineSpacing = 4;
     }
     if (!mItemBuffer.mData) {
-        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
         this->ResetText();
@@ -243,7 +243,7 @@ void cMainSetShortcut::Init() {
     mState                                          = 6;
     MenuManager::GetInstance()->mButtons[4].mOffset = -32;
     u8 slot                                         = MenuManager::GetInstance()->GetCharacterSlot();
-    cCharacter *character                           = data_020ddb08->GetCharacter(slot);
+    cCharacter *character                           = gCharacterManager->GetCharacter(slot);
     mSkillCount                                     = character->mAbilities.mCounts[0];
     if (mSkillCount) {
         mAbilities = new(0, NULL, 0) Ability[mSkillCount];
@@ -353,7 +353,7 @@ void cMainSetShortcut::DrawText() {
             y = MenuManager::GetInstance()->GetButtonState(4);
         }
         s32 x = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             x = 9;
         }
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 110 + x, 156 + y, 0, 0);
@@ -563,7 +563,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
             this->ReturnToShortcuts();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     if (MenuManager::GetInstance()->mDetailCategory == 0 && this->HitButton(touch, 2)) {
@@ -577,7 +577,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->SetButtonState(2, 1, 0);
             this->SelectSkills();
             this->UpdateDetails(true);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (MenuManager::GetInstance()->mDetailCategory == 7 && this->HitButton(touch, 3)) {
@@ -591,7 +591,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->SetButtonState(3, 1, 0);
             this->SelectItems();
             this->UpdateDetails(true);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 4)) {
@@ -621,7 +621,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
                 mListPage = (mListPage + 1) % mPageCount;
                 this->ResetPage();
                 this->UpdateDetails(false);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         if (this->HitButton(touch, 6)) {
@@ -636,7 +636,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
                 mListPage = (mListPage + mPageCount - 1) % mPageCount;
                 this->ResetPage();
                 this->UpdateDetails(false);
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -653,7 +653,7 @@ u8 cMainSetShortcut::HandleTouch(MenuTouch *touch, u8 result) {
                 } else {
                     mRow = i;
                     this->UpdateDetails(false);
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             }
         }
@@ -690,7 +690,7 @@ void cMainSetShortcut::ReturnToShortcuts() {
 void cMainSetShortcut::AssignShortcut() {
     u16 index = MenuManager::GetInstance()->mItemId;
     if (index == 0xFF) {
-        data_020ddbd8->PlaySound(2);
+        gSoundManager->PlaySound(2);
         return;
     }
     // The two tabs set the list mode to 0 (items) or 7 (skills).
@@ -720,7 +720,7 @@ void cMainSetShortcut::AssignShortcut() {
     this->ReturnToShortcuts();
     MenuManager::GetInstance()->mNotice     = 44;
     MenuManager::GetInstance()->mNoticeTime = 120;
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
 }
 
 u8 cMainSetShortcut::GetCurrentShortcut() {
@@ -870,7 +870,7 @@ void cMainSetShortcut::UpdateDetails(bool changeTab) {
 
 void cMainSetShortcut::LoadSkillBackground() {
     cBuffer buffer(0);
-    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151c_scss_bg1_nsc.bin"));
+    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151c_scss_bg1_nsc.bin"));
     {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
@@ -880,7 +880,7 @@ void cMainSetShortcut::LoadSkillBackground() {
 
 void cMainSetShortcut::LoadItemBackground() {
     cBuffer buffer(0);
-    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151b_scss_bg1_nsc.bin"));
+    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151b_scss_bg1_nsc.bin"));
     {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);

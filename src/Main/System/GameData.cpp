@@ -204,15 +204,15 @@ static const s32 sShopThresholds2[5][3] = {
     {3000, 7000, 20000}, {4000, 8000, 22000}, {3000, 7000, 20000}, {4000, 8000, 22000}, {4000, 9000, 23000},
 };
 
-GameData *data_020ddb30;
+GameData *gGameData;
 static char s2DPath[64];
 static char sLocalizedPath[64];
 
 GameData *GameData::GetInstance() {
-    if (!data_020ddb30) {
-        data_020ddb30 = new(0, NULL, 0) GameData();
+    if (!gGameData) {
+        gGameData = new(0, NULL, 0) GameData();
     }
-    return data_020ddb30;
+    return gGameData;
 }
 
 GameData::GameData() :
@@ -505,7 +505,7 @@ s32 GameData::AddRecruit(s32 index) {
 }
 
 void GameData::RemoveRecruit(s32 unit) {
-    cCharacterManager *characters = data_020ddb08;
+    cCharacterManager *characters = gCharacterManager;
     s32 party[3];
     for (s32 i = 1; i < 3; ++i) {
         s32 id = mPartyIds[(u8) i];
@@ -558,7 +558,7 @@ void GameData::RemoveRecruit(s32 unit) {
 }
 
 void GameData::SaveConditions(u8 id) {
-    cCharacter *character = data_020ddb08->GetCharacter(id);
+    cCharacter *character = gCharacterManager->GetCharacter(id);
     if (!character) {
         return;
     }
@@ -589,7 +589,7 @@ void GameData::SaveConditions(u8 id) {
 }
 
 void GameData::RestoreConditions(u8 id) {
-    cCharacter *character = data_020ddb08->GetCharacter(id);
+    cCharacter *character = gCharacterManager->GetCharacter(id);
     if (!character) {
         return;
     }
@@ -772,7 +772,7 @@ s32 GameData::GetLastFloorOption() {
 
 void GameData::SavePartyPositions() {
     for (s32 i = 0; i < 3; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             mPartyPositions[i] = character->GetPosition();
         } else {
@@ -784,7 +784,7 @@ void GameData::SavePartyPositions() {
 }
 
 void GameData::SavePosition(s32 slot) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (character) {
         mSavedPositions[slot] = character->GetPosition();
     } else {
@@ -1321,8 +1321,8 @@ s32 GameData::ValidateSaveData(const SaveData *save) {
 }
 
 cCharacter *GameData::GetCameraCharacter() {
-    if (data_020ddbbc->GetUnit()->mId != 0xff) {
-        return data_020ddb08->GetCharacter(mCamera.mUnit);
+    if (gFieldController->GetUnit()->mId != 0xff) {
+        return gCharacterManager->GetCharacter(mCamera.mUnit);
     }
     return NULL;
 }

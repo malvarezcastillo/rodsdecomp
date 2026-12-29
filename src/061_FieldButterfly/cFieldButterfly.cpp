@@ -11,7 +11,7 @@ struct MapPoint {
 static MapPoint sMapPoints[] = {{155, 115}, {114, 96}, {118, 158}, {127, 29}, {85, 62}};
 
 cFieldButterfly::cFieldButterfly() :
-    mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(64 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
     mMenuId                                     = 9;
     mNextMenuId                                 = 9;
@@ -68,13 +68,13 @@ void cFieldButterfly::LoadGraphics() {
 
     {
         MenuCharacters chars;
-        chars.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NCGR"));
+        chars.Load(gGameData->Get2DPath("/butterfly/obj/sis1940.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &chars);
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NCLR"));
+        palette.Load(gGameData->Get2DPath("/butterfly/obj/sis1940.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &palette);
-        mCells.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1940.NANR"));
+        mCells.Load(gGameData->Get2DPath("/butterfly/obj/sis1940.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/butterfly/obj/sis1940.NANR"));
     }
 
     mMap = static_cast<cMainButterfly *>(MenuManager::GetInstance()->GetMainMenu())->mMap;
@@ -82,21 +82,21 @@ void cFieldButterfly::LoadGraphics() {
     char path[64];
     {
         const char *name = mMap == 0 ? "sis1930_rmap" : "sis1931_smap";
-        sprintf(path, data_020ddb30->Get2DPath("/butterfly/bg/%s_ncl.bin"), name);
+        sprintf(path, gGameData->Get2DPath("/butterfly/bg/%s_ncl.bin"), name);
         buffer.Load(path);
         cNcl palette(buffer.mData);
         s32 size = palette.GetSize();
         MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
 
-        sprintf(path, data_020ddb30->Get2DPath("/butterfly/bg/%s_ncg.bin"), name);
+        sprintf(path, gGameData->Get2DPath("/butterfly/bg/%s_ncg.bin"), name);
         buffer.Load(path);
         cNcg chars(buffer.mData);
         size = chars.GetSize();
         MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
         MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
 
-        sprintf(path, data_020ddb30->Get2DPath("/butterfly/bg/%s_nsc.bin"), name);
+        sprintf(path, gGameData->Get2DPath("/butterfly/bg/%s_nsc.bin"), name);
         buffer.Load(path);
         cNsc map(buffer.mData);
         u16 height, width, stride;
@@ -108,8 +108,8 @@ void cFieldButterfly::LoadGraphics() {
         map.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, mBgPalette.mFirstPalette);
     }
 
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
-    mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_butterfly_1.msg", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
+    mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_butterfly_1.msg", 0));
     mMessage.SetData(mMessageBuffer.mData);
     mMessage.SetMessage(0, 0);
     mMessage.mLineSpacing = 4;

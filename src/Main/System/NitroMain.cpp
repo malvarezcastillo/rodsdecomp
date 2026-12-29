@@ -75,8 +75,8 @@ extern "C" void NitroMain() {
     GameData::GetInstance()->Init();
     cEnemyData::GetInstance()->Load();
 
-    data_020ddbd8 = new(0, NULL, 0) SoundManager();
-    data_020ddbd8->Init();
+    gSoundManager = new(0, NULL, 0) SoundManager();
+    gSoundManager->Init();
     SetRandomSeed(GetRandomSeed());
     RunGameLoop();
 }

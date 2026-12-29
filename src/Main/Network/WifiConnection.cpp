@@ -216,13 +216,13 @@ void WifiConnection::Login() {
     DWC_InitFriendsMatch(&mMatch, mUser, 0x2f6f, gDwcGameName, gDwcGameSecret, 0, 0, mFriends, mFriendCount);
     u16 name[64]   = {0};
     char sjis[128] = {0};
-    if (data_020ddb30->mLanguage == 1) {
-        STD_ConvertStringSjisToUnicode(name, NULL, data_020ddb30->mLoginName, NULL, NULL);
+    if (gGameData->mLanguage == 1) {
+        STD_ConvertStringSjisToUnicode(name, NULL, gGameData->mLoginName, NULL, NULL);
         if (DWC_LoginAsync(name, NULL, LoginCallback, NULL)) {
             SetState(6);
         }
     } else {
-        ConvertLoginName(data_020ddb30->mLoginName, sjis);
+        ConvertLoginName(gGameData->mLoginName, sjis);
         STD_ConvertStringSjisToUnicode(name, NULL, sjis, NULL, NULL);
         if (DWC_LoginAsync(name, NULL, LoginCallback, NULL)) {
             SetState(6);
@@ -558,7 +558,7 @@ void WifiConnection::ConvertLoginName(const char *src, char *dst) {
     u8 j;
     u32 count;
     dst[0] = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         return;
     }
     while (src[i * 3]) {
@@ -657,7 +657,7 @@ static void StatusCallback(int index, u8 status, const char *text, void *param) 
 
 static void DeleteFriendCallback(int index, int src, void *param) {
     WifiConnection::GetInstance()->SetFriendsChanged(true);
-    data_020ddb30->ClearFriend(index);
+    gGameData->ClearFriend(index);
 }
 
 static void BuddyCallback(int index, void *param) {

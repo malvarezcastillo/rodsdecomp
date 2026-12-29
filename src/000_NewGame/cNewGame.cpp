@@ -47,20 +47,20 @@ s32 cNewGame::Exit() {
 }
 
 void cNewGame::Update() {
-    data_020ddb30->mPartyIds[0] = 0;
-    data_020ddb30->mPartyIds[1] = -1;
-    data_020ddb30->mPartyIds[2] = -1;
-    data_020ddb30->mSaveVersion = 0;
-    strcpy(data_020ddb30->mScript, mLua.GetStringField("%s%s", "NEWGAME_INFO", "FirstScript"));
-    data_020ddb30->mMapType  = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapType");
-    data_020ddb30->mMapNo    = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapNo");
-    data_020ddb30->mPosNo    = 0;
-    data_020ddb30->mProgress = 0;
-    data_020ddb30->mFlags->ClearAll();
-    data_020ddb30->InitFlags();
-    data_020ddb30->mFlags->Set(4003);
-    data_020ddb30->mFlags->Set(GameData::FLAG_NO_SPAWNS);
-    data_020ddb30->mFlags->Set(GameData::FLAG_NO_AI);
+    gGameData->mPartyIds[0] = 0;
+    gGameData->mPartyIds[1] = -1;
+    gGameData->mPartyIds[2] = -1;
+    gGameData->mSaveVersion = 0;
+    strcpy(gGameData->mScript, mLua.GetStringField("%s%s", "NEWGAME_INFO", "FirstScript"));
+    gGameData->mMapType  = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapType");
+    gGameData->mMapNo    = mLua.GetIntField("%s%s", "NEWGAME_INFO", "MapNo");
+    gGameData->mPosNo    = 0;
+    gGameData->mProgress = 0;
+    gGameData->mFlags->ClearAll();
+    gGameData->InitFlags();
+    gGameData->mFlags->Set(4003);
+    gGameData->mFlags->Set(GameData::FLAG_NO_SPAWNS);
+    gGameData->mFlags->Set(GameData::FLAG_NO_AI);
     cTaskManager::GetInstance()->mFrameCount = 0;
     cTaskID::GetInstance()->mNext            = 2;
     mRunning                                 = 0;

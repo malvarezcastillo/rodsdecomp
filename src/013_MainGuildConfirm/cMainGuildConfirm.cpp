@@ -22,7 +22,7 @@ static GuildButton sButtons[] = {{64, 144, 48, 24}, {144, 144, 48, 24}};
 static GuildCell sCells[]     = {{20, 216, 40}, {7, 64, 144}, {7, 144, 144}};
 
 inline void cMainGuildConfirm::ReadSlot(u32 slot, s32 request) {
-    data_020ddb30->mSaveData = mSaves[slot];
+    gGameData->mSaveData = mSaves[slot];
     SaveManager::GetInstance()->Start(request);
     while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
         SaveManager::GetInstance()->Update();
@@ -31,7 +31,7 @@ inline void cMainGuildConfirm::ReadSlot(u32 slot, s32 request) {
 }
 
 cMainGuildConfirm::cMainGuildConfirm() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
     mFaceCount(0),
     mPressed(0),
@@ -112,10 +112,10 @@ void cMainGuildConfirm::Init() {
         case 37: {
             MenuManager *selection = MenuManager::GetInstance();
             u8 slot                = selection->GetCharacterSlot();
-            stats                  = data_020ddb30->GetUnit(slot)->mStats;
+            stats                  = gGameData->GetUnit(slot)->mStats;
             selection              = MenuManager::GetInstance();
             slot                   = selection->GetCharacterSlot();
-            appearance             = data_020ddb30->GetUnit(slot)->mAppearance;
+            appearance             = gGameData->GetUnit(slot)->mAppearance;
             job                    = appearance.mJob % 17;
             memset(&mods, 0, sizeof(mods));
             MI_CpuFill16(&rates, 100, sizeof(rates));
@@ -240,7 +240,7 @@ void cMainGuildConfirm::AllocateScreens() {
 void cMainGuildConfirm::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -253,7 +253,7 @@ void cMainGuildConfirm::LoadGraphics() {
     }
     mCells.Load("sis151d_short_ic.NCER");
     mAnimations.Load("sis151d_short_ic.NANR");
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     char path[64];
     {
@@ -317,9 +317,9 @@ void cMainGuildConfirm::LoadGraphics() {
         GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     }
     buffer.Free();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        sprintf(path, data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        sprintf(path, gGameData->GetLocalizedPath("msg_quest_name.msg", 0));
         mMessageBuffer.LoadFile(path);
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
@@ -450,7 +450,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                         case 32:
                             break;
                     }
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 1:
@@ -494,8 +494,8 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->mReturnMenuId = 255;
                                 ReturnToFieldMenu(8);
                                 MenuManager::GetInstance()->SetMode(0);
-                                data_020ddb30->mMultiplayerMode = Multiplayer::MODE_NONE;
-                                data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
+                                gGameData->mMultiplayerMode = Multiplayer::MODE_NONE;
+                                gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                             } else {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
                                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
@@ -504,7 +504,7 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                             Inventory::GetInstance()->UpdateBonuses(0, NULL);
                             break;
                     }
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
                 break;
         }
@@ -570,11 +570,11 @@ void cMainGuildConfirm::DrawText() {
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
 
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            mMessage.Format(data_020ddb30->GetUnit(slot)->mName);
+            mMessage.Format(gGameData->GetUnit(slot)->mName);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 60, 43, 0, 0);
 
             slot                  = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit *unit           = data_020ddb30->GetUnit(slot);
+            cUnit *unit           = gGameData->GetUnit(slot);
             MenuManager *messages = MenuManager::GetInstance();
             messages->SetJobMessage(unit->mAppearance.mJob % 17);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mJobMessage, false, 60, 59, 0, 0);
@@ -595,11 +595,11 @@ void cMainGuildConfirm::DrawText() {
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
 
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            mMessage.Format(data_020ddb30->GetUnit(slot)->mName);
+            mMessage.Format(gGameData->GetUnit(slot)->mName);
             this->DrawMessage(mText, 32, 1, &mMessage, false, 60, 43, 0, 0);
 
             slot                  = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit *unit           = data_020ddb30->GetUnit(slot);
+            cUnit *unit           = gGameData->GetUnit(slot);
             MenuManager *messages = MenuManager::GetInstance();
             messages->SetJobMessage(unit->mAppearance.mJob % 17);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mJobMessage, false, 60, 59, 0, 0);
@@ -611,7 +611,7 @@ void cMainGuildConfirm::DrawText() {
             this->DrawString(mText, 32, 1, text, 165, 61, 1, 8);
 
             u8 index      = MenuManager::GetInstance()->GetCharacterSlot();
-            cUnit current = *data_020ddb30->GetUnit(index);
+            cUnit current = *gGameData->GetUnit(index);
             if (current.mFlags & 1) {
                 s32 job = current.mAppearance.mJob;
                 job %= 17;
@@ -710,7 +710,7 @@ void cMainGuildConfirm::DrawText() {
     }
     if ((save && mResults[MenuManager::GetInstance()->mItemId] != SaveManager::NO_RESPONSE) || !save) {
         s32 spacing = 24, x = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 8;
         }
@@ -719,7 +719,7 @@ void cMainGuildConfirm::DrawText() {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, 150 + offset, 0, spacing);
 
         x = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             x = 12;
         }
         offset = (s32) (mPressed == 1);
@@ -785,7 +785,7 @@ void cMainGuildConfirm::ClearText() {
 }
 
 void cMainGuildConfirm::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (u32 i = 0; i < mFaceCount; ++i) {
 
@@ -801,7 +801,7 @@ void cMainGuildConfirm::LoadFaces() {
             case 18:
             case 37: {
                 u8 slot    = MenuManager::GetInstance()->GetCharacterSlot();
-                appearance = data_020ddb30->GetUnit(slot)->mAppearance;
+                appearance = gGameData->GetUnit(slot)->mAppearance;
                 break;
             }
             case 28:
@@ -827,7 +827,7 @@ void cMainGuildConfirm::LoadFaces() {
         u16 id    = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         mFaces[i].mPalette.Load(path);
         sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);

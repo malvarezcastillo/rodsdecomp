@@ -24,14 +24,14 @@ CFontManager *CFontManager::GetInstance() {
 
 void CFontManager::Load() {
     for (s32 i = 0; i < 3; ++i) {
-        const GameData &game = *data_020ddb30;
+        const GameData &game = *gGameData;
         if (game.mLanguage != 2 && i == 2) {
             continue;
         }
         if (i == 0) {
-            mBuffers[i].LoadFile(data_020ddb30->GetLocalizedPath(sFontNames[i], 0), 0);
+            mBuffers[i].LoadFile(gGameData->GetLocalizedPath(sFontNames[i], 0), 0);
         } else {
-            mBuffers[i].LoadFile(data_020ddb30->GetLocalizedPath(sFontNames[i], 1), 0);
+            mBuffers[i].LoadFile(gGameData->GetLocalizedPath(sFontNames[i], 1), 0);
         }
         mFonts[i].SetData(mBuffers[i].mData);
     }

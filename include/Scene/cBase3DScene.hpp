@@ -42,7 +42,7 @@ struct Scene3DSettings {
     /* 184 */
 };
 
-extern const Scene3DSettings data_020b4580[2];
+extern const Scene3DSettings gScene3DSettings[2];
 
 class cBase3DScene : public cBaseScene {
 public:

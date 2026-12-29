@@ -80,14 +80,14 @@ public:
     void LoadFaces();
     void FreeFaces();
     void CancelRestart() {
-        data_020ddb30->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
+        gGameData->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
         MenuManager::GetInstance()->mTransition                = 8;
         MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 6;
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-        data_020ddb30->mMode = 0;
+        gFieldController->SetMode(FieldController::MODE_FIELD);
+        gGameData->mMode = 0;
     }
 };
 
@@ -138,7 +138,7 @@ void cMainRestart::AllocateScreens() {
 void cMainRestart::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -162,7 +162,7 @@ void cMainRestart::LoadGraphics() {
         MenuManager::GetInstance()->GetMainObjPalette()->AllocatePalettes(&mFacePalettes[i], 1);
     }
     this->LoadFaces();
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -189,9 +189,9 @@ void cMainRestart::LoadGraphics() {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         this->ResetText();
@@ -209,7 +209,7 @@ void cMainRestart::Init() {
     memset(mSaveData, 0, sizeof(SaveData));
     mSaveResult = ReadMenuSave(mSaveData, 7);
     if (mSaveResult == SaveManager::SUCCESS) {
-        cUnit *unit = data_020ddb30->GetUnit(0);
+        cUnit *unit = gGameData->GetUnit(0);
         UnitStats stats;
         MenuManager *menu = MenuManager::GetInstance();
         StatModifiers modifiers;
@@ -217,11 +217,11 @@ void cMainRestart::Init() {
         memcpy((void *) unit, mSaveData->mUnits[0], sizeof(cUnit));
         unit->mStats   = stats;
         unit->mBonuses = modifiers;
-        data_020ddb08->AddPartyMember(0, 0, false);
+        gCharacterManager->AddPartyMember(0, 0, false);
         MenuManager::GetInstance()->SetStats(&stats, &modifiers);
         mFrameCount = mSaveData->mFrameCount;
     }
-    data_020ddb30->CopyPartyIds();
+    gGameData->CopyPartyIds();
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
@@ -282,7 +282,7 @@ void cMainRestart::DrawText() {
     MenuManager::GetInstance()->SetMenuMessage(94);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
     if (mSaveResult == SaveManager::SUCCESS) {
-        cUnit *leader = data_020ddb30->GetUnit(0);
+        cUnit *leader = gGameData->GetUnit(0);
         mMessage.Format(leader->mName);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 144, 44, 0, 0);
         mMessage.SetMessage(leader->mAppearance.mJob + 7);
@@ -305,7 +305,7 @@ void cMainRestart::DrawText() {
     }
     if (mStep >= 1 && mStep < 32) {
         s32 offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 2;
         }
         s32 y = MenuManager::GetInstance()->GetButtonState(0) ? 155 : 154;
@@ -313,7 +313,7 @@ void cMainRestart::DrawText() {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 76 + offset, y, 0, 0);
 
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 12;
         }
         y = MenuManager::GetInstance()->GetButtonState(1) ? 155 : 154;
@@ -434,7 +434,7 @@ u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
                     mStep = 32;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
             if (this->HitButton(touch, 1)) {
@@ -444,7 +444,7 @@ u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
                     result                                     = 1;
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     this->CancelRestart();
                     Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 }
@@ -464,7 +464,7 @@ u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
                     mStep = 48;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
             if (this->HitButton(touch, 1)) {
@@ -474,14 +474,14 @@ u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
                     result                                     = 1;
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 1) {
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     this->CancelRestart();
                 }
             }
             break;
         case 32:
         case 48:
-            data_020ddb30->SavePartyPositions();
+            gGameData->SavePartyPositions();
             mMessageId = -1;
             SaveManager::GetInstance()->Start(13);
             ++mStep;
@@ -492,12 +492,12 @@ u8 cMainRestart::HandleTouch(MenuTouch *touch, u8 result) {
                 switch (SaveManager::GetInstance()->mResult) {
                     case SaveManager::SUCCESS:
                         cTaskID::GetInstance()->mNext = 2;
-                        data_020ddbd8->PlaySound(33);
-                        data_020ddbd8->StopBgm(20);
-                        data_020ddb08->RemovePartyMember(0);
-                        data_020ddb30->LoadSaveData(mSaveData);
-                        data_020ddb30->mPosNo = -1;
-                        data_020ddb30->CopyPartyIds();
+                        gSoundManager->PlaySound(33);
+                        gSoundManager->StopBgm(20);
+                        gCharacterManager->RemovePartyMember(0);
+                        gGameData->LoadSaveData(mSaveData);
+                        gGameData->mPosNo = -1;
+                        gGameData->CopyPartyIds();
                         ReturnToFieldMenu();
                         mStep = 0x100;
                         break;
@@ -576,7 +576,7 @@ bool cMainRestart::CancelButton(MenuTouch *touch, u8 index) {
 }
 
 void cMainRestart::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (s32 i = 0; i < 3; ++i) {
         s32 unit = mSaveData->mPartyIds[i];
@@ -592,7 +592,7 @@ void cMainRestart::LoadFaces() {
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         mFaces[i].mPalette.Load(path);
         sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);

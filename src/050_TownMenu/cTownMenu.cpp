@@ -307,7 +307,7 @@ namespace TownMenu {
     };
 
     cTownMenu::cTownMenu() :
-        mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(64 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0),
         mTownExtPalette(true),
         mKafraExtPalette(true) {
@@ -335,12 +335,12 @@ namespace TownMenu {
         GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
         MenuManager::GetInstance()->InitVram(GX_VRAM_BG_256_AB, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_32_H, GX_VRAM_SUB_OBJ_16_I);
         u8 returning                                  = MenuManager::GetInstance()->mShopTown != -1 ? 1 : 0;
-        mTown                                         = MenuManager::GetInstance()->GetTownIndex(data_020ddb30->mMapType);
+        mTown                                         = MenuManager::GetInstance()->GetTownIndex(gGameData->mMapType);
         u8 town                                       = mTown;
         MenuManager::GetInstance()->mShopTown         = town;
         MenuManager::GetInstance()->mHasEventPosition = 1;
-        if (data_020ddb30->mFlags->Test(GameData::FLAG_RETURN_TO_TOWN_MENU)) {
-            data_020ddb30->mFlags->Clear(GameData::FLAG_RETURN_TO_TOWN_MENU);
+        if (gGameData->mFlags->Test(GameData::FLAG_RETURN_TO_TOWN_MENU)) {
+            gGameData->mFlags->Clear(GameData::FLAG_RETURN_TO_TOWN_MENU);
             this->LoadEntries(1);
             returning = 1;
         } else {
@@ -404,23 +404,23 @@ namespace TownMenu {
         MI_CpuClearFast(mText, sizeof(mText));
     }
 
-#define TOWN_BG_PATH(path, ext)                                                   \
-    switch (mTown) {                                                              \
-        case 0:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1925_" ext ".bin"); \
-            break;                                                                \
-        case 1:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1923_" ext ".bin"); \
-            break;                                                                \
-        case 2:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1921_" ext ".bin"); \
-            break;                                                                \
-        case 3:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1927_" ext ".bin"); \
-            break;                                                                \
-        case 4:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1929_" ext ".bin"); \
-            break;                                                                \
+#define TOWN_BG_PATH(path, ext)                                               \
+    switch (mTown) {                                                          \
+        case 0:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1925_" ext ".bin"); \
+            break;                                                            \
+        case 1:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1923_" ext ".bin"); \
+            break;                                                            \
+        case 2:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1921_" ext ".bin"); \
+            break;                                                            \
+        case 3:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1927_" ext ".bin"); \
+            break;                                                            \
+        case 4:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1929_" ext ".bin"); \
+            break;                                                            \
     }
 
     void cTownMenu::LoadGraphics() {
@@ -428,16 +428,16 @@ namespace TownMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters chars;
-            chars.Load(data_020ddb30->Get2DPath("/town_menu/cell/sis1910_town_obj.NCGR"));
+            chars.Load(gGameData->Get2DPath("/town_menu/cell/sis1910_town_obj.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &chars);
         }
         {
             MenuPalette palette;
-            palette.Load(data_020ddb30->Get2DPath("/town_menu/cell/sis1910_town_obj.NCLR"));
+            palette.Load(gGameData->Get2DPath("/town_menu/cell/sis1910_town_obj.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &palette);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/town_menu/cell/sis1910_town_obj.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/town_menu/cell/sis1910_town_obj.NANR"));
+        mCells.Load(gGameData->Get2DPath("/town_menu/cell/sis1910_town_obj.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/town_menu/cell/sis1910_town_obj.NANR"));
         mUp.Init(mCells.mData, mAnimations.mData, NULL);
         mUp.SetSequence(3, true);
         mDown.Init(mCells.mData, mAnimations.mData, NULL);
@@ -446,17 +446,17 @@ namespace TownMenu {
         mMore.SetSequence(7, true);
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1580_meswin_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1580_meswin_ncl.bin"));
             cNcl palette(buffer.mData);
             CopyMainBgPalette(mWindowPalette, palette);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1580_meswin_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1580_meswin_ncg.bin"));
             cNcg chars(buffer.mData);
             CopyMainBgChars(mWindowChars, chars, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1580_meswin_l_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1580_meswin_l_nsc.bin"));
             cNsc map(buffer.mData);
             CopyBgScreen(map, mBg3, mWindowChars, mWindowPalette, 3);
         }
@@ -511,7 +511,7 @@ namespace TownMenu {
         char path[64];
         {
             sprintf(path, "/kafra/sis188%d_kaf_0%d_ncl.bin", kafra, kafra + 1);
-            sprintf(path, data_020ddb30->Get2DPath(path));
+            sprintf(path, gGameData->Get2DPath(path));
             buffer.Load(path);
             cNcl palette(buffer.mData);
             u32 size = palette.GetSize();
@@ -523,24 +523,24 @@ namespace TownMenu {
         }
         {
             sprintf(path, "/kafra/sis188%d_kaf_0%d_ncg.bin", kafra, kafra + 1);
-            sprintf(path, data_020ddb30->Get2DPath(path));
+            sprintf(path, gGameData->Get2DPath(path));
             buffer.Load(path);
             cNcg chars(buffer.mData);
             CopyMainBgChars(mKafraChars, chars, 4);
         }
         {
             sprintf(path, "/kafra/sis188%d_kaf_0%d_nsc.bin", kafra, kafra + 1);
-            sprintf(path, data_020ddb30->Get2DPath(path));
+            sprintf(path, gGameData->Get2DPath(path));
             buffer.Load(path);
             u16 tile   = mKafraChars.GetTileOffset(2);
             u8 palette = mKafraPalette.mFirstPalette;
             cNsc map(buffer.mData);
             map.CopyRect(mBg2.GetAddress(), 0, 0, mBg2.mWidth, 0, 0, map.mData->mWidth, map.mData->mHeight, tile, palette);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         InitTextMap(mBg1, mTextChars, mTextPalette, 1);
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_town_menu.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_town_menu.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -580,11 +580,11 @@ namespace TownMenu {
                             break;
                     }
                     if (bgm != -1) {
-                        if (bgm != data_020ddbd8->GetBgmId(0)) {
-                            data_020ddbd8->PlayBgm(bgm, false);
+                        if (bgm != gSoundManager->GetBgmId(0)) {
+                            gSoundManager->PlayBgm(bgm, false);
                         }
                     } else {
-                        data_020ddbd8->StopBgm(15);
+                        gSoundManager->StopBgm(15);
                     }
                 }
                 break;
@@ -670,12 +670,12 @@ namespace TownMenu {
         if (mCount > 4) {
             if (this->CheckButton(touch, UP_BUTTON, &result) && mScroll == 0) {
                 this->Scroll(false);
-                data_020ddbd8->PlaySound(3);
+                gSoundManager->PlaySound(3);
                 return result;
             }
             if (this->CheckButton(touch, DOWN_BUTTON, &result) && mScroll == 0) {
                 this->Scroll(true);
-                data_020ddbd8->PlaySound(3);
+                gSoundManager->PlaySound(3);
                 return result;
             }
             s32 up   = MenuManager::GetInstance()->GetButtonState(UP_BUTTON);
@@ -691,7 +691,7 @@ namespace TownMenu {
                 } else {
                     this->Scroll(!up);
                     mRepeat = 11;
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             } else {
                 mRepeat = 0;
@@ -706,10 +706,10 @@ namespace TownMenu {
                 if (mEntries[index].action != NONE) {
                     if (mSelected == index) {
                         this->SelectEntry();
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     } else {
                         this->ChangeSubMenu(0);
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                         mSelected = index;
                         this->StartMessage(mEntries[mSelected].message + 1);
                     }
@@ -750,9 +750,9 @@ namespace TownMenu {
             if (!mDelay) {
                 mDelay = 3;
                 mLength++;
-                if (!data_020ddb30->mTextSpeed) {
+                if (!gGameData->mTextSpeed) {
                     mLength++;
-                } else if (data_020ddb30->mTextSpeed == 1) {
+                } else if (gGameData->mTextSpeed == 1) {
                     if (mLength < mMessage.mLength) {
                         mLength += 3;
                         if (mLength > mMessage.mLength) {
@@ -1026,9 +1026,9 @@ namespace TownMenu {
     }
 
     void cTownMenu::MoveParty() {
-        data_020ddb30->mMapType = mEntries[mSelected].mapType;
-        data_020ddb30->mMapNo   = mEntries[mSelected].mapNo;
-        data_020ddb30->mPosNo   = 0;
+        gGameData->mMapType = mEntries[mSelected].mapType;
+        gGameData->mMapNo   = mEntries[mSelected].mapNo;
+        gGameData->mPosNo   = 0;
         cVecFx32 pos;
         for (u8 i = 0; i < 3; i++) {
             if (i == 0) {
@@ -1044,26 +1044,26 @@ namespace TownMenu {
                 pos.y = mEntries[mSelected].y;
                 pos.z = mEntries[mSelected].z - 0x28F;
             }
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (character) {
                 character->SetPosition(pos);
             }
         }
-        data_020ddb30->SavePartyPositions();
+        gGameData->SavePartyPositions();
         mLeaving = true;
         if (mEntries[mSelected].action == TRAVEL) {
             if (mTown == 2) {
-                data_020ddb30->mFlags->Set(GameData::FLAG_AIRSHIP_TO_JUNO);
+                gGameData->mFlags->Set(GameData::FLAG_AIRSHIP_TO_JUNO);
             } else if (mTown == 3) {
-                data_020ddb30->mFlags->Clear(GameData::FLAG_AIRSHIP_TO_JUNO);
+                gGameData->mFlags->Clear(GameData::FLAG_AIRSHIP_TO_JUNO);
             }
-            data_020ddbd8->StopBgm(120);
+            gSoundManager->StopBgm(120);
         }
         if (mEntries[mSelected].action == LEAVE || mEntries[mSelected].action == TRAVEL) {
             MenuManager::GetInstance()->mShopTown = -1;
         }
         if (mEntries[mSelected].action == ENTER_SHOP) {
-            data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWN_MENU);
+            gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWN_MENU);
         }
     }
 
@@ -1116,9 +1116,9 @@ namespace TownMenu {
         u8 i;
         for (i = 0; i < 20 && sLists[index][i].action != END; i++) {
             mEntries[i].action = NONE;
-            if (sLists[index][i].action != NONE && sLists[index][i].firstProgress <= data_020ddb30->mProgress &&
-                (sLists[index][i].lastProgress >= data_020ddb30->mProgress || sLists[index][i].lastProgress == 0) &&
-                (sLists[index][i].flag == 0 || sLists[index][i].value == data_020ddb30->mFlags->Test(sLists[index][i].flag))) {
+            if (sLists[index][i].action != NONE && sLists[index][i].firstProgress <= gGameData->mProgress &&
+                (sLists[index][i].lastProgress >= gGameData->mProgress || sLists[index][i].lastProgress == 0) &&
+                (sLists[index][i].flag == 0 || sLists[index][i].value == gGameData->mFlags->Test(sLists[index][i].flag))) {
                 mEntries[i - skipped] = sLists[index][i];
             } else {
                 skipped++;
@@ -1160,17 +1160,17 @@ namespace TownMenu {
         }
         SkillManager::GetInstance()->StopAll();
         EffectManager::GetInstance()->RemoveAllEffects();
-        data_020ddb08->StorePartyMember(0);
-        data_020ddb08->StorePartyMember(1);
-        data_020ddb08->StorePartyMember(2);
-        data_020ddb08->DeleteAllCharacters();
+        gCharacterManager->StorePartyMember(0);
+        gCharacterManager->StorePartyMember(1);
+        gCharacterManager->StorePartyMember(2);
+        gCharacterManager->DeleteAllCharacters();
         AttackManager::GetInstance()->Clear();
         FieldCursor::GetInstance()->Reset();
         CMapScript::GetInstance()->DestroyInstance();
         Renderer::GetInstance()->DestroyInstance();
         cTexPixVrmMngr::GetInstance()->DestroyInstance();
         cTexPltVrmMngr::GetInstance()->DestroyInstance();
-        data_020ddb30->mFieldLoaded = 0;
-        mLeaving                    = false;
+        gGameData->mFieldLoaded = 0;
+        mLeaving                = false;
     }
 } // namespace TownMenu

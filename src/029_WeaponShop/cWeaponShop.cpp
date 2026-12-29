@@ -15,7 +15,7 @@
 #include <nitro/fs.h>
 #include <stdio.h>
 
-extern u16 data_020c4cc0[4][5];
+extern u16 gCardSlotSequences[4][5];
 
 namespace WeaponShop {
 
@@ -146,7 +146,7 @@ namespace WeaponShop {
     };
 
     cWeaponShop::cWeaponShop() :
-        mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mItemBuffer(0) {
         MenuManager *menu = MenuManager::GetInstance();
         mSelf             = this;
@@ -167,7 +167,7 @@ namespace WeaponShop {
         mSwitchSubMenu    = false;
         mButtonTimer      = 0;
         mPartyCount       = 0;
-        for (u8 i = 0; i < 3 && data_020ddb30->mPartyIds[i] != -1; ++i) {
+        for (u8 i = 0; i < 3 && gGameData->mPartyIds[i] != -1; ++i) {
             ++mPartyCount;
         }
         mCharacterSlot = 0;
@@ -242,20 +242,20 @@ namespace WeaponShop {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
-            mPalette.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
+            mPalette.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_anim.NCLR"));
             mPaletteAddress = (u16 *) HW_OBJ_PLTT;
             mPaletteAddress += (mObjPalette.mFirstPalette + 1) * 16;
             mCurrentPalette = 8;
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
         mNext.Init(mCells.mData, mAnimations.mData, NULL);
         mNext.SetSequence(19, true);
         mPrevious.Init(mCells.mData, mAnimations.mData, NULL);
@@ -269,41 +269,41 @@ namespace WeaponShop {
         this->LoadFaces();
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
             cNcg file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mBgChars, 8, 32 * 32);
             MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2, false);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1903_buse_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1903_buse_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
         }
         mBackgroundLoaded = true;
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mItemBuffer.mData) {
-            mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_equipment_name.msg", 0));
+            mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_equipment_name.msg", 0));
             mItemMessage.SetData(mItemBuffer.mData);
             this->ResetText();
             mItemMessage.mLineSpacing = 4;
@@ -433,9 +433,9 @@ namespace WeaponShop {
                 MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-                data_020ddb30->mMode = 7;
-                data_020ddbd8->PlaySound(1);
+                gFieldController->SetMode(FieldController::MODE_FIELD);
+                gGameData->mMode = 7;
+                gSoundManager->PlaySound(1);
             }
         }
         if (this->HitButton(touch, 1)) {
@@ -462,7 +462,7 @@ namespace WeaponShop {
                 mListPage = (mListPage + 1) % mPageCount;
                 this->ResetPage();
                 this->UpdateSelection();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         if (this->HitButton(touch, 3)) {
@@ -477,7 +477,7 @@ namespace WeaponShop {
                 mListPage = (mListPage + mPageCount - 1) % mPageCount;
                 this->ResetPage();
                 this->UpdateSelection();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         for (i = 0; i < 6; ++i) {
@@ -493,7 +493,7 @@ namespace WeaponShop {
                     } else {
                         mRow = i;
                         this->UpdateSelection();
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 }
             }
@@ -516,7 +516,7 @@ namespace WeaponShop {
                     this->SelectCharacter();
                     this->UpdateDetails();
                 }
-                data_020ddbd8->PlaySound(3);
+                gSoundManager->PlaySound(3);
                 return 1;
             }
         }
@@ -534,7 +534,7 @@ namespace WeaponShop {
                     this->ChangeSubMenu(1);
                     this->SelectCharacter();
                     this->UpdateDetails();
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                     return 1;
                 }
             }
@@ -574,7 +574,7 @@ namespace WeaponShop {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 162, 2, 0, 0);
         s32 spacing = 24;
         s32 x       = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 8;
         }
@@ -630,7 +630,7 @@ namespace WeaponShop {
             this->DrawMessage(mText, 32, 0, &mItemMessage, false, 16, 51 + i % 6 * 16, 0, 0);
             u32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
             if (slots) {
-                u16 sequence = data_020c4cc0[slots - 1][0];
+                u16 sequence = gCardSlotSequences[slots - 1][0];
                 DrawMainCell(&mCells, &mAnimations, 191, 48 + i % 6 * 16, mObjChars, mObjPalette, 1, sequence, 0);
             }
             sprintf(text, "%5dz", this->GetPrice(i));
@@ -670,7 +670,7 @@ namespace WeaponShop {
         u8 y = mRow * 16 + 48;
         DrawMainCell(&mCells, &mAnimations, 24, y, mObjChars, mObjPalette, 0x402, 4, 0);
         for (s32 i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (mFaces[i].mLoaded && character) {
                 DrawMainCell(&mFaces[i].mCells, &mFaces[i].mAnimations, 12 + i * 32, 143, mFaces[i].mChars, mFaces[i].mPalette,
                              2, 0, 0);
@@ -704,24 +704,24 @@ namespace WeaponShop {
         if (mDialog) {
             MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBgChars);
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
                 cNcg file(buffer.mData);
                 CopyMainBgChars(mBgChars, file, 8);
             }
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1806_saka_bg1_nsc.bin"));
                 cNsc file(buffer.mData);
                 CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
             }
         } else {
             MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBgChars);
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1901_buse_bg_ncg.bin"));
                 cNcg file(buffer.mData);
                 CopyMainBgChars(mBgChars, file, 8);
             }
             {
-                buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1903_buse_bg1_nsc.bin"));
+                buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1903_buse_bg1_nsc.bin"));
                 cNsc file(buffer.mData);
                 CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
             }
@@ -812,7 +812,7 @@ namespace WeaponShop {
         Equipment item;
         MenuManager *menu     = MenuManager::GetInstance();
         s32 member            = menu->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(member);
+        cCharacter *character = gCharacterManager->GetCharacter(member);
         for (i = 0; i < 8; ++i) {
             s32 id        = character->GetAppearance().mUnitId;
             set.mItems[i] = *Inventory::GetInstance()->GetEquippedData(id, i);
@@ -868,24 +868,24 @@ namespace WeaponShop {
     void cWeaponShop::OpenDialog() {
         u16 index = mListPage * 6 + mRow;
         if (index >= mCount) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             MenuManager::GetInstance()->mNoticeTime = 1;
             return;
         }
         if (Inventory::GetInstance()->ItemCount() >= 100) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             MenuManager::GetInstance()->mNotice     = 49;
             MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
         u32 money = Inventory::GetInstance()->mZeny;
         if (this->GetPrice(mIndex) > money) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             MenuManager::GetInstance()->mNotice     = 48;
             MenuManager::GetInstance()->mNoticeTime = 120;
             return;
         }
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mConfirmed = false;
         if (MenuManager::GetInstance()->GetSubMenu()->mMenuId != 6) {
             MenuManager::GetInstance()->GetSubMenu()->mState      = 8;
@@ -915,7 +915,7 @@ namespace WeaponShop {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(8, 1, 0);
                 mConfirmed = true;
-                data_020ddbd8->PlaySound(32);
+                gSoundManager->PlaySound(32);
             }
         }
         if (this->HitButton(touch, 9)) {
@@ -928,7 +928,7 @@ namespace WeaponShop {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(9, 1, 0);
                 this->CloseDialog();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
         }
         return result;
@@ -939,21 +939,21 @@ namespace WeaponShop {
         Inventory::GetInstance()->SubtractMoney(price);
         Inventory *inventory = Inventory::GetInstance();
         inventory->AddEquipment(mItems[mIndex].mType, mItems[mIndex].mId, true);
-        switch (data_020ddb30->mMapType) {
+        switch (gGameData->mMapType) {
             case GameData::MAP_GEFFEN_WEAPON_SHOP:
-                data_020ddb30->AddShopPoints(0, 1);
+                gGameData->AddShopPoints(0, 1);
                 break;
             case GameData::MAP_MOROCC_WEAPON_SHOP:
-                data_020ddb30->AddShopPoints(1, price);
+                gGameData->AddShopPoints(1, price);
                 break;
             case GameData::MAP_PRONTERA_WEAPON_SHOP:
-                data_020ddb30->AddShopPoints(2, price);
+                gGameData->AddShopPoints(2, price);
                 break;
             case GameData::MAP_JUNO_WEAPON_SHOP:
-                data_020ddb30->AddShopPoints(3, 1);
+                gGameData->AddShopPoints(3, 1);
                 break;
             case GameData::MAP_LIGHTHALZEN_WEAPON_SHOP:
-                data_020ddb30->AddShopPoints(4, price);
+                gGameData->AddShopPoints(4, price);
                 break;
         }
         this->CloseDialog();
@@ -965,14 +965,14 @@ namespace WeaponShop {
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
         s32 spacing = 24;
         s32 x       = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             x       = 5;
         }
         MenuManager::GetInstance()->SetMenuMessage(332);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
         x = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             x = 3;
         }
         MenuManager::GetInstance()->SetMenuMessage(338);
@@ -984,14 +984,14 @@ namespace WeaponShop {
         this->DrawMessage(mText, 32, 1, &mItemMessage, false, 29, 42, 0, 0);
         if (!mConfirmed) {
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 8;
             }
             MenuManager::GetInstance()->SetMenuMessage(134);
             s32 y = MenuManager::GetInstance()->GetButtonState(8) ? 151 : 150;
             this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             MenuManager::GetInstance()->SetMenuMessage(135);
@@ -1046,7 +1046,7 @@ namespace WeaponShop {
         Inventory *inventory = Inventory::GetInstance();
         u32 slots            = inventory->GetCardSlotCount(type, id);
         if (slots) {
-            u16 sequence = (data_020c4cc0 - 1)[slots][0];
+            u16 sequence = (gCardSlotSequences - 1)[slots][0];
             DrawMainCell(&mCells, &mAnimations, 216, 40, mObjChars, mObjPalette, 2, sequence, 0);
         }
     }
@@ -1118,7 +1118,7 @@ namespace WeaponShop {
             type                  = mItems[index].mType;
             Inventory *inventory  = Inventory::GetInstance();
             price                 = inventory->GetPrice(type, id);
-            cCharacter *character = data_020ddb08->GetCharacter(0);
+            cCharacter *character = gCharacterManager->GetCharacter(0);
             if (character) {
                 s32 level = character->mAbilities.GetSkillLevel(109);
                 if (level != 0xFF) {
@@ -1137,7 +1137,7 @@ namespace WeaponShop {
         lua_settop(lua.mState, 0);
         s32 town;
         s32 stock;
-        switch (data_020ddb30->mMapType) {
+        switch (gGameData->mMapType) {
             case GameData::MAP_GEFFEN_WEAPON_SHOP:
                 town = 0;
                 break;
@@ -1158,12 +1158,12 @@ namespace WeaponShop {
                 break;
         }
         s8 shop            = MenuManager::GetInstance()->mShopTown;
-        s32 level          = data_020ddb30->GetShopGoodwill(shop);
+        s32 level          = gGameData->GetShopGoodwill(shop);
         StockLevels levels = sStockLevels;
         char path[64];
-        if (data_020ddb30->mProgress < levels.progress[town][0]) {
+        if (gGameData->mProgress < levels.progress[town][0]) {
             stock = 1;
-        } else if (data_020ddb30->mProgress < levels.progress[town][1]) {
+        } else if (gGameData->mProgress < levels.progress[town][1]) {
             stock = 2;
         } else {
             stock = 3;
@@ -1183,7 +1183,7 @@ namespace WeaponShop {
     void cWeaponShop::LoadFaces() {
         for (s32 i = 0; i < 3; ++i) {
             char path[512]        = {0};
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (!character) {
                 mFaces[i].mLoaded = false;
                 continue;
@@ -1193,11 +1193,11 @@ namespace WeaponShop {
             u8 face                        = appearance.mHead % 23;
             u8 palette                     = appearance.mPalette % 8;
             u16 file                       = face + (0x1600 + gender * 128);
-            FS_ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+            FS_ChangeDir(gGameData->Get2DPath("/up_menu/face"));
             sprintf(path, "sis%4x_%d_%c.NCGR", file, face + 1, gender == 0 ? 'm' : 'f');
             MenuCharacters chars;
             chars.Load(path);
-            sprintf(path, "%s", data_020c4d54[palette]);
+            sprintf(path, "%s", gFacePalettes[palette]);
             MenuPalette colors;
             colors.Load(path);
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mFaces[i].mChars, &chars);

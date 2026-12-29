@@ -87,43 +87,43 @@ void cFieldShortcut::LoadGraphics() {
     menu->GetSubBg()->AllocateTiles(&mTextChars, 1, 32 * 24);
     {
         MenuCharacters file;
-        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
+        file.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
         LoadObjChars(menu->GetSubObj(), &mObjChars, &file);
     }
     {
         MenuPalette file;
-        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
+        file.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
         LoadObjPalette(menu->GetSubObjPalette(), &mObjPalette, &file);
     }
-    mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
-    mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
+    mCells.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
+    mAnimations.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
         cNcl palette(buffer.mData);
         CopySubBgPalette(menu, mBgPalette, palette);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
         cNcg chars(buffer.mData);
         CopySubBgChars(menu, mBgChars, chars, 0xE);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg2_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg2_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg1, mBgChars, mBgPalette, 1);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1520_scso_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1520_scso_bg1_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg2, mBgChars, mBgPalette, 2);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1520_scso_bg0_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1520_scso_bg0_nsc.bin"));
         cNsc map(buffer.mData);
         CopyBgScreen(map, mBg3, mBgChars, mBgPalette, 3);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mBlankTile.IsAllocated()) {
         menu->GetSubBg()->AllocateTiles(&mBlankTile, 1, 1);
     }
@@ -170,7 +170,7 @@ void cFieldShortcut::DrawSprites() {
     if (MenuManager::GetInstance()->mShowLinkLevel) {
         u8 sequence = 17;
         s32 level   = 0;
-        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
+        if (gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             sequence = 21;
         }
         if (Multiplayer::GetInstance() != NULL) {

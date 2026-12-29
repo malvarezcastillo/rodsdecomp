@@ -199,40 +199,40 @@ void CommonScript::RegisterFlags(LuaScript *script) {
 
 int Lua_OnGameFlag(lua_State *state) {
     LuaScript script(state);
-    data_020ddb30->mFlags->Set(script.GetInt(1));
+    gGameData->mFlags->Set(script.GetInt(1));
     return 0;
 }
 
 int Lua_OffGameFlag(lua_State *state) {
     LuaScript script(state);
-    data_020ddb30->mFlags->Clear(script.GetInt(1));
+    gGameData->mFlags->Clear(script.GetInt(1));
     return 0;
 }
 
 int Lua_CheckGameFlag(lua_State *state) {
     LuaScript script(state);
-    script.PushBool(data_020ddb30->mFlags->Test(script.GetInt(1)));
+    script.PushBool(gGameData->mFlags->Test(script.GetInt(1)));
     return 1;
 }
 
 int Lua_SetGameProgress(lua_State *state) {
     LuaScript script(state);
-    data_020ddb30->mProgress = script.GetInt(1);
+    gGameData->mProgress = script.GetInt(1);
     return 0;
 }
 
 int Lua_GetGameProgress(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mProgress);
+    script.PushInt(gGameData->mProgress);
     return 1;
 }
 
 int Lua_SetMapFlag(lua_State *state) {
     LuaScript script(state);
     s32 map = script.GetInt(1);
-    data_020ddb30->mMapFlags->Set(map);
-    if (map == data_020ddb30->mMapType && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
-        u8 number           = data_020ddb30->mMapNo;
+    gGameData->mMapFlags->Set(map);
+    if (map == gGameData->mMapType && MenuManager::GetInstance()->GetSubMenu()->mMenuId == 0) {
+        u8 number           = gGameData->mMapNo;
         cFieldMenuMap *menu = static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
         menu->LoadMap(map, number, true);
     }
@@ -303,8 +303,8 @@ int Lua_PlayBgm(lua_State *state) {
     s32 count  = script.GetCount();
     s32 id     = script.GetInt(1);
     s32 volume = count < 2 ? 127 : script.GetInt(2);
-    data_020ddbd8->SetBgmVolume(volume, 0);
-    data_020ddbd8->PlayBgm(id, false);
+    gSoundManager->SetBgmVolume(volume, 0);
+    gSoundManager->PlayBgm(id, false);
     return 0;
 }
 
@@ -313,9 +313,9 @@ int Lua_PlaySe(lua_State *state) {
     s32 count   = script.GetCount();
     s32 id      = script.GetInt(1);
     s32 volume  = count > 1 ? script.GetInt(2) : 127;
-    s32 channel = data_020ddbd8->PlaySound(id, -1);
+    s32 channel = gSoundManager->PlaySound(id, -1);
     if (channel != -1) {
-        data_020ddbd8->SetSoundVolume(volume, channel);
+        gSoundManager->SetSoundVolume(volume, channel);
     }
     script.PushInt(channel);
     return 1;
@@ -324,7 +324,7 @@ int Lua_PlaySe(lua_State *state) {
 int Lua_StopBgm(lua_State *state) {
     LuaScript script(state);
     s32 fade = script.GetCount() == 0 ? 0 : script.GetInt(1);
-    data_020ddbd8->StopBgm(fade);
+    gSoundManager->StopBgm(fade);
     return 0;
 }
 
@@ -333,7 +333,7 @@ int Lua_StopSe(lua_State *state) {
     s32 count   = script.GetCount();
     s32 channel = count > 0 ? script.GetInt(1) : -1;
     s32 fade    = count > 1 ? script.GetInt(2) : 0;
-    data_020ddbd8->StopSound(fade, channel);
+    gSoundManager->StopSound(fade, channel);
     return 0;
 }
 
@@ -342,7 +342,7 @@ int Lua_SetBgmVolume(lua_State *state) {
     s32 count  = script.GetCount();
     s32 volume = script.GetInt(1);
     s32 fade   = count < 2 ? 0 : script.GetInt(2);
-    data_020ddbd8->SetBgmVolume(volume, fade);
+    gSoundManager->SetBgmVolume(volume, fade);
     return 0;
 }
 
@@ -350,13 +350,13 @@ int Lua_SetSeVolume(lua_State *state) {
     LuaScript script(state);
     s32 channel = script.GetInt(1);
     s32 volume  = script.GetInt(2);
-    data_020ddbd8->SetSoundVolume(volume, channel);
+    gSoundManager->SetSoundVolume(volume, channel);
     return 0;
 }
 
 int Lua_SetFieldBgmNo(lua_State *state) {
     LuaScript script(state);
-    data_020ddb30->mFieldBgm = script.GetInt(1);
+    gGameData->mFieldBgm = script.GetInt(1);
     return 0;
 }
 
@@ -437,14 +437,14 @@ int Lua_PartyIn(lua_State *state) {
     LuaScript script(state);
     s32 slot = script.GetInt(1);
     s32 id   = script.GetInt(2);
-    data_020ddb08->AddPartyMember(id, (u8) slot, true);
+    gCharacterManager->AddPartyMember(id, (u8) slot, true);
     MenuManager::GetInstance()->RefreshFieldMenus();
     return 0;
 }
 
 int Lua_PartyOut(lua_State *state) {
     LuaScript script(state);
-    data_020ddb08->RemovePartyMember(script.GetInt(1));
+    gCharacterManager->RemovePartyMember(script.GetInt(1));
     MenuManager::GetInstance()->RefreshFieldMenus();
     return 0;
 }
@@ -455,12 +455,12 @@ int Lua_GuildPartyIn(lua_State *state) {
     u32 id = script.GetInt(1);
     if ((s32) id >= 22) {
         cGuildManager *guild = cGuildManager::GetInstance();
-        u32 count            = data_020ddb30->GetRecruitCount();
+        u32 count            = gGameData->GetRecruitCount();
         if (count >= guild->GetMemberLimit(NULL)) {
             return 0;
         }
         for (u32 i = 5; (s32) i < 16; ++i) {
-            cUnit *unit = data_020ddb30->GetUnit(i);
+            cUnit *unit = gGameData->GetUnit(i);
             u8 index    = id - 17;
             if ((unit->mFlags & 1) || (unit->mFlags & 2)) {
                 continue;
@@ -494,14 +494,14 @@ int Lua_GuildPartyIn(lua_State *state) {
             unit->InitSettings(growth);
             unit->mStats = stats;
             unit->SetAbilities(skills);
-            strcpy(unit->mName, gCharacterNames[id + 26 * data_020ddb30->mLanguage]);
+            strcpy(unit->mName, gCharacterNames[id + 26 * gGameData->mLanguage]);
             unit->mFlags |= 4;
             Inventory::GetInstance()->RemoveBonuses(i);
             id = i;
             break;
         }
     }
-    cUnit *unit = data_020ddb30->GetUnit(id);
+    cUnit *unit = gGameData->GetUnit(id);
     unit->mFlags |= 1;
     unit->mFlags &= ~2;
     script.PushInt(id);
@@ -511,13 +511,13 @@ int Lua_GuildPartyIn(lua_State *state) {
 int Lua_GuildPartyOut(lua_State *state) {
     LuaScript script(state);
     s32 id      = script.GetInt(1);
-    cUnit *unit = data_020ddb30->GetUnit(id);
+    cUnit *unit = gGameData->GetUnit(id);
     unit->mFlags &= ~1;
     unit->mFlags |= 2;
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character && id == character->GetAppearance().mUnitId) {
-            data_020ddb08->RemovePartyMember(i);
+            gCharacterManager->RemovePartyMember(i);
             MenuManager::GetInstance()->RefreshFieldMenus();
             break;
         }
@@ -527,7 +527,7 @@ int Lua_GuildPartyOut(lua_State *state) {
 
 int Lua_IsGuildMember(lua_State *state) {
     LuaScript script(state);
-    script.PushBool(data_020ddb30->GetUnit(script.GetInt(1))->mFlags & 1);
+    script.PushBool(gGameData->GetUnit(script.GetInt(1))->mFlags & 1);
     return 1;
 }
 
@@ -537,9 +537,9 @@ int Lua_HideParty(lua_State *state) {
     s32 slot  = script.GetInt(1);
     bool hide = script.GetBool(2);
     if (!hide) {
-        data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[(u8) slot], (u8) slot, true);
+        gCharacterManager->AddPartyMember(gGameData->mPartyIds[(u8) slot], (u8) slot, true);
     } else {
-        data_020ddb08->StorePartyMember(slot);
+        gCharacterManager->StorePartyMember(slot);
     }
     if (count == 2) {
         MenuManager::GetInstance()->RefreshFieldMenus();
@@ -557,14 +557,14 @@ int Lua_RegistFieldStartScript(lua_State *state) {
     LuaScript script(state);
     BOOL running = CAdvManager::GetInstance()->mScript->IsRunning();
     if (!running) {
-        strcpy(data_020ddb30->mScript, script.GetString(1));
+        strcpy(gGameData->mScript, script.GetString(1));
     }
     return 0;
 }
 
 int Lua_RegistEnemyAnnihilationScript(lua_State *state) {
     LuaScript script(state);
-    strcpy(data_020ddb30->mEnemyAnnihilationScript, script.GetString(1));
+    strcpy(gGameData->mEnemyAnnihilationScript, script.GetString(1));
     return 0;
 }
 
@@ -612,7 +612,7 @@ int Lua_SetQuestID(lua_State *state) {
 int Lua_SearchPartyMember(lua_State *state) {
     LuaScript script(state);
     for (s32 i = 0; i < 3; i++) {
-        if (data_020ddb30->mPartyIds[(u8) i] == script.GetInt(1)) {
+        if (gGameData->mPartyIds[(u8) i] == script.GetInt(1)) {
             script.PushBool(true);
             return 1;
         }
@@ -623,28 +623,28 @@ int Lua_SearchPartyMember(lua_State *state) {
 
 int Lua_GetBaseLevel(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     script.PushInt(character->mStats.GetBaseLevel());
     return 1;
 }
 
 int Lua_GetGuildBaseLevel(lua_State *state) {
     LuaScript script(state);
-    cUnit *unit = data_020ddb30->GetUnit(script.GetInt(1));
+    cUnit *unit = gGameData->GetUnit(script.GetInt(1));
     script.PushInt((u8) unit->GetStats().mBaseLevel);
     return 1;
 }
 
 int Lua_GetJobLevel(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     script.PushInt(character->mStats.GetJobLevel());
     return 1;
 }
 
 int Lua_GetGuildJobLevel(lua_State *state) {
     LuaScript script(state);
-    cUnit *unit = data_020ddb30->GetUnit(script.GetInt(1));
+    cUnit *unit = gGameData->GetUnit(script.GetInt(1));
     script.PushInt((u8) unit->GetStats().mJobLevel);
     return 1;
 }
@@ -652,7 +652,7 @@ int Lua_GetGuildJobLevel(lua_State *state) {
 int Lua_GetJob(lua_State *state) {
     LuaScript script(state);
     s32 job               = 17;
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     if (character) {
         job = character->mJob;
     }
@@ -662,21 +662,21 @@ int Lua_GetJob(lua_State *state) {
 
 int Lua_GetGuildJob(lua_State *state) {
     LuaScript script(state);
-    cUnit *unit = data_020ddb30->GetUnit(script.GetInt(1));
+    cUnit *unit = gGameData->GetUnit(script.GetInt(1));
     script.PushInt(unit->GetAppearance().mJob % 17);
     return 1;
 }
 
 int Lua_GetTrust(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     script.PushInt(character->mStats.mSettings.mTrust);
     return 1;
 }
 
 int Lua_GetGuildTrustLv(lua_State *state) {
     LuaScript script(state);
-    cUnit *unit           = data_020ddb30->GetUnit(script.GetInt(1));
+    cUnit *unit           = gGameData->GetUnit(script.GetInt(1));
     UnitSettings settings = unit->GetSettings();
     script.PushInt(cChrParam::GetInstance()->GetTrustLevel(settings.mTrust));
     return 1;
@@ -684,7 +684,7 @@ int Lua_GetGuildTrustLv(lua_State *state) {
 
 int Lua_SetGuildTrustLv(lua_State *state) {
     LuaScript script(state);
-    cUnit *unit           = data_020ddb30->GetUnit(script.GetInt(1));
+    cUnit *unit           = gGameData->GetUnit(script.GetInt(1));
     UnitSettings settings = unit->GetSettings();
     s32 level             = script.GetInt(2);
     settings.mTrust       = cChrParam::GetInstance()->mTrustThresholds[(u16) level];
@@ -694,7 +694,7 @@ int Lua_SetGuildTrustLv(lua_State *state) {
 
 int Lua_GetTrustLv(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     u16 trust             = character->mStats.mSettings.mTrust;
     cChrParam *params     = cChrParam::GetInstance();
     script.PushInt(params->GetTrustLevel(trust));
@@ -705,7 +705,7 @@ int Lua_GetInviteLimitNum(lua_State *state) {
     LuaScript script(state);
     s8 slots = cGuildManager::GetInstance()->GetMemberLimit(NULL);
     for (s32 i = 5; i <= 15; i++) {
-        cUnit *unit = data_020ddb30->GetUnit(i);
+        cUnit *unit = gGameData->GetUnit(i);
         if ((unit->mFlags & 1) || (unit->mFlags & 2)) {
             --slots;
         }
@@ -716,14 +716,14 @@ int Lua_GetInviteLimitNum(lua_State *state) {
 
 int Lua_GetPerson(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     script.PushInt((u8) character->mPerson);
     return 1;
 }
 
 int Lua_GetChrType(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     s16 type              = -1;
     if (character) {
         type = character->GetAppearance().mUnitId;
@@ -734,7 +734,7 @@ int Lua_GetChrType(lua_State *state) {
 
 int Lua_GetChrSex(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     s32 sex               = 0;
     if (character && character->GetAppearance().mJob >= 17) {
         sex = 1;
@@ -745,11 +745,11 @@ int Lua_GetChrSex(lua_State *state) {
 
 int Lua_IsBestOfFreind(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     u8 index              = script.GetInt(2);
     bool result           = false;
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
+        cUnit *unit = gGameData->GetUnit(character->GetAppearance().mUnitId);
         if (index == 0) {
             result = unit->mFlags & 8;
         } else if (index == 1) {
@@ -762,11 +762,11 @@ int Lua_IsBestOfFreind(lua_State *state) {
 
 int Lua_SetBestOfFreind(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     // The original reads the second argument again after looking up the unit.
     script.GetInt(2);
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
+        cUnit *unit = gGameData->GetUnit(character->GetAppearance().mUnitId);
         u8 index    = script.GetInt(2);
         bool enable = script.GetBool(3);
         if (index == 0) {
@@ -788,10 +788,10 @@ int Lua_SetBestOfFreind(lua_State *state) {
 
 int Lua_IsNoClassChange(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     bool result           = false;
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
+        cUnit *unit = gGameData->GetUnit(character->GetAppearance().mUnitId);
         result      = unit->mFlags & 32;
     }
     script.PushBool(result);
@@ -800,10 +800,10 @@ int Lua_IsNoClassChange(lua_State *state) {
 
 int Lua_SetNoClassChange(lua_State *state) {
     LuaScript script(state);
-    cCharacter *character = data_020ddb08->GetCharacter(script.GetInt(1));
+    cCharacter *character = gCharacterManager->GetCharacter(script.GetInt(1));
     bool enable           = script.GetBool(2);
     if (character) {
-        cUnit *unit = data_020ddb30->GetUnit(character->GetAppearance().mUnitId);
+        cUnit *unit = gGameData->GetUnit(character->GetAppearance().mUnitId);
         if (enable) {
             unit->mFlags |= 32;
         } else {
@@ -816,7 +816,7 @@ int Lua_SetNoClassChange(lua_State *state) {
 int Lua_IsAllNoClassChangeCheck(lua_State *state) {
     LuaScript script(state);
     for (s32 i = 0; i <= 15; i++) {
-        cUnit *unit = data_020ddb30->GetUnit(i);
+        cUnit *unit = gGameData->GetUnit(i);
         if ((unit->mFlags & 1) && (unit->mFlags & 32)) {
             script.PushBool(true);
             return 1;
@@ -828,7 +828,7 @@ int Lua_IsAllNoClassChangeCheck(lua_State *state) {
 
 int Lua_AllClearNoClassChange(lua_State *state) {
     for (s32 i = 5; i <= 15; i++) {
-        cUnit *unit = data_020ddb30->GetUnit(i);
+        cUnit *unit = gGameData->GetUnit(i);
         if (unit->mFlags & 1) {
             unit->mFlags &= ~32;
         }
@@ -838,7 +838,7 @@ int Lua_AllClearNoClassChange(lua_State *state) {
 
 int Lua_ResetMultiDungeonParam(lua_State *state) {
     LuaScript script(state);
-    data_020ddb30->ResetMultiDungeon();
+    gGameData->ResetMultiDungeon();
     return 0;
 }
 
@@ -850,49 +850,49 @@ int Lua_CreateMultiDungeon(lua_State *state) {
 
 int Lua_SetMultiDungeonFloor(lua_State *state) {
     LuaScript script(state);
-    data_020ddb30->mFloor = script.GetInt(1);
+    gGameData->mFloor = script.GetInt(1);
     return 0;
 }
 
 int Lua_GetMultiDungeonFloor(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mFloor);
+    script.PushInt(gGameData->mFloor);
     return 1;
 }
 
 int Lua_GetMultiDungeonType(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mDungeonType);
+    script.PushInt(gGameData->mDungeonType);
     return 1;
 }
 
 int Lua_GetMultiDungeonNo(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mDungeonNo);
+    script.PushInt(gGameData->mDungeonNo);
     return 1;
 }
 
 int Lua_GetMultiDungeonStart(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mStart);
+    script.PushInt(gGameData->mStart);
     return 1;
 }
 
 int Lua_GetMultiDungeonGoal(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mGoal);
+    script.PushInt(gGameData->mGoal);
     return 1;
 }
 
 int Lua_GetMultiDungeonArea(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mAreas[script.GetInt(1)]);
+    script.PushInt(gGameData->mAreas[script.GetInt(1)]);
     return 1;
 }
 
 int Lua_GetMultiDungeonRoute(lua_State *state) {
     LuaScript script(state);
-    u8 route = data_020ddb30->mRoutes[script.GetInt(1)];
+    u8 route = gGameData->mRoutes[script.GetInt(1)];
     script.PushBool(route & 1);
     script.PushBool(route & 2);
     script.PushBool(route & 4);
@@ -904,34 +904,34 @@ int Lua_GetMultiDungeonEnemy(lua_State *state) {
     LuaScript script(state);
     s32 index = script.GetInt(2);
     s32 area  = script.GetInt(1);
-    script.PushInt(data_020ddb30->mEnemies[area][index]);
+    script.PushInt(gGameData->mEnemies[area][index]);
     return 1;
 }
 
 int Lua_GetMultiDungeonGimmick(lua_State *state) {
     LuaScript script(state);
-    script.PushInt(data_020ddb30->mGimmick);
+    script.PushInt(gGameData->mGimmick);
     return 1;
 }
 
 int Lua_SetWorkValue(lua_State *state) {
     LuaScript script(state);
-    float value                 = script.GetFloat(2);
-    s32 index                   = script.GetInt(1);
-    data_020ddb30->mWork[index] = value;
+    float value             = script.GetFloat(2);
+    s32 index               = script.GetInt(1);
+    gGameData->mWork[index] = value;
     return 0;
 }
 
 int Lua_GetWorkValue(lua_State *state) {
     LuaScript script(state);
-    script.PushFloat(data_020ddb30->mWork[script.GetInt(1)]);
+    script.PushFloat(gGameData->mWork[script.GetInt(1)]);
     return 1;
 }
 
 int Lua_UnitStatusRefresh(lua_State *state) {
     LuaScript script(state);
     s32 slot              = script.GetInt(1);
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (character) {
         character->mStats.Refresh(0xffff, 0xffff);
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
@@ -941,7 +941,7 @@ int Lua_UnitStatusRefresh(lua_State *state) {
 
 int Lua_AllStatusRefresh(lua_State *state) {
     for (s32 i = 0; i <= 15; i++) {
-        cUnit *unit = data_020ddb30->GetUnit(i);
+        cUnit *unit = gGameData->GetUnit(i);
         if (unit->mFlags & 1) {
             UnitStats stats = unit->GetStats();
             if (!stats.mHp) {
@@ -955,7 +955,7 @@ int Lua_AllStatusRefresh(lua_State *state) {
 int Lua_UnitStatusDying(lua_State *state) {
     LuaScript script(state);
     s32 slot              = script.GetInt(1);
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (character && character->mStats.mSettings.mBits.mDead) {
         character->mStats.Refresh(1, character->mStats.mBase.mSp);
         MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;

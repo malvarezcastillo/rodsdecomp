@@ -8,7 +8,7 @@
 
 inline CharacterAppearance::UnitId GetMenuUnitId() {
     u8 slot                               = MenuManager::GetInstance()->GetCharacterSlot();
-    const CharacterAppearance &appearance = data_020ddb08->GetCharacter(slot)->GetAppearance();
+    const CharacterAppearance &appearance = gCharacterManager->GetCharacter(slot)->GetAppearance();
     return appearance.mUnitId;
 }
 
@@ -18,8 +18,8 @@ inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-    data_020ddb30->mMode = mode;
+    gFieldController->SetMode(FieldController::MODE_FIELD);
+    gGameData->mMode = mode;
 }
 
 inline void ChangeMainMenu(s32 id) {

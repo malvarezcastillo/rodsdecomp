@@ -10,17 +10,17 @@ namespace MultiMenu {
             cBuffer buffer(0);
             switch (mBackground) {
                 case 0:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
                     break;
                 case 1:
                     if (NETWORKED) {
-                        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1990_loti_bg1_nsc.bin"));
+                        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1990_loti_bg1_nsc.bin"));
                     } else {
-                        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1525_qujo_bg1_nsc.bin"));
+                        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1525_qujo_bg1_nsc.bin"));
                     }
                     break;
                 case 2:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
                     break;
                 default:
                     return;

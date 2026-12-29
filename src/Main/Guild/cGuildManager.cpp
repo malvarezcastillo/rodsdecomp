@@ -50,7 +50,7 @@ void cGuildManager::Init() {
     for (s32 i = 0; i < 8; ++i) {
         mOrderAble[i] = -1;
     }
-    strcpy(mName, sNames[sNameCount * data_020ddb30->mLanguage]);
+    strcpy(mName, sNames[sNameCount * gGameData->mLanguage]);
     const char *empty = "";
     strcpy(mUnk_18, empty);
     GenerateRecruits(1);
@@ -68,11 +68,11 @@ s32 cGuildManager::AddFame(s32 amount) {
     s32 base;
     s32 last;
     s32 count;
-    if (data_020ddb30->mProgress <= 418) {
+    if (gGameData->mProgress <= 418) {
         thresholds = &cChrParam::GetInstance()->mFameThresholds[0];
         count      = 5;
         base       = 0;
-    } else if (data_020ddb30->mProgress <= 507) {
+    } else if (gGameData->mProgress <= 507) {
         thresholds = &cChrParam::GetInstance()->mFameThresholds[5];
         count      = 4;
         base       = 5;
@@ -116,12 +116,12 @@ void cGuildManager::SubtractFame(u32 amount) {
 
 s32 cGuildManager::GetMemberLimit(u8 *tier) {
     s32 index = 0;
-    if (data_020ddb30->mProgress >= 500) {
+    if (gGameData->mProgress >= 500) {
         index = 1;
-        if (data_020ddb30->mFlags->Test(0x795)) {
+        if (gGameData->mFlags->Test(0x795)) {
             index = 2;
         }
-        if (data_020ddb30->mFlags->Test(0x1a6)) {
+        if (gGameData->mFlags->Test(0x1a6)) {
             index = 3;
         }
     }
@@ -137,7 +137,7 @@ s32 cGuildManager::GetQuestResult() {
     }
     cQuestInfo::Quest quest;
     FindQuest(&quest, mQuestTown, mQuestId);
-    if (quest.mFlags[2] && data_020ddb30->mFlags->Test(quest.mFlags[2])) {
+    if (quest.mFlags[2] && gGameData->mFlags->Test(quest.mFlags[2])) {
         return 1;
     }
     return -1;
@@ -186,8 +186,8 @@ void cGuildManager::UpdateOrderAble(s16 town) {
             if (!quest.mId) {
                 break;
             }
-            if (quest.mProgress <= data_020ddb30->mProgress) {
-                if (quest.mBeforeClear != -1 && !data_020ddb30->mFlags->Test(quest.mBeforeClear)) {
+            if (quest.mProgress <= gGameData->mProgress) {
+                if (quest.mBeforeClear != -1 && !gGameData->mFlags->Test(quest.mBeforeClear)) {
                     unlocked = false;
                 }
                 if (unlocked && cQuestInfo::GetInstance()->GetState(quest.mId, true)) {
@@ -196,7 +196,7 @@ void cGuildManager::UpdateOrderAble(s16 town) {
                 if (quest.mMode == 1) {
                     pending = true;
                 }
-                if (quest.mFlags[3] && !data_020ddb30->mFlags->Test(quest.mFlags[3])) {
+                if (quest.mFlags[3] && !gGameData->mFlags->Test(quest.mFlags[3])) {
                     pending = true;
                 }
             }
@@ -294,8 +294,8 @@ void cGuildManager::GenerateRecruits(s32 level) {
     }
     Recruit *recruit = mRecruits;
     for (s32 i = 0; i < 9; ++i, ++recruit) {
-        data_020ddb08->GenerateRecruit(&recruit->mAppearance, &recruit->mStats, &recruit->mSettings, &recruit->mAbilities,
-                                       recruit->mSkills, &recruit->mUnk_1FC, level);
+        gCharacterManager->GenerateRecruit(&recruit->mAppearance, &recruit->mStats, &recruit->mSettings, &recruit->mAbilities,
+                                           recruit->mSkills, &recruit->mUnk_1FC, level);
     }
     ResetOrder();
 }
@@ -310,6 +310,6 @@ void cGuildManager::ReplaceRecruit(s32 level, s32 index) {
         level = 30;
     }
     Recruit *recruit = &mRecruits[id];
-    data_020ddb08->GenerateRecruit(&recruit->mAppearance, &recruit->mStats, &recruit->mSettings, &recruit->mAbilities,
-                                   recruit->mSkills, &recruit->mUnk_1FC, level);
+    gCharacterManager->GenerateRecruit(&recruit->mAppearance, &recruit->mStats, &recruit->mSettings, &recruit->mAbilities,
+                                       recruit->mSkills, &recruit->mUnk_1FC, level);
 }

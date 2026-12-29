@@ -259,13 +259,13 @@ int cTitle::Init() {
     MI_CpuClear8(G2_GetBG3CharPtr(), 32 * 32 * 64);
     MI_CpuClear8(G2_GetBG1ScrPtr(), 0x1000);
     MI_CpuClear8(G2_GetBG3ScrPtr(), 0x800);
-    mBackgrounds.Load(data_020ddb30->Get2DPath("/title/bg/titlebg.ntrp"));
-    mObjects.Load(data_020ddb30->Get2DPath("/title/obj/titleobj.ntrp"));
+    mBackgrounds.Load(gGameData->Get2DPath("/title/bg/titlebg.ntrp"));
+    mObjects.Load(gGameData->Get2DPath("/title/obj/titleobj.ntrp"));
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mMainPalette, 480);
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -278,8 +278,8 @@ int cTitle::Init() {
     MenuManager::GetInstance()->GetMainBgPalette()->FreePalette(&mMainPalette);
     memset(mText, 0, sizeof(mText));
 
-    if (data_020ddb30->mFlags->Test(GameData::FLAG_SKIP_TITLE_INTRO)) {
-        data_020ddb30->mFlags->Clear(GameData::FLAG_SKIP_TITLE_INTRO);
+    if (gGameData->mFlags->Test(GameData::FLAG_SKIP_TITLE_INTRO)) {
+        gGameData->mFlags->Clear(GameData::FLAG_SKIP_TITLE_INTRO);
         {
             cNcl palette(mBackgrounds.GetColors(6));
             s32 size = palette.GetSize();
@@ -341,7 +341,7 @@ int cTitle::Init() {
         FadeManager::GetInstance()->FadeIn(true, true, 15);
         mState = 0x100;
     } else {
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             mState = 0xF0;
         } else {
             mState = 0;
@@ -422,16 +422,16 @@ int cTitle::ShowCardError() {
     MI_CpuClear8(G2S_GetBG1ScrPtr(), 0x2000);
 
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
     }
     InitTextMap(mMainBg1, mTextChars, mTextPalette, 1);
     memset(mText, 0, sizeof(mText));
-    mMessage.Format((sMessages + 3)[sMessageCount * data_020ddb30->mLanguage]);
+    mMessage.Format((sMessages + 3)[sMessageCount * gGameData->mLanguage]);
     DrawMessage(mText, 32, &mMessage, 24, 64, 0);
     MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
     MI_CpuClear8((void *) HW_BG_PLTT, 2);
@@ -596,10 +596,10 @@ void cTitle::Update() {
             }
             break;
         case 0x10:
-            if (!data_020ddbd8->IsBgmPlaying() || data_020ddbd8->GetBgmId(0) != 1) {
-                data_020ddbd8->SetBgmVolume(0, 0);
-                data_020ddbd8->PlayBgm(1, false);
-                data_020ddbd8->SetBgmVolume(127, 60);
+            if (!gSoundManager->IsBgmPlaying() || gSoundManager->GetBgmId(0) != 1) {
+                gSoundManager->SetBgmVolume(0, 0);
+                gSoundManager->PlayBgm(1, false);
+                gSoundManager->SetBgmVolume(127, 60);
             }
             {
                 cNcl palette(mBackgrounds.GetColors(4));
@@ -613,7 +613,7 @@ void cTitle::Update() {
                 cNsc map(mBackgrounds.GetScreen(4));
                 CopyBgScreen(map, mMainBg3, mMainChars, mMainPalette, 3);
             }
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 MI_CpuClear8((void *) HW_DB_BG_PLTT, HW_DB_BG_PLTT_SIZE);
                 MI_CpuClear8(G2S_GetBG3CharPtr(), 32 * 24 * 64);
                 *(u16 *) HW_DB_BG_PLTT = GX_RGB(31, 31, 31);
@@ -699,7 +699,7 @@ void cTitle::Update() {
             mButtons[2].Init(mMainCells.mData, mMainAnimations.mData, NULL);
             mButtons[2].SetSequence(4, true);
         }
-            if (data_020ddb30->mLanguage != 1) {
+            if (gGameData->mLanguage != 1) {
                 MenuCharacters objChars;
                 MenuPalette objPalette;
                 objChars.LoadData(mObjects.GetCharacters(6));
@@ -723,7 +723,7 @@ void cTitle::Update() {
             break;
         case 0x21:
             if (!FadeManager::GetInstance()->mFading) {
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     mTimer = FX32_CONST(1.2f);
                     {
                         MenuCharacters objChars;
@@ -762,7 +762,7 @@ void cTitle::Update() {
             }
             break;
         case 0x22:
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 if (!FadeManager::GetInstance()->mFading) {
                     if (mTimer <= FX32_ONE) {
                         int alpha = 15 - (int) (15.0f * (mTimer / (float) FX32_ONE));
@@ -788,7 +788,7 @@ void cTitle::Update() {
             mTimer -= 1.0f;
             mSubAnimation.Tick(FX32_ONE);
             if (!FadeManager::GetInstance()->mFading) {
-                if (data_020ddb30->mLanguage != 1) {
+                if (gGameData->mLanguage != 1) {
                     cNcl palette(mBackgrounds.GetColors(5));
                     s32 size = palette.GetSize();
                     MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
@@ -812,7 +812,7 @@ void cTitle::Update() {
             }
             break;
         case 0x100:
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 G2S_BlendNone();
                 G2S_SetBlendAlpha(0, 15, 15, 0);
             }
@@ -827,10 +827,10 @@ void cTitle::Update() {
             if (mTimer <= 0) {
                 G2_SetBlendAlpha(0, 15, 15, 0);
                 mTimer = 30 * FX32_ONE;
-                if (!data_020ddbd8->IsBgmPlaying() || data_020ddbd8->GetBgmId(0) != 1) {
-                    data_020ddbd8->SetBgmVolume(0, 0);
-                    data_020ddbd8->PlayBgm(1, false);
-                    data_020ddbd8->SetBgmVolume(127, 60);
+                if (!gSoundManager->IsBgmPlaying() || gSoundManager->GetBgmId(0) != 1) {
+                    gSoundManager->SetBgmVolume(0, 0);
+                    gSoundManager->PlayBgm(1, false);
+                    gSoundManager->SetBgmVolume(127, 60);
                 }
                 mState = 0x110;
             }
@@ -839,11 +839,11 @@ void cTitle::Update() {
         case 0x110:
             mTimer -= FX32_ONE / 60;
             if (mTimer <= 0) {
-                data_020ddbd8->StopBgm(30);
+                gSoundManager->StopBgm(30);
                 FadeManager::GetInstance()->FadeOut(true, true, 0, 30);
                 ++mState;
             } else if ((gPadPressed & (PAD_BUTTON_A | PAD_BUTTON_START)) || touch.flags == MenuTouch::Down) {
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 mSelection = -1;
                 mButtons[0].SetSequence(2, true);
                 mButtons[1].SetSequence(3, true);
@@ -861,7 +861,7 @@ void cTitle::Update() {
                 MenuManager::GetInstance()->GetMainObj()->FreeChars(&mMainObjChars);
                 MenuManager::GetInstance()->GetSubObjPalette()->FreePalette(&mSubObjPalette);
                 MenuManager::GetInstance()->GetSubObj()->FreeChars(&mSubObjChars);
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     mState = 0xF0;
                 } else {
                     mState = 0;
@@ -884,7 +884,7 @@ void cTitle::Update() {
                         mButtons[0].SetSequence(8, true);
                         mButtons[1].SetSequence(3, true);
                         mButtons[2].SetSequence(4, true);
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 } else if (mCanLoad && HitTest(&touch, &buttons[1])) {
                     if (mSelection == 1) {
@@ -894,7 +894,7 @@ void cTitle::Update() {
                         mButtons[0].SetSequence(2, true);
                         mButtons[1].SetSequence(9, true);
                         mButtons[2].SetSequence(4, true);
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 } else if (mCanContinue && HitTest(&touch, &buttons[2])) {
                     if (mSelection == 2) {
@@ -904,7 +904,7 @@ void cTitle::Update() {
                         mButtons[0].SetSequence(2, true);
                         mButtons[1].SetSequence(3, true);
                         mButtons[2].SetSequence(10, true);
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                     }
                 }
             } else if (gPadRepeat & (PAD_KEY_UP | PAD_KEY_LEFT)) {
@@ -923,7 +923,7 @@ void cTitle::Update() {
                     for (int i = 0; i < 3; ++i) {
                         mButtons[i].SetSequence(mSelection == i ? i + 8 : i + 2, true);
                     }
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             } else if (gPadRepeat & (PAD_KEY_DOWN | PAD_KEY_RIGHT)) {
                 s32 old = mSelection;
@@ -941,23 +941,23 @@ void cTitle::Update() {
                     for (int i = 0; i < 3; ++i) {
                         mButtons[i].SetSequence(mSelection == i ? i + 8 : i + 2, true);
                     }
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             } else if ((gPadPressed & PAD_BUTTON_A) && mSelection != -1) {
                 selected = true;
             }
             if (selected) {
                 if (mSelection == 0) {
-                    data_020ddb30->InitUnits();
+                    gGameData->InitUnits();
                     ShortcutManager::GetInstance()->ClearType(3);
                     ShortcutManager::GetInstance()->Set(0, 0, 0, 183, 0, 0, 1);
-                    data_020ddb30->mNameEntryType = 1;
-                    data_020ddb30->mMode          = 2;
+                    gGameData->mNameEntryType     = 1;
+                    gGameData->mMode              = 2;
                     cTaskID::GetInstance()->mNext = 5;
                     mButtons[0].SetSequence(5, true);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     mTimer = FX32_CONST(0.3f);
-                    data_020ddb30->InitWifiUser();
+                    gGameData->InitWifiUser();
                     ++mState;
                 } else if (mSelection == 1) {
                     mButtons[1].SetSequence(6, true);
@@ -966,10 +966,10 @@ void cTitle::Update() {
                     MenuManager::GetInstance()->mMainMenu->mState      = 7;
                     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 1;
                     MenuManager::GetInstance()->mSubMenu->mState       = 7;
-                    data_020ddbbc->SetMode(FieldController::MODE_MENU);
-                    data_020ddb30->mMode          = 6;
+                    gFieldController->SetMode(FieldController::MODE_MENU);
+                    gGameData->mMode              = 6;
                     cTaskID::GetInstance()->mNext = 3;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     mTimer = FX32_CONST(0.3f);
                     ++mState;
                 } else if (mSelection == 2) {
@@ -979,10 +979,10 @@ void cTitle::Update() {
                     MenuManager::GetInstance()->mMainMenu->mState      = 7;
                     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 1;
                     MenuManager::GetInstance()->mSubMenu->mState       = 7;
-                    data_020ddbbc->SetMode(FieldController::MODE_MENU);
-                    data_020ddb30->mMode          = 6;
+                    gFieldController->SetMode(FieldController::MODE_MENU);
+                    gGameData->mMode              = 6;
                     cTaskID::GetInstance()->mNext = 3;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     mTimer = FX32_CONST(0.3f);
                     ++mState;
                 }
@@ -1032,7 +1032,7 @@ bool cTitle::UpdateIntro(int index) {
             mScale      = 1.0f;
             mIntroState = 0x10;
             G2_SetBlendAlpha(0, 15, 0, 15);
-            data_020ddbd8->PlaySound(34);
+            gSoundManager->PlaySound(34);
             break;
         case 0x10: {
             mIntro.Tick(FX32_ONE);
@@ -1047,7 +1047,7 @@ bool cTitle::UpdateIntro(int index) {
             G2_SetBlendAlpha(0, 15, alpha, 15 - alpha);
             if (!mIntro.IsActive()) {
                 if (index == 4) {
-                    if (data_020ddb30->mLanguage == 1) {
+                    if (gGameData->mLanguage == 1) {
                         FadeManager::GetInstance()->FadeOut(true, true, 1, 15);
                     } else {
                         FadeManager::GetInstance()->FadeOut(true, false, 1, 15);
@@ -1081,7 +1081,7 @@ bool cTitle::UpdateIntro(int index) {
         mSkip = TRUE;
     }
     if (mSkip == TRUE && mIntroState == 0x10) {
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             FadeManager::GetInstance()->FadeOut(true, true, 1, 15);
         } else {
             FadeManager::GetInstance()->FadeOut(true, false, 1, 15);
@@ -1104,7 +1104,7 @@ void cTitle::Draw() {
         DrawMainAnimation(mIntro, 128, 96, mMainObjChars, mMainObjPalette, 0x5C2);
         DrawMainAnimation(mIntroOverlay, 128, 96, mMainObjChars, mMainObjPalette, 0x5C1);
     }
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         if (mState > 0x21 && (mState < 0xF0 || mState > 0xFF)) {
             u8 palette = mSubObjPalette.mFirstPalette;
             u16 tile   = mSubObjChars.mTileOffset;
@@ -1132,28 +1132,28 @@ void cTitle::Draw() {
     }
     if (mState >= 0x120) {
         int offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 6;
         }
         DrawMainAnimation(mButtons[0], 128, 96, mMainObjChars, mMainObjPalette, 2);
-        mMessage.Format(sMessages[sMessageCount * data_020ddb30->mLanguage]);
+        mMessage.Format(sMessages[sMessageCount * gGameData->mLanguage]);
         DrawMessage(mText, 32, &mMessage, 98 + offset, 90, 0);
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 2;
         }
         if (mCanLoad) {
             DrawMainAnimation(mButtons[1], 128, 96, mMainObjChars, mMainObjPalette, 2);
-            mMessage.Format((sMessages + 1)[sMessageCount * data_020ddb30->mLanguage]);
+            mMessage.Format((sMessages + 1)[sMessageCount * gGameData->mLanguage]);
             DrawMessage(mText, 32, &mMessage, 98 + offset, 114, 0);
         }
         if (mCanContinue) {
             int x = 86;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 106;
             }
             DrawMainAnimation(mButtons[2], 128, 96, mMainObjChars, mMainObjPalette, 2);
-            mMessage.Format((sMessages + 2)[sMessageCount * data_020ddb30->mLanguage]);
+            mMessage.Format((sMessages + 2)[sMessageCount * gGameData->mLanguage]);
             DrawMessage(mText, 32, &mMessage, x, 138, 0);
         }
     }
@@ -1165,7 +1165,7 @@ void cTitle::WaitVBlank(s32 count) {
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
     GX_BeginLoadTexPltt();
-    data_020ddb08->UploadTextures(0);
+    gCharacterManager->UploadTextures(0);
     GX_EndLoadTex();
     GX_EndLoadTexPltt();
     MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);

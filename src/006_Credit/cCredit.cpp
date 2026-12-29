@@ -167,11 +167,11 @@ s32 cCredit::Init() {
     MI_CpuClear8(G2S_GetBG0ScrPtr(), 0x2000);
 
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    mBackgrounds[0].Load(data_020ddb30->Get2DPath("/credit/bg/creditbg00.ntrp"));
-    mBackgrounds[1].Load(data_020ddb30->Get2DPath("/credit/bg/creditbg01.ntrp"));
-    mBackgrounds[2].Load(data_020ddb30->Get2DPath("/credit/bg/creditbg02.ntrp"));
-    mBackgrounds[3].Load(data_020ddb30->Get2DPath("/credit/bg/creditbg03.ntrp"));
-    mObjects.Load(data_020ddb30->Get2DPath("/credit/obj/creditobj.ntrp"));
+    mBackgrounds[0].Load(gGameData->Get2DPath("/credit/bg/creditbg00.ntrp"));
+    mBackgrounds[1].Load(gGameData->Get2DPath("/credit/bg/creditbg01.ntrp"));
+    mBackgrounds[2].Load(gGameData->Get2DPath("/credit/bg/creditbg02.ntrp"));
+    mBackgrounds[3].Load(gGameData->Get2DPath("/credit/bg/creditbg03.ntrp"));
+    mObjects.Load(gGameData->Get2DPath("/credit/obj/creditobj.ntrp"));
     {
         MenuCharacters chars;
         MenuPalette palette;
@@ -189,9 +189,9 @@ s32 cCredit::Init() {
         mAnimation.Init(cells.mData, animations.mData, NULL);
         mAnimation.SetSequence(1, true);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_restart.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_restart.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -203,7 +203,7 @@ s32 cCredit::Init() {
     mLua.Open();
     lua_settop(mLua.mState, 0);
     char path[64];
-    sprintf(path, "/script/dat/credit%s.lbn", data_020ddb30->GetLanguageSuffix(data_020ddb30->mLanguage));
+    sprintf(path, "/script/dat/credit%s.lbn", gGameData->GetLanguageSuffix(gGameData->mLanguage));
     mLua.RunFile(path);
     mPageCount    = mLua.GetIntField("%s%s", "CreditTable", "Page");
     mHandleX      = mLua.GetIntField("%s%s", "CreditTable", "HandleX");
@@ -294,7 +294,7 @@ void cCredit::Update() {
                         FadeManager::GetInstance()->FadeOut(true, false, 1, 20);
                     }
                 } else {
-                    data_020ddbd8->StopBgm(110);
+                    gSoundManager->StopBgm(110);
                     FadeManager::GetInstance()->FadeOut(true, true, 1, 120);
                 }
                 ++mState;
@@ -310,9 +310,9 @@ void cCredit::Update() {
                 if (mPage < mPageCount) {
                     mState = 0;
                 } else {
-                    data_020ddb30->mMapType       = GameData::MAP_GUILD_1;
-                    data_020ddb30->mMapNo         = 0;
-                    data_020ddb30->mPosNo         = 0;
+                    gGameData->mMapType           = GameData::MAP_GUILD_1;
+                    gGameData->mMapNo             = 0;
+                    gGameData->mPosNo             = 0;
                     cTaskID::GetInstance()->mNext = 2;
                     mRunning                      = 0;
                     mState                        = 256;
@@ -346,7 +346,7 @@ void cCredit::WaitVBlank(s32 count) {
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
     GX_BeginLoadTexPltt();
-    data_020ddb08->UploadTextures(0);
+    gCharacterManager->UploadTextures(0);
     GX_EndLoadTex();
     GX_EndLoadTexPltt();
     MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);

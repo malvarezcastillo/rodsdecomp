@@ -3,7 +3,7 @@
 
 #pragma thumb on
 
-SoundManager *data_020ddbd8;
+SoundManager *gSoundManager;
 
 struct SoundInfo {
     /* 00 */ int id;

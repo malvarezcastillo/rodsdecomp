@@ -30,13 +30,13 @@ static u8 sMapGroups[]    = {
 };
 
 cMainButterfly::cMainButterfly() :
-    mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(64 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
     mMenuId                                     = 37;
     mNextMenuId                                 = 37;
     mState                                      = 0;
     MenuManager::GetInstance()->mShowCharacters = false;
-    mMap                                        = sMapGroups[data_020ddb30->mMapType];
+    mMap                                        = sMapGroups[gGameData->mMapType];
     mPressed                                    = -1;
 }
 
@@ -89,42 +89,42 @@ void cMainButterfly::LoadGraphics() {
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     {
         MenuCharacters chars;
-        chars.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1941.NCGR"));
+        chars.Load(gGameData->Get2DPath("/butterfly/obj/sis1941.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &chars);
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1941.NCLR"));
+        palette.Load(gGameData->Get2DPath("/butterfly/obj/sis1941.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &palette);
-        mCells.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1941.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/butterfly/obj/sis1941.NANR"));
+        mCells.Load(gGameData->Get2DPath("/butterfly/obj/sis1941.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/butterfly/obj/sis1941.NANR"));
         mIcon.Init(mCells.mData, mAnimations.mData, NULL);
         mIcon.SetSequence(6, true);
     }
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/butterfly/bg/sis193a_mes_ncl.bin"));
+        buffer.Load(gGameData->Get2DPath("/butterfly/bg/sis193a_mes_ncl.bin"));
         cNcl palette(buffer.mData);
         s32 size = palette.GetSize();
         MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
 
-        buffer.Load(data_020ddb30->Get2DPath("/butterfly/bg/sis193a_mes_ncg.bin"));
+        buffer.Load(gGameData->Get2DPath("/butterfly/bg/sis193a_mes_ncg.bin"));
         cNcg chars(buffer.mData);
         size = chars.GetSize();
         MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mBgChars, 12, size);
         MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/butterfly/bg/sis193a_mes_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/butterfly/bg/sis193a_mes_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/butterfly/bg/sis193a_mes_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/butterfly/bg/sis193a_mes_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2, false);
         }
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
-    mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_butterfly_0.msg", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
+    mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_butterfly_0.msg", 0));
     mMessage.SetData(mMessageBuffer.mData);
     mMessage.SetMessage(0, 0);
     mMessage.mLineSpacing = 4;
@@ -209,7 +209,7 @@ void cMainButterfly::DrawText() {
                     continue;
                 }
             }
-            if (data_020ddb30->mFlags->Test(i + 91)) {
+            if (gGameData->mFlags->Test(i + 91)) {
                 mMessage.SetMessage(i + 2);
             } else {
                 mMessage.SetMessage(8);
@@ -223,13 +223,13 @@ void cMainButterfly::DrawText() {
         mMessage.SetMessage(mDestination + 8);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 56, 48, 0, 0);
         s32 offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 2;
         }
         mMessage.SetMessage(14);
         this->DrawMessage(mText, 32, 0, &mMessage, false, 76 + offset, 94, 0, 0);
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 12;
         }
         mMessage.SetMessage(15);
@@ -328,7 +328,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
             if (touch->flags & 1) {
                 FadeManager::GetInstance()->FadeOut(true, false, false, 15);
                 ++mStep;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             break;
         case 2:
@@ -338,7 +338,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
             break;
         case 16: {
             cBuffer buffer(0);
-            buffer.Load(data_020ddb30->Get2DPath("/butterfly/bg/sis193b_mes_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/butterfly/bg/sis193b_mes_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2, false);
             FadeManager::GetInstance()->FadeIn(true, false, 15);
@@ -377,7 +377,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                         if (touch->flags == 1) {
                             mPressed = button;
                         } else if (touch->flags == 4 && mPressed == button) {
-                            data_020ddb30->mFlags->Clear(GameData::FLAG_WARP_BY_SKILL);
+                            gGameData->mFlags->Clear(GameData::FLAG_WARP_BY_SKILL);
                             if (MenuManager::GetInstance()->mPreviousMainMenuId == 10) {
                                 ReturnToFieldMenu();
                             } else {
@@ -387,7 +387,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 13;
                                 MenuManager::GetInstance()->GetMainMenu()->Close();
                             }
-                            data_020ddbd8->PlaySound(1);
+                            gSoundManager->PlaySound(1);
                         }
                         break;
                     case 1:
@@ -403,13 +403,13 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                                 cFieldButterfly *field =
                                     static_cast<cFieldButterfly *>(MenuManager::GetInstance()->GetSubMenu());
                                 field->mSelection = selection;
-                                data_020ddbd8->PlaySound(0);
-                            } else if (data_020ddb30->mFlags->Test(mDestination + 91)) {
+                                gSoundManager->PlaySound(0);
+                            } else if (gGameData->mFlags->Test(mDestination + 91)) {
                                 FadeManager::GetInstance()->FadeOut(true, false, false, 15);
                                 ++mStep;
-                                data_020ddbd8->PlaySound(0);
+                                gSoundManager->PlaySound(0);
                             } else {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                             }
                         }
                         break;
@@ -424,7 +424,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
             break;
         case 32: {
             cBuffer buffer(0);
-            buffer.Load(data_020ddb30->Get2DPath("/butterfly/bg/sis193c_mes_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/butterfly/bg/sis193c_mes_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2, false);
             FadeManager::GetInstance()->FadeIn(true, false, 15);
@@ -441,7 +441,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == 1) {
                     mPressed = 6;
                 } else if (touch->flags == 4 && mPressed == 6) {
-                    if (!data_020ddb30->mFlags->Test(GameData::FLAG_WARP_BY_SKILL)) {
+                    if (!gGameData->mFlags->Test(GameData::FLAG_WARP_BY_SKILL)) {
                         s32 count = Inventory::GetInstance()->GetQuantity(ITEM_CONSUMPTION, 16, 1);
                         Inventory::GetInstance()->RemoveItem(ITEM_CONSUMPTION, 16, 1, 1);
                         if (count <= 1) {
@@ -451,29 +451,29 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                             }
                         }
                     }
-                    data_020ddb30->mFlags->Clear(GameData::FLAG_WARP_BY_SKILL);
+                    gGameData->mFlags->Clear(GameData::FLAG_WARP_BY_SKILL);
                     cMap::GetInstance()->Unload(true);
                     if (MenuManager::GetInstance()->mActiveSkill != -1) {
                         MenuManager::GetInstance()->CancelShortcutSkill(1);
                     }
                     SkillManager::GetInstance()->StopAll();
                     EffectManager::GetInstance()->RemoveAllEffects();
-                    data_020ddb08->StorePartyMember(0);
-                    data_020ddb08->StorePartyMember(1);
-                    data_020ddb08->StorePartyMember(2);
-                    data_020ddb08->DeleteAllCharacters();
+                    gCharacterManager->StorePartyMember(0);
+                    gCharacterManager->StorePartyMember(1);
+                    gCharacterManager->StorePartyMember(2);
+                    gCharacterManager->DeleteAllCharacters();
                     AttackManager::GetInstance()->Clear();
                     FieldCursor::GetInstance()->Reset();
                     CMapScript::GetInstance()->DestroyInstance();
                     Renderer::GetInstance()->DestroyInstance();
                     cTexPixVrmMngr::GetInstance()->DestroyInstance();
                     cTexPltVrmMngr::GetInstance()->DestroyInstance();
-                    data_020ddb30->mFieldLoaded = 0;
+                    gGameData->mFieldLoaded = 0;
                     // Destination buttons are numbered from one. The linker folds the -1 into the table address.
-                    data_020ddb30->mMapType = *(sDestinations + mDestination - 1);
-                    data_020ddb30->mMapNo   = 0;
+                    gGameData->mMapType = *(sDestinations + mDestination - 1);
+                    gGameData->mMapNo   = 0;
                     ReturnToFieldMenu();
-                    data_020ddbd8->PlaySound(98);
+                    gSoundManager->PlaySound(98);
                 }
             } else if (this->HitButton(touch, 7)) {
                 if (touch->flags == 1) {
@@ -481,7 +481,7 @@ u8 cMainButterfly::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == 4 && mPressed == 7) {
                     FadeManager::GetInstance()->FadeOut(true, false, false, 15);
                     ++mStep;
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
             } else {
                 mPressed = -1;

@@ -54,7 +54,7 @@ inline void cMainGuildDataSave::SelectSlot(u32 slot) {
                 field->mShowParty = false;
             }
         }
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
     } else {
         mSelection                                        = slot;
         MenuManager::GetInstance()->mItemId               = slot;
@@ -78,12 +78,12 @@ inline void cMainGuildDataSave::SelectSlot(u32 slot) {
                 field->mShowParty = false;
             }
         }
-        data_020ddbd8->PlaySound(3);
+        gSoundManager->PlaySound(3);
     }
 }
 
 inline void cMainGuildDataSave::ReadSlot(u32 slot, s32 request) {
-    data_020ddb30->mSaveData = mSaves[slot];
+    gGameData->mSaveData = mSaves[slot];
     SaveManager::GetInstance()->Start(request);
     while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
         SaveManager::GetInstance()->Update();
@@ -92,7 +92,7 @@ inline void cMainGuildDataSave::ReadSlot(u32 slot, s32 request) {
 }
 
 cMainGuildDataSave::cMainGuildDataSave() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0),
     mPressed(0) {
     mPaletteFrame                               = 0;
@@ -112,9 +112,9 @@ void cMainGuildDataSave::Init() {
     if (mState != 0) {
         return;
     }
-    data_020ddb08->SaveUnit(0);
-    data_020ddb08->SaveUnit(1);
-    data_020ddb08->SaveUnit(2);
+    gCharacterManager->SaveUnit(0);
+    gCharacterManager->SaveUnit(1);
+    gCharacterManager->SaveUnit(2);
     s32 previous = MenuManager::GetInstance()->mPreviousMainMenuId;
     if (previous != 25 && previous != 26) {
         MenuManager::GetInstance()->mItemId = 0;
@@ -125,9 +125,9 @@ void cMainGuildDataSave::Init() {
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
-    mPressed                 = 3;
-    data_020ddb30->mSaveData = NULL;
-    mState                   = 6;
+    mPressed             = 3;
+    gGameData->mSaveData = NULL;
+    mState               = 6;
 }
 
 void cMainGuildDataSave::InitGraphics() {
@@ -180,7 +180,7 @@ void cMainGuildDataSave::AllocateScreens() {
 void cMainGuildDataSave::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 8, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -204,7 +204,7 @@ void cMainGuildDataSave::LoadGraphics() {
         MenuManager::GetInstance()->GetMainObjPalette()->AllocatePalettes(&mFacePalettes[i], 1);
     }
     this->LoadFaces();
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1801_gime_bg_ncl.bin");
@@ -239,9 +239,9 @@ void cMainGuildDataSave::LoadGraphics() {
         CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2, false);
     }
     buffer.Free();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("sample_test.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_270 = 0;
@@ -333,7 +333,7 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                     mPressed = 2;
                 } else if (touch->flags == MenuTouch::Released) {
                     if (mPressed == 2) {
-                        if (data_020ddb30->mMode == 9) {
+                        if (gGameData->mMode == 9) {
                             MenuManager::GetInstance()->mTransition = 8;
 
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 5;
@@ -341,12 +341,12 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                             MenuManager::GetInstance()->SetMode(1);
-                            data_020ddbd8->PlaySound(1);
-                        } else if (data_020ddb30->mMode == 10) {
+                            gSoundManager->PlaySound(1);
+                        } else if (gGameData->mMode == 10) {
                             ReturnToFieldMenu();
                             MenuManager::GetInstance()->SetMode(0);
-                            data_020ddbd8->PlaySound(1);
-                        } else if (data_020ddb30->mMode == 2) {
+                            gSoundManager->PlaySound(1);
+                        } else if (gGameData->mMode == 2) {
                             MenuManager::GetInstance()->mTransition                = 8;
                             MenuManager::GetInstance()->mFieldTextId               = 37;
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 7;
@@ -355,7 +355,7 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                             MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->SetCharacterSlot(0);
-                            data_020ddbd8->PlaySound(1);
+                            gSoundManager->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId == 39) {
                             MenuManager::GetInstance()->mTransition = 8;
 
@@ -365,20 +365,20 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                             MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
-                            data_020ddbd8->PlaySound(1);
+                            gSoundManager->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId == 51) {
                             MenuManager::GetInstance()->mTransition                = 8;
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
                             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                            data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-                            data_020ddb30->mMode = 7;
+                            gFieldController->SetMode(FieldController::MODE_FIELD);
+                            gGameData->mMode = 7;
                             MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
-                            data_020ddb30->mMultiplayerMode           = Multiplayer::MODE_NONE;
-                            data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
-                            data_020ddbd8->PlaySound(1);
+                            gGameData->mMultiplayerMode               = Multiplayer::MODE_NONE;
+                            gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
+                            gSoundManager->PlaySound(1);
                         } else if (MenuManager::GetInstance()->mReturnMenuId != 255) {
                             MenuManager::GetInstance()->mTransition = 8;
 
@@ -389,7 +389,7 @@ u8 cMainGuildDataSave::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
                             MenuManager::GetInstance()->SetMode(0);
                             MenuManager::GetInstance()->mReturnMenuId = 255;
-                            data_020ddbd8->PlaySound(1);
+                            gSoundManager->PlaySound(1);
                         }
                     }
                     Inventory::GetInstance()->UpdateBonuses(0, NULL);
@@ -546,7 +546,7 @@ void cMainGuildDataSave::ClearText() {
 }
 
 void cMainGuildDataSave::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (u32 i = 0; i < 6; ++i) {
         cUnit unit;
@@ -571,7 +571,7 @@ void cMainGuildDataSave::LoadFaces() {
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         mFaces[i].mPalette.Load(path);
         sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);

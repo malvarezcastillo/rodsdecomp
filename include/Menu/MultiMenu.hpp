@@ -42,8 +42,8 @@ namespace MultiMenu {
 
     inline void DeleteCharacters() {
         for (s32 i = 0; i < 3; ++i) {
-            if (data_020ddb08->GetCharacter(i + 29)) {
-                data_020ddb08->DeleteCharacter(i + 29);
+            if (gCharacterManager->GetCharacter(i + 29)) {
+                gCharacterManager->DeleteCharacter(i + 29);
             }
         }
     }

@@ -23,7 +23,7 @@
 
 #pragma thumb on
 
-extern u16 data_020c4cc0[4][5];
+extern u16 gCardSlotSequences[4][5];
 
 static const MenuRect sButtons[] = {
     {224, 176, 255, 192}, {28, 24, 67, 43},     {68, 24, 107, 43},    {108, 24, 147, 43},  {148, 24, 187, 43},
@@ -358,7 +358,7 @@ public:
     }
 
     const char *GetMessage(s32 index) {
-        return (sMessages + index)[sMessageCount * data_020ddb30->mLanguage];
+        return (sMessages + index)[sMessageCount * gGameData->mLanguage];
     }
 
     void SetDetailItem(MenuManager *menu) {
@@ -408,9 +408,9 @@ public:
 cMainHave::cMainHave() :
     mScreenBuffer(0),
     mScreen(NULL),
-    mItemMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mItemBuffer(0),
-    mQuestMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mQuestMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mQuestBuffer(0),
     mFade(0, 1) {
     MenuManager *menu = MenuManager::GetInstance();
@@ -526,7 +526,7 @@ void cMainHave::LoadGraphics() {
     MI_CpuClear8(G2_GetBG3CharPtr(), 0x6000);
     MI_CpuClear8(G2_GetBG1ScrPtr(), 0x1800);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1505_icon.NCGR");
@@ -557,7 +557,7 @@ void cMainHave::LoadGraphics() {
     mDown.SetSequence(97, true);
     mContinue.Init(mCells.mData, mAnimations.mData, NULL);
     mContinue.SetSequence(52, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     char path[64];
     {
@@ -606,16 +606,16 @@ void cMainHave::LoadGraphics() {
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
     mBackgroundLoaded = true;
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     InitTextMap(mBg1, mTextChars, mTextPalette, 1);
     if (!mItemBuffer.mData) {
-        mItemBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_consumption.msg", 0));
+        mItemBuffer.LoadFile(gGameData->GetLocalizedPath("msg_consumption.msg", 0));
         mItemMessage.SetData(mItemBuffer.mData);
         mItemMessage.SetMessage(0);
         mItemMessage.mLineSpacing = 4;
     }
     if (!mQuestBuffer.mData) {
-        mQuestBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        mQuestBuffer.LoadFile(gGameData->GetLocalizedPath("msg_quest_name.msg", 0));
         mQuestMessage.SetData(mQuestBuffer.mData);
         mQuestMessage.SetMessage(0);
         mQuestMessage.mLineSpacing = 4;
@@ -635,22 +635,22 @@ void cMainHave::Init() {
         MenuManager::GetInstance()->ResetTime();
     }
     for (s32 i = 0; i < 3; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
         CharacterAppearance appearance = character->GetAppearance();
-        cCharacter *preview            = data_020ddb08->CreateCharacter(i + 29, appearance, 0, true);
+        cCharacter *preview            = gCharacterManager->CreateCharacter(i + 29, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
             cVecFx32 offset;
 
             s32 x = i == 0 ? 0 : i == 1 ? 4 : 7;
-            data_020ddbbc->ScreenToWorld((u16) (66 + i * 62 + x), (u16) (150 - i), &position, 136);
+            gFieldController->ScreenToWorld((u16) (66 + i * 62 + x), (u16) (150 - i), &position, 136);
             preview->SetPosition(position);
             s32 job = appearance.mJob;
-            data_020ddbbc->ScreenToWorld((u16) (66 + i * 62 - i * 2 + x + offsets.offsets[job][0]),
-                                         (u16) (150 + offsets.offsets[job][1]), &offset, 136);
+            gFieldController->ScreenToWorld((u16) (66 + i * 62 - i * 2 + x + offsets.offsets[job][0]),
+                                            (u16) (150 + offsets.offsets[job][1]), &offset, 136);
             offset.Subtract(position);
             if (i == 0) {
                 offset.z += 86;
@@ -661,7 +661,7 @@ void cMainHave::Init() {
             preview->mUnk_1D4.y = offset.y;
             preview->mUnk_1D4.z = offset.z;
 
-            data_020ddb08->CopyConditions(i, i + 29);
+            gCharacterManager->CopyConditions(i, i + 29);
             if (this->IsDead(character) == true) {
                 if (EffectManager::GetInstance()->GetEffect(i + 61)) {
                     EffectManager::GetInstance()->RemoveEffect(i + 61);
@@ -757,7 +757,7 @@ s32 cMainHave::Update(fx32 step) {
             }
             mFade.Update();
             for (s32 i = 0; i < 3; i++) {
-                cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+                cCharacter *character = gCharacterManager->GetCharacter(i + 29);
                 if (character) {
                     u8 effectId = character->mEffectId;
                     if (effectId != 0xff) {
@@ -948,7 +948,7 @@ void cMainHave::DrawMoveText() {
 
     if (mMoveSlots > 0) {
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 216, 40, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 1,
-                                     (*(data_020c4cc0 + mMoveSlots - 1))[mMoveCards], 0);
+                                     (*(gCardSlotSequences + mMoveSlots - 1))[mMoveCards], 0);
     }
     menu->GetMainOam()->DrawAnimation(&mContinue, 228, 160, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 1);
 }
@@ -986,7 +986,7 @@ void cMainHave::DrawQuantityText() {
     sprintf(text, "%02d", mQuantity);
     this->DrawString(mText, 32, 0, text, 197, 91, 0, 16);
     s32 spacing = 24;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 0;
     }
 
@@ -1001,7 +1001,7 @@ void cMainHave::DrawQuantityText() {
     this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 110, y, 0, 0);
 
     s32 offset = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         offset = 12;
     }
 
@@ -1112,7 +1112,7 @@ void cMainHave::DrawText() {
                 menu->SetMenuMessage(421);
                 s32 y      = mEnabled[0] ? menu->GetButtonState(23) : 0;
                 s32 offset = 0;
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     offset = 4;
                 }
                 this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 58 + offset, 156 + y, 0, 0);
@@ -1143,7 +1143,7 @@ void cMainHave::DrawText() {
                 menu->SetMenuMessage(422);
                 s32 y      = mEnabled[0] ? menu->GetButtonState(23) : 0;
                 s32 offset = 0;
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     offset = 4;
                 }
                 this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 52 + offset, 156 + y, 0, 0);
@@ -1187,7 +1187,7 @@ void cMainHave::DrawText() {
                     menu->SetMenuMessage(119);
                     s32 y      = mEnabled[0] ? menu->GetButtonState(7) : 0;
                     s32 offset = 0;
-                    if (data_020ddb30->mLanguage == 1) {
+                    if (gGameData->mLanguage == 1) {
                         offset = -3;
                     }
                     this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 38 + offset, 156 + y, 0, 0);
@@ -1196,7 +1196,7 @@ void cMainHave::DrawText() {
                         menu->SetMenuMessage(144);
                         s32 y      = mEnabled[1] ? menu->GetButtonState(8) : 0;
                         s32 offset = 0;
-                        if (data_020ddb30->mLanguage == 1) {
+                        if (gGameData->mLanguage == 1) {
                             offset = 12;
                         }
                         this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 98 + offset, 156 + y, 0, 0);
@@ -1365,7 +1365,7 @@ void cMainHave::DrawEquipment() {
         u32 slots = inventory->GetCardSlotCount(type, id);
         if (slots) {
             s32 count    = Inventory::GetInstance()->CountEquipmentCards(mCarried, i);
-            u16 sequence = data_020c4cc0[slots - 1][count];
+            u16 sequence = gCardSlotSequences[slots - 1][count];
             DrawMainCell(&mCells, &mAnimations, 216, 48 + i % 6 * 16, mObjChars, mObjPalette, 1, sequence, 0);
         }
     }
@@ -1587,16 +1587,16 @@ void cMainHave::DrawTargetText() {
             mItemMessage.Format(cItemDatabase::GetInstance()->GetItem(mType, mItemId)->GetName());
             this->DrawMessage(mText, 32, 1, &mItemMessage, false, 29, 42, 0, 0);
 
-            if (mItemId == 16 && !data_020ddb30->CanUseButterfly()) {
+            if (mItemId == 16 && !gGameData->CanUseButterfly()) {
                 menu->SetMenuMessage(28);
                 color = 12;
-            } else if (mItemId == 21 && !data_020ddb30->CanUseFly()) {
+            } else if (mItemId == 21 && !gGameData->CanUseFly()) {
                 menu->SetMenuMessage(30);
                 color = 12;
             } else {
                 s32 spacing = 24;
                 s32 offset  = 0;
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     spacing = 0;
                     offset  = 8;
                 }
@@ -1607,7 +1607,7 @@ void cMainHave::DrawTargetText() {
                 this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 70 + offset, y, 0, spacing);
 
                 offset = 0;
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     offset = 12;
                 }
 
@@ -1638,7 +1638,7 @@ void cMainHave::DrawTargetText() {
     mItemMessage.Format(cItemDatabase::GetInstance()->GetItem(mType, mItemId)->GetName());
     this->DrawMessage(mText, 32, 0, &mItemMessage, false, 29, 27, 0, 0);
 
-    cCharacter *character = data_020ddb08->GetCharacter(mMember);
+    cCharacter *character = gCharacterManager->GetCharacter(mMember);
     s32 color             = 1;
     switch (menu->mNotice) {
         case 0:
@@ -1722,7 +1722,7 @@ void cMainHave::DrawTargetText() {
 
     s32 spacing = 24;
     s32 offset  = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 0;
         if (group != 0) {
             offset = 3;
@@ -1748,10 +1748,10 @@ void cMainHave::DrawTargetButtons() {
         bool enabled = true;
         s32 index    = MenuManager::GetInstance()->mItemId;
         if (Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried) == 16) {
-            if (!data_020ddb30->CanUseButterfly()) {
+            if (!gGameData->CanUseButterfly()) {
                 enabled = false;
             }
-        } else if (!data_020ddb30->CanUseFly()) {
+        } else if (!gGameData->CanUseFly()) {
             enabled = false;
         }
         if (!enabled) {
@@ -1866,7 +1866,7 @@ void cMainHave::DrawDiscardText() {
 
         s32 spacing = 24;
         s32 offset  = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             offset  = 8;
         }
@@ -1877,7 +1877,7 @@ void cMainHave::DrawDiscardText() {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + offset, y, 0, spacing);
 
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 12;
         }
 
@@ -1916,7 +1916,7 @@ void cMainHave::DrawDiscardText() {
         sprintf(text, "%02d", mQuantity);
         this->DrawString(mText, 32, 0, text, 197, 91, 0, 16);
         s32 spacing = 24;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         s32 y;
@@ -1930,7 +1930,7 @@ void cMainHave::DrawDiscardText() {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 110, y, 0, 0);
 
         s32 offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 12;
         }
 
@@ -1953,7 +1953,7 @@ void cMainHave::DrawDiscardButtons() {
             Inventory *inventory = Inventory::GetInstance();
             s32 count            = inventory->CountEquipmentCards(mCarried, index);
             menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 216, 40, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 1,
-                                         (*(data_020c4cc0 + slots - 1))[count], 0);
+                                         (*(gCardSlotSequences + slots - 1))[count], 0);
         }
         if (!mDiscardNotice) {
             {
@@ -2047,7 +2047,7 @@ void cMainHave::ClearText() {
 }
 
 void cMainHave::LoadScreen() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     s32 group = MenuManager::GetInstance()->mDetailCategory;
     const char *path;
     if (mUseHere || mDiscardNotice) {
@@ -2125,9 +2125,9 @@ void cMainHave::Release() {
     if (mSelf) {
         this->FreeGraphics();
         for (s32 i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+            cCharacter *character = gCharacterManager->GetCharacter(i + 29);
             if (character) {
-                data_020ddb08->DeleteCharacter(i + 29);
+                gCharacterManager->DeleteCharacter(i + 29);
             }
             if (EffectManager::GetInstance()->GetEffect(i + 61)) {
                 EffectManager::GetInstance()->RemoveEffect(i + 61);
@@ -2209,7 +2209,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                     this->Back();
                     break;
             }
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
             return result;
         }
     }
@@ -2244,7 +2244,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetSubMenu()->Close();
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
             MenuManager::GetInstance()->GetMainMenu()->Close();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
 
             return result;
         }
@@ -2283,7 +2283,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                 if (this->HitButton(touch, 5)) {
                     if (!mEnabled[0]) {
                         if (touch->flags & 4) {
-                            data_020ddbd8->PlaySound(2);
+                            gSoundManager->PlaySound(2);
                         }
                     } else {
                         if ((touch->flags & 1) && !(touch->flags & 2)) {
@@ -2315,11 +2315,11 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                         MenuManager::GetInstance()->GetSubMenu()->Close();
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 21;
                         MenuManager::GetInstance()->GetMainMenu()->Close();
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
 
                         MenuManager::GetInstance()->mCardMode = 2;
                     } else {
-                        data_020ddbd8->PlaySound(2);
+                        gSoundManager->PlaySound(2);
                     }
                 }
                 if (this->TouchButton(9, touch, &result)) {
@@ -2341,7 +2341,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
             this->ResetPage(true);
             this->UpdateSelection(false, false);
             this->UpdateButtons();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
 
         if (this->TouchButton(12, touch, &result)) {
@@ -2349,7 +2349,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
             this->ResetPage(true);
             this->UpdateSelection(false, false);
             this->UpdateButtons();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
 
@@ -2371,7 +2371,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                             if ((menu->mDetailCategory == 0 && mEnabled[0]) || menu->mDetailCategory == 1) {
                                 this->ChooseItem(false);
                             } else {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                             }
                             break;
                     }
@@ -2379,7 +2379,7 @@ u8 cMainHave::HandleTouch(MenuTouch *touch, u8 result) {
                     mRow = i;
                     this->UpdateSelection(true, false);
                     this->UpdateButtons();
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             }
         }
@@ -2403,7 +2403,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
     if (this->TouchButton(14, touch, &result)) {
         menu->mNoticeTime = 1;
         this->CloseTarget();
-        data_020ddbd8->PlaySound(1);
+        gSoundManager->PlaySound(1);
     }
     if (this->TouchButton(15, touch, &result)) {
         MenuManager::GetInstance()->GetMainMenu()->mState = 10;
@@ -2419,7 +2419,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
         menu->mTransition                                = 10;
         FadeManager::GetInstance()->FadeOut(false, true, 0, 2);
         mSwitchSubMenu = true;
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
     }
 
     for (s32 i = 0; i < 3; i++) {
@@ -2429,7 +2429,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
                 result               = 1;
             }
             if ((touch->flags & 4) && i + 31 == menu->mPressedButton) {
-                if (data_020ddb08->GetCharacter(i)) {
+                if (gCharacterManager->GetCharacter(i)) {
                     if (i == menu->GetCharacterSlot()) {
                         this->ResetButtons();
                         if (menu->mDetailCategory == 0) {
@@ -2445,7 +2445,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
                                 local = Multiplayer::GetInstance()->GetLocalId();
                             }
                             if (i != local) {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                                 continue;
                             }
                         }
@@ -2453,7 +2453,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
                         if (menu->mDetailCategory == 1) {
                             this->PreviewEquipment();
                         }
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
@@ -2464,7 +2464,7 @@ u8 cMainHave::TouchTarget(MenuTouch *touch, u8 result) {
 
 u8 cMainHave::TouchMove(MenuTouch *touch, u8 result) {
     if (touch->flags & 4) {
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mEndMove                                = true;
         mState                                  = 10;
         MenuManager::GetInstance()->mTransition = 10;
@@ -2476,7 +2476,7 @@ u8 cMainHave::TouchMove(MenuTouch *touch, u8 result) {
 
 u8 cMainHave::TouchQuantity(MenuTouch *touch, u8 result) {
     if (this->TouchButton(18, touch, &result)) {
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mConfirmMove                            = true;
         mState                                  = 10;
         MenuManager::GetInstance()->mTransition = 10;
@@ -2485,7 +2485,7 @@ u8 cMainHave::TouchQuantity(MenuTouch *touch, u8 result) {
         return result;
     }
     if (this->TouchButton(19, touch, &result)) {
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mEndMove                                = true;
         mState                                  = 10;
         MenuManager::GetInstance()->mTransition = 10;
@@ -2496,7 +2496,7 @@ u8 cMainHave::TouchQuantity(MenuTouch *touch, u8 result) {
     if (this->TouchButton(20, touch, &result)) {
         mQuantity = mMoveLimit;
 
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mConfirmMove                            = true;
         mState                                  = 10;
         MenuManager::GetInstance()->mTransition = 10;
@@ -2512,19 +2512,19 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
     if (mUseHere) {
         s32 index = MenuManager::GetInstance()->mItemId;
         if (Inventory::GetInstance()->GetItemId(ITEM_CONSUMPTION, index, mCarried) == 16) {
-            if (!data_020ddb30->CanUseButterfly()) {
+            if (!gGameData->CanUseButterfly()) {
                 if (touch->flags & 4) {
                     MenuManager::GetInstance()->mNoticeTime = 1;
                     this->CloseTarget();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 return result;
             }
-        } else if (!data_020ddb30->CanUseFly()) {
+        } else if (!gGameData->CanUseFly()) {
             if (touch->flags & 4) {
                 MenuManager::GetInstance()->mNoticeTime = 1;
                 this->CloseTarget();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             return result;
         }
@@ -2532,42 +2532,42 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
         if (this->TouchButton(16, touch, &result)) {
             MenuManager::GetInstance()->mNoticeTime = 1;
             this->UseItem();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (this->TouchButton(17, touch, &result)) {
             MenuManager::GetInstance()->mNoticeTime = 1;
             this->CloseTarget();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
         return result;
     }
     if (mDiscardNotice && (touch->flags & 4)) {
         mDiscardConfirmed = true;
         this->ToggleDiscard();
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
     }
     if (MenuManager::GetInstance()->mDetailCategory == 1) {
         if (this->TouchButton(16, touch, &result)) {
             mDiscardNotice = true;
             this->LoadScreen();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (this->TouchButton(17, touch, &result)) {
             mDiscardConfirmed = false;
             this->ToggleDiscard();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     } else {
         result = this->ChangeQuantity(touch, result);
         if (this->TouchButton(18, touch, &result)) {
             mDiscardNotice = true;
             this->LoadScreen();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
         if (this->TouchButton(19, touch, &result)) {
             mDiscardConfirmed = false;
             this->ToggleDiscard();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
 
         if (this->TouchButton(20, touch, &result)) {
@@ -2578,7 +2578,7 @@ u8 cMainHave::TouchDiscard(MenuTouch *touch, u8 result) {
             mQuantity      = Inventory::GetInstance()->GetItemCount(type, index, mCarried);
             mDiscardNotice = true;
             this->LoadScreen();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     return result;
@@ -2811,7 +2811,7 @@ bool cMainHave::ChooseItem(bool check) {
             if (menu->mItemId == 0xff) {
                 if (!check) {
                     menu->mNoticeTime = mCount ? 1 : 0;
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -2843,7 +2843,7 @@ bool cMainHave::ChooseItem(bool check) {
             menu->mTransition                                 = 10;
             menu->mUnk_EBA                                    = true;
             FadeManager::GetInstance()->FadeOut(true, !mUseHere, 0, 2);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
 
             break;
         }
@@ -2851,7 +2851,7 @@ bool cMainHave::ChooseItem(bool check) {
             if (menu->mItemId == 0xff) {
                 if (!check) {
                     menu->mNoticeTime = mCount ? 1 : 0;
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -2874,7 +2874,7 @@ bool cMainHave::ChooseItem(bool check) {
             menu->mTransition                                 = 10;
             menu->mUnk_EBA                                    = true;
             FadeManager::GetInstance()->FadeOut(true, !mUseHere, 0, 2);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
 
             if (Multiplayer::IsActive()) {
                 s32 slot = this->GetLocalId();
@@ -2887,7 +2887,7 @@ bool cMainHave::ChooseItem(bool check) {
             if (menu->mItemId == 0xff) {
                 if (!check) {
                     menu->mNoticeTime = mCount ? 1 : 0;
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -2912,7 +2912,7 @@ void cMainHave::UseItem() {
     if (this->IsEffectActive()) {
         return;
     }
-    cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
+    cCharacter *character = gCharacterManager->GetCharacter(menu->GetCharacterSlot());
     u8 slot               = character->GetId();
     s32 id                = bag->GetItemId(ITEM_CONSUMPTION, menu->mItemId, mCarried);
     u16 roll              = RandomRangeInclusive(0, 100);
@@ -2921,7 +2921,7 @@ void cMainHave::UseItem() {
     if (!used) {
         menu->mNotice     = 12;
         menu->mNoticeTime = 0;
-        data_020ddbd8->PlaySound(2);
+        gSoundManager->PlaySound(2);
         return;
     }
     switch (bag->GetConsumptionType(id)) {
@@ -3011,14 +3011,14 @@ void cMainHave::UseItem() {
         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
-        data_020ddb30->mMode = 7;
-        data_020ddb08->SetHidden(true);
+        gFieldController->SetMode(FieldController::MODE_FIELD);
+        gGameData->mMode = 7;
+        gCharacterManager->SetHidden(true);
     }
     this->CheckTargets(ITEM_CONSUMPTION, id);
     this->UpdateCharacters();
     if (id != 16 && id != 21) {
-        data_020ddbd8->PlaySound(5);
+        gSoundManager->PlaySound(5);
     }
 }
 
@@ -3039,7 +3039,7 @@ bool cMainHave::MoveItem(bool check) {
     s32 index         = menu->mItemId;
     if (index >= mCount) {
         if (!check) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
         }
         return false;
     }
@@ -3053,7 +3053,7 @@ bool cMainHave::MoveItem(bool check) {
             mMoveLimit = mQuantity;
             if (mMoveLimit <= 0) {
                 if (!check) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -3074,13 +3074,13 @@ bool cMainHave::MoveItem(bool check) {
             menu->mTransition = 10;
             FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
             this->ResetButtons();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
 
             break;
         case 1:
             if (!mCarried ? bag->ItemCount() >= 100 : bag->StorageCount() >= 200) {
                 if (!check) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -3104,7 +3104,7 @@ bool cMainHave::MoveItem(bool check) {
             menu->mTransition = 10;
             FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
             this->ResetButtons();
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
 
             break;
     }
@@ -3134,13 +3134,13 @@ bool cMainHave::DiscardItem(bool check) {
                     if (!check) {
                         menu->mNotice     = 7;
                         menu->mNoticeTime = 120;
-                        data_020ddbd8->PlaySound(2);
+                        gSoundManager->PlaySound(2);
                     }
                     return false;
                 }
             } else {
                 if (!check) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -3160,13 +3160,13 @@ bool cMainHave::DiscardItem(bool check) {
                     if (!check) {
                         menu->mNotice     = 8;
                         menu->mNoticeTime = 120;
-                        data_020ddbd8->PlaySound(2);
+                        gSoundManager->PlaySound(2);
                     }
                     return false;
                 }
             } else {
                 if (!check) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -3189,13 +3189,13 @@ bool cMainHave::DiscardItem(bool check) {
                     if (!check) {
                         menu->mNotice     = 9;
                         menu->mNoticeTime = 120;
-                        data_020ddbd8->PlaySound(2);
+                        gSoundManager->PlaySound(2);
                     }
                     return false;
                 }
             } else {
                 if (!check) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
                 return false;
             }
@@ -3215,7 +3215,7 @@ bool cMainHave::DiscardItem(bool check) {
     menu->mTransition = 10;
     FadeManager::GetInstance()->FadeOut(true, false, 0, 2);
     this->ResetButtons();
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
 
     return true;
 }
@@ -3341,7 +3341,7 @@ bool cMainHave::IsEffectActive() {
 
 void cMainHave::CheckTargets(ItemType type, u32 id) {
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
             mTargetState[i] = 2;
             if (character->mStats.GetHp() <= 0) {
@@ -3388,7 +3388,7 @@ void cMainHave::CheckTargets(ItemType type, u32 id) {
 
 void cMainHave::UpdateCharacters() {
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+        cCharacter *character = gCharacterManager->GetCharacter(i + 29);
         if (character) {
             character->SetAlpha(31);
             character->Restart();
@@ -3459,13 +3459,13 @@ u8 cMainHave::ChangeQuantity(MenuTouch *touch, u8 result) {
                 mRepeatTimer = 6;
                 mRepeating   = true;
                 mQuantity    = mQuantity < limit ? mQuantity + 1 : 1;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             } else if (touch->flags & 4) {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(21, 1, 0);
                 if (!mRepeating) {
                     mQuantity = mQuantity < limit ? mQuantity + 1 : 1;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -3485,14 +3485,14 @@ u8 cMainHave::ChangeQuantity(MenuTouch *touch, u8 result) {
                 mRepeating   = true;
                 s32 next     = mQuantity > 1 ? mQuantity - 1 : limit;
                 mQuantity    = next;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (touch->flags & 4) {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(22, 1, 0);
                 if (!mRepeating) {
                     mQuantity = mQuantity > 1 ? mQuantity - 1 : limit;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -3532,7 +3532,7 @@ void cMainHave::ChooseCharacter() {
     MenuManager *menu = MenuManager::GetInstance();
     mMember           = menu->GetCharacterSlot();
     if (mTargetState[mMember] == 1 || mTargetState[mMember] == 5) {
-        CharacterAppearance::UnitId unit = data_020ddb08->GetCharacter(mMember)->GetAppearance().mUnitId;
+        CharacterAppearance::UnitId unit = gCharacterManager->GetCharacter(mMember)->GetAppearance().mUnitId;
         if (mType == ITEM_2H_SWORD || mType == ITEM_2H_SPEAR || mType == ITEM_2H_AX || mType == ITEM_BOW ||
             mType == ITEM_KATAR) {
             ItemType right = ITEM_CONSUMPTION, left = ITEM_CONSUMPTION;
@@ -3548,23 +3548,23 @@ void cMainHave::ChooseCharacter() {
             if (count > space + 1) {
                 menu->mNotice     = 15;
                 menu->mNoticeTime = 0;
-                data_020ddbd8->PlaySound(2);
+                gSoundManager->PlaySound(2);
                 return;
             }
         }
         menu->mNotice     = 40;
         menu->mNoticeTime = 0;
-        data_020ddbd8->PlaySound(6);
+        gSoundManager->PlaySound(6);
         this->Equip();
     } else if (menu->mItemId != 0xff) {
         if (mTargetState[mMember] == 3) {
             menu->mNotice     = 16;
             menu->mNoticeTime = 0;
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
         } else {
             menu->mNotice     = 14;
             menu->mNoticeTime = 0;
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
         }
     }
 }
@@ -3573,8 +3573,8 @@ void cMainHave::Equip() {
     bool clearLeft;
     MenuManager *menu                = MenuManager::GetInstance();
     clearLeft                        = false;
-    cCharacter *character            = data_020ddb08->GetCharacter(mMember);
-    cCharacter *preview              = data_020ddb08->GetCharacter(mMember + 29);
+    cCharacter *character            = gCharacterManager->GetCharacter(mMember);
+    cCharacter *preview              = gCharacterManager->GetCharacter(mMember + 29);
     CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
     EquipSlot slot                   = Preview::ChooseSlot(mMember, mType);
     Equipment old                    = *Inventory::GetInstance()->GetEquippedData(unit, 0);
@@ -3644,7 +3644,7 @@ void cMainHave::Equip() {
     character->mStats.mConditions.RefreshStats();
     menu->CalculateStats(true);
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
-    data_020ddb08->SaveUnit(mMember);
+    gCharacterManager->SaveUnit(mMember);
     menu->mEquipped  = true;
     menu->mEquipSlot = slot;
     EquipmentSet current;
@@ -3712,7 +3712,7 @@ void cMainHave::PreviewEquipment() {
     Inventory *inv = Inventory::GetInstance();
     inv->GetEquipment(mCarried, index, &type, NULL);
     slot                             = Preview::ChooseSlot(member, type);
-    cCharacter *character            = data_020ddb08->GetCharacter(member);
+    cCharacter *character            = gCharacterManager->GetCharacter(member);
     CharacterAppearance::UnitId unit = character->GetAppearance().mUnitId;
     EquipmentSet current;
     for (s32 i = 0; i < 8; i++) {
@@ -3741,7 +3741,7 @@ void cMainHave::ChangeTab() {
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
     this->GetDetails()->Refresh();
     this->CompareEquipment();
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
     this->LoadScreen();
     if (MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
         s32 group = MenuManager::GetInstance()->mDetailCategory;

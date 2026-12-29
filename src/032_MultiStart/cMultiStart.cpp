@@ -91,7 +91,7 @@ namespace MultiMenu {
     };
 
     cMultiStart::cMultiStart() :
-        mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mStartTime  = OS_GetTick();
         mMenuId     = 45;
@@ -124,9 +124,9 @@ namespace MultiMenu {
         mLocalId  = Multiplayer::GetLocalPlayerId();
         if (Multiplayer::GetInstance()->GetLocalError() == 1) {
             Multiplayer::GetInstance()->SetLocalError(0);
-            MI_CpuClear8(data_020ddb30->GetUnit(16), sizeof(cUnit));
-            MI_CpuClear8(data_020ddb30->GetUnit(17), sizeof(cUnit));
-            MI_CpuClear8(data_020ddb30->GetUnit(18), sizeof(cUnit));
+            MI_CpuClear8(gGameData->GetUnit(16), sizeof(cUnit));
+            MI_CpuClear8(gGameData->GetUnit(17), sizeof(cUnit));
+            MI_CpuClear8(gGameData->GetUnit(18), sizeof(cUnit));
             this->SetPage(0);
         } else {
             if (Multiplayer::GetInstance()->GetLocalError() == 2) {
@@ -175,7 +175,7 @@ namespace MultiMenu {
                             }
                         } else {
                             u16 info[42] = {};
-                            MI_CpuCopy8(data_020ddb30->mLoginName, info, 28);
+                            MI_CpuCopy8(gGameData->mLoginName, info, 28);
                             Multiplayer::GetInstance()->StartLocal(mParent, info);
                         }
                         mBlink = (mBlink + 1) % 60;
@@ -242,13 +242,13 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
+                        gFieldController->SetMode(FieldController::MODE_FIELD);
                         game->mMode            = 7;
                         game->mMultiplayerMode = Multiplayer::MODE_NONE;
                         Multiplayer::DestroyLocal();
                         Network::GetInstance()->Init(true, false, 0, NULL, NULL);
                         game->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
-                        data_020ddbd8->PlaySound(1);
+                        gSoundManager->PlaySound(1);
                         break;
                     case 1:
                     case 2:
@@ -259,7 +259,7 @@ namespace MultiMenu {
                             EnableMenuButton(0);
                             this->SetPage(0);
                             this->ResetPlayers();
-                            data_020ddbd8->PlaySound(1);
+                            gSoundManager->PlaySound(1);
                         }
                         break;
                     case 4:
@@ -295,7 +295,7 @@ namespace MultiMenu {
                         Multiplayer::GetInstance()->InitLocal();
                         Multiplayer::GetInstance()->mMode = Multiplayer::MODE_LOCAL;
                         this->SetPage(page);
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
@@ -319,9 +319,9 @@ namespace MultiMenu {
                                     MI_CpuCopy8(parent->gameInfo.userGameInfo, name, sizeof(name));
                                 }
                                 strcpy(game->GetUnit(16)->mName, name);
-                                data_020ddbd8->PlaySound(0);
+                                gSoundManager->PlaySound(0);
                             } else {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                             }
                         }
                     }
@@ -337,7 +337,7 @@ namespace MultiMenu {
                 if (touch->flags & MenuTouch::Released) {
                     MenuManager::GetInstance()->SetButtonState(1, 1, 0);
                     mStartRequested = true;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
         }
@@ -385,12 +385,12 @@ namespace MultiMenu {
                 break;
             case 1:
                 if (mMotion.mSlots[0].type != 4) {
-                    mMessage.Format(data_020ddb30->mLoginName);
+                    mMessage.Format(gGameData->mLoginName);
                     this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 54, 0, 0);
                 }
                 if (mParent) {
                     s32 spacing = 24;
-                    if (data_020ddb30->mLanguage == 1) {
+                    if (gGameData->mLanguage == 1) {
                         spacing = 0;
                     }
                     mMessage.SetMessage(6);
@@ -433,14 +433,14 @@ namespace MultiMenu {
             case 8:
                 for (u32 i = 0; i < 3; ++i) {
                     if (mMotion.mSlots[(s16) i].type != 4) {
-                        mMessage.Format(data_020ddb30->GetUnit(i + 16)->mName);
+                        mMessage.Format(gGameData->GetUnit(i + 16)->mName);
                         this->DrawMessage(mText, 32, 0, &mMessage, false, (s16) (sButtons[i + 2].left + 10),
                                           (s16) (sButtons[i + 2].top + 6), 0, 0);
                     }
                 }
                 if (mParent) {
                     s32 spacing = 24;
-                    if (data_020ddb30->mLanguage == 1) {
+                    if (gGameData->mLanguage == 1) {
                         spacing = 0;
                     }
                     mMessage.SetMessage(6);
@@ -453,7 +453,7 @@ namespace MultiMenu {
         }
         if (mPage != 0 && mPage != 2 && mPage != 9) {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 8;
             }
             s32 index = mLocalId + 2;
@@ -622,13 +622,13 @@ namespace MultiMenu {
                             }
                         }
                     } else if (i == Multiplayer::GetLocalPlayerId()) {
-                        if (STD_CompareString(data_020ddb30->GetUnit(i + 16)->mName, data_020ddb30->mLoginName)) {
-                            this->SetPlayerName(i, data_020ddb30->mLoginName, true);
+                        if (STD_CompareString(gGameData->GetUnit(i + 16)->mName, gGameData->mLoginName)) {
+                            this->SetPlayerName(i, gGameData->mLoginName, true);
                         }
                     } else {
                         char name[27];
                         Network::GetInstance()->ReadPlayerName(offset, name);
-                        if (STD_CompareString(data_020ddb30->GetUnit(i + 16)->mName, name)) {
+                        if (STD_CompareString(gGameData->GetUnit(i + 16)->mName, name)) {
                             this->SetPlayerName(i, name, true);
                         }
                     }
@@ -639,7 +639,7 @@ namespace MultiMenu {
         }
         u16 id             = Multiplayer::GetLocalPlayerId();
         Multiplayer *multi = Multiplayer::GetInstance();
-        char *name         = data_020ddb30->mLoginName;
+        char *name         = gGameData->mLoginName;
         Network::GetInstance()->SendPlayer(id, name, multi->GetAidBitmap(), mStartRequested);
     }
 } // namespace MultiMenu
@@ -654,7 +654,7 @@ namespace MultiMenu {
     template void ExchangeEquipment<cMultiStart, 4>(cMultiStart &);
 
     void cMultiStart::SetPlayerName(u32 id, const char *name, bool connected) {
-        cUnit *player = data_020ddb30->GetUnit(id + 16);
+        cUnit *player = gGameData->GetUnit(id + 16);
         if (connected == true) {
             if (name) {
                 strcpy(player->mName, name);

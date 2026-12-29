@@ -63,7 +63,7 @@ namespace MultiMenu {
     };
 
     cMultiLobbySingle::cMultiLobbySingle() :
-        mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 46;
         mNextMenuId = 46;
@@ -81,7 +81,7 @@ namespace MultiMenu {
         this->InitGraphics();
         this->AllocateScreens();
         this->LoadGraphics();
-        mLastFloorOption = data_020ddb30->GetLastFloorOption();
+        mLastFloorOption = gGameData->GetLastFloorOption();
         mState           = 6;
         this->SetPage(0);
     }
@@ -139,19 +139,19 @@ namespace MultiMenu {
                             MenuManager::GetInstance()->SetCharacterSlot(Multiplayer::GetLocalPlayerId());
                             MenuManager::GetInstance()->SetMainPage(0);
                         } else if (i == 1) {
-                            if (data_020ddb30->mFloor == 0) {
+                            if (gGameData->mFloor == 0) {
                                 this->SetPage(1);
                             } else {
                                 this->SetPage(5);
                             }
-                            data_020ddb08->SaveUnit(Multiplayer::GetLocalPlayerId());
-                            data_020ddb08->CopyToLeader(Multiplayer::GetLocalPlayerId());
+                            gCharacterManager->SaveUnit(Multiplayer::GetLocalPlayerId());
+                            gCharacterManager->CopyToLeader(Multiplayer::GetLocalPlayerId());
                         }
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
-            if (data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY && this->HitButton(touch, 0)) {
+            if (gGameData->mMapType == GameData::MAP_TOWER_LOBBY && this->HitButton(touch, 0)) {
                 if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 0;
@@ -160,8 +160,8 @@ namespace MultiMenu {
                 if ((touch->flags & MenuTouch::Released) && MenuManager::GetInstance()->mPressedButton == 0) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 0);
                     ReturnToFieldMenu();
-                    data_020ddbd8->PlaySound(1);
-                    data_020ddb30->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
+                    gSoundManager->PlaySound(1);
+                    gGameData->mFlags->Set(GameData::FLAG_RETURN_TO_TOWER_LOBBY);
                 }
             }
         } else {
@@ -174,7 +174,7 @@ namespace MultiMenu {
                 if ((touch->flags & MenuTouch::Released) && MenuManager::GetInstance()->mPressedButton == 0) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 0);
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
             }
             u8 count = mLastFloorOption + 1;
@@ -189,7 +189,7 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->SetButtonState(i + 1, 1, 0);
                         SelectStartingFloor(i);
                         this->SetPage(5);
-                        data_020ddbd8->PlaySound(0);
+                        gSoundManager->PlaySound(0);
                     }
                 }
             }
@@ -263,7 +263,7 @@ namespace MultiMenu {
                 MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, x, y, tile, palette, 2, (u8) seq, 0);
             }
         }
-        if (data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY || mPage == 1) {
+        if (gGameData->mMapType == GameData::MAP_TOWER_LOBBY || mPage == 1) {
             sequence = MenuManager::GetInstance()->GetButtonState(0);
             DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 2, (u8) sequence, 0);
         } else {
@@ -276,8 +276,8 @@ namespace MultiMenu {
     }
 
     void cMultiLobbySingle::Release() {
-        if (data_020ddb30->mFlags->Test(GameData::FLAG_RETURN_TO_TOWER_LOBBY)) {
-            data_020ddb08->RestoreParty(0);
+        if (gGameData->mFlags->Test(GameData::FLAG_RETURN_TO_TOWER_LOBBY)) {
+            gCharacterManager->RestoreParty(0);
             MenuManager::GetInstance()->RefreshFieldMenus();
         }
         this->FreeGraphics();

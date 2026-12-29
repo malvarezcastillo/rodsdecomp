@@ -160,10 +160,10 @@ void cAction::UpdateThink(fx32 elapsed) {
         }
         if (mManualAction == 20) {
             bool enabled = true;
-            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_AI)) {
+            if (gGameData->mFlags->Test(GameData::FLAG_NO_AI)) {
                 enabled = false;
             }
-            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_ENEMY_AI) &&
+            if (gGameData->mFlags->Test(GameData::FLAG_NO_ENEMY_AI) &&
                 this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                 enabled = false;
             }
@@ -179,7 +179,7 @@ void cAction::UpdateThink(fx32 elapsed) {
                     bool ordered = false;
                     if (mThink == THINK_ORDERED) {
                         if (mOrderedTarget != 255) {
-                            cCharacter *target = data_020ddb08->GetCharacter(mOrderedTarget);
+                            cCharacter *target = gCharacterManager->GetCharacter(mOrderedTarget);
                             if (!target || target->IsDead() || this->FindEnemyNearLeader(false) == -1) {
                                 mOrderedTarget = 255;
                                 if (mTactics == 4) {
@@ -293,7 +293,7 @@ bool cAction::UpdateFollowing(fx32 &elapsed) {
     const fx32 kFollowStop = 0x300;
     this->ClearFlag(FLAG_BATTLE_STANCE);
     bool stopped       = false;
-    cCharacter *leader = data_020ddb08->GetCharacter(0);
+    cCharacter *leader = gCharacterManager->GetCharacter(0);
     if (!leader) {
         this->SetFollowState(0);
         return true;
@@ -430,7 +430,7 @@ void cAction::SetFollowState(s32 state) {
             this->Stand();
             break;
         case 4:
-            this->SetPosition(data_020ddb08->GetCharacter(0)->GetPosition());
+            this->SetPosition(gCharacterManager->GetCharacter(0)->GetPosition());
             break;
     }
     mFollowState = state;
@@ -438,7 +438,7 @@ void cAction::SetFollowState(s32 state) {
 
 void cAction::PlaceBehind(u8 slot) {
     fx32 distance;
-    cCharacter *leader = data_020ddb08->GetCharacter(slot);
+    cCharacter *leader = gCharacterManager->GetCharacter(slot);
     u16 angle          = leader->mDirection;
     distance           = 32;
     distance += leader->vfunc_34();
@@ -468,7 +468,7 @@ static inline u32 DegreesToDirection(u32 degrees) {
 }
 
 u16 cAction::GetLeaderDirection() {
-    cCharacter *leader = data_020ddb08->GetCharacter(0);
+    cCharacter *leader = gCharacterManager->GetCharacter(0);
     fx32 dx            = leader->GetPosition().x - this->GetPosition().x;
     fx32 dz            = leader->GetPosition().z - this->GetPosition().z;
     u16 angle          = FX_Atan2Idx(dx, dz);
@@ -477,7 +477,7 @@ u16 cAction::GetLeaderDirection() {
 }
 
 fx32 cAction::GetLeaderDistance() {
-    cCharacter *leader = data_020ddb08->GetCharacter(0);
+    cCharacter *leader = gCharacterManager->GetCharacter(0);
     if (!leader) {
         return 0;
     }
@@ -602,8 +602,8 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
             break;
         case 2: {
             if (this->GetAppearance().mJob == 80) {
-                cAction *first  = static_cast<cAction *>(data_020ddb08->FindEnemy(84));
-                cAction *second = static_cast<cAction *>(data_020ddb08->FindEnemy(85));
+                cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
+                cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
             // Both state reads use the first part.
                 PartState a        = first->GetPartState();
                 const PartState &b = first->GetPartState();
@@ -659,17 +659,16 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
                 Equipment weapon = *Inventory::GetInstance()->GetEquippedData(this->GetAppearance().mUnitId, 0);
                 u8 sounds[12]    = {16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 23, 24};
                 if (weapon.mType == 0) {
-                    data_020ddbd8->PlaySound(20);
+                    gSoundManager->PlaySound(20);
                 } else {
-                    data_020ddbd8->PlaySound(sounds[weapon.mType - ITEM_KNIFE]);
+                    gSoundManager->PlaySound(sounds[weapon.mType - ITEM_KNIFE]);
                 }
             }
             mActionTimer = duration;
             AttackMotion(this, 3);
             this->ResetCurrentAction();
             if (mManualAction != 20) {
-                if ((data_020ddb30->mOptions & (1 << mId)) &&
-                    Inventory::GetInstance()->HasArrows(this->GetAppearance().mUnitId)) {
+                if ((gGameData->mOptions & (1 << mId)) && Inventory::GetInstance()->HasArrows(this->GetAppearance().mUnitId)) {
                     this->SetAction(1, 0);
                 } else {
                     this->SetManualAction(0);
@@ -718,11 +717,11 @@ static inline void OpenGimmick(cCharacter *target) {
 static inline void AdvanceGimmick(cCharacter *target, u32 step) {
     // The first comparison is redundant but the original has it.
     if (GetGameData()->mGimmickData[1] >= step - 1 && GetGameData()->mGimmickData[1] == step - 1) {
-        data_020ddb30->mGimmickData[1] = step;
+        gGameData->mGimmickData[1] = step;
         OpenGimmick(target);
-        data_020ddbd8->PlaySound(57);
-        if (data_020ddb30->mGimmickData[0] == step) {
-            data_020ddb30->mFlags->Set(GameData::FLAG_SWITCHES);
+        gSoundManager->PlaySound(57);
+        if (gGameData->mGimmickData[0] == step) {
+            gGameData->mFlags->Set(GameData::FLAG_SWITCHES);
             GetFieldMap()->ShowMessage(22, NULL, 0);
         }
     }
@@ -737,7 +736,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
         return true;
     }
     if (mTargetId != -1) {
-        cCharacter *target = data_020ddb08->GetCharacter(mTargetId);
+        cCharacter *target = gCharacterManager->GetCharacter(mTargetId);
         if (target) {
             bool hidden = CannotSeeTarget(this, target);
             if (target->IsDead() || hidden || !target->mStats.GetHp()) {
@@ -755,7 +754,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                     reset = true;
                 }
                 if (reset && this->GetAppearance().mUnitId == 0 && mTargetId >= 3) {
-                    cCharacterManager *manager = data_020ddb08;
+                    cCharacterManager *manager = gCharacterManager;
                     cCharacter *enemy          = manager->FindNearestEnemy(this->GetPosition());
                     if (enemy) {
                         u8 slot             = enemy->mId;
@@ -765,9 +764,9 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         this->SetManualAction(2);
                         this->vfunc_58(1);
                         s32 weapon    = this->GetAppearance().mWeaponType;
-                        fx32 distance = data_020ddb08->GetAttackRange(weapon, mPerson, &mAbilities);
+                        fx32 distance = gCharacterManager->GetAttackRange(weapon, mPerson, &mAbilities);
                         weapon        = this->GetAppearance().mWeaponType;
-                        fx32 retreat  = data_020ddb08->GetRetreatRange(weapon, mPerson, &mAbilities);
+                        fx32 retreat  = gCharacterManager->GetRetreatRange(weapon, mPerson, &mAbilities);
                         this->MoveToTarget(enemy->mId, distance, retreat, false);
                         mEventMoveState = 2;
                     }
@@ -777,7 +776,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
     }
     if (this->IsStanding() || this->IsWalking() || this->func_0204c074()) {
         if (mTargetId != -1) {
-            cCharacter *target = data_020ddb08->GetCharacter(mTargetId);
+            cCharacter *target = gCharacterManager->GetCharacter(mTargetId);
             if (target) {
                 const VecFx32 *pos = &target->GetPosition();
                 mTargetDistance    = VEC_Distance(&this->GetPosition(), pos);
@@ -815,8 +814,8 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                     case 3: {
                         this->UpdateDirection();
                         this->Stand();
-                        cAction *first  = static_cast<cAction *>(data_020ddb08->FindEnemy(84));
-                        cAction *second = static_cast<cAction *>(data_020ddb08->FindEnemy(85));
+                        cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
+                        cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
 // Both state reads use the first part.
                         PartState a        = first->GetPartState();
                         const PartState &b = first->GetPartState();
@@ -833,8 +832,8 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                     case 6: {
                         this->UpdateDirection();
                         this->Stand();
-                        cAction *first  = static_cast<cAction *>(data_020ddb08->FindEnemy(84));
-                        cAction *second = static_cast<cAction *>(data_020ddb08->FindEnemy(85));
+                        cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
+                        cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
 // Both state reads use the first part.
                         PartState a        = first->GetPartState();
                         const PartState &b = first->GetPartState();
@@ -865,8 +864,8 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                     case 7: {
                         this->UpdateDirection();
                         this->Stand();
-                        cAction *first  = static_cast<cAction *>(data_020ddb08->FindEnemy(84));
-                        cAction *second = static_cast<cAction *>(data_020ddb08->FindEnemy(85));
+                        cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
+                        cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
 // Both state reads use the first part.
                         PartState a        = first->GetPartState();
                         const PartState &b = first->GetPartState();
@@ -879,7 +878,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         break;
                     }
                     case 1: {
-                        cCharacter *target = data_020ddb08->GetCharacter(mTargetId);
+                        cCharacter *target = gCharacterManager->GetCharacter(mTargetId);
                         if (target && target->IsDead() == false && !CAdvManager::GetInstance()->mScript->IsRunning()) {
                             Interaction *interaction = &target->mInteraction;
                             if (interaction->mTag == 0xfcfc00) {
@@ -888,7 +887,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                                                                       interaction->mCount, true, 1)) {
                                     GetFieldMap()->ShowMessage(2, name, 0);
                                     if (interaction->mFlag != -1) {
-                                        data_020ddb30->mFlags->Set(interaction->mFlag);
+                                        gGameData->mFlags->Set(interaction->mFlag);
                                     }
                                     target->mStats.SetDead(true);
                                     OpenGimmick(target);
@@ -912,7 +911,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                                             if (count == total) {
                                                 OpenGimmick(target);
                                                 GetFieldMap()->ShowMessage(22, NULL, 0);
-                                                data_020ddbd8->PlaySound(58);
+                                                gSoundManager->PlaySound(58);
                                             }
                                         }
                                         break;
@@ -924,7 +923,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                                                     !GetGameData()->mFlags->Test(i + GameData::FLAG_SWITCHES)) {
                                                     GetGameData()->mFlags->Set(i + GameData::FLAG_SWITCHES);
                                                     OpenGimmick(target);
-                                                    data_020ddbd8->PlaySound(57);
+                                                    gSoundManager->PlaySound(57);
                                                 }
                                                 if (GetGameData()->mFlags->Test(i + GameData::FLAG_SWITCHES)) {
                                                     count++;
@@ -947,8 +946,8 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                                         AdvanceGimmick(target, 3);
                                         break;
                                 }
-                            } else if (data_020ddb30->mMode != 6 && target->mScriptFile[0]) {
-                                cCharacter *player = data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId());
+                            } else if (gGameData->mMode != 6 && target->mScriptFile[0]) {
+                                cCharacter *player = gCharacterManager->GetCharacter(Multiplayer::GetLocalPlayerId());
                                 if (player) {
                                     target->ClearFlag(FLAG_BATTLE_STANCE);
                                     FieldCursor::GetInstance()->ClearTouch();
@@ -1009,8 +1008,8 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         }
                         break;
                     case 9:
-                        mActionPending                = 0;
-                        data_020ddb08->mSummonPending = 1;
+                        mActionPending                    = 0;
+                        gCharacterManager->mSummonPending = 1;
                         break;
                     case 10:
                         break;
@@ -1034,7 +1033,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                 VecFx32 goal;
                 if (mFollowTarget == 1) {
                     if (mTargetId != -1) {
-                        cCharacter *target = data_020ddb08->GetCharacter(mTargetId);
+                        cCharacter *target = gCharacterManager->GetCharacter(mTargetId);
                         if (!target) {
                             this->ResetCurrentAction();
                             this->StopMoving();
@@ -1110,7 +1109,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                 VecFx32 goal;
                 if (mFollowTarget == 1) {
                     if (mTargetId != -1) {
-                        cCharacter *target = data_020ddb08->GetCharacter(mTargetId);
+                        cCharacter *target = gCharacterManager->GetCharacter(mTargetId);
                         if (!target) {
                             this->ResetCurrentAction();
                             this->StopMoving();
@@ -1288,7 +1287,7 @@ void cAction::MoveToTarget(s32 target, fx32 range, fx32 distance, bool noRetreat
         return;
     }
     this->SetAction(0, 0);
-    cCharacter *character = data_020ddb08->GetCharacter(target);
+    cCharacter *character = gCharacterManager->GetCharacter(target);
     if (!character) {
         return;
     }
@@ -1314,7 +1313,7 @@ void cAction::MoveToTarget(s32 target, fx32 range, fx32 distance, bool noRetreat
 
 u8 cAction::FindPartySlot(s32 id) {
     s32 i;
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     for (i = 0; i < 3; i++) {
         cCharacter *character = manager->GetCharacter(i);
         if (character) {
@@ -1366,7 +1365,7 @@ u16 cAction::GetTargetDirection() {
     VecFx32 start = this->GetPosition();
     VecFx32 end   = this->GetPosition();
     if (mFollowTarget == 1) {
-        cCharacter *target = data_020ddb08->GetCharacter(mTargetId);
+        cCharacter *target = gCharacterManager->GetCharacter(mTargetId);
         if (!target) {
             end = this->GetPosition();
         } else {
@@ -1406,9 +1405,9 @@ void cAction::ResetCurrentAction() {
 
 s8 cAction::FindEnemyNearLeader(bool requireThreat) {
     s8 result          = -1;
-    cCharacter *leader = data_020ddb08->GetCharacter(0);
+    cCharacter *leader = gCharacterManager->GetCharacter(0);
     for (u32 i = this->vfunc_DC(); i <= this->vfunc_E0(); i++) {
-        cAction *enemy = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        cAction *enemy = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
         if (!enemy || !enemy->mStats.GetHp()) {
             continue;
         }
@@ -1491,7 +1490,7 @@ bool cAction::CheckRules(fx32 &elapsed, s32 enemy) {
             if (!useSkills) {
                 continue;
             }
-            if (!data_020ddb30->mFlags->Test(GameData::FLAG_AI_SKILLS) && data_020ddb30->mProgress < 105) {
+            if (!gGameData->mFlags->Test(GameData::FLAG_AI_SKILLS) && gGameData->mProgress < 105) {
                 continue;
             }
             if (rule->mSkill == 69 || rule->mSkill == 168) {
@@ -1592,7 +1591,7 @@ bool cAction::ChoosePartyAction(fx32 &elapsed) {
     if (!mIgnoreOrders) {
         switch (mTactics) {
             case 0: {
-                s8 target = static_cast<cAction *>(data_020ddb08->GetCharacter(0))->mTargetId;
+                s8 target = static_cast<cAction *>(gCharacterManager->GetCharacter(0))->mTargetId;
                 if (target != -1) {
                     mChosenTarget = target;
                     fixed         = true;
@@ -1641,7 +1640,7 @@ bool cAction::ChoosePartyAction(fx32 &elapsed) {
             mChosenAction = 2;
             break;
         case 1:
-            if (data_020ddb30->mFlags->Test(GameData::FLAG_AI_SKILLS) || data_020ddb30->mProgress >= 105) {
+            if (gGameData->mFlags->Test(GameData::FLAG_AI_SKILLS) || gGameData->mProgress >= 105) {
                 if (mSkillDelay) {
                     return false;
                 }
@@ -1669,7 +1668,7 @@ bool cAction::ChoosePartyAction(fx32 &elapsed) {
                                 if (target == -1) {
                                     target = mOrderedTarget;
                                 }
-                                cCharacter *character = data_020ddb08->GetCharacter(target);
+                                cCharacter *character = gCharacterManager->GetCharacter(target);
                                 if (character && mAbilities.GetSkillLevel(92) != 255 && IsStolen(character) == false) {
                                     choice = 19;
                                 }
@@ -1822,7 +1821,7 @@ void cAction::UpdateTarget() {
     if (mTargetId == -1) {
         return;
     }
-    cCharacter *character = data_020ddb08->GetCharacter(mTargetId);
+    cCharacter *character = gCharacterManager->GetCharacter(mTargetId);
     if (character) {
         mTargetRadius   = character->GetSize()->mRadius;
         mTargetDistance = VEC_Distance(&this->GetPosition(), &character->GetPosition());
@@ -1842,9 +1841,9 @@ void cAction::UpdateTarget() {
             break;
         case 2: {
             s32 weapon    = this->GetAppearance().mWeaponType;
-            fx32 distance = data_020ddb08->GetAttackRange(weapon, mPerson, &mAbilities);
+            fx32 distance = gCharacterManager->GetAttackRange(weapon, mPerson, &mAbilities);
             weapon        = this->GetAppearance().mWeaponType;
-            fx32 retreat  = data_020ddb08->GetRetreatRange(weapon, mPerson, &mAbilities);
+            fx32 retreat  = gCharacterManager->GetRetreatRange(weapon, mPerson, &mAbilities);
             mFollowTarget = 1;
             this->MoveToTarget(mTargetId, distance, retreat, false);
             break;
@@ -1894,14 +1893,14 @@ void cAction::SetThreat(u8 slot, fx32 amount) {
 }
 
 bool cAction::UpdateThreat() {
-    if (FadeManager::GetInstance()->mFading || data_020ddb30->GetDungeonSyncPhase()) {
+    if (FadeManager::GetInstance()->mFading || gGameData->GetDungeonSyncPhase()) {
         return false;
     }
     for (s32 i = 0; i < 3; i++) {
         if (mThreat[(u8) i] <= 0) {
             continue;
         }
-        cCharacter *member = data_020ddb08->GetCharacter(i);
+        cCharacter *member = gCharacterManager->GetCharacter(i);
         if (!member || member->IsDead()) {
             continue;
         }
@@ -1917,7 +1916,7 @@ bool cAction::UpdateThreat() {
     CharacterStats *traits = &mStats;
     if ((traits->mSettings.mEnemyFlags & 1) || (traits->mSettings.mEnemyFlags & 2)) {
         for (s32 i = 0; i < 3; i++) {
-            cCharacter *member = data_020ddb08->GetCharacter(i);
+            cCharacter *member = gCharacterManager->GetCharacter(i);
             if (!member || member->IsDead()) {
                 continue;
             }
@@ -1936,7 +1935,7 @@ bool cAction::UpdateThreat() {
 
     if (traits->mSettings.mEnemyFlags & 8) {
         for (s32 i = 0; i < 3; i++) {
-            cCharacter *member = data_020ddb08->GetCharacter(i);
+            cCharacter *member = gCharacterManager->GetCharacter(i);
             if (!member || member->IsDead()) {
                 continue;
             }
@@ -1951,7 +1950,7 @@ bool cAction::UpdateThreat() {
 
     if (traits->mSettings.mEnemyFlags & 4) {
         for (s32 i = 3; i < 13; i++) {
-            cAction *enemy = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+            cAction *enemy = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
             if (!enemy || enemy->IsDead()) {
                 continue;
             }
@@ -1976,7 +1975,7 @@ s32 cAction::GetThreatTarget() {
     fx32 best = 0;
     s8 target = -1;
     for (s32 i = 0; i < 3; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
@@ -2021,7 +2020,7 @@ s32 cAction::ChooseSkill(s32 rule) {
     if (target == -1) {
         target = mOrderedTarget;
     }
-    cCharacter *character = data_020ddb08->GetCharacter(target);
+    cCharacter *character = gCharacterManager->GetCharacter(target);
     if (!character) {
         return -1;
     }
@@ -2228,7 +2227,7 @@ s8 cAction::FindBuffTarget(s32 skill) {
     }
     if (this->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER && !self) {
         for (s8 i = 0; i < 3; i++) {
-            cCharacter *character = data_020ddb08->GetCharacter(i);
+            cCharacter *character = gCharacterManager->GetCharacter(i);
             if (character && character->mStats.GetHp() > 0 && !character->mStats.mConditions.IsActive(condition)) {
                 slot = i;
                 break;
@@ -2316,11 +2315,11 @@ static inline fx32 LeaderDistance(cCharacter *leader, cCharacter *character) {
 s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
     s8 target            = -1;
     CharacterStats *best = NULL;
-    cCharacter *leader   = data_020ddb08->GetCharacter(0);
+    cCharacter *leader   = gCharacterManager->GetCharacter(0);
     fx32 bestDistance    = FX32_CONST(999);
     fx32 distance;
     for (u32 i = first; i <= last; i++) {
-        cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        cAction *character = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
         if (!character || !character->mStats.GetHp()) {
             continue;
         }
@@ -2410,13 +2409,13 @@ s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
 
 s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
     s8 target            = -1;
-    cCharacter *leader   = data_020ddb08->GetCharacter(0);
+    cCharacter *leader   = gCharacterManager->GetCharacter(0);
     CharacterStats *best = NULL;
     fx32 bestDistance    = FX32_CONST(999);
     bool preferred       = false;
     fx32 distance;
     for (u32 i = first; i <= last; i++) {
-        cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        cAction *character = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
         if (!character || !character->mStats.GetHp()) {
             continue;
         }
@@ -2452,7 +2451,7 @@ s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
                     }
                     break;
                 case 31: {
-                    cCharacter *victim = data_020ddb08->GetCharacter(character->mTargetId);
+                    cCharacter *victim = gCharacterManager->GetCharacter(character->mTargetId);
                     if (victim && (victim->mJob == 2 || victim->mJob == 9 || victim->mJob == 4 || victim->mJob == 11 ||
                                    victim->mJob == 15)) {
                         preferred = true;
@@ -2506,7 +2505,7 @@ s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
                 }
                 break;
             case 31: {
-                cCharacter *victim = data_020ddb08->GetCharacter(character->mTargetId);
+                cCharacter *victim = gCharacterManager->GetCharacter(character->mTargetId);
                 if (!victim) {
                     break;
                 }
@@ -2540,7 +2539,7 @@ s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
 
 s8 cAction::FindLowTarget(s8 rule, u8 limit, u32 first, u32 last) {
     s8 target            = -1;
-    cCharacter *leader   = data_020ddb08->GetCharacter(0);
+    cCharacter *leader   = gCharacterManager->GetCharacter(0);
     CharacterStats *best = NULL;
     s32 percent;
     fx32 bestDistance;
@@ -2548,7 +2547,7 @@ s8 cAction::FindLowTarget(s8 rule, u8 limit, u32 first, u32 last) {
     u8 count     = 0;
     bestDistance = FX32_CONST(999);
     for (u32 i = first; i <= last; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character || !character->mStats.GetHp() || LeaderDistance(leader, character) >= FX32_CONST(350) / 256) {
             continue;
         }
@@ -2617,7 +2616,7 @@ static inline bool HasStatus(cCondition *conditions) {
 
 s8 cAction::FindConditionTarget(s32 condition, u32 first, u32 last) {
     for (u32 i = first; i <= last; i++) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
@@ -2654,9 +2653,9 @@ s8 cAction::FindConditionTarget(s32 condition, u32 first, u32 last) {
 }
 
 s8 cAction::FindAttacker(s8 rule, u8 limit, u32 first, u32 last) {
-    cCharacter *leader = data_020ddb08->GetCharacter(0);
+    cCharacter *leader = gCharacterManager->GetCharacter(0);
     for (u32 i = first; i <= last; i++) {
-        cAction *enemy = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        cAction *enemy = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
         if (!enemy || !enemy->mStats.GetHp()) {
             continue;
         }
@@ -2667,7 +2666,7 @@ s8 cAction::FindAttacker(s8 rule, u8 limit, u32 first, u32 last) {
         if (height < FX32_CONST(-0.45) || height > FX32_CONST(0.45)) {
             continue;
         }
-        cCharacter *victim = data_020ddb08->GetCharacter(enemy->mTargetId);
+        cCharacter *victim = gCharacterManager->GetCharacter(enemy->mTargetId);
         if (!victim) {
             continue;
         }
@@ -2717,7 +2716,7 @@ bool cAction::AvoidWall(const VecFx32 &goal) {
     distance += radius;
     fx32 height;
     if (mFollowTarget == 1) {
-        height = data_020ddb08->GetCharacter(mTargetId)->GetPosition().y - this->GetPosition().y;
+        height = gCharacterManager->GetCharacter(mTargetId)->GetPosition().y - this->GetPosition().y;
     } else {
         height = mDestination.y - this->GetPosition().y;
     }
@@ -2841,7 +2840,7 @@ void cAction::UseCharacterCollision() {
 }
 
 void cAction::InitPart() {
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     for (s32 i = 0; i < 32; i++) {
         cCharacter *parent = manager->GetCharacter(i);
         if (parent && parent->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && parent->GetAppearance().mJob == 80) {
@@ -2894,12 +2893,12 @@ void cAction::UpdatePart(fx32 elapsed) {
     bob.x           = FX_MulInline(FX_CosIdx((u16) angle), FX32_CONST(0.02));
     bob.y           = FX_MulInline(FX_SinIdx((u16) angle), FX32_CONST(0.01));
     bob.z           = 0;
-    cAction *parent = static_cast<cAction *>(data_020ddb08->GetCharacter(mPart.mParentSlot));
+    cAction *parent = static_cast<cAction *>(gCharacterManager->GetCharacter(mPart.mParentSlot));
     cAction *other;
     if (this->GetAppearance().mJob == 84) {
-        other = static_cast<cAction *>(data_020ddb08->FindEnemy(85));
+        other = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
     } else {
-        other = static_cast<cAction *>(data_020ddb08->FindEnemy(84));
+        other = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
     }
     const PartState &partner = other->GetPartState();
     if (!parent || mMotion == MOTION_DEAD) {
@@ -2988,7 +2987,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                     position.Set(this->GetPosition() + mPart.mOffset);
                     position.y += FX32_CONST(0.2);
                     mPart.mEffect = EffectManager::GetInstance()->CreateEffect(&params, position, false);
-                    data_020ddbd8->PlaySound(416);
+                    gSoundManager->PlaySound(416);
                     mPart.mStep = 1;
                     break;
                 }
@@ -3022,7 +3021,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                             position.z += FX32_CONST(0.2);
                         }
                         mPart.mEffect = EffectManager::GetInstance()->CreateEffect(&params, position, false);
-                        data_020ddbd8->PlaySound(417);
+                        gSoundManager->PlaySound(417);
                         mPart.mStep = 2;
                     }
                     break;
@@ -3098,7 +3097,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                         cVecFx32 position;
                         params.Init();
                         params.mId = 230;
-                        position   = data_020ddb08->GetCharacter(0)->GetPosition();
+                        position   = gCharacterManager->GetCharacter(0)->GetPosition();
                         EffectManager::GetInstance()->CreateEffect(&params, position, false);
                         mPart.mStep = 3;
                     }
@@ -3111,7 +3110,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                         if (right) {
                             StartPartSkill(this, parent, 186, parent->GetDestination());
                         }
-                        data_020ddbd8->PlaySound(420);
+                        gSoundManager->PlaySound(420);
                         mPart.mStep = 4;
                     }
                     break;
@@ -3124,7 +3123,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                         cVecFx32 position;
                         params.Init();
                         params.mId = 230;
-                        position   = data_020ddb08->GetCharacter(0)->GetPosition();
+                        position   = gCharacterManager->GetCharacter(0)->GetPosition();
                         EffectManager::GetInstance()->CreateEffect(&params, position, false);
                         mPart.mStep = 5;
                     }

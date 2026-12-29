@@ -150,4 +150,4 @@ public:
     void CreateNetworkParty(s32 connected);
 };
 
-extern cCharacterManager *data_020ddb08;
+extern cCharacterManager *gCharacterManager;

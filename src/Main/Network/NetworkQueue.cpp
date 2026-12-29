@@ -381,7 +381,7 @@ void Network::SetLocalId(u16 id) {
 }
 
 u16 *Network::GetPeerBuffer(u16 id) {
-    if (mLocalId == id && data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
+    if (mLocalId == id && gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI) {
         return mLocalData;
     }
     return (u16 *) ((u8 *) mData + 168 * id);

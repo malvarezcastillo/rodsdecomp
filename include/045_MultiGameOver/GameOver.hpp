@@ -12,11 +12,11 @@
 
 namespace MultiMenu {
     static void OpenSaveMenu(s32 returnId) {
-        u8 slot        = data_020ddb30->mSaveSlot;
+        u8 slot        = gGameData->mSaveSlot;
         SaveData *save = new(0, NULL, 0) SaveData;
         memset(save, 0, sizeof(SaveData));
-        data_020ddb30->mSaveData = save;
-        s32 request              = slot == 0 ? 3 : 5;
+        gGameData->mSaveData = save;
+        s32 request          = slot == 0 ? 3 : 5;
         SaveManager::GetInstance()->Start(request);
         while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
             SaveManager::GetInstance()->Update();

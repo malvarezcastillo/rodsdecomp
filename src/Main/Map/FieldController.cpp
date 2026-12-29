@@ -31,9 +31,9 @@
 
 #pragma thumb on
 
-extern u16 data_020c509e[];
+extern u16 gMapNameMessages[];
 
-FieldController *data_020ddbbc;
+FieldController *gFieldController;
 
 static inline Network *GetNetwork() {
     return Network::GetInstance();
@@ -55,10 +55,10 @@ FieldController::FieldController() {
 }
 
 FieldController *FieldController::GetInstance() {
-    if (!data_020ddbbc) {
-        data_020ddbbc = new(0, NULL, 0) FieldController;
+    if (!gFieldController) {
+        gFieldController = new(0, NULL, 0) FieldController;
     }
-    return data_020ddbbc;
+    return gFieldController;
 }
 
 void FieldController::InitTransfers() {
@@ -68,7 +68,7 @@ void FieldController::InitTransfers() {
 
 cCharacter *FieldController::GetUnit() {
     if (mUnitSlot != 255) {
-        return data_020ddb08->GetCharacter(mUnitSlot);
+        return gCharacterManager->GetCharacter(mUnitSlot);
     }
     return NULL;
 }
@@ -114,7 +114,7 @@ cCharacter *FieldController::PickEnemyFirst(u16 x, u16 y, cCharacter *ignore, bo
 
 cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden) {
     cVecFx32 pos;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return NULL;
     }
@@ -192,7 +192,7 @@ void FieldController::ScreenToWorld(s32 x, s32 y, cVecFx32 *position, u16 scale)
 }
 
 void FieldController::Update(fx32 elapsed) {
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
     if (character) {
         s32 action = this->func_02077204(character, character->mMotionSet);
@@ -260,7 +260,7 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
         GetGameData()->mGimmickData[1] = count;
         unit->PlayMotion(14, FX32_ONE);
         unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
-        data_020ddbd8->PlaySound(57, -1);
+        gSoundManager->PlaySound(57, -1);
         if (GetGameData()->mGimmickData[0] == count) {
             GetGameData()->mFlags->Set(GameData::FLAG_SWITCHES);
             MapMenu()->ShowMessage(22, NULL, 0);
@@ -271,7 +271,7 @@ static inline void FinishGimmick(cCharacter *unit, u32 count) {
 // Fake match: a plain GetGameData() gives the pointer another place on the stack in ReceivePackets. The constant local
 // variable has no other purpose.
 static inline GameData *GetGame() {
-    GameData *const game = data_020ddb30;
+    GameData *const game = gGameData;
     return game;
 }
 
@@ -288,7 +288,7 @@ static inline void ClearConditions(cCharacter *unit) {
 
 void FieldController::ReceivePackets() {
     const u32 firstPeerUnit       = 16;
-    cCharacterManager *manager    = data_020ddb08;
+    cCharacterManager *manager    = gCharacterManager;
     cCharacterManager::Node *node = manager->BuildList();
     cVecFx32 position;
     Network *network   = Network::GetInstance();
@@ -431,7 +431,7 @@ void FieldController::ReceivePackets() {
                                             unit->PlayMotion(14, FX32_ONE);
                                             unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
                                             MapMenu()->ShowMessage(22, NULL, 0);
-                                            data_020ddbd8->PlaySound(58, -1);
+                                            gSoundManager->PlaySound(58, -1);
                                         }
                                     }
                                     break;
@@ -444,7 +444,7 @@ void FieldController::ReceivePackets() {
                                                 GetGameData()->mFlags->Set(GameData::FLAG_SWITCHES + j);
                                                 unit->PlayMotion(14, FX32_ONE);
                                                 unit->SetFlag(cCharacter::FLAG_FIX_MOTION);
-                                                data_020ddbd8->PlaySound(57, -1);
+                                                gSoundManager->PlaySound(57, -1);
                                             }
                                             if (GetGameData()->mFlags->Test(GameData::FLAG_SWITCHES + j)) {
                                                 ++flags;
@@ -493,7 +493,7 @@ void FieldController::ReceivePackets() {
                 game->mConnectedPlayers = connected;
                 cFieldMenuMap *map      = MapMenu();
                 map->ShowMessage(23, game->GetUnit(peer + firstPeerUnit)->mName, 0);
-                cCharacterManager *characters = data_020ddb08;
+                cCharacterManager *characters = gCharacterManager;
                 if (characters->GetCharacter(peer)) {
                     if (characters->GetCharacter(peer)) {
                         Inventory *inventory = Inventory::GetInstance();
@@ -715,7 +715,7 @@ void FieldController::ReceiveSpawns() {
 
 void FieldController::UpdateDungeonSync() {
     GameData *game             = GetGameData();
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     Network *network           = Network::GetInstance();
     if (game->mChangingTask) {
         return;
@@ -751,7 +751,7 @@ void FieldController::UpdateDungeonSync() {
                 game->mDungeonNo = number;
                 s32 map          = game->mAreas[game->mDungeonNo];
                 for (u32 j = 0; j < 3; ++j) {
-                    cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(j));
+                    cAction *unit = static_cast<cAction *>(gCharacterManager->GetCharacter(j));
                     if (unit) {
                         unit->CancelAction();
                     }
@@ -891,7 +891,7 @@ void FieldController::ReceiveItemUse(cCharacter *character) {
             inventory->RemoveItem(ITEM_CONSUMPTION, item, 1, 1);
         }
         if (item != 21) {
-            data_020ddbd8->PlaySound(5, -1);
+            gSoundManager->PlaySound(5, -1);
         }
     }
 }
@@ -1105,7 +1105,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
                     case CharacterAppearance::KIND_ENEMY: {
                         cAction *ally;
                         if (mCharacter != -1 &&
-                            (ally = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter))) != NULL) {
+                            (ally = static_cast<cAction *>(gCharacterManager->GetCharacter(mCharacter))) != NULL) {
                             ally->mOrderedTarget = target->GetId();
                             FieldCursor::GetInstance()->Reset();
                         } else {
@@ -1284,7 +1284,7 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
         return;
     }
     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
-        cCharacter *target = data_020ddbbc->PickCharacter(touch->x, touch->y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch->x, touch->y, NULL, true);
         if (target) {
             mItemTarget        = target->GetId();
             mPickingItemTarget = true;
@@ -1311,7 +1311,7 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
         MainEffect()->ResetButtons();
         this->SetMode(MODE_FIELD);
         mPickingItemTarget = false;
-        cCharacter *target = data_020ddbbc->PickCharacter(touch->x, touch->y, NULL, true);
+        cCharacter *target = gFieldController->PickCharacter(touch->x, touch->y, NULL, true);
         if (!target) {
             mItemTarget = 255;
             return;
@@ -1341,7 +1341,7 @@ bool FieldController::UseItem(u8 source, u8 target) {
     u16 localId;
     Network *network;
     network                        = Network::GetInstance();
-    cCharacterManager *manager     = data_020ddb08;
+    cCharacterManager *manager     = gCharacterManager;
     cCharacter *user               = manager->GetCharacter(source);
     cCharacter *unit               = manager->GetCharacter(target);
     item                           = ShortcutManager::GetInstance()->GetId();
@@ -1395,7 +1395,7 @@ void FieldController::CheckAreas() {
     } else if (GetGameData()->mMapType != GameData::MAP_TOWER_CHAT) {
         s32 highest = 0;
         for (s32 i = 1; i < 3; ++i) {
-            if (data_020ddb08->GetCharacter(i)) {
+            if (gCharacterManager->GetCharacter(i)) {
                 highest = i;
             }
         }
@@ -1410,7 +1410,7 @@ void FieldController::CheckAreas() {
     }
 
     for (s32 i = first; i < last; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
@@ -1438,7 +1438,7 @@ void FieldController::CheckAreas() {
                 if (MainEffect()->mTacticsWindow) {
                     MainEffect()->CloseTacticsWindow();
                 }
-                cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+                cAction *unit = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
                 if (unit) {
                     unit->ClearFlag(cCharacter::FLAG_BATTLE_STANCE);
                     unit->mActionState = 4;
@@ -1500,7 +1500,7 @@ void FieldController::CheckAreas() {
 
 void FieldController::DeselectCharacter() {
     if (mCharacter != -1) {
-        cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter));
+        cAction *character = static_cast<cAction *>(gCharacterManager->GetCharacter(mCharacter));
         if (character) {
             character->mOrderedTarget = 255;
             character->SetThink(cAction::THINK_FOLLOW);
@@ -1518,16 +1518,16 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
     fx32 x, y, z;
     u16 previousId, localId;
     GameData *game             = GetGameData();
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     MenuManager *menu          = MenuManager::GetInstance();
     game->mChangingTask        = true;
     cCharacter *character      = manager->GetCharacter(Multiplayer::GetLocalPlayerId());
-    data_020ddb08->ClearSpawns();
+    gCharacterManager->ClearSpawns();
     if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
         game->mFlags->Clear(GameData::FLAG_NO_INITIAL_SPAWNS);
         game->mFlags->Clear(GameData::FLAG_NO_SPAWNS);
     }
-    if ((s16) data_020c509e[(u8) type] != (s16) data_020c509e[(u8) game->mMapType] &&
+    if ((s16) gMapNameMessages[(u8) type] != (s16) gMapNameMessages[(u8) game->mMapType] &&
         CAdvManager::GetInstance()->mScript->IsRunning() == false) {
         game->mFlags->Clear(GameData::FLAG_FIELD_INTRO_SHOWN);
     }
@@ -1652,7 +1652,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
     }
     FieldCursor::GetInstance()->ClearTouch();
     for (s32 i = 0; i < 3; ++i) {
-        cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        cAction *unit = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
         if (unit) {
             if (Multiplayer::IsActive()) {
                 unit->mActionState = 4;
@@ -1668,7 +1668,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
 
 void FieldController::RestoreParty() {
     GameData *game             = GetGameData();
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     game->mFlags->Clear(GameData::FLAG_NO_AI);
     game->mFlags->Clear(GameData::FLAG_NO_AREAS);
     game->mFlags->Clear(GameData::FLAG_AI_SKILLS);
@@ -1690,7 +1690,7 @@ void FieldController::BeginDungeonSync(bool fade) {
     mWaitTime    = 501;
     mWaitStart   = 0;
     for (u32 i = 0; i < 3; ++i) {
-        cAction *unit = static_cast<cAction *>(data_020ddb08->GetCharacter(i));
+        cAction *unit = static_cast<cAction *>(gCharacterManager->GetCharacter(i));
         if (unit) {
             unit->CancelAction();
         }

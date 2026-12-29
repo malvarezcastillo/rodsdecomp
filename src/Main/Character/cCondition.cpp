@@ -157,14 +157,14 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
     }
     entry->mState = 0;
     if (id <= 10 && CountAilments() > 4) {
-        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(mOwner));
         if (character) {
             character->ClearEffect();
         }
         Remove(GetReplacedAilment());
     }
     if (id == 3 && LocalId() == mOwner) {
-        data_020ddb30->ChangeCameraDistance(100, 0);
+        gGameData->ChangeCameraDistance(100, 0);
     }
     return true;
 }
@@ -196,7 +196,7 @@ bool cCondition::Remove(s32 id) {
             EffectManager::GetInstance()->RemoveEffect(effect);
             SetEffect(mCurrent, 0xff);
         }
-        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+        cCell3DCharacter *character = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(mOwner));
         if (character && (id == 2 || id == 5)) {
             character->ClearEffect();
         }
@@ -302,18 +302,18 @@ void cCondition::Update(fx32 elapsed) {
     } else if (HasAny()) {
         if (mActive[KYRIE_ELEISON]) {
             mColor = GetColor(KYRIE_ELEISON);
-            data_020ddb08->GetCharacter(mOwner)->mFlags |= 0x400;
+            gCharacterManager->GetCharacter(mOwner)->mFlags |= 0x400;
         } else if (mActive[ENERGY_COAT]) {
             mColor = GetColor(ENERGY_COAT);
-            data_020ddb08->GetCharacter(mOwner)->mFlags |= 0x400;
+            gCharacterManager->GetCharacter(mOwner)->mFlags |= 0x400;
         } else {
             mColor = GetColor(0);
-            data_020ddb08->GetCharacter(mOwner)->mFlags &= ~0x400;
+            gCharacterManager->GetCharacter(mOwner)->mFlags &= ~0x400;
         }
         UpdateEntries(elapsed);
     } else {
         mColor = GetColor(0);
-        data_020ddb08->GetCharacter(mOwner)->mFlags &= ~0x400;
+        gCharacterManager->GetCharacter(mOwner)->mFlags &= ~0x400;
     }
 }
 
@@ -382,7 +382,7 @@ void cCondition::RefreshStats() {
     StatModifiers bonuses;
     StatModifiers rates;
     StatModifiers initial;
-    cCharacter *character = data_020ddb08->GetCharacter(mOwner);
+    cCharacter *character = gCharacterManager->GetCharacter(mOwner);
     u32 id                = character->GetAppearance().mUnitId;
     character->mStats.GetBase(&stats);
     character->mStats.GetBonuses(&bonuses);
@@ -501,7 +501,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
     if (mOwner >= 29) {
         local = false;
     }
-    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(mOwner));
     for (Entry *entry = mAilments; entry; entry = entry->mNext) {
         if (local) {
             entry->mDuration -= elapsed;
@@ -618,7 +618,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                         entry->mTimer += elapsed;
                         if (entry->mTimer >= FX32_CONST(cChrParam::GetInstance()->mHpDrainInterval)) {
                             entry->mTimer      = 0;
-                            cCharacter *target = data_020ddb08->GetCharacter(mOwner);
+                            cCharacter *target = gCharacterManager->GetCharacter(mOwner);
                             limit              = cChrParam::GetInstance()->mHpDrainLimit;
                             s32 hp             = target->mStats.GetHp();
                             if (100 * hp / target->mStats.GetMaxHp() > limit) {
@@ -687,7 +687,7 @@ void cCondition::UpdateModifiers(fx32 elapsed) {
     if (mOwner >= 29) {
         return;
     }
-    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(mOwner));
+    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(mOwner));
     for (Entry *entry = mModifiers; entry; entry = entry->mNext) {
         entry->mDuration -= elapsed;
         switch (entry->mState) {

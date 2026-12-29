@@ -34,7 +34,7 @@ static const GXOamAttr sBars[] = {BAR(36, 57, 0), BAR(156, 57, 40), BAR(36, 73, 
 #undef BAR
 
 cFieldMenu::cFieldMenu() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mBuffer(0),
     mFade(1, 0) {
     mSelf       = this;
@@ -95,7 +95,7 @@ void cFieldMenu::LoadGraphics() {
     MI_CpuClear8(G2S_GetBG3CharPtr(), 0x6000);
     MI_CpuClear8(G2S_GetBG0ScrPtr(), 0x2800);
     menu->GetSubBg()->AllocateTiles(&mTextChars, 1, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1501_gauge.NCGR");
@@ -135,13 +135,13 @@ void cFieldMenu::LoadGraphics() {
     menu->GetSubObj()->AllocateCharBytes(&mLabelChars, sizeof(mLabels), 0);
     {
         MenuPalette file;
-        file.Load(data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        file.Load(gGameData->GetLocalizedPath("font.NCLR", 0));
         LoadObjPalette(menu->GetSubObjPalette(), &mLabelPalette, &file);
     }
     menu->GetSubObj()->AllocateTiles(&mFaceChars, 16, 0);
     menu->GetSubObjPalette()->AllocatePalettes(&mFacePalette, 1);
     this->LoadFaces();
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/bg"));
     cBuffer buffer(0);
     u16 palette;
     {
@@ -181,13 +181,13 @@ void cFieldMenu::LoadGraphics() {
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mBarChars, sizeof(mBars), 0);
     MI_CpuClearFast(mBars, sizeof(mBars));
     if (!mBuffer.mData) {
-        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("sample_test.msg", 0));
+        mBuffer.LoadFile(gGameData->GetLocalizedPath("sample_test.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         this->ResetText();
         mMessage.mLineSpacing = 4;
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mBlankTile.IsAllocated()) {
         menu->GetSubBg()->AllocateTiles(&mBlankTile, 1, 1);
     }
@@ -234,7 +234,7 @@ void cFieldMenu::Init() {
                 } else {
                     for (u32 i = 0; i < 3; i++) {
                         MenuManager *menu = MenuManager::GetInstance();
-                        s8 party          = data_020ddb30->mPartyIds[(u8) i];
+                        s8 party          = gGameData->mPartyIds[(u8) i];
                         if (party == menu->GetCharacterSlot()) {
                             mShowStatus = true;
                             break;
@@ -445,7 +445,7 @@ void cFieldMenu::DrawIcons() {
     u8 index          = menu->GetCharacterSlot() % 3;
     if (menu->mShowLinkLevel) {
         u8 sequence = 17;
-        if (data_020ddb30->mMultiplayerMode == Multiplayer::MODE_WIFI) {
+        if (gGameData->mMultiplayerMode == Multiplayer::MODE_WIFI) {
             sequence = 21;
         }
         int level = 0;
@@ -480,7 +480,7 @@ void cFieldMenu::DrawIcons() {
                 show = false;
                 if (source == 1) {
                     for (u32 i = 0; i < 3; i++) {
-                        s8 party = data_020ddb30->mPartyIds[(u8) i];
+                        s8 party = gGameData->mPartyIds[(u8) i];
                         if (party == menu->GetCharacterSlot()) {
                             slot = i;
                             show = true;
@@ -490,7 +490,7 @@ void cFieldMenu::DrawIcons() {
                 }
             }
             if (show) {
-                cCondition *conditions = &data_020ddb08->GetCharacter(slot)->mStats.mConditions;
+                cCondition *conditions = &gCharacterManager->GetCharacter(slot)->mStats.mConditions;
                 for (s32 i = 0; i < 10; i++) {
                     if (conditions->mActive[i + 1]) {
                         s32 y = 8 + 16 * (count / 2);
@@ -617,7 +617,7 @@ void cFieldMenu::DrawStats() {
                     break;
                 case 1:
                     for (u32 i = 0; i < 3; i++) {
-                        party = data_020ddb30->mPartyIds[(u8) i];
+                        party = gGameData->mPartyIds[(u8) i];
                         if (party == menu->GetCharacterSlot()) {
                             live = true;
                             slot = i;
@@ -629,7 +629,7 @@ void cFieldMenu::DrawStats() {
                     break;
             }
             if (live) {
-                cCharacter *character = data_020ddb08->GetCharacter(slot);
+                cCharacter *character = gCharacterManager->GetCharacter(slot);
                 if (!character) {
                     return;
                 }
@@ -673,8 +673,8 @@ void cFieldMenu::DrawStats() {
                 }
                 rank = (s16) settings.mRebirthCount;
             } else {
-                base       = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mStats;
-                appearance = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mAppearance;
+                base       = gGameData->GetUnit(menu->GetCharacterSlot())->mStats;
+                appearance = gGameData->GetUnit(menu->GetCharacterSlot())->mAppearance;
                 job        = appearance.mJob % 17;
                 memset(&oldBonuses, 0, sizeof(oldBonuses));
                 MI_CpuFill16(&rates, 100, sizeof(rates));
@@ -687,7 +687,7 @@ void cFieldMenu::DrawStats() {
                 Inventory::GetInstance()->GetEquippedItem(menu->GetCharacterSlot(), SLOT_LEFT_HAND, &left, NULL);
                 Inventory::GetInstance()->GetEquippedItem(menu->GetCharacterSlot(), SLOT_RIGHT_HAND, &right, NULL);
                 params->CalcStats(&base, &oldBonuses, &rates, job, left, right, appearance.mKind == 4, false);
-                rank = (s16) data_020ddb30->GetUnit(menu->GetCharacterSlot())->mSettings.mRebirthCount;
+                rank = (s16) gGameData->GetUnit(menu->GetCharacterSlot())->mSettings.mRebirthCount;
                 memcpy(stats, &base, sizeof(base));
                 memcpy(bonuses, &oldBonuses, sizeof(oldBonuses));
                 memcpy(&extra, &oldExtra, sizeof(extra));
@@ -894,7 +894,7 @@ void cFieldMenu::DrawText() {
         return;
     }
     s32 spacing = 12;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 6;
     }
     CharacterAppearance appearance;
@@ -949,7 +949,7 @@ void cFieldMenu::DrawText() {
         }
         default:
             if (!MenuManager::GetInstance()->mCharacterSource) {
-                cCharacter *character = data_020ddb08->GetCharacter(menu->GetCharacterSlot());
+                cCharacter *character = gCharacterManager->GetCharacter(menu->GetCharacterSlot());
                 if (!character) {
                     return;
                 }
@@ -959,8 +959,8 @@ void cFieldMenu::DrawText() {
                 menu->SetJobMessage(appearance.mJob % 17);
                 this->DrawShortMessage(mLabels + 0x400, 4, 0, &menu->mJobMessage, 0, 0, 0, spacing);
             } else {
-                appearance = data_020ddb30->GetUnit(menu->GetCharacterSlot())->mAppearance;
-                mMessage.Format(data_020ddb30->GetUnit(menu->GetCharacterSlot())->mName);
+                appearance = gGameData->GetUnit(menu->GetCharacterSlot())->mAppearance;
+                mMessage.Format(gGameData->GetUnit(menu->GetCharacterSlot())->mName);
                 this->DrawShortMessage(mLabels, 4, 0, &mMessage, 0, 0, 0, spacing);
                 menu->SetJobMessage(appearance.mJob % 17);
                 this->DrawShortMessage(mLabels + 0x400, 4, 0, &menu->mJobMessage, 0, 0, 0, spacing);
@@ -1042,7 +1042,7 @@ bool cFieldMenu::CancelButton(MenuTouch *touch, u8 index) {
 }
 
 void cFieldMenu::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (s32 i = 0; i < 3; i++) {
         CharacterAppearance appearance;
@@ -1099,14 +1099,14 @@ void cFieldMenu::LoadFaces() {
             }
             default:
                 if (!MenuManager::GetInstance()->mCharacterSource) {
-                    if (!data_020ddb08->GetCharacter(i)) {
+                    if (!gCharacterManager->GetCharacter(i)) {
                         mFaces[i].mLoaded = false;
                         continue;
                     }
-                    appearance = data_020ddb08->GetCharacter(i)->GetAppearance();
+                    appearance = gCharacterManager->GetCharacter(i)->GetAppearance();
                 } else {
                     u8 slot    = MenuManager::GetInstance()->GetCharacterSlot();
-                    appearance = data_020ddb30->GetUnit(slot)->mAppearance;
+                    appearance = gGameData->GetUnit(slot)->mAppearance;
                 }
                 break;
         }
@@ -1117,7 +1117,7 @@ void cFieldMenu::LoadFaces() {
         u16 id         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         mFaces[i].mPalette.Load(path);
         sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);

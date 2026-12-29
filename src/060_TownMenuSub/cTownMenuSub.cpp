@@ -44,7 +44,7 @@ namespace TownMenu {
     };
 
     cTownMenuSub::cTownMenuSub() :
-        mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(64 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0),
         mExtPalette(true) {
         mMenuId     = 8;
@@ -101,23 +101,23 @@ namespace TownMenu {
     }
 
     // The original assumes that the current map belongs to one of these five towns.
-#define TOWN_BG_PATH(path, ext)                                                   \
-    switch (MenuManager::GetInstance()->GetTownIndex(data_020ddb30->mMapType)) {  \
-        case 0:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1924_" ext ".bin"); \
-            break;                                                                \
-        case 1:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1922_" ext ".bin"); \
-            break;                                                                \
-        case 2:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1920_" ext ".bin"); \
-            break;                                                                \
-        case 3:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1926_" ext ".bin"); \
-            break;                                                                \
-        case 4:                                                                   \
-            path = data_020ddb30->Get2DPath("/town_menu/bg/sis1928_" ext ".bin"); \
-            break;                                                                \
+#define TOWN_BG_PATH(path, ext)                                               \
+    switch (MenuManager::GetInstance()->GetTownIndex(gGameData->mMapType)) {  \
+        case 0:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1924_" ext ".bin"); \
+            break;                                                            \
+        case 1:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1922_" ext ".bin"); \
+            break;                                                            \
+        case 2:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1920_" ext ".bin"); \
+            break;                                                            \
+        case 3:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1926_" ext ".bin"); \
+            break;                                                            \
+        case 4:                                                               \
+            path = gGameData->Get2DPath("/town_menu/bg/sis1928_" ext ".bin"); \
+            break;                                                            \
     }
 
     void cTownMenuSub::LoadGraphics() {
@@ -127,34 +127,34 @@ namespace TownMenu {
         MI_CpuCopyFast(MenuManager::GetInstance()->GetSubOam()->mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
         {
             MenuCharacters chars;
-            chars.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCGR"));
+            chars.Load(gGameData->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &chars);
         }
         {
             MenuPalette palette;
-            palette.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCLR"));
+            palette.Load(gGameData->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &palette);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis152e_fld_obj.NANR"));
+        mCells.Load(gGameData->Get2DPath("/up_menu/cell/sis152e_fld_obj.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/up_menu/cell/sis152e_fld_obj.NANR"));
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
             cNcl palette(buffer.mData);
             u32 size = palette.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
             cNcg chars(buffer.mData);
             u32 size = chars.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1960_text_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1960_text_bg1_nsc.bin"));
             cNsc map(buffer.mData);
             CopyBgScreen(map, mBg3, mBgChars, mBgPalette, 3);
         }
@@ -190,7 +190,7 @@ namespace TownMenu {
             map.CopyRect(mBg2.GetAddress(), 0, 0, mBg2.mWidth, 0, 0, map.mData->mWidth, map.mData->mHeight, tile, palette);
         }
 
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
@@ -198,7 +198,7 @@ namespace TownMenu {
         }
 
         if (mMessageBuffer.mData == NULL) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;

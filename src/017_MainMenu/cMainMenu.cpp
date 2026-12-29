@@ -168,7 +168,7 @@ public:
 };
 
 cMainMenu::cMainMenu() :
-    mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(40 * gGameData->GetTextCapacityMultiplier()),
     mBuffer(0),
     mFade(0, 1) {
     mSelf                                       = this;
@@ -233,7 +233,7 @@ void cMainMenu::AllocateScreens() {
 void cMainMenu::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis1506_menu_ic.NCGR");
@@ -252,7 +252,7 @@ void cMainMenu::LoadGraphics() {
     mAnimations.Load("sis1506_menu_ic.NANR");
     mIcon.Init(mCells.mData, mAnimations.mData, NULL);
     mIcon.SetSequence(8, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -279,9 +279,9 @@ void cMainMenu::LoadGraphics() {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mBuffer.mData) {
-        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+        mBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         mUnk_64 = 0;
@@ -311,21 +311,21 @@ void cMainMenu::Init() {
         MenuManager::GetInstance()->SetCharacterSlot(id);
     }
     for (s32 i = 0; i < 3; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             continue;
         }
         CharacterAppearance appearance = character->GetAppearance();
-        cCharacter *preview            = data_020ddb08->CreateCharacter(i + 29, appearance, 0, true);
+        cCharacter *preview            = gCharacterManager->CreateCharacter(i + 29, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
             cVecFx32 offset;
-            data_020ddbbc->ScreenToWorld((u16) (36 + i * 46), 156, &position, 136);
+            gFieldController->ScreenToWorld((u16) (36 + i * 46), 156, &position, 136);
             preview->SetPosition(position);
             preview->SetAlpha(0);
             s32 job = appearance.mJob;
-            data_020ddbbc->ScreenToWorld((u16) (i * 44 + offsets.offsets[job][0] + 36),
-                                         (u16) (i + 156 + offsets.offsets[job][1]), &offset, 136);
+            gFieldController->ScreenToWorld((u16) (i * 44 + offsets.offsets[job][0] + 36),
+                                            (u16) (i + 156 + offsets.offsets[job][1]), &offset, 136);
             offset.Subtract(position);
             if (i == 1) {
                 offset.x += 16;
@@ -340,7 +340,7 @@ void cMainMenu::Init() {
             if (i == MenuManager::GetInstance()->GetCharacterSlot() && !this->IsDead(character)) {
                 preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
             }
-            data_020ddb08->CopyConditions(i, i + 29);
+            gCharacterManager->CopyConditions(i, i + 29);
         }
         this->UpdateLevelEffect(i);
         if (this->IsDead(character) == true) {
@@ -363,7 +363,7 @@ void cMainMenu::Init() {
     }
     mState  = 6;
     u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-    data_020ddb08->GetCharacter(slot)->mStats.mConditions.RefreshStats();
+    gCharacterManager->GetCharacter(slot)->mStats.mConditions.RefreshStats();
     MenuManager::GetInstance()->CalculateStats(1);
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
     mFade.Start(8, 16, 15, 10);
@@ -410,7 +410,7 @@ s32 cMainMenu::Update(fx32 step) {
             if (alpha != 0 && alpha > 6) {
                 alpha *= 2;
                 for (s32 i = 0; i < 3; ++i) {
-                    cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+                    cCharacter *character = gCharacterManager->GetCharacter(i + 29);
                     if (character) {
                         character->SetAlpha(alpha >= 31 ? 31 : alpha);
                         u8 effectId = character->mEffectId;
@@ -558,7 +558,7 @@ void cMainMenu::DrawText() {
             }
             {
                 s16 y;
-                if (data_020ddb30->mProgress < 500) {
+                if (gGameData->mProgress < 500) {
                     y = 0;
                 } else {
                     y = MenuManager::GetInstance()->GetButtonState(7);
@@ -584,7 +584,7 @@ void cMainMenu::DrawText() {
             }
             {
                 s16 y;
-                if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
+                if (gGameData->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
                     y = 0;
                 } else {
                     y = MenuManager::GetInstance()->GetButtonState(10);
@@ -638,7 +638,7 @@ void cMainMenu::DrawButtons() {
             panel.priority = 2;
             sequence       = GetButtonSequence(6, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
             this->DrawPanelButton(6, panel.offset, 60, sequence);
-            if (data_020ddb30->mProgress >= 500) {
+            if (gGameData->mProgress >= 500) {
                 optionSequence = GetButtonSequence(7, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
                 yOffset        = MenuManager::GetInstance()->GetButtonState(7);
             } else {
@@ -656,7 +656,7 @@ void cMainMenu::DrawButtons() {
             panel.priority = 2;
             sequence       = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
             this->DrawPanelButton(9, panel.offset, 60, sequence);
-            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
+            if (gGameData->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
                 optionSequence = MAIN_MENU_BUTTON_DISABLED;
                 yOffset        = 0;
             } else {
@@ -692,7 +692,7 @@ void cMainMenu::DrawNotices(u8 page) {
     switch (page) {
         case 0: {
             s32 local             = Multiplayer::GetLocalPlayerId();
-            cCharacter *character = data_020ddb08->GetCharacter(local);
+            cCharacter *character = gCharacterManager->GetCharacter(local);
             if (character->mStats.mBaseLevelsGained) {
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
@@ -748,23 +748,23 @@ void cMainMenu::DrawNotices(u8 page) {
 }
 
 void cMainMenu::UpdateLevelEffect(u8 slot) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return;
     }
     if (slot != Multiplayer::GetLocalPlayerId()) {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->EndEmotion();
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(slot + 29))->EndEmotion();
         return;
     }
     if (character->mStats.mBaseLevelsGained || character->mStats.mJobLevelsGained) {
-        cCell3DCharacter *preview = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29));
+        cCell3DCharacter *preview = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(slot + 29));
         preview->ClearEffect();
         u8 id = preview->StartEmotion(0, 0, 0, 0, 0, 0);
         if (id != 0xFF) {
             EffectManager::GetInstance()->GetEffect(id)->mAlpha = 0;
         }
     } else {
-        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->EndEmotion();
+        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(slot + 29))->EndEmotion();
     }
 }
 
@@ -805,7 +805,7 @@ void cMainMenu::FreeGraphics() {
     menu->GetMainBg()->FreeScreen(&mBg2);
     menu->GetMainBg()->FreeScreen(&mBg3);
     mPalette.Free();
-    data_020ddb08->UploadTextures(1);
+    gCharacterManager->UploadTextures(1);
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 
@@ -813,13 +813,13 @@ void cMainMenu::Release() {
     if (mSelf) {
         this->FreeGraphics();
         for (s32 i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+            cCharacter *character = gCharacterManager->GetCharacter(i + 29);
             if (character) {
                 u8 effect = character->mEffectId;
                 if (effect != 0xFF) {
                     EffectManager::GetInstance()->RemoveEffect(effect);
                 }
-                data_020ddb08->DeleteCharacter(i + 29);
+                gCharacterManager->DeleteCharacter(i + 29);
             }
             if (EffectManager::GetInstance()->GetEffect(i + 61)) {
                 EffectManager::GetInstance()->RemoveEffect(i + 61);
@@ -869,11 +869,11 @@ u8 cMainMenu::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->SetButtonState(11, 1, 0);
             if (MenuManager::GetInstance()->mFromLobby) {
                 MenuManager::GetInstance()->ReturnToLobby();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
                 return result;
             }
             ReturnToFieldMenu();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     for (s32 i = 0; i < 4; ++i) {
@@ -892,16 +892,16 @@ u8 cMainMenu::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(i + 15, 1, 0);
                 if (mMultiplayer && i > 1) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                     break;
                 }
                 if (i == MenuManager::GetInstance()->GetMainPage()) {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                     break;
                 }
                 MenuManager::GetInstance()->SetMainPage(i);
                 this->UpdatePanel();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -926,9 +926,9 @@ u8 cMainMenu::HandleTouch(MenuTouch *touch, u8 result) {
                 result                                     = 1;
             }
             if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == i + 12) {
-                if (data_020ddb08->GetCharacter(i)) {
+                if (gCharacterManager->GetCharacter(i)) {
                     if (this->IsMultiplayer() && i != Multiplayer::GetLocalPlayerId()) {
-                        data_020ddbd8->PlaySound(2);
+                        gSoundManager->PlaySound(2);
                     } else {
                         this->SelectCharacter(i);
                     }
@@ -953,7 +953,7 @@ u8 cMainMenu::HandleCharacter(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 1)) {
@@ -971,7 +971,7 @@ u8 cMainMenu::HandleCharacter(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 6;
             MenuManager::GetInstance()->GetSubMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 2)) {
@@ -989,7 +989,7 @@ u8 cMainMenu::HandleCharacter(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 14;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     return result;
@@ -1007,7 +1007,7 @@ u8 cMainMenu::HandleItems(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->ClearButtons();
             MenuManager::GetInstance()->SetButtonState(3, 1, 0);
             if (remote) {
-                data_020ddbd8->PlaySound(2);
+                gSoundManager->PlaySound(2);
                 return 1;
             }
             MenuManager::GetInstance()->mTransition               = 8;
@@ -1016,7 +1016,7 @@ u8 cMainMenu::HandleItems(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 13;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 4)) {
@@ -1029,14 +1029,14 @@ u8 cMainMenu::HandleItems(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->ClearButtons();
             MenuManager::GetInstance()->SetButtonState(4, 1, 0);
             if (remote) {
-                data_020ddbd8->PlaySound(2);
+                gSoundManager->PlaySound(2);
                 return 1;
             }
             MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 17;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 5)) {
@@ -1049,7 +1049,7 @@ u8 cMainMenu::HandleItems(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->ClearButtons();
             MenuManager::GetInstance()->SetButtonState(5, 1, 0);
             if (remote) {
-                data_020ddbd8->PlaySound(2);
+                gSoundManager->PlaySound(2);
                 return 1;
             }
             MenuManager::GetInstance()->mTransition               = 8;
@@ -1058,7 +1058,7 @@ u8 cMainMenu::HandleItems(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 20;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     return result;
@@ -1080,7 +1080,7 @@ u8 cMainMenu::HandleQuest(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 22;
             MenuManager::GetInstance()->GetMainMenu()->Close();
             MenuManager::GetInstance()->mQuestView = 0;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 7)) {
@@ -1090,7 +1090,7 @@ u8 cMainMenu::HandleQuest(MenuTouch *touch, u8 result) {
             result                                     = 1;
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 7) {
-            if (data_020ddb30->mProgress >= 500) {
+            if (gGameData->mProgress >= 500) {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(7, 1, 0);
                 MenuManager::GetInstance()->mTransition               = 8;
@@ -1099,9 +1099,9 @@ u8 cMainMenu::HandleQuest(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
 
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             } else {
-                data_020ddbd8->PlaySound(2);
+                gSoundManager->PlaySound(2);
             }
         }
     }
@@ -1120,7 +1120,7 @@ u8 cMainMenu::HandleQuest(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 38;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     return result;
@@ -1142,7 +1142,7 @@ u8 cMainMenu::HandleSettings(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 31;
             MenuManager::GetInstance()->GetMainMenu()->Close();
 
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 10)) {
@@ -1152,8 +1152,8 @@ u8 cMainMenu::HandleSettings(MenuTouch *touch, u8 result) {
             result                                     = 1;
         }
         if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 10) {
-            if (data_020ddb30->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
-                data_020ddbd8->PlaySound(2);
+            if (gGameData->mFlags->Test(GameData::FLAG_NO_TEMPORARY_SAVE)) {
+                gSoundManager->PlaySound(2);
             } else {
                 MenuManager::GetInstance()->ClearButtons();
                 MenuManager::GetInstance()->SetButtonState(10, 1, 0);
@@ -1163,7 +1163,7 @@ u8 cMainMenu::HandleSettings(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 32;
                 MenuManager::GetInstance()->GetMainMenu()->Close();
 
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -1184,16 +1184,16 @@ void cMainMenu::SelectCharacter(u8 slot) {
         return;
     }
     u8 old              = menu->GetCharacterSlot() + 29;
-    cCharacter *preview = data_020ddb08->GetCharacter(old);
+    cCharacter *preview = gCharacterManager->GetCharacter(old);
     if (preview) {
         preview->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
     }
     menu->SetCharacterSlot(slot);
     u8 current = menu->GetCharacterSlot() + 29;
-    preview    = data_020ddb08->GetCharacter(current);
+    preview    = gCharacterManager->GetCharacter(current);
     if (preview) {
         u8 id = menu->GetCharacterSlot();
-        if (!this->IsDead(data_020ddb08->GetCharacter(id))) {
+        if (!this->IsDead(gCharacterManager->GetCharacter(id))) {
             preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
         }
     }
@@ -1206,7 +1206,7 @@ void cMainMenu::SelectCharacter(u8 slot) {
         }
     }
     this->SlidePanel(true);
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
 }
 
 void cMainMenu::SetPaletteFrame(u8 frame) {

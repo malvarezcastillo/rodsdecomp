@@ -29,7 +29,7 @@ struct KeyboardState {
     /* 178 */
 
     KeyboardState(char *out, u8 capacity, bool localized) :
-        mMessage(localized ? 60 * data_020ddb30->GetTextCapacityMultiplier() : 60),
+        mMessage(localized ? 60 * gGameData->GetTextCapacityMultiplier() : 60),
         mBuffer(0),
         mOutput(out),
         mCapacity(capacity) {}
@@ -41,7 +41,7 @@ struct KeyboardState {
         REPLACE
     };
     void ResetCursor(ResetMode mode, const char *text = NULL) {
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             if (mode == REPLACE) {
                 strcpy(mText, text);
             }

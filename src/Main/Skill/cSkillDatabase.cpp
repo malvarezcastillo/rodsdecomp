@@ -35,7 +35,7 @@ cSkillDatabase *cSkillDatabase::GetInstance() {
 
 void cSkillDatabase::Load() {
     char path[64];
-    sprintf(path, "/script/dbs/skill%s.ldb", data_020ddb30->GetLanguageSuffix(data_020ddb30->mLanguage));
+    sprintf(path, "/script/dbs/skill%s.ldb", gGameData->GetLanguageSuffix(gGameData->mLanguage));
     cBuffer buffer(0);
     buffer.Load(path, 0);
 

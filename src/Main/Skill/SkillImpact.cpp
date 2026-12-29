@@ -126,16 +126,16 @@ void SkillImpact::Heal(s16 target, s16 attack, bool flag) {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cCharacter *character    = data_020ddb08->GetCharacter(target);
+    cCharacter *character    = gCharacterManager->GetCharacter(target);
     if (character->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
         u32 unit = character->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
             return;
         }
-        if (data_020ddb30->mGimmick == 9 && target >= 3) {
+        if (gGameData->mGimmick == 9 && target >= 3) {
             return;
         }
-        data_020ddb08->SendEvent(mCaster, target, 0, 0, (s16) level->mPower, 0, 0, 0, 0, 0, 0);
+        gCharacterManager->SendEvent(mCaster, target, 0, 0, (s16) level->mPower, 0, 0, 0, 0, 0, 0);
     } else {
         character->mStats.AddHp(level->mValue);
         character->AddDamageNumber(level->mValue, 2, 0);
@@ -147,7 +147,7 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cCharacter *character    = data_020ddb08->GetCharacter(target);
+    cCharacter *character    = gCharacterManager->GetCharacter(target);
     cCondition *conditions   = &character->mStats.mConditions;
     s32 condition            = data->GetCondition();
     if (mSkillId == 121 || mSkillId == 122) {
@@ -180,13 +180,13 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
         if (conditions->IsActive(condition)) {
             return;
         }
-        if (data_020ddb30->mGimmick == 9 && target >= 3) {
+        if (gGameData->mGimmick == 9 && target >= 3) {
             return;
         }
         s32 duration = 0;
-        if (data_020ddb08->RollSkillCondition(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
-                                              &character->mAbilities)) {
-            data_020ddb08->SendEvent(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
+        if (gCharacterManager->RollSkillCondition(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
+                                                  &character->mAbilities)) {
+            gCharacterManager->SendEvent(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
         }
     }
 }
@@ -295,7 +295,7 @@ void SkillImpact::HitMagnusExorcismus(s16 target, s16 attack, bool flag) {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cCharacter *character    = data_020ddb08->GetCharacter(target);
+    cCharacter *character    = gCharacterManager->GetCharacter(target);
     CharacterStats *stats    = &character->mStats;
     u32 unit                 = character->GetAppearance().mUnitId;
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
@@ -344,7 +344,7 @@ void SkillImpact::HitRepeatedly(s16 target, s16 attack, bool flag) {
 void SkillImpact::HitArea(s16 target, s16 attack, bool flag) {
     s16 id                = mSkillId;
     cSkillData *data      = cSkillDatabase::GetInstance()->GetSkill(id);
-    cCharacter *character = data_020ddb08->GetCharacter(target);
+    cCharacter *character = gCharacterManager->GetCharacter(target);
     if (flag && data->GetHitEffect()) {
         CreateEffect(target, data->GetHitEffect());
     }
@@ -380,7 +380,7 @@ void SkillImpact::HitShot(s16 target, s16 attack, bool flag) {
     if (mSkillId == 48 || mSkillId == 58) {
         bool active = Multiplayer::IsActive();
         if (!active && flag) {
-            cCharacter *character = data_020ddb08->GetCharacter(target);
+            cCharacter *character = gCharacterManager->GetCharacter(target);
             u16 angle             = hit->mDirection - character->mDirection;
             fx32 scale;
             if (mSkill->mCharge == 2) {
@@ -408,9 +408,9 @@ void SkillImpact::HitWithKnockBack(s16 target, s16 attack, bool flag) {
         }
         return;
     }
-    cCharacter *character = data_020ddb08->GetCharacter(target);
+    cCharacter *character = gCharacterManager->GetCharacter(target);
     if (mHitCount) {
-        if (data_020ddb08->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
+        if (gCharacterManager->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
             if (data->GetHitEffect()) {
                 CreateEffect(target, data->GetHitEffect());
             }
@@ -431,7 +431,7 @@ void SkillImpact::HitWithKnockBack(s16 target, s16 attack, bool flag) {
         KnockBack(target, angle, scale);
         if (mSkillId == 15) {
             const AttackData *params = SkillManager::GetInstance()->GetAttackData(16, mCaster);
-            cCharacter *caster       = data_020ddb08->GetCharacter(mCaster);
+            cCharacter *caster       = gCharacterManager->GetCharacter(mCaster);
             if (caster) {
                 u16 direction          = mSkill->mDirection;
                 AttackManager *manager = AttackManager::GetInstance();
@@ -468,7 +468,7 @@ void SkillImpact::HitBlitzBeat(s16 target, s16 attack, bool flag) {
 void SkillImpact::HitConditionTrap(s16 target, s16 attack, bool flag) {
     s16 id                = mSkillId;
     cSkillData *data      = cSkillDatabase::GetInstance()->GetSkill(id);
-    cCharacter *character = data_020ddb08->GetCharacter(target);
+    cCharacter *character = gCharacterManager->GetCharacter(target);
     CharacterStats *stats = &character->mStats;
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         if (stats->mSettings.mEnemyFlags & 0x10) {
@@ -484,12 +484,12 @@ void SkillImpact::HitConditionTrap(s16 target, s16 attack, bool flag) {
     HitReaction(character);
     s32 condition = data->GetCondition();
     s32 duration  = 0;
-    if (data_020ddb30->mGimmick == 9 && target >= 3) {
+    if (gGameData->mGimmick == 9 && target >= 3) {
         return;
     }
-    if (data_020ddb08->RollSkillCondition(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
-                                          &character->mAbilities)) {
-        data_020ddb08->SendEvent(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
+    if (gCharacterManager->RollSkillCondition(mSkillId, mLevel, character, condition, mSkill->mConditionRate, &duration,
+                                              &character->mAbilities)) {
+        gCharacterManager->SendEvent(mCaster, target, 0, 9, 0, 0, 0, condition, duration, 0, 0);
     }
 }
 
@@ -497,7 +497,7 @@ void SkillImpact::RevealHidden(s16 target, s16 attack, bool flag) {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cCharacter *character    = data_020ddb08->GetCharacter(target);
+    cCharacter *character    = gCharacterManager->GetCharacter(target);
     if (mSkillId != 60) {
         u32 unit = character->GetAppearance().mUnitId;
         if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
@@ -508,7 +508,7 @@ void SkillImpact::RevealHidden(s16 target, s16 attack, bool flag) {
         return;
     }
     character->mStats.mConditions.RequestRemoval(cCondition::STEALTH);
-    if (level->mValue && data_020ddb08->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
+    if (level->mValue && gCharacterManager->HitCharacter(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
         HitReaction(character);
     }
     if (mSkillId == 72) {
@@ -522,7 +522,7 @@ void SkillImpact::ApplyProtection(s16 target, s16 attack, bool flag) {
     s16 id                   = mSkillId;
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
-    cCharacter *character    = data_020ddb08->GetCharacter(target);
+    cCharacter *character    = gCharacterManager->GetCharacter(target);
     cCondition *conditions   = &character->mStats.mConditions;
     s32 condition            = data->GetCondition();
     if (condition == cCondition::SAFETY_WALL) {
@@ -553,7 +553,7 @@ u8 SkillImpact::CreateEffect(s32 target, u16 effect) {
 }
 
 void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {
-    cCharacter *character = data_020ddb08->GetCharacter(target);
+    cCharacter *character = gCharacterManager->GetCharacter(target);
     cVecFx32 delta;
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && character->GetAppearance().mJob == 36) {
         return;

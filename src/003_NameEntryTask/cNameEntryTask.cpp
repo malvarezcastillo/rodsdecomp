@@ -128,8 +128,8 @@ cNameEntryTask::cNameEntryTask() {}
 
 cNameEntryTask::~cNameEntryTask() {
     delete mEntry;
-    if (data_020ddb30->mNameEntryType != 3) {
-        data_020ddb30->mNameEntryType = 0;
+    if (gGameData->mNameEntryType != 3) {
+        gGameData->mNameEntryType = 0;
     }
 }
 
@@ -145,26 +145,26 @@ int cNameEntryTask::Init() {
     char initial[48];
     initial[0] = 0;
     int capacity;
-    switch (data_020ddb30->mNameEntryType) {
+    switch (gGameData->mNameEntryType) {
         case 1:
             capacity = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 14;
             }
-            strcpy(initial, data_020ddb30->mUnits[0].mName);
+            strcpy(initial, gGameData->mUnits[0].mName);
             mEntry = new(0, NULL, 0) NameEntry(mName, capacity, initial, 0);
             break;
         case 2:
             capacity = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 14;
             }
-            strcpy(initial, data_020ddb30->mUnits[1].mName);
+            strcpy(initial, gGameData->mUnits[1].mName);
             mEntry = new(0, NULL, 0) NameEntry(mName, capacity, initial, 1);
             break;
         case 3:
             capacity = 14;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 28;
             }
             strcpy(initial, cGuildManager::GetInstance()->mName);
@@ -182,11 +182,11 @@ int cNameEntryTask::Init() {
         case 13:
         case 14: {
             capacity = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 14;
             }
             u8 slot                = MenuManager::GetInstance()->GetCharacterSlot();
-            const UnitStats *stats = GetBaseStats(data_020ddb30->GetUnit(0));
+            const UnitStats *stats = GetBaseStats(gGameData->GetUnit(0));
             cGuildManager *guild   = cGuildManager::GetInstance();
             guild->ReplaceRecruit(stats->mBaseLevel, slot);
             mEntry = new(0, NULL, 0) NameEntry(mName, capacity, initial, 3);
@@ -194,7 +194,7 @@ int cNameEntryTask::Init() {
         }
         default:
             capacity = 8;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 capacity = 14;
             }
             mEntry = new(0, NULL, 0) NameEntry(mName, capacity, initial, 0);
@@ -213,13 +213,13 @@ int cNameEntryTask::Exit() {
 void cNameEntryTask::Update() {
     if (!FadeManager::GetInstance()->mFading) {
         if (mEntry->mState == 3) {
-            switch (data_020ddb30->mNameEntryType) {
+            switch (gGameData->mNameEntryType) {
                 case 1:
-                    strcpy(data_020ddb30->mUnits[0].mName, mName);
-                    strcpy(data_020ddb30->mLoginName, mName);
+                    strcpy(gGameData->mUnits[0].mName, mName);
+                    strcpy(gGameData->mLoginName, mName);
                     break;
                 case 2:
-                    strcpy(data_020ddb30->mUnits[1].mName, mName);
+                    strcpy(gGameData->mUnits[1].mName, mName);
                     break;
                 case 3:
                     strcpy(cGuildManager::GetInstance()->mName, mName);
@@ -235,52 +235,52 @@ void cNameEntryTask::Update() {
                 case 12:
                 case 13:
                 case 14: {
-                    u8 unit = data_020ddb30->mNameEntryType + 1;
-                    strcpy(data_020ddb30->mUnits[unit].mName, mName);
+                    u8 unit = gGameData->mNameEntryType + 1;
+                    strcpy(gGameData->mUnits[unit].mName, mName);
                     break;
                 }
             }
-            if (data_020ddb30->mNameEntryType == 3) {
+            if (gGameData->mNameEntryType == 3) {
                 MenuManager::GetInstance()->mFieldTextId           = 38;
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 7;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 29;
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
                 MenuManager::GetInstance()->SetMode(40);
-                data_020ddb30->mMode = 6;
-                data_020ddbbc->SetMode(FieldController::MODE_MENU);
+                gGameData->mMode = 6;
+                gFieldController->SetMode(FieldController::MODE_MENU);
                 cTaskID::GetInstance()->mNext = 3;
                 mRunning                      = 0;
-            } else if (data_020ddb30->mNameEntryType >= 4 && data_020ddb30->mNameEntryType <= 14) {
+            } else if (gGameData->mNameEntryType >= 4 && gGameData->mNameEntryType <= 14) {
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 5;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 23;
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
                 MenuManager::GetInstance()->SetMode(20);
-                data_020ddb30->mMode          = 9;
+                gGameData->mMode              = 9;
                 cTaskID::GetInstance()->mNext = 3;
                 mRunning                      = 0;
-            } else if (data_020ddb30->mNameEntryType == 1) {
+            } else if (gGameData->mNameEntryType == 1) {
                 MenuManager::GetInstance()->mFieldTextId           = 37;
                 MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 7;
                 MenuManager::GetInstance()->mSubMenu->mState       = 7;
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 12;
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
-                data_020ddb30->mMode                               = 2;
-                data_020ddbbc->SetMode(FieldController::MODE_MENU);
+                gGameData->mMode                                   = 2;
+                gFieldController->SetMode(FieldController::MODE_MENU);
                 MenuManager::GetInstance()->SetCharacterSlot(0);
-                data_020ddb08->AddPartyMember(0, 0, false);
+                gCharacterManager->AddPartyMember(0, 0, false);
                 cTaskID::GetInstance()->mNext = 3;
                 mRunning                      = 0;
             } else {
-                data_020ddb30->mMode          = 7;
+                gGameData->mMode              = 7;
                 cTaskID::GetInstance()->mNext = 2;
                 mRunning                      = 0;
             }
         } else if (mEntry->mState == 4) {
-            data_020ddb30->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
-            strcpy(data_020ddb30->mUnits[0].mName, sDefaultNames[0]);
-            data_020ddb30->mMode          = 0;
+            gGameData->mFlags->Set(GameData::FLAG_SKIP_TITLE_INTRO);
+            strcpy(gGameData->mUnits[0].mName, sDefaultNames[0]);
+            gGameData->mMode              = 0;
             cTaskID::GetInstance()->mNext = 1;
             mRunning                      = 0;
         } else {

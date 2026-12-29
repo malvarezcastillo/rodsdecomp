@@ -1187,7 +1187,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
     bool usable                 = true;
     bool result                 = false;
     bool checkOnly              = rate > 100;
-    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot));
+    cCell3DCharacter *character = static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(slot));
     s32 effect                  = GetConsumptionEffect(id);
     s32 type                    = GetConsumptionType(id);
     if (hp) {
@@ -1258,7 +1258,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                         conditions->RequestRemoval(cCondition::POISON);
                     } else {
                         conditions->Remove(cCondition::POISON);
-                        cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
+                        cCharacter *copy = gCharacterManager->GetCharacter(slot + 29);
                         if (copy) {
 
                             copy->mStats.mConditions.RequestRemoval(cCondition::POISON);
@@ -1283,7 +1283,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                         conditions->Remove(cCondition::SILENCE);
                         conditions->Remove(cCondition::BLIND);
                         conditions->Remove(cCondition::CONFUSION);
-                        cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
+                        cCharacter *copy = gCharacterManager->GetCharacter(slot + 29);
                         if (copy) {
                             cCondition *other = &copy->mStats.mConditions;
                             other->RequestRemoval(cCondition::POISON);
@@ -1298,7 +1298,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     }
                     character->ClearEffect();
                     if (!show) {
-                        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->ClearEffect();
+                        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter(slot + 29))->ClearEffect();
                     }
                 }
                 result = true;
@@ -1343,7 +1343,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                         conditions->RequestRemoval(cCondition::CURSE);
                     } else {
                         conditions->Remove(cCondition::CURSE);
-                        cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
+                        cCharacter *copy = gCharacterManager->GetCharacter(slot + 29);
                         if (copy) {
 
                             copy->mStats.mConditions.RequestRemoval(cCondition::CURSE);
@@ -1366,7 +1366,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                         conditions->RequestRemoval(i);
                         if (!show) {
                             conditions->Remove(i);
-                            cCharacter *copy = data_020ddb08->GetCharacter(slot + 29);
+                            cCharacter *copy = gCharacterManager->GetCharacter(slot + 29);
                             if (copy) {
                                 copy->mStats.mConditions.RequestRemoval(i);
                                 copy->mStats.mConditions.Remove(i);
@@ -1375,14 +1375,14 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     }
                     character->ClearEffect();
                     if (!show) {
-                        static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter((u32) slot + 29))->ClearEffect();
+                        static_cast<cCell3DCharacter *>(gCharacterManager->GetCharacter((u32) slot + 29))->ClearEffect();
                     }
                 }
                 result = true;
             }
             break;
         case 9:
-            if (id == 16 && usable && data_020ddb30->CanUseButterfly()) {
+            if (id == 16 && usable && gGameData->CanUseButterfly()) {
                 if (!checkOnly) {
                     MenuManager *menu = MenuManager::GetInstance();
                     menu->ClearButtons();
@@ -1392,18 +1392,18 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 37;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    FieldController *field                                 = data_020ddbbc;
+                    FieldController *field                                 = gFieldController;
                     if (field->mMode) {
                         field->DeselectCharacter();
                     }
-                    field->mMode         = FieldController::MODE_MENU;
-                    data_020ddb30->mMode = 6;
+                    field->mMode     = FieldController::MODE_MENU;
+                    gGameData->mMode = 6;
                     menu->SetCharacterSlot(0);
                     menu->SetMainPage(0);
                     menu->SetGuildPage(255);
                 }
                 result = true;
-            } else if (id == 21 && usable && data_020ddb30->CanUseFly()) {
+            } else if (id == 21 && usable && gGameData->CanUseFly()) {
                 if (!checkOnly) {
                     MenuManager::GetInstance()->mWarpState = 4;
                 }
@@ -1844,7 +1844,7 @@ bool Inventory::Refine(s32 smith, s32 unit, s32 slot) {
     }
 
     s32 bonus       = 0;
-    Ability *skills = data_020ddb30->mUnits[0].mAbilities;
+    Ability *skills = gGameData->mUnits[0].mAbilities;
     for (s32 i = 0; i < 26; ++i) {
         if (skills[i].mSkillId == 114) {
             bonus = 2 * skills[i].mLevel + 4;
@@ -1948,7 +1948,7 @@ static s32 MaxStackLimit(s32 a, s32 b);
 
 void Inventory::UpdateStackLimit() {
     mStackLimit    = 20;
-    GameData *game = data_020ddb30;
+    GameData *game = gGameData;
     bool multi     = false;
     if (Multiplayer::GetInstance()) {
         multi = true;
@@ -2221,7 +2221,7 @@ bool Inventory::RemoveBonuses(s32 unit) {
 
 void Inventory::ClearInactiveBonuses() {
     s32 party[3];
-    GameData *game = data_020ddb30;
+    GameData *game = gGameData;
     for (s32 i = 0; i < 3; ++i) {
         party[i] = game->mPartyIds[(u8) i];
     }

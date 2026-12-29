@@ -1013,7 +1013,7 @@ void cCharacter::UpdateEvent(fx32 elapsed) {
     if (mEventPending) {
         if (mEventDelay <= 0) {
             if (mEventAmount < 0) {
-                data_020ddb08->HitCharacter(mId, mEventSource, 0xff, 0, 1);
+                gCharacterManager->HitCharacter(mId, mEventSource, 0xff, 0, 1);
             } else {
                 u8 sequence = 0;
                 if (Multiplayer::IsActive()) {
@@ -2581,7 +2581,7 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
     mDeathDelay = delay;
     mStats.SetDead(true);
     if (GetAppearance().mUnitId == 0) {
-        data_020ddbbc->mMenuEnabled = false;
+        gFieldController->mMenuEnabled = false;
     }
     if (GetAppearance().mKind != CharacterAppearance::KIND_PLAYER) {
         if (GetAppearance().mJob >= 0 && GetAppearance().mJob <= 7) {
@@ -2590,11 +2590,11 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
             static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(13, mName, 0);
         }
         if (mScriptFile[0]) {
-            data_020ddbbc->mMenuEnabled = false;
+            gFieldController->mMenuEnabled = false;
         } else if (GetGameData()->mEnemyAnnihilationScript[0]) {
             bool allDead = true;
             for (int i = 3; i < 13; i++) {
-                cCharacter *enemy = data_020ddb08->GetCharacter(i);
+                cCharacter *enemy = gCharacterManager->GetCharacter(i);
                 if (enemy) {
                     BOOL defeated = enemy->mStats.mSettings.mBits.mDead ? TRUE : FALSE;
                     if (!defeated) {
@@ -2604,15 +2604,15 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
                 }
             }
             if (allDead) {
-                data_020ddbbc->mMenuEnabled = false;
+                gFieldController->mMenuEnabled = false;
                 strcpy(mScriptFile, GetGameData()->mEnemyAnnihilationScript);
                 memset(GetGameData()->mEnemyAnnihilationScript, 0, sizeof(GetGameData()->mEnemyAnnihilationScript));
-                cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId()));
+                cAction *player = static_cast<cAction *>(gCharacterManager->GetCharacter(Multiplayer::GetLocalPlayerId()));
                 if (player) {
                     player->ClearFlag(FLAG_BATTLE_STANCE);
                     player->mActionState = 0;
                     FieldCursor::GetInstance()->ClearTouch();
-                    data_020ddbbc->mIgnoreMoves = true;
+                    gFieldController->mIgnoreMoves = true;
                 }
                 SkillManager::GetInstance()->StopAll();
                 EffectManager::GetInstance()->RemoveSkillEffects();
@@ -2620,10 +2620,10 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
             }
         }
         if (GetGameData()->mMapType < GameData::MAP_TOWER_LOW || GetGameData()->mMapType > GameData::MAP_TOWER_HIGH) {
-            data_020ddb08->GiveExp(&mStats);
+            gCharacterManager->GiveExp(&mStats);
             int bonus = 0;
             for (int i = 0; i < 3; i++) {
-                cCharacter *character = data_020ddb08->GetCharacter(i);
+                cCharacter *character = gCharacterManager->GetCharacter(i);
                 if (character) {
                     u32 id = character->GetAppearance().mUnitId;
                     if ((s32) id >= 0 && (s32) id <= 18) {
@@ -2740,7 +2740,7 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
             mUnk_324 = 0;
         }
         if (sound) {
-            data_020ddbd8->PlaySound(41, -1);
+            gSoundManager->PlaySound(41, -1);
         }
         mEffectId    = effect;
         mEffectState = 0;

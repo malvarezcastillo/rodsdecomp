@@ -36,14 +36,14 @@ void SkillHit::Update() {
         return;
     }
     --mTimer;
-    cCharacter *target = data_020ddb08->GetCharacter(mTarget);
+    cCharacter *target = gCharacterManager->GetCharacter(mTarget);
     if (!target || !target->mStats.GetHp()) {
         mSkill->mPauseTimer = 0;
         Stop();
         return;
     }
     if (!mTimer) {
-        data_020ddb08->HitCharacter(mTarget, mSource, (s16) mSkill->mIndex, 0, 0);
+        gCharacterManager->HitCharacter(mTarget, mSource, (s16) mSkill->mIndex, 0, 0);
         if (target->mMotion != cCharacter::MOTION_ATTACK_1 && target->mMotion != cCharacter::MOTION_ATTACK_2 &&
             target->mMotion != cCharacter::MOTION_SKILL) {
             target->PlayMotion(cCharacter::MOTION_HIT, FX32_ONE);

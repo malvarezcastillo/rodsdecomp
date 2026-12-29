@@ -438,7 +438,7 @@ void cChrParam::CalcMaxSp(UnitStats *stats, StatModifiers *mods, StatModifiers *
 
 void cChrParam::CalcCharacterStats(UnitStats *stats, StatModifiers *mods, StatModifiers *rates, s32 slot, bool ranged,
                                    bool refill) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     u32 id                = character->GetAppearance().mUnitId;
     ItemType left, right;
     Inventory::GetInstance()->GetEquippedItem(id, SLOT_LEFT_HAND, &left, NULL);
@@ -477,7 +477,7 @@ void cChrParam::CalcEnemyStats(UnitStats *stats, StatModifiers *mods, StatModifi
 
 void cChrParam::CalcBonuses(StatModifiers *mods, s32 slot, EquipmentSet *equipment, bool useParty, bool skipConditions,
                             bool includeEquipment) {
-    cCharacter *character  = data_020ddb08->GetCharacter(slot);
+    cCharacter *character  = gCharacterManager->GetCharacter(slot);
     u32 id                 = character->GetAppearance().mUnitId;
     int job                = character->mJob;
     cChrAbility *abilities = &character->mAbilities;
@@ -620,7 +620,7 @@ void cChrParam::AddEquipmentBonuses(StatModifiers *mods, s32 unit, EquipmentSet 
     cCharacter *character;
     int i;
     BOOL found;
-    cCharacterManager *characters = data_020ddb08;
+    cCharacterManager *characters = gCharacterManager;
     u8 rightRate                  = 50;
     u8 leftRate                   = 30;
     found                         = FALSE;
@@ -765,11 +765,11 @@ void cChrParam::AddEquipmentRates(StatModifiers *rates, u32 id, EquipmentSet *eq
 }
 
 void cChrParam::CalcRates(StatModifiers *rates, s32 slot, EquipmentSet *equipment, bool useParty) {
-    u32 id = data_020ddb08->GetCharacter(slot)->GetAppearance().mUnitId;
+    u32 id = gCharacterManager->GetCharacter(slot)->GetAppearance().mUnitId;
     MI_CpuFill16(rates, 100, sizeof(*rates));
     if (id <= 18) {
         if (useParty) {
-            cCharacterManager *characters = data_020ddb08;
+            cCharacterManager *characters = gCharacterManager;
             for (int i = 0; i < 3; i++) {
                 cCharacter *character = characters->GetCharacter(i);
                 if (character && id == character->GetAppearance().mUnitId) {
@@ -810,7 +810,7 @@ void cChrParam::CalcRateBonuses(UnitStats *stats, StatModifiers *mods, StatModif
 }
 
 void cChrParam::UpdateStatChange(UnitStats *stats, UnitStats *base, UnitStats *out, s32 slot) {
-    CharacterStats *character = &data_020ddb08->GetCharacter(slot)->mStats;
+    CharacterStats *character = &gCharacterManager->GetCharacter(slot)->mStats;
     UnitStats modified        = {};
     StatModifiers mods, rates;
     character->GetBonuses(&mods);

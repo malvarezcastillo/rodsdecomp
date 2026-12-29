@@ -4,20 +4,20 @@
 void Keyboard::Load() {
     {
         MenuCharacters chars;
-        chars.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCGR"));
+        chars.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mChars, &chars);
     }
     {
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCLR"));
+        palette.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mPalette, &palette);
     }
-    mCells.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCER"));
-    mAnimations.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NANR"));
+    mCells.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCER"));
+    mAnimations.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NANR"));
     mAnimation.Init(mCells.mData, mAnimations.mData, NULL);
     mAnimation.SetSequence(0, true);
     if (!mBuffer.mData) {
-        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_nameEntry.msg", 0));
+        mBuffer.LoadFile(gGameData->GetLocalizedPath("msg_nameEntry.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -31,7 +31,7 @@ void Keyboard::Update(fx32 step) {
 }
 
 void Keyboard::HandleTouch() {
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         mTouch.Check(28, 84, 32, 16, 3);
         mTouch.Check(28, 60, 32, 16, 2);
         mTouch.Check(72, 56, 16, 16, 4);
@@ -75,35 +75,35 @@ void Keyboard::HandleTouch() {
         if (mTouch.InButton(x, y, w, h, mTouch.mTouch.flags & MenuTouch::Released)) {
             if (mTouch.mButton == 0) {
                 mPage = 0;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 1) {
                 mPage = 1;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 3) {
                 mPage = 4;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 2) {
                 mPage = 2;
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 4) {
                 MoveLeft();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 5) {
                 MoveRight();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 6) {
                 Backspace();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
             if (mTouch.mButton == 7) {
                 Delete();
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
             }
             if (mTouch.mButton == 9) {
                 if (mPage == 2) {
@@ -113,26 +113,26 @@ void Keyboard::HandleTouch() {
                 } else {
                     ToggleSmall();
                 }
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 11) {
                 ToggleVoicing();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 12) {
                 ToggleSemiVoicing();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             if (mTouch.mButton == 8) {
                 if (HasText()) {
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     Accept();
                 } else {
-                    data_020ddbd8->PlaySound(2);
+                    gSoundManager->PlaySound(2);
                 }
             }
             if (mTouch.mButton & 0x100) {
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 Insert(mTouch.mButton & ~0x100);
             }
         }
@@ -171,7 +171,7 @@ void Keyboard::Insert(u16 index) {
             table = 0;
             break;
     }
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         if (mLength < mCapacity && mCursor != mLength + 1) {
             for (s16 i = mLength - 1; i >= mCursor - 1; --i) {
                 mText[i + 1] = mText[i];
@@ -231,7 +231,7 @@ void Keyboard::Backspace() {
         return;
     }
     if (mCursor == mLength + 1) {
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             mText[mLength - 1] = 0;
             MoveLeft();
         } else {
@@ -239,7 +239,7 @@ void Keyboard::Backspace() {
             MoveLeft();
         }
     } else {
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             for (u16 i = mCursor - 2; mText[i - 1]; ++i) {
                 mText[i] = mText[i + 1];
             }
@@ -258,7 +258,7 @@ void Keyboard::Delete() {
     if (!mLength || mCursor == mLength + 1) {
         return;
     }
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         for (u16 i = mCursor - 1; mText[i - 1]; ++i) {
             mText[i] = mText[i + 1];
         }
@@ -352,11 +352,11 @@ void Keyboard::ToggleSemiVoicing() {
 }
 
 void Keyboard::DrawText(void *tiles) {
-    if (data_020ddb30->mLanguage != 1) {
+    if (gGameData->mLanguage != 1) {
         DrawLabel(11, tiles, &mMessage, 33, 62, 0, 0);
         DrawLabel(12, tiles, &mMessage, 33, 86, 0, 0);
     }
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         DrawLabel(13, tiles, &mMessage, 33, 62, 0, 0);
         DrawLabel(14, tiles, &mMessage, 33, 86, 0, 0);
     } else {
@@ -364,7 +364,7 @@ void Keyboard::DrawText(void *tiles) {
         DrawLabel(14, tiles, &mMessage, 33, 134, 0, 0);
     }
     int x = 0, y = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         x = -6;
         y = -1;
     }
@@ -373,7 +373,7 @@ void Keyboard::DrawText(void *tiles) {
     int spacing = 24;
     x           = 0;
     y           = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 0;
         x       = 12;
         y       = 1;
@@ -394,7 +394,7 @@ void Keyboard::DrawText(void *tiles) {
         case 2:
         case 3:
             x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 6;
                 y = -1;
             }
@@ -409,21 +409,21 @@ void Keyboard::DrawText(void *tiles) {
             DrawKeys(sWideKeys[4], tiles, &mMessage, 75, 75);
             break;
         case 4:
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 DrawKeys(sAsciiKeys[0], tiles, &mMessage, 79, 75);
             } else {
                 DrawKeys(sWideKeys[8], tiles, &mMessage, 75, 75);
             }
             break;
         case 2:
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 DrawKeys(sAsciiKeys[1], tiles, &mMessage, 79, 75);
             } else {
                 DrawKeys(sWideKeys[9], tiles, &mMessage, 75, 75);
             }
             break;
         case 3:
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 DrawKeys(sAsciiKeys[2], tiles, &mMessage, 79, 75);
             } else {
                 DrawKeys(sWideKeys[10], tiles, &mMessage, 75, 75);
@@ -431,7 +431,7 @@ void Keyboard::DrawText(void *tiles) {
             break;
     }
     x = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         x = -1;
     }
     DrawInput(mText, tiles, &mMessage, 19 + x, 35, true);
@@ -468,7 +468,7 @@ void Keyboard::DrawObjects() {
         DrawMainCell(&mCells, &mAnimations, 104, 160, mChars, mPalette, 2, 0, 0);
     }
 
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         u8 button = (mPage == 2 || mPage == 3) ? 3 : 2;
         DrawMainCell(&mCells, &mAnimations, 28, 60, mChars, mPalette, 2, button, 0);
         button = mPage == 4 ? 3 : 2;
@@ -483,7 +483,7 @@ void Keyboard::DrawObjects() {
         y      = 84;
         DrawMainCell(&mCells, &mAnimations, x, y, mChars, mPalette, 2, button, 0);
     }
-    if (data_020ddb30->mLanguage != 1) {
+    if (gGameData->mLanguage != 1) {
         u8 button = (mPage == 2 || mPage == 3) ? 3 : 2;
         DrawMainCell(&mCells, &mAnimations, 28, 108, mChars, mPalette, 2, button, 0);
         button = mPage == 4 ? 3 : 2;
@@ -491,7 +491,7 @@ void Keyboard::DrawObjects() {
         y      = 132;
         DrawMainCell(&mCells, &mAnimations, x, y, mChars, mPalette, 2, button, 0);
     }
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         switch (mPage) {
             case 2:
             case 3:
@@ -528,7 +528,7 @@ void Keyboard::DrawObjects() {
     }
 
     int advance = 16;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         advance = 8;
     }
     u16 target = 16 + (mCursor - 1) * advance;
@@ -545,7 +545,7 @@ void Keyboard::DrawObjects() {
     if (mTimer % 60 < 30) {
         DrawMainCell(&mCells, &mAnimations, x, 32, mChars, mPalette, 2, 11, 0);
     }
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         if (mCapacity > 22) {
             sequence = 15;
         } else if (mCapacity > 14) {

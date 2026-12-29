@@ -78,7 +78,7 @@ namespace MultiMenu {
     };
 
     cMultiWifiStart::cMultiWifiStart() :
-        mMessage(40 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(40 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         mMenuId     = 56;
         mNextMenuId = 56;
@@ -140,7 +140,7 @@ namespace MultiMenu {
                     case 2:
                         if (Multiplayer::GetInstance()->GetWifi()->mConnected) {
                             u16 id;
-                            GameData *game     = data_020ddb30;
+                            GameData *game     = gGameData;
                             Network *network   = Network::GetInstance();
                             Multiplayer *multi = Multiplayer::GetInstance();
                             SetPage(APPEARANCE);
@@ -179,7 +179,7 @@ namespace MultiMenu {
     }
 
     u8 cMultiWifiStart::HandleTouch(MenuTouch *touch, u8 result) {
-        GameData *game     = data_020ddb30;
+        GameData *game     = gGameData;
         Multiplayer *multi = Multiplayer::GetInstance();
         if (FadeManager::GetInstance()->mFading) {
             return 0;
@@ -195,21 +195,21 @@ namespace MultiMenu {
                 this->SetPage(0);
                 multi->DisconnectWifi();
             }
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
             return result;
         }
         if (mPage == 0 && this->CheckButton(touch, 4, &result)) {
             WifiConnection::GetInstance()->mCharacter = 0xFFFF;
             this->SetPage(1);
             multi->StartWifiMatching(0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         if (mPage == 0 && game->GetFriendCount() && this->CheckButton(touch, 5, &result)) {
             WifiConnection::GetInstance()->mCharacter = 0xFFFF;
             this->SetPage(2);
             multi->StartWifiMatching(1);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             return result;
         }
         return result;
@@ -251,7 +251,7 @@ namespace MultiMenu {
                 this->DrawMessage(mText, 32, 0, &mMessage, false, 70, 102, 0, 0);
             }
         } else {
-            mMessage.Format(data_020ddb30->mLoginName);
+            mMessage.Format(gGameData->mLoginName);
             this->DrawMessage(mText, 32, 0, &mMessage, false, 64, 54, 0, 0);
             s16 y;
             u8 i;
@@ -288,7 +288,7 @@ namespace MultiMenu {
             sequence = MenuManager::GetInstance()->GetButtonState(4) ? 113 : 112;
             DrawMainCell(&mCells, &mAnimations, 60, y, mObjChars, mObjPalette, 2, (u8) sequence, 0);
             y = mMotion.mSlots[1].y + 96;
-            if (data_020ddb30->GetFriendCount() == 0) {
+            if (gGameData->GetFriendCount() == 0) {
                 sequence = 114;
             } else {
                 sequence = MenuManager::GetInstance()->GetButtonState(5) ? 113 : 112;
@@ -303,10 +303,10 @@ namespace MultiMenu {
             cBuffer buffer(0);
             switch (mBackground) {
                 case 0:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1980_muts_bg1_nsc.bin"));
                     break;
                 case 1:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1987_nabo_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1987_nabo_bg1_nsc.bin"));
                     break;
                 default:
                     return;

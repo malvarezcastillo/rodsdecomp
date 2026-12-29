@@ -23,7 +23,7 @@ namespace MultiMenu {
 
     inline void RestoreParty(bool networked) {
         u32 i;
-        cCharacterManager *characters = data_020ddb08;
+        cCharacterManager *characters = gCharacterManager;
         for (i = 0; i < 32; ++i) {
             cCharacter *character = characters->GetCharacter(i);
             if (character) {
@@ -39,10 +39,10 @@ namespace MultiMenu {
             MenuManager::GetInstance()->mPartyStatsDown[i] = 0;
             MenuManager::GetInstance()->mPartyEquipped[i]  = 0;
         }
-        if (data_020ddb30->mFloor == 15) {
-            data_020ddb30->mFlags->Set(GameData::FLAG_TOWER_15_CLEARED);
-        } else if (data_020ddb30->mFloor == 30) {
-            data_020ddb30->mFlags->Set(GameData::FLAG_TOWER_30_CLEARED);
+        if (gGameData->mFloor == 15) {
+            gGameData->mFlags->Set(GameData::FLAG_TOWER_15_CLEARED);
+        } else if (gGameData->mFloor == 30) {
+            gGameData->mFlags->Set(GameData::FLAG_TOWER_30_CLEARED);
         }
     }
 
@@ -234,11 +234,11 @@ namespace MultiMenu {
     }
 
     template <class Menu> void LotinRewards<Menu>::OpenSave(s32 returnMenu) {
-        u8 slot        = data_020ddb30->mSaveSlot;
+        u8 slot        = gGameData->mSaveSlot;
         SaveData *save = new(0, NULL, 0) SaveData;
         memset(save, 0, sizeof(SaveData));
-        data_020ddb30->mSaveData = save;
-        s32 request              = slot == 0 ? 3 : 5;
+        gGameData->mSaveData = save;
+        s32 request          = slot == 0 ? 3 : 5;
         SaveManager::GetInstance()->Start(request);
         while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
             SaveManager::GetInstance()->Update();

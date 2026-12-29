@@ -428,7 +428,7 @@ s32 CMapScript::FindArea(const cVecFx32 *position) {
 
 bool CMapScript::ClampCamera(cVecFx32 &position) {
     cVecFx32 corner, center;
-    data_020ddbbc->ScreenToWorld(255, 191, &corner, 0);
+    gFieldController->ScreenToWorld(255, 191, &corner, 0);
     center.Set(GetGameData()->mCamera.mTarget);
     corner.Subtract(center);
     bool clamped = false;
@@ -545,7 +545,7 @@ static u16 sGimmickHp[] = {20, 30, 35, 40, 50, 65, 70, 85, 90, 100};
 
 void CMapScript::LoadNpcs() {
     GameData *game             = GetGameData();
-    cCharacterManager *manager = data_020ddb08;
+    cCharacterManager *manager = gCharacterManager;
     u8 slot                    = 0;
     for (s32 i = 0; i < mNpcCount; ++i) {
         Npc *npc = &mNpcs[i];
@@ -571,7 +571,7 @@ void CMapScript::LoadNpcs() {
         pos.x                 = npc->mPosition.x;
         pos.y                 = npc->mPosition.y;
         pos.z                 = npc->mPosition.z;
-        cCharacter *character = data_020ddb08->GetCharacter(slot);
+        cCharacter *character = gCharacterManager->GetCharacter(slot);
         character->SetPosition(pos);
         if (!strcmp(npc->mScriptName, "TREASURE")) {
             character->SetTreasure(npc->mType, npc->mTreasureId, npc->mTreasureNum, npc->mTreasureFlag);
@@ -667,7 +667,7 @@ void CMapScript::RespawnEnemy() {
         u8 *positions = new(2, NULL, 0) u8[mSpawnPositionCount];
         this->ShufflePositions(positions, mSpawnPositionCount);
         for (u8 slot = 0; slot < 13; ++slot) {
-            if (data_020ddb08->GetCharacter(slot)) {
+            if (gCharacterManager->GetCharacter(slot)) {
                 continue;
             }
             for (s32 i = 0; i < mSpawnPositionCount; ++i) {
@@ -725,7 +725,7 @@ void CMapScript::SummonEnemies(u32 count) {
 }
 
 void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
-    cCharacterManager &manager = *data_020ddb08;
+    cCharacterManager &manager = *gCharacterManager;
     u8 slot                    = manager.LoadUnit(19, enemy, 5, NULL);
     if (slot != 255) {
         cCharacter *character = manager.GetCharacter(slot);
@@ -742,7 +742,7 @@ void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
 }
 
 void CMapScript::SpawnSummon(u8 position, u8 enemy) {
-    cCharacterManager &manager = *data_020ddb08;
+    cCharacterManager &manager = *gCharacterManager;
     u8 slot                    = manager.LoadUnit(19, enemy, 5, NULL);
     if (slot != 255) {
         cCharacter *character = manager.GetCharacter(slot);

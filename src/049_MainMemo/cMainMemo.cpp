@@ -61,7 +61,7 @@ public:
 };
 
 cMainMemo::cMainMemo() :
-    mMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
     mMenuId                                     = 35;
     mNextMenuId                                 = 35;
@@ -115,30 +115,30 @@ void cMainMemo::LoadGraphics() {
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mCanvasChars, 8, 32 * 24);
     {
         MenuCharacters chars;
-        chars.Load(data_020ddb30->Get2DPath("/memo/obj/sis1591_memo_obj.NCGR"));
+        chars.Load(gGameData->Get2DPath("/memo/obj/sis1591_memo_obj.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &chars);
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/memo/obj/sis1591_memo_obj.NCLR"));
+        palette.Load(gGameData->Get2DPath("/memo/obj/sis1591_memo_obj.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &palette);
-        mCells.Load(data_020ddb30->Get2DPath("/memo/obj/sis1591_memo_obj.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/memo/obj/sis1591_memo_obj.NANR"));
+        mCells.Load(gGameData->Get2DPath("/memo/obj/sis1591_memo_obj.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/memo/obj/sis1591_memo_obj.NANR"));
     }
 
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/memo/bg/sis1590_memo_bg_ncl.bin"));
+        buffer.Load(gGameData->Get2DPath("/memo/bg/sis1590_memo_bg_ncl.bin"));
         cNcl palette(buffer.mData);
         s32 size = palette.GetSize();
         MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
 
-        buffer.Load(data_020ddb30->Get2DPath("/memo/bg/sis1590_memo_bg_ncg.bin"));
+        buffer.Load(gGameData->Get2DPath("/memo/bg/sis1590_memo_bg_ncg.bin"));
         cNcg chars(buffer.mData);
         size = chars.GetSize();
         MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mBgChars, 4, size);
         MI_CpuCopyFast(chars.GetTiles(), mBgChars.GetAddress(), size);
 
-        buffer.Load(data_020ddb30->Get2DPath("/memo/bg/sis1590_memo_bg_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/memo/bg/sis1590_memo_bg_nsc.bin"));
         cNsc map(buffer.mData);
         u16 height, width, stride;
         height    = map.mData->mHeight;
@@ -149,7 +149,7 @@ void cMainMemo::LoadGraphics() {
         map.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, mBgPalette.mFirstPalette);
     }
 
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     InitTextMap(mBg1, mTextChars, mTextPalette, 1, 4);
     InitTextMap(mBg3, mCanvasChars, mTextPalette, 3);
 
@@ -157,15 +157,15 @@ void cMainMemo::LoadGraphics() {
     u8 *bits;
     for (s32 y = 4; y < 20; ++y) {
         u8 *row = (u8 *) mCanvas[y];
-        bits    = (u8 *) data_020ddb30->mMemo[y - 4];
+        bits    = (u8 *) gGameData->mMemo[y - 4];
         for (s32 x = 2; x < 30; ++x) {
             for (s32 i = 0; i < 64; ++i) {
                 if (i & 1) {
-                    if (bits[(x - 2) * sizeof(data_020ddb30->mMemo[0][0]) + i / 8] & (1 << (i % 8))) {
+                    if (bits[(x - 2) * sizeof(gGameData->mMemo[0][0]) + i / 8] & (1 << (i % 8))) {
                         row[x * sizeof(mCanvas[0][0]) + i / 2] |= 0x10;
                     }
                 } else {
-                    if (bits[(x - 2) * sizeof(data_020ddb30->mMemo[0][0]) + i / 8] & (1 << (i % 8))) {
+                    if (bits[(x - 2) * sizeof(gGameData->mMemo[0][0]) + i / 8] & (1 << (i % 8))) {
                         row[x * sizeof(mCanvas[0][0]) + i / 2] |= 1;
                     }
                 }
@@ -303,68 +303,68 @@ u8 cMainMemo::HandleTouch(MenuTouch *touch, u8 result) {
                 if (touch->flags == 1) {
                     mSelection = button;
                 } else if (touch->flags == 4 && mSelection == button) {
-                    memset(data_020ddb30->mMemo, 0, sizeof(data_020ddb30->mMemo));
+                    memset(gGameData->mMemo, 0, sizeof(gGameData->mMemo));
                     for (s32 y = 4; y < 20; ++y) {
                         u8 *row  = (u8 *) mCanvas[y];
-                        u8 *bits = (u8 *) data_020ddb30->mMemo[y - 4];
+                        u8 *bits = (u8 *) gGameData->mMemo[y - 4];
                         for (s32 x = 2; x < 30; ++x) {
                             for (s32 i = 0; i < 64; ++i) {
                                 if (i & 1) {
                                     if (row[x * sizeof(mCanvas[0][0]) + i / 2] & 0xF0) {
-                                        bits[(x - 2) * sizeof(data_020ddb30->mMemo[0][0]) + i / 8] |= 1 << (i % 8);
+                                        bits[(x - 2) * sizeof(gGameData->mMemo[0][0]) + i / 8] |= 1 << (i % 8);
                                     }
                                 } else {
                                     if (row[x * sizeof(mCanvas[0][0]) + i / 2] & 0x0F) {
-                                        bits[(x - 2) * sizeof(data_020ddb30->mMemo[0][0]) + i / 8] |= 1 << (i % 8);
+                                        bits[(x - 2) * sizeof(gGameData->mMemo[0][0]) + i / 8] |= 1 << (i % 8);
                                     }
                                 }
                             }
                         }
                     }
                     ReturnToFieldMenu();
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
                 break;
             case 1:
                 if (touch->flags == 1) {
                     mSelection = button;
                     mTool      = 0;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 2:
                 if (touch->flags == 1) {
                     mSelection = button;
                     mTool      = 1;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 3:
                 if (touch->flags == 1) {
                     mSelection = button;
                     mBrushSize = 0;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 4:
                 if (touch->flags == 1) {
                     mSelection = button;
                     mBrushSize = 1;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 5:
                 if (touch->flags == 1) {
                     mSelection = button;
                     mBrushSize = 2;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 6:
                 if (touch->flags == 1) {
                     mSelection = button;
                     MI_CpuClear8(mCanvas, sizeof(mCanvas));
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
                 break;
             case 7:

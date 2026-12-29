@@ -33,10 +33,10 @@ u16 gEquipmentIcons[] = {0x3000, 0x3001, 0x3002, 0x3004, 0x3005, 0x3006, 0x3007,
 
 u16 data_020c4c98[] = {21, 20, 21, 21, 21, 33, 32, 31, 33, 33, 30, 29, 28, 27, 30, 26, 25, 24, 23, 22};
 
-u16 data_020c4cc0[] = {50, 49, 50, 50, 50, 90, 89, 88, 90, 90, 87, 86, 85, 84, 87, 83, 82, 81, 80, 79};
+u16 gCardSlotSequences[] = {50, 49, 50, 50, 50, 90, 89, 88, 90, 90, 87, 86, 85, 84, 87, 83, 82, 81, 80, 79};
 
-u16 data_020c4ce8[] = {0x3040, 0x3041, 0x3042, 0x3043, 0x3044, 0x3045, 0x3046, 0x3047, 0x3048, 0x3049, 0x304a,
-                       0x304b, 0x304c, 0x304d, 0x304e, 0x304f, 0x3050, 0x3051, 0x3052, 0x3053, 0x3054, 0x3057};
+u16 gConsumptionIcons[] = {0x3040, 0x3041, 0x3042, 0x3043, 0x3044, 0x3045, 0x3046, 0x3047, 0x3048, 0x3049, 0x304a,
+                           0x304b, 0x304c, 0x304d, 0x304e, 0x304f, 0x3050, 0x3051, 0x3052, 0x3053, 0x3054, 0x3057};
 
 static u16 sHeadgear[] = {3,  24, 12, 25, 17, 1, 5,  11, 27, 13, 7,  28, 15, 22, 23, 8,
                           29, 20, 2,  18, 16, 6, 21, 0,  26, 14, 10, 19, 4,  9,  30};
@@ -94,16 +94,16 @@ static u16 sShields[][5] = {
     {27, 28, 29, 30, 0xffff},
 };
 
-u16 data_020c509e[] = {475,    476,    474,    477,    478,    0xffff, 0xffff, 0xffff, 488,    493,    483,    498,
-                       481,    494,    489,    495,    485,    496,    480,    480,    480,    480,    486,    486,
-                       486,    482,    482,    482,    484,    484,    487,    487,    487,    487,    0xffff, 479,
-                       0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-                       0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
-                       0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 490,    490,    490,    490,    0xffff,
-                       0xffff, 487,    490,    492,    0xffff, 482,    497,    491,    479,    0xffff, 0xffff, 0xffff,
-                       0xffff, 0xffff, 0xffff, 483,    475,    478,    475,    476,    474,    477,    478};
+u16 gMapNameMessages[] = {475,    476,    474,    477,    478,    0xffff, 0xffff, 0xffff, 488,    493,    483,    498,
+                          481,    494,    489,    495,    485,    496,    480,    480,    480,    480,    486,    486,
+                          486,    482,    482,    482,    484,    484,    487,    487,    487,    487,    0xffff, 479,
+                          0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+                          0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff,
+                          0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 0xffff, 490,    490,    490,    490,    0xffff,
+                          0xffff, 487,    490,    492,    0xffff, 482,    497,    491,    479,    0xffff, 0xffff, 0xffff,
+                          0xffff, 0xffff, 0xffff, 483,    475,    478,    475,    476,    474,    477,    478};
 
-u16 data_020c515c[] = {
+u16 gSkillIcons[] = {
     0x310d, 0x310e, 0x310f, 0x3100, 0x3101, 0x3102, 0x3110, 0x3111, 0x3112, 0x3103, 0x3104, 0x3105, 0x3106, 0x3107,
     0x3113, 0x3108, 0x3109, 0x310a, 0x310b, 0x310c, 0x3215, 0x3200, 0x3201, 0x3202, 0x3203, 0x3204, 0x3205, 0x3206,
     0x3207, 0x3208, 0x3209, 0x320a, 0x320b, 0x320c, 0x320d, 0x320e, 0x320f, 0x3210, 0x3211, 0x3212, 0x3213, 0x3214,
@@ -175,7 +175,7 @@ static char sMaleBluePalette[] = "sis1703_blue_m.NCLR";
 
 static char sFemaleGrayPalette[] = "sis1788_gray_f.NCLR";
 
-const char *data_020c4d54[] = {sMaleWhitePalette,    sMalePinkPalette,     sMaleYellowPalette,   sMaleBluePalette,
+const char *gFacePalettes[] = {sMaleWhitePalette,    sMalePinkPalette,     sMaleYellowPalette,   sMaleBluePalette,
                                sMalePurplePalette,   sMaleOrangePalette,   sMaleBrownPalette,    sMaleGreenPalette,
                                sFemaleWhitePalette,  sFemalePinkPalette,   sFemaleYellowPalette, sFemaleBluePalette,
                                sFemalePurplePalette, sFemaleOrangePalette, sFemaleBrownPalette,  sFemaleGreenPalette,
@@ -183,8 +183,8 @@ const char *data_020c4d54[] = {sMaleWhitePalette,    sMalePinkPalette,     sMale
 
 // Keep the shared tables grouped with the local tables. The linker drops this reference.
 extern const void *const gJobDataTables[] = {
-    gEquipmentIcons, data_020c4c98, data_020c4cc0,   data_020c4ce8, data_020c4d54, gSundriesIcons,
-    gMapCategories,  gCardArtIds,   gEventItemIcons, data_020c509e, data_020c515c,
+    gEquipmentIcons, data_020c4c98, gCardSlotSequences, gConsumptionIcons, gFacePalettes, gSundriesIcons,
+    gMapCategories,  gCardArtIds,   gEventItemIcons,    gMapNameMessages,  gSkillIcons,
 };
 
 // Fake match: the dual-wield loop advances by one row and keeps the two column offsets in registers.

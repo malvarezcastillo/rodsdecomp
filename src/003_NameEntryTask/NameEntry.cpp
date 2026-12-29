@@ -114,7 +114,7 @@ void NameEntry::Init() {
         LoadSub();
     }
     if (!mBuffer.mData) {
-        mBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_nameEntry.msg", 0));
+        mBuffer.LoadFile(gGameData->GetLocalizedPath("msg_nameEntry.msg", 0));
         mMessage.SetData(mBuffer.mData);
         mMessage.SetMessage(0);
         mMessage.mLineSpacing = 4;
@@ -147,36 +147,36 @@ void NameEntry::LoadMain() {
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mMainTextChars, 2, 32 * 24);
     {
         MenuCharacters chars;
-        chars.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCGR"));
+        chars.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &chars);
     }
     {
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCLR"));
+        palette.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &palette);
     }
-    mCells.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCER"));
-    mAnimations.Load(data_020ddb30->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NANR"));
+    mCells.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NCER"));
+    mAnimations.Load(gGameData->Get2DPath("/nameEntry/obj/sis15b0_name_obj.NANR"));
     mAnimation.Init(mCells.mData, mAnimations.mData, NULL);
     mAnimation.SetSequence(17, true);
     cBuffer file(0);
-    file.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncl.bin"));
+    file.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncl.bin"));
     {
         cNcl palette(file.mData);
         CopyMainBgPalette(mMainPalette, palette);
     }
-    file.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncg.bin"));
+    file.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg_ncg.bin"));
     {
         cNcg chars(file.mData);
         CopyMainBgChars(mMainChars, chars, 12);
     }
     LoadDialog(mState);
-    file.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg2_nsc.bin"));
+    file.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg2_nsc.bin"));
     {
         cNsc screen(file.mData);
         CopyBgScreen(screen, mMainBg3, mMainChars, mMainPalette, 3);
     }
-    LoadPalette(&mMainTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0), true);
+    LoadPalette(&mMainTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0), true);
     InitTextMap(mMainBg1, mMainTextChars, mMainTextPalette, 1);
 }
 
@@ -239,15 +239,15 @@ void NameEntry::LoadSub() {
             style = 1;
             hair  = 1;
         } else if (mType == 1) {
-            style = data_020ddb30->mUnits[1].mAppearance.mHead;
-            hair  = data_020ddb30->mUnits[1].mAppearance.mPalette;
+            style = gGameData->mUnits[1].mAppearance.mHead;
+            hair  = gGameData->mUnits[1].mAppearance.mPalette;
         } else {
-            u8 id       = data_020ddb30->mNameEntryType + 1;
-            cUnit *unit = data_020ddb30->GetUnit(id);
+            u8 id       = gGameData->mNameEntryType + 1;
+            cUnit *unit = gGameData->GetUnit(id);
             style       = unit->mAppearance.mHead;
             hair        = unit->mAppearance.mPalette;
         }
-        cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+        cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
         char path[256] = {0};
         u8 gender      = style / 23;
         u8 color       = hair % 8 + gender * 8;
@@ -261,7 +261,7 @@ void NameEntry::LoadSub() {
         }
         {
             MenuPalette palette;
-            sprintf(path, "%s", data_020c4d54[color]);
+            sprintf(path, "%s", gFacePalettes[color]);
             palette.Load(path);
             LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mFacePalette, &palette);
         }
@@ -273,52 +273,52 @@ void NameEntry::LoadSub() {
 
     cBuffer file(0);
     if (mType == 0 || mType == 1 || mType == 3) {
-        file.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+        file.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
         {
             cNcl palette(file.mData);
             s32 size = palette.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
         }
-        file.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+        file.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
         {
             cNcg chars(file.mData);
             s32 size = chars.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars2, 5, size);
             MI_CpuCopyFast(chars.GetTiles(), mSubChars2.GetAddress(), size);
         }
-        file.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1800_name_bg1_nsc.bin"));
+        file.Load(gGameData->Get2DPath("/down_menu/bg/sis1800_name_bg1_nsc.bin"));
         {
             cNsc map(file.mData);
             CopyBgScreen(map, mSubBg2, mSubChars2, mSubPalette, 2);
         }
-        file.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1800_name_bg0_nsc.bin"));
+        file.Load(gGameData->Get2DPath("/down_menu/bg/sis1800_name_bg0_nsc.bin"));
         {
             cNsc map(file.mData);
             CopyBgScreen(map, mSubBg0, mSubChars2, mSubPalette, 0);
         }
     } else {
-        file.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
+        file.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
         {
             cNcl palette(file.mData);
             s32 size = palette.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mSubPalette, size);
             MI_CpuCopyFast(palette.GetColors(), mSubPalette.GetAddress(), size);
         }
-        file.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1960_text_bg_ncg.bin"));
+        file.Load(gGameData->Get2DPath("/up_menu/bg/sis1960_text_bg_ncg.bin"));
         {
             cNcg chars(file.mData);
             s32 size = chars.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mSubChars2, 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mSubChars2.GetAddress(), size);
         }
-        file.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1960_text_bg1_nsc.bin"));
+        file.Load(gGameData->Get2DPath("/up_menu/bg/sis1960_text_bg1_nsc.bin"));
         {
             cNsc map(file.mData);
             CopyBgScreen(map, mSubBg3, mSubChars2, mSubPalette, 3);
         }
     }
-    LoadPalette(&mSubTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0), false);
+    LoadPalette(&mSubTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0), false);
     InitTextMap(mSubBg1, mSubTextChars, mSubTextPalette, 1);
     if (mType != 0 && mType != 1 && mType != 3) {
         GXS_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3);
@@ -360,14 +360,14 @@ void NameEntry::UpdateKeyboard() {
         mTouch.Check(224, 176, 24, 16, 2);
         if (mTouch.Released() && mTouch.mButton == 2) {
             mState = 4;
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
 }
 
 bool NameEntry::IsDuplicate() {
     for (u16 i = 0; i <= 15; ++i) {
-        cUnit *unit = data_020ddb30->GetUnit(i);
+        cUnit *unit = gGameData->GetUnit(i);
         if (!mType && (i == 0 || i == 1)) {
             continue;
         }
@@ -417,11 +417,11 @@ void NameEntry::UpdateConfirmation() {
         u16 x      = mTouch.mX;
         if (mTouch.InButton(x, y, width, height, mTouch.mTouch.flags & MenuTouch::Released)) {
             if (!mTouch.mButton) {
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 Accept();
             }
             if (mTouch.mButton == 1) {
-                data_020ddbd8->PlaySound(1);
+                gSoundManager->PlaySound(1);
                 mState = 0;
                 LoadDialog(mState);
                 mKeyboard.Reset();
@@ -432,7 +432,7 @@ void NameEntry::UpdateConfirmation() {
 
 void NameEntry::UpdateError() {
     if (mTouch.mTouch.flags & MenuTouch::Released) {
-        data_020ddbd8->PlaySound(0);
+        gSoundManager->PlaySound(0);
         mState = 0;
         LoadDialog(mState);
         mKeyboard.Reset();
@@ -458,17 +458,17 @@ void NameEntry::LoadDialog(u8 state) {
     u32 palette = mMainPalette.mFirstPalette;
     switch (state) {
         case 0:
-            file.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg1_nsc.bin"));
+            file.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg1_nsc.bin"));
             map.SetData(file.mData);
             CopyDialog(map, mMainBg2, mMainChars, palette);
             break;
         case 1:
-            file.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15b0_naka_bg1_nsc.bin"));
+            file.Load(gGameData->Get2DPath("/nameEntry/bg/sis15b0_naka_bg1_nsc.bin"));
             map.SetData(file.mData);
             CopyDialog(map, mMainBg2, mMainChars, palette);
             break;
         case 2:
-            file.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15b0_naka_bg1_nsc.bin"));
+            file.Load(gGameData->Get2DPath("/nameEntry/bg/sis15b0_naka_bg1_nsc.bin"));
             map.SetData(file.mData);
             CopyDialog(map, mMainBg2, mMainChars, palette);
             break;
@@ -536,13 +536,13 @@ void NameEntry::DrawConfirmationText() {
     DrawMessage(30, mText, &mMessage, 10, 2, 1, 0);
     int spacing = 24;
     int offset  = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 0;
         offset  = 8;
     }
     DrawMessage(25, mText, &mMessage, 71 + offset, button == 0 ? 151 : 150, 0, spacing);
     offset = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         offset = 12;
     }
     DrawMessage(26, mText, &mMessage, 151 + offset, button == 1 ? 151 : 150, 0, 0);
@@ -604,19 +604,19 @@ void NameEntry::DrawSub() {
                 sp    = -1;
                 job   = 0;
             } else if (mType == 1) {
-                base  = data_020ddb30->mUnits[1].mStats.mBaseLevel;
-                level = data_020ddb30->mUnits[1].mStats.mJobLevel;
-                hp    = data_020ddb30->mUnits[1].mStats.mMaxHp;
-                sp    = data_020ddb30->mUnits[1].mStats.mMaxSp;
+                base  = gGameData->mUnits[1].mStats.mBaseLevel;
+                level = gGameData->mUnits[1].mStats.mJobLevel;
+                hp    = gGameData->mUnits[1].mStats.mMaxHp;
+                sp    = gGameData->mUnits[1].mStats.mMaxSp;
                 job   = 15;
             } else {
-                u8 id       = data_020ddb30->mNameEntryType + 1;
-                cUnit *unit = data_020ddb30->GetUnit(id);
+                u8 id       = gGameData->mNameEntryType + 1;
+                cUnit *unit = gGameData->GetUnit(id);
                 base        = unit->mStats.mBaseLevel;
                 level       = unit->mStats.mJobLevel;
                 hp          = unit->mStats.mMaxHp;
                 sp          = unit->mStats.mMaxSp;
-                job         = data_020ddb30->GetUnit(id)->mAppearance.mJob % 17;
+                job         = gGameData->GetUnit(id)->mAppearance.mJob % 17;
             }
             DrawName(mKeyboard.mText, mText, &mMessage, 60, 67, false);
             DrawMessage(job, mText, &MenuManager::GetInstance()->mJobMessage, 60, 83, 1, 0);

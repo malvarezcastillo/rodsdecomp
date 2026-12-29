@@ -78,7 +78,7 @@ public:
 };
 
 cMainInterrupt::cMainInterrupt() :
-    mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
+    mMessage(64 * gGameData->GetTextCapacityMultiplier()),
     mMessageBuffer(0) {
     mMenuId                                     = 32;
     mNextMenuId                                 = 32;
@@ -126,7 +126,7 @@ void cMainInterrupt::AllocateScreens() {
 void cMainInterrupt::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     {
         MenuCharacters file;
         file.Load("sis151d_short_ic.NCGR");
@@ -150,7 +150,7 @@ void cMainInterrupt::LoadGraphics() {
         MenuManager::GetInstance()->GetMainObjPalette()->AllocatePalettes(&mFacePalettes[i], 1);
     }
     this->LoadFaces();
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load("sis1506_menu_bg_ncl.bin");
@@ -177,9 +177,9 @@ void cMainInterrupt::LoadGraphics() {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mMessageBuffer.mData) {
-        mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_interrupt.msg", 0));
+        mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_interrupt.msg", 0));
         mMessage.SetData(mMessageBuffer.mData);
         mMessage.SetMessage(0);
         this->ResetText();
@@ -193,9 +193,9 @@ void cMainInterrupt::Init() {
     if (mState != 0) {
         return;
     }
-    data_020ddb08->SaveUnit(0);
-    data_020ddb08->SaveUnit(1);
-    data_020ddb08->SaveUnit(2);
+    gCharacterManager->SaveUnit(0);
+    gCharacterManager->SaveUnit(1);
+    gCharacterManager->SaveUnit(2);
     this->InitGraphics();
     this->AllocateScreens();
     this->LoadGraphics();
@@ -248,7 +248,7 @@ void cMainInterrupt::LoadPalette(cNtrPltRamBlk *block, const char *path) {
 void cMainInterrupt::DrawText() {
     MenuManager::GetInstance()->SetMenuMessage(93);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
-    cCharacter *leader = data_020ddb08->GetCharacter(0);
+    cCharacter *leader = gCharacterManager->GetCharacter(0);
     mMessage.Format(leader->mName);
     this->DrawMessage(mText, 32, 1, &mMessage, false, 144, 44, 0, 0);
     mMessage.SetMessage(leader->mJob + 6);
@@ -272,7 +272,7 @@ void cMainInterrupt::DrawText() {
     }
     if (mStep >= 0 && mStep < 16) {
         s32 offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 2;
         }
         s32 y = MenuManager::GetInstance()->GetButtonState(0) ? 155 : 154;
@@ -280,7 +280,7 @@ void cMainInterrupt::DrawText() {
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 76 + offset, y, 0, 0);
 
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 12;
         }
         y = MenuManager::GetInstance()->GetButtonState(1) ? 155 : 154;
@@ -385,7 +385,7 @@ u8 cMainInterrupt::HandleTouch(MenuTouch *touch, u8 result) {
                 }
                 if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == 0) {
                     mStep = 16;
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                 }
             }
             if (this->HitButton(touch, 1)) {
@@ -401,12 +401,12 @@ u8 cMainInterrupt::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetMainMenu()->Close();
                     MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                     MenuManager::GetInstance()->GetSubMenu()->Close();
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
             }
             break;
         case 16:
-            data_020ddb30->SavePartyPositions();
+            gGameData->SavePartyPositions();
             SaveManager::GetInstance()->Start(6);
             mMessageId = 1;
             ++mStep;
@@ -435,13 +435,13 @@ u8 cMainInterrupt::HandleTouch(MenuTouch *touch, u8 result) {
             }
             break;
         case 32:
-            data_020ddbd8->PlaySound(33);
+            gSoundManager->PlaySound(33);
             mMessageId = 2;
             ++mStep;
             break;
         case 33:
             if (touch->flags & 4) {
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 GX_DispOff();
                 GXS_DispOff();
                 OS_WaitVBlankIntr();
@@ -470,10 +470,10 @@ bool cMainInterrupt::CancelButton(MenuTouch *touch, u8 index) {
 }
 
 void cMainInterrupt::LoadFaces() {
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/face"));
+    cFile::ChangeDir(gGameData->Get2DPath("/up_menu/face"));
     this->FreeFaces();
     for (s32 i = 0; i < 3; ++i) {
-        cCharacter *character = data_020ddb08->GetCharacter(i);
+        cCharacter *character = gCharacterManager->GetCharacter(i);
         if (!character) {
             mFaces[i].mLoaded = false;
             continue;
@@ -486,7 +486,7 @@ void cMainInterrupt::LoadFaces() {
         u16 id                         = 0x1600 + gender * 0x80 + face;
         sprintf(path, "sis%4x_%d_%c.NCGR", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mChars.Load(path);
-        sprintf(path, "%s", data_020c4d54[color]);
+        sprintf(path, "%s", gFacePalettes[color]);
         mFaces[i].mPalette.Load(path);
         sprintf(path, "sis%4x_%d_%c.NCER", id, face + 1, gender == 0 ? 'm' : 'f');
         mFaces[i].mCells.Load(path);

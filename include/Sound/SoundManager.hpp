@@ -36,4 +36,4 @@ private:
     /* 24 */
 };
 
-extern SoundManager *data_020ddbd8;
+extern SoundManager *gSoundManager;

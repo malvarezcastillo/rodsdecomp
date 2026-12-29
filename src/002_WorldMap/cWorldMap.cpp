@@ -296,7 +296,7 @@ void cWorldMap::Draw() {
         Renderer *renderer = Renderer::GetInstance();
         renderer->Add(mModels);
     }
-    data_020ddb08->Draw();
+    gCharacterManager->Draw();
     Renderer::GetInstance()->Draw();
     DrawUpper();
     DrawLower();
@@ -308,7 +308,7 @@ void cWorldMap::WaitVBlank(int count) {
     NNS_GfdDoVramTransfer();
     GX_BeginLoadTex();
     GX_BeginLoadTexPltt();
-    data_020ddb08->UploadTextures(0);
+    gCharacterManager->UploadTextures(0);
     GX_EndLoadTex();
     GX_EndLoadTexPltt();
     MI_CpuCopyFast(mMainOam.mObjects, (void *) HW_OAM, HW_OAM_SIZE);
@@ -460,10 +460,10 @@ void cWorldMap::HandleTouch() {
             if (hit == mHighlight) {
                 mConfirm = true;
             } else {
-                data_020ddbd8->PlaySound(3);
+                gSoundManager->PlaySound(3);
             }
         } else if (mTouch.flags == MenuTouch::Released && mConfirm == true) {
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
             if (hit == mHighlight && hit != mCurrent) {
                 mDestination = hit;
                 if (mState == Scrolled) {
@@ -709,7 +709,7 @@ void cWorldMap::DrawLower() {
     }
     mMessage.SetMessage(message);
     int spacing = 12;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 6;
     }
     DrawMessage(tiles, 4, &mMessage, 0, 0, 0, spacing);
@@ -720,7 +720,7 @@ void cWorldMap::DrawLower() {
     DrawString(tiles, 4, flag, 264, 0, 1, 6);
     char value[16];
     memset(value, 0, sizeof(value));
-    sprintf(value, "-%1d", data_020ddb30->mFlags->Test(mFlag));
+    sprintf(value, "-%1d", gGameData->mFlags->Test(mFlag));
     DrawString(tiles, 4, value, 330, 0, 1, 6);
     char progress[16];
     memset(progress, 0, sizeof(progress));
@@ -731,7 +731,7 @@ void cWorldMap::DrawLower() {
     u32 point;
     for (u32 i = 0; i < 31; ++i) {
         point = i + 2;
-        if (data_020ddb30->mFlags->Test(200 + i) || data_020ddb30->mFlags->Test(250 + i)) {
+        if (gGameData->mFlags->Test(200 + i) || gGameData->mFlags->Test(250 + i)) {
             if (mLower[point][0] >= -16 && mLower[point][0] <= 256 && mLower[point][1] >= -16 && mLower[point][1] <= 192) {
                 mMainOam.DrawAnimation(&mMainMarker, mLower[point][0] - 8, mLower[point][1] - 8, mMainObjChars.mTileOffset,
                                        mMainObjPltt.mFirstPalette, 0);
@@ -820,9 +820,9 @@ int cWorldMap::GetLowerSequence(int index) {
 
 void cWorldMap::EnterField() {
     WorldMapData::GetInstance()->CallPoint(mDestination);
-    data_020ddb30->mMapType = WorldMapData::GetInstance()->mMapType;
-    data_020ddb30->mMapNo   = WorldMapData::GetInstance()->mMapNo;
-    data_020ddb30->mPosNo   = 0;
+    gGameData->mMapType = WorldMapData::GetInstance()->mMapType;
+    gGameData->mMapNo   = WorldMapData::GetInstance()->mMapNo;
+    gGameData->mPosNo   = 0;
     GetGameData()->mFlags->Clear(250 + mDestination);
     cTaskID::GetInstance()->mNext = 2;
     FadeManager::GetInstance()->FadeOut(true, true, 0, 8);

@@ -100,17 +100,17 @@ void cMessage::SetMessage(s32 index, s32 page) {
             ++length;
             newPage = true;
         } else if (ch == 0xfffb) {
-            AppendUtf8(dst, ch, data_020ddb30->mUnits[0].mName, copy, length);
+            AppendUtf8(dst, ch, gGameData->mUnits[0].mName, copy, length);
         } else if (ch == 0xfffa) {
-            AppendUtf8(dst, ch, data_020ddb30->mUnits[1].mName, copy, length);
+            AppendUtf8(dst, ch, gGameData->mUnits[1].mName, copy, length);
             ++length;
         } else if (ch == 0xfff9) {
             AppendUtf8(dst, ch, cGuildManager::GetInstance()->mName, copy, length);
             ++length;
         } else if (ch == 0xfff8) {
-            cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnitNameId);
+            cCharacter *character = gCharacterManager->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnitNameId);
             if (!character) {
-                cCharacterManager &manager = *data_020ddb08;
+                cCharacterManager &manager = *gCharacterManager;
                 character                  = manager.GetCharacter(0);
             }
             AppendUtf8(dst, ch, character->mName, copy, length);

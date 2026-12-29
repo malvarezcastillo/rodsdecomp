@@ -41,7 +41,7 @@ cMenuTask::cMenuTask() {
     GX_ResetBankForOBJ();
     GX_ResetBankForBGExtPltt();
     GX_ResetBankForSubBGExtPltt();
-    if (data_020ddb30->mMode == 9 || MenuManager::GetInstance()->mKeepSubMenu) {
+    if (gGameData->mMode == 9 || MenuManager::GetInstance()->mKeepSubMenu) {
         GX_SetBankForTex(GX_VRAM_TEX_01_AB);
         GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_F);
         GX_SetBankForBG(GX_VRAM_BG_128_D);
@@ -64,23 +64,23 @@ cMenuTask::cMenuTask() {
         MenuManager::GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_OBJ_16_I);
     }
     for (s32 i = 0; i < 3; ++i) {
-        data_020ddb08->SaveUnit(i);
+        gCharacterManager->SaveUnit(i);
     }
     mFraction = 0;
 }
 
 cMenuTask::~cMenuTask() {
     if ((MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 && MenuManager::GetInstance()->GetMode() != 26 &&
-         data_020ddb30->mMode != 12) ||
+         gGameData->mMode != 12) ||
         MenuManager::GetInstance()->mKeepSubMenu) {
         MenuManager::GetInstance()->ReleaseMenus(false, true);
     } else {
         MenuManager::GetInstance()->ReleaseMenus(true, true);
-        if (data_020ddb30->mMode == 12) {
-            data_020ddb30->mMode = 7;
+        if (gGameData->mMode == 12) {
+            gGameData->mMode = 7;
         }
     }
-    GameData *game = data_020ddb30;
+    GameData *game = gGameData;
     if (game->mNameEntryType == 3) {
         game->mNameEntryType = 0;
     }
@@ -88,7 +88,7 @@ cMenuTask::~cMenuTask() {
 
 s32 cMenuTask::Init() {
     this->MakeCurrent();
-    if ((data_020ddb30->mMode != 9 && !MenuManager::GetInstance()->mKeepSubMenu) ||
+    if ((gGameData->mMode != 9 && !MenuManager::GetInstance()->mKeepSubMenu) ||
         MenuManager::GetInstance()->GetPreviousMode() == 26) {
         s32 next = MenuManager::GetInstance()->mSubMenu->mNextMenuId;
         MenuManager::GetInstance()->LoadMenu(true, next);
@@ -103,20 +103,20 @@ s32 cMenuTask::Init() {
 }
 
 void cMenuTask::InitScene() {
-    Scene3DSettings settings = data_020b4580[0];
+    Scene3DSettings settings = gScene3DSettings[0];
     settings.mClearAlpha     = 0;
     this->ApplySettings(&settings);
     u16 percent                              = MenuManager::GetInstance()->GetMainMenu()->mMenuId == 49 ? 100 : 136;
     fx32 distance                            = (fx32) (35712.0f * (percent / 100.0f));
     Renderer::GetInstance()->mCameraDistance = distance;
-    const VecFx32 &target                    = data_020ddb30->mCamera.mTarget;
+    const VecFx32 &target                    = gGameData->mCamera.mTarget;
     Renderer *renderer                       = Renderer::GetInstance();
     renderer->LookAt(target);
 }
 
 void cMenuTask::Update() {
     if (!FadeManager::GetInstance()->mFading) {
-        switch (data_020ddb30->mMode) {
+        switch (gGameData->mMode) {
             case 7:
                 cTaskID::GetInstance()->mNext = 2;
                 mRunning                      = 0;
@@ -135,18 +135,18 @@ void cMenuTask::Update() {
                 this->UpdateMenus();
                 break;
             case 0:
-                data_020ddb08->RemovePartyMember(0);
+                gCharacterManager->RemovePartyMember(0);
                 cTaskID::GetInstance()->mNext = 1;
                 mRunning                      = 0;
                 break;
             case 1:
-                data_020ddb08->RemovePartyMember(0);
+                gCharacterManager->RemovePartyMember(0);
                 if (MenuManager::GetInstance()->GetMainMenu()->mNextMenuId == 10) {
                     cTaskID::GetInstance()->mNext = 6;
                     mRunning                      = 0;
                 } else if (MenuManager::GetInstance()->GetMainMenu()->mNextMenuId == 12) {
-                    data_020ddb30->mNameEntryType = 1;
-                    data_020ddb30->mMode          = 2;
+                    gGameData->mNameEntryType     = 1;
+                    gGameData->mMode              = 2;
                     cTaskID::GetInstance()->mNext = 5;
                     mRunning                      = 0;
                 }
@@ -165,7 +165,7 @@ void cMenuTask::UpdateMenus() {
     mFraction = FX_Modf(step, &step);
     if (MenuManager::GetInstance()->mShowCharacters) {
         for (s32 i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+            cCharacter *character = gCharacterManager->GetCharacter(i + 29);
             if (character != NULL) {
                 character->Update(FX32_ONE);
                 u8 effect = character->mEffectId;
@@ -181,13 +181,13 @@ void cMenuTask::UpdateMenus() {
     MenuManager::GetInstance()->Update(FX32_ONE);
     MenuTouch touch;
     GetTouch(&touch);
-    data_020ddbbc->HandleTouch(0, &touch);
+    gFieldController->HandleTouch(0, &touch);
 }
 
 void cMenuTask::Draw() {
     if (MenuManager::GetInstance()->mShowCharacters) {
         for (s32 i = 0; i < 3; ++i) {
-            cCharacter *character = data_020ddb08->GetCharacter(i + 29);
+            cCharacter *character = gCharacterManager->GetCharacter(i + 29);
             if (character != NULL) {
                 character->Draw();
                 u8 effect = character->mEffectId;
@@ -218,7 +218,7 @@ void cMenuTask::WaitVBlank(s32 arg) {
         NNS_GfdDoVramTransfer();
         GX_BeginLoadTex();
         GX_BeginLoadTexPltt();
-        data_020ddb08->UploadTextures(0);
+        gCharacterManager->UploadTextures(0);
         EffectManager::GetInstance()->UploadTextures(0);
         cPartikun::UploadTextures(false);
         GX_EndLoadTex();
@@ -241,7 +241,7 @@ void cMenuTask::WaitVBlank(s32 arg) {
 
 s32 cMenuTask::Exit() {
     if ((MenuManager::GetInstance()->GetSubMenu()->mMenuId == 5 && MenuManager::GetInstance()->GetMode() != 26 &&
-         MenuManager::GetInstance()->GetMainMenu()->mMenuId != 29 && data_020ddb30->mMode != 12) ||
+         MenuManager::GetInstance()->GetMainMenu()->mMenuId != 29 && gGameData->mMode != 12) ||
         MenuManager::GetInstance()->mKeepSubMenu) {
         FadeManager::GetInstance()->FadeOut(true, false, false, 8);
     } else {

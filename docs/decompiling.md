@@ -105,7 +105,7 @@ The compiler chooses registers and stack slots from the form of the source. Thes
 - `start += count` and a new variable `tailStart = start + count` lead to different registers in the whole function, from its first instruction on. `CFlag::SetRange` has an example.
 - `*dst++ = ch;` and `*dst = ch; ++dst;` give the same instructions with other registers. So do `x = (a ? b : c) - d;` and an `if` with two complete assignments. `cMessage.cpp` has examples of both.
 - The operands of a multiplication change places if a factor gets its own variable or the calculation moves into an inline function, as in `cApfBin::IntersectWalls`.
-- An inline function that returns a global variable gives other registers than the variable itself. `cMultiStart::vfunc_5C` only matches with `GetGameData()`, not with `data_020ddb30`.
+- An inline function that returns a global variable gives other registers than the variable itself. `cMultiStart::vfunc_5C` only matches with `GetGameData()`, not with `gGameData`.
 - The type of a local variable matters even when its value stays the same. In `LotinDraw.hpp`, `s32 sequence` instead of `u16 sequence` moves another load. An enum type instead of `s32` can change where a value is loaded, as with `CharacterAppearance::UnitId` in `cMainEquipSelect::CompareEquipment`.
 - `a ? 0 : 1` and the same expression with two enumerators give `movne` and `moveq` in the opposite order. `cMultiCharMake::SetPage` has an example.
 - `Equipment item; item = *source;` copies member by member and leaves out the members that nothing uses. `Equipment item = *source;` copies the whole structure. `cMainCard::DrawDialogText` has an example.

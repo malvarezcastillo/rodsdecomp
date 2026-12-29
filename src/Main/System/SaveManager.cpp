@@ -109,7 +109,7 @@ void SaveManager::Write() {
                 mStep = WAIT_FIRST;
             } else {
                 // A region with one copy always uses version 1.
-                data_020ddb30->mSaveVersion = 1;
+                gGameData->mSaveVersion = 1;
                 region->mEncode(mBuffer);
                 CARD_WriteAndVerifyEepromAsync(region->mAddress[0], mBuffer, region->mSize, NULL, NULL);
                 mStep = WAIT_DATA;
@@ -136,14 +136,14 @@ void SaveManager::Write() {
             if (result == SUCCESS) {
                 s32 slot;
                 if (mVersions[0] == mVersions[1]) {
-                    slot                        = 0;
-                    data_020ddb30->mSaveVersion = mVersions[0] + 1;
+                    slot                    = 0;
+                    gGameData->mSaveVersion = mVersions[0] + 1;
                 } else if (mVersions[0] < mVersions[1]) {
-                    slot                        = 0;
-                    data_020ddb30->mSaveVersion = mVersions[1] + 1;
+                    slot                    = 0;
+                    gGameData->mSaveVersion = mVersions[1] + 1;
                 } else {
-                    slot                        = 1;
-                    data_020ddb30->mSaveVersion = mVersions[0] + 1;
+                    slot                    = 1;
+                    gGameData->mSaveVersion = mVersions[0] + 1;
                 }
                 region->mEncode(mBuffer);
                 CARD_WriteAndVerifyEepromAsync(region->mAddress[slot], mBuffer, region->mSize, NULL, NULL);
@@ -526,9 +526,9 @@ void SaveManager::Start(s32 request) {
         return;
     }
     if (request == 2) {
-        data_020ddb30->mSaveSlot = 0;
+        gGameData->mSaveSlot = 0;
     } else if (request == 4) {
-        data_020ddb30->mSaveSlot = 1;
+        gGameData->mSaveSlot = 1;
     }
     const Request *entry = &mRequests[request];
     mOperation           = entry->mOperation;

@@ -613,7 +613,7 @@ void MenuManager::CancelSkill(bool stop) {
 
 void MenuManager::CancelShortcutSkill(s32 stop) {
     if (mMainMenu && mMainMenu->mMenuId == 10) {
-        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
+        gFieldController->SetMode(FieldController::MODE_FIELD);
         static_cast<cMainEffect *>(GetInstance()->GetMainMenu())->CancelSkill(stop);
         GetInstance()->mShortcutSlot = 4;
     }
@@ -652,7 +652,7 @@ void MenuManager::ChangeMenus(s32 mainMenu, s32 subMenu) {
     mSubMenu->mState       = 7;
     mMainMenu->mNextMenuId = mainMenu;
     mMainMenu->mState      = 7;
-    data_020ddbbc->SetMode(FieldController::MODE_MENU);
+    gFieldController->SetMode(FieldController::MODE_MENU);
     GetGameData()->mMode = 6;
 }
 

@@ -6,7 +6,7 @@
 #include "System/cTaskManager.hpp"
 
 inline SaveManager::Result ReadMenuSave(SaveData *data, s32 request) {
-    data_020ddb30->mSaveData = data;
+    gGameData->mSaveData = data;
     SaveManager::GetInstance()->Start(request);
     while (SaveManager::GetInstance()->mOperation != SaveManager::IDLE) {
         cTaskManager::GetInstance()->GetThread()->Sleep();

@@ -384,8 +384,8 @@ struct GameData {
     void UpdateContinueTown();
 };
 
-extern GameData *data_020ddb30;
+extern GameData *gGameData;
 
 inline GameData *GetGameData() {
-    return data_020ddb30;
+    return gGameData;
 }

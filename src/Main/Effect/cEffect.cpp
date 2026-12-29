@@ -38,7 +38,7 @@ void cEffect::Attach(EffectParams *params, u8 slot, const cVecFx32 &offset, u16 
     mSlot      = slot;
     mOffset.Set(offset);
     cVecFx32 position;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     position.Set(0, 0, 0);
     if (character) {
         position.Set(character->GetPosition());
@@ -100,7 +100,7 @@ bool cEffect::Update(fx32 elapsed) {
         }
     }
     if (mParams.mFlags & 0x1000) {
-        cCharacter *character = data_020ddb08->GetCharacter(mSlot);
+        cCharacter *character = gCharacterManager->GetCharacter(mSlot);
         if (character) {
             cVecFx32 position;
             position.Set(character->GetPosition());

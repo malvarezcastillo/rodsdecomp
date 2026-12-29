@@ -24,7 +24,7 @@ The full build links every module and reproduces the ROM. All of the game's code
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
 - The game itself (`src`)
 
-Some functions only match with a trick, and many functions and members don't have a real name yet. See [Fake matches](docs/decompiling.md#fake-matches) and [CONTRIBUTING.md](CONTRIBUTING.md#names).
+Some functions only match with a trick, and some functions and members don't have a real name yet. See [Fake matches](docs/decompiling.md#fake-matches) and [CONTRIBUTING.md](CONTRIBUTING.md#names).
 
 The build takes the BIOS calls, a few version strings and some data from your ROM: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service.
 
@@ -42,6 +42,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/decompiling.md](docs/decompilin
 - [Overlays](docs/overlays.md)
 - [Class hierarchy](docs/classes.md)
 - [Scripts](docs/scripts.md)
+- [Multiplayer protocol](docs/network.md)
 
 ## Credits
 The project structure and build tools come from [zeldaret/ph](https://github.com/zeldaret/ph) (CC0), which is built on [ds-decomp](https://github.com/AetiasHax/ds-decomp), [ds-rom](https://github.com/AetiasHax/ds-rom), [objdiff](https://github.com/encounter/objdiff) and [wibo](https://github.com/decompals/wibo).

@@ -44,7 +44,7 @@ public:
 };
 
 cFieldGuild::cFieldGuild() :
-    mFameMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mFameMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mFameBuffer(0) {
     mSelf       = this;
     mMenuId     = 5;
@@ -90,71 +90,71 @@ void cFieldGuild::LoadGraphics() {
     MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 1, 32 * 24);
     {
         MenuCharacters file;
-        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
+        file.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &file);
     }
     {
         MenuPalette file;
-        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
+        file.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &file);
     }
-    mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
-    mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
+    mCells.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
+    mAnimations.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
     cBuffer buffer(0);
     if (MenuManager::GetInstance()->GetMainMenu()->mMenuId == 29) {
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncl.bin"));
             cNcl file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
             MI_CpuCopyFast(file.GetColors(), mBgPalette.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1960_text_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1960_text_bg_ncg.bin"));
             cNcg file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 2, size);
             MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/nameEntry/bg/sis15a0_name_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/nameEntry/bg/sis15a0_name_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg1, mBgChars, mBgPalette, 1);
         }
         GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
     } else {
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncl.bin"));
             cNcl file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
             MI_CpuCopyFast(file.GetColors(), mBgPalette.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1523_mejo_bg_ncg.bin"));
             cNcg file(buffer.mData);
             s32 size = file.GetSize();
             MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 6, size);
             MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1523_mejo_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1523_mejo_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg1, mBgChars, mBgPalette, 1);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1523_mejo_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1523_mejo_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2);
         }
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mBlankTile.IsAllocated()) {
         MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mBlankTile, 1, 1);
     }
     InitTextTiles(mBg0, mBlankTile, mTextChars, mTextPalette);
     if (!mFameBuffer.mData) {
-        mFameBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_fame.msg", 0));
+        mFameBuffer.LoadFile(gGameData->GetLocalizedPath("msg_fame.msg", 0));
         mFameMessage.SetData(mFameBuffer.mData);
         mFameMessage.SetMessage(0);
         mFameMessage.mLineSpacing = 4;
@@ -209,7 +209,7 @@ void cFieldGuild::DrawText() {
 
     char text[64];
     s32 offset = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         offset = 12;
     }
     MenuManager::GetInstance()->SetMenuMessage(435);
@@ -221,7 +221,7 @@ void cFieldGuild::DrawText() {
 
     MenuManager::GetInstance()->SetMenuMessage(436);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 24, 74, 0, 0);
-    const char *leaderName = data_020ddb30->mUnits[0].mName;
+    const char *leaderName = gGameData->mUnits[0].mName;
     menu                   = MenuManager::GetInstance();
     menu->mMenuMessage.Format(leaderName);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 136, 74, 0, 0);
@@ -238,9 +238,9 @@ void cFieldGuild::DrawText() {
 
     MenuManager::GetInstance()->SetMenuMessage(438);
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 24, 122, 0, 0);
-    s32 count            = data_020ddb30->GetMainMemberCount();
+    s32 count            = gGameData->GetMainMemberCount();
     cGuildManager *guild = cGuildManager::GetInstance();
-    s32 members          = data_020ddb30->GetRecruitCount();
+    s32 members          = gGameData->GetRecruitCount();
     sprintf(text, "%d/%d", count + members, count + guild->GetMemberLimit(NULL));
     this->DrawString(mText, 32, 1, text, 136, 122, 0, 0);
 

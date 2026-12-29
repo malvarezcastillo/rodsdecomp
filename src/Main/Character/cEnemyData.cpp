@@ -41,7 +41,7 @@ cEnemyData *cEnemyData::GetInstance() {
 
 void cEnemyData::Load() {
     char path[64];
-    sprintf(path, "/script/dbs/enemylist%s.ldb", data_020ddb30->GetLanguageSuffix(data_020ddb30->mLanguage));
+    sprintf(path, "/script/dbs/enemylist%s.ldb", gGameData->GetLanguageSuffix(gGameData->mLanguage));
     mBuffer.LoadFile(path);
     u8 *data = mBuffer.mData;
     memcpy(&mCount, data, sizeof(mCount));
@@ -62,11 +62,11 @@ void cEnemyData::Apply(u8 slot, u8 id) {
     UnitStats stats;
     fx32 hpRate        = FX32_ONE;
     fx32 statRate      = FX32_ONE;
-    cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
+    cAction *character = static_cast<cAction *>(gCharacterManager->GetCharacter(slot));
     Enemy *enemy       = &mEnemies[id];
     u8 flags           = enemy->mFlags;
-    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_HIGH) {
-        s32 floor = data_020ddb30->mFloor;
+    if (gGameData->mMapType >= GameData::MAP_TOWER_LOW && gGameData->mMapType <= GameData::MAP_TOWER_HIGH) {
+        s32 floor = gGameData->mFloor;
         hpRate    = rates[(floor - 1) / 5][0];
         statRate  = rates[(floor - 1) / 5][1];
         if (floor > 20) {
@@ -154,18 +154,18 @@ void cEnemyData::Apply(u8 slot, u8 id) {
 
 void cEnemyData::PlaySound(s32 event, s32 id) {
     Enemy *enemy = &mEnemies[id];
-    if (FadeManager::GetInstance()->mFading || data_020ddb30->GetDungeonSyncPhase()) {
+    if (FadeManager::GetInstance()->mFading || gGameData->GetDungeonSyncPhase()) {
         return;
     }
     switch (event) {
         case 0:
             if (enemy->mSound0) {
-                data_020ddbd8->PlaySound(enemy->mSound0, -1);
+                gSoundManager->PlaySound(enemy->mSound0, -1);
             }
             break;
         case 1:
             if (enemy->mSound1) {
-                data_020ddbd8->PlaySound(enemy->mSound1, -1);
+                gSoundManager->PlaySound(enemy->mSound1, -1);
             }
             break;
         case 2:
@@ -173,7 +173,7 @@ void cEnemyData::PlaySound(s32 event, s32 id) {
                 return;
             }
             if (enemy->mSound2) {
-                data_020ddbd8->PlaySound(enemy->mSound2, -1);
+                gSoundManager->PlaySound(enemy->mSound2, -1);
             }
             break;
     }
@@ -189,7 +189,7 @@ bool cEnemyData::DropItem(s32 id, s32 bonus, s32 slot) {
     s16 roll     = RandomRangeInclusive(0, 100);
     EffectSpawn effect;
     effect.mParams.Init();
-    effect.mPosition = data_020ddb08->GetCharacter(slot)->GetPosition();
+    effect.mPosition = gCharacterManager->GetCharacter(slot)->GetPosition();
     for (s32 i = 0; i < 8; i++) {
         if (enemy->mDropIds[i] == -1) {
             continue;
@@ -220,7 +220,7 @@ bool cEnemyData::DropItem(s32 id, s32 bonus, s32 slot) {
                 GetFieldMap()->ShowMessage(10, name, 0);
             }
             EffectManager::GetInstance()->CreateEffect(&effect.mParams, effect.mPosition, false);
-            data_020ddbd8->PlaySound(56, -1);
+            gSoundManager->PlaySound(56, -1);
             return true;
         }
     }

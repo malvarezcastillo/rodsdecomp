@@ -120,7 +120,7 @@ public:
 };
 
 cMainSkill::cMainSkill() :
-    mSkillMessage(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mSkillMessage(24 * gGameData->GetTextCapacityMultiplier()),
     mSkillBuffer(0) {
     mSelf                                       = this;
     mMenuId                                     = 16;
@@ -183,7 +183,7 @@ void cMainSkill::AllocateScreens() {
 void cMainSkill::LoadGraphics() {
     MI_CpuClear8((void *) HW_BG_PLTT, HW_BG_PLTT_SIZE);
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/cell"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/cell"));
     bool guild = MenuManager::GetInstance()->mPreviousMainMenuId != 11;
     {
         MenuCharacters file;
@@ -207,7 +207,7 @@ void cMainSkill::LoadGraphics() {
     mPrevious.SetSequence(20, true);
     mIcon.Init(mCells.mData, mAnimations.mData, NULL);
     mIcon.SetSequence(52, true);
-    cFile::ChangeDir(data_020ddb30->Get2DPath("/down_menu/bg"));
+    cFile::ChangeDir(gGameData->Get2DPath("/down_menu/bg"));
     cBuffer buffer(0);
     {
         buffer.Load(guild ? "sis1801_gime_bg_ncl.bin" : "sis1506_menu_bg_ncl.bin");
@@ -230,14 +230,14 @@ void cMainSkill::LoadGraphics() {
         CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2, false);
     }
     this->LoadSkillBackground();
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     u16 *map = (u16 *) mBg1.GetAddress();
     u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
     for (u16 i = 0; i < 32 * 24; ++i) {
         map[i] = i + tile;
     }
     if (!mSkillBuffer.mData) {
-        mSkillBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_skill.msg", 0));
+        mSkillBuffer.LoadFile(gGameData->GetLocalizedPath("msg_skill.msg", 0));
         mSkillMessage.SetData(mSkillBuffer.mData);
         mSkillMessage.SetMessage(0);
         mSkillMessage.mLineSpacing = 4;
@@ -259,7 +259,7 @@ void cMainSkill::Init() {
     if (source == 0) {
         mCanLearn        = true;
         u8 slot          = MenuManager::GetInstance()->GetCharacterSlot();
-        s32 job          = data_020ddb08->GetCharacter(slot)->mJob;
+        s32 job          = gCharacterManager->GetCharacter(slot)->mJob;
         cSkillInfo *info = cSkillInfo::GetInstance();
         info->Load((s16) job);
         this->UpdateSkillStates();
@@ -274,7 +274,7 @@ void cMainSkill::Init() {
             count                  = abilities.mCounts[1] + abilities.mCounts[0];
         } else {
             u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            count   = data_020ddb30->GetUnit(slot)->mAbilityCount;
+            count   = gGameData->GetUnit(slot)->mAbilityCount;
         }
         mPageCount = count == 0 ? 1 : (count - 1) / 6 + 1;
         mCount     = count;
@@ -392,7 +392,7 @@ void cMainSkill::DrawListText() {
     this->DrawSkills();
     if (mCanLearn) {
         u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(slot);
+        cCharacter *character = gCharacterManager->GetCharacter(slot);
         MenuManager::GetInstance()->SetMenuMessage(220);
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 44, 30, 0, 0);
         sprintf(text, "%2d", character->mStats.mBase.mSkillPoints);
@@ -409,7 +409,7 @@ void cMainSkill::DrawListText() {
             }
             s32 spacing = 24;
             s32 x       = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 if (mKnown == 1) {
                     x -= 4;
                 }
@@ -453,14 +453,14 @@ void cMainSkill::DrawSkills() {
     char text[64];
     if (mCanLearn) {
         u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-        s32 job = data_020ddb08->GetCharacter(slot)->mJob;
+        s32 job = gCharacterManager->GetCharacter(slot)->mJob;
         s32 id;
         for (s32 i = 0; i < 6; ++i) {
             if (mListPage * 6 + i == gJobData.GetSkillCount(job) - mHiddenCount) {
                 break;
             }
             u8 current            = MenuManager::GetInstance()->GetCharacterSlot();
-            cCharacter *character = data_020ddb08->GetCharacter(current);
+            cCharacter *character = gCharacterManager->GetCharacter(current);
             id                    = gJobData.GetSkillId(job, (u8) (mListPage * 6 + i));
             s32 index             = mListPage * 6 + i;
             switch (cSkillInfo::GetInstance()->mSkillStates[index]) {
@@ -494,7 +494,7 @@ void cMainSkill::DrawSkills() {
             abilities            = guild->mRecruits[guild->mOrder[slot]].mSkills;
         } else {
             u8 slot   = MenuManager::GetInstance()->GetCharacterSlot();
-            abilities = data_020ddb30->GetUnit(slot)->mAbilities;
+            abilities = gGameData->GetUnit(slot)->mAbilities;
         }
         s32 y = 51;
         for (i = 0; i < 6; y += 16, ++i) {
@@ -528,7 +528,7 @@ void cMainSkill::DrawDialogText() {
         return;
     }
     u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     s32 id                = MenuManager::GetInstance()->mSkillId;
     s32 level             = character->mAbilities.GetSkillLevel(id);
     if (level != 0xFF) {
@@ -554,7 +554,7 @@ void cMainSkill::DrawDialogText() {
     this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 26, 66, 0, 0);
     s32 spacing = 24;
     s32 x       = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         spacing = 0;
         x       = 8;
     }
@@ -562,7 +562,7 @@ void cMainSkill::DrawDialogText() {
     s32 y = MenuManager::GetInstance()->GetButtonState(4) ? 151 : 150;
     this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
     x = 0;
-    if (data_020ddb30->mLanguage == 1) {
+    if (gGameData->mLanguage == 1) {
         x = 12;
     }
     MenuManager::GetInstance()->SetMenuMessage(135);
@@ -770,7 +770,7 @@ u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
                     }
                     break;
             }
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     if (mCanLearn && this->HitButton(touch, 1)) {
@@ -798,7 +798,7 @@ u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->SetButtonState(2, 1, 0);
                 mListPage = (mListPage + 1) % mPageCount;
                 this->ChangePage();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
         if (this->HitButton(touch, 3)) {
@@ -812,7 +812,7 @@ u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->SetButtonState(3, 1, 0);
                 mListPage = (mListPage + mPageCount - 1) % mPageCount;
                 this->ChangePage();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
         }
     }
@@ -832,7 +832,7 @@ u8 cMainSkill::HandleTouch(MenuTouch *touch, u8 result) {
                 } else {
                     mRow = i;
                     this->UpdateDetails();
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             }
         }
@@ -845,13 +845,13 @@ u8 cMainSkill::HandleDialog(MenuTouch *touch, u8 result) {
         if ((touch->flags & 1) && !(touch->flags & 2)) {
             if (mUnlockCount <= 0) {
                 this->CloseDialog();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
                 return 0;
             }
             if (mDialog == 3) {
                 if (++mUnlockIndex >= mUnlockCount) {
                     this->CloseDialog();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return 0;
                 }
                 this->ShowUnlock();
@@ -873,7 +873,7 @@ u8 cMainSkill::HandleDialog(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->SetButtonState(4, 1, 0);
             this->LearnSkill();
             mDialog = 2;
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     }
     if (this->HitButton(touch, 5)) {
@@ -886,7 +886,7 @@ u8 cMainSkill::HandleDialog(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->ClearButtons();
             MenuManager::GetInstance()->SetButtonState(5, 1, 0);
             this->CloseDialog();
-            data_020ddbd8->PlaySound(1);
+            gSoundManager->PlaySound(1);
         }
     }
     return result;
@@ -912,7 +912,7 @@ void cMainSkill::InitSelection() {
     s32 job;
     if (source == 0) {
         u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(slot);
+        cCharacter *character = gCharacterManager->GetCharacter(slot);
         if (character) {
             s32 local = 0;
             if (Multiplayer::GetInstance()) {
@@ -929,7 +929,7 @@ void cMainSkill::InitSelection() {
         job                  = guild->mRecruits[guild->mOrder[slot]].mAppearance.mJob % 17;
     } else {
         u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-        job     = data_020ddb30->GetUnit(slot)->mAppearance.mJob % 17;
+        job     = gGameData->GetUnit(slot)->mAppearance.mJob % 17;
     }
     if (mCanLearn) {
         mCount     = gJobData.GetSkillCount(job) - mHiddenCount;
@@ -982,7 +982,7 @@ void cMainSkill::UpdateDetails() {
                 abilities            = guild->mRecruits[guild->mOrder[slot]].mSkills;
             } else {
                 u8 slot   = MenuManager::GetInstance()->GetCharacterSlot();
-                abilities = data_020ddb30->GetUnit(slot)->mAbilities;
+                abilities = gGameData->GetUnit(slot)->mAbilities;
             }
             s16 selected                         = MenuManager::GetInstance()->mItemId;
             id                                   = abilities[selected].mSkillId;
@@ -1006,26 +1006,26 @@ void cMainSkill::UpdateSkill() {
     s32 source = MenuManager::GetInstance()->mCharacterSource;
     if (source == 0) {
         u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-        job     = data_020ddb08->GetCharacter(slot)->mJob;
+        job     = gCharacterManager->GetCharacter(slot)->mJob;
     } else if (source == 2) {
         u8 slot              = MenuManager::GetInstance()->GetCharacterSlot();
         cGuildManager *guild = cGuildManager::GetInstance();
         job                  = guild->mRecruits[guild->mOrder[slot]].mAppearance.mJob % 17;
     } else {
         u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-        job     = data_020ddb30->GetUnit(slot)->mAppearance.mJob % 17;
+        job     = gGameData->GetUnit(slot)->mAppearance.mJob % 17;
     }
     s32 id                               = gJobData.GetSkillId(job, (u8) MenuManager::GetInstance()->mItemId);
     MenuManager::GetInstance()->mSkillId = id;
     s32 level;
     if (source == 0) {
         u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-        level   = data_020ddb08->GetCharacter(slot)->mAbilities.GetSkillLevel(id);
+        level   = gCharacterManager->GetCharacter(slot)->mAbilities.GetSkillLevel(id);
     } else if (source == 2) {
         level = 3;
     } else {
         u8 slot                              = MenuManager::GetInstance()->GetCharacterSlot();
-        Ability *abilities                   = data_020ddb30->GetUnit(slot)->mAbilities;
+        Ability *abilities                   = gGameData->GetUnit(slot)->mAbilities;
         MenuManager::GetInstance()->mSkillId = id;
         level                                = 0xFF;
         for (u32 i = 0; i < 26; ++i) {
@@ -1065,7 +1065,7 @@ void cMainSkill::ChangePage() {
 
 void cMainSkill::LoadSkillBackground() {
     cBuffer buffer(0);
-    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1515_skli_bg1_nsc.bin"));
+    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1515_skli_bg1_nsc.bin"));
     {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
@@ -1075,7 +1075,7 @@ void cMainSkill::LoadSkillBackground() {
 
 void cMainSkill::LoadConfirmBackground() {
     cBuffer buffer(0);
-    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis150b_shih_bg1_nsc.bin"));
+    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis150b_shih_bg1_nsc.bin"));
     {
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
@@ -1086,13 +1086,13 @@ void cMainSkill::LoadConfirmBackground() {
 bool cMainSkill::CheckLearn(bool checkOnly) {
     if (MenuManager::GetInstance()->mSkillId == 0xFF) {
         if (!checkOnly) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
         }
         return false;
     }
     if (!mAvailable) {
         if (!checkOnly) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             s32 index = MenuManager::GetInstance()->mItemId;
             u8 state  = cSkillInfo::GetInstance()->mSkillStates[index];
             if (state == 0) {
@@ -1107,7 +1107,7 @@ bool cMainSkill::CheckLearn(bool checkOnly) {
     }
     if (mNoPoints) {
         if (!checkOnly) {
-            data_020ddbd8->PlaySound(2);
+            gSoundManager->PlaySound(2);
             MenuManager::GetInstance()->mNotice     = 17;
             MenuManager::GetInstance()->mNoticeTime = 120;
         }
@@ -1120,7 +1120,7 @@ bool cMainSkill::CheckLearn(bool checkOnly) {
     MenuManager::GetInstance()->mTransition           = 10;
     FadeManager::GetInstance()->FadeOut(true, false, false, 4);
     mClosingDialog = 0;
-    data_020ddbd8->PlaySound(0);
+    gSoundManager->PlaySound(0);
     return true;
 }
 
@@ -1133,7 +1133,7 @@ void cMainSkill::CloseDialog() {
 
 void cMainSkill::LearnSkill() {
     u8 slot                              = MenuManager::GetInstance()->GetCharacterSlot();
-    cCharacter *character                = data_020ddb08->GetCharacter(slot);
+    cCharacter *character                = gCharacterManager->GetCharacter(slot);
     s32 id                               = gJobData.GetSkillId(character->mJob, (u8) MenuManager::GetInstance()->mItemId);
     MenuManager::GetInstance()->mSkillId = id;
     s32 level                            = character->mAbilities.GetSkillLevel(id);
@@ -1147,7 +1147,7 @@ void cMainSkill::LearnSkill() {
     s32 person        = character->mPerson;
     MenuManager *menu = MenuManager::GetInstance();
     character->mAbilities.AddSkill(id, level + 1, (u8) menu->mItemId, person, job, uses);
-    data_020ddb08->SaveUnit(character->mId);
+    gCharacterManager->SaveUnit(character->mId);
     this->FindUnlocks(id, level + 1);
     character->mStats.AddSkillPoints(-1);
     this->UpdateSkillStates();
@@ -1169,7 +1169,7 @@ void cMainSkill::ResetUnlocks() {
     if (mCanLearn) {
         mNoPoints             = false;
         u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
-        cCharacter *character = data_020ddb08->GetCharacter(slot);
+        cCharacter *character = gCharacterManager->GetCharacter(slot);
         if (character && character->mStats.mBase.mSkillPoints == 0) {
             mNoPoints = true;
         }
@@ -1182,7 +1182,7 @@ bool cMainSkill::FindUnlocks(s32 id, s32 level) {
     s32 i;
     s32 count             = cSkillInfo::GetInstance()->mSkillCount;
     u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     job                   = character->mJob;
     found                 = false;
     mUnlockIndex          = 0;
@@ -1204,7 +1204,7 @@ void cMainSkill::ShowUnlock() {
     MenuManager::GetInstance()->mSkillId = id;
     this->GetDetails()->SetSkillLevel(0xEF);
     this->GetDetails()->ShowSkill(7);
-    data_020ddbd8->PlaySound(61);
+    gSoundManager->PlaySound(61);
 }
 
 void cMainSkill::UpdateSkillStates() {
@@ -1214,9 +1214,9 @@ void cMainSkill::UpdateSkillStates() {
     }
     s16 count             = cSkillInfo::GetInstance()->mSkillCount;
     u8 slot               = MenuManager::GetInstance()->GetCharacterSlot();
-    s32 job               = data_020ddb08->GetCharacter(slot)->mJob;
+    s32 job               = gCharacterManager->GetCharacter(slot)->mJob;
     u8 current            = MenuManager::GetInstance()->GetCharacterSlot();
-    cCharacter *character = data_020ddb08->GetCharacter(current);
+    cCharacter *character = gCharacterManager->GetCharacter(current);
     mHiddenCount          = 0;
     for (i = 0; i < count; ++i) {
         s32 id    = gJobData.GetSkillId(job, (u8) i);

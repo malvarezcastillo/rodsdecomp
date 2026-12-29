@@ -111,13 +111,13 @@ public:
 };
 
 cFieldQuest::cFieldQuest() :
-    mName(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mName(24 * gGameData->GetTextCapacityMultiplier()),
     mNameBuffer(0),
-    mCondition(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mCondition(24 * gGameData->GetTextCapacityMultiplier()),
     mConditionBuffer(0),
-    mClient(24 * data_020ddb30->GetTextCapacityMultiplier()),
+    mClient(24 * gGameData->GetTextCapacityMultiplier()),
     mClientBuffer(0),
-    mInfo(80 * data_020ddb30->GetTextCapacityMultiplier()),
+    mInfo(80 * gGameData->GetTextCapacityMultiplier()),
     mInfoBuffer(0) {
     mSelf       = this;
     mMenuId     = 4;
@@ -163,60 +163,60 @@ void cFieldQuest::LoadGraphics() {
     MenuManager::GetInstance()->GetSubBg()->AllocateTiles(&mTextChars, 1, 32 * 24);
     {
         MenuCharacters file;
-        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
+        file.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetSubObj(), &mObjChars, &file);
     }
     {
         MenuPalette file;
-        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
+        file.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetSubObjPalette(), &mObjPalette, &file);
     }
-    mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
-    mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
+    mCells.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
+    mAnimations.Load(gGameData->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncl.bin"));
         cNcl file(buffer.mData);
         s32 size = file.GetSize();
         MenuManager::GetInstance()->GetSubBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(file.GetColors(), mBgPalette.GetAddress(), size);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg_ncg.bin"));
         cNcg file(buffer.mData);
         s32 size = file.GetSize();
         MenuManager::GetInstance()->GetSubBg()->AllocateChars(&mBgChars, 6, size);
         MI_CpuCopyFast(file.GetTiles(), mBgChars.GetAddress(), size);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1500_menu_bg2_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1500_menu_bg2_nsc.bin"));
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg1, mBgChars, mBgPalette, 1);
     }
     {
-        buffer.Load(data_020ddb30->Get2DPath("/up_menu/bg/sis1526_quka_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/up_menu/bg/sis1526_quka_bg1_nsc.bin"));
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg2, mBgChars, mBgPalette, 2);
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
     if (!mNameBuffer.mData) {
-        mNameBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_name.msg", 0));
+        mNameBuffer.LoadFile(gGameData->GetLocalizedPath("msg_quest_name.msg", 0));
         mName.SetData(mNameBuffer.mData);
         this->ResetText();
         mName.mLineSpacing = 4;
     }
     if (!mConditionBuffer.mData) {
-        mConditionBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_condition.msg", 0));
+        mConditionBuffer.LoadFile(gGameData->GetLocalizedPath("msg_quest_condition.msg", 0));
         mCondition.SetData(mConditionBuffer.mData);
         mCondition.mLineSpacing = 4;
     }
     if (!mClientBuffer.mData) {
-        mClientBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_client.msg", 0));
+        mClientBuffer.LoadFile(gGameData->GetLocalizedPath("msg_quest_client.msg", 0));
         mClient.SetData(mClientBuffer.mData);
         mClient.mLineSpacing = 4;
     }
     if (!mInfoBuffer.mData) {
-        mInfoBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_quest_info.msg", 0));
+        mInfoBuffer.LoadFile(gGameData->GetLocalizedPath("msg_quest_info.msg", 0));
         mInfo.SetData(mInfoBuffer.mData);
         mInfo.mLineSpacing = 4;
     }
@@ -268,7 +268,7 @@ void cFieldQuest::DrawText() {
     s32 index;
     bool visible;
     MenuManager *menu = MenuManager::GetInstance();
-    GameData *data    = data_020ddb30;
+    GameData *data    = gGameData;
     menu->SetMenuMessage(183);
     this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 24, 37, 0, 0);
     menu->SetMenuMessage(184);
@@ -344,7 +344,7 @@ void cFieldQuest::DrawText() {
         if (showReward) {
             if (quest->mPayMode == 0) {
                 this->FormatNumber(quest->mPayValues[0]);
-                mInfo.Format((sRewards + 2)[sRewardStride * data_020ddb30->mLanguage], mNumber);
+                mInfo.Format((sRewards + 2)[sRewardStride * gGameData->mLanguage], mNumber);
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == 1) {
                 ItemType type = (ItemType) quest->mPayValues[0];
@@ -357,13 +357,13 @@ void cFieldQuest::DrawText() {
                             ItemType type    = (ItemType) quest->mPayValues[0];
                             s32 id           = quest->mPayValues[1];
                             cItemBase *item  = cItemDatabase::GetInstance()->GetItem(type, id);
-                            s32 lang         = data_020ddb30->mLanguage;
+                            s32 lang         = gGameData->mLanguage;
                             const char *name = item->GetName();
                             mInfo.Format(sRewards[sRewardStride * lang + 0], name, mNumber);
                         } else {
                             s32 id           = quest->mPayValues[1];
                             cItemBase *item  = cItemDatabase::GetInstance()->GetItem(type, id);
-                            s32 lang         = data_020ddb30->mLanguage;
+                            s32 lang         = gGameData->mLanguage;
                             const char *name = item->GetName();
                             mInfo.Format((sRewards + 1)[sRewardStride * lang], name);
                         }
@@ -374,13 +374,13 @@ void cFieldQuest::DrawText() {
                             ItemType type    = (ItemType) quest->mPayValues[0];
                             s32 id           = quest->mPayValues[1];
                             cItemBase *item  = cItemDatabase::GetInstance()->GetItem(type, id);
-                            s32 lang         = data_020ddb30->mLanguage;
+                            s32 lang         = gGameData->mLanguage;
                             const char *name = item->GetName();
                             mInfo.Format((sRewards + 4)[sRewardStride * lang], name, mNumber);
                         } else {
                             s32 id           = quest->mPayValues[1];
                             cItemBase *item  = cItemDatabase::GetInstance()->GetItem(type, id);
-                            s32 lang         = data_020ddb30->mLanguage;
+                            s32 lang         = gGameData->mLanguage;
                             const char *name = item->GetName();
                             mInfo.Format((sRewards + 1)[sRewardStride * lang], name);
                         }
@@ -406,7 +406,7 @@ void cFieldQuest::DrawText() {
                     case ITEM_ACCESSORY: {
                         s32 id           = quest->mPayValues[1];
                         cItemBase *item  = cItemDatabase::GetInstance()->GetItem(type, id);
-                        s32 lang         = data_020ddb30->mLanguage;
+                        s32 lang         = gGameData->mLanguage;
                         const char *name = item->GetName();
                         mInfo.Format((sRewards + 1)[sRewardStride * lang], name);
                         break;
@@ -414,7 +414,7 @@ void cFieldQuest::DrawText() {
                 }
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == 2) {
-                mInfo.Format((sRewards + 3)[sRewardStride * data_020ddb30->mLanguage]);
+                mInfo.Format((sRewards + 3)[sRewardStride * gGameData->mLanguage]);
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == -1) {
                 menu->SetMenuMessage(58);
@@ -423,13 +423,13 @@ void cFieldQuest::DrawText() {
                 menu->SetMenuMessage(59);
                 this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == 4) {
-                mInfo.Format((sRewards + 5)[sRewardStride * data_020ddb30->mLanguage]);
+                mInfo.Format((sRewards + 5)[sRewardStride * gGameData->mLanguage]);
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == 5) {
-                mInfo.Format((sRewards + 6)[sRewardStride * data_020ddb30->mLanguage]);
+                mInfo.Format((sRewards + 6)[sRewardStride * gGameData->mLanguage]);
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == 6) {
-                mInfo.Format((sRewards + 7)[sRewardStride * data_020ddb30->mLanguage]);
+                mInfo.Format((sRewards + 7)[sRewardStride * gGameData->mLanguage]);
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             } else if (quest->mPayMode == 7) {
                 if (data->mFlags->Test(520)) {
@@ -439,7 +439,7 @@ void cFieldQuest::DrawText() {
                 } else {
                     this->FormatNumber(quest->mPayValues[2]);
                 }
-                mInfo.Format((sRewards + 2)[sRewardStride * data_020ddb30->mLanguage], mNumber);
+                mInfo.Format((sRewards + 2)[sRewardStride * gGameData->mLanguage], mNumber);
                 this->DrawMessage(mText, 32, 1, &mInfo, false, 78, 53, 0, 0);
             }
         } else {
@@ -447,7 +447,7 @@ void cFieldQuest::DrawText() {
             this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 78, 53, 0, 0);
         }
         if (quest->mClient != -1) {
-            if (quest->mClient == 82 && !data_020ddb30->mFlags->Test(quest->mFlags[0])) {
+            if (quest->mClient == 82 && !gGameData->mFlags->Test(quest->mFlags[0])) {
                 menu->SetMenuMessage(59);
                 this->DrawMessage(mText, 32, 1, &menu->mMenuMessage, false, 78, 68, 0, 0);
             } else {
@@ -537,6 +537,6 @@ void cFieldQuest::FormatNumber(s16 value) {
     }
     for (s32 i = 0; i < count; ++i) {
         s32 digit = digits[count - 1 - i];
-        strcat(mNumber, sDigits[data_020ddb30->mLanguage * 10 + digit]);
+        strcat(mNumber, sDigits[gGameData->mLanguage * 10 + digit]);
     }
 }

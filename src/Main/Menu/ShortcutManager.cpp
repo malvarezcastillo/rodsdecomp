@@ -134,7 +134,7 @@ u8 ShortcutManager::NextPage() {
 }
 
 void ShortcutManager::Update() {
-    cCharacter *character = data_020ddb08->GetCharacter(Multiplayer::GetLocalPlayerId());
+    cCharacter *character = gCharacterManager->GetCharacter(Multiplayer::GetLocalPlayerId());
     if (!character) {
         return;
     }

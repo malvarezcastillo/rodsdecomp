@@ -62,14 +62,14 @@ void CAdvManager::Update() {
     mPrimitive->Update();
 
     if (wasRunning && !GetInstance()->mScript->IsRunning()) {
-        s32 id = data_020ddb30->mMapType;
+        s32 id = gGameData->mMapType;
         if ((id < 67 || id > 69) && id != 74) {
             for (s32 i = 0; i < 3; ++i) {
-                cCharacter *character = data_020ddb08->GetCharacter(i);
+                cCharacter *character = gCharacterManager->GetCharacter(i);
                 if (character) {
                     character->mEventMoveState = 0;
                 }
-                data_020ddb30->RestoreConditions(i);
+                gGameData->RestoreConditions(i);
             }
         }
         if (cTaskID::GetInstance()->mCurrent == 2) {

@@ -22,7 +22,7 @@ static inline s32 PasswordMessageCapacity(GameData *game) {
 }
 
 cMainPassword::cMainPassword() :
-    mMessage(PasswordMessageCapacity(data_020ddb30)),
+    mMessage(PasswordMessageCapacity(gGameData)),
     mMessageBuffer(0) {
     mMenuId                                     = 38;
     mNextMenuId                                 = mMenuId;
@@ -93,56 +93,56 @@ void cMainPassword::LoadGraphics() {
     MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
     {
         MenuCharacters chars;
-        chars.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
+        chars.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCGR"));
         LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &chars);
         MenuPalette palette;
-        palette.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
+        palette.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCLR"));
         LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &palette);
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis1505_icon.NANR"));
         mIcon.Init(mCells.mData, mAnimations.mData, NULL);
         mIcon.SetSequence(52, true);
     }
     cBuffer buffer(0);
     {
-        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
         cNcl palette(buffer.mData);
         s32 size = palette.GetSize();
         MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mBgPalette, size);
         MI_CpuCopyFast(palette.GetColors(), mBgPalette.GetAddress(), size);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg chars(buffer.mData);
             size = chars.GetSize();
             MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mBgChars[0], 8, size);
             MI_CpuCopyFast(chars.GetTiles(), mBgChars[0].GetAddress(), size);
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBgChars[0], mBgPalette, 3, false);
         }
-        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1508_stat_bg_ncg.bin"));
+        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1508_stat_bg_ncg.bin"));
         cNcg chars(buffer.mData);
         size = chars.GetSize();
         MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mBgChars[1], 4, size);
         MI_CpuCopyFast(chars.GetTiles(), mBgChars[1].GetAddress(), size);
     }
-    if (data_020ddb30->mProgress < 1400) {
+    if (gGameData->mProgress < 1400) {
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
         }
         MenuManager::GetInstance()->mFieldTextId = 39;
         mStep                                    = 0;
     } else {
-        buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1535_pas1_bg1_nsc.bin"));
+        buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1535_pas1_bg1_nsc.bin"));
         cNsc file(buffer.mData);
         CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
         MenuManager::GetInstance()->mFieldTextId = 40;
         mStep                                    = 16;
     }
-    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
-    mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_password.msg", 0));
+    this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
+    mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_password.msg", 0));
     mMessage.SetData(mMessageBuffer.mData);
     mMessage.SetMessage(0, 0);
     mMessage.mLineSpacing = 4;
@@ -241,13 +241,13 @@ void cMainPassword::DrawText() {
         mMessage.SetMessage(1);
         s32 offset = 0;
         // Both language paths use the same offset in the original.
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 0;
         }
         this->DrawMessage(mText, 32, 0, &mMessage, false, offset + 98, 152, 0, 0);
     }
     if (mStep >= 32 && mStep < 48) {
-        if (data_020ddb30->mLanguage != 1) {
+        if (gGameData->mLanguage != 1) {
             for (s32 i = 0; i < 8; ++i) {
                 mMessage.Format(mPassword[mSelection][i]);
                 this->DrawMessage(mText, 32, 1, &mMessage, false, 67 + i * 16, 43, 0, 0);
@@ -256,7 +256,7 @@ void cMainPassword::DrawText() {
         s32 x       = 0;
         s32 y       = 0;
         s32 message = 5;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             x       = -18;
             y       = -36;
             message = 5 + mSelection;
@@ -350,12 +350,12 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetMainMenu()->Close();
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                 MenuManager::GetInstance()->GetSubMenu()->Close();
-                data_020ddbd8->PlaySound(0);
+                gSoundManager->PlaySound(0);
             }
             break;
         case 16: {
             cBuffer buffer(0);
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1535_pas1_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1535_pas1_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
             MenuManager::GetInstance()->mFieldTextId = 40;
@@ -393,7 +393,7 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                             MenuManager::GetInstance()->GetMainMenu()->Close();
                             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                             MenuManager::GetInstance()->GetSubMenu()->Close();
-                            data_020ddbd8->PlaySound(1);
+                            gSoundManager->PlaySound(1);
                         }
                         break;
                     case 1:
@@ -405,7 +405,7 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                             if (Inventory::GetInstance()->GetQuantity(ITEM_EVENT, id, 1) > 0) {
                                 mPressed   = button;
                                 mSelection = selection;
-                                data_020ddbd8->PlaySound(0);
+                                gSoundManager->PlaySound(0);
                                 mItemId = id;
                                 MenuManager::GetInstance()->SetDetailItem(ITEM_EVENT, id, 0);
                                 MenuManager::GetInstance()->mDetailCategory = 3;
@@ -421,7 +421,7 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                                     static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu())->Refresh();
                                 }
                             } else {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                             }
                         }
                         break;
@@ -434,9 +434,9 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                             if (inventory->GetQuantity(ITEM_EVENT, id, 1) > 0) {
                                 FadeManager::GetInstance()->FadeOut(true, false, false, 15);
                                 ++mStep;
-                                data_020ddbd8->PlaySound(0);
+                                gSoundManager->PlaySound(0);
                             } else {
-                                data_020ddbd8->PlaySound(2);
+                                gSoundManager->PlaySound(2);
                             }
                         }
                         break;
@@ -451,7 +451,7 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
             break;
         case 32: {
             cBuffer buffer(0);
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1536_pas2_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1536_pas2_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBgChars[1], mBgPalette, 2, false);
             FadeManager::GetInstance()->FadeIn(true, false, 15);
@@ -482,7 +482,7 @@ u8 cMainPassword::HandleTouch(MenuTouch *touch, u8 result) {
                 } else if (touch->flags == 4 && mPressed == button) {
                     FadeManager::GetInstance()->FadeOut(true, false, false, 15);
                     ++mStep;
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                 }
             }
             break;

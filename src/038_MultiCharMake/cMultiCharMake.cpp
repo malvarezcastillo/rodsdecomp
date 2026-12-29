@@ -93,12 +93,12 @@ namespace MultiMenu {
         }
         void ConfirmGender() {
             this->SetPage(mGender != MenuManager::GetInstance()->mCharacterGender ? 6 : 0);
-            data_020ddbd8->PlaySound(0);
+            gSoundManager->PlaySound(0);
         }
     };
 
     cMultiCharMake::cMultiCharMake() :
-        mMessage(120 * data_020ddb30->GetTextCapacityMultiplier()),
+        mMessage(120 * gGameData->GetTextCapacityMultiplier()),
         mMessageBuffer(0) {
         MenuManager::GetInstance()->mShowCharacters = true;
         mMenuId                                     = 49;
@@ -118,10 +118,10 @@ namespace MultiMenu {
         this->AllocateScreens();
         this->LoadGraphics();
         if (MenuManager::GetInstance()->mPreviousMainMenuId != 36) {
-            strcpy(mName, data_020ddb30->mLoginName);
-            mGender = data_020ddb30->mGender;
-            mFace   = sFaces[data_020ddb30->mFace];
-            mColor  = sColors[data_020ddb30->mColor];
+            strcpy(mName, gGameData->mLoginName);
+            mGender = gGameData->mGender;
+            mFace   = sFaces[gGameData->mFace];
+            mColor  = sColors[gGameData->mColor];
             strcpy(MenuManager::GetInstance()->mLoginName, mName);
             u8 gender                                    = mGender;
             MenuManager::GetInstance()->mCharacterGender = gender;
@@ -137,26 +137,26 @@ namespace MultiMenu {
             mColor  = sColors[MenuManager::GetInstance()->mCharacterColor];
             mAlpha  = 0;
         }
-        cCharacter *leader             = data_020ddb08->GetCharacter(0);
+        cCharacter *leader             = gCharacterManager->GetCharacter(0);
         CharacterAppearance appearance = leader->GetAppearance();
         s32 job                        = appearance.mJob;
         if (job < 17) {
             job += 17;
         }
-        cCharacterManager &manager = *data_020ddb08;
+        cCharacterManager &manager = *gCharacterManager;
         cCharacter *preview        = manager.CreateCharacter(29, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
-            data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[job]), &position, 100);
+            gFieldController->ScreenToWorld(70, (u16) (150 + sJobOffsets[job]), &position, 100);
             preview->SetPosition(position);
             preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
             preview->mBits.mHidden = 0;
             preview->SetAlpha(mAlpha);
         }
-        preview = data_020ddb08->CreateCharacter(30, appearance, 0, true);
+        preview = gCharacterManager->CreateCharacter(30, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
-            data_020ddbbc->ScreenToWorld(192, (u16) (136 + sJobOffsets[job]), &position, 100);
+            gFieldController->ScreenToWorld(192, (u16) (136 + sJobOffsets[job]), &position, 100);
             preview->SetPosition(position);
             preview->mBits.mHidden = 1;
         }
@@ -214,16 +214,16 @@ namespace MultiMenu {
         MenuManager::GetInstance()->GetMainBg()->AllocateTiles(&mTextChars, 2, 32 * 24);
         {
             MenuCharacters file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis151d_short_ic.NCGR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis151d_short_ic.NCGR"));
             LoadObjChars(MenuManager::GetInstance()->GetMainObj(), &mObjChars, &file);
         }
         {
             MenuPalette file;
-            file.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis151d_short_ic.NCLR"));
+            file.Load(gGameData->Get2DPath("/down_menu/cell/sis151d_short_ic.NCLR"));
             LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mObjPalette, &file);
         }
-        mCells.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis151d_short_ic.NCER"));
-        mAnimations.Load(data_020ddb30->Get2DPath("/down_menu/cell/sis151d_short_ic.NANR"));
+        mCells.Load(gGameData->Get2DPath("/down_menu/cell/sis151d_short_ic.NCER"));
+        mAnimations.Load(gGameData->Get2DPath("/down_menu/cell/sis151d_short_ic.NANR"));
 
         mUp.Init(mCells.mData, mAnimations.mData, NULL);
         mUp.SetSequence(36, true);
@@ -234,38 +234,38 @@ namespace MultiMenu {
 
         cBuffer buffer(0);
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
             CopyMainBgPalette(mBgPalette, file);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
             CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1984_chma_bg1_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1984_chma_bg1_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg2, mBg2Chars, mBgPalette, 2);
         }
         {
-            buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
+            buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1506_menu_bg2_nsc.bin"));
             cNsc file(buffer.mData);
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
-        this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+        this->LoadPalette(&mTextPalette, gGameData->GetLocalizedPath("font.NCLR", 0));
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
             map[i] = i + tile;
         }
         if (!mMessageBuffer.mData) {
-            mMessageBuffer.LoadFile(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));
+            mMessageBuffer.LoadFile(gGameData->GetLocalizedPath("msg_multiPlay.msg", 0));
             mMessage.SetData(mMessageBuffer.mData);
             mMessage.SetMessage(0);
             mMessage.mLineSpacing = 4;
@@ -303,9 +303,9 @@ namespace MultiMenu {
                         if (mAlpha < 31) {
                             ++mAlpha;
                             if (mAlpha == 1) {
-                                data_020ddb08->GetCharacter(29)->mBits.mHidden = 0;
+                                gCharacterManager->GetCharacter(29)->mBits.mHidden = 0;
                             }
-                            data_020ddb08->GetCharacter(29)->SetAlpha(mAlpha);
+                            gCharacterManager->GetCharacter(29)->SetAlpha(mAlpha);
                         }
                         break;
                     case 4:
@@ -327,13 +327,13 @@ namespace MultiMenu {
             u8 count  = mPage == 2 ? 8 : 23;
             if (this->CheckButton(touch, 10, &result) && !this->IsSliding()) {
                 *first = *first == 0 ? count - 1 : *first - 1;
-                data_020ddbd8->PlaySound(3);
+                gSoundManager->PlaySound(3);
                 this->SlideChoices(2);
                 return result;
             }
             if (this->CheckButton(touch, 11, &result) && !this->IsSliding()) {
                 *first = (*first + 1) % count;
-                data_020ddbd8->PlaySound(3);
+                gSoundManager->PlaySound(3);
                 this->SlideChoices(1);
                 return result;
             }
@@ -354,7 +354,7 @@ namespace MultiMenu {
                         this->SlideChoices(1);
                     }
                     mRepeat = 10;
-                    data_020ddbd8->PlaySound(3);
+                    gSoundManager->PlaySound(3);
                 }
             } else {
                 mRepeat = 0;
@@ -368,22 +368,22 @@ namespace MultiMenu {
                 case 0:
 
                     this->SetPage(5);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
                 case 1:
                     mFace = sFaces[MenuManager::GetInstance()->mCharacterFace];
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
                 case 2:
                     mColor = sColors[MenuManager::GetInstance()->mCharacterColor];
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
                 case 3:
                     mGender = MenuManager::GetInstance()->mCharacterGender;
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
             }
         }
@@ -393,29 +393,29 @@ namespace MultiMenu {
                     strcpy(MenuManager::GetInstance()->mLoginName, mName);
                     MenuManager::GetInstance()->mEditMessage = 0;
                     ChangeMainMenu(36);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (!(mLocked & 0x8000) && this->CheckButton(touch, 7, &result)) {
                     this->SetPage(3);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (this->CheckButton(touch, 8, &result)) {
                     mFirstFace = mFace;
                     this->SetPage(1);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (this->CheckButton(touch, 9, &result)) {
                     mFirstColor = mColor;
                     this->SetPage(2);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (this->CheckButton(touch, 3, &result)) {
                     this->SetPage(4);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 break;
@@ -424,7 +424,7 @@ namespace MultiMenu {
                     u8 value                                   = sFaces[mFace];
                     MenuManager::GetInstance()->mCharacterFace = value;
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 for (u8 i = 0; i < 4; ++i) {
@@ -436,12 +436,12 @@ namespace MultiMenu {
                         if (mFace == choice) {
                             MenuManager::GetInstance()->mCharacterFace = sFaces[mFace];
                             this->SetPage(0);
-                            data_020ddbd8->PlaySound(0);
+                            gSoundManager->PlaySound(0);
                             return result;
                         }
                         mFace = choice;
                         this->UpdatePreview(true, false);
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                         return result;
                     }
                 }
@@ -451,7 +451,7 @@ namespace MultiMenu {
                     u8 value                                    = sColors[mColor];
                     MenuManager::GetInstance()->mCharacterColor = value;
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 for (u8 i = 0; i < 4; ++i) {
@@ -463,12 +463,12 @@ namespace MultiMenu {
                         if (mColor == choice) {
                             MenuManager::GetInstance()->mCharacterColor = sColors[mColor];
                             this->SetPage(0);
-                            data_020ddbd8->PlaySound(0);
+                            gSoundManager->PlaySound(0);
                             return result;
                         }
                         mColor = choice;
                         this->UpdatePreview(true, false);
-                        data_020ddbd8->PlaySound(3);
+                        gSoundManager->PlaySound(3);
                         return result;
                     }
                 }
@@ -484,9 +484,9 @@ namespace MultiMenu {
                         return result;
                     }
                     mGender = 0;
-                    data_020ddb08->GetCharacter(29)->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
-                    data_020ddb08->GetCharacter(30)->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
-                    data_020ddbd8->PlaySound(3);
+                    gCharacterManager->GetCharacter(29)->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
+                    gCharacterManager->GetCharacter(30)->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
+                    gSoundManager->PlaySound(3);
                     return result;
                 }
                 if (this->CheckButton(touch, 17, &result)) {
@@ -495,9 +495,9 @@ namespace MultiMenu {
                         return result;
                     }
                     mGender = 1;
-                    data_020ddb08->GetCharacter(29)->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
-                    data_020ddb08->GetCharacter(30)->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
-                    data_020ddbd8->PlaySound(3);
+                    gCharacterManager->GetCharacter(29)->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
+                    gCharacterManager->GetCharacter(30)->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
+                    gSoundManager->PlaySound(3);
                     return result;
                 }
                 break;
@@ -505,41 +505,41 @@ namespace MultiMenu {
             case 5:
             case 6:
                 if (mPage == 4 && this->CheckButton(touch, 1, &result)) {
-                    strcpy(data_020ddb30->mLoginName, mName);
-                    data_020ddb30->mGender = mGender;
-                    data_020ddb30->mFace   = sFaces[mFace];
+                    strcpy(gGameData->mLoginName, mName);
+                    gGameData->mGender = mGender;
+                    gGameData->mFace   = sFaces[mFace];
                     // The two tables have identical entries for all eight colors.
-                    data_020ddb30->mColor = sFaces[mColor];
+                    gGameData->mColor = sFaces[mColor];
                     ReturnToFieldMenu();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (mPage == 4 && this->CheckButton(touch, 2, &result)) {
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
                 }
                 if (mPage == 5 && this->CheckButton(touch, 1, &result)) {
                     ReturnToFieldMenu();
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (mPage == 5 && this->CheckButton(touch, 2, &result)) {
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
                 }
                 if (mPage == 6 && this->CheckButton(touch, 1, &result)) {
                     u8 gender                                    = mGender;
                     MenuManager::GetInstance()->mCharacterGender = gender;
                     this->SetPage(0);
-                    data_020ddbd8->PlaySound(0);
+                    gSoundManager->PlaySound(0);
                     return result;
                 }
                 if (mPage == 6 && this->CheckButton(touch, 2, &result)) {
                     mAlpha = 31;
                     this->SetPage(3);
-                    data_020ddbd8->PlaySound(1);
+                    gSoundManager->PlaySound(1);
                     return result;
                 }
                 break;
@@ -594,12 +594,12 @@ namespace MultiMenu {
         mMessage.Format(mName);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 17, 24, 0, 0);
         s32 spacing = 12;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
         }
         if (mMotion.mSlots[0].type != 4) {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 16;
             }
             u16 x = 176 + offset;
@@ -609,7 +609,7 @@ namespace MultiMenu {
         }
         if (mMotion.mSlots[1].type != 4) {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 12;
             }
             u16 x = 176 + offset;
@@ -619,7 +619,7 @@ namespace MultiMenu {
         }
         if (mMotion.mSlots[2].type != 4) {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 18;
             }
             u16 x = 176 + offset;
@@ -629,7 +629,7 @@ namespace MultiMenu {
         }
         if (mMotion.mSlots[3].type != 4) {
             s32 offset = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 offset = 16;
             }
             u16 x = 176 + offset;
@@ -640,7 +640,7 @@ namespace MultiMenu {
         {
             s32 spacing = 24;
             s32 offset  = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 offset  = 12;
             }
@@ -716,7 +716,7 @@ namespace MultiMenu {
         {
             spacing = 24;
             offset  = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 offset  = 12;
             }
@@ -735,7 +735,7 @@ namespace MultiMenu {
                 s32 faceIndex = (mFirstFace + i) % 23;
                 spacing       = !face || faceIndex < 9 ? 21 : 14;
                 offset        = 0;
-                if (data_020ddb30->mLanguage == 1) {
+                if (gGameData->mLanguage == 1) {
                     spacing = 0;
                     offset  = face ? (faceIndex < 9 ? 12 : 9) : 8;
                 }
@@ -793,7 +793,7 @@ namespace MultiMenu {
 
         s32 spacing = 24;
         s32 offset  = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             spacing = 0;
             offset  = 8;
         }
@@ -803,7 +803,7 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 174 + offset, 155, 0, spacing);
 
         offset = 0;
-        if (data_020ddb30->mLanguage == 1) {
+        if (gGameData->mLanguage == 1) {
             offset = 12;
         }
         u16 x = 110 + offset;
@@ -833,7 +833,7 @@ namespace MultiMenu {
         {
             s32 spacing = 24;
             s32 x       = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 spacing = 0;
                 x       = 8;
             }
@@ -843,7 +843,7 @@ namespace MultiMenu {
         }
         {
             s32 x = 0;
-            if (data_020ddb30->mLanguage == 1) {
+            if (gGameData->mLanguage == 1) {
                 x = 12;
             }
             mMessage.SetMessage(180);
@@ -889,16 +889,16 @@ namespace MultiMenu {
             cBuffer buffer(0);
             switch (mBackground) {
                 case 0:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
                     break;
                 case 1:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1984_chma_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1984_chma_bg1_nsc.bin"));
                     break;
                 case 2:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1986_chmf_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1986_chmf_bg1_nsc.bin"));
                     break;
                 case 3:
-                    buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1985_chhe_bg1_nsc.bin"));
+                    buffer.Load(gGameData->Get2DPath("/down_menu/bg/sis1985_chhe_bg1_nsc.bin"));
                     break;
                 default:
                     return;
@@ -911,18 +911,18 @@ namespace MultiMenu {
 
     void cMultiCharMake::Release() {
         this->FreeGraphics();
-        if (data_020ddb08->GetCharacter(29)) {
-            data_020ddb08->DeleteCharacter(29);
+        if (gCharacterManager->GetCharacter(29)) {
+            gCharacterManager->DeleteCharacter(29);
         }
-        if (data_020ddb08->GetCharacter(30)) {
-            data_020ddb08->DeleteCharacter(30);
+        if (gCharacterManager->GetCharacter(30)) {
+            gCharacterManager->DeleteCharacter(30);
         }
     }
 
     void cMultiCharMake::FreeGraphics() {
         if (mObjChars.IsAllocated()) {
             ReleaseMainResources(*this);
-            data_020ddb08->UploadTextures(1);
+            gCharacterManager->UploadTextures(1);
             GX_SetVisiblePlane(GX_PLANEMASK_NONE);
         }
     }
@@ -978,7 +978,7 @@ namespace MultiMenu {
         switch (mPage) {
             case 0:
                 this->UpdatePreview(true, true);
-                data_020ddb08->GetCharacter(30)->mBits.mHidden = 1;
+                gCharacterManager->GetCharacter(30)->mBits.mHidden = 1;
                 GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 |
                                    GX_PLANEMASK_OBJ);
                 MenuManager::GetInstance()->mFieldTextId = 31;
@@ -1000,7 +1000,7 @@ namespace MultiMenu {
                 this->SlideChoices(0);
                 break;
             case 3: {
-                preview                        = data_020ddb08->GetCharacter(29);
+                preview                        = gCharacterManager->GetCharacter(29);
                 CharacterAppearance appearance = preview->GetAppearance();
                 cVecFx32 position;
                 s32 job;
@@ -1009,7 +1009,7 @@ namespace MultiMenu {
                 } else {
                     job = appearance.mJob;
                 }
-                data_020ddbbc->ScreenToWorld(70, (u16) (136 + sJobOffsets[job]), &position, 100);
+                gFieldController->ScreenToWorld(70, (u16) (136 + sJobOffsets[job]), &position, 100);
                 appearance.mPalette = sColors[mColor];
                 preview->SetPosition(position);
                 preview->SetAppearance(appearance);
@@ -1020,7 +1020,7 @@ namespace MultiMenu {
                 preview->Restart();
                 preview->mBits.mHidden = 0;
 
-                cCharacter *second = data_020ddb08->GetCharacter(30);
+                cCharacter *second = gCharacterManager->GetCharacter(30);
                 appearance         = second->GetAppearance();
                 job                = appearance.mJob;
                 if (job < 17) {
@@ -1042,16 +1042,16 @@ namespace MultiMenu {
                 break;
             case 4:
             case 5:
-                mAlpha                                         = 0;
-                data_020ddb08->GetCharacter(29)->mBits.mHidden = 1;
+                mAlpha                                             = 0;
+                gCharacterManager->GetCharacter(29)->mBits.mHidden = 1;
                 GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
                 MenuManager::GetInstance()->mFieldTextId = 31;
                 mBackground                              = 0;
                 break;
             case 6:
-                mAlpha                                         = 0;
-                data_020ddb08->GetCharacter(29)->mBits.mHidden = 1;
-                data_020ddb08->GetCharacter(30)->mBits.mHidden = 1;
+                mAlpha                                             = 0;
+                gCharacterManager->GetCharacter(29)->mBits.mHidden = 1;
+                gCharacterManager->GetCharacter(30)->mBits.mHidden = 1;
                 GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
                 MenuManager::GetInstance()->mFieldTextId = 35;
                 mBackground                              = 0;
@@ -1060,14 +1060,14 @@ namespace MultiMenu {
     }
 
     void cMultiCharMake::UpdatePreview(bool face, bool job) {
-        cCharacter *preview            = data_020ddb08->GetCharacter(29);
+        cCharacter *preview            = gCharacterManager->GetCharacter(29);
         CharacterAppearance appearance = preview->GetAppearance();
         cVecFx32 position;
         s32 offset = appearance.mJob;
         if (offset < 17) {
             offset += 17;
         }
-        data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[offset]), &position, 100);
+        gFieldController->ScreenToWorld(70, (u16) (150 + sJobOffsets[offset]), &position, 100);
         preview->SetPosition(position);
         if (face) {
             appearance.mPalette = mGender == 0 ? sColors[mColor] : sColors[mColor] + 8;

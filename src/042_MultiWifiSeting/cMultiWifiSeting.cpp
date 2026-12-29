@@ -66,13 +66,13 @@ namespace MultiMenu {
         if (mState == 8) {
             return 60;
         }
-        data_020ddbd8->StopBgm(0);
-        data_020ddbd8->Shutdown();
+        gSoundManager->StopBgm(0);
+        gSoundManager->Shutdown();
 
         BOOL irq = OS_DisableIrq();
         DWC_SetAuthServer(DWC_CONNECTINET_AUTH_RELEASE);
         void *work         = Memory::AllocAligned(DWC_UTILITY_WORK_SIZE, 0, 32, NULL, 0);
-        GameData *game     = data_020ddb30;
+        GameData *game     = gGameData;
         ConfigTable config = sUtilityConfig;
         DWC_StartUtility(work, config.entries[game->mLanguage].language, config.entries[game->mLanguage].param);
         if (work != NULL) {
@@ -85,8 +85,8 @@ namespace MultiMenu {
                 OS_WaitVBlankIntr();
             }
         }
-        data_020ddbd8->Init();
-        data_020ddbd8->PlayBgm(8, false);
+        gSoundManager->Init();
+        gSoundManager->PlayBgm(8, false);
 
         DisableVramBanks();
         GX_SetBankForTex(GX_VRAM_TEX_01_AB);
@@ -98,10 +98,10 @@ namespace MultiMenu {
         GX_SetBankForSubBGExtPltt(GX_VRAM_SUB_BGEXTPLTT_0123_H);
         MenuManager::GetInstance()->InitVram(GX_VRAM_BG_128_D, GX_VRAM_OBJ_16_G, GX_VRAM_SUB_BG_128_C, GX_VRAM_SUB_OBJ_16_I);
 
-        data_020ddb08->AddPartyMember(0, 0, true);
-        data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[1], 1, true);
-        data_020ddb08->AddPartyMember(data_020ddb30->mPartyIds[2], 2, true);
-        data_020ddb08->DeleteNpcs();
+        gCharacterManager->AddPartyMember(0, 0, true);
+        gCharacterManager->AddPartyMember(gGameData->mPartyIds[1], 1, true);
+        gCharacterManager->AddPartyMember(gGameData->mPartyIds[2], 2, true);
+        gCharacterManager->DeleteNpcs();
         CMapScript::GetInstance()->LoadNpcs();
 
         MenuManager::GetInstance()->mTransition                = 0;

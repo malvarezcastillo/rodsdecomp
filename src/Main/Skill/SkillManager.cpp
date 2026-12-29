@@ -215,7 +215,7 @@ void SkillManager::Update() {
             shake.x     = FX_MulInline(shake.x, FX32_CONST(0.25));
             shake.z     = FX_MulInline(shake.z, FX32_CONST(0.1));
         }
-        data_020ddb30->mCamera.mShake.Set(shake);
+        gGameData->mCamera.mShake.Set(shake);
     }
 }
 
@@ -227,7 +227,7 @@ void SkillManager::Draw() {
     if (mShowGauge) {
         s32 progress          = mGaugeValue * 100 / mGaugeMax;
         fx32 percent          = FX32_CONST(progress);
-        cCharacter *character = data_020ddb08->GetCharacter(mGaugeUnit);
+        cCharacter *character = gCharacterManager->GetCharacter(mGaugeUnit);
         if (character) {
             s32 x = 0, y = 0;
             cVecFx32 position = character->GetPosition();
@@ -350,7 +350,7 @@ void SkillManager::CheckTraps() {
     for (s32 i = 0; i < 3; ++i) {
         if (mTraps[i].mSkill) {
             for (s32 j = 0; j < 32; ++j) {
-                cCharacter *character = data_020ddb08->GetCharacter(j);
+                cCharacter *character = gCharacterManager->GetCharacter(j);
                 if (!character) {
                     continue;
                 }
@@ -428,7 +428,7 @@ void SkillManager::ClearPoints() {
 
 void SkillManager::AddPoint(s32 x, s32 y) {
     cVecFx32 position;
-    data_020ddbbc->ScreenToWorld(x, y, &position, 0);
+    gFieldController->ScreenToWorld(x, y, &position, 0);
     mPoints[mPointCount] = position;
     if (mPointCount < 99) {
         mPointCount++;
@@ -484,7 +484,7 @@ void SkillManager::SetGaugeValue(u16 value) {
 }
 
 const AttackData *SkillManager::GetAttackData(u8 index, u8 caster) {
-    cCharacter *character = data_020ddb08->GetCharacter(caster);
+    cCharacter *character = gCharacterManager->GetCharacter(caster);
     u8 side               = character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
     if (side == 0 && index == 0) {
         ItemType type = ITEM_CONSUMPTION;
@@ -555,7 +555,7 @@ void SkillManager::ShakeCamera(fx32 duration, fx32 strength, fx32 delay) {
 
 bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier) {
     cSkillData *data      = cSkillDatabase::GetInstance()->GetSkill(skillId);
-    cCharacter *character = data_020ddb08->GetCharacter(caster);
+    cCharacter *character = gCharacterManager->GetCharacter(caster);
     if (!character) {
         return false;
     }
@@ -598,7 +598,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
         }
     }
-    s32 value = data_020ddb30->mDayKind;
+    s32 value = gGameData->mDayKind;
     switch (skillId) {
         case 101:
             if (!conditions->IsActive(cCondition::STEALTH)) {
@@ -637,7 +637,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
             break;
         case 73:
-            if (!data_020ddb30->CanUseButterfly()) {
+            if (!gGameData->CanUseButterfly()) {
                 return false;
             }
             break;
@@ -653,7 +653,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             if (multi) {
                 return false;
             }
-            s32 type = data_020ddb30->mMapType;
+            s32 type = gGameData->mMapType;
             if (type >= GameData::MAP_TOWER_LOW && type <= GameData::MAP_TOWER_LOBBY) {
                 return false;
             }

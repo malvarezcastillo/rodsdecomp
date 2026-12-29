@@ -20,11 +20,11 @@ public:
 };
 
 template <class Menu> bool EquipmentPreview<Menu>::CanEquip(u8 slot, ItemType type, s32 id) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (type == ITEM_TYPE_COUNT || !character) {
         return false;
     }
-    if (character->GetAppearance().mUnitId == 1 && type == ITEM_HELMET && data_020ddb30->mProgress < 1400) {
+    if (character->GetAppearance().mUnitId == 1 && type == ITEM_HELMET && gGameData->mProgress < 1400) {
         return false;
     }
     bool arrow     = character->UsesBow();
@@ -38,7 +38,7 @@ void EquipmentPreview<Menu>::Preview(u8 slot, EquipSlot index, Equipment item, c
     UnitStats stats;
     EquipmentSet set;
     StatModifiers bonuses, rates;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return;
     }
@@ -85,7 +85,7 @@ template <class Menu> void EquipmentPreview<Menu>::Compare(u8 slot, EquipSlot in
     s32 hpSp[4];
     s16 values[14];
     s16 extra[6];
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return;
     }
@@ -188,7 +188,7 @@ template <class Menu> void EquipmentPreview<Menu>::Compare(u8 slot, EquipSlot in
 }
 
 template <class Menu> bool EquipmentPreview<Menu>::IsEquipped(u8 slot, ItemType type, u8 id) {
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return false;
     }
@@ -205,7 +205,7 @@ template <class Menu> bool EquipmentPreview<Menu>::IsEquipped(u8 slot, ItemType 
 template <class Menu> EquipSlot EquipmentPreview<Menu>::ChooseSlot(u8 slot, ItemType type) {
     // Called only for equippable item types.
     EquipSlot result;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     if (!character) {
         return SLOT_RIGHT_HAND;
     }
@@ -283,7 +283,7 @@ template <class Menu> u16 EquipmentPreview<Menu>::PreviewAttack(u8 slot, EquipSl
     UnitStats stats;
     EquipmentSet set;
     StatModifiers bonuses, rates;
-    cCharacter *character = data_020ddb08->GetCharacter(slot);
+    cCharacter *character = gCharacterManager->GetCharacter(slot);
     for (u8 i = 0; i < 8; ++i) {
         s32 id        = character->GetAppearance().mUnitId;
         set.mItems[i] = *Inventory::GetInstance()->GetEquippedData(id, i);

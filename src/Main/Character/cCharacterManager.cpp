@@ -33,7 +33,7 @@
 #pragma thumb on
 
 extern u8 gMapCategories[];
-cCharacterManager *data_020ddb08;
+cCharacterManager *gCharacterManager;
 // Keep the unreferenced word at 020b5fc4 with the death motion. Only the second word is read.
 static const int sDeathMotion[2] = {-5, cCharacter::MOTION_DEAD};
 static int sUnk_020c299c         = 90;
@@ -54,10 +54,10 @@ cCharacterManager::~cCharacterManager() {
 }
 
 cCharacterManager *cCharacterManager::GetInstance() {
-    if (!data_020ddb08) {
-        data_020ddb08 = new(0, NULL, 0) cCharacterManager();
+    if (!gCharacterManager) {
+        gCharacterManager = new(0, NULL, 0) cCharacterManager();
     }
-    return data_020ddb08;
+    return gCharacterManager;
 }
 
 cCharacter *cCharacterManager::CreateCharacter(u8 slot, CharacterAppearance appearance, s32 arg, bool initialize) {
@@ -1846,7 +1846,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
     int i;
     GameData *game;
     CharacterStats *stats;
-    game                 = data_020ddb30;
+    game                 = gGameData;
     cCharacter *defender = GetCharacter(target);
     if (!defender) {
         return;
@@ -1928,9 +1928,9 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
         Equipment weapon    = *Inventory::GetInstance()->GetEquippedData(attacker->GetAppearance().mUnitId, 0);
         const u8 sounds[12] = {25, 26, 26, 27, 27, 28, 28, 29, 30, 31, 25, 29};
         if (!weapon.mType) {
-            data_020ddbd8->PlaySound(29);
+            gSoundManager->PlaySound(29);
         } else {
-            data_020ddbd8->PlaySound(sounds[weapon.mType - ITEM_KNIFE]);
+            gSoundManager->PlaySound(sounds[weapon.mType - ITEM_KNIFE]);
         }
     }
     if (!stats->GetHp() && defender->IsDead() == false) {
@@ -2042,14 +2042,14 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
 
 static inline void StopFieldMovement() {
     u8 slot         = Multiplayer::GetLocalPlayerId();
-    cAction *player = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
+    cAction *player = static_cast<cAction *>(gCharacterManager->GetCharacter(slot));
     if (player) {
         player->mBits.mBattleStance = 0;
         player->mActionState        = 0;
         FieldCursor::GetInstance()->ClearTouch();
-        data_020ddbbc->mIgnoreMoves = true;
+        gFieldController->mIgnoreMoves = true;
     }
-    data_020ddbbc->mMenuEnabled = true;
+    gFieldController->mMenuEnabled = true;
 }
 
 void cCharacterManager::UpdateStates(fx32 elapsed) {
@@ -2752,7 +2752,7 @@ static inline void LevelEffect(cCharacter *character, int effect, int sound) {
     u8 id                  = character->mId;
     EffectManager *manager = EffectManager::GetInstance();
     manager->AttachEffect(&params, id, offset, false, 2, effect);
-    data_020ddbd8->PlaySound(sound);
+    gSoundManager->PlaySound(sound);
 }
 
 void cCharacterManager::GiveExp(CharacterStats *enemy) {

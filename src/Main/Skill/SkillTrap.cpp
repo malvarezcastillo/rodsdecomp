@@ -96,7 +96,7 @@ bool SkillTrap::ContainsPoint(s32 x, s32 y) {
 
 void SkillTrap::Trigger() {
     cSkillData *data   = cSkillDatabase::GetInstance()->GetSkill(mSkillId);
-    cCharacter *caster = data_020ddb08->GetCharacter(mSkill->mCaster);
+    cCharacter *caster = gCharacterManager->GetCharacter(mSkill->mCaster);
     if (!caster) {
         Stop();
         return;
@@ -122,7 +122,7 @@ void SkillTrap::Trigger() {
     }
     mSkill->mPauseTimer = 0;
     if (data->GetSoundId()) {
-        SoundManager *sound = data_020ddbd8;
+        SoundManager *sound = gSoundManager;
         sound->PlaySound(data->GetSoundId(), -1);
     }
     Stop();
