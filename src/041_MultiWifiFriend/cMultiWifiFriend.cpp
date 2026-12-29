@@ -3,6 +3,7 @@
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
 #include "Menu/MultiMenu.hpp"
+#include "Menu/NameEntryTouch.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/SaveManager.hpp"
@@ -14,69 +15,6 @@ namespace MultiMenu {
         {224, 176, 255, 192}, {104, 158, 152, 174}, {64, 144, 112, 168}, {144, 144, 192, 168}, {104, 104, 152, 136},
         {236, 70, 251, 127},  {4, 70, 19, 127},     {60, 48, 195, 72},   {60, 80, 195, 104},   {60, 112, 195, 136},
         {48, 48, 207, 64},    {48, 72, 207, 88},    {48, 96, 207, 112},  {48, 120, 207, 136},
-    };
-
-    class Keypad {
-    public:
-        /* 00 */ MenuTouch mTouch;
-        /* 0C */ MenuTouch mPrevious;
-        /* 18 */ u16 mX;
-        /* 1A */ u16 mY;
-        /* 1C */ u16 mWidth;
-        /* 1E */ u16 mHeight;
-        /* 20 */ u16 mKey;
-        /* 24 */
-
-        Keypad() {
-            Update();
-            Select(0, 0, 0, 0, 0xFFFF);
-        }
-
-        void Update() {
-            mPrevious.flags     = mTouch.flags;
-            mPrevious.x         = mTouch.x;
-            mPrevious.y         = mTouch.y;
-            mPrevious.previousX = mTouch.previousX;
-            mPrevious.previousY = mTouch.previousY;
-            GetTouch(&mTouch);
-        }
-        void Select(u16 x, u16 y, u16 width, u16 height, u16 key) {
-            mX      = x;
-            mY      = y;
-            mWidth  = width;
-            mHeight = height;
-            mKey    = key;
-        }
-        bool IsDown(const MenuTouch &touch) const {
-            if (touch.flags & MenuTouch::Down) {
-                return true;
-            }
-            return false;
-        }
-        bool Pressed() const {
-            return IsDown(mTouch) && !IsDown(mPrevious);
-        }
-        bool Hit(u16 x, u16 y, u16 width, u16 height, bool active) const {
-            if (active && mTouch.x >= x && mTouch.x <= x + width && mTouch.y >= y && mTouch.y <= y + height) {
-                return true;
-            }
-            return false;
-        }
-        bool IsReleased() const {
-            if (mTouch.flags & MenuTouch::Released) {
-                return true;
-            }
-            return false;
-        }
-        bool Released() const {
-            return Hit(mX, mY, mWidth, mHeight, IsReleased());
-        }
-        bool CheckKey(u16 x, u16 width, u16 key) {
-            if (Hit(x, 56, width, 15, Pressed())) {
-                Select(x, 56, width, 15, key);
-            }
-            return Released() && mKey == key;
-        }
     };
 
     class cMultiWifiFriend : public cFieldMenuMode {
@@ -103,7 +41,7 @@ namespace MultiMenu {
         /* 63A8 */ u8 mPage;
         /* 63A9 */ u8 mBackground;
         /* 63AA */ u8 mLoadedBackground;
-        /* 63AC */ Keypad mKeypad;
+        /* 63AC */ NameEntryTouch mKeypad;
         /* 63D0 */ cNtrObjChrVrmBlk mUnk_63D0;
         /* 63F4 */ cNtrPltRamBlk mUnk_63F4;
         /* 6414 */ MenuCells mUnk_6414;
@@ -187,7 +125,7 @@ namespace MultiMenu {
         this->vfunc_10();
         mState            = 6;
         mLoadedBackground = 3;
-        mKeypad.Update();
+        mKeypad.Read();
         DWCUserData *user = data_020ddb30->GetWifiUser();
         mFriendKey        = Multiplayer::GetInstance()->GetWifi()->CreateFriendKey(user);
         this->ClearCode();
@@ -454,29 +392,33 @@ namespace MultiMenu {
     }
 
     void cMultiWifiFriend::UpdateKeypad() {
-        mKeypad.Update();
-        if (mKeypad.CheckKey(47, 15, 20)) {
+        mKeypad.Read();
+        mKeypad.Check(47, 56, 15, 15, 20);
+        if (mKeypad.Released() && mKeypad.mButton == 20) {
             this->MoveLeft();
             data_020ddbd8->PlaySound(0);
         }
-        if (mKeypad.CheckKey(63, 15, 21)) {
+        mKeypad.Check(63, 56, 15, 15, 21);
+        if (mKeypad.Released() && mKeypad.mButton == 21) {
             this->MoveRight();
             data_020ddbd8->PlaySound(0);
         }
-        if (mKeypad.CheckKey(79, 32, 22)) {
+        mKeypad.Check(79, 56, 32, 15, 22);
+        if (mKeypad.Released() && mKeypad.mButton == 22) {
             this->Backspace();
             data_020ddbd8->PlaySound(1);
         }
-        if (mKeypad.CheckKey(111, 32, 23)) {
+        mKeypad.Check(111, 56, 32, 15, 23);
+        if (mKeypad.Released() && mKeypad.mButton == 23) {
             this->DeleteDigit();
             data_020ddbd8->PlaySound(1);
         }
-        if (mKeypad.Hit(48, 72, 159, 15, mKeypad.Pressed())) {
+        if (mKeypad.Pressed(48, 72, 159, 15)) {
             u8 key = (mKeypad.mTouch.x - 48) / 16;
             mKeypad.Select(47 + 16 * key, 72, 16, 16, key);
         }
-        if (mKeypad.Released() && mKeypad.mKey < 20) {
-            u8 digit = ((u8) mKeypad.mKey + 1) % 10;
+        if (mKeypad.Released() && mKeypad.mButton < 20) {
+            u8 digit = ((u8) mKeypad.mButton + 1) % 10;
             if (mLength < 12 && mCursor != mLength + 1) {
                 for (s16 i = mLength; i >= mCursor; --i) {
                     mDigits[i] = mDigits[i - 1];
@@ -867,18 +809,26 @@ namespace MultiMenu {
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 104, y, tile, palette, 2, sequence, 0);
         }
 
-        if (mKeypad.Hit(mKeypad.mX, mKeypad.mY, mKeypad.mWidth, mKeypad.mHeight, mKeypad.IsDown(mKeypad.mTouch))) {
+        u8 palette;
+        u16 tile;
+        u16 height = mKeypad.mHeight;
+        u16 width  = mKeypad.mWidth;
+        u16 y      = mKeypad.mY;
+        u16 x      = mKeypad.mX;
+        if (mKeypad.InButton(x, y, width, height, mKeypad.mTouch.flags & MenuTouch::Down)) {
             u16 keySequence;
-            if (mKeypad.mKey == 22 || mKeypad.mKey == 23) {
+            if (mKeypad.mButton == 22 || mKeypad.mButton == 23) {
                 keySequence = 124;
-            } else if (mKeypad.mKey == 20) {
+            } else if (mKeypad.mButton == 20) {
                 keySequence = 125;
-            } else if (mKeypad.mKey == 21) {
+            } else if (mKeypad.mButton == 21) {
                 keySequence = 126;
             } else {
                 keySequence = 7;
             }
-            DrawMainCell(&mCells, &mAnimations, mKeypad.mX, mKeypad.mY, mObjChars, mObjPalette, 2, keySequence, 0);
+            palette = mObjPalette.mFirstPalette;
+            tile    = mObjChars.mTileOffset;
+            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, x, y, tile, palette, 2, keySequence, 0);
         }
         u16 target = 43 + 14 * (mCursor - 1);
         s32 step   = (s16) ((target - mCursorX) / 6);
