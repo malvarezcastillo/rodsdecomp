@@ -3,6 +3,19 @@
 #include "System/cThread.hpp"
 
 class cTaskBase;
+class cThread;
+
+class cThreadObj {
+public:
+    /* 00 (vtable) */
+    /* 04 */ u8 mUnk_04[0xC8];
+    /* CC */
+
+    virtual ~cThreadObj();
+    virtual cThread *vfunc_08(s32 priority, s32 heap, u32 stackSize);
+    virtual void vfunc_0C();
+    virtual cThread *vfunc_10();
+};
 
 class cTaskManager : public cThreadObj {
 public:

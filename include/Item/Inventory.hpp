@@ -12,7 +12,8 @@ public:
     s32 GetEquipmentCard(s32 storage, s32 index, s32 slot);
     bool HasEmptySlot(s32 storage, s32 index);
     s32 FindEquipment(s32 storage, s32 slot, s32 index, bool arg, bool arg2);
-    bool GetEquippedItem(s32 character, s32 slot, ItemType *type, s32 *id);
+    void func_02094860(s32 unit, s32 arg);
+    bool GetEquippedItem(s32 unit, EquipSlot slot, ItemType *type, s32 *id);
     bool HasEmptyEquippedSlot(s32 character, s32 slot);
     s32 GetEquippedCard(s32 character, s32 slot, s32 index);
     s32 GetEquipmentNameId(ItemType type, s32 id);

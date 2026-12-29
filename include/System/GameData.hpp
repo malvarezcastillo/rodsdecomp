@@ -1,11 +1,13 @@
 #pragma once
 
+#include "Character/cUnit.hpp"
 #include "Graphics/CellFileCache.hpp"
 #include "Graphics/cVecFx32.hpp"
 #include "types.h"
+#include <string.h>
 
 class CFlag;
-class cUnit;
+struct SaveData;
 
 struct GameData {
     /* 00 */ CellFileCache mCellFiles;
@@ -23,7 +25,7 @@ struct GameData {
     /* 34 */ s32 mProgress;
     /* 38 */ s8 mMapType;
     /* 39 */ u8 mMapNo;
-    /* 3A */ u8 mUnk_3A;
+    /* 3A */ s8 mUnk_3A;
     /* 3B */ u8 mUnk_3B[5];
     /* 40 */ VecFx32 mPartyPositions[3];
     /* 64 */ char mScript[64];
@@ -36,7 +38,8 @@ struct GameData {
     /* F6 */ u8 mMemo[16][28][8];
     /* EF6 */ u8 mUnk_EF6[0xB07];
     /* 19FD */ u8 mUnk_19FD;
-    /* 19FE */ u8 mUnk_19FE[6];
+    /* 19FE */ u8 mUnk_19FE[2];
+    /* 1A00 */ SaveData *mSaveData;
     /* 1A04 */ s8 mFloor;
     /* 1A05 */ u8 mUnk_1A05[0x8C];
     /* 1A91 */ char mQuickMessages[12][36];
@@ -70,7 +73,14 @@ struct GameData {
     s32 func_02074208();
     s32 func_0207423c();
     void func_02076038(s32 value, s32 arg);
+    cUnit *GetUnit(u8 id) {
+        return &mUnits[id];
+    }
     void SavePartyPositions();
+    s32 LoadSaveData(const SaveData *save);
+    void CopyPartyIds() {
+        memcpy(mUnk_F3, mPartyIds, sizeof(mPartyIds));
+    }
     void RestoreConditions(u8 id);
     void func_02074c2c(u8 value);
     u8 func_02074c38();

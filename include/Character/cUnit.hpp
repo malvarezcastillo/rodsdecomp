@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Character/cCharacterManager.hpp"
 #include "Character/cChrAbility.hpp"
 
 struct AbilityData {
@@ -42,6 +43,28 @@ struct UnitStats {
     /* 44 */
 };
 
+struct StatModifiers {
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
+    /* 04 */ s16 mUnk_04;
+    /* 06 */ s16 mAgi;
+    /* 08 */ s16 mVit;
+    /* 0A */ s16 mInt;
+    /* 0C */ s16 mDex;
+    /* 0E */ s16 mLuk;
+    /* 10 */ s16 mUnk_10;
+    /* 12 */ s16 mUnk_12;
+    /* 14 */ s16 mUnk_14;
+    /* 16 */ s16 mUnk_16;
+    /* 18 */ s16 mUnk_18;
+    /* 1A */ s16 mUnk_1A;
+    /* 1C */ s16 mUnk_1C;
+    /* 1E */ s16 mUnk_1E;
+    /* 20 */ s16 mUnk_20;
+    /* 22 */ s16 mUnk_22;
+    /* 24 */
+};
+
 struct UnitSettings {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
@@ -70,9 +93,9 @@ public:
     /* 00 (vtable) */
     /* 04 */ UnitSettings mSettings;
     /* 40 */ UnitStats mStats;
-    /* 84 */ s16 mUnk_84[18];
+    /* 84 */ StatModifiers mUnk_84;
     /* A8 */ Ability mAbilities[26];
-    /* 1E0 */ u8 mUnk_1E0[0x28];
+    /* 1E0 */ CharacterAppearance mAppearance;
     /* 208 */ s32 mUnk_208;
     /* 20C */ s32 mUnk_20C;
     /* 210 */ u32 mFlags;

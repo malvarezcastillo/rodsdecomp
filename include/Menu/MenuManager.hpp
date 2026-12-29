@@ -6,6 +6,9 @@
 #include "Text/cMessage.hpp"
 
 class cFieldMenuMode;
+struct SaveData;
+struct UnitStats;
+struct StatModifiers;
 
 class MenuManager {
 public:
@@ -138,6 +141,8 @@ public:
     void SetCharacterSlot(u8 value);
     u8 GetCharacterSlot();
     void SetMenuMessage(s32 id);
+    void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
+    void func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
     void ClearButtons();
     void func_02062994();
     void func_020629ec();

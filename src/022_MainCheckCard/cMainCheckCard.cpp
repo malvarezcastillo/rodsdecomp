@@ -99,7 +99,7 @@ public:
         if (MenuManager::GetInstance()->mEquipped) {
             s32 character        = this->GetCharacterId();
             Inventory *inventory = Inventory::GetInstance();
-            inventory->GetEquippedItem(character, mSlot, type, id);
+            inventory->GetEquippedItem(character, static_cast<EquipSlot>(mSlot), type, id);
         } else {
             index = this->GetEquipmentIndex();
             Inventory::GetInstance()->GetEquipment(mStorage, index, type, id);
@@ -678,7 +678,7 @@ void cMainCheckCard::ConfirmSlot() {
             if (MenuManager::GetInstance()->mEquipped) {
                 s32 character        = this->GetCharacterId();
                 Inventory *inventory = Inventory::GetInstance();
-                inventory->GetEquippedItem(character, mSlot, &type, &id);
+                inventory->GetEquippedItem(character, static_cast<EquipSlot>(mSlot), &type, &id);
             } else {
                 u8 slot              = MenuManager::GetInstance()->GetCharacterSlot();
                 s32 job              = data_020ddb08->GetCharacter(slot)->mUnk_1A8;
