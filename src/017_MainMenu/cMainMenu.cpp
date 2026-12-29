@@ -298,11 +298,11 @@ void cMainMenu::vfunc_08() {
         if (preview) {
             cVecFx32 position;
             cVecFx32 offset;
-            data_020ddbbc->func_02076edc((u16) (36 + i * 46), 156, &position, 136);
+            data_020ddbbc->ScreenToWorld((u16) (36 + i * 46), 156, &position, 136);
             preview->SetPosition(position);
             preview->SetAlpha(0);
             s32 job = appearance.mJob;
-            data_020ddbbc->func_02076edc((u16) (i * 44 + offsets.offsets[job][0] + 36),
+            data_020ddbbc->ScreenToWorld((u16) (i * 44 + offsets.offsets[job][0] + 36),
                                          (u16) (i + 156 + offsets.offsets[job][1]), &offset, 136);
             offset.Subtract(position);
             if (i == 1) {

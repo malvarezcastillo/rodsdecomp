@@ -181,7 +181,7 @@ void cMenuTask::Update() {
     MenuManager::GetInstance()->Update(FX32_ONE);
     MenuTouch touch;
     GetTouch(&touch);
-    data_020ddbbc->func_0207895c(0, &touch);
+    data_020ddbbc->HandleTouch(0, &touch);
 }
 
 void cMenuTask::vfunc_18() {

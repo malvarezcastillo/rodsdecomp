@@ -427,7 +427,7 @@ s32 CMapScript::FindArea(const cVecFx32 *position) {
 
 bool CMapScript::func_02064988(cVecFx32 &position) {
     cVecFx32 corner, center;
-    data_020ddbbc->func_02076edc(255, 191, &corner, 0);
+    data_020ddbbc->ScreenToWorld(255, 191, &corner, 0);
     center.Set(GetGameData()->mCamera.mTarget);
     corner.Subtract(center);
     bool clamped = false;

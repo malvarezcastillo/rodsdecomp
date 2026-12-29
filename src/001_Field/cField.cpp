@@ -229,8 +229,8 @@ static inline void LoadMap(bool loadScript) {
 
 void cField::vfunc_54() {
     if (!GetGameData()->mUnk_18) {
-        data_020ddbbc->func_02076bf8(GetLocalId());
-        data_020ddbbc->func_02076c08();
+        data_020ddbbc->SetUnitSlot(GetLocalId());
+        data_020ddbbc->ResetOffset();
         cCharacterManager *characters = data_020ddb08;
         if (!GetGameData()->mUnk_14) {
             characters->func_02054b28(0, 0, true);
@@ -504,7 +504,7 @@ void cField::Update() {
         if (!data_020ddbbc->mUnk_F81) {
             if (!fading || CAdvManager::GetInstance()->mScript->IsRunning()) {
                 if (i == 0) {
-                    data_020ddbbc->func_020770ac(FX32_ONE);
+                    data_020ddbbc->Update(FX32_ONE);
                 }
                 SkillManager::GetInstance()->CheckTraps();
                 data_020ddb08->func_02050760();
@@ -529,7 +529,7 @@ void cField::Update() {
     if (GetGameData()->mMode != 6) {
         data_020ddbbc->func_0207998c();
     }
-    data_020ddbbc->func_02078378();
+    data_020ddbbc->UpdateDungeonSync();
     MenuManager::GetInstance()->Update(FX32_ONE);
     GetGameData()->UpdateCameraDistance();
 }
@@ -715,7 +715,7 @@ void cField::UpdateTimers(bool multiplayer) {
             if (multi->CheckTimeout(0)) {
                 CAdvManager::GetInstance()->mScript->Start("/script/event/multi_gameover.lbn");
             }
-        } else if (game->mFloor && game->mFloor % 5 == 0 && !GetGameData()->func_02074c38()) {
+        } else if (game->mFloor && game->mFloor % 5 == 0 && !GetGameData()->GetDungeonSyncPhase()) {
             if (GetGameData()->mEnemies[4][0] == -1) {
                 multi->StartTimer(1);
             }
@@ -914,7 +914,7 @@ void cField::ChangeMap() {
         cVecFx32 position(CMapScript::GetInstance()->mPositions[0]);
         SetFieldPosition(field, position);
         static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->func_ov008_02155bf0();
-        field->func_0207a414();
+        field->RestoreParty();
         characters->func_020559a4(0);
         characters->func_020559a4(1);
         characters->func_020559a4(2);

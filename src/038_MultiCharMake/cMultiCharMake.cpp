@@ -147,7 +147,7 @@ namespace MultiMenu {
         cCharacter *preview        = manager.CreateCharacter(29, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
-            data_020ddbbc->func_02076edc(70, (u16) (150 + sJobOffsets[job]), &position, 100);
+            data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[job]), &position, 100);
             preview->SetPosition(position);
             preview->func_0204be30(0, FX32_ONE);
             preview->mBits.mHidden = 0;
@@ -156,7 +156,7 @@ namespace MultiMenu {
         preview = data_020ddb08->CreateCharacter(30, appearance, 0, true);
         if (preview) {
             cVecFx32 position;
-            data_020ddbbc->func_02076edc(192, (u16) (136 + sJobOffsets[job]), &position, 100);
+            data_020ddbbc->ScreenToWorld(192, (u16) (136 + sJobOffsets[job]), &position, 100);
             preview->SetPosition(position);
             preview->mBits.mHidden = 1;
         }
@@ -1009,7 +1009,7 @@ namespace MultiMenu {
                 } else {
                     job = appearance.mJob;
                 }
-                data_020ddbbc->func_02076edc(70, (u16) (136 + sJobOffsets[job]), &position, 100);
+                data_020ddbbc->ScreenToWorld(70, (u16) (136 + sJobOffsets[job]), &position, 100);
                 appearance.mUnk_0C = sColors[mColor];
                 preview->SetPosition(position);
                 preview->SetAppearance(appearance);
@@ -1067,7 +1067,7 @@ namespace MultiMenu {
         if (offset < 17) {
             offset += 17;
         }
-        data_020ddbbc->func_02076edc(70, (u16) (150 + sJobOffsets[offset]), &position, 100);
+        data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[offset]), &position, 100);
         preview->SetPosition(position);
         if (face) {
             appearance.mUnk_0C = mGender == 0 ? sColors[mColor] : sColors[mColor] + 8;

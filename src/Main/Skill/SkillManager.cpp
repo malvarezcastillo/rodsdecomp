@@ -428,7 +428,7 @@ void SkillManager::ClearPoints() {
 
 void SkillManager::AddPoint(s32 x, s32 y) {
     cVecFx32 position;
-    data_020ddbbc->func_02076edc(x, y, &position, 0);
+    data_020ddbbc->ScreenToWorld(x, y, &position, 0);
     mPoints[mPointCount] = position;
     if (mPointCount < 99) {
         mPointCount++;

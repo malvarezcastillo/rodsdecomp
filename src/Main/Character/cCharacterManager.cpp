@@ -375,7 +375,7 @@ cCharacterManager::Node *cCharacterManager::BuildList() {
 
 void cCharacterManager::func_02050760() {
     if (CAdvManager::GetInstance()->mScript->IsRunning() || FadeManager::GetInstance()->mFading || GetGameData()->mMode == 6 ||
-        GetGameData()->func_02074c38() || static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mUnk_40 ||
+        GetGameData()->GetDungeonSyncPhase() || static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mUnk_40 ||
         MenuManager::GetInstance()->mUnk_1018) {
         return;
     }
@@ -1791,7 +1791,7 @@ void cCharacterManager::func_0205347c(u8 source, u8 target, s32 type, s32 flags,
 void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags, s16 amount, s16 condition, s16 duration,
                                       s16 hp, s16 sp) {
     if (CAdvManager::GetInstance()->mScript->IsRunning() || FadeManager::GetInstance()->mFading || GetGameData()->mMode == 6 ||
-        GetGameData()->func_02074c38()) {
+        GetGameData()->GetDungeonSyncPhase()) {
         return;
     }
     s16 offset = 0;

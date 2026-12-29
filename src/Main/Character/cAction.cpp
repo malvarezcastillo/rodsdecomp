@@ -1893,7 +1893,7 @@ void cAction::SetThreat(u8 slot, fx32 amount) {
 }
 
 bool cAction::UpdateThreat() {
-    if (FadeManager::GetInstance()->mFading || data_020ddb30->func_02074c38()) {
+    if (FadeManager::GetInstance()->mFading || data_020ddb30->GetDungeonSyncPhase()) {
         return false;
     }
     for (s32 i = 0; i < 3; i++) {

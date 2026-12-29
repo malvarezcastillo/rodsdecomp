@@ -38,21 +38,21 @@ public:
     static FieldController *GetInstance();
     void InitTransfers();
     cCharacter *GetUnit();
-    void func_02076bf8(u8 slot);
-    void func_02076c08();
+    void SetUnitSlot(u8 slot);
+    void ResetOffset();
     cCharacter *PickCharacter(u16 x, u16 y, cCharacter *ignore, bool flag);
     cCharacter *PickEnemyFirst(u16 x, u16 y, cCharacter *ignore, bool flag);
     cCharacter *PickSlot(u16 x, u16 y, u8 slot, bool flag);
-    void func_02076edc(s32 x, s32 y, cVecFx32 *position, u16 arg);
-    void func_020770ac(fx32 elapsed);
+    void ScreenToWorld(s32 x, s32 y, cVecFx32 *position, u16 scale);
+    void Update(fx32 elapsed);
     s32 func_02077204(cCharacter *character, s32 state);
     void func_02077238();
     void func_020782e8();
-    void func_02078378();
+    void UpdateDungeonSync();
     void func_02078610(cCharacter *character);
     void func_0207886c(cCharacter *character);
-    void func_0207895c(cCharacter *character, MenuTouch *touch);
-    void func_02078a0c(cCharacter *character, s32 action);
+    void HandleTouch(cCharacter *character, MenuTouch *touch);
+    void HandlePadInput(cCharacter *character, s32 action);
     void func_02078df8(cCharacter *character, MenuTouch *touch);
     void func_02079360(cCharacter *character, MenuTouch *touch);
     void func_020793f4(cCharacter *character, MenuTouch *touch);
@@ -66,11 +66,11 @@ public:
     void func_02079d5c();
     void ChangeMap(s32 type, s32 number, s32 position, u8 white);
 
-    void func_0207a414();
-    void func_0207a4bc(bool fade);
-    void func_0207a544();
-    void func_0207aa68();
-    void func_0207ad7c();
+    void RestoreParty();
+    void BeginDungeonSync(bool fade);
+    void SyncDungeonLayout();
+    void SyncFirstEnemyBlock();
+    void SyncSecondEnemyBlock();
 
     void SetMode(s32 mode) {
         if (mMode != 0) {

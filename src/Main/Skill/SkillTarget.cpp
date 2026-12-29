@@ -268,7 +268,7 @@ s32 SkillTarget::SelectPoints(u16 elapsed) {
         case 0:
             if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
                 cVecFx32 pos;
-                data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+                data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
                 CreateEffect(pos, mSkill->mPointCount + 185, FX32_CONST(0.5), true);
                 if (!mStarted) {
                     s16 caster            = mSkill->mCaster;
@@ -285,7 +285,7 @@ s32 SkillTarget::SelectPoints(u16 elapsed) {
                 EffectManager *effects = EffectManager::GetInstance();
                 cEffect *effect        = effects->GetEffect(effectId);
                 cVecFx32 pos;
-                data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+                data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
                 effect->vfunc_14(pos);
             } else if (touch.flags & MenuTouch::Released) {
                 u8 effectId            = mSkill->mEffectIds[mSkill->mPointCount];
@@ -571,7 +571,7 @@ s32 SkillTarget::ChargePosition(u16 elapsed) {
             mTime += elapsed;
             if ((touch.flags & MenuTouch::Released) || mTime >= level->mInputTime) {
                 cVecFx32 pos;
-                data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+                data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
                 cCharacter *character = data_020ddb08->GetCharacter(mSkill->mCaster);
                 cVecFx32 direction(pos - character->GetPosition());
                 direction.Normalize();
@@ -636,7 +636,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
     if (!mStarted) {
         if ((touch.flags & MenuTouch::Down) && !(touch.flags & MenuTouch::Held)) {
             cVecFx32 pos;
-            data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+            data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
             CreateEffect(pos, 12, FX32_CONST(0.5), false);
             mStarted = true;
         }
@@ -646,7 +646,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
             EffectManager *effects = EffectManager::GetInstance();
             cEffect *effect        = effects->GetEffect(effectId);
             cVecFx32 pos;
-            data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+            data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
             effect->vfunc_14(pos);
         } else if (touch.flags & MenuTouch::Released) {
             s32 result = 7;
@@ -692,7 +692,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                     if (mSkillId != 129) {
                         mSkill->RemoveEffect(0);
                         cVecFx32 pos;
-                        data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+                        data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
                         CreateEffect(pos, 13, FX32_CONST(0.5), false);
                     }
                     mSkill->mCharge = 1;
@@ -704,7 +704,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                     if (mSkillId != 129) {
                         mSkill->RemoveEffect(0);
                         cVecFx32 pos;
-                        data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+                        data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
                         fx32 scale = FX32_CONST(0.5);
                         if (mType == 13) {
                             scale = FX32_ONE;
@@ -720,7 +720,7 @@ s32 SkillTarget::ChargePoint(u16 elapsed) {
                     if (mChargeTime >= sTargetData.mChargeFrames[timing][2]) {
                         mSkill->RemoveEffect(0);
                         cVecFx32 pos;
-                        data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+                        data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
                         CreateEffect(pos, 153, FX32_CONST(0.5), false);
                         mSkill->mCharge = 3;
                     }
@@ -845,7 +845,7 @@ s32 SkillTarget::SelectPosition(u16 elapsed) {
         result           = 7;
         if (data->vfunc_14() != 9 || !SkillManager::GetInstance()->FindTrap(touch.x, touch.y)) {
             cVecFx32 pos;
-            data_020ddbbc->func_02076edc(touch.x, touch.y, &pos, 0);
+            data_020ddbbc->ScreenToWorld(touch.x, touch.y, &pos, 0);
             if (mSkill->SnapToGround(pos)) {
                 mSkill->AddPosition(pos);
                 result = 3;

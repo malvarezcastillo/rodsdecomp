@@ -904,8 +904,8 @@ int Lua_EnterMultiDungeon(lua_State *state) {
     }
     if (!multi) {
         if (game->mFlags->Test(91)) {
-            field->func_02076bf8(0);
-            field->func_02076c08();
+            field->SetUnitSlot(0);
+            field->ResetOffset();
             game->mCamera.mUnit = 0;
             game->mCamera.mMode = 0;
             game->ResetMultiDungeon();
@@ -914,8 +914,8 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             field->ChangeMap(70, 0, -1, 0);
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
-            if (data_020ddb30->func_02074c38()) {
-                data_020ddb30->func_02074c2c(0);
+            if (data_020ddb30->GetDungeonSyncPhase()) {
+                data_020ddb30->SetDungeonSyncPhase(0);
             }
             game->mFlags->Clear(91);
         } else {
@@ -924,8 +924,8 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             ChangeDungeonMap(game, field);
         }
     } else {
-        field->func_02076bf8(LocalId());
-        field->func_02076c08();
+        field->SetUnitSlot(LocalId());
+        field->ResetOffset();
         game->mCamera.mUnit = LocalId();
         game->mCamera.mMode = 0;
         data_020ddb08->func_0205540c(1);

@@ -646,10 +646,10 @@ void cMainHave::vfunc_08() {
             cVecFx32 offset;
 
             s32 x = i == 0 ? 0 : i == 1 ? 4 : 7;
-            data_020ddbbc->func_02076edc((u16) (66 + i * 62 + x), (u16) (150 - i), &position, 136);
+            data_020ddbbc->ScreenToWorld((u16) (66 + i * 62 + x), (u16) (150 - i), &position, 136);
             preview->SetPosition(position);
             s32 job = appearance.mJob;
-            data_020ddbbc->func_02076edc((u16) (66 + i * 62 - i * 2 + x + offsets.offsets[job][0]),
+            data_020ddbbc->ScreenToWorld((u16) (66 + i * 62 - i * 2 + x + offsets.offsets[job][0]),
                                          (u16) (150 + offsets.offsets[job][1]), &offset, 136);
             offset.Subtract(position);
             if (i == 0) {

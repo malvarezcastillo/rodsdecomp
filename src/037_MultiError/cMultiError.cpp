@@ -103,8 +103,8 @@ namespace MultiMenu {
                 characters->func_02055148(slot);
             }
         }
-        if (data_020ddb30->func_02074c38()) {
-            data_020ddb30->func_02074c2c(0);
+        if (data_020ddb30->GetDungeonSyncPhase()) {
+            data_020ddb30->SetDungeonSyncPhase(0);
         }
     }
 

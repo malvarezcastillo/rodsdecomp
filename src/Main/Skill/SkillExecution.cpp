@@ -1613,12 +1613,12 @@ bool SkillExecution::func_020a13f8(const cVecFx32 &position, fx32 speed, fx32 *t
     u16 direction;
     fx32 distance;
     if (x < 128) {
-        data_020ddbbc->func_02076edc(255, (u16) y, &origin, 0);
+        data_020ddbbc->ScreenToWorld(255, (u16) y, &origin, 0);
         effect.mRotationY = 0x4000;
         direction         = 0xc000;
         distance          = origin.x - dest.x;
     } else {
-        data_020ddbbc->func_02076edc(0, (u16) y, &origin, 0);
+        data_020ddbbc->ScreenToWorld(0, (u16) y, &origin, 0);
         effect.mRotationY = 0xc000;
         direction         = 0x4000;
         distance          = dest.x - origin.x;

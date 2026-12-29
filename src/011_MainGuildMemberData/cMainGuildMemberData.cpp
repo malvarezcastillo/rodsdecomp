@@ -227,7 +227,7 @@ void cMainGuildMemberData::vfunc_10() {
     cCharacter *preview = data_020ddb08->CreateCharacter(PreviewSlot, appearance, 0, true);
     if (preview) {
         cVecFx32 position;
-        data_020ddbbc->func_02076edc(74, 130, &position, 136);
+        data_020ddbbc->ScreenToWorld(74, 130, &position, 136);
         if (appearance.mJob == 32) {
             position.z += 4;
         }

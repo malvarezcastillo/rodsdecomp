@@ -278,7 +278,7 @@ GameData::GameData() :
     mUnk_16D2 = 0;
     memset(mWork, 0, sizeof(mWork));
     this->ResetMultiDungeon();
-    mUnk_1A90          = 0;
+    mDungeonSyncPhase  = 0;
     mMessageButtons[0] = 0;
     mMessageButtons[1] = 1;
     mMessageButtons[2] = 2;
@@ -750,11 +750,11 @@ void GameData::func_02074c14(s8 value) {
 s8 GameData::func_02074c20() {
     return mUnk_1A89;
 }
-void GameData::func_02074c2c(u8 value) {
-    mUnk_1A90 = value;
+void GameData::SetDungeonSyncPhase(u8 phase) {
+    mDungeonSyncPhase = phase;
 }
-u8 GameData::func_02074c38() {
-    return mUnk_1A90;
+u8 GameData::GetDungeonSyncPhase() {
+    return mDungeonSyncPhase;
 }
 void GameData::func_02074c44() {
     ++mUnk_1A8C;

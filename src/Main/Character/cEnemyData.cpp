@@ -154,7 +154,7 @@ void cEnemyData::Apply(u8 slot, u8 id) {
 
 void cEnemyData::PlaySound(s32 event, s32 id) {
     Enemy *enemy = &mEnemies[id];
-    if (FadeManager::GetInstance()->mFading || data_020ddb30->func_02074c38()) {
+    if (FadeManager::GetInstance()->mFading || data_020ddb30->GetDungeonSyncPhase()) {
         return;
     }
     switch (event) {

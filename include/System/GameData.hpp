@@ -93,7 +93,7 @@ struct GameData {
     /* 1A88 */ s8 mUnk_1A88;
     /* 1A89 */ s8 mUnk_1A89;
     /* 1A8C */ s32 mUnk_1A8C;
-    /* 1A90 */ u8 mUnk_1A90;
+    /* 1A90 */ u8 mDungeonSyncPhase;
     /* 1A91 */ char mQuickMessages[12][36];
     /* 1C44 */ s32 mGimmickRemaining;
     /* 1C48 */ s32 mShopPoints[5];
@@ -166,7 +166,7 @@ struct GameData {
     }
     void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
-    void func_02074c2c(u8 value);
+    void SetDungeonSyncPhase(u8 phase);
     void InitWifiUser();
     DWCUserData *GetWifiUser();
     void SetWifiSavePending(bool pending);
@@ -179,7 +179,7 @@ struct GameData {
     char *GetFriendName(u32 index);
     u8 GetFriendCount();
     void ClearFriend(int index);
-    u8 func_02074c38();
+    u8 GetDungeonSyncPhase();
     u8 GetShopGoodwill(s8 town);
     u8 GetShopGoodwill2(s8 town);
     void SetShopGoodwill(u8 town, u8 level, s32 amount);
