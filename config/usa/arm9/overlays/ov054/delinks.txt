@@ -5,6 +5,7 @@
     .bss        start:0x02161360 end:0x02161380 kind:bss align:32
 
 src/054_FieldMenuMap/cFieldMenuMap.cpp:
+    complete
     .text       start:0x0215a840 end:0x0215fc54
     .rodata     start:0x0215fc54 end:0x0215fcbc
     .data       start:0x0215fcc0 end:0x02161360

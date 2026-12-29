@@ -749,7 +749,7 @@ void cFieldMenuMap::DrawIcons() {
         params.y           = 0;
         params.affineIndex = 0;
         params.flags       = 1;
-        s32 selected       = 9;
+        u8 selected        = 9;
         switch (gMapCategories[(u8) mMapType]) {
             case 6:
                 selected = 2;
@@ -773,7 +773,7 @@ void cFieldMenuMap::DrawIcons() {
                 selected = 5;
                 break;
         }
-        s32 count = (u8) CMapScript::GetInstance()->mIconCount;
+        u8 count = CMapScript::GetInstance()->mIconCount;
         for (s32 i = 0; i < count; i++) {
             CMapScript::Icon *icon = &CMapScript::GetInstance()->mIcons[i];
             s32 sequence           = sMarkerSequences[icon->mType];
@@ -856,9 +856,12 @@ void cFieldMenuMap::DrawIcons() {
         if (!character) {
             continue;
         }
-        s32 sequence = character->mStats.mConditions.HasAilments() ? 11 + i : 2;
-        s32 x        = shift + 4;
-        DrawSubCell(&mFieldCells, &mFieldAnimations, x, 28 + i * 40, mFieldChars, mFieldPalette, 2, sequence, 0);
+        s32 sequence      = character->mStats.mConditions.HasAilments() ? 11 + i : 2;
+        u8 palette        = mFieldPalette.mFirstPalette;
+        u16 tile          = mFieldChars.mTileOffset;
+        MenuManager *menu = MenuManager::GetInstance();
+        s32 x             = shift + 4;
+        menu->GetSubOam()->DrawCell(&mFieldCells, &mFieldAnimations, x, 28 + i * 40, tile, palette, 2, sequence, 0);
         DrawSubCell(&mFaces[i].mCells, &mFaces[i].mAnimations, x, 28 + i * 40, mFaces[i].mChars, mFaces[i].mPalette, 1, 0, 0);
         if (data_020ddb30->mLanguage == 1) {
             if (mParty[i].mHp == 1 || mParty[i].mHp == 2) {
@@ -1100,12 +1103,13 @@ void cFieldMenuMap::DrawParty() {
         this->SetHp(i, character->mStats.GetHpPercent());
         this->SetSp(i, character->mStats.GetSpPercent());
         if (data_020ddb30->mLanguage != 1) {
+            u8 *warning = mWarnings[i];
             if (mParty[i].mHp == 1 || mParty[i].mHp == 2) {
                 MenuManager::GetInstance()->SetMenuMessage(219);
-                this->DrawMessage(mWarnings[i], 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 0, 0, 1, 8);
+                this->DrawMessage(warning, 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 0, 0, 1, 8);
             } else if (mParty[i].mHp == 3) {
                 MenuManager::GetInstance()->SetMenuMessage(218);
-                this->DrawMessage(mWarnings[i], 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 0, 0, 1, 8);
+                this->DrawMessage(warning, 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 0, 0, 1, 8);
             }
         }
         mMap.Format(character->mName);
@@ -1338,12 +1342,13 @@ void cFieldMenuMap::func_ov054_0215e3f4(u8 type, u8 mapNo, bool force) {
         if (data_020ddb30->mGimmick != 3) {
             for (s32 i = 0; i < 9; i++) {
                 if (!data_020ddb30->mRoutes[i]) {
-                    u16 *dst   = (u16 *) mBg2.GetAddress();
-                    s32 x      = (i % 3) * 4 + 18;
-                    s32 y      = (i / 3) * 4 + 4;
-                    s32 offset = x + y * 32;
+                    u16 *dst = (u16 *) mBg2.GetAddress();
+                    s32 y    = i / 3;
+                    y        = y * 4 + 4;
+                    s32 x    = i % 3;
+                    x        = x * 4 + 18;
                     for (s32 row = 0; row < 4; row++) {
-                        MI_CpuClearFast(&dst[offset + row * 32], 8);
+                        MI_CpuClearFast(dst + (x + y * 32 + row * 32), 8);
                     }
                 } else {
                     cNsc screen(areas[i].mData);
