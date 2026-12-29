@@ -2241,69 +2241,69 @@ SBSendMessageToServer kind:function(arm,size=0x128) addr:0x021b6ec0
 SBSendNatNegotiateCookieToServer kind:function(arm,size=0xb8) addr:0x021b6fe8
 ProcessLanData kind:function(arm,size=0x124) addr:0x021b70a0 local
 SBListThink kind:function(arm,size=0x4c) addr:0x021b71c4
-reset_network_vars kind:function(arm,size=0x104) addr:0x021b7210
-OS_YieldThread__ kind:function(arm,size=0x28) addr:0x021b7314
-empty_func kind:function(arm,size=0x4) addr:0x021b733c
-default_link_is_on kind:function(arm,size=0x8) addr:0x021b7340
+reset_network_vars kind:function(arm,size=0x104) addr:0x021b7210 local
+OS_YieldThread__ kind:function(arm,size=0x28) addr:0x021b7314 local
+empty_func kind:function(arm,size=0x4) addr:0x021b733c local
+default_link_is_on kind:function(arm,size=0x8) addr:0x021b7340 local
 CPS_Startup kind:function(arm,size=0x23c) addr:0x021b7348
 CPS_CalmDown kind:function(arm,size=0x50) addr:0x021b7584
 CPS_SetScavengerCallback kind:function(arm,size=0x10) addr:0x021b75d4
 CPS_Cleanup kind:function(arm,size=0x48) addr:0x021b75e4
 CPS_SetThreadPriority kind:function(arm,size=0x38) addr:0x021b762c
-calc_checksum_do kind:function(arm,size=0xb4) addr:0x021b7664
-invert_checksum kind:function(arm,size=0x1c) addr:0x021b7718
-calc_checksum kind:function(arm,size=0x1c) addr:0x021b7734
-check_tcpudpsum kind:function(arm,size=0x50) addr:0x021b7750
-ip_islocal kind:function(arm,size=0x40) addr:0x021b77a0
-get_targetip kind:function(arm,size=0x24) addr:0x021b77e0
-is_broadcast kind:function(arm,size=0x3c) addr:0x021b7804
-is_multicast kind:function(arm,size=0x14) addr:0x021b7840
-ip_isme kind:function(arm,size=0x80) addr:0x021b7854
-maccmp kind:function(arm,size=0x2c) addr:0x021b78d4
-send_packet kind:function(arm,size=0x5c) addr:0x021b7900
-put_in_buffer kind:function(arm,size=0x1f4) addr:0x021b795c
+calc_checksum_do kind:function(arm,size=0xb4) addr:0x021b7664 local
+invert_checksum kind:function(arm,size=0x1c) addr:0x021b7718 local
+calc_checksum kind:function(arm,size=0x1c) addr:0x021b7734 local
+check_tcpudpsum kind:function(arm,size=0x50) addr:0x021b7750 local
+ip_islocal kind:function(arm,size=0x40) addr:0x021b77a0 local
+get_targetip kind:function(arm,size=0x24) addr:0x021b77e0 local
+is_broadcast kind:function(arm,size=0x3c) addr:0x021b7804 local
+is_multicast kind:function(arm,size=0x14) addr:0x021b7840 local
+ip_isme kind:function(arm,size=0x80) addr:0x021b7854 local
+maccmp kind:function(arm,size=0x2c) addr:0x021b78d4 local
+send_packet kind:function(arm,size=0x5c) addr:0x021b7900 local
+put_in_buffer kind:function(arm,size=0x1f4) addr:0x021b795c local
 CPSi_RecvCallbackFunc kind:function(arm,size=0x58) addr:0x021b7b50
-receive_packet kind:function(arm,size=0xc0) addr:0x021b7ba8
-throw_packet kind:function(arm,size=0x44) addr:0x021b7c68
-inq_arpcache kind:function(arm,size=0xd0) addr:0x021b7cac
-send_arprequest kind:function(arm,size=0xfc) addr:0x021b7d7c
-arprequest kind:function(arm,size=0x70) addr:0x021b7e78
-reg_arpcache kind:function(arm,size=0x13c) addr:0x021b7ee8
-send_ether kind:function(arm,size=0xd0) addr:0x021b8024
-send_ip_frag kind:function(arm,size=0x128) addr:0x021b80f4
-send_ip kind:function(arm,size=0x1f8) addr:0x021b821c
-send_ping kind:function(arm,size=0xb0) addr:0x021b8414
-send_udp kind:function(arm,size=0x13c) addr:0x021b84c4
-send_tcp kind:function(arm,size=0x274) addr:0x021b8600
-reply_arp kind:function(arm,size=0xa8) addr:0x021b8874
-dispatch_arp kind:function(arm,size=0x144) addr:0x021b891c
-reply_icmp kind:function(arm,size=0xe4) addr:0x021b8a60
-process_icmp_reply kind:function(arm,size=0x100) addr:0x021b8b44
-valid_IP kind:function(arm,size=0x20) addr:0x021b8c44
-dispatch_icmp kind:function(arm,size=0xd0) addr:0x021b8c64
-check_listener kind:function(arm,size=0xd4) addr:0x021b8d34
-check_socket kind:function(arm,size=0xb4) addr:0x021b8e08
-find_socket kind:function(arm,size=0x64) addr:0x021b8ebc
-parse_mss kind:function(arm,size=0x84) addr:0x021b8f20
-no_need_inq kind:function(arm,size=0x1c) addr:0x021b8fa4
-tcp_send_handshake kind:function(arm,size=0x74) addr:0x021b8fc0
-tcp_send_ack kind:function(arm,size=0x14) addr:0x021b9034
-tcp_send_finack kind:function(arm,size=0x14) addr:0x021b9048
-tcp_send_rst kind:function(arm,size=0x13c) addr:0x021b905c
-dt_syn_LISTEN kind:function(arm,size=0xec) addr:0x021b9198
-find_specific_socket kind:function(arm,size=0x88) addr:0x021b9284
-dt_syn kind:function(arm,size=0xd8) addr:0x021b930c
-dt_synack kind:function(arm,size=0xf8) addr:0x021b93e4
-dt_ack kind:function(arm,size=0x318) addr:0x021b94dc
-dt_fin kind:function(arm,size=0xcc) addr:0x021b97f4
-dt_rst kind:function(arm,size=0x3c) addr:0x021b98c0
-dispatch_tcp kind:function(arm,size=0x120) addr:0x021b98fc
-dispatch_udp kind:function(arm,size=0x20c) addr:0x021b9a1c
-check_frag kind:function(arm,size=0x2cc) addr:0x021b9c28
-dispatch_ip kind:function(arm,size=0x1c4) addr:0x021b9ef4
-tcpip kind:function(arm,size=0x70) addr:0x021ba0b8
+receive_packet kind:function(arm,size=0xc0) addr:0x021b7ba8 local
+throw_packet kind:function(arm,size=0x44) addr:0x021b7c68 local
+inq_arpcache kind:function(arm,size=0xd0) addr:0x021b7cac local
+send_arprequest kind:function(arm,size=0xfc) addr:0x021b7d7c local
+arprequest kind:function(arm,size=0x70) addr:0x021b7e78 local
+reg_arpcache kind:function(arm,size=0x13c) addr:0x021b7ee8 local
+send_ether kind:function(arm,size=0xd0) addr:0x021b8024 local
+send_ip_frag kind:function(arm,size=0x128) addr:0x021b80f4 local
+send_ip kind:function(arm,size=0x1f8) addr:0x021b821c local
+send_ping kind:function(arm,size=0xb0) addr:0x021b8414 local
+send_udp kind:function(arm,size=0x13c) addr:0x021b84c4 local
+send_tcp kind:function(arm,size=0x274) addr:0x021b8600 local
+reply_arp kind:function(arm,size=0xa8) addr:0x021b8874 local
+dispatch_arp kind:function(arm,size=0x144) addr:0x021b891c local
+reply_icmp kind:function(arm,size=0xe4) addr:0x021b8a60 local
+process_icmp_reply kind:function(arm,size=0x100) addr:0x021b8b44 local
+valid_IP kind:function(arm,size=0x20) addr:0x021b8c44 local
+dispatch_icmp kind:function(arm,size=0xd0) addr:0x021b8c64 local
+check_listener kind:function(arm,size=0xd4) addr:0x021b8d34 local
+check_socket kind:function(arm,size=0xb4) addr:0x021b8e08 local
+find_socket kind:function(arm,size=0x64) addr:0x021b8ebc local
+parse_mss kind:function(arm,size=0x84) addr:0x021b8f20 local
+no_need_inq kind:function(arm,size=0x1c) addr:0x021b8fa4 local
+tcp_send_handshake kind:function(arm,size=0x74) addr:0x021b8fc0 local
+tcp_send_ack kind:function(arm,size=0x14) addr:0x021b9034 local
+tcp_send_finack kind:function(arm,size=0x14) addr:0x021b9048 local
+tcp_send_rst kind:function(arm,size=0x13c) addr:0x021b905c local
+dt_syn_LISTEN kind:function(arm,size=0xec) addr:0x021b9198 local
+find_specific_socket kind:function(arm,size=0x88) addr:0x021b9284 local
+dt_syn kind:function(arm,size=0xd8) addr:0x021b930c local
+dt_synack kind:function(arm,size=0xf8) addr:0x021b93e4 local
+dt_ack kind:function(arm,size=0x318) addr:0x021b94dc local
+dt_fin kind:function(arm,size=0xcc) addr:0x021b97f4 local
+dt_rst kind:function(arm,size=0x3c) addr:0x021b98c0 local
+dispatch_tcp kind:function(arm,size=0x120) addr:0x021b98fc local
+dispatch_udp kind:function(arm,size=0x20c) addr:0x021b9a1c local
+check_frag kind:function(arm,size=0x2cc) addr:0x021b9c28 local
+dispatch_ip kind:function(arm,size=0x1c4) addr:0x021b9ef4 local
+tcpip kind:function(arm,size=0x70) addr:0x021ba0b8 local
 CPS_SocGetEport kind:function(arm,size=0xa8) addr:0x021ba128
-get_seqno kind:function(arm,size=0x44) addr:0x021ba1d0
+get_seqno kind:function(arm,size=0x44) addr:0x021ba1d0 local
 CPS_SocRegister kind:function(arm,size=0x14) addr:0x021ba214
 CPS_SocUnRegister kind:function(arm,size=0x18) addr:0x021ba228
 CPS_SocDatagramMode kind:function(arm,size=0x2c) addr:0x021ba240
@@ -2317,33 +2317,33 @@ CPS_TcpConnect kind:function(arm,size=0x40) addr:0x021ba408
 CPSi_TcpShutdownRaw kind:function(arm,size=0x50) addr:0x021ba448
 CPS_TcpShutdown kind:function(arm,size=0x3c) addr:0x021ba498
 CPS_TcpClose kind:function(arm,size=0x88) addr:0x021ba4d4
-udp_read_raw kind:function(arm,size=0x54) addr:0x021ba55c
+udp_read_raw kind:function(arm,size=0x54) addr:0x021ba55c local
 CPSi_TcpReadRaw kind:function(arm,size=0x7c) addr:0x021ba5b0
 CPS_SocRead kind:function(arm,size=0x64) addr:0x021ba62c
 CPSi_SocConsumeRaw kind:function(arm,size=0x90) addr:0x021ba690
 CPS_SocConsume kind:function(arm,size=0x38) addr:0x021ba720
-tcp_write_do kind:function(arm,size=0xc4) addr:0x021ba758
-tcp_write_do2 kind:function(arm,size=0x3c) addr:0x021ba81c
+tcp_write_do kind:function(arm,size=0xc4) addr:0x021ba758 local
+tcp_write_do2 kind:function(arm,size=0x3c) addr:0x021ba81c local
 CPSi_TcpWrite2Raw kind:function(arm,size=0x208) addr:0x021ba858
 CPSi_SocWrite2 kind:function(arm,size=0xd4) addr:0x021baa60
 CPS_SocWrite kind:function(arm,size=0x98) addr:0x021bab34
 CPS_SocGetLength kind:function(arm,size=0x70) addr:0x021babcc
 CPS_SocFlush kind:function(arm,size=0x40) addr:0x021bac3c
-set_fixed_ip kind:function(arm,size=0xa0) addr:0x021bac7c
-scavenger kind:function(arm,size=0x370) addr:0x021bad1c
-dhcp_setcommon kind:function(arm,size=0x18c) addr:0x021bb08c
-pad_mem kind:function(arm,size=0x34) addr:0x021bb218
-dhcp_send_discover kind:function(arm,size=0xc4) addr:0x021bb24c
-dhcp_send_request kind:function(arm,size=0x108) addr:0x021bb310
-dhcp_analyze_response kind:function(arm,size=0x350) addr:0x021bb418
-dhcp_discover_server kind:function(arm,size=0x58) addr:0x021bb768
-dhcp_request_server kind:function(arm,size=0xfc) addr:0x021bb7c0
-dhcp_release_server kind:function(arm,size=0x6c) addr:0x021bb8bc
-dns_skipname kind:function(arm,size=0x30) addr:0x021bb928
-resolve_common kind:function(arm,size=0x2a8) addr:0x021bb958
-strtol10 kind:function(arm,size=0x34) addr:0x021bbc00
-rawip kind:function(arm,size=0x9c) addr:0x021bbc34
-resolve_sub kind:function(arm,size=0x64) addr:0x021bbcd0
+set_fixed_ip kind:function(arm,size=0xa0) addr:0x021bac7c local
+scavenger kind:function(arm,size=0x370) addr:0x021bad1c local
+dhcp_setcommon kind:function(arm,size=0x18c) addr:0x021bb08c local
+pad_mem kind:function(arm,size=0x34) addr:0x021bb218 local
+dhcp_send_discover kind:function(arm,size=0xc4) addr:0x021bb24c local
+dhcp_send_request kind:function(arm,size=0x108) addr:0x021bb310 local
+dhcp_analyze_response kind:function(arm,size=0x350) addr:0x021bb418 local
+dhcp_discover_server kind:function(arm,size=0x58) addr:0x021bb768 local
+dhcp_request_server kind:function(arm,size=0xfc) addr:0x021bb7c0 local
+dhcp_release_server kind:function(arm,size=0x6c) addr:0x021bb8bc local
+dns_skipname kind:function(arm,size=0x30) addr:0x021bb928 local
+resolve_common kind:function(arm,size=0x2a8) addr:0x021bb958 local
+strtol10 kind:function(arm,size=0x34) addr:0x021bbc00 local
+rawip kind:function(arm,size=0x9c) addr:0x021bbc34 local
+resolve_sub kind:function(arm,size=0x64) addr:0x021bbcd0 local
 CPS_Resolve kind:function(arm,size=0x138) addr:0x021bbd34
 SOCL_Startup kind:function(arm,size=0x3c) addr:0x021bbe6c
 SOCLi_StartupSOCL kind:function(arm,size=0x40) addr:0x021bbea8 local
@@ -2363,8 +2363,7 @@ SOCLi_ExecCommandPacket kind:function(arm,size=0x70) addr:0x021bc2bc
 SOCLi_ExecCommandPacketInRecvPipe kind:function(arm,size=0x10) addr:0x021bc32c
 SOCLi_ExecCommandPacketInSendPipe kind:function(arm,size=0x10) addr:0x021bc33c
 SOCLi_ExecCommandPacketInCtrlPipe kind:function(arm,size=0x18) addr:0x021bc34c
-SOCLi_CommandPacketHandler kind:function(arm,size=0xa8) addr:0x021bc364
-func_ov062_021bc40c kind:function(arm,size=0x8) addr:0x021bc40c
+SOCLi_CommandPacketHandler kind:function(arm,size=0xb0) addr:0x021bc364
 SOCL_CreateSocket kind:function(arm,size=0x3c) addr:0x021bc414
 SOCLi_CreateSocketCallBack kind:function(arm,size=0x74) addr:0x021bc450 local
 SOCLi_StartupSocket kind:function(arm,size=0x68) addr:0x021bc4c4 local
@@ -2447,60 +2446,59 @@ SOC_InetAtoN kind:function(arm,size=0x50) addr:0x021be900
 SOC_InetNtoP kind:function(arm,size=0x84) addr:0x021be950
 SOC_U32to4U8 kind:function(arm,size=0x20) addr:0x021be9d4
 SOC_Poll kind:function(arm,size=0xb4) addr:0x021be9f4
-find_session_from_id kind:function(arm,size=0x94) addr:0x021beaa8
-find_session_from_IP kind:function(arm,size=0xa0) addr:0x021beb3c
-cache_session kind:function(arm,size=0xec) addr:0x021bebdc
-purge_session kind:function(arm,size=0x68) addr:0x021becc8
-date2sec kind:function(arm,size=0x38) addr:0x021bed30
+find_session_from_id kind:function(arm,size=0x94) addr:0x021beaa8 local
+find_session_from_IP kind:function(arm,size=0xa0) addr:0x021beb3c local
+cache_session kind:function(arm,size=0xec) addr:0x021bebdc local
+purge_session kind:function(arm,size=0x68) addr:0x021becc8 local
+date2sec kind:function(arm,size=0x38) addr:0x021bed30 local
 CPS_GetSslHandshakePriority kind:function(arm,size=0x10) addr:0x021bed68
 CPS_SetSslHandshakePriority kind:function(arm,size=0x10) addr:0x021bed78
-enter_computebound kind:function(arm,size=0x4c) addr:0x021bed88
-exit_computebound kind:function(arm,size=0x24) addr:0x021bedd4
+enter_computebound kind:function(arm,size=0x4c) addr:0x021bed88 local
+exit_computebound kind:function(arm,size=0x24) addr:0x021bedd4 local
 CPS_SetRootCa kind:function(arm,size=0x28) addr:0x021bedf8
-get_rootCA kind:function(arm,size=0x4c) addr:0x021bee20
-cert_item_len kind:function(arm,size=0x50) addr:0x021bee6c
-make_dn kind:function(arm,size=0x6c) addr:0x021beebc
-parse_time kind:function(arm,size=0x80) addr:0x021bef28
-cert_item kind:function(arm,size=0x4f0) addr:0x021befa8
-validate_signature kind:function(arm,size=0x1a8) addr:0x021bf498
-auth_cert kind:function(arm,size=0xe4) addr:0x021bf640
-chars_till_end kind:function(arm,size=0x24) addr:0x021bf724
-compare_fqdn kind:function(arm,size=0x68) addr:0x021bf748
-func_ov062_021bf7b0 kind:function(arm,size=0x4) addr:0x021bf7b0
-rcv_certificate kind:function(arm,size=0x224) addr:0x021bf7b4
-rcv_server_hello kind:function(arm,size=0xb4) addr:0x021bf9d8
-has_method kind:function(arm,size=0x4c) addr:0x021bfa8c
-select_method kind:function(arm,size=0x60) addr:0x021bfad8
-version_ok kind:function(arm,size=0x10) addr:0x021bfb38
-client_hello_v2 kind:function(arm,size=0xc8) addr:0x021bfb48
-client_hello kind:function(arm,size=0x9c) addr:0x021bfc10
-decrypt_premaster_secret kind:function(arm,size=0x240) addr:0x021bfcac
-create_ms_sub kind:function(arm,size=0x9c) addr:0x021bfeec
-create_master_secret kind:function(arm,size=0x60) addr:0x021bff88
-create_key_block kind:function(arm,size=0x1cc) addr:0x021bffe8
-rcv_client_key_exchange kind:function(arm,size=0x3c) addr:0x021c01b4
-finished_md5 kind:function(arm,size=0xdc) addr:0x021c01f0
-finished_sha1 kind:function(arm,size=0xdc) addr:0x021c02cc
-rcv_finished kind:function(arm,size=0xc0) addr:0x021c03a8
-add1_be8 kind:function(arm,size=0x24) addr:0x021c0468
-decrypt kind:function(arm,size=0x18) addr:0x021c048c
-make_plaintext kind:function(arm,size=0x230) addr:0x021c04a4
-make_ciphertext kind:function(arm,size=0x204) addr:0x021c06d4
-tcp_read_raw_nbytes kind:function(arm,size=0x6c) addr:0x021c08d8
-update_digest kind:function(arm,size=0x2c) addr:0x021c0944
-parse_record_in_buf kind:function(arm,size=0x280) addr:0x021c0970
-parse_record kind:function(arm,size=0x1a0) addr:0x021c0bf0
-set_random kind:function(arm,size=0x130) addr:0x021c0d90
+get_rootCA kind:function(arm,size=0x4c) addr:0x021bee20 local
+cert_item_len kind:function(arm,size=0x50) addr:0x021bee6c local
+make_dn kind:function(arm,size=0x6c) addr:0x021beebc local
+parse_time kind:function(arm,size=0x80) addr:0x021bef28 local
+cert_item kind:function(arm,size=0x4f0) addr:0x021befa8 local
+validate_signature kind:function(arm,size=0x1a8) addr:0x021bf498 local
+auth_cert kind:function(arm,size=0xe4) addr:0x021bf640 local
+chars_till_end kind:function(arm,size=0x24) addr:0x021bf724 local
+compare_fqdn kind:function(arm,size=0x6c) addr:0x021bf748 local
+rcv_certificate kind:function(arm,size=0x224) addr:0x021bf7b4 local
+rcv_server_hello kind:function(arm,size=0xb4) addr:0x021bf9d8 local
+has_method kind:function(arm,size=0x4c) addr:0x021bfa8c local
+select_method kind:function(arm,size=0x60) addr:0x021bfad8 local
+version_ok kind:function(arm,size=0x10) addr:0x021bfb38 local
+client_hello_v2 kind:function(arm,size=0xc8) addr:0x021bfb48 local
+client_hello kind:function(arm,size=0x9c) addr:0x021bfc10 local
+decrypt_premaster_secret kind:function(arm,size=0x240) addr:0x021bfcac local
+create_ms_sub kind:function(arm,size=0x9c) addr:0x021bfeec local
+create_master_secret kind:function(arm,size=0x60) addr:0x021bff88 local
+create_key_block kind:function(arm,size=0x1cc) addr:0x021bffe8 local
+rcv_client_key_exchange kind:function(arm,size=0x3c) addr:0x021c01b4 local
+finished_md5 kind:function(arm,size=0xdc) addr:0x021c01f0 local
+finished_sha1 kind:function(arm,size=0xdc) addr:0x021c02cc local
+rcv_finished kind:function(arm,size=0xc0) addr:0x021c03a8 local
+add1_be8 kind:function(arm,size=0x24) addr:0x021c0468 local
+decrypt kind:function(arm,size=0x18) addr:0x021c048c local
+make_plaintext kind:function(arm,size=0x230) addr:0x021c04a4 local
+make_ciphertext kind:function(arm,size=0x204) addr:0x021c06d4 local
+tcp_read_raw_nbytes kind:function(arm,size=0x6c) addr:0x021c08d8 local
+update_digest kind:function(arm,size=0x2c) addr:0x021c0944 local
+parse_record_in_buf kind:function(arm,size=0x280) addr:0x021c0970 local
+parse_record kind:function(arm,size=0x1a0) addr:0x021c0bf0 local
+set_random kind:function(arm,size=0x130) addr:0x021c0d90 local
 CPS_SslAddRandomSeed kind:function(arm,size=0x70) addr:0x021c0ec0
-send_change_cipher_spec_and_finished kind:function(arm,size=0x158) addr:0x021c0f30
-send_client_hello kind:function(arm,size=0x194) addr:0x021c1088
-send_client_key_exchange kind:function(arm,size=0x2c0) addr:0x021c121c
-mustget_change_cipher_spec_and_finished kind:function(arm,size=0x30) addr:0x021c14dc
-ssl_connect_try kind:function(arm,size=0xcc) addr:0x021c150c
+send_change_cipher_spec_and_finished kind:function(arm,size=0x158) addr:0x021c0f30 local
+send_client_hello kind:function(arm,size=0x194) addr:0x021c1088 local
+send_client_key_exchange kind:function(arm,size=0x2c0) addr:0x021c121c local
+mustget_change_cipher_spec_and_finished kind:function(arm,size=0x30) addr:0x021c14dc local
+ssl_connect_try kind:function(arm,size=0xcc) addr:0x021c150c local
 CPSi_SslConnect kind:function(arm,size=0x54) addr:0x021c15d8
 CPSi_SslRead kind:function(arm,size=0xd8) addr:0x021c162c
 CPSi_SslConsume kind:function(arm,size=0x50) addr:0x021c1704
-try_fill_record kind:function(arm,size=0x144) addr:0x021c1754
+try_fill_record kind:function(arm,size=0x144) addr:0x021c1754 local
 CPSi_SslGetLength kind:function(arm,size=0x7c) addr:0x021c1898
 CPSi_SslWrite2 kind:function(arm,size=0x134) addr:0x021c1914
 CPSi_SslShutdown kind:function(arm,size=0x80) addr:0x021c1a48
@@ -2514,7 +2512,7 @@ CPSi_md5_block kind:function(arm,size=0x41c) addr:0x021c1c5c
 CPSi_md5_init kind:function(arm,size=0x48) addr:0x021c2078
 CPSi_md5_calc kind:function(arm,size=0xb8) addr:0x021c20c0
 CPSi_md5_result kind:function(arm,size=0x68) addr:0x021c2178
-R kind:function(arm,size=0x44) addr:0x021c21e0
+R kind:function(arm,size=0x44) addr:0x021c21e0 local
 char_from_long kind:function(arm,size=0x44) addr:0x021c2224 local
 long_from_char kind:function(arm,size=0x48) addr:0x021c2268 local
 CPSi_sha1_block kind:function(arm,size=0x688) addr:0x021c22b0
@@ -2524,7 +2522,7 @@ CPSi_sha1_result kind:function(arm,size=0x68) addr:0x021c2a44
 CPSi_sha1_result_prng kind:function(arm,size=0x30) addr:0x021c2aac
 CPSi_rc4_init kind:function(arm,size=0x74) addr:0x021c2adc
 CPSi_rc4_crypt kind:function(arm,size=0x6c) addr:0x021c2b50
-count_digits kind:function(arm,size=0x28) addr:0x021c2bbc
+count_digits kind:function(arm,size=0x28) addr:0x021c2bbc local
 CPSi_big_sign kind:function(arm,size=0x30) addr:0x021c2be4
 CPSi_big_add kind:function(arm,size=0x9c) addr:0x021c2c14
 CPSi_big_add_small kind:function(arm,size=0x64) addr:0x021c2cb0
@@ -2536,14 +2534,14 @@ CPSi_big_add_part kind:function(arm,size=0x34) addr:0x021c2e9c
 CPSi_big_mult kind:function(arm,size=0xac) addr:0x021c2ed0
 CPSi_big_mult_small kind:function(arm,size=0x78) addr:0x021c2f7c
 CPSi_big_sqr kind:function(arm,size=0x134) addr:0x021c2ff4
-get48bits_1 kind:function(arm,size=0xc) addr:0x021c3128
-get48bits_2 kind:function(arm,size=0x10) addr:0x021c3134
-get48bits_3 kind:function(arm,size=0x14) addr:0x021c3144
-get64bits kind:function(arm,size=0x1c) addr:0x021c3158
+get48bits_1 kind:function(arm,size=0xc) addr:0x021c3128 local
+get48bits_2 kind:function(arm,size=0x10) addr:0x021c3134 local
+get48bits_3 kind:function(arm,size=0x14) addr:0x021c3144 local
+get64bits kind:function(arm,size=0x1c) addr:0x021c3158 local
 CPSi_big_div kind:function(arm,size=0x1e0) addr:0x021c3174
 CPSi_big_power kind:function(arm,size=0x194) addr:0x021c3354
 CPSi_big_modinv kind:function(arm,size=0x14c) addr:0x021c34e8
-CPSi_big_montmult kind:function(arm,size=0x128) addr:0x021c3634
+CPSi_big_montmult kind:function(arm,size=0x128) addr:0x021c3634 local
 CPSi_big_montpower kind:function(arm,size=0x20c) addr:0x021c375c
 CPSi_big_from_char kind:function(arm,size=0x5c) addr:0x021c3968
 CPSi_char_from_big kind:function(arm,size=0x44) addr:0x021c39c4
@@ -2816,7 +2814,7 @@ defaultEncoding kind:data(any) addr:0x021c9ad0
 @9917 kind:data(any) addr:0x021c9c7c local
 @9868 kind:data(any) addr:0x021c9d7c local
 @9797 kind:data(any) addr:0x021c9d84 local
-data_ov062_021c9d8c kind:data(any) addr:0x021c9d8c
+no_certificate_alert kind:data(any) addr:0x021c9d8c local
 WCM_Bssid_Any kind:data(any) addr:0x021c9d94
 WCM_Essid_Any kind:data(any) addr:0x021c9d9c
 data_ov062_021c9dc0 kind:data(any) addr:0x021c9dc0
@@ -3681,34 +3679,34 @@ QUERY_ERROR$9805 kind:data(any) addr:0x021cf29c local
 @10840 kind:data(any) addr:0x021cf2b0 local
 @11060 kind:data(any) addr:0x021cf2b4 local
 @11355 kind:data(any) addr:0x021cf2d0 local
-data_ov062_021cf2d8 kind:data(any) addr:0x021cf2d8
-data_ov062_021cf2dc kind:data(any) addr:0x021cf2dc
-data_ov062_021cf2e4 kind:data(any) addr:0x021cf2e4
-data_ov062_021cf2f0 kind:data(any) addr:0x021cf2f0
+helper_threads_priority kind:data(any) addr:0x021cf2d8 local
+mac_broadcast kind:data(any) addr:0x021cf2dc local
+@11770 kind:data(any) addr:0x021cf2e4 local
+@13776 kind:data(any) addr:0x021cf2f0 local
 SOCLiConfigPtr kind:data(any) addr:0x021cf2fc
 SOCLiResultCodeInConnecting kind:data(any) addr:0x021cf300
 SOCLSocketParamUDP kind:data(any) addr:0x021cf304 weak
 SOCLSocketParamTCP kind:data(any) addr:0x021cf31c weak
 SOCLSocketParamUDPSend kind:data(any) addr:0x021cf334 weak
 @9222 kind:data(any) addr:0x021cf34c local
-data_ov062_021cf358 kind:data(any) addr:0x021cf358
-data_ov062_021cf35c kind:data(any) addr:0x021cf35c
-data_ov062_021cf360 kind:data(any) addr:0x021cf360
-data_ov062_021cf368 kind:data(any) addr:0x021cf368
-data_ov062_021cf380 kind:data(any) addr:0x021cf380
-data_ov062_021cf388 kind:data(any) addr:0x021cf388
-data_ov062_021cf394 kind:data(any) addr:0x021cf394
-data_ov062_021cf3a0 kind:data(any) addr:0x021cf3a0
-data_ov062_021cf3ac kind:data(any) addr:0x021cf3ac
-data_ov062_021cf3b0 kind:data(any) addr:0x021cf3b0
-data_ov062_021cf3b4 kind:data(any) addr:0x021cf3b4
-data_ov062_021cf3b8 kind:data(any) addr:0x021cf3b8
-data_ov062_021cf3c0 kind:data(any) addr:0x021cf3c0
-data_ov062_021cf3c8 kind:data(any) addr:0x021cf3c8
-data_ov062_021cf408 kind:data(any) addr:0x021cf408
-data_ov062_021cf448 kind:data(any) addr:0x021cf448
-data_ov062_021cf548 kind:data(any) addr:0x021cf548
-data_ov062_021cf549 kind:data(any) addr:0x021cf549
+@8348 kind:data(any) addr:0x021cf358 local
+@8343 kind:data(any) addr:0x021cf35c local
+pairlist kind:data(any) addr:0x021cf360 local
+ssl_handshake_priority kind:data(any) addr:0x021cf364 local
+object kind:data(any) addr:0x021cf368 local
+@8345 kind:data(any) addr:0x021cf380 local
+@8344 kind:data(any) addr:0x021cf388 local
+@8346 kind:data(any) addr:0x021cf394 local
+@8347 kind:data(any) addr:0x021cf3a0 local
+@10249 kind:data(any) addr:0x021cf3ac local
+@10250 kind:data(any) addr:0x021cf3b0 local
+@10251 kind:data(any) addr:0x021cf3b4 local
+@10281 kind:data(any) addr:0x021cf3b8 local
+@10282 kind:data(any) addr:0x021cf3c0 local
+word_index kind:data(any) addr:0x021cf3c8 local
+padding kind:data(any) addr:0x021cf408 local
+sine kind:data(any) addr:0x021cf448 local
+padding kind:data(any) addr:0x021cf548 local
 data_ov062_021cf5a0 kind:bss addr:0x021cf5a0
 data_ov062_021cf5b4 kind:bss addr:0x021cf5b4
 data_ov062_021cf5b8 kind:bss addr:0x021cf5b8
@@ -3933,35 +3931,54 @@ g_SBRefStrList kind:bss addr:0x021d337c
 SBNullServer kind:bss addr:0x021d3380
 SBOverrideMasterServer kind:bss addr:0x021d3384
 g_sortserverlist kind:bss addr:0x021d3388 local
-data_ov062_021d338c kind:bss addr:0x021d338c
-data_ov062_021d33a0 kind:bss addr:0x021d33a0
+wfailed kind:bss addr:0x021d338c local
+ip_conflict kind:bss addr:0x021d338d local
+mymss kind:bss addr:0x021d338e local
+pingseq$8782 kind:bss addr:0x021d3390 local
+ipid kind:bss addr:0x021d3392 local
+eport kind:bss addr:0x021d3394 local
+CPSNoIpReason kind:bss addr:0x021d3398
+mode kind:bss addr:0x021d339c local
+CPSiAlloc kind:bss addr:0x021d33a0
+dhcp_callback kind:bss addr:0x021d33a4 local
 CPSNetMask kind:bss addr:0x021d33a8
+CPSDhcpServerIp kind:bss addr:0x021d33ac
+yield_wait kind:bss addr:0x021d33b0 local
+wlan_putpnt kind:bss addr:0x021d33b4 local
 CPSGatewayIp kind:bss addr:0x021d33b8
-data_ov062_021d33cc kind:bss addr:0x021d33cc
+wlan_getpnt kind:bss addr:0x021d33bc local
+offered_myip kind:bss addr:0x021d33c0 local
+sleep_save$10106 kind:bss addr:0x021d33c4 local
+scavenger_callback kind:bss addr:0x021d33c8 local
+CPSiFree kind:bss addr:0x021d33cc
+scavenger_force_exit kind:bss addr:0x021d33d0 local
+link_is_on kind:bss addr:0x021d33d4 local
+lease_time kind:bss addr:0x021d33d8 local
 CPSMyIp kind:bss addr:0x021d33dc
+receiver_thread kind:bss addr:0x021d33e0 local
+wlan_buf kind:bss addr:0x021d33e4 local
+wlan_buflen kind:bss addr:0x021d33e8 local
 CPSDnsIp kind:bss addr:0x021d33ec
-data_ov062_021d33f4 kind:bss addr:0x021d33f4
-data_ov062_021d340c kind:bss addr:0x021d340c
-data_ov062_021d3416 kind:bss addr:0x021d3416
-data_ov062_021d346c kind:bss addr:0x021d346c
-data_ov062_021d348c kind:bss addr:0x021d348c
-data_ov062_021d34d0 kind:bss addr:0x021d34d0
-data_ov062_021d3534 kind:bss addr:0x021d3534
-data_ov062_021d35f4 kind:bss addr:0x021d35f4
-data_ov062_021d36b4 kind:bss addr:0x021d36b4
-data_ov062_021d3874 kind:bss addr:0x021d3874
-data_ov062_021d389e kind:bss addr:0x021d389e
-data_ov062_021d38b8 kind:bss addr:0x021d38b8
-data_ov062_021d38e2 kind:bss addr:0x021d38e2
-data_ov062_021d3a38 kind:bss addr:0x021d3a38
-data_ov062_021d43c0 kind:bss addr:0x021d43c0
+CPSiRand32ctx kind:bss addr:0x021d33f4
+arpcache kind:bss addr:0x021d340c local
+scavenger_soc kind:bss addr:0x021d346c local
+tmpsoc kind:bss addr:0x021d34d0 local
+scavenger_thread kind:bss addr:0x021d3534 local
+tcpip_thread kind:bss addr:0x021d35f4 local
+fragtable kind:bss addr:0x021d36b4 local
+CPSMyMac kind:bss addr:0x021d3874
+tmpbuf kind:bss addr:0x021d387c local
+scavenger_sndbuf kind:bss addr:0x021d38b8 local
+scavenger_rcvbuf kind:bss addr:0x021d3a38 local
+scavenger_stack kind:bss addr:0x021d3bc0 local
+tcpip_stack kind:bss addr:0x021d43c0 local
 SOCLiYieldWait kind:bss addr:0x021d4bc0
 SOCLiRequestedIP kind:bss addr:0x021d4bc4
 SOCLiDhcpState kind:bss addr:0x021d4bc8
 SOCLiUDPSendSocket kind:bss addr:0x021d4bcc
 SOCLiCPSConfig kind:bss addr:0x021d4bd0
-SOCLiCommandPackets kind:bss addr:0x021d4c00
-SOCLiCommandPacketQueue kind:bss addr:0x021d4c04
+SOCLiCommandPackets kind:bss addr:0x021d4c00 local
+SOCLiCommandPacketQueue kind:bss addr:0x021d4c04 local
 SOCLi_CheckCount kind:bss addr:0x021d4c24
 SOCLiSocketList kind:bss addr:0x021d4c2c
 SOCLiSocketListTrash kind:bss addr:0x021d4c30
@@ -3976,10 +3993,10 @@ hostent$8795 kind:bss addr:0x021d4c64 local
 soclConfig$8886 kind:bss addr:0x021d4c74 local
 buffer$8894 kind:bss addr:0x021d4cac local
 entName$8785 kind:bss addr:0x021d4cbc local
-data_ov062_021d4dc0 kind:bss addr:0x021d4dc0
-session kind:bss addr:0x021d4dc8
-data_ov062_021d4f38 kind:bss addr:0x021d4f38
-data_ov062_021d4f4b kind:bss addr:0x021d4f4b
+pool_initialized kind:bss addr:0x021d4dc0 local
+session_count$9160 kind:bss addr:0x021d4dc4 local
+session kind:bss addr:0x021d4dc8 local
+pool kind:bss addr:0x021d4f38 local
 wcmw kind:bss addr:0x021d4f4c local
 wcmCpsifw kind:bss addr:0x021d4f50 local
 wcmRssiIndex kind:bss addr:0x021d4f7c local

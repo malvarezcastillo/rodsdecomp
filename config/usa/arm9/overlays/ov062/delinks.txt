@@ -214,11 +214,22 @@ libs/gamespy/src/serverbrowsing/sb_serverlist.c:
     .data       start:0x021cf29c end:0x021cf2d8
     .bss        start:0x021d3384 end:0x021d338c
 
+libs/NitroWiFi/libraries/cps/src/network.c:
+    complete
+    .text       start:0x021b7210 end:0x021bbe6c
+    .data       start:0x021cf2d8 end:0x021cf2fc
+    .bss        start:0x021d338c end:0x021d4bc0
+
 libs/NitroWiFi/libraries/soc/src/socl_startup.c:
     complete
     .text       start:0x021bbe6c end:0x021bc0e0
     .data       start:0x021cf2fc end:0x021cf300
     .bss        start:0x021d4bc0 end:0x021d4c00
+
+libs/NitroWiFi/libraries/soc/src/socl_command.c:
+    complete
+    .text       start:0x021bc0e0 end:0x021bc414
+    .bss        start:0x021d4c00 end:0x021d4c24
 
 libs/NitroWiFi/libraries/soc/src/socl_create.c:
     complete
@@ -273,6 +284,31 @@ libs/NitroWiFi/libraries/soc/src/soc.c:
     .data       start:0x021cf34c end:0x021cf358
     .bss        start:0x021d4c34 end:0x021d4dc0
 
+libs/NitroWiFi/libraries/ssl/src/ssl.c:
+    complete
+    .text       start:0x021beaa8 end:0x021c1c2c
+    .rodata     start:0x021c9d8c end:0x021c9d94
+    .data       start:0x021cf358 end:0x021cf3c8
+    .bss        start:0x021d4dc0 end:0x021d4f4c
+
+libs/NitroWiFi/libraries/ssl/src/md5.c:
+    complete
+    .text       start:0x021c1c2c end:0x021c21e0
+    .data       start:0x021cf3c8 end:0x021cf548
+
+libs/NitroWiFi/libraries/ssl/src/sha1.c:
+    complete
+    .text       start:0x021c21e0 end:0x021c2adc
+    .data       start:0x021cf548 end:0x021cf5a0
+
+libs/NitroWiFi/libraries/ssl/src/arc4.c:
+    complete
+    .text       start:0x021c2adc end:0x021c2bbc
+
+libs/NitroWiFi/libraries/ssl/src/biginteger.c:
+    complete
+    .text       start:0x021c2bbc end:0x021c3a08
+
 libs/NitroWiFi/libraries/stubs/md5/src/dummy_md5.c:
     complete
     .text       start:0x021c3a08 end:0x021c3a2c
@@ -296,6 +332,14 @@ libs/NitroWiFi/libraries/wcm/src/util_wcm.c:
     complete
     .text       start:0x021c6424 end:0x021c65a8
     .bss        start:0x021d4f7c end:0x021d4fa0
+
+libs/libcrypto/src/rc4.c:
+    complete
+    .text       start:0x021c65a8 end:0x021c6638
+
+libs/libcrypto/src/rc4s-arm4cw.c:
+    complete
+    .text       start:0x021c6638 end:0x021c66b0
 
 libs/NitroWiFi/libraries/soc/src/socl_const.c:
     complete

@@ -379,8 +379,7 @@ ov062	0x021b42ac	0x021b498c	NitroDWC/gamespy/serverbrowsing	sb_serverbrowsing
 ov062	0x021b498c	0x021b7210	NitroDWC/gamespy/serverbrowsing	sb_serverlist
 ov062	0x021b7210	0x021bbe6c	NitroWiFi/cps	network
 ov062	0x021bbe6c	0x021bc0e0	NitroWiFi/soc	socl_startup
-ov062	0x021bc0e0	0x021bc40c	NitroWiFi/soc	socl_command
-ov062	0x021bc40c	0x021bc414	NitroWiFi/soc	?
+ov062	0x021bc0e0	0x021bc414	NitroWiFi/soc	socl_command
 ov062	0x021bc414	0x021bc76c	NitroWiFi/soc	socl_create
 ov062	0x021bc76c	0x021bc9a0	NitroWiFi/soc	socl_bind
 ov062	0x021bc9a0	0x021bd200	NitroWiFi/soc	socl_read
@@ -395,8 +394,7 @@ ov062	0x021be178	0x021be288	NitroWiFi/soc	socl_list
 ov062	0x021be288	0x021beaa8	NitroWiFi/soc	soc
 ov062	0x021beaa8	0x021c1c2c	NitroWiFi/ssl	ssl
 ov062	0x021c1c2c	0x021c21e0	NitroWiFi/ssl	md5
-ov062	0x021c21e0	0x021c2aac	NitroWiFi/ssl	sha1
-ov062	0x021c2aac	0x021c2adc	NitroWiFi/ssl	?
+ov062	0x021c21e0	0x021c2adc	NitroWiFi/ssl	sha1
 ov062	0x021c2adc	0x021c2bbc	NitroWiFi/ssl	arc4
 ov062	0x021c2bbc	0x021c3a08	NitroWiFi/ssl	biginteger
 ov062	0x021c3a08	0x021c3a2c	NitroWiFi/stubs	md5_dummy_md5

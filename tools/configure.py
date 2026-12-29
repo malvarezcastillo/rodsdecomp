@@ -81,6 +81,8 @@ NITRO_CC_FLAGS = " ".join([
     "-D_NITRO",
     "-include nitro.h",
 ])
+# mwccarm 1.2 has neither -ipa nor C99
+CRYPTO_CC_FLAGS = NITRO_CC_FLAGS.replace("-ipa file ", "").replace("-lang=c99", "-lang=c")
 # Flags for source files under these directories, instead of CC_FLAGS
 DIR_CC_FLAGS = {
     "libs/lua": f"{CC_FLAGS} -str noreuse,nopool -lang=c",
@@ -89,12 +91,15 @@ DIR_CC_FLAGS = {
     "libs/NitroWiFi": NITRO_CC_FLAGS,
     "libs/NitroDWC": NITRO_CC_FLAGS,
     "libs/gamespy": NITRO_CC_FLAGS,
+    "libs/libcrypto": CRYPTO_CC_FLAGS,
 }
 # Compiler version for source files under these directories, instead of MWCC_VERSION
 DIR_MWCC_VERSIONS = {
     "libs/NitroSDK": "2.0/sp1p2",
     "libs/NitroSystem": "2.0/sp1p6",
+    "libs/NitroWiFi": "2.0/sp1p2",
     "libs/gamespy": "2.0/sp2p3",
+    "libs/libcrypto": "1.2/sp2p3",
 }
 # Passed to all modules and final arm9.o link
 LD_FLAGS = " ".join([
