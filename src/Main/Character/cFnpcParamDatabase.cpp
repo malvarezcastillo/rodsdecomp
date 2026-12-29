@@ -25,7 +25,7 @@ cFnpcParamDatabase *cFnpcParamDatabase::GetInstance() {
 }
 
 void cFnpcParamDatabase::Load() {
-    cBuffer buffer;
+    cBuffer buffer(0);
     buffer.Load("/script/dbs/fnpc.ldb", 0);
     memcpy(mGrowth, buffer.mData, sizeof(mGrowth));
     buffer.Free();

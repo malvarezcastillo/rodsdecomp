@@ -25,7 +25,8 @@ void cNitroTexture::Reset() {
     mUnk_2A = 0;
 }
 
-cNitroTexture::cNitroTexture() {
+cNitroTexture::cNitroTexture() :
+    mBuffer(0) {
     this->Reset();
 }
 

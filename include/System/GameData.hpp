@@ -8,6 +8,7 @@ struct GameData {
     /* 24 ... */
 
     const char *GetLanguageSuffix(s32 language);
+    const char *GetLocalizedPath(const char *name, s32 directory);
 };
 
 extern GameData *data_020ddb30;

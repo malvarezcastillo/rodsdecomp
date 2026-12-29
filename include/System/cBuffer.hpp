@@ -11,7 +11,8 @@ public:
     /* 08 */ u32 mSize;
     /* 0C */
 
-    cBuffer(int = 0);
+    cBuffer();
+    cBuffer(int arg);
     virtual ~cBuffer();
 
     bool Allocate(u32 size, int alignment = 0);

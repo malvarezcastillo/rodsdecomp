@@ -6,7 +6,8 @@ struct StringTable {
     u32 offsets[1];
 };
 
-cStrTbl::cStrTbl() {}
+cStrTbl::cStrTbl() :
+    mBuffer(0) {}
 
 cStrTbl::~cStrTbl() {}
 
