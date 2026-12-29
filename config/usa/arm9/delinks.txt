@@ -1590,6 +1590,7 @@ src/Main/Quest/cQuestInfo.cpp:
     .bss        start:0x0214bb6c end:0x0214bb70
 
 src/Main/Guild/cGuildManager.cpp:
+    complete
     .text       start:0x020a32cc end:0x020a3894
     .rodata     start:0x020bad5c end:0x020bad6c
     .data       start:0x020c918c end:0x020c91e4

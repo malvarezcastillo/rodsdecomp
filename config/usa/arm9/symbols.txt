@@ -5991,7 +5991,7 @@ sAttack19 kind:data(any) addr:0x020baab0 local
 sTargetData kind:data(any) addr:0x020bab60 local
 @370 kind:data(any) addr:0x020bac94 local
 @392 kind:data(any) addr:0x020bacf7 local
-sInviteLimits kind:data(any) addr:0x020bad5c local
+sMemberLimits kind:data(any) addr:0x020bad5c local
 @746 kind:data(any) addr:0x020bad6c local
 data_020badb0 kind:data(any) addr:0x020badb0
 data_020badc6 kind:data(any) addr:0x020badc6
@@ -7060,9 +7060,9 @@ _ZTS10cQuestInfo kind:data(any) addr:0x020c8f58
 _ZTV10cQuestInfo kind:data(any) addr:0x020c8f68
 @stringBase0 kind:data(any) addr:0x020c8f78 local
 sNameCount kind:data(any) addr:0x020c918c local
-@8818 kind:data(any) addr:0x020c918e local
-@8819 kind:data(any) addr:0x020c9194 local
-@8817 kind:data(any) addr:0x020c919b local
+@9309 kind:data(any) addr:0x020c918e local
+@9310 kind:data(any) addr:0x020c9194 local
+@9308 kind:data(any) addr:0x020c919b local
 sNames kind:data(any) addr:0x020c91a8 local
 _ZTI13cGuildManager kind:data(any) addr:0x020c91b8
 _ZTV13cGuildManager kind:data(any) addr:0x020c91c0

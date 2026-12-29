@@ -64,8 +64,9 @@ void cGuildManager::ResetOrder() {
 
 s32 cGuildManager::AddFame(s32 amount) {
     s16 *thresholds;
-    s32 base;
     s32 i;
+    s32 base;
+    s32 last;
     s32 count;
     if (data_020ddb30->mProgress <= 418) {
         thresholds = &cChrParam::GetInstance()->mFameThresholds[0];
@@ -87,14 +88,20 @@ s32 cGuildManager::AddFame(s32 amount) {
         }
     }
     mFame += amount;
-    for (i = 0; i < count; ++i, ++base) {
-        if (thresholds[i] <= mFame) {
-            if (i == count - 1) {
-                mFame = thresholds[i];
-            } else if (base <= mRank) {
-                mRank = base + 1;
+    i = 0;
+    if (count > 0) {
+        last = count - 1;
+        do {
+            if (thresholds[i] <= mFame) {
+                if (i == last) {
+                    mFame = thresholds[i];
+                } else if (base <= mRank) {
+                    mRank = base + 1;
+                }
             }
-        }
+            ++i;
+            ++base;
+        } while (i < count);
     }
     return 0;
 }
@@ -217,6 +224,9 @@ void cGuildManager::StartQuestClearDemo() {
     script->mState = CAdvScript::CHANGE_SCRIPT;
 }
 
+// Fake match: the original keeps both page count comparisons even with a limit of one.
+#pragma push
+#pragma opt_propagation off
 void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
     if (!out) {
         return;
@@ -246,10 +256,16 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
     }
 
     s32 pages = 1;
-    for (s32 page = 0; page < pages; ++page) {
+    s32 page  = 0;
+    if (pages <= 0) {
+        return;
+    }
+    do {
         cQuestInfo::GetInstance()->Load(page, (s16) list);
-        for (s32 i = 0; i < 6; ++i) {
-            cQuestInfo::Quest quest = *cQuestInfo::GetInstance()->GetQuest(i);
+        s32 i = 0;
+        do {
+            u32 row                 = i;
+            cQuestInfo::Quest quest = cQuestInfo::GetInstance()->mQuests[row];
             if (quest.mId == id) {
                 out->mId            = quest.mId;
                 out->mType          = quest.mType;
@@ -271,9 +287,11 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
                 strcpy(out->mFile, quest.mFile);
                 return;
             }
-        }
-    }
+        } while (++i < 6);
+    } while (++page < pages);
 }
+
+#pragma pop
 
 void cGuildManager::GenerateRecruits(s32 level) {
     if (level >= 30) {
