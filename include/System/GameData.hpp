@@ -33,6 +33,8 @@ struct GameData {
     /* 19FD */ u8 mUnk_19FD;
     /* 19FE */ u8 mUnk_19FE[6];
     /* 1A04 */ s8 mFloor;
+    /* F3 */ u8 mUnk_F3[0x1911];
+    /* 1A04 */ bool mUnk_1A04;
     /* 1A05 */ u8 mUnk_1A05[0x26B];
     /* 1C70 */ u8 mUnk_1C70;
     /* 1C71 */ u8 mUnk_1C71[0x37];
@@ -49,6 +51,8 @@ struct GameData {
     bool func_02074c38();
     void func_02076038(s32 value, s32 arg);
     void RestoreConditions(u8 id);
+    void func_02074c2c(u8 value);
+    u8 func_02074c38();
 };
 
 extern GameData *data_020ddb30;

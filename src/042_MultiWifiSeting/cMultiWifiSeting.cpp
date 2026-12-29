@@ -15,6 +15,22 @@
 #include <util/dwc_utility.h>
 
 namespace MultiMenu {
+    struct UtilityConfig {
+        /* 00 */ int language;
+        /* 04 */ int param;
+        /* 08 */ int unk;
+        /* 0C */
+    };
+    struct ConfigTable {
+        /* 00 */ UtilityConfig entries[3];
+        /* 24 */
+    };
+    static const ConfigTable sUtilityConfig = {{
+        {DWC_LANGUAGE_JAPANESE, DWC_UTILITY_TOP_MENU_FOR_JPN, 0},
+        {DWC_LANGUAGE_ENGLISH, DWC_UTILITY_TOP_MENU_FOR_USA, 0},
+        {DWC_LANGUAGE_HANGUL, DWC_UTILITY_TOP_MENU_COMMON, 0},
+    }};
+
     class cMultiWifiSeting : public cFieldMenuMode {
     public:
         /* 20 */
@@ -55,19 +71,10 @@ namespace MultiMenu {
 
         BOOL irq = OS_DisableIrq();
         DWC_SetAuthServer(DWC_CONNECTINET_AUTH_RELEASE);
-        void *work     = Memory::AllocAligned(DWC_UTILITY_WORK_SIZE, 0, 32, NULL, 0);
-        GameData *game = data_020ddb30;
-        struct UtilityConfig {
-            int language;
-            int param;
-            int unk;
-        };
-        UtilityConfig config[] = {
-            {DWC_LANGUAGE_JAPANESE, DWC_UTILITY_TOP_MENU_FOR_JPN, 0},
-            {DWC_LANGUAGE_ENGLISH, DWC_UTILITY_TOP_MENU_FOR_USA, 0},
-            {DWC_LANGUAGE_HANGUL, DWC_UTILITY_TOP_MENU_COMMON, 0},
-        };
-        DWC_StartUtility(work, config[game->mLanguage].language, config[game->mLanguage].param);
+        void *work         = Memory::AllocAligned(DWC_UTILITY_WORK_SIZE, 0, 32, NULL, 0);
+        GameData *game     = data_020ddb30;
+        ConfigTable config = sUtilityConfig;
+        DWC_StartUtility(work, config.entries[game->mLanguage].language, config.entries[game->mLanguage].param);
         if (work != NULL) {
             operator delete[](work);
         }

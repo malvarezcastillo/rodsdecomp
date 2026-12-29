@@ -7,7 +7,7 @@
 void LoadObjChars(cNtrObjChrVrmMngr *manager, cNtrObjChrVrmBlk *block, MenuCharacters *file);
 void LoadObjPalette(cNtrPltRamMngr *manager, cNtrPltRamBlk *block, MenuPalette *file);
 
-inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
+template <bool Main> inline void LoadMenuPalette(cNtrPltRamBlk *block, const char *path) {
     MenuPalette file;
     file.Load(path);
     NNSG2dPaletteData *data = file.mData;
@@ -19,9 +19,18 @@ inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
         size = info->numPalette * 32;
     }
     if (!block->IsAllocated()) {
-        MenuManager::GetInstance()->GetSubBgPalette()->Allocate(block, size);
+        MenuManager *menu = MenuManager::GetInstance();
+        (Main ? menu->GetMainBgPalette() : menu->GetSubBgPalette())->Allocate(block, size);
     }
     MI_CpuCopyFast(data->pRawData, block->GetAddress(), size);
+}
+
+inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
+    LoadMenuPalette<false>(block, path);
+}
+
+inline void LoadMainPalette(cNtrPltRamBlk *block, const char *path) {
+    LoadMenuPalette<true>(block, path);
 }
 
 inline void CopySubBgPalette(MenuManager *menu, cNtrPltRamBlk &block, cNcl &palette) {
@@ -56,6 +65,23 @@ inline void InitTextTiles(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrB
     for (s32 i = 0; i < 32 * 24; ++i) {
         map[i] = tile + i;
     }
+}
+
+inline void InitTextMap(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &text, cNtrPltRamBlk &palette, u8 layer) {
+    u16 *map = (u16 *) screen.GetAddress();
+    u16 tile = text.GetTileOffset(layer) | (palette.mFirstPalette << 12);
+    for (u16 i = 0; i < 32 * 24; ++i) {
+        map[i] = i + tile;
+    }
+}
+
+inline void DrawMainAnimation(cG2DCellAnim &anim, s16 x, s16 y, const cNtrObjChrVrmBlk &chars, const cNtrPltRamBlk &colors,
+                              int priority) {
+    u16 tile;
+    u8 palette        = colors.mFirstPalette;
+    tile              = chars.mTileOffset;
+    MenuManager *menu = MenuManager::GetInstance();
+    menu->GetMainOam()->DrawAnimation(&anim, x, y, tile, palette, priority);
 }
 
 inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, const cNtrObjChrVrmBlk &chars,

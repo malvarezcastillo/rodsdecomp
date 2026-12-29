@@ -7,6 +7,8 @@ typedef cG2DFile<NNSG2dPaletteData, NNS_G2D_BINFILE_SIG_PALETTEDATA> MenuPalette
 typedef cG2DFile<NNSG2dCellDataBank, NNS_G2D_BINFILE_SIG_CELL> MenuCells;
 typedef cG2DFile<NNSG2dAnimBankData, NNS_G2D_BINFILE_SIG_CELLANIM> MenuAnimations;
 
+class cG2DCellAnim;
+
 class MenuOam {
 public:
     struct Params {
@@ -36,6 +38,7 @@ public:
     int AddObjects(const Params *params, const u16 *src, int count, int stride);
     int AddCell(const Params *params, const NNSG2dCellOAMAttrData *objects, int count);
     int AddOam(const Params *params, const GXOamAttr *objects, int count);
+    u8 DrawAnimation(cG2DCellAnim *animation, s16 x, s16 y, u16 tile, u8 palette, int priority);
     u8 DrawCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, u16 tile, u8 palette, int priority, u16 sequence,
                 u16 frame);
 };

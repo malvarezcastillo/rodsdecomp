@@ -15,6 +15,7 @@ public:
     /* 300 */ fx32 mUnk_300;
     /* 304 */ u8 mUnk_304[0xC];
     /* 310 */ s32 mUnk_310;
+    /* 164 */ u8 mUnk_164[0x1B0];
     /* 314 */ u8 mEffectId;
     /* 315 */ u8 mUnk_315[0x8F];
     /* 3A4 */ s32 mUnk_3A4;

@@ -117,8 +117,44 @@ public:
     u16 func_020a2b48(u32 offset);
 };
 
+class LocalWireless {
+public:
+    /* 00 */ u8 mUnk_00[0x3C];
+    /* 3C */ u16 mCharacter;
+    /* 3E ... */
+
+    static LocalWireless *GetInstance();
+};
+
+class WifiConnection {
+public:
+    /* 000 */ u8 mUnk_00[0xECA];
+    /* ECA */ bool mUnk_ECA;
+    /* ECB */ u8 mUnk_ECB[0x19];
+    /* EE4 */ s32 mErrorCode;
+    /* EE8 */ u8 mErrorIndex;
+    /* EE9 */ u8 mUnk_EE9[0x13];
+    /* EFC */ u16 mCharacter;
+    /* EFE ... */
+
+    static WifiConnection *GetInstance();
+    void ClearError();
+    void func_020a63a4(u32 index, bool increment);
+    bool func_020a6400();
+    bool HasFatalError();
+};
+
 class Multiplayer {
 public:
+    /* 00 */ u8 mUnk_00[4];
+    /* 04 */ bool mUnk_04;
+    /* 05 ... */
+
+    WifiConnection *GetWifi() {
+        return WifiConnection::GetInstance();
+    }
+    s32 func_02080cf4();
+    void func_02080d78();
     static Multiplayer *GetInstance();
     void func_02080698();
     void func_020806c0();

@@ -45,6 +45,10 @@ public:
     }
 
     s32 func_02050a38(u8 target, u8 source, u16 arg, s32 arg4, s32 arg5);
+    void DeleteCharacter(u8 slot);
+    void func_02055148(u16 slot);
+    void func_020558bc(s32 arg);
+    void func_02055cc8(u8 slot);
     void RemovePartyMember(u8 slot);
     void func_020559c8(u8 slot);
     void func_02057260(s32 arg);

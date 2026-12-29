@@ -25,7 +25,9 @@ public:
     /* 0E9C */ s32 mUnk_E9C;
     /* 0EA0 */ u8 mUnk_EA0[0x18];
     /* 0EB8 */ bool mShowCharacters;
-    /* 0EB9 */ u8 mUnk_EB9[0x16];
+    /* 0EB9 */ bool mUnk_EB9;
+    /* 0EBA */ u8 mUnk_EBA[0x14];
+    /* 0ECE */ u8 mUnk_ECE;
     /* 0ECF */ bool mUnk_ECF;
     /* 0ED0 */ u8 mUnk_ED0[8];
     /* 0ED8 */ bool mUnk_ED8;
@@ -42,6 +44,22 @@ public:
 
     cFieldMenuMode *GetSubMenu() {
         return mSubMenu;
+    }
+
+    cNtrBgVrmMngrA *GetMainBg() {
+        return &mMainBg;
+    }
+    cNtrObjChrVrmMngrA *GetMainObj() {
+        return &mMainObj;
+    }
+    cNtrPltRamMngr *GetMainBgPalette() {
+        return &mMainBgPalette;
+    }
+    cNtrPltRamMngr *GetMainObjPalette() {
+        return &mMainObjPalette;
+    }
+    MenuOam *GetMainOam() {
+        return &mMainOam;
     }
 
     cNtrBgVrmMngrB *GetSubBg() {
@@ -70,6 +88,7 @@ public:
     void Draw();
     void Update(fx32 step);
     void func_02061684(s32 arg);
+    void func_02061738();
     s32 GetMode();
     s32 GetPreviousMode();
     void func_02061d60();
