@@ -264,15 +264,45 @@ libs/NitroDWC/libraries/util/src/sceneopterase1.c:
     .text       start:0x02185348 end:0x02185574
     .data       start:0x021cbd0c end:0x021cbd20
 
+libs/NitroDWC/libraries/util/src/sceneoptmovcomm.c:
+    complete
+    .text       start:0x0218613c end:0x021863b4
+    .data       start:0x021cbdac end:0x021cbdc0
+    .bss        start:0x021d2594 end:0x021d2598
+
 libs/NitroDWC/libraries/util/src/sceneoptmovcomplete.c:
     complete
     .text       start:0x021863b4 end:0x021865c4
+
+libs/NitroDWC/libraries/util/src/sceneoptmovconfirm.c:
+    complete
+    .text       start:0x021865c4 end:0x02186b3c
+    .data       start:0x021cbdc0 end:0x021cbdd4
+    .bss        start:0x021d2598 end:0x021d259c
 
 libs/NitroDWC/libraries/util/src/sceneoptmovdisconnect.c:
     complete
     .text       start:0x02186b3c end:0x02186d24
     .data       start:0x021cbdd4 end:0x021cbde8
     .bss        start:0x021d259c end:0x021d25a0
+
+libs/NitroDWC/libraries/util/src/sceneoptmovfailure.c:
+    complete
+    .text       start:0x02186d24 end:0x0218708c
+    .data       start:0x021cbde8 end:0x021cbdfc
+    .bss        start:0x021d25a0 end:0x021d25a4
+
+libs/NitroDWC/libraries/util/src/sceneoptmovuser.c:
+    complete
+    .text       start:0x0218708c end:0x02187464
+    .data       start:0x021cbdfc end:0x021cbe10
+    .bss        start:0x021d25a4 end:0x021d25a8
+
+libs/NitroDWC/libraries/util/src/sceneoptmovwait.c:
+    complete
+    .text       start:0x02187464 end:0x0218785c
+    .data       start:0x021cbe10 end:0x021cbe24
+    .bss        start:0x021d25a8 end:0x021d25ac
 
 libs/NitroDWC/libraries/util/src/scenesetaosscomplete.c:
     complete

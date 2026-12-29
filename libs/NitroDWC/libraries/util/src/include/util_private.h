@@ -379,11 +379,26 @@ void func_ov062_02185348(void);
 // sceneoptmenu.c
 void func_ov062_02185a24(void);
 
+// sceneoptmovcomm.c
+void func_ov062_0218613c(void);
+
 // sceneoptmovcomplete.c
 void func_ov062_021863b4(void);
 
+// sceneoptmovconfirm.c
+void func_ov062_021867f0(void);
+
 // sceneoptmovdisconnect.c
 void func_ov062_02186b3c(void);
+
+// sceneoptmovfailure.c
+void func_ov062_02186d24(void);
+
+// sceneoptmovuser.c
+void func_ov062_0218708c(void);
+
+// sceneoptmovwait.c
+void func_ov062_02187484(void);
 
 // scenesetaosscomplete.c
 void func_ov062_02187e18(void);
