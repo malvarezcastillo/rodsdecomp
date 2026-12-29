@@ -12,6 +12,14 @@ struct StatModifiers;
 
 class MenuManager {
 public:
+    struct Button {
+        /* 00 */ u8 mEnabled;
+        /* 01 */ u8 mPressed;
+        /* 02 */ s16 mOffset;
+        /* 04 */ s16 mTarget;
+        /* 06 */
+    };
+
     /* 0000 */ cNtrBgVrmMngrA mMainBg;
     /* 0048 */ cNtrObjChrVrmMngrA mMainObj;
     /* 0074 */ cNtrPltRamMngr mMainBgPalette;
@@ -28,7 +36,10 @@ public:
     /* 0DF8 */ u8 mUnk_DF8[0x9B];
     /* 0E93 */ u8 mCharacterSlot;
     /* 0E94 */ u16 mItemId;
-    /* 0E96 */ u8 mUnk_E96[6];
+    /* 0E96 */ u8 mUnk_E96[2];
+    /* 0E98 */ u8 mShortcutPage;
+    /* 0E99 */ u8 mShortcutSlot;
+    /* 0E9A */ u8 mUnk_E9A[2];
     /* 0E9C */ s32 mUnk_E9C;
     /* 0EA0 */ s32 mUnk_EA0;
     /* 0EA4 */ s32 mUnk_EA4;
@@ -58,9 +69,11 @@ public:
     /* 0EEB */ u8 mUnk_EEB;
     /* 0EEC */ s32 mUnk_EEC;
     /* 0EF0 */ ItemType mUnk_EF0;
-    /* 0EF4 */ s32 mUnk_EF4;
+    /* 0EF4 */ u8 mLocalId;
+    /* 0EF5 */ u8 mUnk_EF5[3];
     /* 0EF8 */ u16 mUnk_EF8;
-    /* 0EFA */ u8 mUnk_EFA[0x118];
+    /* 0EFA */ u8 mUnk_EFA[0x28];
+    /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
     /* 1014 */ u8 mUnk_1014[0xC];
@@ -144,6 +157,17 @@ public:
     void func_020626d0(const UnitStats *stats, const StatModifiers *modifiers);
     void func_02062c38(const SaveData *save, UnitStats *stats, StatModifiers *modifiers);
     void ClearButtons();
+    bool TickMessage() {
+        if (mUnk_EAC > 0) {
+            --mUnk_EAC;
+        }
+        return mUnk_EAC == 0;
+    }
+    void ClearNotice() {
+        mUnk_EAC = 0;
+        mUnk_EB0 = 0;
+    }
+    void SlideButtons(s32 step);
     void func_02062994();
     void func_020629ec();
     void func_02062be8();

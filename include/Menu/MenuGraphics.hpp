@@ -10,6 +10,8 @@ struct PaletteTiming {
 };
 
 void LoadObjChars(cNtrObjChrVrmMngr *manager, cNtrObjChrVrmBlk *block, MenuCharacters *file);
+void LoadObjChars(cNtrObjChrVrmMngr *manager, cNtrObjChrVrmBlk *block, NNSG2dCharacterData *data);
+void LoadObjPalette(cNtrPltRamMngr *manager, cNtrPltRamBlk *block, void *file, NNSG2dPaletteData *data);
 void LoadObjPalette(cNtrPltRamMngr *manager, cNtrPltRamBlk *block, MenuPalette *file);
 
 template <bool Main> inline void LoadMenuPalette(cNtrPltRamBlk *block, const char *path) {
@@ -36,6 +38,18 @@ inline void LoadSubPalette(cNtrPltRamBlk *block, const char *path) {
 
 inline void LoadMainPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMenuPalette<true>(block, path);
+}
+
+inline void CopyMainBgPalette(MenuManager *menu, cNtrPltRamBlk &block, cNcl &palette) {
+    s32 size = palette.GetSize();
+    menu->GetMainBgPalette()->Allocate(&block, size);
+    MI_CpuCopyFast(palette.GetColors(), block.GetAddress(), size);
+}
+
+inline void CopyMainBgChars(MenuManager *menu, cNtrBgChrVrmBlk &block, cNcg &chars, u32 layers) {
+    s32 size = chars.GetSize();
+    menu->GetMainBg()->AllocateChars(&block, layers, size);
+    MI_CpuCopyFast(chars.GetTiles(), block.GetAddress(), size);
 }
 
 inline void CopyMainBgPalette(cNtrPltRamBlk &block, cNcl &palette) {
