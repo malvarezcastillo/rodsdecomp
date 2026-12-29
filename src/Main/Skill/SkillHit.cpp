@@ -44,8 +44,9 @@ void SkillHit::Update() {
     }
     if (!mTimer) {
         data_020ddb08->HitCharacter(mTarget, mSource, (s16) mSkill->mIndex, 0, 0);
-        if (target->mMotion != 3 && target->mMotion != 4 && target->mMotion != 6) {
-            target->PlayMotion(7, FX32_ONE);
+        if (target->mMotion != cCharacter::MOTION_ATTACK_1 && target->mMotion != cCharacter::MOTION_ATTACK_2 &&
+            target->mMotion != cCharacter::MOTION_SKILL) {
+            target->PlayMotion(cCharacter::MOTION_HIT, FX32_ONE);
         }
         target->mHitCooldown = 10 * FX32_ONE;
         --mRemaining;

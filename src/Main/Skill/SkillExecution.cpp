@@ -399,7 +399,7 @@ void SkillExecution::ApplyCondition() {
     s32 condition            = data->GetCondition();
     switch (condition) {
         case 48:
-            caster->PlayMotion(2, FX32_ONE);
+            caster->PlayMotion(cCharacter::MOTION_BATTLE_STAND, FX32_ONE);
             caster->SetFlag(0x2000);
             break;
         case 36:
@@ -1309,7 +1309,7 @@ void SkillExecution::CastFalconArrow() {
     cAction *caster  = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     cAction *target  = static_cast<cAction *>(data_020ddb08->GetCharacter(mSkill->mTarget));
     const AttackData *params;
-    caster->PlayMotion(6, FX32_ONE);
+    caster->PlayMotion(cCharacter::MOTION_SKILL, FX32_ONE);
     EffectManager *effects = EffectManager::GetInstance();
     u16 idEffect           = data->GetInitialEffect();
     CreateEffect(idEffect, caster->GetPosition(), FX32_ONE, FX32_CONST(0.1));
@@ -1660,6 +1660,6 @@ void SkillExecution::PlayMotion(u8 slot) {
             character->PlayMotion(15, FX32_ONE);
         }
     } else {
-        character->PlayMotion(6, FX32_ONE);
+        character->PlayMotion(cCharacter::MOTION_SKILL, FX32_ONE);
     }
 }

@@ -315,7 +315,7 @@ void FieldController::ReceivePackets() {
                             if (hp == (u32) -1) {
                                 if (unit->IsDead() == false) {
                                     unit->mStats.SetHp(0);
-                                    unit->Die(0, 8);
+                                    unit->Die(0, cCharacter::MOTION_DEAD);
                                     unit->mHitCooldown = FX32_CONST(10);
                                     unit->SetFlag(1 << 14);
                                     ClearConditions(unit);
@@ -346,7 +346,7 @@ void FieldController::ReceivePackets() {
                                 MenuManager::GetInstance()->RedrawFieldMenu();
                             }
                             if (unit->mStats.GetHp() == 0 && unit->IsDead() == false) {
-                                unit->Die(0, 8);
+                                unit->Die(0, cCharacter::MOTION_DEAD);
                                 unit->mHitCooldown = FX32_CONST(10);
                                 unit->SetFlag(1 << 14);
                                 ClearConditions(unit);
@@ -531,7 +531,7 @@ void FieldController::ReceivePackets() {
             u16 distance = network->ReadEventDistance(packet);
             if (distance) {
                 cCharacter *hit = manager->GetCharacter(target);
-                if (hit && hit->mMotion == 7) {
+                if (hit && hit->mMotion == cCharacter::MOTION_HIT) {
                     cVecFx32 delta(0, 0, 0);
                     delta.z   = ((distance << FX32_SHIFT) / 1000) / 256;
                     u16 angle = network->ReadEventDirection(packet) - hit->mDirection;
@@ -1099,7 +1099,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
             target = this->PickEnemyFirst(touch->x, touch->y, character, false);
         }
         if (target && !(touch->flags & MenuTouch::Held)) {
-            if (target->mMotion != 8) {
+            if (target->mMotion != cCharacter::MOTION_DEAD) {
                 pos.Set(target->GetPosition());
                 switch (target->GetAppearance().mKind) {
                     case CharacterAppearance::KIND_ENEMY: {
@@ -1129,7 +1129,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
                                 FieldCursor *cursor = FieldCursor::GetInstance();
                                 cursor->SetUnit(id, 5, true);
                                 cAction *ally = static_cast<cAction *>(target);
-                                ally->SetThink(6);
+                                ally->SetThink(cAction::THINK_ORDERED);
                                 ally->mOrderedTarget = 255;
                                 mCharacter           = target->GetId();
                             }
@@ -1502,7 +1502,7 @@ void FieldController::DeselectCharacter() {
         cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter));
         if (character) {
             character->mOrderedTarget = 255;
-            character->SetThink(2);
+            character->SetThink(cAction::THINK_FOLLOW);
         }
         mCharacter = -1;
         FieldCursor::GetInstance()->Reset();

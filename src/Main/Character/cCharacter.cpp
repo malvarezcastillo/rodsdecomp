@@ -268,7 +268,7 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mGroundHeight   = 0;
     mMotionSet      = 5;
     mUnk_3A0        = 0;
-    mMotion         = 0xFF;
+    mMotion         = MOTION_NONE;
     mUnk_3B0        = 0;
     mTactics        = 6;
     mEventMoveState = 0;
@@ -367,7 +367,7 @@ void cCharacter::vfunc_48() {
         if (manager && manager->CountLoaded() == 0) {
             cModelResourceManager::Delete(type);
         }
-        mMotion = 0xFF;
+        mMotion = MOTION_NONE;
     }
 }
 
@@ -445,13 +445,13 @@ void cCharacter::vfunc_64() {
     cVecFx32 &offset = mKnockback;
     cVecFx32 &other  = mMovement;
     switch (mMotion) {
-        case 0:
+        case MOTION_WALK:
             if (GetAppearance().mKind == CharacterAppearance::KIND_NPC) {
                 ClearFlag(64);
             }
             offset.z = 0x4D;
             break;
-        case 7:
+        case MOTION_HIT:
             offset.y = 0;
             if (!mBits.mUnk_19) {
                 offset.x = 0;
@@ -477,18 +477,18 @@ void cCharacter::vfunc_64() {
 }
 
 u8 cCharacter::GetStandMotion() {
-    return 0xff;
+    return MOTION_NONE;
 }
 u8 cCharacter::GetWalkMotion() {
-    return 0xff;
+    return MOTION_NONE;
 }
 u8 cCharacter::vfunc_70() {
-    return 0xff;
+    return MOTION_NONE;
 }
 
 bool cCharacter::IsStanding() {
     bool result = true;
-    if (mMotion != 2 && mMotion != 1) {
+    if (mMotion != MOTION_BATTLE_STAND && mMotion != MOTION_STAND) {
         result = false;
     }
     return result;
@@ -503,7 +503,7 @@ bool cCharacter::func_0204c074() {
 
 bool cCharacter::Stand() {
     u8 motion = GetStandMotion();
-    if (motion != 0xff) {
+    if (motion != MOTION_NONE) {
         return PlayMotion(motion, FX32_ONE);
     }
     return false;
@@ -511,7 +511,7 @@ bool cCharacter::Stand() {
 
 bool cCharacter::Walk() {
     u8 motion = GetWalkMotion();
-    if (motion != 0xff) {
+    if (motion != MOTION_NONE) {
         PlayMotion(motion, FX32_ONE);
         return mSpeed != 0;
     }
@@ -519,7 +519,7 @@ bool cCharacter::Walk() {
 }
 
 bool cCharacter::vfunc_7C(s32 motion) {
-    if (motion != 0xff) {
+    if (motion != MOTION_NONE) {
         return PlayMotion(motion, mMotionSpeed);
     }
     return false;
@@ -615,7 +615,7 @@ void cCharacter::SetSpeed(fx32 speed) {}
 void cCharacter::vfunc_AC(s32 motion) {
     mCommands = NULL;
     if (!mBits.mUnk_15 && mSkillId == 0xff) {
-        if (motion == 4 && (mAppearance.mJob == 20 || mAppearance.mJob == 3)) {
+        if (motion == MOTION_ATTACK_2 && (mAppearance.mJob == 20 || mAppearance.mJob == 3)) {
             if (HasMotionFlag(0)) {
                 mCommands = GetCommands(5);
             } else {
@@ -631,7 +631,7 @@ void cCharacter::vfunc_AC(s32 motion) {
 
 void cCharacter::vfunc_B0(fx32 elapsed) {
     if (mCommands && !mBits.mUnk_08) {
-        if (mMotion == 3 || (u32) mMotion == 4) {
+        if (mMotion == MOTION_ATTACK_1 || (u32) mMotion == MOTION_ATTACK_2) {
             mCommandTime += FX_MulInline(elapsed, mMotionSpeed);
         } else {
             mCommandTime += elapsed;
@@ -1122,7 +1122,7 @@ bool cCharacter::Update(fx32 elapsed) {
         }
     }
     if (mBits.mUnk_19) {
-        if (speed && mMotion == 7) {
+        if (speed && mMotion == MOTION_HIT) {
             speed = FX32_ONE;
         } else {
             ClearFlag(0x80000);
@@ -1132,7 +1132,7 @@ bool cCharacter::Update(fx32 elapsed) {
     if (mHitCooldown > 0) {
         mHitCooldown -= elapsed;
     }
-    if (!mStats.mSettings.mBits.mDead && mMotion != 3 && mMotion != 4) {
+    if (!mStats.mSettings.mBits.mDead && mMotion != MOTION_ATTACK_1 && mMotion != MOTION_ATTACK_2) {
         fx32 step = elapsed;
         if (mUnk_3EC >= mUnk_3E8) {
             mUnk_3E8 += step;
@@ -1174,7 +1174,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
     direction = static_cast<u32>(dir);
     result    = 0;
     if (pack) {
-        if (motion == 1) {
+        if (motion == MOTION_STAND) {
             if (direction <= 1) {
                 result = 0;
             } else if (direction == 2 || direction == 3) {
@@ -1186,7 +1186,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
             } else {
                 result = 8;
             }
-        } else if (motion == 0) {
+        } else if (motion == MOTION_WALK) {
             if (direction <= 1) {
                 result = 1;
             } else if (direction == 2 || direction == 3) {
@@ -1221,7 +1221,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
             }
         } else if (part == 3) {
             result = 0xffff;
-            if (motion == 2) {
+            if (motion == MOTION_BATTLE_STAND) {
                 if (mCells[0].mDirection <= 1) {
                     result = 0;
                 } else {
@@ -1230,13 +1230,13 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
             }
         } else if (part == 4) {
             result = 0xffff;
-            if (motion == 3 || motion == 4) {
+            if (motion == MOTION_ATTACK_1 || motion == MOTION_ATTACK_2) {
                 if (direction <= 1) {
                     result = 1;
                 } else {
                     result = 3;
                 }
-            } else if (motion == 2) {
+            } else if (motion == MOTION_BATTLE_STAND) {
                 if (direction <= 1) {
                     result = 0;
                 } else {
@@ -1245,7 +1245,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
             }
         } else if (part == 5) {
             result = 0xffff;
-            if (motion == 6) {
+            if (motion == MOTION_SKILL) {
                 if (direction <= 1) {
                     result = 0;
                 } else {
@@ -1255,9 +1255,9 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
         }
     } else if (GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         if (kind <= 5 || (kind >= 6 && kind <= 7)) {
-            if (motion == 1) {
+            if (motion == MOTION_STAND) {
                 result = 0;
-            } else if (motion == 8) {
+            } else if (motion == MOTION_DEAD) {
                 result = 1;
             }
         } else if (kind == 36) {
@@ -1327,7 +1327,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
             } break;
             case 1:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
@@ -1342,7 +1342,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 2:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
@@ -1363,25 +1363,25 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 3:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
                         result = 1;
                     }
-                } else if (motion == 0) {
+                } else if (motion == MOTION_WALK) {
                     if (direction <= 1) {
                         result = 2;
                     } else {
                         result = 3;
                     }
-                } else if (motion == 3) {
+                } else if (motion == MOTION_ATTACK_1) {
                     if (direction <= 1) {
                         result = 4;
                     } else {
                         result = 5;
                     }
-                } else if (motion == 7) {
+                } else if (motion == MOTION_HIT) {
                     if (direction <= 1) {
                         result = 6;
                     } else {
@@ -1390,13 +1390,13 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 4:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
                         result = 2;
                     }
-                } else if (motion == 0) {
+                } else if (motion == MOTION_WALK) {
                     if (direction <= 1) {
                         result = 1;
                     } else {
@@ -1405,13 +1405,13 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 5:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
                         result = 1;
                     }
-                } else if (motion == 8) {
+                } else if (motion == MOTION_DEAD) {
                     if (direction <= 1) {
                         result = 2;
                     } else {
@@ -1429,19 +1429,19 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 7:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
                         result = 2;
                     }
-                } else if (motion == 0) {
+                } else if (motion == MOTION_WALK) {
                     if (direction <= 1) {
                         result = 1;
                     } else {
                         result = 3;
                     }
-                } else if (motion == 6) {
+                } else if (motion == MOTION_SKILL) {
                     if (direction <= 1) {
                         result = 4;
                     } else {
@@ -1450,19 +1450,19 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 8:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
                         result = 2;
                     }
-                } else if (motion == 0) {
+                } else if (motion == MOTION_WALK) {
                     if (direction <= 1) {
                         result = 1;
                     } else {
                         result = 3;
                     }
-                } else if (motion == 2) {
+                } else if (motion == MOTION_BATTLE_STAND) {
                     if (direction <= 1) {
                         result = 4;
                     } else {
@@ -1471,25 +1471,25 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
                 break;
             case 9:
-                if (motion == 1) {
+                if (motion == MOTION_STAND) {
                     if (direction <= 1) {
                         result = 0;
                     } else {
                         result = 4;
                     }
-                } else if (motion == 0) {
+                } else if (motion == MOTION_WALK) {
                     if (direction <= 1) {
                         result = 1;
                     } else {
                         result = 5;
                     }
-                } else if (motion == 3) {
+                } else if (motion == MOTION_ATTACK_1) {
                     if (direction <= 1) {
                         result = 3;
                     } else {
                         result = 7;
                     }
-                } else if (motion == 2) {
+                } else if (motion == MOTION_BATTLE_STAND) {
                     if (direction <= 1) {
                         result = 2;
                     } else {
@@ -1512,7 +1512,7 @@ s32 cCell3DCharacter::GetBank(u32 kind, bool pack) {
     }
     if ((GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ||
          GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC) &&
-        mMotion != 1 && mMotion != 9 && mMotion != 0) {
+        mMotion != MOTION_STAND && mMotion != 9 && mMotion != MOTION_WALK) {
         bank = 1;
     }
     return bank;
@@ -1878,7 +1878,7 @@ void cCell3DCharacter::SetDirection(u16 angle) {
 
 bool cCell3DCharacter::UsesEightDirections() {
     bool result = false;
-    if (mMotion == 1 || (u32) mMotion == 0) {
+    if (mMotion == MOTION_STAND || (u32) mMotion == MOTION_WALK) {
         result = true;
     }
     return result;
@@ -1930,7 +1930,7 @@ void cCell3DCharacter::vfunc_64() {
 }
 
 bool cCell3DCharacter::vfunc_A8(fx32 elapsed) {
-    if (mMotion == 8) {
+    if (mMotion == MOTION_DEAD) {
         CharacterStats *stats = &mStats;
         if (mUnk_1348 == 0xffff && !stats->mSettings.mBits.mDead) {
             fx32 time = mDeathDelay - elapsed;
@@ -2085,7 +2085,7 @@ void cCell3DCharacter::Draw() {
     if (mBits.mHidden) {
         return;
     }
-    if (mMotion != 0xff) {
+    if (mMotion != MOTION_NONE) {
         cBase3DScene *scene = cBase3DScene::GetCurrent();
         if (!mBits.mUnk_10) {
             GXRgb light = scene->GetLightColor(0);
@@ -2195,7 +2195,7 @@ void cCell3DCharacter::UpdateCellOffsets() {
     }
     fx32 depth = FX32_CONST(0);
     // Motion 8 sets the same depth. The original still compares the motion.
-    if (mMotion == 8) {
+    if (mMotion == MOTION_DEAD) {
         depth = FX32_CONST(0);
     }
     switch (order) {

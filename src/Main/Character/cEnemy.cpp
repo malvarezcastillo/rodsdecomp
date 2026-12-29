@@ -13,23 +13,23 @@ cEnemy::~cEnemy() {}
 u8 cEnemy::GetStandMotion() {
     switch (mMotionSet) {
         case 1:
-            return 2;
+            return MOTION_BATTLE_STAND;
         default:
-            return 2;
+            return MOTION_BATTLE_STAND;
     }
 }
 
 u8 cEnemy::GetWalkMotion() {
     switch (mMotionSet) {
         case 1:
-            return 0;
+            return MOTION_WALK;
         default:
-            return 0;
+            return MOTION_WALK;
     }
 }
 
 u8 cEnemy::vfunc_70() {
-    return 0;
+    return MOTION_WALK;
 }
 
 void cEnemy::FacePlayer() {

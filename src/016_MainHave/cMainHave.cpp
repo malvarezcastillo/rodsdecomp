@@ -3393,9 +3393,9 @@ void cMainHave::UpdateCharacters() {
             character->SetAlpha(31);
             character->Restart();
             if (mTargetState[i] == 1) {
-                character->PlayMotion(0, FX32_ONE);
+                character->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
             } else if (mTargetState[i] == 2 || mTargetState[i] == 3) {
-                character->PlayMotion(1, FX32_ONE);
+                character->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
             }
         }
     }

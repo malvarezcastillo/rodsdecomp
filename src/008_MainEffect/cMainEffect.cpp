@@ -2732,7 +2732,7 @@ void cMainEffect::DrawEmotions() {
         cCharacter *character = data_020ddb08->GetCharacter(i);
         if (character && character->mUnk_325 && character->mEffectId != 0xff) {
             VecFx32 pos = character->GetPosition();
-            if (character->mMotion == 8) {
+            if (character->mMotion == cCharacter::MOTION_DEAD) {
                 if (character->mDirection == 0 || character->mDirection == 3) {
                     pos.x -= FX32_CONST(0.2);
                 } else {

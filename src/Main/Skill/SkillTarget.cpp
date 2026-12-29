@@ -469,7 +469,7 @@ s32 SkillTarget::ChargeSelf(u16 elapsed) {
                 mSkill->mTarget = target->mId;
                 AttachEffect(14);
                 if (mSkillId == 128) {
-                    target->PlayMotion(6, FX32_ONE);
+                    target->PlayMotion(cCharacter::MOTION_SKILL, FX32_ONE);
                 }
                 mStarted = true;
             }

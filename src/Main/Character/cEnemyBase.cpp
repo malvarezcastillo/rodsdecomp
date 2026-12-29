@@ -8,7 +8,7 @@ cEnemyBase::cEnemyBase(u8 slot, CharacterAppearance appearance) :
 cEnemyBase::~cEnemyBase() {}
 
 bool cEnemyBase::vfunc_A8(fx32 elapsed) {
-    if (mMotion == 8) {
+    if (mMotion == MOTION_DEAD) {
         CharacterStats *stats = &mStats;
         if (mUnk_1348 == 0xFFFF && !stats->mSettings.mBits.mDead) {
             fx32 time = mDeathDelay - elapsed;

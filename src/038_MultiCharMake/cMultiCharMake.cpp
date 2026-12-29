@@ -149,7 +149,7 @@ namespace MultiMenu {
             cVecFx32 position;
             data_020ddbbc->ScreenToWorld(70, (u16) (150 + sJobOffsets[job]), &position, 100);
             preview->SetPosition(position);
-            preview->PlayMotion(0, FX32_ONE);
+            preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
             preview->mBits.mHidden = 0;
             preview->SetAlpha(mAlpha);
         }
@@ -484,8 +484,8 @@ namespace MultiMenu {
                         return result;
                     }
                     mGender = 0;
-                    data_020ddb08->GetCharacter(29)->PlayMotion(0, FX32_ONE);
-                    data_020ddb08->GetCharacter(30)->PlayMotion(1, FX32_ONE);
+                    data_020ddb08->GetCharacter(29)->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
+                    data_020ddb08->GetCharacter(30)->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
                     data_020ddbd8->PlaySound(3);
                     return result;
                 }
@@ -495,8 +495,8 @@ namespace MultiMenu {
                         return result;
                     }
                     mGender = 1;
-                    data_020ddb08->GetCharacter(29)->PlayMotion(1, FX32_ONE);
-                    data_020ddb08->GetCharacter(30)->PlayMotion(0, FX32_ONE);
+                    data_020ddb08->GetCharacter(29)->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
+                    data_020ddb08->GetCharacter(30)->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
                     data_020ddbd8->PlaySound(3);
                     return result;
                 }
@@ -1090,7 +1090,7 @@ namespace MultiMenu {
             }
         }
         preview->LoadParts(appearance.mHeadgear, 2);
-        preview->PlayMotion(0, FX32_ONE);
+        preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
         preview->Restart();
         preview->SetAlpha(mAlpha);
         if (mAlpha == 0) {

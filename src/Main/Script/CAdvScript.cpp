@@ -1459,14 +1459,14 @@ int Lua_SetUnitMotion(lua_State *state) {
     if (character->GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC ||
         character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         if (character->GetAppearance().mWeapon == 0xFFFF) {
-            if (motion == 4) {
-                motion = 3;
+            if (motion == cCharacter::MOTION_ATTACK_2) {
+                motion = cCharacter::MOTION_ATTACK_1;
             }
         } else if (!character->IsMotionLoaded(motion, 4)) {
-            if (motion == 3) {
-                motion = 4;
-            } else if (motion == 4) {
-                motion = 3;
+            if (motion == cCharacter::MOTION_ATTACK_1) {
+                motion = cCharacter::MOTION_ATTACK_2;
+            } else if (motion == cCharacter::MOTION_ATTACK_2) {
+                motion = cCharacter::MOTION_ATTACK_1;
             }
         }
     }

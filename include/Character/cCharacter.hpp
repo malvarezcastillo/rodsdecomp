@@ -12,6 +12,18 @@ struct AttackData;
 
 class cCharacter : public cBase3DObject {
 public:
+    enum Motion {
+        MOTION_WALK         = 0,
+        MOTION_STAND        = 1,
+        MOTION_BATTLE_STAND = 2,
+        MOTION_ATTACK_1     = 3, // each weapon has one of the attack motions or both
+        MOTION_ATTACK_2     = 4,
+        MOTION_SKILL        = 6,
+        MOTION_HIT          = 7,
+        MOTION_DEAD         = 8,
+        MOTION_NONE         = 0xff
+    };
+
     struct Size {
         /* 00 */ fx32 mRadius;
         /* 04 */ fx32 mHeight;

@@ -570,8 +570,9 @@ void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {
 }
 
 void SkillImpact::HitReaction(cCharacter *character) {
-    if (character->mMotion != 3 && character->mMotion != 4 && character->mMotion != 6) {
-        character->PlayMotion(7, FX32_ONE);
+    if (character->mMotion != cCharacter::MOTION_ATTACK_1 && character->mMotion != cCharacter::MOTION_ATTACK_2 &&
+        character->mMotion != cCharacter::MOTION_SKILL) {
+        character->PlayMotion(cCharacter::MOTION_HIT, FX32_ONE);
     }
     character->mHitCooldown = FX32_CONST(10);
 }

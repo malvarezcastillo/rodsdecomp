@@ -232,7 +232,7 @@ void cMainGuildMemberData::LoadGraphics() {
             position.z += 4;
         }
         preview->SetPosition(position);
-        preview->PlayMotion(0, FX32_ONE);
+        preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
     }
     // The game assumes preview creation succeeded here.
     preview->mStats.SetBase(&stats);

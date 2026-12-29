@@ -337,7 +337,7 @@ void cMainMenu::Init() {
             preview->mUnk_1D4.y = offset.y;
             preview->mUnk_1D4.z = offset.z;
             if (i == MenuManager::GetInstance()->GetCharacterSlot() && !this->IsDead(character)) {
-                preview->PlayMotion(0, FX32_ONE);
+                preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
             }
             data_020ddb08->CopyConditions(i, i + 29);
         }
@@ -1185,7 +1185,7 @@ void cMainMenu::SelectCharacter(u8 slot) {
     u8 old              = menu->GetCharacterSlot() + 29;
     cCharacter *preview = data_020ddb08->GetCharacter(old);
     if (preview) {
-        preview->PlayMotion(1, FX32_ONE);
+        preview->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
     }
     menu->SetCharacterSlot(slot);
     u8 current = menu->GetCharacterSlot() + 29;
@@ -1193,7 +1193,7 @@ void cMainMenu::SelectCharacter(u8 slot) {
     if (preview) {
         u8 id = menu->GetCharacterSlot();
         if (!this->IsDead(data_020ddb08->GetCharacter(id))) {
-            preview->PlayMotion(0, FX32_ONE);
+            preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
         }
     }
     MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;

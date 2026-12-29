@@ -73,7 +73,7 @@ cAction::cAction(u8 slot, CharacterAppearance appearance) :
     this->ResetCurrentAction();
     this->Roll();
     this->SetAction(0, 0);
-    mThink          = 1;
+    mThink          = THINK_MANUAL;
     mUnk_1440       = 0;
     mUnk_1442       = 0;
     mUnk_1444       = 0;
@@ -167,24 +167,24 @@ void cAction::UpdateThink(fx32 elapsed) {
                 enabled = false;
             }
             if (!enabled && this->GetAppearance().mJob != 84 && this->GetAppearance().mJob != 85) {
-                this->SetThink(5);
+                this->SetThink(THINK_STOP);
             } else if (mId < 3) {
                 mIgnoreOrders = 0;
                 if (this->CheckRules(elapsed, 0)) {
-                    if (mThink != 6) {
-                        this->SetThink(3);
+                    if (mThink != THINK_ORDERED) {
+                        this->SetThink(THINK_FIGHT);
                     }
                 } else {
                     bool ordered = false;
-                    if (mThink == 6) {
+                    if (mThink == THINK_ORDERED) {
                         if (mOrderedTarget != 255) {
                             cCharacter *target = data_020ddb08->GetCharacter(mOrderedTarget);
                             if (!target || target->IsDead() || this->FindEnemyNearLeader(false) == -1) {
                                 mOrderedTarget = 255;
                                 if (mTactics == 4) {
-                                    this->SetThink(2);
+                                    this->SetThink(THINK_FOLLOW);
                                 } else {
-                                    this->SetThink(3);
+                                    this->SetThink(THINK_FIGHT);
                                 }
                             } else {
                                 ordered = true;
@@ -198,47 +198,47 @@ void cAction::UpdateThink(fx32 elapsed) {
                             case 0:
                             case 1:
                                 if (!mActionPending) {
-                                    if (mMotion != 1 && mMotion != 2 && mMotion != 0) {
+                                    if (mMotion != MOTION_STAND && mMotion != MOTION_BATTLE_STAND && mMotion != MOTION_WALK) {
                                         break;
                                     }
                                     if (this->FindEnemyNearLeader(true) == -1 || mTactics == 4 || mTactics == 3 ||
                                         mFollowAlpha < 31) {
-                                        this->SetThink(2);
+                                        this->SetThink(THINK_FOLLOW);
                                     } else {
-                                        this->SetThink(3);
+                                        this->SetThink(THINK_FIGHT);
                                     }
                                 }
                                 break;
                         }
                     }
                 }
-            } else if (mThink != 7) {
+            } else if (mThink != THINK_PART) {
                 if (this->UpdateThreat()) {
-                    this->SetThink(3);
+                    this->SetThink(THINK_FIGHT);
                 } else {
-                    this->SetThink(4);
+                    this->SetThink(THINK_IDLE);
                 }
             }
         }
         switch (mThink) {
             case 0:
-            case 5:
-            case 7:
+            case THINK_STOP:
+            case THINK_PART:
                 break;
-            case 1:
+            case THINK_MANUAL:
                 mCurrentAction = mManualAction;
                 break;
-            case 2:
+            case THINK_FOLLOW:
                 mActionTimer = 0;
                 break;
-            case 4:
+            case THINK_IDLE:
                 if (!Multiplayer::GetLocalPlayerId()) {
                     this->ChooseIdleAction();
                     mActionPending = 1;
                 }
                 break;
-            case 3:
-            case 6:
+            case THINK_FIGHT:
+            case THINK_ORDERED:
                 if (Multiplayer::IsActive()) {
                     if (Multiplayer::GetLocalPlayerId()) {
                         break;
@@ -263,7 +263,7 @@ void cAction::UpdateThink(fx32 elapsed) {
                     if (this->CheckRules(elapsed, 0)) {
                         SendChoice(this, false);
                     } else if (this->ChoosePartyAction(elapsed)) {
-                        if (mThink == 6) {
+                        if (mThink == THINK_ORDERED) {
                             u8 id            = mId;
                             Network *network = Network::GetInstance();
                             network->SendCommand(id, mChosenAction, mOrderedTarget, mChosenSkill, mChosenLevel, 0);
@@ -350,14 +350,14 @@ bool cAction::UpdateFollowing(fx32 &elapsed) {
     switch (mFollowState) {
         case 0:
             this->FaceLeader();
-            if (mMotion == 0) {
+            if (mMotion == MOTION_WALK) {
                 this->Stand();
             }
             if (start < this->GetLeaderDistance()) {
                 mFollowAngle     = RandomRangeInclusive(0, 30);
                 mFollowAngleBase = 15;
                 this->SetFollowState(1);
-                if (mMotion != 0) {
+                if (mMotion != MOTION_WALK) {
                     this->Walk();
                 }
             } else {
@@ -374,7 +374,7 @@ bool cAction::UpdateFollowing(fx32 &elapsed) {
             fx32 distance = this->GetLeaderDistance();
             if (distance <= stop) {
                 this->SetFollowState(0);
-                if (mMotion != 1) {
+                if (mMotion != MOTION_STAND) {
                     this->Stand();
                 }
                 this->UseCharacterCollision();
@@ -389,7 +389,7 @@ bool cAction::UpdateFollowing(fx32 &elapsed) {
             this->UseWallCollision();
             u16 angle = this->GetLeaderDirection();
             u16 delta = angle - mDirection;
-            if (mMotion != 0) {
+            if (mMotion != MOTION_WALK) {
                 this->Walk();
             }
             if (delta >= kFollowTurn) {
@@ -495,21 +495,21 @@ bool cAction::vfunc_88(fx32 elapsed) {
     }
     if (mUnk_3A0 == 1) {
         switch (mThink) {
-            case 2:
+            case THINK_FOLLOW:
                 this->UpdateFollowing(elapsed);
                 break;
-            case 1:
-            case 3:
-            case 4:
-            case 5:
+            case THINK_MANUAL:
+            case THINK_FIGHT:
+            case THINK_IDLE:
+            case THINK_STOP:
                 return this->vfunc_EC(elapsed);
-            case 6:
+            case THINK_ORDERED:
                 if (mOrderedTarget != 255) {
                     return this->vfunc_EC(elapsed);
                 }
                 this->UpdateFollowing(elapsed);
                 break;
-            case 7:
+            case THINK_PART:
                 this->UpdatePart(elapsed);
                 break;
         }
@@ -519,7 +519,7 @@ bool cAction::vfunc_88(fx32 elapsed) {
 
 bool cAction::vfunc_A8(fx32 elapsed) {
     switch (mMotion) {
-        case 7: {
+        case MOTION_HIT: {
             bool result = cCell3DCharacter::vfunc_A8(elapsed);
             if (!result) {
                 mUnk_139C      = 0;
@@ -527,7 +527,7 @@ bool cAction::vfunc_A8(fx32 elapsed) {
             }
             return result;
         }
-        case 1:
+        case MOTION_STAND:
             mUnk_139C = 0;
             break;
     }
@@ -565,8 +565,8 @@ void cAction::CancelAction() {
 }
 
 static inline void AttackMotion(cAction *unit, s32 fallback) {
-    if (unit->CanUseMotion(4, 4)) {
-        unit->vfunc_7C(4);
+    if (unit->CanUseMotion(cCharacter::MOTION_ATTACK_2, 4)) {
+        unit->vfunc_7C(cCharacter::MOTION_ATTACK_2);
         if (unit->HasMotionFlag(0)) {
             unit->SetMotionFlag(0, false);
         } else {
@@ -809,7 +809,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                 switch (action) {
                     case 2:
                         this->UpdateDirection();
-                        this->UpdateAttack(2, elapsed, 3);
+                        this->UpdateAttack(2, elapsed, MOTION_ATTACK_1);
                         break;
                     case 3: {
                         this->UpdateDirection();
@@ -1714,7 +1714,7 @@ bool cAction::ChooseIdleAction() {
             break;
         }
         case 1: {
-            if (!this->CanUseMotion(0, 0)) {
+            if (!this->CanUseMotion(MOTION_WALK, 0)) {
                 return false;
             }
             u32 delay        = mWalkDuration;
@@ -2817,14 +2817,14 @@ void cAction::UpdateConditions(fx32 elapsed) {
 }
 
 void cAction::UseWallCollision() {
-    if (mThink != 7 && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
+    if (mThink != THINK_PART && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
         this->SetFlag(8);
     }
     this->ClearFlag(16);
 }
 
 void cAction::UseCharacterCollision() {
-    if (mThink != 7 && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
+    if (mThink != THINK_PART && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
         this->ClearFlag(8);
     }
     if (mOverlapping) {
@@ -2845,7 +2845,7 @@ void cAction::InitPart() {
         }
     }
     mPart.mAngle = 0;
-    this->SetThink(7);
+    this->SetThink(THINK_PART);
     this->SetFlag(8);
     this->ClearFlag(0x40);
     this->SetFlag(0x80);
@@ -2896,7 +2896,7 @@ void cAction::UpdatePart(fx32 elapsed) {
         other = static_cast<cAction *>(data_020ddb08->FindEnemy(84));
     }
     const PartState &partner = other->GetPartState();
-    if (!parent || mMotion == 8) {
+    if (!parent || mMotion == MOTION_DEAD) {
         return;
     }
     switch (mPart.mState) {
@@ -3099,7 +3099,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                     break;
                 case 3:
                     if (mPart.mTimer > FX32_CONST(115)) {
-                        this->PlayMotion(6, FX32_ONE);
+                        this->PlayMotion(MOTION_SKILL, FX32_ONE);
                         mPart.mOffset.x = 0;
                         mPart.mOffset.z = 0;
                         if (right) {
@@ -3127,7 +3127,7 @@ void cAction::UpdatePart(fx32 elapsed) {
                     mPart.mOffset.x = 0;
                     mPart.mOffset.z = FX32_CONST(0.6);
                     if (mPart.mTimer > FX32_CONST(350)) {
-                        this->PlayMotion(2, FX32_ONE);
+                        this->PlayMotion(MOTION_BATTLE_STAND, FX32_ONE);
                         mPart.mState = 0;
                         mPart.mFlags &= ~1;
                     }
@@ -3191,13 +3191,13 @@ void cAction::SetPartState(int state) {
         case 3:
             mPart.mState = 3;
             mMotionCount = 1;
-            this->vfunc_7C(3);
+            this->vfunc_7C(MOTION_ATTACK_1);
             mPart.mFlags |= 1;
             break;
         case 4:
             mPart.mState = 4;
             mMotionCount = 1;
-            this->vfunc_7C(4);
+            this->vfunc_7C(MOTION_ATTACK_2);
             mPart.mFlags |= 1;
             break;
         case 5:

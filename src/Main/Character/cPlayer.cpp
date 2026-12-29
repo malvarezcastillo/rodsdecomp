@@ -19,15 +19,15 @@ u8 cPlayer::GetStandMotion() {
     switch (mMotionSet) {
         case 0:
         case 3:
-            return 1;
+            return MOTION_STAND;
         case 1:
         case 2:
             if (mBits.mUnk_11) {
-                return 2;
+                return MOTION_BATTLE_STAND;
             }
-            return 1;
+            return MOTION_STAND;
     }
-    return 0xFF;
+    return MOTION_NONE;
 }
 
 u8 cPlayer::GetWalkMotion() {
@@ -35,11 +35,11 @@ u8 cPlayer::GetWalkMotion() {
         case 0:
         case 2:
         case 3:
-            return 0;
+            return MOTION_WALK;
         case 1:
-            return 0;
+            return MOTION_WALK;
     }
-    return 0xFF;
+    return MOTION_NONE;
 }
 
 u8 cPlayer::vfunc_70() {
@@ -48,9 +48,9 @@ u8 cPlayer::vfunc_70() {
         case 1:
         case 2:
         case 3:
-            return 0;
+            return MOTION_WALK;
     }
-    return 0xFF;
+    return MOTION_NONE;
 }
 
 s32 cPlayer::vfunc_D8() {

@@ -35,7 +35,7 @@
 extern u8 gMapCategories[];
 cCharacterManager *data_020ddb08;
 // Keep the unreferenced word at 020b5fc4 with the death motion. Only the second word is read.
-static const int sDeathMotion[2] = {-5, 8};
+static const int sDeathMotion[2] = {-5, cCharacter::MOTION_DEAD};
 static int sUnk_020c299c         = 90;
 static int sUnk_020c2998         = 300;
 
@@ -75,7 +75,7 @@ cCharacter *cCharacterManager::CreateCharacter(u8 slot, CharacterAppearance appe
     }
     if (initialize) {
         character->vfunc_44(arg);
-        character->PlayMotion(1, FX32_ONE);
+        character->PlayMotion(cCharacter::MOTION_STAND, FX32_ONE);
     } else if (kind == CharacterAppearance::KIND_PLAYER || kind == CharacterAppearance::KIND_HUMAN_NPC) {
         character->mJob = appearance.mJob % 17;
     }
@@ -436,8 +436,9 @@ void cCharacterManager::CheckAttacks() {
                 attack->Hit(position, 0);
             }
             if (!(data->mFlags & 0x8000)) {
-                if (hit && character->mMotion != 3 && character->mMotion != 4 && character->mMotion != 6) {
-                    character->PlayMotion(7, FX32_ONE);
+                if (hit && character->mMotion != cCharacter::MOTION_ATTACK_1 &&
+                    character->mMotion != cCharacter::MOTION_ATTACK_2 && character->mMotion != cCharacter::MOTION_SKILL) {
+                    character->PlayMotion(cCharacter::MOTION_HIT, FX32_ONE);
                 }
                 character->mHitCooldown = FX32_CONST(10);
             }
@@ -2002,7 +2003,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             for (int i = 1; i < 3; ++i) {
                 cAction *member = static_cast<cAction *>(GetCharacter(i));
                 if (member && member->IsDead() == false) {
-                    member->SetThink(5);
+                    member->SetThink(cAction::THINK_STOP);
                     member->Stand();
                 }
             }
@@ -2012,7 +2013,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
                     for (int j = 0; j < 3; ++j) {
                         enemy->mThreat[j] = 0;
                     }
-                    enemy->SetThink(5);
+                    enemy->SetThink(cAction::THINK_STOP);
                     enemy->Stand();
                 }
             }
@@ -2099,7 +2100,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                 EffectManager::GetInstance()->RemoveSkillEffects();
                 AttackManager::GetInstance()->Clear();
             }
-        } else if (i < 3 && character->mMotion == 8) {
+        } else if (i < 3 && character->mMotion == cCharacter::MOTION_DEAD) {
             cCharacter *member = GetCharacter(i);
             if (member->mTarget == character) {
                 member->mTarget       = NULL;
@@ -2313,7 +2314,7 @@ cCharacter *cCharacterManager::ReplaceCharacter(CharacterAppearance appearance, 
                 break;
             default:
                 character->vfunc_58(1);
-                static_cast<cAction *>(character)->SetThink(2);
+                static_cast<cAction *>(character)->SetThink(cAction::THINK_FOLLOW);
                 break;
         }
     } else if (slot < 13 && slot >= 3) {
@@ -2481,7 +2482,7 @@ void cCharacterManager::AddPartyMember(s32 characterId, u8 slot, bool initialize
             character->mBits.mHidden               = 1;
             character->mBits.mNoCharacterCollision = 1;
             character->mBits.mShadowHidden         = 1;
-            character->SetThink(5);
+            character->SetThink(cAction::THINK_STOP);
         }
     }
     GetGameData()->mPartyIds[slot] = id;
@@ -2703,7 +2704,7 @@ void cCharacterManager::SaveNetworkUnit(u8 slot) {
 void cCharacterManager::ActivateEnemy(u8 slot) {
     cAction *character = static_cast<cAction *>(GetCharacter(slot));
     character->vfunc_58(1);
-    character->SetThink(3);
+    character->SetThink(cAction::THINK_FIGHT);
 }
 
 inline void cCharacterManager::RaiseBaseLevel(cCharacter *character, CharacterStats *stats, UnitStats &base) {

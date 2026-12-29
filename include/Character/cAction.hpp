@@ -68,6 +68,16 @@ public:
 
 class cAction : public cCell3DCharacter {
 public:
+    enum Think {
+        THINK_MANUAL = 1,
+        THINK_FOLLOW,
+        THINK_FIGHT,
+        THINK_IDLE,
+        THINK_STOP,
+        THINK_ORDERED, // by the player
+        THINK_PART     // a part of a boss
+    };
+
     struct PartState {
         /* 00 */ s32 mState;
         /* 04 */ u8 mStep;
