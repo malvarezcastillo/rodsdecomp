@@ -942,7 +942,7 @@ namespace TownMenu {
         Font *face = &CFontManager::GetInstance()->mFonts[font];
         u16 left   = x;
         message->SetPosition(0);
-        u8 prefix = 0;
+        i = 0;
         while (true) {
             u16 c = message->GetChar(true);
             if (c == 0 || c == '\n') {
@@ -956,9 +956,10 @@ namespace TownMenu {
             } else {
                 x += spacing;
             }
-            ++prefix;
+            i = (u8) (i + 1);
         }
-        for (i = prefix; i < length + prefix; i++) {
+        s32 end = length + i;
+        for (; i < end; i++) {
             u16 c = message->GetChar(true);
             if (c == 0) {
                 return 1;
