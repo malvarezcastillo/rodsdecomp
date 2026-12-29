@@ -135,8 +135,8 @@ void cChrParam::Load() {
     ptr += 4 * sizeof(s16);
     memcpy(mFameThresholds + 9, ptr, 8 * sizeof(s16));
     ptr += 8 * sizeof(s16);
-    memcpy(mUnk_82, ptr, sizeof(mUnk_82));
-    ptr += sizeof(mUnk_82);
+    memcpy(mConditionRates, ptr, sizeof(mConditionRates));
+    ptr += sizeof(mConditionRates);
     memcpy(&mHpDrainInterval, ptr, sizeof(u32));
     ptr += sizeof(u32);
     memcpy(&mHpDrainPercent, ptr, sizeof(u32));
@@ -161,7 +161,7 @@ void cChrParam::Load() {
     ptr += sizeof(u32);
     memcpy(&mUnk_104, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(mUnk_108, ptr, sizeof(mUnk_108));
+    memcpy(&mTiming, ptr, sizeof(mTiming));
 }
 
 void cChrParam::Free() {

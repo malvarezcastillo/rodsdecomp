@@ -118,14 +118,14 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mUnk_3E8            = 0;
     mUnk_3F0            = 0;
     mUnk_3F4            = 0;
-    mUnk_400            = 0;
-    mUnk_404            = 0;
-    mUnk_408            = 0;
+    mSpRegenTime        = 0;
+    mHpRegenTime        = 0;
+    mRegenMoving        = 0;
     mShadowSize.x       = 0xD80;
     mShadowSize.z       = 0xB40;
     mUnk_45C            = 0;
     mScriptFile[0]      = '\0';
-    mUnk_304            = FX32_ONE;
+    mSpeed              = FX32_ONE;
     mUnk_300            = FX32_ONE;
     mEventMoveSpeedRate = FX32_ONE;
     mUnk_308            = FX32_ONE;
@@ -251,7 +251,7 @@ void cCharacter::vfunc_60(s32 motion) {
 
 void cCharacter::vfunc_64() {
     cVecFx32 &offset = mKnockback;
-    cVecFx32 &other  = mUnk_2F0;
+    cVecFx32 &other  = mMovement;
     switch (mUnk_3A4) {
         case 0:
             if (GetAppearance().mUnk_20 == 2) {
@@ -321,7 +321,7 @@ bool cCharacter::vfunc_78() {
     u8 motion = vfunc_6C();
     if (motion != 0xff) {
         func_0204be30(motion, FX32_ONE);
-        return mUnk_304 != 0;
+        return mSpeed != 0;
     }
     return false;
 }
@@ -920,7 +920,7 @@ bool cCharacter::Update(fx32 elapsed) {
             ClearFlag(0x80000);
         }
     }
-    mUnk_304 = speed;
+    mSpeed = speed;
     if (mUnk_450 > 0) {
         mUnk_450 -= elapsed;
     }

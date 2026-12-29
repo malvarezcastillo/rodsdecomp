@@ -1330,6 +1330,12 @@ src/Main/Character/cCharacter.cpp:
     .text       start:0x0204b7dc end:0x0204fd5c
     .data       start:0x020c27d4 end:0x020c2994
 
+src/Main/Character/cCharacterManager.cpp:
+    .text       start:0x0204fd5c end:0x02057294
+    .rodata     start:0x020b5fc8 end:0x020b6030
+    .data       start:0x020c29c0 end:0x020c2a0c
+    .bss        start:0x020ddb08 end:0x020ddb0c
+
 src/Main/Character/cPlayer.cpp:
     complete
     .text       start:0x02057294 end:0x02057448

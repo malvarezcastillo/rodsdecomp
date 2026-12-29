@@ -120,7 +120,9 @@ public:
     /* 1404 */ u8 mUnk_1404;
     /* 1405 */ u8 mUnk_1405[3];
     /* 1408 */ s32 mUnk_1408;
-    /* 140C */ u8 mUnk_140C[0xC];
+    /* 140C */ s32 mUnk_140C;
+    /* 1410 */ u8 mUnk_1410;
+    /* 1414 */ s32 mUnk_1414;
     /* 1418 */ cVecFx32 mUnk_1418;
     /* 1428 */ u8 mUnk_1428[0x10];
     /* 1438 */ s32 mUnk_1438;
@@ -169,6 +171,8 @@ public:
     void SetThreat(u8 slot, fx32 amount);
     s32 GetThreatTarget();
     void func_020ad184();
+    void func_020ad624();
+    void func_020ae15c(int state);
     void func_020ae228(u8 arg);
     void func_020aa87c(u8 arg);
     void func_020aaa00(cVecFx32 pos, s32 speed);

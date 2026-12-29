@@ -38,6 +38,8 @@ public:
     void SetSmithyMes();
     void OpenTacticsWindow(u8 id);
     void func_ov008_02155974();
+    void func_ov008_021559b8();
+    void func_ov008_02155ce0();
     void SetBranchSelect(s32 count);
     void Start2DEffect(u16 id);
     void Stop2DEffect();

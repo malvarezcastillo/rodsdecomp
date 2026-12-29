@@ -8,6 +8,17 @@ struct EquipmentSet;
 
 class cChrParam {
 public:
+    struct ConditionRates {
+        /* 00 */ CharacterStats::Values4 mPhysical;
+        /* 08 */ ElementRates mElement;
+        /* 1C */
+    };
+
+    struct ActionTiming {
+        /* 00 */ fx32 mBase[4];
+        /* 10 */ fx32 mAdjustment[7];
+        /* 2C */
+    };
     struct Job {
         /* 00 */ fx32 mHpPerLevel;
         /* 04 */ fx32 mHpGrowth;
@@ -39,7 +50,7 @@ public:
     /* 04C */ u16 mTrustThresholds[5];
     /* 056 */ u16 mUnk_56[5];
     /* 060 */ s16 mFameThresholds[17];
-    /* 082 */ s16 mUnk_82[42];
+    /* 082 */ ConditionRates mConditionRates[3];
     /* 0D8 */ u32 mHpDrainInterval;
     /* 0DC */ u32 mHpDrainPercent;
     /* 0E0 */ u32 mHpDrainLimit;
@@ -52,7 +63,7 @@ public:
     /* 0FC */ u32 mUnk_FC;
     /* 100 */ u32 mUnk_100;
     /* 104 */ u32 mUnk_104;
-    /* 108 */ u32 mUnk_108[11];
+    /* 108 */ ActionTiming mTiming;
     /* 134 */ s16 mJobLevelCaps[6];
     /* 140 */ s32 mUnk_140[21];
     /* 194 */ cBuffer mBuffer;

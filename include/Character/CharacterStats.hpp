@@ -3,11 +3,6 @@
 #include "Character/cCondition.hpp"
 #include "Character/cUnit.hpp"
 
-struct ElementRates {
-    /* 00 */ s16 mValues[10];
-    /* 14 */
-};
-
 class CharacterStats {
 public:
     struct Values4 {

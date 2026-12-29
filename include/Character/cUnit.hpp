@@ -65,6 +65,11 @@ struct StatModifiers {
     /* 24 */
 };
 
+struct ElementRates {
+    /* 00 */ s16 mValues[10];
+    /* 14 */
+};
+
 struct UnitSettings {
     enum Element {
         ELEMENT_NEUTRAL = 0,
@@ -75,7 +80,10 @@ struct UnitSettings {
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0C */ u16 mUnk_0C[4];
-    /* 14 */ u16 mUnk_14[10];
+    /* 14 */ union {
+        u16 mUnk_14[10];
+        ElementRates mElementRates;
+    };
     /* 28 */ u8 mUnk_28;
     /* 2A */ u16 mTrust;
     /* 2C */ u16 mUnk_2C;

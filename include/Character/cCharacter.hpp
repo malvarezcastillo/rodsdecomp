@@ -82,9 +82,9 @@ public:
     /* 1D4 */ cVecFx32 mUnk_1D4;
     /* 1E4 */ cModel mShadow;
     /* 2EC */ fx32 mGroundHeight;
-    /* 2F0 */ cVecFx32 mUnk_2F0;
+    /* 2F0 */ cVecFx32 mMovement;
     /* 300 */ fx32 mUnk_300;
-    /* 304 */ fx32 mUnk_304;
+    /* 304 */ fx32 mSpeed;
     /* 308 */ fx32 mUnk_308;
     /* 30C */ fx32 mEventMoveSpeedRate;
     /* 310 */ s32 mUnk_310;
@@ -119,16 +119,17 @@ public:
     /* 3F4 */ u8 mUnk_3F4;
     /* 3F8 */ fx32 mUnk_3F8;
     /* 3FC */ s32 mUnk_3FC;
-    /* 400 */ s32 mUnk_400;
-    /* 404 */ s32 mUnk_404;
-    /* 408 */ u8 mUnk_408;
+    /* 400 */ s32 mSpRegenTime;
+    /* 404 */ s32 mHpRegenTime;
+    /* 408 */ u8 mRegenMoving;
     /* 40C */ union {
         u32 mFlags;
         struct {
             u32 mHidden : 1;
             u32 mShadowHidden : 1;
             u32 mUnk_02 : 1;
-            u32 mUnk_03 : 2;
+            u32 mNoCharacterCollision : 1;
+            u32 mNoWallCollision : 1;
             u32 mUnk_05 : 1;
             u32 mUnk_06 : 1;
             u32 mUnk_07 : 1;
