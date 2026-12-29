@@ -19,7 +19,7 @@ The full build links every module and reproduces the ROM. Code that has not been
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
 - The GameSpy SDK, used for online play (`libs/gamespy`)
 - NitroDWC, Nintendo Wi-Fi Connection, except one file (`libs/NitroDWC`)
-- Most of the Metrowerks C library and C++ runtime (`libs/msl`)
+- The Metrowerks C library and C++ runtime (`libs/msl`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
 - Part of the game itself: memory, files, resources, fonts, sound, wireless play, scripts, items, skills, quests, the base classes of scenes and menus, and some overlays (`src`)

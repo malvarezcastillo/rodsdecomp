@@ -96,9 +96,9 @@ The reconstruction of NitroDWC has C source for `account` and most of `base`. Th
 | --- | --- |
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
-| NitroSDK | Built from source, except the BIOS calls (`syscall`). 911 of 913 functions identified. |
+| NitroSDK | Built from source, except the BIOS calls (`syscall`). 912 of 914 functions identified. |
 | NitroSystem | Built from source. 532 of 539 functions identified. |
-| Metrowerks C library and runtime | Built from source, except `__pformatter` in `printf.c`, and `UnwindStack` and `HandleUnexpected` in `exceptionhandler.cpp`, whose files are still linked from the original code. 173 of 175 functions identified. |
+| Metrowerks C library and runtime | Built from source. 174 of 176 functions identified. |
 | GameSpy SDK | Built from source, 619 functions. The version is from about August 2007. See below. |
 | NitroDWC, without GameSpy | 1,613 of 1,624 functions built from source: everything except `test.c` in `ac`, which is still linked from the original code. 379 functions identified. Most of the others only have address labels in other projects. |
 | NitroWiFi, including CPS and SSL | Built from source, 367 functions. |

@@ -46,9 +46,6 @@ public:
     /* 04 */ const AttackData *mData;
     /* 08 */ cVecFx32 mOrigin;
     /* 18 */ u16 mDirection;
-    /* 1A */ u8 mMirror : 1;
-    /* 1A */ u8 : 1;
-    /* 1A */ u8 mUnk_1A_2 : 1;
     /* 1A */ union {
         u8 mFlags;
         struct {
@@ -75,9 +72,6 @@ public:
     /* 68 */ fx32 mRadiusScale;
     /* 6C */ const AttackData *mUnk_6C;
     /* 70 */ const EffectParams *mUnk_70;
-    /* 74 ... */
-
-    bool IsActive();
     /* 74 */ cVecFx32 mScale;
     /* 84 */ cVecFx32 mUnk_84;
     /* 94 */
@@ -95,6 +89,7 @@ public:
     void GetHitPosition(cVecFx32 &out, u16 direction, const Cylinder &target);
     void SetRadiusScale(fx32 factor);
     bool Intersects(const Cylinder &target);
+    bool IsActive();
     void Hit(const VecFx32 &position, s32 type);
 };
 
@@ -108,7 +103,6 @@ public:
 
     AttackManager();
     static AttackManager *GetInstance();
-    cAttack *CreateAttack(const AttackData *data, const VecFx32 &position, u16 arg, bool flag, u8 arg5);
     u8 AllocateId();
     void ReleaseId(u8 id);
     cAttack *CreateAttack(const AttackData *data, const VecFx32 &position, u16 direction, bool mirror, s32 kind);
