@@ -67,10 +67,10 @@ inline void InitTextTiles(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrB
     }
 }
 
-inline void InitTextMap(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &text, cNtrPltRamBlk &palette, u8 layer) {
+inline void InitTextMap(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &text, cNtrPltRamBlk &palette, u8 layer, u32 rows = 24) {
     u16 *map = (u16 *) screen.GetAddress();
     u16 tile = text.GetTileOffset(layer) | (palette.mFirstPalette << 12);
-    for (u16 i = 0; i < 32 * 24; ++i) {
+    for (u16 i = 0; i < 32 * rows; ++i) {
         map[i] = i + tile;
     }
 }
@@ -84,6 +84,15 @@ inline void DrawMainAnimation(cG2DCellAnim &anim, s16 x, s16 y, const cNtrObjChr
     menu->GetMainOam()->DrawAnimation(&anim, x, y, tile, palette, priority);
 }
 
+inline void DrawMainCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, const cNtrObjChrVrmBlk &chars,
+                         const cNtrPltRamBlk &colors, int priority, u16 sequence, u16 frame) {
+    u16 tile;
+    u8 palette        = colors.mFirstPalette;
+    tile              = chars.mTileOffset;
+    MenuManager *menu = MenuManager::GetInstance();
+    menu->GetMainOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
+}
+
 inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, const cNtrObjChrVrmBlk &chars,
                         const cNtrPltRamBlk &colors, int priority, u16 sequence, u16 frame) {
     u16 tile;
@@ -92,3 +101,5 @@ inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16
     MenuManager *menu = MenuManager::GetInstance();
     menu->GetSubOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
 }
+
+u16 DrawTouchStroke(void *tiles, u16 tileOffset, s32 color, s32 size, u16 limit);

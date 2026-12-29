@@ -26,3 +26,18 @@ void InitTouch();
 void ResetTouch();
 bool UpdateTouch(MenuTouch *touch);
 bool GetTouch(MenuTouch *touch);
+
+struct MenuRect {
+    /* 00 */ u8 left;
+    /* 01 */ u8 top;
+    /* 02 */ u8 right;
+    /* 03 */ u8 bottom;
+    /* 04 */
+
+    bool Contains(const MenuTouch *touch) const {
+        if (touch->x >= left && touch->x <= right && touch->y >= top && touch->y <= bottom) {
+            return true;
+        }
+        return false;
+    }
+};

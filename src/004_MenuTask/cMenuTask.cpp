@@ -3,6 +3,7 @@
 #include "Effect/EffectManager.hpp"
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/Renderer.hpp"
+#include "Map/FieldController.hpp"
 #include "Menu/MenuManager.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "Network/Network.hpp"
@@ -16,8 +17,6 @@
 
 extern "C" {
 void func_02057e5c(s32 arg);
-void func_0207895c(void *object, s32 arg, MenuTouch *touch);
-extern void *data_020ddbbc;
 }
 
 class cMenuTask : public cBase3DScene {
@@ -185,7 +184,7 @@ void cMenuTask::Update() {
     MenuManager::GetInstance()->Update(FX32_ONE);
     MenuTouch touch;
     GetTouch(&touch);
-    func_0207895c(data_020ddbbc, 0, &touch);
+    data_020ddbbc->func_0207895c(0, &touch);
 }
 
 void cMenuTask::vfunc_18() {

@@ -34,6 +34,9 @@ struct GameData {
     /* 19FE */ u8 mUnk_19FE[6];
     /* 1A04 */ s8 mFloor;
     /* F3 */ u8 mUnk_F3[0x1911];
+    /* F3 */ u8 mUnk_F3[3];
+    /* F6 */ u8 mMemo[16][28][8];
+    /* EF6 */ u8 mUnk_EF6[0xB0E];
     /* 1A04 */ bool mUnk_1A04;
     /* 1A05 */ u8 mUnk_1A05[0x26B];
     /* 1C70 */ u8 mUnk_1C70;

@@ -3,3 +3,9 @@
     .ctor       start:0x02152654 end:0x02152654 kind:rodata align:4
     .data       start:0x02152660 end:0x021527e0 kind:data align:32
     .bss        start:0x021527e0 end:0x021527e0 kind:bss align:32
+
+src/049_MainMemo/cMainMemo.cpp:
+    complete
+    .text       start:0x021510c0 end:0x02152634
+    .rodata     start:0x02152634 end:0x02152654
+    .data       start:0x02152660 end:0x021527e0

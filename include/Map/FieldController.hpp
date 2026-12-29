@@ -1,0 +1,24 @@
+#pragma once
+
+#include "System/Touch.hpp"
+
+class FieldController {
+public:
+    /* 000 */ u8 mUnk_00[0xF7C];
+    /* F7C */ s32 mMode;
+    /* F80 */ s8 mCharacter;
+    /* F81 */ u8 mUnk_F81[0x37];
+    /* FB8 */
+
+    void func_0207895c(s32 arg, MenuTouch *touch);
+    void func_02079d5c();
+
+    void SetMode(s32 mode) {
+        if (mMode != mode) {
+            this->func_02079d5c();
+        }
+        mMode = mode;
+    }
+};
+
+extern FieldController *data_020ddbbc;
