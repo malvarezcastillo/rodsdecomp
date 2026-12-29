@@ -9,7 +9,7 @@ static cPartikun::ParticleManager *sManager;
 
 static inline int AngleIndex(fx32 angle) {
     u16 index = angle >> FX32_SHIFT;
- // Fake match: returning the u16 directly removes a second pair of narrowing shifts before the table lookup.
+    // Fake match: returning the u16 directly removes a second pair of narrowing shifts before the table lookup.
     return index & 0xffff;
 }
 
@@ -669,7 +669,8 @@ bool cPartikun::InitParticle(Particle *p, Emitter *emitter, const cPtkResource::
 }
 
 bool cPartikun::InitMotion(Particle *p, Emitter *emitter, const cPtkResource::Emitter *data) {
-    fx32 x, y, z;
+    int indexB;
+    fx32 x, y, z, angle;
     MtxFx43 rotation;
     switch (data->mShape) {
         case 0:
@@ -678,16 +679,17 @@ bool cPartikun::InitMotion(Particle *p, Emitter *emitter, const cPtkResource::Em
             z = 0;
             break;
         case 1: {
-            fx32 angle = Random(0, 0x10000000);
-            x          = data->mRadius.x;
-            z          = data->mRadius.z;
+            angle = Random(0, 0x10000000);
+            x     = data->mRadius.x;
+            z     = data->mRadius.z;
             if (data->mFlags & 8) {
                 x = Random(FX32_CONST(0.1), x);
                 z = Random(FX32_CONST(0.1), z);
             }
-            x = FX_MulInline(FX_CosIdx(AngleIndex(angle)), x);
-            y = 0;
-            z = FX_MulInline(FX_SinIdx(AngleIndex(angle)), z);
+            int index = AngleIndex(angle);
+            x         = FX_MulInline(FX_CosIdx(index), x);
+            y         = 0;
+            z         = FX_MulInline(FX_SinIdx(index), z);
             break;
         }
         case 2:
@@ -697,13 +699,15 @@ bool cPartikun::InitMotion(Particle *p, Emitter *emitter, const cPtkResource::Em
             break;
         case 3:
         case 4: {
-            int a     = AngleIndex(Random(0, 0x10000000));
+            angle     = Random(0, 0x10000000);
+            int a     = AngleIndex(angle);
             fx32 sinA = FX_SinIdx(a);
             fx32 cosA = FX_CosIdx(a);
-            int b     = AngleIndex(Random(0, 0x10000000));
-            x         = FX_MulInline(FX_MulInline(sinA, FX_SinIdx(b)), data->mRadius.x);
+            angle     = Random(0, 0x10000000);
+            indexB    = AngleIndex(angle);
+            x         = FX_MulInline(FX_MulInline(sinA, FX_SinIdx(indexB)), data->mRadius.x);
             y         = FX_MulInline(cosA, data->mRadius.y);
-            z         = FX_MulInline(FX_MulInline(sinA, FX_CosIdx(b)), data->mRadius.z);
+            z         = FX_MulInline(FX_MulInline(sinA, FX_CosIdx(indexB)), data->mRadius.z);
             if (data->mFlags & 8) {
                 fx32 scale = Random(0, FX32_ONE);
                 x          = FX_MulInline(x, scale);

@@ -1352,6 +1352,7 @@ src/Main/Effect/cPtkResource.cpp:
     .data       start:0x020c2b1c end:0x020c2c78
 
 src/Main/Effect/cPartikun.cpp:
+    complete
     .text       start:0x02057ca0 end:0x0205a2ac
     .rodata     start:0x020b707c end:0x020b7088
     .data       start:0x020c2c78 end:0x020c2cf0

@@ -5830,7 +5830,7 @@ sTextures157 kind:data(any) addr:0x020b6bb0 local
 sTextures219 kind:data(any) addr:0x020b6bd8 local
 sTextures158 kind:data(any) addr:0x020b6c08 local
 sPtkTextures kind:data(any) addr:0x020b6c3c local
-@12797 kind:data(any) addr:0x020b707c local
+@12798 kind:data(any) addr:0x020b707c local
 sResourceIndices kind:data(any) addr:0x020b7088 local
 sModel23 kind:data(any) addr:0x020b74c8 local
 sModel62 kind:data(any) addr:0x020b74c9 local
