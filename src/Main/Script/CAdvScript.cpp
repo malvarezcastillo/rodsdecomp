@@ -964,7 +964,7 @@ int Lua_MultiStart(lua_State *state) {
             game->mFloor  = 0;
             game->mUnk_14 = 2;
             game->CopyPartyIds();
-            u8 slot = game->mUnk_19FD;
+            u8 slot = game->mSaveSlot;
             // The game pairs scalar new here with array delete on both exit paths.
             SaveData *buffer = new(0, NULL, 0) SaveData;
             memset(buffer, 0, sizeof(SaveData));

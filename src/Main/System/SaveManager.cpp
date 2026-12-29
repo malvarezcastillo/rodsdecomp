@@ -526,9 +526,9 @@ void SaveManager::Start(s32 request) {
         return;
     }
     if (request == 2) {
-        data_020ddb30->mUnk_19FD = 0;
+        data_020ddb30->mSaveSlot = 0;
     } else if (request == 4) {
-        data_020ddb30->mUnk_19FD = 1;
+        data_020ddb30->mSaveSlot = 1;
     }
     const Request *entry = &mRequests[request];
     mOperation           = entry->mOperation;

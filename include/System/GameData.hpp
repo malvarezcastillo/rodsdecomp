@@ -4,6 +4,7 @@
 #include "Graphics/CellFileCache.hpp"
 #include "Graphics/cVecFx32.hpp"
 #include "types.h"
+#include <base/dwc_account.h>
 #include <string.h>
 
 class CFlag;
@@ -41,8 +42,12 @@ struct GameData {
     /* 1688 */ s32 mUnk_1688;
     /* 168C */ u8 mUnk_168C[0x28];
     /* 16B4 */ char mLoginName[32];
-    /* 16D4 */ u8 mUnk_16D4[0x329];
-    /* 19FD */ u8 mUnk_19FD;
+    /* 16D4 */ DWCUserData mWifiUser;
+    /* 1714 */ bool mWifiSavePending;
+    /* 1718 */ DWCFriendData mFriends[20];
+    /* 1808 */ char mFriendNames[20][25];
+    /* 19FC */ u8 mFriendCount;
+    /* 19FD */ s8 mSaveSlot;
     /* 19FE */ u8 mUnk_19FE[2];
     /* 1A00 */ SaveData *mSaveData;
     /* 1A04 */ s8 mFloor;
@@ -111,6 +116,11 @@ struct GameData {
     void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
     void func_02074c2c(u8 value);
+    DWCUserData *GetWifiUser();
+    void SetWifiSavePending(bool pending);
+    bool IsWifiSavePending();
+    void CompactFriends();
+    DWCFriendData *GetFriends();
     void ClearFriend(int index);
     u8 func_02074c38();
     u8 GetShopGoodwill(s8 town);
