@@ -91,6 +91,21 @@ public:
     void LoadPalette(cNtrPltRamBlk *block, const char *path);
     void DrawText();
     void DrawButtons();
+    void DrawPanel(s16 offset) {
+        u8 palette        = mObjPalette.mFirstPalette;
+        u16 tile          = mObjChars.mTileOffset;
+        MenuManager *menu = MenuManager::GetInstance();
+        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 152 + offset, 40, tile, palette, 3, mPanelSequence, 0);
+    }
+
+    void DrawPanelButton(u8 index, s16 offset, s16 top, MenuButtonSequence sequence) {
+        s32 y = MenuManager::GetInstance()->GetButtonState(index);
+        u16 tile;
+        u8 palette = mObjPalette.mFirstPalette;
+        tile       = mObjChars.mTileOffset;
+        MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, top + (s16) y, tile, palette,
+                                                           2, sequence, 0);
+    }
     void DrawNotices(u8 page);
     void UpdateLevelEffect(u8 slot);
     void ClearText();
@@ -106,7 +121,7 @@ public:
     bool IsRemote() {
         bool remote = false;
         if (mMultiplayer) {
-            if (MenuManager::GetInstance()->GetCharacterSlot() != this->GetLocalId()) {
+            if (MenuManager::GetInstance()->GetCharacterSlot() != Multiplayer::GetLocalPlayerId()) {
                 remote = true;
             }
         }
@@ -122,14 +137,6 @@ public:
             }
         }
         return multi;
-    }
-
-    s32 GetLocalId() {
-        s32 local = 0;
-        if (Multiplayer::GetInstance()) {
-            local = Multiplayer::GetInstance()->GetLocalId();
-        }
-        return local;
     }
 
     s16 GetPanelOffset() {
@@ -285,7 +292,7 @@ void cMainMenu::vfunc_08() {
         MenuManager::GetInstance()->SetCharacterSlot(0);
     }
     if (this->IsMultiplayer()) {
-        s32 id = this->GetLocalId();
+        s32 id = Multiplayer::GetLocalPlayerId();
         MenuManager::GetInstance()->SetCharacterSlot(id);
     }
     for (s32 i = 0; i < 3; ++i) {
@@ -406,7 +413,7 @@ s32 cMainMenu::vfunc_2C(fx32 step) {
             mMotion.Update(FX32_ONE);
             if (!mSlidingIn && mMotion.mSlots[1].type == 1) {
                 if (menu->GetMainPage() == 0) {
-                    if (menu->GetCharacterSlot() != this->GetLocalId()) {
+                    if (menu->GetCharacterSlot() != Multiplayer::GetLocalPlayerId()) {
                         menu->SetMainPage(1);
                     }
                 }
@@ -579,48 +586,21 @@ void cMainMenu::DrawText() {
 void cMainMenu::DrawButtons() {
     s16 offset   = this->GetPanelOffset();
     s32 priority = 3;
+    MenuButtonSequence sequence;
     switch (MenuManager::GetInstance()->GetMainPage()) {
         case 0: {
-            {
-                u8 palette        = mObjPalette.mFirstPalette;
-                u16 tile          = mObjChars.mTileOffset;
-                MenuManager *menu = MenuManager::GetInstance();
-                menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 152 + offset, 40, tile, palette, 3, mPanelSequence, 0);
-            }
+            this->DrawPanel(offset);
             priority = 2;
-            {
-                MenuButtonSequence sequence = GetButtonSequence(0, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                s32 y                       = MenuManager::GetInstance()->GetButtonState(0);
-                u8 palette                  = mObjPalette.mFirstPalette;
-                u16 tile                    = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 60 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
-            }
-            {
-                MenuButtonSequence sequence = GetButtonSequence(1, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                s32 y                       = MenuManager::GetInstance()->GetButtonState(1);
-                u8 palette                  = mObjPalette.mFirstPalette;
-                u16 tile                    = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
-            }
-            {
-                MenuButtonSequence sequence = GetButtonSequence(2, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                s32 y                       = MenuManager::GetInstance()->GetButtonState(2);
-                u8 palette                  = mObjPalette.mFirstPalette;
-                u16 tile                    = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 124 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
-            }
+            sequence = GetButtonSequence(0, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(0, offset, 60, sequence);
+            sequence = GetButtonSequence(1, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(1, offset, 92, sequence);
+            sequence = GetButtonSequence(2, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(2, offset, 124, sequence);
             break;
         }
         case 1: {
-            {
-                u8 palette        = mObjPalette.mFirstPalette;
-                u16 tile          = mObjChars.mTileOffset;
-                MenuManager *menu = MenuManager::GetInstance();
-                menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 152 + offset, 40, tile, palette, 3, mPanelSequence, 0);
-            }
+            this->DrawPanel(offset);
             priority    = 2;
             bool remote = this->IsRemote();
             {
@@ -671,21 +651,10 @@ void cMainMenu::DrawButtons() {
             break;
         }
         case 2: {
-            {
-                u8 palette        = mObjPalette.mFirstPalette;
-                u16 tile          = mObjChars.mTileOffset;
-                MenuManager *menu = MenuManager::GetInstance();
-                menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 152 + offset, 40, tile, palette, 3, mPanelSequence, 0);
-            }
+            this->DrawPanel(offset);
             priority = 2;
-            {
-                MenuButtonSequence sequence = GetButtonSequence(6, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                s32 y                       = MenuManager::GetInstance()->GetButtonState(6);
-                u8 palette                  = mObjPalette.mFirstPalette;
-                u16 tile                    = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 60 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
-            }
+            sequence = GetButtonSequence(6, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(6, offset, 60, sequence);
             {
                 u8 sequence;
                 s16 y;
@@ -701,32 +670,15 @@ void cMainMenu::DrawButtons() {
                 MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 92 + (s16) y, tile,
                                                                    palette, 2, sequence, 0);
             }
-            {
-                MenuButtonSequence sequence = GetButtonSequence(8, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                s32 y                       = MenuManager::GetInstance()->GetButtonState(8);
-                u8 palette                  = mObjPalette.mFirstPalette;
-                u16 tile                    = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 124 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
-            }
+            sequence = GetButtonSequence(8, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(8, offset, 124, sequence);
             break;
         }
         case 3: {
-            {
-                u8 palette        = mObjPalette.mFirstPalette;
-                u16 tile          = mObjChars.mTileOffset;
-                MenuManager *menu = MenuManager::GetInstance();
-                menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 152 + offset, 40, tile, palette, 3, mPanelSequence, 0);
-            }
+            this->DrawPanel(offset);
             priority = 2;
-            {
-                MenuButtonSequence sequence = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
-                s32 y                       = MenuManager::GetInstance()->GetButtonState(9);
-                u8 palette                  = mObjPalette.mFirstPalette;
-                u16 tile                    = mObjChars.mTileOffset;
-                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 160 + offset, 60 + (s16) y, tile,
-                                                                   palette, 2, sequence, 0);
-            }
+            sequence = GetButtonSequence(9, MAIN_MENU_BUTTON, MAIN_MENU_BUTTON_DOWN);
+            this->DrawPanelButton(9, offset, 60, sequence);
             {
                 u8 sequence;
                 s16 y;
@@ -768,7 +720,7 @@ void cMainMenu::DrawNotices(u8 page) {
     s16 offset = this->GetPanelOffset();
     switch (page) {
         case 0: {
-            s32 local             = this->GetLocalId();
+            s32 local             = Multiplayer::GetLocalPlayerId();
             cCharacter *character = data_020ddb08->GetCharacter(local);
             if (character->mStats.mBaseLevelsGained) {
                 u8 palette = mObjPalette.mFirstPalette;
@@ -777,7 +729,7 @@ void cMainMenu::DrawNotices(u8 page) {
                 MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 240 + offset, y, tile, palette, 1, 9,
                                                                    0);
             }
-            if (character->mId == this->GetLocalId() && character->mStats.mJobLevelsGained) {
+            if (character->mId == Multiplayer::GetLocalPlayerId() && character->mStats.mJobLevelsGained) {
                 u8 palette = mObjPalette.mFirstPalette;
                 u16 tile   = mObjChars.mTileOffset;
                 s32 y      = MenuManager::GetInstance()->GetButtonState(1) ? 101 : 100;
@@ -793,7 +745,8 @@ void cMainMenu::DrawNotices(u8 page) {
                 if (remote) {
                     y = 0;
                 } else {
-                    y = MenuManager::GetInstance()->GetButtonState(3);
+                    MenuManager *menu = MenuManager::GetInstance();
+                    y                 = menu->GetButtonState(3);
                 }
                 DrawMainCell(&mCells, &mAnimations, 240 + offset, 68 + y, mObjChars, mObjPalette, 1, 9, 0);
             }
@@ -828,7 +781,7 @@ void cMainMenu::UpdateLevelEffect(u8 slot) {
     if (!character) {
         return;
     }
-    if (slot != this->GetLocalId()) {
+    if (slot != Multiplayer::GetLocalPlayerId()) {
         static_cast<cCell3DCharacter *>(data_020ddb08->GetCharacter(slot + 29))->func_0204fab8();
         return;
     }
@@ -954,7 +907,7 @@ u8 cMainMenu::vfunc_5C(MenuTouch *touch, u8 result) {
     }
     for (s32 i = 0; i < 4; ++i) {
         if (i == 0) {
-            if (MenuManager::GetInstance()->GetCharacterSlot() != this->GetLocalId()) {
+            if (MenuManager::GetInstance()->GetCharacterSlot() != Multiplayer::GetLocalPlayerId()) {
                 continue;
             }
         }
@@ -1003,7 +956,7 @@ u8 cMainMenu::vfunc_5C(MenuTouch *touch, u8 result) {
             }
             if ((touch->flags & 4) && MenuManager::GetInstance()->mPressedButton == i + 12) {
                 if (data_020ddb08->GetCharacter(i)) {
-                    if (this->IsMultiplayer() && i != this->GetLocalId()) {
+                    if (this->IsMultiplayer() && i != Multiplayer::GetLocalPlayerId()) {
                         data_020ddbd8->PlaySound(2);
                     } else {
                         this->SelectCharacter(i);
@@ -1304,7 +1257,7 @@ void cMainMenu::SlidePanel(bool out) {
 
 void cMainMenu::UpdatePanel() {
     bool self = true;
-    if (MenuManager::GetInstance()->GetCharacterSlot() != this->GetLocalId()) {
+    if (MenuManager::GetInstance()->GetCharacterSlot() != Multiplayer::GetLocalPlayerId()) {
         self = false;
     }
     switch (MenuManager::GetInstance()->GetMainPage()) {
