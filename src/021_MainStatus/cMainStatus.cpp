@@ -332,9 +332,7 @@ s32 cMainStatus::vfunc_2C(fx32 step) {
                 mMinus.Tick(FX32_ONE);
             }
             mIcon.Tick(FX32_ONE);
-        // Fake match: the original reads the timer again in TickMessage.
-            const volatile s32 &timer = menu->mUnk_EAC;
-            if (timer > 0) {
+            if (menu->HasMessage()) {
                 if (menu->TickMessage()) {
                     menu->mUnk_EB0 = 0;
                     if (data_020ddb30->mMode != 2) {

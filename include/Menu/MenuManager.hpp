@@ -250,6 +250,9 @@ public:
     bool IsButtonReady(u8 index) const {
         return mButtons[index].mTarget == mButtons[index].mOffset;
     }
+    bool HasMessage() const {
+        return mUnk_EAC > 0;
+    }
     bool TickMessage() {
         if (mUnk_EAC > 0) {
             --mUnk_EAC;
