@@ -1145,6 +1145,12 @@ libs/dlmalloc/src/malloc.c:
     .text       start:0x020814d4 end:0x02084480
     .bss        start:0x0214b284 end:0x0214b468
 
+src/Main/Skill/cSkillDatabase.cpp:
+    complete
+    .text       start:0x020915d0 end:0x0209194c
+    .data       start:0x020c8c54 end:0x020c8d70
+    .bss        start:0x0214b538 end:0x0214b53c
+
 src/Main/System/cOverlayManager.cpp:
     complete
     .text       start:0x020a2b80 end:0x020a2cd4
