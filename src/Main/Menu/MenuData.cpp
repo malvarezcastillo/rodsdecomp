@@ -229,11 +229,10 @@ void MenuManager::ApplyStats() {
     data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot())->mStats.SetBase(&mStats);
 }
 
-// Not matching yet: for the last copies, the original keeps the offsets 0x1e and 0x20 in registers, the compiler 0x1c and
-// 0x1e.
 void MenuManager::RecalculateStats(bool useParty) {
     StatModifiers bonuses, rates;
     cCharacter *character = data_020ddb08->GetCharacter(GetInstance()->GetCharacterSlot());
+    CharacterStats &stats = character->mStats;
     u8 slot               = character->GetId();
     cChrParam *params     = cChrParam::GetInstance();
     params->func_0205cdb8(&bonuses, slot, NULL, useParty, false, true);
@@ -244,9 +243,9 @@ void MenuManager::RecalculateStats(bool useParty) {
     slot         = character->GetId();
     params       = cChrParam::GetInstance();
     params->func_0205cbd4(&mStats, &bonuses, &rates, slot, special, 0);
-    character->mStats.SetBase(&mStats);
-    character->mStats.SetBonuses(&bonuses);
-    character->mStats.SetRates(&rates);
+    stats.SetBase(&mStats);
+    stats.SetBonuses(&bonuses);
+    stats.SetRates(&rates);
     this->mBonuses = bonuses;
     this->mRates   = rates;
 }
@@ -460,7 +459,7 @@ void MenuManager::CalculateSavedStats(const SaveData *save, UnitStats *stats, St
 }
 
 // Not matching yet: after GetEquippedRefine, the original stores the result before it loads the next item type, the
-// compiler after.
+// compiler after. It matches when Inventory::GetEquippedRefine returns u8 and `refine` is u8.
 void MenuManager::AddSavedEquipmentBonuses(const SaveData *save, StatModifiers *modifiers) {
     Refinements refineBonus = sRefinements;
     const cUnit *unit       = (const cUnit *) save->mUnits[0];
