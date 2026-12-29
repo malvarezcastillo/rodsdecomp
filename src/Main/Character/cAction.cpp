@@ -27,10 +27,6 @@
 
 #pragma thumb on
 
-const s32 cAction::kFollowTurn  = 0x2000;
-const fx32 cAction::kFollowStop = 0x300;
-const fx32 cAction::kWallMargin = 128;
-
 static u16 SnapActionDirection(s32 angle) {
     // The upper and lower bounds of the north sector are both tested in the original.
     if (angle > 0xf000 && angle <= 0x1000) {
@@ -292,6 +288,8 @@ void cAction::vfunc_8C(fx32 elapsed) {
 }
 
 bool cAction::UpdateFollowing(fx32 &elapsed) {
+    const s32 kFollowTurn  = 0x2000;
+    const fx32 kFollowStop = 0x300;
     this->ClearFlag(0x800);
     bool stopped       = false;
     cCharacter *leader = data_020ddb08->GetCharacter(0);
@@ -579,8 +577,6 @@ static inline void AttackMotion(cAction *unit, s32 fallback) {
     }
 }
 
-// Not matching yet: the original reads the two tables of rates through the address of data_020badb0, which is 12 bytes in
-// front of them. The compiler uses the address of the first table.
 void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
     switch (action) {
         case 8:
@@ -719,16 +715,22 @@ static inline void OpenGimmick(cCharacter *target) {
 }
 
 static inline void AdvanceGimmick(cCharacter *target, u32 step) {
-    data_020ddb30->mGimmickData[1] = step;
-    OpenGimmick(target);
-    data_020ddbd8->PlaySound(57);
-    if (data_020ddb30->mGimmickData[0] == step) {
-        data_020ddb30->mFlags->Set(97);
-        GetFieldMap()->ShowMessage(22, NULL, 0);
+    // The first comparison is redundant but the original has it.
+    if (GetGameData()->mGimmickData[1] >= step - 1 && GetGameData()->mGimmickData[1] == step - 1) {
+        data_020ddb30->mGimmickData[1] = step;
+        OpenGimmick(target);
+        data_020ddbd8->PlaySound(57);
+        if (data_020ddb30->mGimmickData[0] == step) {
+            data_020ddb30->mFlags->Set(97);
+            GetFieldMap()->ShowMessage(22, NULL, 0);
+        }
     }
 }
 
-// Not matching yet: the loads of the item type and of the dungeon room are in another order, and some stack slots differ.
+static inline const char *GetItemName(ItemType type, s32 id) {
+    return cItemDatabase::GetInstance()->GetItem(type, id)->GetName();
+}
+
 bool cAction::vfunc_EC(fx32 &elapsed) {
     if (this->IsDead() == true) {
         return true;
@@ -880,10 +882,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         if (target && target->IsDead() == false && !CAdvManager::GetInstance()->mScript->IsRunning()) {
                             Interaction *interaction = &target->mInteraction;
                             if (interaction->mTag == 0xfcfc00) {
-                                ItemType type           = (ItemType) interaction->mType;
-                                s32 index               = interaction->mItemId;
-                                cItemDatabase *database = cItemDatabase::GetInstance();
-                                const char *name        = database->GetItem(type, index)->GetName();
+                                const char *name = GetItemName((ItemType) interaction->mType, interaction->mItemId);
                                 if (Inventory::GetInstance()->AddItem((ItemType) interaction->mType, interaction->mItemId,
                                                                       interaction->mCount, true, 1)) {
                                     GetFieldMap()->ShowMessage(2, name, 0);
@@ -898,14 +897,14 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                             } else if (interaction->mTag == 0xfdfd00) {
                                 switch (target->mInteraction.mType) {
                                     case 0:
-                                        if (!data_020ddb30->mFlags->Test(mId + 97)) {
+                                        if (!GetGameData()->mFlags->Test(mId + 97)) {
                                             s32 count = 0, total = 0;
-                                            data_020ddb30->mFlags->Set(mId + 97);
+                                            GetGameData()->mFlags->Set(mId + 97);
                                             for (s32 i = 0; i < 3; i++) {
-                                                if (data_020ddb30->mFlags->Test(i + 97)) {
+                                                if (GetGameData()->mFlags->Test(i + 97)) {
                                                     count++;
                                                 }
-                                                if (data_020ddb30->mPartyIds[(u8) i] != -1) {
+                                                if (GetGameData()->mPartyIds[(u8) i] != -1) {
                                                     total++;
                                                 }
                                             }
@@ -918,38 +917,33 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                                         break;
                                     case 1: {
                                         s32 count = 0;
-                                        if (!data_020ddb30->IsGimmickCleared()) {
-                                            for (s32 i = 0; i < data_020ddb30->mGimmickData[0]; i++) {
-                                                if (data_020ddb30->mGimmickData[i + 1] == data_020ddb30->mDungeonNo &&
-                                                    !data_020ddb30->mFlags->Test(i + 97)) {
-                                                    data_020ddb30->mFlags->Set(i + 97);
+                                        if (!GetGameData()->IsGimmickCleared()) {
+                                            for (s32 i = 0; i < GetGameData()->mGimmickData[0]; i++) {
+                                                if (GetGameData()->mGimmickData[i + 1] == GetGameData()->mDungeonNo &&
+                                                    !GetGameData()->mFlags->Test(i + 97)) {
+                                                    GetGameData()->mFlags->Set(i + 97);
                                                     OpenGimmick(target);
                                                     data_020ddbd8->PlaySound(57);
                                                 }
-                                                if (data_020ddb30->mFlags->Test(i + 97)) {
+                                                if (GetGameData()->mFlags->Test(i + 97)) {
                                                     count++;
                                                 }
                                             }
-                                            if (count == data_020ddb30->mGimmickData[0] && data_020ddb30->IsGimmickCleared()) {
+                                            if (count == GetGameData()->GetGimmickData()[0] &&
+                                                GetGameData()->IsGimmickCleared()) {
                                                 GetFieldMap()->ShowMessage(22, NULL, 0);
                                             }
                                         }
                                         break;
                                     }
                                     case 2:
-                                        if (data_020ddb30->mGimmickData[1] == 0) {
-                                            AdvanceGimmick(target, 1);
-                                        }
+                                        AdvanceGimmick(target, 1);
                                         break;
                                     case 3:
-                                        if (data_020ddb30->mGimmickData[1] == 1) {
-                                            AdvanceGimmick(target, 2);
-                                        }
+                                        AdvanceGimmick(target, 2);
                                         break;
                                     case 4:
-                                        if (data_020ddb30->mGimmickData[1] == 2) {
-                                            AdvanceGimmick(target, 3);
-                                        }
+                                        AdvanceGimmick(target, 3);
                                         break;
                                 }
                             } else if (data_020ddb30->mMode != 6 && target->mScriptFile[0]) {
@@ -1136,9 +1130,10 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                 } else {
                     goal = mDestination;
                 }
-                s32 angle     = FX_Atan2Idx(goal.x - pos.x, goal.z - pos.z);
-                cApfBin *map  = &cMap::GetInstance()->mApf;
-                fx32 distance = -(this->GetSize()->mRadius + kWallMargin);
+                s32 angle = FX_Atan2Idx(goal.x - pos.x, goal.z - pos.z);
+                fx32 distance;
+                cApfBin *map = &cMap::GetInstance()->mApf;
+                distance     = -(this->GetSize()->mRadius + 128);
                 cApfBin::WallHit hit;
                 VecFx32 dir = {};
                 dir.x       = FX_SinIdx(angle);
@@ -2706,12 +2701,13 @@ void cAction::StopMoving() {
 }
 
 bool cAction::AvoidWall(const VecFx32 &goal) {
-    mUnk_13BC        = 0;
-    u16 angle        = this->GetTargetDirection();
-    u16 normal       = angle;
-    const Size *size = this->GetSize();
-    fx32 radius      = size->mRadius;
-    fx32 distance    = mTargetDistance;
+    const fx32 kWallMargin = 128;
+    mUnk_13BC              = 0;
+    u16 angle              = this->GetTargetDirection();
+    u16 normal             = angle;
+    const Size *size       = this->GetSize();
+    fx32 radius            = size->mRadius;
+    fx32 distance          = mTargetDistance;
     distance += radius;
     fx32 height;
     if (mFollowTarget == 1) {

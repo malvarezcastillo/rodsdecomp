@@ -221,6 +221,9 @@ struct GameData {
     void SetEnemy(s32 area, s32 index, s16 enemy) {
         mEnemies[area][index] = enemy;
     }
+    const u32 *GetGimmickData() {
+        return mGimmickData;
+    }
     u32 GetGimmickData(s32 index) const {
         return mGimmickData[index];
     }

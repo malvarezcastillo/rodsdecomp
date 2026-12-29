@@ -68,9 +68,6 @@ public:
 
 class cAction : public cCell3DCharacter {
 public:
-    static const s32 kFollowTurn;
-    static const fx32 kFollowStop;
-    static const fx32 kWallMargin;
     struct PartState {
         /* 00 */ s32 mState;
         /* 04 */ u8 mStep;
