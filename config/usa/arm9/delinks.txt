@@ -1572,6 +1572,16 @@ src/Main/Skill/cSkillInfo.cpp:
 src/Main/Network/LocalWirelessState.cpp:
     .text       start:0x020a3f3c end:0x020a4e08
 
+src/Main/Network/WifiConnection.cpp:
+    complete
+    .text       start:0x020a4e08 end:0x020a5e9c
+    .data       start:0x020c9328 end:0x020c972c
+    .bss        start:0x0214bb78 end:0x0214bb80
+
+src/Main/Network/WifiState.cpp:
+    complete
+    .text       start:0x020a5e9c end:0x020a66e4
+
 src/Main/Graphics/cCellPack.cpp:
     complete
     .text       start:0x020a66e4 end:0x020a6858

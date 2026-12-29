@@ -908,7 +908,7 @@ string_put_char kind:function(arm,size=0x30) addr:0x0201b828 local
 string_fill_char kind:function(arm,size=0x54) addr:0x0201b858 local
 string_put_string kind:function(arm,size=0x58) addr:0x0201b8ac local
 STD_TVSNPrintf kind:function(arm,size=0x87c) addr:0x0201b904
-func_0201c180 kind:function(arm,size=0x238) addr:0x0201c180
+STD_ConvertStringSjisToUnicode kind:function(arm,size=0x238) addr:0x0201c180
 abort kind:function(arm,size=0x24) addr:0x0201c3b8
 exit kind:function(arm,size=0x4c) addr:0x0201c3dc
 __exit kind:function(arm,size=0x128) addr:0x0201c428
@@ -3387,7 +3387,7 @@ func_02074dd0 kind:function(thumb,size=0xc) addr:0x02074dd0
 func_02074ddc kind:function(thumb,size=0xc) addr:0x02074ddc
 func_02074de8 kind:function(thumb,size=0xc) addr:0x02074de8
 func_02074df4 kind:function(thumb,size=0x334) addr:0x02074df4
-func_02075128 kind:function(thumb,size=0x40) addr:0x02075128
+_ZN8GameData11ClearFriendEi kind:function(thumb,size=0x40) addr:0x02075128
 func_02075168 kind:function(thumb,size=0xc4) addr:0x02075168
 func_0207522c kind:function(thumb,size=0x88) addr:0x0207522c
 func_020752b4 kind:function(thumb,size=0x1c) addr:0x020752b4
@@ -4991,63 +4991,63 @@ _ZN14WifiConnectionD1Ev kind:function(arm,size=0x4) addr:0x020a4eec
 _ZN14WifiConnection11SetInstanceEPS_ kind:function(arm,size=0x10) addr:0x020a4ef0
 _ZN14WifiConnection13ClearInstanceEv kind:function(arm,size=0x14) addr:0x020a4f00
 _ZN14WifiConnection11GetInstanceEv kind:function(arm,size=0x10) addr:0x020a4f14
-func_020a4f24 kind:function(arm,size=0x1c) addr:0x020a4f24
-func_020a4f40 kind:function(arm,size=0x8) addr:0x020a4f40
-func_020a4f48 kind:function(arm,size=0x14) addr:0x020a4f48
-func_020a4f5c kind:function(arm,size=0x8) addr:0x020a4f5c
-func_020a4f64 kind:function(arm,size=0x8) addr:0x020a4f64
-func_020a4f6c kind:function(arm,size=0x8) addr:0x020a4f6c
-func_020a4f74 kind:function(arm,size=0x8) addr:0x020a4f74
-func_020a4f7c kind:function(arm,size=0xc) addr:0x020a4f7c
-func_020a4f88 kind:function(arm,size=0x130) addr:0x020a4f88
-func_020a50b8 kind:function(arm,size=0x8) addr:0x020a50b8
-func_020a50c0 kind:function(arm,size=0x8) addr:0x020a50c0
-func_020a50c8 kind:function(arm,size=0x8) addr:0x020a50c8
-func_020a50d0 kind:function(arm,size=0x8) addr:0x020a50d0
-func_020a50d8 kind:function(arm,size=0x8) addr:0x020a50d8
-func_020a50e0 kind:function(arm,size=0x58) addr:0x020a50e0
-func_020a5138 kind:function(arm,size=0x20) addr:0x020a5138
-func_020a5158 kind:function(arm,size=0x8c) addr:0x020a5158
-func_020a51e4 kind:function(arm,size=0x5c) addr:0x020a51e4
-func_020a5240 kind:function(arm,size=0x94) addr:0x020a5240
-func_020a52d4 kind:function(arm,size=0x174) addr:0x020a52d4
-func_020a5448 kind:function(arm,size=0xc) addr:0x020a5448
-func_020a5454 kind:function(arm,size=0x68) addr:0x020a5454
-func_020a54bc kind:function(arm,size=0xc) addr:0x020a54bc
-func_020a54c8 kind:function(arm,size=0x80) addr:0x020a54c8
-func_020a5548 kind:function(arm,size=0x8c) addr:0x020a5548
-func_020a55d4 kind:function(arm,size=0xc) addr:0x020a55d4
-func_020a55e0 kind:function(arm,size=0xb4) addr:0x020a55e0
-func_020a5694 kind:function(arm,size=0xc) addr:0x020a5694
-func_020a56a0 kind:function(arm,size=0x80) addr:0x020a56a0
-func_020a5720 kind:function(arm,size=0xb4) addr:0x020a5720
-func_020a57d4 kind:function(arm,size=0x1c) addr:0x020a57d4
-func_020a57f0 kind:function(arm,size=0x1c) addr:0x020a57f0
-func_020a580c kind:function(arm,size=0xa0) addr:0x020a580c
-func_020a58ac kind:function(arm,size=0xd4) addr:0x020a58ac
-func_020a5980 kind:function(arm,size=0x48) addr:0x020a5980
-func_020a59c8 kind:function(arm,size=0x18) addr:0x020a59c8
-func_020a59e0 kind:function(arm,size=0x18) addr:0x020a59e0
-func_020a59f8 kind:function(arm,size=0x2c) addr:0x020a59f8
-func_020a5a24 kind:function(arm,size=0x34) addr:0x020a5a24
-func_020a5a58 kind:function(arm,size=0x68) addr:0x020a5a58
-func_020a5ac0 kind:function(arm,size=0x18) addr:0x020a5ac0
-func_020a5ad8 kind:function(arm,size=0x60) addr:0x020a5ad8
-func_020a5b38 kind:function(arm,size=0x18) addr:0x020a5b38
-func_020a5b50 kind:function(arm,size=0x48) addr:0x020a5b50
-func_020a5b98 kind:function(arm,size=0x144) addr:0x020a5b98
-func_020a5cdc kind:function(arm,size=0x1c) addr:0x020a5cdc
-func_020a5cf8 kind:function(arm,size=0x18) addr:0x020a5cf8
-func_020a5d10 kind:function(arm,size=0x70) addr:0x020a5d10
-func_020a5d80 kind:function(arm,size=0x34) addr:0x020a5d80
-func_020a5db4 kind:function(arm,size=0x14) addr:0x020a5db4
-func_020a5dc8 kind:function(arm,size=0x2c) addr:0x020a5dc8
-func_020a5df4 kind:function(arm,size=0x14) addr:0x020a5df4
-func_020a5e08 kind:function(arm,size=0x20) addr:0x020a5e08
-func_020a5e28 kind:function(arm,size=0x1c) addr:0x020a5e28
-func_020a5e44 kind:function(arm,size=0x4) addr:0x020a5e44
-func_020a5e48 kind:function(arm,size=0x3c) addr:0x020a5e48
-func_020a5e84 kind:function(arm,size=0x18) addr:0x020a5e84
+_ZN14WifiConnection8SetStateEi kind:function(arm,size=0x1c) addr:0x020a4f24
+_ZNK14WifiConnection8GetStateEv kind:function(arm,size=0x8) addr:0x020a4f40
+_ZNK14WifiConnection7IsStateEi kind:function(arm,size=0x14) addr:0x020a4f48
+_ZN14WifiConnection12SetMatchModeEi kind:function(arm,size=0x8) addr:0x020a4f5c
+_ZN14WifiConnection13SetInitResultEi kind:function(arm,size=0x8) addr:0x020a4f64
+_ZN14WifiConnection13SetInetStatusE13DWCInetResult kind:function(arm,size=0x8) addr:0x020a4f6c
+_ZN14WifiConnection12SetNameCheckE22DWCIngamesnCheckResult kind:function(arm,size=0x8) addr:0x020a4f74
+_ZN14WifiConnection12SetErrorCodeEi kind:function(arm,size=0xc) addr:0x020a4f7c
+_ZN14WifiConnection13SetErrorIndexEi kind:function(arm,size=0x130) addr:0x020a4f88
+_ZN14WifiConnection13func_020a50b8Eb kind:function(arm,size=0x8) addr:0x020a50b8
+_ZN14WifiConnection10SetChangedEb kind:function(arm,size=0x8) addr:0x020a50c0
+_ZN14WifiConnection11SetLoggedInEb kind:function(arm,size=0x8) addr:0x020a50c8
+_ZN14WifiConnection12SetConnectedEb kind:function(arm,size=0x8) addr:0x020a50d0
+_ZNK14WifiConnection15IsDisconnectingEv kind:function(arm,size=0x8) addr:0x020a50d8
+_ZN14WifiConnection10CheckErrorEv kind:function(arm,size=0x58) addr:0x020a50e0
+_ZN14WifiConnection10ResetErrorEv kind:function(arm,size=0x20) addr:0x020a5138
+_ZN14WifiConnection10InitializeEv kind:function(arm,size=0x8c) addr:0x020a5158
+_ZN14WifiConnection11ConnectInetEv kind:function(arm,size=0x5c) addr:0x020a51e4
+_ZN14WifiConnection11ProcessInetEv kind:function(arm,size=0x94) addr:0x020a5240
+_ZN14WifiConnection5LoginEv kind:function(arm,size=0x174) addr:0x020a52d4
+_ZN14WifiConnection12ProcessLoginEv kind:function(arm,size=0xc) addr:0x020a5448
+_ZN14WifiConnection13UpdateServersEv kind:function(arm,size=0x68) addr:0x020a5454
+_ZN14WifiConnection14ProcessServersEv kind:function(arm,size=0xc) addr:0x020a54bc
+_ZN14WifiConnection16ConnectToAnybodyEv kind:function(arm,size=0x80) addr:0x020a54c8
+_ZN14WifiConnection16ConnectToFriendsEv kind:function(arm,size=0x8c) addr:0x020a5548
+_ZN14WifiConnection15ProcessMatchingEv kind:function(arm,size=0xc) addr:0x020a55d4
+_ZN14WifiConnection10SetBuffersEv kind:function(arm,size=0xb4) addr:0x020a55e0
+_ZN14WifiConnection17ProcessConnectionEv kind:function(arm,size=0xc) addr:0x020a5694
+_ZN14WifiConnection15CloseConnectionEv kind:function(arm,size=0x80) addr:0x020a56a0
+_ZN14WifiConnection14CancelMatchingEv kind:function(arm,size=0xb4) addr:0x020a5720
+_ZN14WifiConnection20ShutdownFriendsMatchEv kind:function(arm,size=0x1c) addr:0x020a57d4
+_ZN14WifiConnection13func_020a57f0Ev kind:function(arm,size=0x1c) addr:0x020a57f0
+_ZN14WifiConnection11CleanupInetEv kind:function(arm,size=0xa0) addr:0x020a580c
+_ZNK14WifiConnection13func_020a58acEi kind:function(arm,size=0xd4) addr:0x020a58ac
+_ZNK14WifiConnection13func_020a5980Ei kind:function(arm,size=0x48) addr:0x020a5980
+_ZNK14WifiConnection13func_020a59c8Ei kind:function(arm,size=0x18) addr:0x020a59c8
+_ZNK14WifiConnection13func_020a59e0Ei kind:function(arm,size=0x18) addr:0x020a59e0
+_ZNK14WifiConnection13func_020a59f8Ei kind:function(arm,size=0x2c) addr:0x020a59f8
+_ZNK14WifiConnection13func_020a5a24Ei kind:function(arm,size=0x34) addr:0x020a5a24
+_ZNK14WifiConnection13func_020a5a58Ei kind:function(arm,size=0x68) addr:0x020a5a58
+_ZNK14WifiConnection13func_020a5ac0Ei kind:function(arm,size=0x18) addr:0x020a5ac0
+_ZNK14WifiConnection13func_020a5ad8Ei kind:function(arm,size=0x60) addr:0x020a5ad8
+_ZNK14WifiConnection13func_020a5b38Ei kind:function(arm,size=0x18) addr:0x020a5b38
+_ZNK14WifiConnection13GetErrorIndexEi kind:function(arm,size=0x48) addr:0x020a5b50
+_ZN14WifiConnection16ConvertLoginNameEPKcPc kind:function(arm,size=0x144) addr:0x020a5b98
+_Z11AllocateDwc12DWCAllocTypeji kind:function(arm,size=0x1c) addr:0x020a5cdc local
+_Z7FreeDwc12DWCAllocTypePvj kind:function(arm,size=0x18) addr:0x020a5cf8 local
+_Z13LoginCallback8DWCErroriPv kind:function(arm,size=0x70) addr:0x020a5d10 local
+_Z15ServersCallback8DWCErroriPv kind:function(arm,size=0x34) addr:0x020a5d80 local
+_Z14StatusCallbackihPKcPv kind:function(arm,size=0x14) addr:0x020a5db4 local
+_Z20DeleteFriendCallbackiiPv kind:function(arm,size=0x2c) addr:0x020a5dc8 local
+_Z13BuddyCallbackiPv kind:function(arm,size=0x14) addr:0x020a5df4 local
+_Z15MatchedCallback8DWCErroriPv kind:function(arm,size=0x20) addr:0x020a5e08 local
+_Z15TimeoutCallbackh kind:function(arm,size=0x1c) addr:0x020a5e28 local
+_Z12SendCallbackih kind:function(arm,size=0x4) addr:0x020a5e44 local
+_Z15ReceiveCallbackhPhi kind:function(arm,size=0x3c) addr:0x020a5e48 local
+_Z14ClosedCallback8DWCErroriihiPv kind:function(arm,size=0x18) addr:0x020a5e84 local
 _ZN14WifiConnection4InitEv kind:function(arm,size=0x40) addr:0x020a5e9c
 _ZN14WifiConnection13func_020a5edcEP16DWCstAccUserDataP18DWCstAccFriendDataiPh kind:function(arm,size=0x40) addr:0x020a5edc
 _ZN14WifiConnection13func_020a5f1cEi kind:function(arm,size=0x68) addr:0x020a5f1c
@@ -5056,38 +5056,38 @@ _ZN14WifiConnection13func_020a5ffcEv kind:function(arm,size=0x148) addr:0x020a5f
 _ZN14WifiConnection6UpdateEv kind:function(arm,size=0x160) addr:0x020a6144
 _ZN14WifiConnection4SendEPKhj kind:function(arm,size=0x7c) addr:0x020a62a4
 _ZN14WifiConnection10ClearErrorEv kind:function(arm,size=0xc) addr:0x020a6320
-func_020a632c kind:function(arm,size=0x8) addr:0x020a632c
+_ZN14WifiConnection16SetDisconnectingEb kind:function(arm,size=0x8) addr:0x020a632c
 _ZNK14WifiConnection12GetAidBitmapEv kind:function(arm,size=0xc) addr:0x020a6334
 _ZNK14WifiConnection11IsConnectedEt kind:function(arm,size=0x28) addr:0x020a6340
-func_020a6368 kind:function(arm,size=0x8) addr:0x020a6368
+_ZNK14WifiConnection12GetHostCountEv kind:function(arm,size=0x8) addr:0x020a6368
 _ZNK14WifiConnection12GetLinkLevelEv kind:function(arm,size=0xc) addr:0x020a6370
-func_020a637c kind:function(arm,size=0xc) addr:0x020a637c
-func_020a6388 kind:function(arm,size=0x1c) addr:0x020a6388
+_ZN14WifiConnection20GetNumConnectionHostEv kind:function(arm,size=0xc) addr:0x020a637c
+_ZN14WifiConnection12ResetTimeoutEj kind:function(arm,size=0x1c) addr:0x020a6388
 _ZN14WifiConnection13func_020a63a4Ejb kind:function(arm,size=0x5c) addr:0x020a63a4
 _ZN14WifiConnection13func_020a6400Ev kind:function(arm,size=0x8) addr:0x020a6400
 _ZN14WifiConnection13HasFatalErrorEv kind:function(arm,size=0x14) addr:0x020a6408
-func_020a641c kind:function(arm,size=0x18) addr:0x020a641c
-func_020a6434 kind:function(arm,size=0x1c) addr:0x020a6434
-func_020a6450 kind:function(arm,size=0x1c) addr:0x020a6450
-func_020a646c kind:function(arm,size=0x1c) addr:0x020a646c
-func_020a6488 kind:function(arm,size=0x1c) addr:0x020a6488
-func_020a64a4 kind:function(arm,size=0x10) addr:0x020a64a4
-func_020a64b4 kind:function(arm,size=0x10) addr:0x020a64b4
+_ZN14WifiConnection14CreateUserDataEP16DWCstAccUserData kind:function(arm,size=0x18) addr:0x020a641c
+_ZN14WifiConnection13CheckUserDataEPK16DWCstAccUserData kind:function(arm,size=0x1c) addr:0x020a6434
+_ZN14WifiConnection10HasProfileEPK16DWCstAccUserData kind:function(arm,size=0x1c) addr:0x020a6450
+_ZN14WifiConnection17CheckValidConsoleEPK16DWCstAccUserData kind:function(arm,size=0x1c) addr:0x020a646c
+_ZN14WifiConnection7IsDirtyEPK16DWCstAccUserData kind:function(arm,size=0x1c) addr:0x020a6488
+_ZN14WifiConnection14ClearDirtyFlagEP16DWCstAccUserData kind:function(arm,size=0x10) addr:0x020a64a4
+_ZN14WifiConnection14ReportUserDataEPK16DWCstAccUserData kind:function(arm,size=0x10) addr:0x020a64b4
 _ZN14WifiConnection19CreateExchangeTokenEPK16DWCstAccUserDataP18DWCstAccFriendData kind:function(arm,size=0x14) addr:0x020a64c4
-func_020a64d8 kind:function(arm,size=0x10) addr:0x020a64d8
+_ZN14WifiConnection15CreateFriendKeyEPK16DWCstAccUserData kind:function(arm,size=0x10) addr:0x020a64d8
 _ZN14WifiConnection17CreateFriendTokenEPK16DWCstAccUserDataP18DWCstAccFriendDatay kind:function(arm,size=0x58) addr:0x020a64e8
-func_020a6540 kind:function(arm,size=0x10) addr:0x020a6540
-func_020a6550 kind:function(arm,size=0x24) addr:0x020a6550
+_ZN14WifiConnection12GetFriendKeyEPK18DWCstAccFriendData kind:function(arm,size=0x10) addr:0x020a6540
+_ZN14WifiConnection14CheckFriendKeyEPK16DWCstAccUserDatay kind:function(arm,size=0x24) addr:0x020a6550
 _ZN14WifiConnection17IsEqualFriendDataEPK18DWCstAccFriendDataS2_ kind:function(arm,size=0x20) addr:0x020a6574
 _ZN14WifiConnection17IsValidFriendDataEPK18DWCstAccFriendData kind:function(arm,size=0x1c) addr:0x020a6594
-func_020a65b0 kind:function(arm,size=0x10) addr:0x020a65b0
+_ZN14WifiConnection17GetFriendDataTypeEPK18DWCstAccFriendData kind:function(arm,size=0x10) addr:0x020a65b0
 _ZN14WifiConnection12GetProfileIdEPK16DWCstAccUserDataPK18DWCstAccFriendData kind:function(arm,size=0x14) addr:0x020a65c0
-func_020a65d4 kind:function(arm,size=0x10) addr:0x020a65d4
-func_020a65e4 kind:function(arm,size=0x10) addr:0x020a65e4
-func_020a65f4 kind:function(arm,size=0x8) addr:0x020a65f4
-func_020a65fc kind:function(arm,size=0x58) addr:0x020a65fc
-func_020a6654 kind:function(arm,size=0x64) addr:0x020a6654
-func_020a66b8 kind:function(arm,size=0x2c) addr:0x020a66b8
+_ZN14WifiConnection14ClearBuddyFlagEP18DWCstAccFriendData kind:function(arm,size=0x10) addr:0x020a65d4
+_ZN14WifiConnection7OnLoginEv kind:function(arm,size=0x10) addr:0x020a65e4
+_ZN14WifiConnection17SetFriendsChangedEb kind:function(arm,size=0x8) addr:0x020a65f4
+_ZN14WifiConnection15OnUpdateServersEb kind:function(arm,size=0x58) addr:0x020a65fc
+_ZN14WifiConnection9OnMatchedEb kind:function(arm,size=0x64) addr:0x020a6654
+_ZN14WifiConnection8OnClosedEv kind:function(arm,size=0x2c) addr:0x020a66b8
 _ZN9cCellPackC1Ev kind:function(thumb,size=0x24) addr:0x020a66e4
 _ZN9cCellPackD1Ev kind:function(thumb,size=0x1c) addr:0x020a6708
 _ZN9cCellPackD0Ev kind:function(thumb,size=0x24) addr:0x020a6724
@@ -7081,15 +7081,15 @@ _ZTI10cSkillInfo kind:data(any) addr:0x020c9228
 _ZTS10cSkillInfo kind:data(any) addr:0x020c9230
 _ZTV10cSkillInfo kind:data(any) addr:0x020c9240
 @stringBase0 kind:data(any) addr:0x020c9250 local
-data_020c9328 kind:data(any) addr:0x020c9328
-data_020c932c kind:data(any) addr:0x020c932c
-data_020c9348 kind:data(any) addr:0x020c9348
-data_020c93b8 kind:data(any) addr:0x020c93b8
-data_020c947c kind:data(any) addr:0x020c947c
-data_020c9550 kind:data(any) addr:0x020c9550
-data_020c9630 kind:data(any) addr:0x020c9630
-data_020c972c kind:data(any) addr:0x020c972c
-data_020c973a kind:data(any) addr:0x020c973a
+sYen kind:data(any) addr:0x020c9328 local
+sPunctuation kind:data(any) addr:0x020c932c local
+sLowercase kind:data(any) addr:0x020c9348 local
+sKana kind:data(any) addr:0x020c93b8 local
+sKatakana kind:data(any) addr:0x020c947c local
+sUppercase kind:data(any) addr:0x020c9550 local
+sHiragana kind:data(any) addr:0x020c9630 local
+gDwcGameName kind:data(any) addr:0x020c972c
+gDwcGameSecret kind:data(any) addr:0x020c973a
 _ZTI9cCellPack kind:data(any) addr:0x020c9744
 _ZTS9cCellPack kind:data(any) addr:0x020c974c
 _ZTV9cCellPack kind:data(any) addr:0x020c9758
@@ -7440,4 +7440,4 @@ sInstance kind:bss addr:0x0214bb68 local
 sInstance kind:bss addr:0x0214bb6c local
 sInstance kind:bss addr:0x0214bb70 local
 sInstance kind:bss addr:0x0214bb74 local
-data_0214bb78 kind:bss addr:0x0214bb78
+sInstance kind:bss addr:0x0214bb78 local

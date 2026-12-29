@@ -2,7 +2,15 @@
 
 #include "Graphics/cVecFx32.hpp"
 
-#include <base/dwc_account.h>
+// Include the C++ standard headers before NitroDWC opens its C linkage block.
+#include <time.h>
+#include <wchar.h>
+#define _NITRO
+#include <base/dwc_core.h>
+#undef _NITRO
+#undef sscanf
+#undef snprintf
+#undef sprintf
 
 struct CharacterAppearance;
 struct UnitStats;
@@ -379,47 +387,134 @@ extern WMDataSet gDataSet;
 
 class WifiConnection {
 public:
-    /* 000 */ u8 mUnk_00[0xECA];
+    /* 000 */ s32 mState;
+    /* 004 */ DWCInetControl mInet;
+    /* 068 */ DWCFriendsMatchControl mMatch;
+    /* E78 */ DWCApInfo mAp;
+    /* EB4 */ s32 mApType;
+    /* EB8 */ s32 mMatchMode;
+    /* EBC */ DWCUserData *mUser;
+    /* EC0 */ DWCFriendData *mFriends;
+    /* EC4 */ int mFriendCount;
+    /* EC8 */ bool mClosing;
+    /* EC9 */ bool mDisconnecting;
     /* ECA */ bool mUnk_ECA;
-    /* ECB */ u8 mUnk_ECB[0x11];
-    /* EDC */ s32 mUnk_EDC;
-    /* EE0 */ u8 mUnk_EE0[4];
+    /* ECC */ s32 mInitResult;
+    /* ED0 */ DWCInetResult mInetStatus;
+    /* ED4 */ s32 mUnk_ED4;
+    /* ED8 */ DWCIngamesnCheckResult mNameCheck;
+    /* EDC */ DWCError mError;
+    /* EE0 */ DWCErrorType mErrorType;
     /* EE4 */ s32 mErrorCode;
     /* EE8 */ u8 mErrorIndex;
-    /* EE9 */ u8 mUnk_EE9[0xA];
+    /* EEC */ u32 mSendCount;
+    /* EF0 */ bool mUnk_EF0;
+    /* EF1 */ bool mChanged;
+    /* EF2 */ u8 mUnk_EF2;
     /* EF3 */ bool mUnk_EF3;
     /* EF4 */ bool mConnected;
-    /* EF5 */ u8 mUnk_EF5[5];
+    /* EF5 */ u8 mTimeouts[3];
+    /* EF8 */ bool mTimedOut;
     /* EFA */ u16 mLocalId;
     /* EFC */ u16 mCharacter;
-    /* EFE */ u8 mUnk_EFE[0x16];
+    /* F00 */ u8 *mReceiveBuffer;
+    /* F04 */ u16 mAidBitmap;
+    /* F06 */ u8 mHostCount;
+    /* F07 */ bool mUnk_F07;
+    /* F08 */ u32 mUnk_F08[3];
     /* F14 */
 
     WifiConnection();
     ~WifiConnection();
-
     static void SetInstance(WifiConnection *instance);
     static void ClearInstance();
     static WifiConnection *GetInstance();
+    bool SetState(int state);
+    int GetState() const;
+    bool IsState(int state) const;
+    void SetMatchMode(int mode);
+    void SetInitResult(int result);
+    void SetInetStatus(DWCInetResult status);
+    void SetNameCheck(DWCIngamesnCheckResult result);
+    void SetErrorCode(int code);
+    void SetErrorIndex(int code);
+    void func_020a50b8(bool value);
+    void SetChanged(bool value);
+    void SetLoggedIn(bool value);
+    void SetConnected(bool value);
+    bool IsDisconnecting() const;
+    void CheckError();
+    void ResetError();
+    void Initialize();
+    void ConnectInet();
+    void ProcessInet();
+    void Login();
+    void ProcessLogin();
+    void UpdateServers();
+    void ProcessServers();
+    void ConnectToAnybody();
+    void ConnectToFriends();
+    void ProcessMatching();
+    void SetBuffers();
+    void ProcessConnection();
+    void CloseConnection();
+    void CancelMatching();
+    void ShutdownFriendsMatch();
+    void func_020a57f0();
+    void CleanupInet();
+    bool func_020a58ac(int code) const;
+    bool func_020a5980(int code) const;
+    bool func_020a59c8(int code) const;
+    bool func_020a59e0(int code) const;
+    bool func_020a59f8(int code) const;
+    bool func_020a5a24(int code) const;
+    bool func_020a5a58(int code) const;
+    bool func_020a5ac0(int code) const;
+    bool func_020a5ad8(int code) const;
+    bool func_020a5b38(int code) const;
+    u8 GetErrorIndex(int code) const;
+    void ConvertLoginName(const char *src, char *dst);
+
     bool Init();
     bool func_020a5edc(DWCUserData *user, DWCFriendData *friends, int count, u8 *buffer);
     bool func_020a5f1c(int mode);
-    void func_020a5f84();
-    void func_020a5ffc();
+    bool func_020a5f84();
+    bool func_020a5ffc();
     void Update();
     bool Send(const u8 *data, u32 size);
+    void ClearError();
+    void SetDisconnecting(bool value);
     u16 GetAidBitmap() const;
     bool IsConnected(u16 aid) const;
+    u8 GetHostCount() const;
     int GetLinkLevel() const;
-    void CreateExchangeToken(const DWCUserData *user, DWCFriendData *token);
-    void CreateFriendToken(const DWCUserData *user, DWCFriendData *token, u64 key);
-    bool IsEqualFriendData(const DWCFriendData *first, const DWCFriendData *second);
-    bool IsValidFriendData(const DWCFriendData *data);
-    int GetProfileId(const DWCUserData *user, const DWCFriendData *data);
-    void ClearError();
+    int GetNumConnectionHost();
+    void ResetTimeout(u32 index);
     void func_020a63a4(u32 index, bool increment);
     bool func_020a6400();
     bool HasFatalError();
+    void CreateUserData(DWCUserData *user);
+    bool CheckUserData(const DWCUserData *user);
+    bool HasProfile(const DWCUserData *user);
+    bool CheckValidConsole(const DWCUserData *user);
+    bool IsDirty(const DWCUserData *user);
+    void ClearDirtyFlag(DWCUserData *user);
+    void ReportUserData(const DWCUserData *user);
+    void CreateExchangeToken(const DWCUserData *user, DWCFriendData *token);
+    u64 CreateFriendKey(const DWCUserData *user);
+    void CreateFriendToken(const DWCUserData *user, DWCFriendData *token, u64 key);
+    u64 GetFriendKey(const DWCFriendData *data);
+    bool CheckFriendKey(const DWCUserData *user, u64 key);
+    bool IsEqualFriendData(const DWCFriendData *first, const DWCFriendData *second);
+    bool IsValidFriendData(const DWCFriendData *data);
+    int GetFriendDataType(const DWCFriendData *data);
+    int GetProfileId(const DWCUserData *user, const DWCFriendData *data);
+    void ClearBuddyFlag(DWCFriendData *data);
+    void OnLogin();
+    void SetFriendsChanged(bool changed);
+    void OnUpdateServers(bool loggedIn);
+    void OnMatched(bool connected);
+    void OnClosed();
 };
 
 struct MultiplayerEvent {

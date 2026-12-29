@@ -37,7 +37,11 @@ struct GameData {
     /* F0 */ s8 mPartyIds[3];
     /* F3 */ u8 mUnk_F3[3];
     /* F6 */ u8 mMemo[16][28][8];
-    /* EF6 */ u8 mUnk_EF6[0xB07];
+    /* EF6 */ u8 mUnk_EF6[0x792];
+    /* 1688 */ s32 mUnk_1688;
+    /* 168C */ u8 mUnk_168C[0x28];
+    /* 16B4 */ char mLoginName[32];
+    /* 16D4 */ u8 mUnk_16D4[0x329];
     /* 19FD */ u8 mUnk_19FD;
     /* 19FE */ u8 mUnk_19FE[2];
     /* 1A00 */ SaveData *mSaveData;
@@ -105,6 +109,7 @@ struct GameData {
     void SaveConditions(u8 id);
     void RestoreConditions(u8 id);
     void func_02074c2c(u8 value);
+    void ClearFriend(int index);
     u8 func_02074c38();
     u8 GetShopGoodwill(s8 town);
     u8 GetShopGoodwill2(s8 town);

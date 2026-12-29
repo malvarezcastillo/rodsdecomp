@@ -94,7 +94,7 @@ void Multiplayer::CheckWifiError() {
     if (mUnk_04) {
         return;
     }
-    if (GetInstance()->GetWifi()->mUnk_EDC || GetInstance()->GetWifi()->func_020a6400()) {
+    if (GetInstance()->GetWifi()->mError || GetInstance()->GetWifi()->func_020a6400()) {
         if (!FadeManager::GetInstance()->IsFaded()) {
             CAdvManager::GetInstance()->mScript->Reset();
             CAdvManager::GetInstance()->mScript->Start("/script/event/multi_error.lbn");
