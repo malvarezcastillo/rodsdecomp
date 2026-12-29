@@ -45,20 +45,22 @@ static inline void AppendUtf8(u16 *&dst, u16 &ch, const char *src, bool copy, u3
             break;
         }
         if (copy) {
-            *dst++ = ch;
+            *dst = ch;
+            ++dst;
         }
         ++length;
     }
 }
 
 void cMessage::SetMessage(s32 index, s32 page) {
+    const Header *data = mData;
     u16 *dst           = mText;
-    const u32 *offsets = (const u32 *) (mData + 1);
-    u32 stride         = mData->mStride;
+    const u32 *offsets = (const u32 *) (data + 1);
+    u32 stride         = data->mStride;
     u32 offsetIndex    = index * stride;
     const u32 *entry   = offsets + offsetIndex;
     u32 offset         = *entry;
-    const u16 *src     = (const u16 *) ((const u8 *) mData + offset);
+    const u16 *src     = (const u16 *) ((const u8 *) data + offset);
     mId                = index;
     u32 end            = offsetIndex + 1 < mData->mCount * stride ? entry[1] : mData->mSize;
     mSize              = end - offset;
@@ -66,13 +68,10 @@ void cMessage::SetMessage(s32 index, s32 page) {
     mLength            = 0;
     mPageCount         = 0;
 
-    bool copy = false;
-    if (page == 0) {
-        copy = true;
-    }
+    bool copy   = page == 0;
+    u32 i       = 0;
     u32 current = 0;
     u32 length  = 0;
-    u32 i       = 0;
     for (;;) {
         bool newPage = false;
         u16 ch       = src[i++];
@@ -87,12 +86,14 @@ void cMessage::SetMessage(s32 index, s32 page) {
         }
         if (ch == '\n' || ch == 0xfffd) {
             if (copy) {
-                *dst++ = '\n';
+                *dst = '\n';
+                ++dst;
             }
             ++length;
         } else if (ch == 0xfffc) {
             if (copy) {
-                *dst++ = ch;
+                *dst = ch;
+                ++dst;
             }
             ++length;
             newPage = true;
@@ -107,7 +108,9 @@ void cMessage::SetMessage(s32 index, s32 page) {
         } else if (ch == 0xfff8) {
             cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnitNameId);
             if (!character) {
-                character = data_020ddb08->GetCharacter(0);
+                // The fallback reads the global manager pointer again.
+                cCharacterManager *volatile &manager = data_020ddb08;
+                character                            = manager->GetCharacter(0);
             }
             AppendUtf8(dst, ch, character->mName, copy, length);
             ++length;
@@ -121,7 +124,8 @@ void cMessage::SetMessage(s32 index, s32 page) {
             AppendUtf8(dst, ch, buffer, copy, length);
         } else {
             if (copy) {
-                *dst++ = ch;
+                *dst = ch;
+                ++dst;
             }
             ++length;
         }
@@ -174,7 +178,8 @@ void cMessage::Format(const char *format, ...) {
             case '\r':
                 break;
             default:
-                *dst++ = ch;
+                *dst = ch;
+                ++dst;
                 ++mLength;
                 break;
         }

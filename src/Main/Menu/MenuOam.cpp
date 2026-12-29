@@ -113,9 +113,9 @@ int MenuOam::AddObjects(const Params *params, const u16 *src, int count, int str
     u32 flags      = params->flags;
     u32 effect     = flags & (GX_OAM_ATTR01_RSENABLE_MASK | FlipMask);
     bool transform = effect == (GX_OAM_EFFECT_AFFINE | FlipMask) || effect == (GX_OAM_EFFECT_AFFINE_DOUBLE | FlipMask);
+    GXOamAttr *out = mObjects + mCount;
     u16 available  = 128 - mCount;
     u16 remaining  = available < count ? available : count;
-    GXOamAttr *out = mObjects + mCount;
     if (transform) {
         flags &= ~(GX_OAM_ATTR01_RSENABLE_MASK | FlipMask);
         if ((effect & GX_OAM_ATTR01_RSENABLE_MASK) == GX_OAM_EFFECT_AFFINE_DOUBLE) {
@@ -125,32 +125,32 @@ int MenuOam::AddObjects(const Params *params, const u16 *src, int count, int str
         }
     }
     if (remaining) {
-        u32 affine = flags & GX_OAM_ATTR01_RSENABLE_MASK;
         while (remaining) {
             --remaining;
-            u16 a0 = src[0];
-            u16 a1 = src[1];
-            u16 a2 = src[2];
+            u16 a0     = src[0];
+            u16 a1     = src[1];
+            u16 a2     = src[2];
+            u32 affine = flags & GX_OAM_ATTR01_RSENABLE_MASK;
             if (transform) {
                 out->attr01 = a0 | ((u32) a1 << 16);
                 out->attr2  = a2;
                 if (affine) {
-                    TransformOam(out, &mMatrices[params->affineIndex + out->rsParam], affine == GX_OAM_EFFECT_AFFINE_DOUBLE);
+                    TransformOam(out, &mMatrices[out->rsParam + params->affineIndex], affine == GX_OAM_EFFECT_AFFINE_DOUBLE);
                 } else if (out->rsMode) {
-                    TransformOam(out, &mMatrices[params->affineIndex + out->rsParam], out->rsMode == 3);
+                    TransformOam(out, &mMatrices[out->rsParam + params->affineIndex], out->rsMode == 3);
                 }
                 a0 = out->attr0;
                 a1 = out->attr1;
                 a2 = out->attr2;
             }
             src += stride;
-            u32 attr = (a0 | ((u32) a1 << 16)) & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK | GX_OAM_ATTR01_RSENABLE_MASK |
-                                                   GX_OAM_ATTR01_MOSAIC_MASK);
-            attr |= flags & GX_OAM_ATTR01_MODE_MASK;
-            attr |= flags & GX_OAM_ATTR01_MOSAIC_MASK;
-            int x    = (s32) ((u32) a1 << 23) >> 23;
+            u32 attr = (flags & GX_OAM_ATTR01_MOSAIC_MASK) |
+                       ((flags & GX_OAM_ATTR01_MODE_MASK) |
+                        ((a0 | ((u32) a1 << 16)) & ~(GX_OAM_ATTR01_Y_MASK | GX_OAM_ATTR01_X_MASK |
+                                                     GX_OAM_ATTR01_RSENABLE_MASK | GX_OAM_ATTR01_MOSAIC_MASK)));
             int y    = (s8) a0;
-            u32 size = ((attr & GX_OAM_ATTR01_SHAPE_MASK) >> 12) | (attr >> 30);
+            int x    = (s32) ((u32) a1 << 23) >> 23;
+            u32 size = (attr >> 30) | ((attr & GX_OAM_ATTR01_SHAPE_MASK) >> 12);
             if (!affine) {
                 if (flags & FlipMask) {
                     if (flags & FlipInPlace) {
@@ -178,8 +178,8 @@ int MenuOam::AddObjects(const Params *params, const u16 *src, int count, int str
             } else if (affine & GX_OAM_EFFECT_AFFINE) {
                 if (affine == GX_OAM_EFFECT_AFFINE_DOUBLE) {
                     if (!transform) {
-                        y -= sHeights[size] >> 1;
-                        x -= sWidths[size] >> 1;
+                        y -= (u32) sHeights[size] >> 1;
+                        x -= (u32) sWidths[size] >> 1;
                     }
                     attr |= GX_OAM_EFFECT_AFFINE_DOUBLE;
                 } else {

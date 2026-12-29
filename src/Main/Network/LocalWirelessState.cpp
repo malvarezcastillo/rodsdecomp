@@ -493,7 +493,7 @@ void LocalWireless::UpdateParentList(bool found, bool entry) {
 void LocalWireless::UpdateChild(u16 aid, const u8 *mac, const u8 *ssid, bool connected) {
     if (connected) {
         MI_CpuCopy8(mac, gParents[aid].bssid, WM_SIZE_BSSID);
-        MI_CpuCopy8(ssid, gParents[aid].ssid + 6, WM_SIZE_CHILD_SSID);
+        MI_CpuCopy8(ssid, gParents[(s32) aid].ssid + 6, WM_SIZE_CHILD_SSID);
         MI_CpuCopy8(ssid, &gUserGameInfo[aid * 14], 14);
         if (!IsState(11) && !IsState(10)) {
             SetState(7);
