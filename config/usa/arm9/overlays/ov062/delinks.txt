@@ -242,6 +242,12 @@ libs/NitroDWC/libraries/util/src/screen.c:
     .text       start:0x02191870 end:0x02191a84
     .bss        start:0x021d2614 end:0x021d2620
 
+libs/NitroDWC/libraries/util/src/scrollbar.c:
+    complete
+    .text       start:0x02191a84 end:0x02192148
+    .rodata     start:0x021c98e0 end:0x021c98e8
+    .bss        start:0x021d2620 end:0x021d2624
+
 libs/NitroDWC/libraries/util/src/setting.c:
     complete
     .text       start:0x021925e0 end:0x02193144
@@ -292,6 +298,7 @@ libs/NitroDWC/libraries/util/src/font.c:
 libs/NitroDWC/libraries/util/src/foundation.c:
     complete
     .text       start:0x021994d8 end:0x02199530
+    .rodata     start:0x021c9aa8 end:0x021c9ab0
 
 libs/NitroDWC/libraries/util/src/graphics.c:
     complete

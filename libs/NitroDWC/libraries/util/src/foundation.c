@@ -1,5 +1,7 @@
 #include <util_private.h>
 
+const UtilRect gUtilScreenRect = {0, 0, 256, 192};
+
 void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point) {
     point->x = x;
     point->y = y;

@@ -235,6 +235,8 @@ void func_ov062_0219941c(UtilCanvas *canvas, int x, int y, UtilCell *cell, int p
 void func_ov062_021994b4(UtilCanvas *canvas);
 
 // foundation.c
+extern const UtilRect gUtilScreenRect;
+
 void func_ov062_021994d8(u16 x, u16 y, UtilPoint *point);
 void func_ov062_021994e4(u16 left, u16 top, u16 right, u16 bottom, UtilRect *rect);
 void func_ov062_021994fc(const UtilPoint *position, const UtilPoint *size, UtilRect *rect);
@@ -325,6 +327,15 @@ void func_ov062_021918fc(void);
 void func_ov062_02191914(const u16 *src, int offset, int width, int height);
 void func_ov062_021919c0(const void *palette, int src, int dest);
 void func_ov062_02191a28(const void *palette);
+
+// scrollbar.c
+void func_ov062_02191a84(int type, int height, u16 x, u16 y, int offset);
+void func_ov062_02191b5c(void);
+int func_ov062_02191b98(void);
+int func_ov062_02191bac(void);
+void func_ov062_02191bc0(int offset);
+void func_ov062_02191bcc(void);
+void func_ov062_02191be4(void);
 
 // setting.c
 void func_ov062_021925e0(void);
