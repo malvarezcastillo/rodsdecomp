@@ -43,7 +43,7 @@ public:
     u8 IsUsable(u8 slot);
     u8 NextPage();
     void Update();
-    bool Find(u8 *page, u8 *slot, s32 type, s32 id);
+    bool Find(u8 *page, u8 *slot, s32 type, u8 id);
     void Clear();
     void Clear(u8 page, u8 slot);
     void ClearType(s32 type);
