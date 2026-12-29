@@ -2192,6 +2192,7 @@ ov062	0x02178bf0	function	DWCi_AUTH_UpDateWiFiID	NitroDWC/bm:util_wifiidtool	hig
 ov062	0x02178c40	function	DWCi_AUTH_RemakeWiFiID	NitroDWC/bm:util_wifiidtool	high	unique masked match of 380 fixed bytes; 1 matched caller(s); donor: pokeheartgold
 ov062	0x02178de0	function	DWC_Auth_GetId	NitroDWC/bm:util_wifiidtool	high	unique masked match of 80 fixed bytes; 3 matched caller(s); donor: pokeheartgold, pokeplatinum asm
 ov062	0x02178e34	function	DWC_Auth_CheckWiFiIDNeedCreate	NitroDWC/bm:util_wifiidtool	high	unique masked match of 76 fixed bytes; donor: pokeplatinum asm; alt name: DWC_Auth_CheckPseudoWiFiID (hg)
+ov062	0x021839cc	function	DWC_StartUtility	NitroDWC/util:main_dwcutil	high	NitroDWC 2.2 main_dwcutil.s labels the entry with the same argument check and VBlank loop. The prototype is in dwc_utility.h. Version 3.1 also saves and restores the NAS address.
 ov062	0x0219ad10	function	FreeElement	NitroDWC/gamespy/common:darray	high	unique masked match of 32 fixed bytes; 3 matched caller(s); donor: GameSpy SDK (BSD), GameSpy SDK (BSD, armada), pokeplatinum asm; local
 ov062	0x0219ad34	function	ArrayGrow	NitroDWC/gamespy/common:darray	high	unique masked match of 44 fixed bytes; 1 matched caller(s); donor: GameSpy SDK (BSD), GameSpy SDK (BSD, armada); local
 ov062	0x0219ad64	function	SetElement	NitroDWC/gamespy/common:darray	high	unique masked match of 28 fixed bytes; 2 matched caller(s); donor: GameSpy SDK (BSD), GameSpy SDK (BSD, armada), pokeplatinum asm; local
