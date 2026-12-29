@@ -55,7 +55,7 @@ NitroSystem is linked too, but has no version tag.
 | Lua (`luaV_execute`) | Differs | Matches | Matches | Differs |
 | dlmalloc (`dlmalloc`) | Matches | Matches | Differs | Differs |
 
-The lower limit rests on two functions: `luaV_execute` and the game's `func_02043bf8`. The upper limit rests on one, `dlmalloc`, and assumes that the allocator was compiled with the same version as the game. The four remaining game functions don't match with any version, so their source is still wrong somewhere.
+The lower limit rests on two functions: `luaV_execute` and the game's `Renderer::SetFieldOfView`. The upper limit rests on one, `dlmalloc`, and assumes that the allocator was compiled with the same version as the game. The four remaining game functions don't match with any version, so their source is still wrong somewhere.
 
 To repeat the comparison:
 

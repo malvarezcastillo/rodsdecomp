@@ -38,7 +38,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/decompiling.md](docs/decompilin
 - [Overlays](docs/overlays.md)
 - [Class hierarchy](docs/classes.md)
 - [Scripts](docs/scripts.md)
-- [Memory addresses](docs/memory.md)
 
 ## Credits
 The project structure and build tools come from [zeldaret/ph](https://github.com/zeldaret/ph) (CC0), which is built on [ds-decomp](https://github.com/AetiasHax/ds-decomp), [ds-rom](https://github.com/AetiasHax/ds-rom), [objdiff](https://github.com/encounter/objdiff) and [wibo](https://github.com/decompals/wibo).
