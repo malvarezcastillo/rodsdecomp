@@ -1,6 +1,7 @@
 #include "Character/cCharacter.hpp"
 #include "Character/cCharacterManager.hpp"
 #include "Effect/EffectManager.hpp"
+#include "Effect/cPartikun.hpp"
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/Renderer.hpp"
 #include "Map/FieldController.hpp"
@@ -14,10 +15,6 @@
 #include "System/cTaskManager.hpp"
 
 #include <nnsys/g2d/g2d_CellTransferManager.h>
-
-extern "C" {
-void func_02057e5c(s32 arg);
-}
 
 class cMenuTask : public cBase3DScene {
 public:
@@ -106,7 +103,7 @@ s32 cMenuTask::vfunc_10() {
 }
 
 void cMenuTask::vfunc_50() {
-    Scene3DSettings settings = data_020b4580;
+    Scene3DSettings settings = data_020b4580[0];
     settings.mClearAlpha     = 0;
     this->ApplySettings(&settings);
     u16 percent                              = MenuManager::GetInstance()->GetMainMenu()->mMenuId == 49 ? 100 : 136;
@@ -223,7 +220,7 @@ void cMenuTask::WaitVBlank(s32 arg) {
         GX_BeginLoadTexPltt();
         data_020ddb08->func_02057260(0);
         EffectManager::GetInstance()->UploadTextures(0);
-        func_02057e5c(0);
+        cPartikun::UploadTextures(false);
         GX_EndLoadTex();
         GX_EndLoadTexPltt();
         if (Multiplayer::GetInstance() != NULL) {

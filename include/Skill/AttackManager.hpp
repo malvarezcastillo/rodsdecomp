@@ -60,6 +60,7 @@ public:
     static AttackManager *GetInstance();
     cAttack *CreateAttack(const AttackData *data, const VecFx32 &position, u16 arg, bool flag, u8 arg5);
     void Clear();
+    void Update(fx32 elapsed);
     cAttack *GetAttack(u8 id);
     void func_02060300(u8 slot, u16 skill);
 };

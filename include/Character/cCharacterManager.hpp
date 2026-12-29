@@ -56,6 +56,7 @@ public:
     void func_020506a0();
     void func_020506bc();
     Node *BuildList();
+    void func_02050760();
     s32 func_02050a38(u8 target, u8 source, u16 arg, s32 arg4, s32 arg5);
     bool func_020522a0(s32 skill, u8 level, cCharacter *target, s32 condition, u16 rate, s32 *duration,
                        cChrAbility *abilities);
@@ -78,6 +79,7 @@ public:
     void func_02057280();
     void func_02054b28(s32 characterId, s32 slot, bool arg3);
     void func_0204ff1c();
+    void DeleteEnemies();
     void func_020559a4(u8 slot);
     void DeleteAllCharacters();
     void func_02054e58(u8 slot);

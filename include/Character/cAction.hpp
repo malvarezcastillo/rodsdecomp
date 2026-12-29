@@ -137,6 +137,7 @@ public:
     virtual s32 vfunc_E8() = 0;
     virtual bool vfunc_EC(fx32 elapsed);
 
+    void func_020a8db4(u8 slot);
     void func_020a9080();
     void func_020a918c(s32 arg1, s32 arg2, s32 arg3);
     void AddThreat(u8 slot, fx32 amount);

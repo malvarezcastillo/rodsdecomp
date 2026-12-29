@@ -9,34 +9,40 @@ struct Scene3DSettings {
         /* 08 */
     };
 
-    /* 000 */ u8 mUnk_00[0x38];
+    /* 000 */ u32 mUnk_00[14];
     /* 038 */ Light mLights[4];
-    /* 058 */ u32 mShininess[32];
+    /* 058 */ u8 mShininess[128];
     /* 0D8 */ GXShading mShading;
     /* 0DC */ GXRgb mToonTable[32];
-    /* 11C */ GXRgb mFogColor;
-    /* 11E */ u8 mFogAlpha;
-    /* 120 */ u16 mFogOffset;
-    /* 124 */ GXFogSlope mFogSlope;
-    /* 128 */ GXFogBlend mFogMode;
-    /* 12C */ u32 mFogTable[8];
-    /* 14C */ BOOL mAlphaTest;
-    /* 150 */ u8 mAlphaRef;
-    /* 154 */ BOOL mAlphaBlend;
-    /* 158 */ u32 mUnk_158;
+    struct {
+        /* 11C */ GXRgb mFogColor;
+        /* 11E */ u8 mFogAlpha;
+        /* 120 */ u16 mFogOffset;
+        /* 124 */ GXFogSlope mFogSlope;
+        /* 128 */ GXFogBlend mFogMode;
+        /* 12C */ u32 mFogTable[8];
+    };
+    struct {
+        /* 14C */ BOOL mAlphaTest;
+        /* 150 */ u8 mAlphaRef;
+        /* 154 */ BOOL mAlphaBlend;
+        /* 158 */ u32 mUnk_158;
+    };
     /* 15C */ BOOL mEdgeMarking;
     /* 160 */ GXRgb mEdgeColors[8];
     /* 170 */ BOOL mAntiAlias;
     /* 174 */ fx32 mDotDepth;
-    /* 178 */ GXRgb mClearColor;
-    /* 17A */ u8 mClearAlpha;
-    /* 17B */ u8 mClearPolygonId;
-    /* 17C */ u16 mClearDepth;
-    /* 180 */ BOOL mClearFog;
+    struct {
+        /* 178 */ GXRgb mClearColor;
+        /* 17A */ u8 mClearAlpha;
+        /* 17B */ u8 mClearPolygonId;
+        /* 17C */ u16 mClearDepth;
+        /* 180 */ BOOL mClearFog;
+    };
     /* 184 */
 };
 
-extern const Scene3DSettings data_020b4580;
+extern const Scene3DSettings data_020b4580[2];
 
 class cBase3DScene : public cBaseScene {
 public:

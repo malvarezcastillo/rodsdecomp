@@ -101,7 +101,8 @@ public:
     /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
-    /* 1014 */ u8 mUnk_1014[4];
+    /* 1014 */ u8 mUnk_1014[3];
+    /* 1017 */ bool mUnk_1017;
     /* 1018 */ u16 mUnk_1018;
     /* 101A */ u8 mUnk_101A[2];
     /* 101C */

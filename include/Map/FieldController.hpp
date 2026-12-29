@@ -45,6 +45,8 @@ public:
     cCharacter *PickEnemyFirst(s32 x, s32 y, cCharacter *ignore, bool flag);
     cCharacter *PickSlot(s32 x, s32 y, u8 slot, bool flag);
     bool func_02076edc(s32 x, s32 y, cVecFx32 *position, u16 arg);
+    void func_020770ac(fx32 elapsed);
+    void func_02077238();
     void func_020782e8();
     void func_02078378();
     void func_02078610(cCharacter *character);

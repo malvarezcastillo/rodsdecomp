@@ -1,5 +1,5 @@
 #pragma once
-#include "System/Nitro.hpp"
+#include "Graphics/cVecFx32.hpp"
 
 class CMapScript {
 public:
@@ -15,9 +15,14 @@ public:
     /* C6 ... */
     virtual ~CMapScript();
     static CMapScript *GetInstance();
+    void LoadType(const char *file);
     void Load(const char *typeFile, const char *mapFile);
     void Free();
+    void func_02064988(cVecFx32 &position);
+    void func_02064a3c(const cVecFx32 &position);
+    void func_02064c44(const cVecFx32 &position);
     void RemoveEffects();
     void func_02064d74();
+    void func_0206506c();
     static void DestroyInstance();
 };

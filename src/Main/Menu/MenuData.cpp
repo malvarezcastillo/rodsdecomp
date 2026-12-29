@@ -41,7 +41,7 @@ MenuData::MenuData() :
     mUnk_1014[0]   = 0;
     mUnk_1014[1]   = 0;
     mUnk_1014[2]   = 0;
-    mUnk_1014[3]   = 0;
+    mUnk_1017      = false;
     mUnk_EA0       = 0;
     mItemId        = 0;
     mUnk_E96       = 0;

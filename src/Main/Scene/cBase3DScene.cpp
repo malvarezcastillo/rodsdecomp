@@ -70,7 +70,7 @@ void cBase3DScene::ApplySettings(const Scene3DSettings *settings) {
         NNS_G3dGlbLightColor(id, settings->mLights[i].mColor);
         mLightColors[i] = settings->mLights[i].mColor;
     }
-    G3_Shininess(settings->mShininess);
+    G3_Shininess((const u32 *) settings->mShininess);
     G3X_SetShading(settings->mShading);
     G3X_SetToonTable(settings->mToonTable);
     G3X_SetFog(TRUE, settings->mFogMode, settings->mFogSlope, settings->mFogOffset);
