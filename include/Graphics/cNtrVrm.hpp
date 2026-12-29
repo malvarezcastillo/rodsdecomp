@@ -23,6 +23,14 @@ public:
     virtual void Reset();
     cNtrVrmBlk();
     virtual ~cNtrVrmBlk();
+    void *GetAddress() const {
+        return (void *) mStart;
+    }
+
+    u32 GetSize() const {
+        return mSize;
+    }
+
     u32 GetOffset() const;
     bool IsAllocated() const;
 };
@@ -59,6 +67,7 @@ public:
     virtual void Reset();
     cNtrBgChrVrmBlk();
     virtual ~cNtrBgChrVrmBlk();
+    u16 GetTileOffset(u32 layer) const;
     void Release();
 };
 
@@ -74,6 +83,10 @@ public:
     virtual u32 GetCharOffset(u32 base) const;
     virtual u32 GetScreenOffset(u32 base) const;
     virtual bool vfunc_10() const;
+    bool AllocateScreen(cNtrBgScrVrmBlk *block, u8 layer, u16 firstRow, u16 endRow, u32 size, u32 colorMode, u32 charBase,
+                        u32 screenBase);
+    bool AllocateChars(cNtrBgChrVrmBlk *block, u32 layers, u32 size);
+    bool AllocateTiles(cNtrBgChrVrmBlk *block, u32 layers, u16 count);
     void FreeScreen(cNtrBgScrVrmBlk *block);
     void FreeChars(cNtrBgChrVrmBlk *block);
     void Clear();

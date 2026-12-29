@@ -11,4 +11,5 @@ public:
     static cMultiplayer *GetInstance();
     void func_02080698();
     void func_020806c0();
+    int func_020807f8();
 };

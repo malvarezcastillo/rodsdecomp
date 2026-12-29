@@ -1,12 +1,23 @@
 #pragma once
 
+#include "Graphics/cNtrVrm.hpp"
+#include "Menu/cMenuOam.hpp"
 #include "Text/cMessage.hpp"
 
 class cFieldMenuMode;
 
 class cMenuManager {
 public:
-    /* 0000 */ u8 mUnk_00[0xD9C];
+    /* 0000 */ cNtrBgVrmMngrA mMainBg;
+    /* 0048 */ cNtrObjChrVrmMngrA mMainObj;
+    /* 0074 */ cNtrPltRamMngr mMainBgPalette;
+    /* 00A0 */ cNtrPltRamMngr mMainObjPalette;
+    /* 00CC */ cMenuOam mMainOam;
+    /* 06D4 */ cNtrBgVrmMngrB mSubBg;
+    /* 0710 */ cNtrObjChrVrmMngrB mSubObj;
+    /* 073C */ cNtrPltRamMngr mSubBgPalette;
+    /* 0768 */ cNtrPltRamMngr mSubObjPalette;
+    /* 0794 */ cMenuOam mSubOam;
     /* 0D9C */ cMessage mJobMessage;
     /* 0DC4 */ u8 mUnk_DC4[0xC];
     /* 0DD0 */ cMessage mMenuMessage;
@@ -14,7 +25,9 @@ public:
     /* 0E9C */ s32 mUnk_E9C;
     /* 0EA0 */ u8 mUnk_EA0[0x18];
     /* 0EB8 */ bool mShowCharacters;
-    /* 0EB9 */ u8 mUnk_EB9[0x1F];
+    /* 0EB9 */ u8 mUnk_EB9[0x16];
+    /* 0ECF */ bool mUnk_ECF;
+    /* 0ED0 */ u8 mUnk_ED0[8];
     /* 0ED8 */ bool mUnk_ED8;
     /* 0ED9 */ u8 mUnk_ED9[0x15F];
     /* 1038 */ cFieldMenuMode *mSubMenu;

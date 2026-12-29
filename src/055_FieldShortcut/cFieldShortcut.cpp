@@ -1,0 +1,225 @@
+#include "Menu/MenuGraphics.hpp"
+#include "Menu/cFieldMenuMode.hpp"
+#include "Network/Network.hpp"
+
+class cFieldShortcut : public cFieldMenuMode {
+public:
+    /* 0020 */ cFieldShortcut *mSelf;
+    /* 0024 */ cNtrObjChrVrmBlk mObjChars;
+    /* 0048 */ cNtrPltRamBlk mObjPalette;
+    /* 0068 */ MenuCells mCells;
+    /* 0080 */ MenuAnimations mAnimations;
+    /* 0098 */ cNtrBgChrVrmBlk mBgChars;
+    /* 00BC */ cNtrPltRamBlk mBgPalette;
+    /* 00DC */ cNtrBgScrVrmBlk mBg0;
+    /* 0108 */ cNtrBgScrVrmBlk mBg1;
+    /* 0134 */ cNtrBgScrVrmBlk mBg2;
+    /* 0160 */ cNtrBgScrVrmBlk mBg3;
+    /* 018C */ cNtrBgChrVrmBlk mBlankTile;
+    /* 01B0 */ cNtrBgChrVrmBlk mTextChars;
+    /* 01D4 */ cNtrPltRamBlk mTextPalette;
+    /* 01F4 */ u8 mText[32 * 24 * 32];
+    /* 61F4 */
+
+    cFieldShortcut();
+    virtual ~cFieldShortcut();
+    virtual void vfunc_08();
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20(s32 arg);
+    virtual s32 vfunc_2C(fx32 step);
+    virtual s32 vfunc_30();
+
+    void InitGraphics();
+    void LoadPalette(cNtrPltRamBlk *block, const char *path);
+    void DrawSprites();
+    void DrawText();
+    void ClearText();
+};
+
+cFieldShortcut::cFieldShortcut() {
+    mSelf       = this;
+    mMenuId     = 2;
+    mNextMenuId = 2;
+    mState      = 0;
+}
+
+cFieldShortcut::~cFieldShortcut() {
+    this->vfunc_1C();
+}
+
+void cFieldShortcut::InitGraphics() {
+    GXS_SetGraphicsMode(GX_BGMODE_0);
+    GXS_SetVisibleWnd(GX_WNDMASK_NONE);
+    GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
+    GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
+    G2S_SetBG0Priority(0);
+    G2S_BG0Mosaic(FALSE);
+    G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x10000,
+                      GX_BG_EXTPLTT_01);
+    G2S_SetBG1Priority(3);
+    G2S_BG1Mosaic(FALSE);
+    G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000, GX_BG_CHARBASE_0x04000,
+                      GX_BG_EXTPLTT_23);
+    G2S_SetBG2Priority(2);
+    G2S_BG2Mosaic(FALSE);
+    G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000, GX_BG_CHARBASE_0x04000);
+    G2S_SetBG3Priority(1);
+    G2S_BG3Mosaic(FALSE);
+    G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000, GX_BG_CHARBASE_0x04000);
+    G2S_BlendNone();
+}
+
+void cFieldShortcut::vfunc_0C() {
+    cMenuManager::GetInstance()->mSubBg.AllocateScreen(&mBg0, 0, 0, 24, 0, 0, 4, 0);
+    cMenuManager::GetInstance()->mSubBg.AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 1, 2);
+    cMenuManager::GetInstance()->mSubBg.AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 1, 4);
+    cMenuManager::GetInstance()->mSubBg.AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 1, 6);
+    MI_CpuClearFast(mText, sizeof(mText));
+    mRedraw = true;
+}
+
+void cFieldShortcut::vfunc_10() {
+    cMenuManager *menu = cMenuManager::GetInstance();
+    MI_CpuFill8((void *) HW_DB_BG_PLTT, 0, HW_DB_BG_PLTT_SIZE);
+    menu->mSubBg.AllocateTiles(&mTextChars, 1, 32 * 24);
+    {
+        MenuCharacters file;
+        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCGR"));
+        LoadObjChars(&menu->mSubObj, &mObjChars, &file);
+    }
+    {
+        MenuPalette file;
+        file.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCLR"));
+        LoadObjPalette(&menu->mSubObjPalette, &mObjPalette, &file);
+    }
+    mCells.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NCER"));
+    mAnimations.Load(data_020ddb30->Get2DPath("/up_menu/cell/sis1501_gauge.NANR"));
+    cBuffer buffer;
+    LoadSubBgPalette(menu, &mBgPalette, buffer, "/up_menu/bg/sis1500_menu_bg_ncl.bin");
+    LoadSubBgChars(menu, &mBgChars, buffer, "/up_menu/bg/sis1500_menu_bg_ncg.bin", 0xE);
+    LoadBgScreen(buffer, "/up_menu/bg/sis1500_menu_bg2_nsc.bin", mBg1, mBgChars, mBgPalette, 1);
+    LoadBgScreen(buffer, "/up_menu/bg/sis1520_scso_bg1_nsc.bin", mBg2, mBgChars, mBgPalette, 2);
+    LoadBgScreen(buffer, "/up_menu/bg/sis1520_scso_bg0_nsc.bin", mBg3, mBgChars, mBgPalette, 3);
+    this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+    InitTextTiles(menu, mBg0, mBlankTile, mTextChars, mTextPalette);
+}
+
+void cFieldShortcut::vfunc_08() {
+    if (mState != 0) {
+        return;
+    }
+    this->InitGraphics();
+    this->vfunc_0C();
+    this->vfunc_10();
+    mState = 6;
+}
+
+s32 cFieldShortcut::vfunc_2C(fx32 step) {
+    switch (mState) {
+        case 0:
+            this->vfunc_08();
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            break;
+        case 7:
+            mState = 8;
+            break;
+        case 8:
+            return 60;
+    }
+    return 2;
+}
+
+s32 cFieldShortcut::vfunc_30() {
+    switch (mState) {
+        case 8:
+            return 1;
+        case 4:
+        case 5:
+        case 6:
+            if (mRedraw) {
+                this->ClearText();
+                this->DrawText();
+                this->DrawSprites();
+                mRedraw = false;
+            }
+            break;
+    }
+    return 0;
+}
+
+void cFieldShortcut::LoadPalette(cNtrPltRamBlk *block, const char *path) {
+    LoadSubPalette(block, path);
+}
+
+void cFieldShortcut::DrawSprites() {
+    if (cMenuManager::GetInstance()->mUnk_ECF) {
+        u8 sequence = 17;
+        s32 level   = 0;
+        if (data_020ddb30->mUnk_14 == 2) {
+            sequence = 21;
+        }
+        if (cMultiplayer::GetInstance() != NULL) {
+            level = cMultiplayer::GetInstance()->func_020807f8();
+        }
+        sequence += level;
+        DrawSubCell(&mCells, &mAnimations, 240, 0, mObjChars, mObjPalette, 0, sequence, 0);
+    }
+    DrawSubCell(&mCells, &mAnimations, 65, 52, mObjChars, mObjPalette, 0, 70, 0);
+    DrawSubCell(&mCells, &mAnimations, 175, 51, mObjChars, mObjPalette, 0, 71, 0);
+    DrawSubCell(&mCells, &mAnimations, 73, 47, mObjChars, mObjPalette, 0, 72, 0);
+}
+
+void cFieldShortcut::DrawText() {
+    cMenuManager::GetInstance()->SetMenuMessage(34);
+    this->DrawMessage(mText, 32, 1, &cMenuManager::GetInstance()->mMenuMessage, false, 30, 82, 0, 0);
+}
+
+void cFieldShortcut::ClearText() {
+    MI_CpuClearFast(mText, sizeof(mText));
+}
+
+void cFieldShortcut::vfunc_20(s32 arg) {
+    if (mState == 5 || mState == 6) {
+        MI_CpuCopyFast(cMenuManager::GetInstance()->mSubOam.mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+        MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
+    }
+}
+
+void cFieldShortcut::vfunc_18() {
+    if (!mObjChars.IsAllocated()) {
+        return;
+    }
+    MI_CpuClearFast(mTextChars.GetAddress(), sizeof(mText));
+    mCells.Free();
+    mAnimations.Free();
+    cMenuManager::GetInstance()->mSubOam.Clear();
+    MI_CpuCopyFast(cMenuManager::GetInstance()->mSubOam.mObjects, (void *) HW_DB_OAM, HW_DB_OAM_SIZE);
+    cMenuManager::GetInstance()->mSubObj.FreeChars(&mObjChars);
+    cMenuManager::GetInstance()->mSubObjPalette.FreePalette(&mObjPalette);
+    cMenuManager::GetInstance()->mSubBg.FreeChars(&mBgChars);
+    cMenuManager::GetInstance()->mSubBg.FreeChars(&mBlankTile);
+    cMenuManager::GetInstance()->mSubBg.FreeChars(&mTextChars);
+    cMenuManager::GetInstance()->mSubBgPalette.FreePalette(&mBgPalette);
+    cMenuManager::GetInstance()->mSubBgPalette.FreePalette(&mTextPalette);
+    cMenuManager::GetInstance()->mSubBg.FreeScreen(&mBg0);
+    cMenuManager::GetInstance()->mSubBg.FreeScreen(&mBg1);
+    cMenuManager::GetInstance()->mSubBg.FreeScreen(&mBg2);
+    cMenuManager::GetInstance()->mSubBg.FreeScreen(&mBg3);
+    GXS_SetVisiblePlane(GX_PLANEMASK_NONE);
+}
+
+void cFieldShortcut::vfunc_1C() {
+    if (mSelf != NULL) {
+        this->vfunc_18();
+        mSelf = NULL;
+    }
+}

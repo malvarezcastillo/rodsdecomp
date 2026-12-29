@@ -24,6 +24,8 @@ public:
     /* 18 */
 
     cG2DFile();
+    // Keep the main module's destructor when this header is used in an overlay.
+    SDK_WEAK_SYMBOL virtual ~cG2DFile() {}
     virtual bool LoadData(const void *src);
     virtual bool Load(const char *path);
     virtual void Free();
