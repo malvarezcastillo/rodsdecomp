@@ -446,7 +446,7 @@ void cCharacter::vfunc_64() {
     cVecFx32 &other  = mMovement;
     switch (mMotion) {
         case 0:
-            if (GetAppearance().mKind == 2) {
+            if (GetAppearance().mKind == CharacterAppearance::KIND_NPC) {
                 ClearFlag(64);
             }
             offset.z = 0x4D;
@@ -463,7 +463,7 @@ void cCharacter::vfunc_64() {
             }
             break;
         default:
-            if (GetAppearance().mKind == 2) {
+            if (GetAppearance().mKind == CharacterAppearance::KIND_NPC) {
                 SetFlag(64);
             }
             offset.x = 0;
@@ -1087,7 +1087,8 @@ bool cCharacter::Update(fx32 elapsed) {
         if (conditions->IsActive(50)) {
             speed += FX_MulInline(speed, FX32_ONE / 10);
         }
-        if (GetAppearance().mKind != 3 && mAppearance.mUnitId >= 0 && mAppearance.mUnitId <= 18) {
+        if (GetAppearance().mKind != CharacterAppearance::KIND_HUMAN_NPC && mAppearance.mUnitId >= 0 &&
+            mAppearance.mUnitId <= 18) {
             Inventory *inventory = Inventory::GetInstance();
             int bonus            = inventory->GetEquipmentBonus(mAppearance.mUnitId, 94, false);
             if (bonus) {
@@ -1208,7 +1209,8 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
         }
         return result;
     }
-    if (GetAppearance().mKind == 0 || GetAppearance().mKind == 3) {
+    if (GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ||
+        GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC) {
         if (part <= 2) {
             if (direction <= 1) {
                 MotionSequences sequences = sPlayerSeq01;
@@ -1251,7 +1253,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 }
             }
         }
-    } else if (GetAppearance().mKind == 1) {
+    } else if (GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         if (kind <= 5 || (kind >= 6 && kind <= 7)) {
             if (motion == 1) {
                 result = 0;
@@ -1315,7 +1317,7 @@ u16 cCell3DCharacter::GetSequence(u32 kind, u32 id, u32 part, s32 dir, bool pack
                 result                    = sequences.values[motion];
             }
         }
-    } else if (GetAppearance().mKind == 2) {
+    } else if (GetAppearance().mKind == CharacterAppearance::KIND_NPC) {
         switch (id) {
             case 0: {
                 if (direction <= 1) {
@@ -1508,7 +1510,9 @@ s32 cCell3DCharacter::GetBank(u32 kind, bool pack) {
     if (pack) {
         return bank;
     }
-    if ((GetAppearance().mKind == 0 || GetAppearance().mKind == 3) && mMotion != 1 && mMotion != 9 && mMotion != 0) {
+    if ((GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ||
+         GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC) &&
+        mMotion != 1 && mMotion != 9 && mMotion != 0) {
         bank = 1;
     }
     return bank;
@@ -1546,7 +1550,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
     }
     const CharacterAppearance &appearance = GetAppearance();
     u32 parts[6];
-    if (appearance.mKind == 0 || appearance.mKind == 3) {
+    if (appearance.mKind == CharacterAppearance::KIND_PLAYER || appearance.mKind == CharacterAppearance::KIND_HUMAN_NPC) {
         parts[0] = appearance.mJob;
         parts[1] = appearance.mHead;
         parts[2] = appearance.mHeadgear;
@@ -1560,7 +1564,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
             parts[5] = 0xffff;
         }
         mJob = appearance.mJob % 17;
-    } else if (appearance.mKind == 1) {
+    } else if (appearance.mKind == CharacterAppearance::KIND_ENEMY) {
         parts[0] = appearance.mJob;
         parts[1] = 0xffff;
         parts[2] = 0xffff;
@@ -1570,7 +1574,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
         if (parts[0] == 80) {
             parts[5] = 60;
         }
-    } else if (appearance.mKind == 2) {
+    } else if (appearance.mKind == CharacterAppearance::KIND_NPC) {
         parts[0] = appearance.mJob;
         parts[1] = 0xffff;
         parts[2] = 0xffff;
@@ -1614,7 +1618,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
             if (Multiplayer::GetInstance()) {
                 localId = Multiplayer::GetInstance()->GetLocalId();
             }
-            if (mId == localId && GetAppearance().mKind == 0) {
+            if (mId == localId && GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
                 pack = true;
             }
             if (pack && (u32) i <= 2) {
@@ -1628,7 +1632,7 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
                 }
             } else {
                 mCells[i].LoadFiles(GetAppearance().mKind, parts[i], i, 0, 0, 0);
-                if (appearance.mKind != 1 && ((u32) (arg - 1) <= 1)) {
+                if (appearance.mKind != CharacterAppearance::KIND_ENEMY && ((u32) (arg - 1) <= 1)) {
                     mCells[i].LoadFiles(GetAppearance().mKind, parts[i], i, 1, 0, 0);
                 }
             }
@@ -2103,12 +2107,13 @@ void cCell3DCharacter::Draw() {
         cVecFx32 &head  = mCells[1].mOffset;
         cVecFx32 &hat   = mCells[2].mOffset;
         cVecFx32 &extra = mCells[5].mOffset;
-        if (GetAppearance().mKind == 0 || GetAppearance().mKind == 3) {
+        if (GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ||
+            GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC) {
             UpdateCellOffsets();
             body.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, body.z);
             head.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, head.z);
             hat.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, hat.z);
-        } else if (GetAppearance().mKind == 1) {
+        } else if (GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
             if (GetAppearance().mJob == 80) {
                 extra.z = -FX32_CONST(0.1);
                 body.z  = FX32_CONST(0.06);
@@ -2483,7 +2488,7 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
     CharacterAppearance appearance = GetAppearance();
 
     u32 file;
-    if (appearance.mKind == 0 || appearance.mKind == 3) {
+    if (appearance.mKind == CharacterAppearance::KIND_PLAYER || appearance.mKind == CharacterAppearance::KIND_HUMAN_NPC) {
         switch (part) {
             case 0:
                 file = appearance.mJob = id;
@@ -2578,7 +2583,7 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
     if (GetAppearance().mUnitId == 0) {
         data_020ddbbc->mMenuEnabled = false;
     }
-    if (GetAppearance().mKind != 0) {
+    if (GetAppearance().mKind != CharacterAppearance::KIND_PLAYER) {
         if (GetAppearance().mJob >= 0 && GetAppearance().mJob <= 7) {
             static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->ShowMessage(14, mName, 0);
         } else {

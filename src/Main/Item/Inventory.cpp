@@ -1197,7 +1197,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
         *sp = 0;
     }
     if (show && type != 9) {
-        s16 variant = character->GetAppearance().mKind == 1 ? 1 : 0;
+        s16 variant = character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY ? 1 : 0;
         EffectParams params;
         cVecFx32 offset(0, 0, 0);
         params.Init();
@@ -1325,14 +1325,14 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
             }
             break;
         case 6:
-            if (character->GetAppearance().mKind == 0) {
+            if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
                 if (dead == true) {
                     if (!checkOnly) {
                         character->Revive(1, true);
                     }
                     result = true;
                 }
-            } else if (character->GetAppearance().mKind == 1) {
+            } else if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                 result = true;
             }
             break;

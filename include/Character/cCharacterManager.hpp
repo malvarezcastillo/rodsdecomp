@@ -16,6 +16,14 @@ struct CharacterAppearance {
     enum UnitId {
         NETWORK_UNIT_BASE = 16
     };
+
+    enum Kind {
+        KIND_PLAYER,
+        KIND_ENEMY,
+        KIND_NPC,
+        KIND_HUMAN_NPC // drawn with the parts of a player
+    };
+
     /* 00 */ UnitId mUnitId;
     /* 04 */ s32 mJob;
     /* 08 */ s32 mHead;

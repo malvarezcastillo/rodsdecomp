@@ -997,7 +997,8 @@ void cMainEffect::DrawShortcutInfo() {
         if (!character) {
             return;
         }
-        if (character->GetAppearance().mUnitId == 20 || character->GetAppearance().mKind == 3) {
+        if (character->GetAppearance().mUnitId == 20 ||
+            character->GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC) {
             return;
         }
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 32, 176, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2, 22,

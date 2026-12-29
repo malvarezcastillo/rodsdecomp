@@ -336,7 +336,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mImpact.Start(this, mSkillId, mLevel, mCaster);
     character->mSkillId = mSkillId;
     s32 job             = character->GetAppearance().mJob;
-    if (character->GetAppearance().mKind != 1 || (job != 84 && job != 85 && job != 36)) {
+    if (character->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
         character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
@@ -417,7 +417,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mImpact.Start(this, mSkillId, mLevel, mCaster);
     character->mSkillId = mSkillId;
     s32 job             = character->GetAppearance().mJob;
-    if (character->GetAppearance().mKind != 1 || (job != 84 && job != 85 && job != 36)) {
+    if (character->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
         character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
@@ -575,7 +575,7 @@ bool cSkillObject::WaitForCastEffect() {
         if (mHasCastTime) {
             params.mId        = 253;
             cVecFx32 position = character->GetPosition();
-            if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob != 75 &&
+            if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && character->GetAppearance().mJob != 75 &&
                 character->GetAppearance().mJob != 81 && character->GetAppearance().mJob != 125) {
                 position.y += character->mFloatHeight;
             }
@@ -587,8 +587,9 @@ bool cSkillObject::WaitForCastEffect() {
             if (type != cSkillData::CATEGORY_PHYSICAL && type != cSkillData::CATEGORY_PHYSICAL_ULTIMATE && mSkillId != 186) {
                 params.mId        = type <= cSkillData::CATEGORY_CURE ? 24 : 254;
                 cVecFx32 position = character->GetPosition();
-                if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob != 75 &&
-                    character->GetAppearance().mJob != 81 && character->GetAppearance().mJob != 125) {
+                if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY &&
+                    character->GetAppearance().mJob != 75 && character->GetAppearance().mJob != 81 &&
+                    character->GetAppearance().mJob != 125) {
                     position.y += character->mFloatHeight;
                 }
                 manager->CreateEffect(&params, position, false);
@@ -704,8 +705,9 @@ bool cSkillObject::StartCast() {
         if (target) {
             position                       = target->GetPosition();
             CharacterAppearance appearance = target->GetAppearance();
-            if (appearance.mKind == 1 && appearance.mJob != 8 && appearance.mJob != 9 && appearance.mJob != 77 &&
-                appearance.mJob != 113 && appearance.mJob != 75 && appearance.mJob != 81 && appearance.mJob != 125) {
+            if (appearance.mKind == CharacterAppearance::KIND_ENEMY && appearance.mJob != 8 && appearance.mJob != 9 &&
+                appearance.mJob != 77 && appearance.mJob != 113 && appearance.mJob != 75 && appearance.mJob != 81 &&
+                appearance.mJob != 125) {
                 position.y += target->mFloatHeight;
             }
             u8 effectId     = manager->CreateEffect(&params, position, false);
@@ -720,7 +722,7 @@ bool cSkillObject::StartCast() {
         params.Init();
         params.mId        = 23;
         cVecFx32 position = character->GetPosition();
-        if (character->GetAppearance().mKind == 1 && job != 75 && job != 81 && job != 125) {
+        if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && job != 75 && job != 81 && job != 125) {
             position.y += character->mFloatHeight;
         }
         u8 effectId     = manager->CreateEffect(&params, position, true);
@@ -734,7 +736,7 @@ bool cSkillObject::StartCast() {
         params.mId = 24;
         params.mDepthOffset += FX32_CONST(0.5);
         cVecFx32 position = character->GetPosition();
-        if (character->GetAppearance().mKind == 1 && job != 75 && job != 81 && job != 125) {
+        if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && job != 75 && job != 81 && job != 125) {
             position.y += character->mFloatHeight;
         }
         manager->CreateEffect(&params, position, false);
@@ -974,7 +976,7 @@ void cSkillObject::ChoosePositions(u8 target) {
     mTarget               = -1;
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mKind == 0) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);
@@ -1035,7 +1037,7 @@ void cSkillObject::ChooseTapCount(u8 target) {
     mTarget               = target;
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mKind == 0) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);
@@ -1085,7 +1087,7 @@ void cSkillObject::ChooseRadius(u8 target) {
     mTarget          = -1;
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mKind == 0) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);
@@ -1111,7 +1113,7 @@ void cSkillObject::ChooseCharge(u8 target) {
     u8 roll               = RandomRangeInclusive(0, 99);
     cCharacter *character = data_020ddb08->GetCharacter(target);
     u8 level;
-    if (character->GetAppearance().mKind == 0) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         u16 trust         = character->mStats.mSettings.mTrust;
         cChrParam *params = cChrParam::GetInstance();
         level             = params->GetTrustLevel(trust);

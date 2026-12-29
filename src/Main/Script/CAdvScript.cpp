@@ -1377,7 +1377,7 @@ int Lua_MoveUnit(lua_State *state) {
     }
     cCharacter *character      = data_020ddb08->GetCharacter(slot);
     character->mEventMoveState = 1;
-    if (character->GetAppearance().mKind == 1) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         character->mUnk_3AC = 0;
         static_cast<cAction *>(character)->Move(pos, FX32_CONST(10), false, true, false);
     } else {
@@ -1452,10 +1452,12 @@ int Lua_SetUnitMotion(lua_State *state) {
     const s32 motions[]   = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18};
     s32 motion            = motions[lua.GetInt(2)];
     cCharacter *character = data_020ddb08->GetCharacter(lua.GetInt(1));
-    if (character->GetAppearance().mKind == 2 && character->GetAppearance().mJob == 58 && motion == 14) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_NPC && character->GetAppearance().mJob == 58 &&
+        motion == 14) {
         data_020ddbd8->PlaySound(44, -1);
     }
-    if (character->GetAppearance().mKind == 3 || character->GetAppearance().mKind == 0) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC ||
+        character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         if (character->GetAppearance().mWeapon == 0xFFFF) {
             if (motion == 4) {
                 motion = 3;

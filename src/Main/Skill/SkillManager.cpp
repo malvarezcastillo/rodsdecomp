@@ -356,7 +356,7 @@ void SkillManager::CheckTraps() {
                 }
                 Cylinder area;
                 area    = character->GetCylinder();
-                u8 side = character->GetAppearance().mKind == 0 ? 0 : 1;
+                u8 side = character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
                 if (mTraps[i].Intersects(area, side)) {
                     mTraps[i].Trigger();
                     break;
@@ -485,7 +485,7 @@ void SkillManager::SetGaugeValue(u16 value) {
 
 const AttackData *SkillManager::GetAttackData(u8 index, u8 caster) {
     cCharacter *character = data_020ddb08->GetCharacter(caster);
-    u8 side               = character->GetAppearance().mKind == 0 ? 0 : 1;
+    u8 side               = character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
     if (side == 0 && index == 0) {
         ItemType type = ITEM_CONSUMPTION;
         s32 unit      = character->GetAppearance().mUnitId;
@@ -575,13 +575,13 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 120, false) > 0) {
         cost *= 2;
     }
-    if (character->GetAppearance().mKind != 1 && cost > character->mStats.mBase.mSp) {
+    if (character->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY && cost > character->mStats.mBase.mSp) {
         return false;
     }
     if (conditions->IsActive(2)) {
         return false;
     }
-    if (character->GetAppearance().mKind == 0 && data->GetWeaponMask() != 0x1FFF) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER && data->GetWeaponMask() != 0x1FFF) {
         u8 weapon     = 0;
         ItemType type = ITEM_CONSUMPTION;
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &type, NULL);
@@ -609,7 +609,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
             break;
         case 111:
-            if (character->GetAppearance().mKind == 0 && !remote) {
+            if (character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER && !remote) {
                 u32 price    = data->GetLevel(level)->mValue;
                 s32 discount = character->mAbilities.GetSkillLevel(124);
                 if (discount != 0xFF) {
@@ -622,17 +622,17 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
             }
             break;
         case 143:
-            if (!remote && value != 0) {
+            if (!remote && value != UnitSettings::CELESTIAL_SUN) {
                 return false;
             }
             break;
         case 144:
-            if (!remote && value != 1) {
+            if (!remote && value != UnitSettings::CELESTIAL_MOON) {
                 return false;
             }
             break;
         case 145:
-            if (!remote && value != 2) {
+            if (!remote && value != UnitSettings::CELESTIAL_STAR) {
                 return false;
             }
             break;

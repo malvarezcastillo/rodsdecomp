@@ -158,7 +158,8 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
             return;
         }
     }
-    if (character->GetAppearance().mKind == 1 && (character->mStats.mSettings.mEnemyFlags & 0x10)) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY &&
+        (character->mStats.mSettings.mEnemyFlags & 0x10)) {
         return;
     }
     if ((data->GetCategory() == cSkillData::CATEGORY_PHYSICAL_DEBUFF ||
@@ -300,7 +301,7 @@ void SkillImpact::HitMagnusExorcismus(s16 target, s16 attack, bool flag) {
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus(unit, 133, false) > 0) {
         return;
     }
-    if (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == 0) {
+    if (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == UnitSettings::RACE_DEMON) {
         if (stats->mConditions.IsActive(31)) {
             mCooldown[target] = 180;
             return;
@@ -469,11 +470,11 @@ void SkillImpact::HitConditionTrap(s16 target, s16 attack, bool flag) {
     cSkillData *data      = cSkillDatabase::GetInstance()->GetSkill(id);
     cCharacter *character = data_020ddb08->GetCharacter(target);
     CharacterStats *stats = &character->mStats;
-    if (character->GetAppearance().mKind == 1) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         if (stats->mSettings.mEnemyFlags & 0x10) {
             return;
         }
-        if (mSkillId == 52 && stats->mSettings.mRace == 3) {
+        if (mSkillId == 52 && stats->mSettings.mRace == UnitSettings::RACE_PLANT) {
             return;
         }
     }
@@ -554,7 +555,7 @@ u8 SkillImpact::CreateEffect(s32 target, u16 effect) {
 void SkillImpact::KnockBack(s32 target, u16 direction, fx32 scale) {
     cCharacter *character = data_020ddb08->GetCharacter(target);
     cVecFx32 delta;
-    if (character->GetAppearance().mKind == 1 && character->GetAppearance().mJob == 36) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && character->GetAppearance().mJob == 36) {
         return;
     }
     delta.x = 0;

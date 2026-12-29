@@ -41,31 +41,31 @@ void cUnit::SetAbilities(const Ability *abilities, u8 count) {
 }
 
 void cUnit::InitSettings(s32 growthIndex) {
-    mSettings.mElement             = UnitSettings::ELEMENT_NEUTRAL;
-    mSettings.mRace                = 5;
-    mSettings.mCelestialType       = 0;
-    mSettings.mPhysicalRates[0]    = 100;
-    mSettings.mPhysicalRates[1]    = 100;
-    mSettings.mPhysicalRates[2]    = 100;
-    mSettings.mUnk_14[0]           = 100;
-    mSettings.mUnk_14[1]           = 100;
-    mSettings.mUnk_14[2]           = 100;
-    mSettings.mUnk_14[3]           = 100;
-    mSettings.mUnk_14[4]           = 100;
-    mSettings.mUnk_14[5]           = 100;
-    mSettings.mUnk_14[6]           = 100;
-    mSettings.mUnk_14[7]           = 100;
-    mSettings.mUnk_14[8]           = 100;
-    mSettings.mUnk_14[9]           = 100;
-    mSettings.mEnemyFlags          = 0;
-    mSettings.mFlags               = 0;
-    mSettings.mTrust               = 0;
-    mSettings.mRebirthCount        = 0;
-    mSettings.mInitialStatusPoints = 48;
-    mSettings.mUnk_34              = 0;
-    mSettings.mGrowthIndex         = 0;
-    mSettings.mTrust               = 300;
-    mSettings.mGrowthIndex         = growthIndex;
+    mSettings.mElement                                      = UnitSettings::ELEMENT_NEUTRAL;
+    mSettings.mRace                                         = UnitSettings::RACE_DEMI_HUMAN;
+    mSettings.mCelestialType                                = UnitSettings::CELESTIAL_SUN;
+    mSettings.mPhysicalRates[UnitSettings::PHYSICAL_SLASH]  = 100;
+    mSettings.mPhysicalRates[UnitSettings::PHYSICAL_BLUNT]  = 100;
+    mSettings.mPhysicalRates[UnitSettings::PHYSICAL_PIERCE] = 100;
+    mSettings.mUnk_14[0]                                    = 100;
+    mSettings.mUnk_14[1]                                    = 100;
+    mSettings.mUnk_14[2]                                    = 100;
+    mSettings.mUnk_14[3]                                    = 100;
+    mSettings.mUnk_14[4]                                    = 100;
+    mSettings.mUnk_14[5]                                    = 100;
+    mSettings.mUnk_14[6]                                    = 100;
+    mSettings.mUnk_14[7]                                    = 100;
+    mSettings.mUnk_14[8]                                    = 100;
+    mSettings.mUnk_14[9]                                    = 100;
+    mSettings.mEnemyFlags                                   = 0;
+    mSettings.mFlags                                        = 0;
+    mSettings.mTrust                                        = 0;
+    mSettings.mRebirthCount                                 = 0;
+    mSettings.mInitialStatusPoints                          = 48;
+    mSettings.mUnk_34                                       = 0;
+    mSettings.mGrowthIndex                                  = 0;
+    mSettings.mTrust                                        = 300;
+    mSettings.mGrowthIndex                                  = growthIndex;
 }
 
 void cUnit::SetHpSp(s32 hp, s32 sp) {

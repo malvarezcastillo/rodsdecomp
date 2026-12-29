@@ -76,6 +76,31 @@ struct UnitSettings {
         ELEMENT_UNDEAD  = 9,
     };
 
+    enum Race {
+        RACE_DEMON,
+        RACE_FISH,
+        RACE_INSECT,
+        RACE_PLANT,
+        RACE_BRUTE,
+        RACE_DEMI_HUMAN,
+        RACE_UNDEAD,
+        RACE_FORMLESS,
+        RACE_DRAGON
+    };
+
+    // Also the kind of a day.
+    enum CelestialType {
+        CELESTIAL_SUN,
+        CELESTIAL_MOON,
+        CELESTIAL_STAR
+    };
+
+    enum PhysicalRate {
+        PHYSICAL_SLASH,
+        PHYSICAL_BLUNT,
+        PHYSICAL_PIERCE
+    };
+
     /* 00 */ Element mElement;
     /* 04 */ s32 mRace;
     /* 08 */ s32 mCelestialType;

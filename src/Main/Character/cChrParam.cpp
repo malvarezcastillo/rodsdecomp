@@ -239,12 +239,12 @@ s16 cChrParam::GetPhysicalRate(s32 index, CharacterStats::Values4 values) {
         case 9:
         case 10:
         case 11:
-            return values.mValues[1];
+            return values.mValues[UnitSettings::PHYSICAL_BLUNT];
         case 1:
-            return values.mValues[0];
+            return values.mValues[UnitSettings::PHYSICAL_SLASH];
         case 3:
         case 4:
-            return values.mValues[2];
+            return values.mValues[UnitSettings::PHYSICAL_PIERCE];
     }
     return 0;
 }

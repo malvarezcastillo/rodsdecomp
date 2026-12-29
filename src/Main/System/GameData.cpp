@@ -229,7 +229,7 @@ GameData::GameData() :
     mLanguage        = 1;
     mSaveVersion     = 0;
     mDay             = 0;
-    mDayKind         = 0;
+    mDayKind         = UnitSettings::CELESTIAL_SUN;
     mMapType         = 0;
     mMapNo           = 0;
     mPosNo           = 0;
@@ -616,11 +616,11 @@ void GameData::UpdateDay() {
     RTC_GetDate(&date);
     mDay = date.day;
     if (mDay % 3 == 0) {
-        mDayKind = 2;
+        mDayKind = UnitSettings::CELESTIAL_STAR;
     } else if (mDay % 2 == 0) {
-        mDayKind = 0;
+        mDayKind = UnitSettings::CELESTIAL_SUN;
     } else {
-        mDayKind = 1;
+        mDayKind = UnitSettings::CELESTIAL_MOON;
     }
 }
 

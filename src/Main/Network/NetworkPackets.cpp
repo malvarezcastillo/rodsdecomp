@@ -276,7 +276,7 @@ bool Network::ReadAppearance(u32 offset, u16 id, CharacterAppearance *appearance
         appearance->mPalette  = (data + offset)[3];
         appearance->mHeadgear = (data + offset)[4];
         appearance->mSize     = 0;
-        appearance->mKind     = 0;
+        appearance->mKind     = CharacterAppearance::KIND_PLAYER;
         result                = true;
     }
     return result;

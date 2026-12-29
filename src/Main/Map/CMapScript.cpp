@@ -608,7 +608,7 @@ void CMapScript::LoadNpcs() {
                             tier = 9;
                         }
                         u16 hp = sGimmickHp[tier];
-                        character->mStats.SetMaxHp(hp, character->GetAppearance().mKind == 1);
+                        character->mStats.SetMaxHp(hp, character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY);
                         character->mStats.SetHp(hp);
                     }
                     break;

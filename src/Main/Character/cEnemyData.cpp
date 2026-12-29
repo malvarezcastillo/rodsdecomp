@@ -106,7 +106,7 @@ void cEnemyData::Apply(u8 slot, u8 id) {
     character->mStats.SetBaseLevel(enemy->mLevel);
     s32 hp = enemy->mHp;
     hp     = FX_MulInline(FX32_CONST(hp), hpRate);
-    character->mStats.SetMaxHp(hp >> FX32_SHIFT, character->GetAppearance().mKind == 1);
+    character->mStats.SetMaxHp(hp >> FX32_SHIFT, character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY);
     character->mStats.SetHp(hp >> FX32_SHIFT);
     character->mStats.SetSp(10000);
     character->mStats.SetMaxSp(10000);

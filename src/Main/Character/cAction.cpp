@@ -163,7 +163,7 @@ void cAction::UpdateThink(fx32 elapsed) {
             if (data_020ddb30->mFlags->Test(4000)) {
                 enabled = false;
             }
-            if (data_020ddb30->mFlags->Test(4018) && this->GetAppearance().mKind == 1) {
+            if (data_020ddb30->mFlags->Test(4018) && this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                 enabled = false;
             }
             if (!enabled && this->GetAppearance().mJob != 84 && this->GetAppearance().mJob != 85) {
@@ -617,7 +617,7 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
             this->SetFlag(0x800);
             s32 delay = mUnk_3EC;
             s32 timer = mUnk_3E8;
-            if (this->GetAppearance().mKind == 0) {
+            if (this->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
                 u8 rates[5]      = {100, 90, 80, 75, 75};
                 u8 twoHanded[5]  = {100, 90, 85, 80, 70};
                 fx32 speed[5]    = {FX32_CONST(1.1), FX32_CONST(1.2), FX32_CONST(1.3), FX32_CONST(1.4), FX32_CONST(1.5)};
@@ -650,11 +650,11 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
             fx32 duration = FX_MulInline(FX32_CONST(200 - mStats.GetAttackSpeed()), FX32_CONST(1.2));
             mUnk_3EC      = duration;
             mUnk_3E8      = 0;
-            if (this->GetAppearance().mKind == 1) {
+            if (this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                 s32 job             = this->GetAppearance().mJob;
                 cEnemyData *enemies = cEnemyData::GetInstance();
                 enemies->PlaySound(0, (u8) job);
-            } else if (this->GetAppearance().mKind == 0) {
+            } else if (this->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
                 Equipment weapon = *Inventory::GetInstance()->GetEquippedData(this->GetAppearance().mUnitId, 0);
                 u8 sounds[12]    = {16, 17, 17, 18, 18, 19, 19, 20, 21, 22, 23, 24};
                 if (weapon.mType == 0) {
@@ -694,8 +694,8 @@ static inline cFieldMenuMap *GetFieldMap() {
 static inline bool CannotSeeTarget(cAction *unit, cCharacter *target) {
     bool hidden           = false;
     CharacterStats *stats = &unit->mStats;
-    if (target->mStats.mConditions.IsActive(31) && unit->mStats.mSettings.mRace != 0 && unit->mStats.mSettings.mRace != 2 &&
-        !(stats->mSettings.mEnemyFlags & 0x10)) {
+    if (target->mStats.mConditions.IsActive(31) && unit->mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
+        unit->mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
         hidden = true;
     }
     return hidden;
@@ -1072,7 +1072,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                 }
                 if (height < FX32_CONST(0.45) && (!this->AvoidWall(goal) || mBits.mNoWallCollision)) {
                     if (mUnk_13D4) {
-                        if (this->GetAppearance().mKind == 1 && !mSoundDelay) {
+                        if (this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && !mSoundDelay) {
                             s32 job             = this->GetAppearance().mJob;
                             cEnemyData *enemies = cEnemyData::GetInstance();
                             enemies->PlaySound(2, (u8) job);
@@ -1723,7 +1723,7 @@ bool cAction::ChooseIdleAction() {
             u8 id            = mId;
             Network *network = Network::GetInstance();
             network->SendWalk(id, angle, frames);
-            if (this->GetAppearance().mKind == 1 && !mSoundDelay) {
+            if (this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && !mSoundDelay) {
                 s32 job             = this->GetAppearance().mJob;
                 cEnemyData *enemies = cEnemyData::GetInstance();
                 enemies->PlaySound(2, (u8) job);
@@ -1984,8 +1984,8 @@ s32 cAction::GetThreatTarget() {
             continue;
         }
         CharacterStats *stats = &mStats;
-        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != 0 && mStats.mSettings.mRace != 2 &&
-            !(stats->mSettings.mEnemyFlags & 0x10)) {
+        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
+            mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
             continue;
         }
         fx32 threat = mThreat[(u8) i];
@@ -2023,7 +2023,7 @@ s32 cAction::ChooseSkill(s32 rule) {
     if (!character) {
         return -1;
     }
-    bool enemy            = this->GetAppearance().mKind == 1;
+    bool enemy            = this->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY;
     CharacterStats *stats = &character->mStats;
     switch (rule) {
         case 0:
@@ -2224,7 +2224,7 @@ s8 cAction::FindBuffTarget(s32 skill) {
     if (data->GetTargetType() == 7 || data->GetTargetType() == 8 || data->GetTargetType() == 19) {
         self = true;
     }
-    if (this->GetAppearance().mKind == 0 && !self) {
+    if (this->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER && !self) {
         for (s8 i = 0; i < 3; i++) {
             cCharacter *character = data_020ddb08->GetCharacter(i);
             if (character && character->mStats.GetHp() > 0 && !character->mStats.mConditions.IsActive(condition)) {
@@ -2330,8 +2330,8 @@ s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
             continue;
         }
         CharacterStats *stats = &mStats;
-        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != 0 && mStats.mSettings.mRace != 2 &&
-            !(stats->mSettings.mEnemyFlags & 0x10)) {
+        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
+            mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
             continue;
         }
         if (!best) {
@@ -2425,8 +2425,8 @@ s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
             continue;
         }
         CharacterStats *stats = &mStats;
-        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != 0 && mStats.mSettings.mRace != 2 &&
-            !(stats->mSettings.mEnemyFlags & 0x10)) {
+        if (character->mStats.mConditions.IsActive(31) && mStats.mSettings.mRace != UnitSettings::RACE_DEMON &&
+            mStats.mSettings.mRace != UnitSettings::RACE_INSECT && !(stats->mSettings.mEnemyFlags & 0x10)) {
             continue;
         }
         if (!best) {
@@ -2817,14 +2817,14 @@ void cAction::UpdateConditions(fx32 elapsed) {
 }
 
 void cAction::UseWallCollision() {
-    if (mThink != 7 && !mBits.mHidden && this->GetAppearance().mKind != 1) {
+    if (mThink != 7 && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
         this->SetFlag(8);
     }
     this->ClearFlag(16);
 }
 
 void cAction::UseCharacterCollision() {
-    if (mThink != 7 && !mBits.mHidden && this->GetAppearance().mKind != 1) {
+    if (mThink != 7 && !mBits.mHidden && this->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
         this->ClearFlag(8);
     }
     if (mOverlapping) {
@@ -2838,7 +2838,7 @@ void cAction::InitPart() {
     cCharacterManager *manager = data_020ddb08;
     for (s32 i = 0; i < 32; i++) {
         cCharacter *parent = manager->GetCharacter(i);
-        if (parent && parent->GetAppearance().mKind == 1 && parent->GetAppearance().mJob == 80) {
+        if (parent && parent->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && parent->GetAppearance().mJob == 80) {
             mPart.mParentSlot = i;
             this->SetPosition(parent->GetPosition());
             break;

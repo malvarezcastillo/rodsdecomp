@@ -121,10 +121,10 @@ cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden)
     if (character->mBits.mUnk_07) {
         return NULL;
     }
-    if (character->GetAppearance().mKind == 1 && character->mBits.mHidden) {
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && character->mBits.mHidden) {
         return NULL;
     }
-    if (!includeHidden && character->GetAppearance().mKind == 0 && character->mBits.mHidden) {
+    if (!includeHidden && character->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER && character->mBits.mHidden) {
         return NULL;
     }
     int left, top, right, bottom;
@@ -138,7 +138,7 @@ cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden)
     NNS_G3dWorldPosToScrPos(&pos, &left, &top);
     pos = character->GetPosition();
     pos.x += radius;
-    if (character->GetAppearance().mKind == 1 &&
+    if (character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY &&
         (character->GetAppearance().mUnitId == 9 || character->GetAppearance().mUnitId == 8)) {
         pos.y += character->mFloatHeight;
     }
@@ -319,7 +319,7 @@ void FieldController::ReceivePackets() {
                                     unit->mHitCooldown = FX32_CONST(10);
                                     unit->SetFlag(1 << 14);
                                     ClearConditions(unit);
-                                    if (unit->GetAppearance().mKind == 1) {
+                                    if (unit->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
                                         cEnemyData::GetInstance()->PlaySound(1, (u8) unit->GetAppearance().mJob);
                                     }
                                 }
@@ -1102,7 +1102,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
             if (target->mMotion != 8) {
                 pos.Set(target->GetPosition());
                 switch (target->GetAppearance().mKind) {
-                    case 1: {
+                    case CharacterAppearance::KIND_ENEMY: {
                         cAction *ally;
                         if (mCharacter != -1 &&
                             (ally = static_cast<cAction *>(data_020ddb08->GetCharacter(mCharacter))) != NULL) {
@@ -1121,7 +1121,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
                         mCharacter = -1;
                         break;
                     }
-                    case 0:
+                    case CharacterAppearance::KIND_PLAYER:
                         if (!Multiplayer::IsActive() && target->GetId() != 0) {
                             this->DeselectCharacter();
                             if (target->mSkillId == 255) {
@@ -1135,8 +1135,8 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
                             }
                         }
                         break;
-                    case 2:
-                    case 3: {
+                    case CharacterAppearance::KIND_NPC:
+                    case CharacterAppearance::KIND_HUMAN_NPC: {
                         this->DeselectCharacter();
                         u8 id               = target->GetId();
                         FieldCursor *cursor = FieldCursor::GetInstance();
@@ -1348,7 +1348,7 @@ bool FieldController::UseItem(u8 source, u8 target) {
     CharacterAppearance appearance = unit->GetAppearance();
     rate                           = 0;
     if (type == 6) {
-        if (appearance.mKind == 0) {
+        if (appearance.mKind == CharacterAppearance::KIND_PLAYER) {
             if (unit->IsDead() == false) {
                 return false;
             }
@@ -1356,7 +1356,7 @@ bool FieldController::UseItem(u8 source, u8 target) {
             return false;
         }
     } else {
-        if (appearance.mKind != 0) {
+        if (appearance.mKind != CharacterAppearance::KIND_PLAYER) {
             return false;
         }
         if (type == 9) {

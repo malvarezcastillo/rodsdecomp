@@ -64,19 +64,19 @@ cCharacter *cCharacterManager::CreateCharacter(u8 slot, CharacterAppearance appe
     cCharacter *character;
     int kind = appearance.mKind;
     switch (kind) {
-        case 0:
-        case 2:
-        case 3:
+        case CharacterAppearance::KIND_PLAYER:
+        case CharacterAppearance::KIND_NPC:
+        case CharacterAppearance::KIND_HUMAN_NPC:
             character = new(0, NULL, 0) cPlayerBase(slot, appearance);
             break;
-        case 1:
+        case CharacterAppearance::KIND_ENEMY:
             character = new(0, NULL, 0) cEnemyBase(slot, appearance);
             break;
     }
     if (initialize) {
         character->vfunc_44(arg);
         character->PlayMotion(1, FX32_ONE);
-    } else if (kind == 0 || kind == 3) {
+    } else if (kind == CharacterAppearance::KIND_PLAYER || kind == CharacterAppearance::KIND_HUMAN_NPC) {
         character->mJob = appearance.mJob % 17;
     }
     mCharacters[slot] = character;
@@ -391,10 +391,10 @@ void cCharacterManager::CheckAttacks() {
         }
         u32 mask;
         switch (character->GetAppearance().mKind) {
-            case 0:
+            case CharacterAppearance::KIND_PLAYER:
                 mask = 1;
                 break;
-            case 1:
+            case CharacterAppearance::KIND_ENEMY:
                 mask = 2;
                 break;
             default:
@@ -593,7 +593,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         guaranteed = true;
     }
     if (forceCritical) {
-        damage->mType = defender->GetAppearance().mKind == 0 ? 5 : 4;
+        damage->mType = defender->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 5 : 4;
         hit           = true;
         critical      = true;
     } else {
@@ -602,11 +602,11 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             return false;
         }
         if (index == 0xff && RandomInclusive(criticalRange) <= fromStats->GetCritical()) {
-            damage->mType = defender->GetAppearance().mKind == 0 ? 5 : 4;
+            damage->mType = defender->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 5 : 4;
             hit           = true;
             critical      = true;
         } else if (guaranteed) {
-            if (defender->GetAppearance().mKind == 0) {
+            if (defender->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
                 damage->mType      = 1;
                 guaranteedHitId    = defender->mId;
                 MenuManager *menus = MenuManager::GetInstance();
@@ -646,7 +646,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             }
             if (RandomInclusive(100) <= hitChance) {
                 if (damage->mType == 9) {
-                    if (defender->GetAppearance().mKind == 0) {
+                    if (defender->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
                         damage->mType      = 1;
                         normalHitId        = defender->mId;
                         MenuManager *menus = MenuManager::GetInstance();
@@ -931,7 +931,7 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
     }
     amount = amount * rate / 100;
     if (amount > 0) {
-        damage->mType   = defender->GetAppearance().mKind == 0 ? 1 : 0;
+        damage->mType   = defender->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 1 : 0;
         damage->mAmount = amount;
     } else {
         damage->mType = 7;
@@ -981,27 +981,27 @@ bool cCharacterManager::IgnoresDefense(cCharacter *attacker, cCharacter *defende
     int unit    = attacker->GetAppearance().mUnitId;
     if (unit >= 0 && unit <= 18) {
         switch (defender->mStats.mSettings.mRace) {
-            case 0:
+            case UnitSettings::RACE_DEMON:
                 if (Inventory::GetInstance()->GetEquipmentBonus(unit, 122, false) > 0) {
                     ignore = true;
                 }
                 break;
-            case 3:
+            case UnitSettings::RACE_PLANT:
                 if (Inventory::GetInstance()->GetEquipmentBonus(unit, 123, false) > 0) {
                     ignore = true;
                 }
                 break;
-            case 4:
+            case UnitSettings::RACE_BRUTE:
                 if (Inventory::GetInstance()->GetEquipmentBonus(unit, 124, false) > 0) {
                     ignore = true;
                 }
                 break;
-            case 5:
+            case UnitSettings::RACE_DEMI_HUMAN:
                 if (Inventory::GetInstance()->GetEquipmentBonus(unit, 125, false) > 0) {
                     ignore = true;
                 }
                 break;
-            case 8:
+            case UnitSettings::RACE_DRAGON:
                 if (Inventory::GetInstance()->GetEquipmentBonus(unit, 126, false) > 0) {
                     ignore = true;
                 }
@@ -1173,15 +1173,15 @@ int cCharacterManager::GetAttackBonus(u8 source, u8 target) {
     cChrAbility *abilities = &attacker->mAbilities;
     int bonus              = 0;
     switch (defender->mStats.mSettings.mRace) {
-        case 2:
-        case 4: {
+        case UnitSettings::RACE_INSECT:
+        case UnitSettings::RACE_BRUTE: {
             int level = abilities->GetSkillLevel(49);
             if (level != 0xff) {
                 bonus = cSkillDatabase::GetInstance()->GetSkill(49)->GetLevel(level - 1)->mValue;
             }
         } break;
-        case 0:
-        case 6: {
+        case UnitSettings::RACE_DEMON:
+        case UnitSettings::RACE_UNDEAD: {
             int level = abilities->GetSkillLevel(66);
             if (level != 0xff) {
                 bonus = cSkillDatabase::GetInstance()->GetSkill(66)->GetLevel(level - 1)->mValue;
@@ -1200,8 +1200,8 @@ int cCharacterManager::GetDefenseBonus(u8 source, u8 target) {
     cChrAbility *abilities = &defender->mAbilities;
     int bonus              = 0;
     switch (attacker->mStats.mSettings.mRace) {
-        case 0:
-        case 6: {
+        case UnitSettings::RACE_DEMON:
+        case UnitSettings::RACE_UNDEAD: {
             int level = abilities->GetSkillLevel(65);
             if (level != 0xff) {
                 bonus = cSkillDatabase::GetInstance()->GetSkill(65)->GetLevel(level - 1)->mValue;
@@ -1560,7 +1560,8 @@ int cCharacterManager::GetDamageRate(cCharacter *attacker, cCharacter *target, i
                 if (skill == 113) {
                     valid = true;
                 }
-            } else if (source->mSettings.mRace == 0 || source->mSettings.mRace == 2 || (source->mSettings.mEnemyFlags & 16)) {
+            } else if (source->mSettings.mRace == UnitSettings::RACE_DEMON ||
+                       source->mSettings.mRace == UnitSettings::RACE_INSECT || (source->mSettings.mEnemyFlags & 16)) {
                 valid = true;
             }
             if (!valid) {
@@ -1640,7 +1641,7 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
             }
         }
         switch (target->mStats.mSettings.mRace) {
-            case 0:
+            case UnitSettings::RACE_DEMON:
                 rate += inventory->GetEquipmentBonus(source, 13, false);
                 if (!magic) {
                     if (RandomRangeInclusive(1, 100) <= inventory->GetEquipmentBonus(source, 111, false)) {
@@ -1651,7 +1652,7 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                     }
                 }
                 break;
-            case 1:
+            case UnitSettings::RACE_FISH:
                 rate += inventory->GetEquipmentBonus(source, 14, false);
                 if (!magic) {
                     if (hit) {
@@ -1659,10 +1660,10 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                     }
                 }
                 break;
-            case 2:
+            case UnitSettings::RACE_INSECT:
                 rate += inventory->GetEquipmentBonus(source, 15, false);
                 break;
-            case 3:
+            case UnitSettings::RACE_PLANT:
                 rate += inventory->GetEquipmentBonus(source, 16, false);
                 if (!magic) {
                     if (hit) {
@@ -1670,7 +1671,7 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                     }
                 }
                 break;
-            case 4:
+            case UnitSettings::RACE_BRUTE:
                 rate += inventory->GetEquipmentBonus(source, 17, false);
                 if (!magic) {
                     if (RandomRangeInclusive(1, 100) <= inventory->GetEquipmentBonus(source, 112, false)) {
@@ -1678,7 +1679,7 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                     }
                 }
                 break;
-            case 5:
+            case UnitSettings::RACE_DEMI_HUMAN:
                 rate += inventory->GetEquipmentBonus(source, 18, false);
                 if (!magic) {
                     if (RandomRangeInclusive(1, 100) <= inventory->GetEquipmentBonus(source, 113, false)) {
@@ -1689,7 +1690,7 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                     }
                 }
                 break;
-            case 6:
+            case UnitSettings::RACE_UNDEAD:
                 rate += inventory->GetEquipmentBonus(source, 19, false);
                 if (!magic) {
                     if (RandomRangeInclusive(1, 100) <= inventory->GetEquipmentBonus(source, 110, false)) {
@@ -1700,10 +1701,10 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                     }
                 }
                 break;
-            case 7:
+            case UnitSettings::RACE_FORMLESS:
                 rate += inventory->GetEquipmentBonus(source, 20, false);
                 break;
-            case 8:
+            case UnitSettings::RACE_DRAGON:
                 rate += inventory->GetEquipmentBonus(source, 21, false);
                 if (!magic) {
                     if (hit) {
@@ -1770,31 +1771,31 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
                 break;
         }
         switch (attacker->mStats.mSettings.mRace) {
-            case 0:
+            case UnitSettings::RACE_DEMON:
                 rate += inventory->GetEquipmentBonus(unit, 37, false);
                 break;
-            case 1:
+            case UnitSettings::RACE_FISH:
                 rate += inventory->GetEquipmentBonus(unit, 38, false);
                 break;
-            case 2:
+            case UnitSettings::RACE_INSECT:
                 rate += inventory->GetEquipmentBonus(unit, 39, false);
                 break;
-            case 3:
+            case UnitSettings::RACE_PLANT:
                 rate += inventory->GetEquipmentBonus(unit, 40, false);
                 break;
-            case 4:
+            case UnitSettings::RACE_BRUTE:
                 rate += inventory->GetEquipmentBonus(unit, 41, false);
                 break;
-            case 5:
+            case UnitSettings::RACE_DEMI_HUMAN:
                 rate += inventory->GetEquipmentBonus(unit, 42, false);
                 break;
-            case 6:
+            case UnitSettings::RACE_UNDEAD:
                 rate += inventory->GetEquipmentBonus(unit, 43, false);
                 break;
-            case 7:
+            case UnitSettings::RACE_FORMLESS:
                 rate += inventory->GetEquipmentBonus(unit, 44, false);
                 break;
-            case 8:
+            case UnitSettings::RACE_DRAGON:
                 rate += inventory->GetEquipmentBonus(unit, 45, false);
                 break;
         }
@@ -1891,15 +1892,15 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             conditions->RequestRemoval(48);
         }
         stats->AddHp(-amount);
-        if (action && attacker->GetAppearance().mKind == 0) {
+        if (action && attacker->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
             action->AddThreat(attacker->mId, FX32_CONST(amount));
             action->mThreatTimer = 150;
         }
-        if (sourceAction && attacker->GetAppearance().mKind == 1) {
+        if (sourceAction && attacker->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
             sourceAction->AddThreat(defender->mId, FX32_CONST(-amount));
         }
         hit = true;
-    } else if (defender->GetAppearance().mKind == 1) {
+    } else if (defender->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
         action->AddThreat(attacker->mId, FX32_CONST(5));
     }
     CharacterStats *from = &attacker->mStats;
@@ -1922,7 +1923,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
         }
     }
     MenuManager::GetInstance()->mSubMenu->mRedraw = true;
-    if (hit && attacker->GetAppearance().mKind == 0) {
+    if (hit && attacker->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         Equipment weapon    = *Inventory::GetInstance()->GetEquippedData(attacker->GetAppearance().mUnitId, 0);
         const u8 sounds[12] = {25, 26, 26, 27, 27, 28, 28, 29, 30, 31, 25, 29};
         if (!weapon.mType) {
@@ -1965,7 +1966,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             cChrParam *params = cChrParam::GetInstance();
             stats->UpdateTrust(stats->mSettings.mTrust + params->mTrustChanges[5]);
         }
-        if (defender->GetAppearance().mKind == 1) {
+        if (defender->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
             int job = defender->GetAppearance().mJob;
             cEnemyData::GetInstance()->PlaySound(1, (u8) job);
             SkillManager::GetInstance()->StopDuplicates(0xff, 23, target);
@@ -2243,7 +2244,7 @@ void cCharacterManager::UpdateNpcMotions(fx32 elapsed) {
             continue;
         }
         int job = character->GetAppearance().mJob;
-        if (((job >= 18 && job <= 22) || job == 69) && character->GetAppearance().mKind == 2 &&
+        if (((job >= 18 && job <= 22) || job == 69) && character->GetAppearance().mKind == CharacterAppearance::KIND_NPC &&
             !CAdvManager::GetInstance()->mScript->IsRunning()) {
             if (character->mNpcMotionTime >= FX32_CONST(200)) {
                 character->PlayMotion(14, FX32_ONE);
@@ -2264,9 +2265,9 @@ cCharacter *cCharacterManager::ReplaceCharacter(CharacterAppearance appearance, 
         DeleteCharacter(slot);
     }
     int arg = 0;
-    if (appearance.mKind == 2) {
+    if (appearance.mKind == CharacterAppearance::KIND_NPC) {
         arg = 3;
-    } else if (appearance.mKind == 1) {
+    } else if (appearance.mKind == CharacterAppearance::KIND_ENEMY) {
         arg = 1;
     } else if (mode != 5) {
         arg = mode;
@@ -2343,17 +2344,17 @@ u8 cCharacterManager::LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *ap
     cCharacter *character;
     switch (type) {
         case 19:
-            data.mKind = 1;
+            data.mKind = CharacterAppearance::KIND_ENEMY;
             first      = 3;
             last       = 13;
             break;
         case 20:
-            data.mKind = 2;
+            data.mKind = CharacterAppearance::KIND_NPC;
             first      = 13;
             last       = 32;
             break;
         case 21:
-            data.mKind = 3;
+            data.mKind = CharacterAppearance::KIND_HUMAN_NPC;
             first      = 13;
             last       = 32;
             if (id >= 90 && id <= 109) {
@@ -2375,7 +2376,7 @@ u8 cCharacterManager::LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *ap
             if (Inventory::GetInstance()->GetEquippedItem(type, SLOT_HELMET, &head, &headId)) {
                 data.mHeadgear = gJobData.GetHeadgear(headId);
             }
-            data.mKind = 3;
+            data.mKind = CharacterAppearance::KIND_HUMAN_NPC;
             break;
     }
     for (; first < last; first++) {
@@ -2385,7 +2386,7 @@ u8 cCharacterManager::LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *ap
         }
         ReplaceCharacter(data, i, arg, true);
         character = GetCharacter(i);
-        if (data.mKind == 1) {
+        if (data.mKind == CharacterAppearance::KIND_ENEMY) {
             cEnemyData::GetInstance()->Apply(i, data.mJob);
             if (character->mStats.mSettings.mEnemyFlags & 32) {
                 character->mBits.mShadowHidden = 1;
@@ -2396,7 +2397,7 @@ u8 cCharacterManager::LoadUnit(s32 type, u8 id, s32 arg, CharacterAppearance *ap
             if (character->GetAppearance().mJob == 84 || character->GetAppearance().mJob == 85) {
                 static_cast<cAction *>(character)->InitPart();
             }
-        } else if (data.mKind == 2 || data.mKind == 3) {
+        } else if (data.mKind == CharacterAppearance::KIND_NPC || data.mKind == CharacterAppearance::KIND_HUMAN_NPC) {
             character->mBits.mImmovable = 1;
         }
         slot = i;
@@ -2765,8 +2766,8 @@ void cCharacterManager::GiveExp(CharacterStats *enemy) {
             continue;
         }
         int bonus = 0;
-        if (kind == 2) {
-            if (enemy->mSettings.mCelestialType == 2) {
+        if (kind == UnitSettings::CELESTIAL_STAR) {
+            if (enemy->mSettings.mCelestialType == UnitSettings::CELESTIAL_STAR) {
                 int level = abilities->GetSkillLevel(148);
                 if (level != 0xff) {
                     bonus = cSkillDatabase::GetInstance()->GetSkill(148)->GetLevel(level - 1)->mValue;
@@ -2779,7 +2780,7 @@ void cCharacterManager::GiveExp(CharacterStats *enemy) {
                     bonus = cSkillDatabase::GetInstance()->GetSkill(146)->GetLevel(level - 1)->mValue;
                 }
             }
-        } else if (enemy->mSettings.mCelestialType == 1) {
+        } else if (enemy->mSettings.mCelestialType == UnitSettings::CELESTIAL_MOON) {
             int level = abilities->GetSkillLevel(147);
             if (level != 0xff) {
                 bonus = cSkillDatabase::GetInstance()->GetSkill(147)->GetLevel(level - 1)->mValue;
@@ -3047,7 +3048,7 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     appearance->mShield     = 0xffff;
     appearance->mHeadgear   = 0xffff;
     appearance->mSize       = 0;
-    appearance->mKind       = 0;
+    appearance->mKind       = CharacterAppearance::KIND_PLAYER;
     appearance->mWeaponType = 0;
     int gender              = RandomInclusive(1);
     int job                 = 6;
@@ -3068,43 +3069,43 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     if (baseLevel <= 0) {
         baseLevel = 1;
     }
-    settings->mElement             = UnitSettings::ELEMENT_NEUTRAL;
-    settings->mRace                = 5;
-    settings->mCelestialType       = 0;
-    settings->mPhysicalRates[0]    = 100;
-    settings->mPhysicalRates[1]    = 100;
-    settings->mPhysicalRates[2]    = 100;
-    settings->mUnk_14[0]           = 100;
-    settings->mUnk_14[1]           = 100;
-    settings->mUnk_14[2]           = 100;
-    settings->mUnk_14[3]           = 100;
-    settings->mUnk_14[4]           = 100;
-    settings->mUnk_14[5]           = 100;
-    settings->mUnk_14[6]           = 100;
-    settings->mUnk_14[7]           = 100;
-    settings->mUnk_14[8]           = 100;
-    settings->mUnk_14[9]           = 100;
-    settings->mEnemyFlags          = 0;
-    settings->mFlags               = 0;
-    settings->mTrust               = 0;
-    settings->mRebirthCount        = 0;
-    settings->mInitialStatusPoints = 48;
-    settings->mUnk_34              = 0;
-    settings->mGrowthIndex         = 0;
-    settings->mTrust               = 300;
-    settings->mGrowthIndex         = growth;
-    appearance->mJob               = job + gender * 17;
-    appearance->mHead              = hair + gender * 23;
-    appearance->mPalette           = color + gender * 8;
-    stats->mStr                    = 1;
-    stats->mInt                    = 1;
-    stats->mVit                    = 1;
-    stats->mAgi                    = 1;
-    stats->mDex                    = 1;
-    stats->mLuk                    = 1;
-    stats->mDefense                = 0;
-    stats->mMagicDefense           = 0;
-    stats->mBaseLevel              = 1;
+    settings->mElement                                      = UnitSettings::ELEMENT_NEUTRAL;
+    settings->mRace                                         = UnitSettings::RACE_DEMI_HUMAN;
+    settings->mCelestialType                                = UnitSettings::CELESTIAL_SUN;
+    settings->mPhysicalRates[UnitSettings::PHYSICAL_SLASH]  = 100;
+    settings->mPhysicalRates[UnitSettings::PHYSICAL_BLUNT]  = 100;
+    settings->mPhysicalRates[UnitSettings::PHYSICAL_PIERCE] = 100;
+    settings->mUnk_14[0]                                    = 100;
+    settings->mUnk_14[1]                                    = 100;
+    settings->mUnk_14[2]                                    = 100;
+    settings->mUnk_14[3]                                    = 100;
+    settings->mUnk_14[4]                                    = 100;
+    settings->mUnk_14[5]                                    = 100;
+    settings->mUnk_14[6]                                    = 100;
+    settings->mUnk_14[7]                                    = 100;
+    settings->mUnk_14[8]                                    = 100;
+    settings->mUnk_14[9]                                    = 100;
+    settings->mEnemyFlags                                   = 0;
+    settings->mFlags                                        = 0;
+    settings->mTrust                                        = 0;
+    settings->mRebirthCount                                 = 0;
+    settings->mInitialStatusPoints                          = 48;
+    settings->mUnk_34                                       = 0;
+    settings->mGrowthIndex                                  = 0;
+    settings->mTrust                                        = 300;
+    settings->mGrowthIndex                                  = growth;
+    appearance->mJob                                        = job + gender * 17;
+    appearance->mHead                                       = hair + gender * 23;
+    appearance->mPalette                                    = color + gender * 8;
+    stats->mStr                                             = 1;
+    stats->mInt                                             = 1;
+    stats->mVit                                             = 1;
+    stats->mAgi                                             = 1;
+    stats->mDex                                             = 1;
+    stats->mLuk                                             = 1;
+    stats->mDefense                                         = 0;
+    stats->mMagicDefense                                    = 0;
+    stats->mBaseLevel                                       = 1;
     RaiseStats(stats, job, 24, growth);
     stats->mBaseLevel = 1;
     stats->mBaseExp   = 0;
@@ -3215,7 +3216,8 @@ void cCharacterManager::SetHidden(bool hidden) {
 cCharacter *cCharacterManager::FindEnemy(int job) {
     for (int i = 0; i < 32; ++i) {
         cCharacter *character = mCharacters[i];
-        if (character && character->GetAppearance().mKind == 1 && job == character->GetAppearance().mJob) {
+        if (character && character->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY &&
+            job == character->GetAppearance().mJob) {
             return character;
         }
     }

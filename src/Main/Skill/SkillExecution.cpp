@@ -203,7 +203,7 @@ void SkillExecution::Execute() {
     MenuManager::GetInstance()->mSubMenu->mRedraw = true;
     CAdvScript *script                            = CAdvManager::GetInstance()->mScript;
     if (!script->IsRunning() && !FadeManager::GetInstance()->mFading && data->GetCategory() != cSkillData::CATEGORY_TRAP) {
-        if (caster->GetAppearance().mKind == 1 && data->GetSoundId() == 0xffff) {
+        if (caster->GetAppearance().mKind == CharacterAppearance::KIND_ENEMY && data->GetSoundId() == 0xffff) {
             cEnemyData::GetInstance()->PlaySound(0, (u8) caster->GetAppearance().mJob);
         } else if (data->GetSoundId()) {
             SoundManager *sound = data_020ddbd8;
@@ -227,7 +227,7 @@ void SkillExecution::Execute() {
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus((u32) unit, 120, false) > 0) {
         cost *= 2;
     }
-    if (caster->GetAppearance().mKind != 1) {
+    if (caster->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY) {
         caster->mStats.AddSp(-cost);
     }
     abilities->IncrementUses(mSkillId);
@@ -427,7 +427,8 @@ void SkillExecution::ApplyCondition() {
     if (data->GetInitialEffect()) {
         AttachEffect(data->GetInitialEffect(), target->GetId());
     }
-    if (mSkillId == 68 && (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == 0)) {
+    if (mSkillId == 68 &&
+        (stats->mSettings.mElement == UnitSettings::ELEMENT_UNDEAD || stats->mSettings.mRace == UnitSettings::RACE_DEMON)) {
         if (!(stats->mSettings.mEnemyFlags & 0x10)) {
             conditions->Add(22, level->mConditionDuration << FX32_SHIFT, level->mValue, level->mValue2);
         }
@@ -1038,7 +1039,7 @@ void SkillExecution::Attack() {
     u16 angle              = caster->mDirection;
     const cVecFx32 &origin = caster->GetPosition();
     CreateAttack(params, origin, angle, mCaster, data->GetAttackDelay() << FX32_SHIFT);
-    if (mSkillId == 111 && caster->GetAppearance().mKind == 0) {
+    if (mSkillId == 111 && caster->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER) {
         if (Multiplayer::IsActive()) {
             local = 0;
             if (Multiplayer::GetInstance()) {
@@ -1348,7 +1349,7 @@ void SkillExecution::SetDamageTrap() {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    s32 side                 = caster->GetAppearance().mKind == 0 ? 0 : 1;
+    s32 side                 = caster->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
     SkillManager *manager = SkillManager::GetInstance();
@@ -1362,7 +1363,7 @@ void SkillExecution::SetConditionTrap() {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     cAction *caster          = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
-    s32 side                 = caster->GetAppearance().mKind == 0 ? 0 : 1;
+    s32 side                 = caster->GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ? 0 : 1;
     PlayMotion(mCaster);
     cSkillObject *skill   = mSkill;
     SkillManager *manager = SkillManager::GetInstance();
