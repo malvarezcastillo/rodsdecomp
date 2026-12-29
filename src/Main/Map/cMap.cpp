@@ -406,7 +406,7 @@ void cMap::Unload(bool freeScript) {
     }
 }
 
-cMap::Model *cMap::GetMotion(u8 index) {
+cMap::Model *cMap::GetModel(u8 index) {
     return &mModels[index];
 }
 
@@ -556,15 +556,15 @@ void cMap::DrawCollision() {
 }
 
 void cMap::StartMotion(u16 index) {
-    this->GetMotion(index)->Play();
+    this->GetModel(index)->Play();
 }
 
 void cMap::StopMotion(u16 index) {
-    this->GetMotion(index)->Stop();
+    this->GetModel(index)->Stop();
 }
 
 void cMap::ShowModel(u16 index, bool visible) {
-    this->GetMotion(index)->mVisible = visible;
+    this->GetModel(index)->mVisible = visible;
 }
 
 static inline bool IsLocalMultiplayer() {
@@ -736,6 +736,7 @@ void cMap::CreateMultiDungeon() {
             for (int i = 0; i < 13; ++i) {
                 sum += sGimmickWeights[group][i];
             }
+            // Original bug: the roll can be 0, which selects the first gimmick even if its weight is 0.
             int roll = RandomInclusive(sum);
             sum      = 0;
             for (int i = 0; i < 13; ++i) {

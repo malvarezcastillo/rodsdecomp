@@ -1,12 +1,8 @@
 #include "System/cOverlayManager.hpp"
 #include "System/Memory.hpp"
+#include "System/Nitro.hpp"
 
 #include <string.h>
-
-extern "C" {
-BOOL FS_LoadOverlay(u32 target, u32 id);
-BOOL FS_UnloadOverlay(u32 target, u32 id);
-}
 
 // Last logical ID of each slot
 static u32 sLastIds[OVERLAY_SLOT_COUNT] = {6, 52, 61, 63};
@@ -42,14 +38,14 @@ void cOverlayManager::Load(u32 id) {
     }
     this->Unload(slot);
     mLoadedIds[slot] = id;
-    FS_LoadOverlay(0, sOverlayNumbers[id]);
+    FS_LoadOverlay(MI_PROCESSOR_ARM9, sOverlayNumbers[id]);
 }
 
 void cOverlayManager::Unload(s32 slot) {
     if (mLoadedIds[slot] == -1) {
         return;
     }
-    FS_UnloadOverlay(0, sOverlayNumbers[mLoadedIds[slot]]);
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, sOverlayNumbers[mLoadedIds[slot]]);
     mLoadedIds[slot] = -1;
 }
 

@@ -1,3 +1,4 @@
+#include "Character/SharedTables.hpp"
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Graphics/cNtrPack.hpp"
@@ -11,9 +12,6 @@
 #include "System/cFile.hpp"
 
 #include <stdio.h>
-
-extern u16 gSkillIcons[];
-extern u16 gConsumptionIcons[];
 
 static const PaletteTiming sPaletteTiming = {{11, 9, 9, 9, 35, 9, 9, 9}};
 

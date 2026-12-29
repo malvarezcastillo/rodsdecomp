@@ -45,7 +45,7 @@ BOOL func_ov062_02193e10(void (*callback)(int event)) {
     OSOwnerInfo owner;
     OSTick start;
 
-    // The original reloads the work pointer after storing the tick, just before WM initialization.
+    // Fake match: the original reads the work pointer again after it stores the tick, just before the WM initialization.
     UsbWork *volatile *work = &sUsb;
 
     sUsb = func_ov062_02199914(sizeof(UsbWork), 32);

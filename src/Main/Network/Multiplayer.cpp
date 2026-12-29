@@ -247,6 +247,7 @@ u16 Multiplayer::GetTimeLeft(int timer) {
     if (timer == 1) {
         start = &mStartTime2;
     }
+    // Original bug: this ignores the duration that SetTimer stores, so a player who received a time sends on a longer one.
     time           = 3000;
     OSTick elapsed = OS_TicksToMilliSeconds(OS_GetTick() - *start);
     if (elapsed <= time) {

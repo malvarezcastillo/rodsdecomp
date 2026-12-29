@@ -597,7 +597,7 @@ void func_ov062_0219a2d0(UtilList *list, void *node);
 void func_ov062_0219a2e0(UtilList *list, void *node);
 
 // main_dwcutil.c
-int func_ov062_021839cc(void *work, int language, int param);
+int DWC_StartUtility(void *work, int language, int param);
 void func_ov062_02183e88(UtilSceneFunc scene);
 void func_ov062_02183e98(int step, int buttons);
 void func_ov062_02183eac(int *step, int *buttons);

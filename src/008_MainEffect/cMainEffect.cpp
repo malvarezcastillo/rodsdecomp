@@ -1,5 +1,6 @@
 #include "008_MainEffect/cMainEffect.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cAction.hpp"
 #include "Character/cCharacterManager.hpp"
 #include "Character/cEnemyData.hpp"
@@ -30,11 +31,6 @@
 #include <string.h>
 
 #pragma thumb on
-
-extern u8 gMapCategories[];
-extern u16 gMapNameMessages[];
-extern u16 gSkillIcons[];
-extern u16 gConsumptionIcons[];
 
 static const s32 sShortcutFrames[][2] = {{5, 23}, {26, 27}, {28, 29}};
 

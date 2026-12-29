@@ -1,4 +1,5 @@
 #include "System/GameData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacter.hpp"
 #include "Character/cChrParam.hpp"
 #include "Character/cFnpcParamDatabase.hpp"
@@ -33,8 +34,6 @@
 #include <string.h>
 
 #pragma thumb on
-
-extern u8 gMapCategories[];
 
 static s16 sNameCount    = 26;
 static s16 sMessageCount = 12;

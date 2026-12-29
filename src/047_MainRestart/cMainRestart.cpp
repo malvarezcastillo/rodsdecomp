@@ -386,7 +386,7 @@ void cMainRestart::Release() {
     if (this != NULL) {
         this->FreeGraphics();
         if (mSaveData) {
-            // The original uses the array deallocator for this fixed-size save image.
+            // Original bug: this uses the array deallocator for a save image that is not an array.
             operator delete[](mSaveData);
             mSaveData = NULL;
         }

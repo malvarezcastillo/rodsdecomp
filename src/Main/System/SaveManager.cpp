@@ -491,7 +491,7 @@ SaveManager::Result SaveManager::Poll() {
                 break;
             case CARD_RESULT_INVALID_PARAM:
             case CARD_RESULT_UNSUPPORTED:
-                // The original leaves the result unset for these two codes.
+                // Original bug: the result stays unset for these two codes.
                 break;
             case CARD_RESULT_TIMEOUT:
                 result = TIMEOUT;

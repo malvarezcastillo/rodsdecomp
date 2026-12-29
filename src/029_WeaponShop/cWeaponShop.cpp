@@ -10,12 +10,11 @@
 #include "Skill/cSkillDatabase.hpp"
 #include "Sound/SoundManager.hpp"
 
+#include "Character/SharedTables.hpp"
 #include "Menu/EquipmentPreview.hpp"
 #include "Menu/MenuFace.hpp"
 #include <nitro/fs.h>
 #include <stdio.h>
-
-extern u16 gCardSlotSequences[4][5];
 
 namespace WeaponShop {
 

@@ -10,11 +10,10 @@
 #include "Skill/cSkillDatabase.hpp"
 #include "Sound/SoundManager.hpp"
 
+#include "Character/SharedTables.hpp"
 #include "Menu/EquipmentPreview.hpp"
 #include "Network/Network.hpp"
 #include <stdio.h>
-
-extern u16 gCardSlotSequences[4][5];
 
 namespace ItemShopSell {
 

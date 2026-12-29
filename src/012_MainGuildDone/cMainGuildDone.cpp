@@ -112,6 +112,8 @@ void cMainGuildDone::Init() {
             job = appearance.mJob % 17;
             memset(&mods, 0, sizeof(mods));
             cChrParam::GetInstance()->SetJobBonuses(&mods, job, stats.mJobLevel);
+            // Original bug: no unit is of kind 4. The game means mWeaponType, and calculates the attack of archers as melee
+            // here.
             cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, ITEM_TYPE_COUNT, ITEM_TYPE_COUNT,
                                                 appearance.mKind == 4, false);
 
@@ -134,7 +136,7 @@ void cMainGuildDone::Init() {
             gCharacterManager->AddPartyMember(gGameData->mPartyIds[1], 1, true);
             gCharacterManager->AddPartyMember(gGameData->mPartyIds[2], 2, true);
         }
-    // Fall through to the updated unit's stats.
+            // Fall through to the updated unit's stats.
         case 19: {
             ItemType left, right;
             MenuManager *selection = MenuManager::GetInstance();
@@ -165,6 +167,8 @@ void cMainGuildDone::Init() {
             menu = MenuManager::GetInstance();
             inv  = Inventory::GetInstance();
             inv->GetEquippedItem(menu->GetCharacterSlot(), SLOT_RIGHT_HAND, &right, NULL);
+            // Original bug: no unit is of kind 4. The game means mWeaponType, and calculates the attack of archers as melee
+            // here.
             cChrParam::GetInstance()->CalcStats(&stats, &mods, &rates, job, left, right, appearance.mKind == 4, false);
             slot = MenuManager::GetInstance()->GetCharacterSlot();
             mMessage.Format(gGameData->GetUnit(slot)->mName);

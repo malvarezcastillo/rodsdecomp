@@ -144,7 +144,7 @@ s32 cGuildManager::GetQuestResult() {
 }
 
 void cGuildManager::UpdateOrderAble(s16 town) {
-    // The original leaves list uninitialized for town IDs outside the switch.
+    // Original bug: list stays uninitialized for town IDs outside the switch.
     s32 i, list;
     bool unlocked;
     s32 pages;

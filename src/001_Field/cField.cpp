@@ -1,5 +1,6 @@
 #include "008_MainEffect/cMainEffect.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cAction.hpp"
 #include "Effect/EffectManager.hpp"
 #include "Effect/cPartikun.hpp"
@@ -31,8 +32,6 @@
 
 #pragma thumb on
 
-extern u8 gMapCategories[];
-
 class cField : public cBase3DScene {
 public:
     class CharacterSize : public cDisplayDirect {
@@ -46,6 +45,7 @@ public:
     /* 1D8 */ u8 mUnk_1D8;
     /* 1D9 */ bool mDrawCollision;
     /* 1DA */ bool mDrawMap;
+    /* 1DB */ u8 mUnk_1DB;
     /* 1DC */ u8 mUnk_1DC[12];
     /* 1E8 */ Scene3DSettings mSettings;
     /* 36C */ u8 mSettingsIndex;
@@ -367,7 +367,7 @@ void cField::LoadData() {
             MenuManager::GetInstance()->InitMenus();
         }
         if (!CAdvManager::GetInstance()->mScript->IsRunning() || MenuManager::GetInstance()->GetPreviousMode() == 1) {
-            // The original checks map type 6 twice.
+            // Original bug: this checks map type 6 twice.
             if (GetGameData()->mMapType == GameData::MAP_GUILD_1 || GetGameData()->mMapType == GameData::MAP_GUILD_2 ||
                 GetGameData()->mMapType == GameData::MAP_GUILD_2) {
                 gCharacterManager->DeleteNpcs();
@@ -777,7 +777,7 @@ void cField::UpdateNetwork(bool local, bool wifi) {
                 if (!(cycle & 1)) {
                     u16 sender = multi->GetLocalId();
                     network->SendHpSp(sender, id, slot, character->mStats.GetHp(), character->mStats.mBase.mSp);
-                // The original uses OR here, so every movement state qualifies.
+                // Original bug: with OR instead of AND, every movement state qualifies.
                 } else if (character->mEventMoveState != 1 || character->mEventMoveState != 7) {
                     cVecFx32 position = character->GetPosition();
                     network->SendPosition(multi->GetLocalId(), id, slot, position);

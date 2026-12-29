@@ -1,5 +1,6 @@
 #include "008_MainEffect/cMainEffect.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cAction.hpp"
 #include "Character/cChrParam.hpp"
 #include "Character/cEnemyData.hpp"
@@ -22,8 +23,6 @@
 #include <string.h>
 
 #pragma thumb on
-
-extern u8 gMapCategories[];
 
 struct MotionEffects {
     /* 00 */ const cCharacter::MotionEffect *common;

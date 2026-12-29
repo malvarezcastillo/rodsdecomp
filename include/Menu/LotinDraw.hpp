@@ -1,6 +1,6 @@
 #pragma once
 
-extern u16 gCardSlotSequences[4][5];
+#include "Character/SharedTables.hpp"
 
 namespace MultiMenu {
     inline void DrawNextLabel(LotinMenu &menu) {

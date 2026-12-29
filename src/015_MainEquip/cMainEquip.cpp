@@ -1,5 +1,6 @@
 #include "053_FieldMenu/cFieldMenu.hpp"
 #include "058_FieldDetails/cFieldDetails.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacter.hpp"
 #include "Character/cUnit.hpp"
 #include "Graphics/FadeManager.hpp"
@@ -15,8 +16,6 @@
 
 #include <stdio.h>
 #include <string.h>
-
-extern u16 gCardSlotSequences[4][5];
 
 static const MenuRect sButtons[]          = {{224, 176, 255, 192}, {224, 0, 255, 15},   {6, 15, 46, 41},     {42, 15, 82, 41},
                                              {78, 15, 118, 41},    {15, 40, 239, 55},   {15, 56, 239, 71},   {15, 72, 239, 87},
@@ -254,6 +253,7 @@ void cMainEquip::LoadGraphics() {
     this->InitFaces();
     MenuPalette gray;
     gray.Load(gGameData->Get2DPath("/up_menu/face/sis1708_gray_m.NCLR"));
+    // Original bug: this replaces the palette for men before it is copied, so both get the one for women.
     gray.Load(gGameData->Get2DPath("/up_menu/face/sis1788_gray_f.NCLR"));
     LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mGrayMale, &gray);
     LoadObjPalette(MenuManager::GetInstance()->GetMainObjPalette(), &mGrayFemale, &gray);

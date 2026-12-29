@@ -2,6 +2,7 @@
 #include "008_MainEffect/cMainEffect.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
 #include "Character/JobData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cChrParam.hpp"
 #include "Character/cEnemyBase.hpp"
 #include "Character/cEnemyData.hpp"
@@ -32,7 +33,6 @@
 
 #pragma thumb on
 
-extern u8 gMapCategories[];
 cCharacterManager *gCharacterManager;
 // Keep the unreferenced word at 020b5fc4 with the death motion. Only the second word is read.
 static const int sDeathMotion[2] = {-5, cCharacter::MOTION_DEAD};
@@ -3061,8 +3061,10 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     if (job >= 8) {
         job += 7;
     }
-    int hair           = RandomInclusive(22);
-    int color          = RandomInclusive(7);
+    int hair  = RandomInclusive(22);
+    int color = RandomInclusive(7);
+    // Original bug: RaiseStats finds the group of a job in another way than (job - 1) / 2, so the numbers don't fit. Jobs 2
+    // and 3 can get the growth of the next group, and jobs 5, 6 and 15 never use some of theirs.
     const u8 counts[9] = {4, 3, 2, 3, 3, 3, 3, 1, 1};
     u8 growth          = RandomRangeInclusive(0, counts[(job - 1) / 2] - 1);
     *person            = RandomRangeInclusive(0, 6);
@@ -3174,6 +3176,8 @@ void cCharacterManager::RaiseSkill(s32 job, cChrAbility *abilities, s32 person) 
             if (job >= 8) {
                 rank = 1;
             }
+            // Original bug: cChrAbility::AddSkill reads the weight at person + 7 * rank. This reads 7 * person * rank, which
+            // ignores the person for the first jobs, and leaves the table for person 2 and up.
             column = rank * group;
 
             candidates[count].mSkillId = id;

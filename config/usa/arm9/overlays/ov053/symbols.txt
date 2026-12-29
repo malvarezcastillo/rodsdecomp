@@ -18,8 +18,6 @@ _ZN10cFieldMenu13DrawAttributeEPvttsiittib kind:function(thumb,size=0xc0) addr:0
 _ZN10cFieldMenu8DrawStatEPvtisitti kind:function(thumb,size=0x74) addr:0x0215bb2c
 _ZN10cFieldMenu9DrawIconsEv kind:function(thumb,size=0x2e8) addr:0x0215bba0
 _ZN10cFieldMenu9DrawStatsEv kind:function(thumb,size=0x1880) addr:0x0215be88
-.L_0215c890 kind:label(thumb) addr:0x0215c890
-.L_0215d6c8 kind:label(thumb) addr:0x0215d6c8
 _ZN10cFieldMenu8DrawTextEv kind:function(thumb,size=0x5b4) addr:0x0215d708
 _ZN10cFieldMenu9ClearTextEv kind:function(thumb,size=0x2c) addr:0x0215dcbc
 _ZN10cFieldMenu6VBlankEi kind:function(thumb,size=0x60) addr:0x0215dce8

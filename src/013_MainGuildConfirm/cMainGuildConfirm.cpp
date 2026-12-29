@@ -98,6 +98,8 @@ void cMainGuildConfirm::Init() {
             job                    = appearance.mJob % 17;
             memset(&mods, 0, sizeof(mods));
             cChrParam::GetInstance()->SetJobBonuses(&mods, job, stats.mJobLevel);
+            // Original bug: no unit is of kind 4. The game means mWeaponType, and calculates the attack of archers as melee
+            // here.
             cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, ITEM_TYPE_COUNT, ITEM_TYPE_COUNT,
                                                 appearance.mKind == 4, false);
 
@@ -134,6 +136,8 @@ void cMainGuildConfirm::Init() {
             menu   = MenuManager::GetInstance();
             params = cChrParam::GetInstance();
             params->AddEquipmentRates(&rates, menu->GetCharacterSlot(), 0);
+            // Original bug: no unit is of kind 4. The game means mWeaponType, and calculates the attack of archers as melee
+            // here.
             cChrParam::GetInstance()->CalcStats(&stats, &mods, &rates, job, set.mItems[1].mType, set.mItems[0].mType,
                                                 appearance.mKind == 4, false);
 

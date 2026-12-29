@@ -2321,7 +2321,7 @@ _ZN4cMap4LoadEihb kind:function(thumb,size=0x284) addr:0x0204a600
 _ZN5CFlag4TestEi kind:function(arm,size=0x30) addr:0x0204a884
 _ZNK4cMap13IsModelHiddenEiht kind:function(thumb,size=0x158) addr:0x0204a8b4
 _ZN4cMap6UnloadEb kind:function(thumb,size=0xfc) addr:0x0204aa0c
-_ZN4cMap9GetMotionEh kind:function(thumb,size=0xc) addr:0x0204ab08
+_ZN4cMap8GetModelEh kind:function(thumb,size=0xc) addr:0x0204ab08
 _ZNK4cMap9GetGroundEPN7cApfBin6GroundERK7VecFx32 kind:function(thumb,size=0x98) addr:0x0204ab14
 _ZNK4cMap9GetGroundEPN7cApfBin6GroundERK8Cylinder kind:function(thumb,size=0x98) addr:0x0204abac
 _ZNK4cMap15ResolveMovementEP7VecFx32RK8CylinderRKS0_ kind:function(thumb,size=0x92) addr:0x0204ac44
@@ -2937,7 +2937,6 @@ _ZN11MenuManager8InitMenuEb kind:function(thumb,size=0x28) addr:0x02060a48
 _ZN11MenuManager9InitMenusEv kind:function(thumb,size=0x178) addr:0x02060a70
 _ZN11MenuManager12ReleaseMenusEbb kind:function(thumb,size=0x2c) addr:0x02060be8
 _ZN11MenuManager8LoadMenuEbi kind:function(thumb,size=0x9f0) addr:0x02060c14
-.L_02061598 kind:label(thumb) addr:0x02061598
 _ZN11MenuManager4DrawEv kind:function(thumb,size=0x2c) addr:0x02061604
 _ZN11MenuManager6UpdateEi kind:function(thumb,size=0x54) addr:0x02061630
 _ZN11MenuManager6VBlankEi kind:function(thumb,size=0x30) addr:0x02061684
@@ -3474,8 +3473,6 @@ _ZN15FieldController13ScreenToWorldEiiP8cVecFx32t kind:function(thumb,size=0x1d0
 _ZN15FieldController6UpdateEi kind:function(thumb,size=0x158) addr:0x020770ac
 _ZN15FieldController13func_02077204EP10cCharacteri kind:function(thumb,size=0x34) addr:0x02077204
 _ZN15FieldController14ReceivePacketsEv kind:function(thumb,size=0x10b0) addr:0x02077238
-.L_020772b4 kind:label(thumb) addr:0x020772b4
-.L_02077b8a kind:label(thumb) addr:0x02077b8a
 _ZN15FieldController13ReceiveSpawnsEv kind:function(thumb,size=0x90) addr:0x020782e8
 _ZN15FieldController17UpdateDungeonSyncEv kind:function(thumb,size=0x298) addr:0x02078378
 _ZN15FieldController12ReceiveSkillEP10cCharacter kind:function(thumb,size=0x25c) addr:0x02078610
@@ -5221,7 +5218,6 @@ _ZN7cAction12CancelActionEv kind:function(thumb,size=0x7c) addr:0x020a9110
 _ZN7cAction12UpdateAttackEiii kind:function(thumb,size=0x4e0) addr:0x020a918c
 _ZN7cAction12GetPartStateEv kind:function(thumb,size=0x5c) addr:0x020a966c
 _ZN7cAction8vfunc_ECERi kind:function(thumb,size=0x10e4) addr:0x020a96c8
-.L_020aa786 kind:label(thumb) addr:0x020aa786
 _ZN7cAction9WallAheadEv kind:function(thumb,size=0x80) addr:0x020aa7ac
 _ZN7cAction9SetActionEii kind:function(thumb,size=0x38) addr:0x020aa82c
 _ZN7cAction8SetThinkEh kind:function(thumb,size=0x18) addr:0x020aa864
@@ -6033,11 +6029,6 @@ game$8657 kind:data(any) addr:0x020bb15c local
 mbi_power_save_mode kind:data(any) addr:0x020bb160 local
 @8658 kind:data(any) addr:0x020bb164 local
 data_020bb178 kind:data(any) addr:0x020bb178
-data_020c0205 kind:data(any) addr:0x020c0205
-data_020c0206 kind:data(any) addr:0x020c0206
-data_020c0306 kind:data(any) addr:0x020c0306
-data_020c0309 kind:data(any) addr:0x020c0309
-data_020c030a kind:data(any) addr:0x020c030a
 __files kind:data(any) addr:0x020c0b78
 __float_huge kind:data(any) addr:0x020c0c5c
 __float_nan kind:data(any) addr:0x020c0c60

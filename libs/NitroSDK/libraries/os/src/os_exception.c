@@ -153,7 +153,7 @@ static void OSi_DisplayExContext (void) {
     }
 }
 
-// Makes the compiler keep the unused variable. The linker drops this function.
+// Fake match: makes the compiler keep the unused variable. The linker drops this function.
 u32 * KeepUnusedExceptionData(void);
 u32 * KeepUnusedExceptionData (void) {
     return data_020c9e74;

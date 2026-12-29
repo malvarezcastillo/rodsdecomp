@@ -1049,7 +1049,7 @@ void cMainStatus::PreviewStats() {
 void cMainStatus::CheckPoints() {
     mCanRaise        = false;
     UnitStats *stats = MenuManager::GetInstance()->GetStats();
-    // The original affordability check stops before Luck.
+    // Original bug: the check whether a point is affordable stops before Luck.
     for (s32 i = 0; i < 5; ++i) {
         u16 value = GetStat(stats, i);
         if (mPoints >= sStatCost[(value - 1) / 10]) {

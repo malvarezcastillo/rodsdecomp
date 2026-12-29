@@ -27,7 +27,7 @@ s32 CellFileCache::Load(const char *path, Type type, int heap) {
     entry->mReferences = 1;
     entry->mType       = type;
     entry->mPackIndex  = -1;
-    // The original allocation excludes the terminator written by strcpy.
+    // Original bug: the allocation has no space for the terminator that strcpy writes.
     s32 length   = strlen(path);
     entry->mPath = new(heap, NULL, 0) char[length];
     strcpy(entry->mPath, path);

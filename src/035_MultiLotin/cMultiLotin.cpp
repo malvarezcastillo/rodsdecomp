@@ -1166,7 +1166,7 @@ namespace MultiMenu {
         }
 
         if (!Network::GetInstance()->WasSent()) {
-            // The original leaves index unset when the sole item is still pending.
+            // Original bug: index stays unset when the sole item is still pending.
             // All ten LotinInfo tables yield eight items after the ItemGetNum cap.
             u32 index;
             if (mItems[mSendIndex].mState == LotinItem::ROLLED || mItems[mSendIndex].mState == LotinItem::PASS) {

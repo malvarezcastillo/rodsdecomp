@@ -26,7 +26,7 @@ void LuaScript::Open() {
     mState = lua_newstate(LuaAlloc, NULL);
     this->Register("DPRINT", Lua_DPRINT);
     this->Register("TraceOn", Lua_TraceOn);
-    // The string pool ends with four unused Lua debug formats.
+    // Fake match: the string pool ends with four strings that nothing uses. They probably belong to code that was left out.
     this->Register("TraceOff\0"
                    "%x\0"
                    "%o\0"

@@ -1,4 +1,5 @@
 #include "002_WorldMap/WorldMapData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacterManager.hpp"
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/Renderer.hpp"
@@ -19,8 +20,6 @@
 #include <nnsys/g2d/g2d_CellTransferManager.h>
 #include <stdio.h>
 #include <string.h>
-
-extern u8 gMapCategories[];
 
 class cWorldMap : public cBase3DScene {
 public:

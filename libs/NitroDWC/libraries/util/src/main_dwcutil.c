@@ -31,7 +31,7 @@ static void func_ov062_02183af0(void);
 static void func_ov062_02183bb8(void);
 static void func_ov062_02183e30(void);
 
-int func_ov062_021839cc(void *work, int language, int param) {
+int DWC_StartUtility(void *work, int language, int param) {
     const char *nas;
 
     sMain.work = work;

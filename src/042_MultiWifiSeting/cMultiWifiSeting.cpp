@@ -10,8 +10,6 @@
 
 #include <base/dwc_connectinet.h>
 
-// The utility module still exports this SDK entry point by address.
-#define DWC_StartUtility func_ov062_021839cc
 #include <util/dwc_utility.h>
 
 namespace MultiMenu {

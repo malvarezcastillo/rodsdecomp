@@ -1,6 +1,7 @@
 #include "053_FieldMenu/cFieldMenu.hpp"
 #include "058_FieldDetails/cFieldDetails.hpp"
 #include "Character/JobData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cAction.hpp"
 #include "Effect/EffectManager.hpp"
 #include "Graphics/FadeManager.hpp"
@@ -22,8 +23,6 @@
 #include <string.h>
 
 #pragma thumb on
-
-extern u16 gCardSlotSequences[4][5];
 
 static const MenuRect sButtons[] = {
     {224, 176, 255, 192}, {28, 24, 67, 43},     {68, 24, 107, 43},    {108, 24, 147, 43},  {148, 24, 187, 43},
@@ -915,6 +914,7 @@ void cMainHave::DrawMoveText() {
     s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
     sprintf(text, "%3d", freeSlots);
     this->DrawString(mText, 32, freeSlots <= 0 ? 12 : 0, text, 210, 3, 0, 0);
+    // Original bug: the bag only holds 100 items.
     sprintf(text, "/%3d", 200);
     this->DrawString(mText, 32, 0, text, 229, 3, 0, 0);
 
@@ -966,6 +966,7 @@ void cMainHave::DrawQuantityText() {
     s32 freeSlots  = carried ? 100 - bag->ItemCount() : 200 - bag->StorageCount();
     sprintf(text, "%3d", freeSlots);
     this->DrawString(mText, 32, freeSlots <= 0 ? 12 : 0, text, 210, 3, 0, 0);
+    // Original bug: the bag only holds 100 items.
     sprintf(text, "/%3d", 200);
     this->DrawString(mText, 32, 0, text, 229, 3, 0, 0);
 
@@ -1100,6 +1101,7 @@ void cMainHave::DrawText() {
             s32 freeSlots = 200 - Inventory::GetInstance()->StorageCount();
             sprintf(text, "%3d", freeSlots);
             this->DrawString(mText, 32, freeSlots == 0 ? 12 : 0, text, 210, 3, 0, 0);
+            // Original bug: the bag only holds 100 items.
             sprintf(text, "/%3d", 200);
             this->DrawString(mText, 32, 0, text, 229, 3, 0, 0);
             menu->SetMenuMessage(127);

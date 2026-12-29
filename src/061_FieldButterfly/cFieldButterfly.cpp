@@ -214,6 +214,7 @@ void cFieldButterfly::FreeGraphics() {
     MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg1);
     MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg2);
     MenuManager::GetInstance()->GetSubBg()->FreeScreen(&mBg3);
+    // Original bug: this menu is on the sub screen, but this hides the planes of the main screen.
     GX_SetVisiblePlane(GX_PLANEMASK_NONE);
 }
 

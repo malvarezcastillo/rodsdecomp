@@ -1,6 +1,7 @@
 #include "058_FieldDetails/cFieldDetails.hpp"
 #include "052_MainPassword/cMainPassword.hpp"
 #include "Character/JobData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cAbilityList.hpp"
 #include "Character/cCharacter.hpp"
 #include "Guild/cGuildManager.hpp"
@@ -16,14 +17,6 @@
 #include <string.h>
 
 #pragma thumb on
-
-extern u16 gConsumptionIcons[];
-extern u16 gEquipmentIcons[];
-extern u16 gSundriesIcons[];
-extern u16 gCardArtIds[];
-
-extern u16 gEventItemIcons[];
-extern u16 gSkillIcons[];
 
 // The three sets of gesture labels are UTF-8. Their order in memory depends on the sizes of all static data.
 static s16 sSkillStride  = 20;

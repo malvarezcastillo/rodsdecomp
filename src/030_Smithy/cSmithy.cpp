@@ -1,5 +1,6 @@
 #include "053_FieldMenu/cFieldMenu.hpp"
 #include "Character/JobData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacter.hpp"
 #include "Character/cChrParam.hpp"
 #include "Graphics/FadeManager.hpp"
@@ -12,8 +13,6 @@
 
 #include <nitro/fs.h>
 #include <stdio.h>
-
-extern u16 gCardSlotSequences[4][5];
 
 namespace Smithy {
 

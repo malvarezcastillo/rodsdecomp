@@ -645,7 +645,7 @@ void OS_SetThreadDestructor (OSThread * thread, OSThreadDestructor dtor) {
     thread->destructor = dtor;
 }
 
-// Makes the compiler keep the unused variables. The linker drops this function.
+// Fake match: makes the compiler keep the unused variables. The linker drops this function.
 u32 KeepUnusedThreadData(void);
 u32 KeepUnusedThreadData (void) {
     return data_020c9bd0 + data_020c9bd4 + data_020c9bd8;

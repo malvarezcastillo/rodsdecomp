@@ -686,6 +686,8 @@ void cFieldMenu::DrawStats() {
                 ItemType left, right;
                 Inventory::GetInstance()->GetEquippedItem(menu->GetCharacterSlot(), SLOT_LEFT_HAND, &left, NULL);
                 Inventory::GetInstance()->GetEquippedItem(menu->GetCharacterSlot(), SLOT_RIGHT_HAND, &right, NULL);
+                // Original bug: no unit is of kind 4. The game means mWeaponType, and calculates the attack of archers as
+                // melee here.
                 params->CalcStats(&base, &oldBonuses, &rates, job, left, right, appearance.mKind == 4, false);
                 rank = (s16) gGameData->GetUnit(menu->GetCharacterSlot())->mSettings.mRebirthCount;
                 memcpy(stats, &base, sizeof(base));

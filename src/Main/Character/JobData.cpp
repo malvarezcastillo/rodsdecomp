@@ -1,4 +1,5 @@
 #include "Character/JobData.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacterManager.hpp"
 
 #pragma thumb on
@@ -33,7 +34,12 @@ u16 gEquipmentIcons[] = {0x3000, 0x3001, 0x3002, 0x3004, 0x3005, 0x3006, 0x3007,
 
 u16 data_020c4c98[] = {21, 20, 21, 21, 21, 33, 32, 31, 33, 33, 30, 29, 28, 27, 30, 26, 25, 24, 23, 22};
 
-u16 gCardSlotSequences[] = {50, 49, 50, 50, 50, 90, 89, 88, 90, 90, 87, 86, 85, 84, 87, 83, 82, 81, 80, 79};
+u16 gCardSlotSequences[4][5] = {
+    {50, 49, 50, 50, 50},
+    {90, 89, 88, 90, 90},
+    {87, 86, 85, 84, 87},
+    {83, 82, 81, 80, 79},
+};
 
 u16 gConsumptionIcons[] = {0x3040, 0x3041, 0x3042, 0x3043, 0x3044, 0x3045, 0x3046, 0x3047, 0x3048, 0x3049, 0x304a,
                            0x304b, 0x304c, 0x304d, 0x304e, 0x304f, 0x3050, 0x3051, 0x3052, 0x3053, 0x3054, 0x3057};
@@ -181,7 +187,7 @@ const char *gFacePalettes[] = {sMaleWhitePalette,    sMalePinkPalette,     sMale
                                sFemalePurplePalette, sFemaleOrangePalette, sFemaleBrownPalette,  sFemaleGreenPalette,
                                sMaleGrayPalette,     sFemaleGrayPalette};
 
-// Keep the shared tables grouped with the local tables. The linker drops this reference.
+// Fake match: without this array the shared tables are not in a group with the local ones. The linker drops it.
 extern const void *const gJobDataTables[] = {
     gEquipmentIcons, data_020c4c98, gCardSlotSequences, gConsumptionIcons, gFacePalettes, gSundriesIcons,
     gMapCategories,  gCardArtIds,   gEventItemIcons,    gMapNameMessages,  gSkillIcons,

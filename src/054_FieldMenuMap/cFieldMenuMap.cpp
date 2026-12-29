@@ -1,4 +1,5 @@
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacter.hpp"
 #include "Character/cEnemyData.hpp"
 #include "Graphics/FadeManager.hpp"
@@ -18,8 +19,6 @@
 
 #include <stdio.h>
 #include <string.h>
-
-extern u8 gMapCategories[];
 
 #define LABEL(x, y, tile)                                    \
     {                                                        \

@@ -374,7 +374,7 @@ void CAdvScript::Update() {
             mShakeTime = 0;
             shake.Set(0, 0, 0);
         } else {
-            // While the shake is active, the original decrements the timer twice.
+            // Original bug: while the shake is active, the timer is decremented twice.
             mShakeTime -= frames << 12;
             if (!mLoopShake) {
                 if (mShakeTime <= 0) {
@@ -468,7 +468,7 @@ void CAdvScript::Update() {
             return;
         case WAIT_MAP_MOTION: {
             cMap *map = cMap::GetInstance();
-            if (!map->GetMotion(mWaitId)->mPlaying) {
+            if (!map->GetModel(mWaitId)->mPlaying) {
                 resume = true;
             }
             break;

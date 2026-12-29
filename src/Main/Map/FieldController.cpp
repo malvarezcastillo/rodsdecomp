@@ -1,6 +1,7 @@
 #include "Map/FieldController.hpp"
 #include "008_MainEffect/cMainEffect.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cAction.hpp"
 #include "Character/cEnemyData.hpp"
 #include "Effect/EffectManager.hpp"
@@ -30,8 +31,6 @@
 #include <stdlib.h>
 
 #pragma thumb on
-
-extern u16 gMapNameMessages[];
 
 FieldController *gFieldController;
 
@@ -145,7 +144,7 @@ cCharacter *FieldController::PickSlot(u16 x, u16 y, u8 slot, bool includeHidden)
     pos.z += radius;
     NNS_G3dWorldPosToScrPos(&pos, &right, &bottom);
 
-    // The original reads the target ID at +1364 from this, beyond the controller allocation.
+    // Original bug: this reads the target ID at +1364 from this, beyond the end of the controller.
     if (((cAction *) this)->mTargetId == character->mId) {
         left -= 10;
         if (left < 0) {
@@ -615,6 +614,7 @@ void FieldController::ReceivePackets() {
                         } else {
                             unit->mUnk_3F4 = 0;
                         }
+                        // Original bug: after the first attack, mUnk_3F4 is 0 and the index below is -1.
                         fx32 normal[4] = {FX32_CONST(30), FX32_CONST(24), FX32_CONST(24), FX32_CONST(24)};
                         fx32 heavy[4]  = {FX32_CONST(48), FX32_CONST(36), FX32_CONST(24), FX32_CONST(24)};
                         fx32 duration  = 0;

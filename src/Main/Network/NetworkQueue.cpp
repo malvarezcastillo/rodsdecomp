@@ -233,6 +233,7 @@ void Network::Update() {
                 mReceivedSequence[i] = data[0];
             }
         }
+        // Original bug: the number of packets is not checked, so a malformed buffer writes past the end of mPackets.
         for (u32 j = 0; j < packets; ++j) {
             type = GetPacketType(data[pos]);
             if (type >= PACKET_TYPE_COUNT) {

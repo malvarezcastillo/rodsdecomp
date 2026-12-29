@@ -72,7 +72,7 @@ public:
     void Load(s32 type, u8 number, bool loadScript);
     bool IsModelHidden(s32 type, u8 number, u16 index) const;
     void Unload(bool freeScript);
-    Model *GetMotion(u8 index);
+    Model *GetModel(u8 index);
     bool GetGround(cApfBin::Ground *out, const VecFx32 &position) const;
     bool GetGround(cApfBin::Ground *out, const Cylinder &area) const;
     bool ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 &delta) const;

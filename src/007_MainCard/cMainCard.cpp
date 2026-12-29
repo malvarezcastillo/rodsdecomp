@@ -1,4 +1,5 @@
 #include "058_FieldDetails/cFieldDetails.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacter.hpp"
 #include "Character/cChrParam.hpp"
 #include "Graphics/FadeManager.hpp"
@@ -11,8 +12,6 @@
 #include "System/cFile.hpp"
 
 #include <stdio.h>
-
-extern u16 gCardSlotSequences[4][5];
 
 static const MenuRect sButtons[] = {{224, 176, 255, 192}, {44, 152, 107, 175}, {148, 152, 211, 175}, {96, 152, 159, 175},
                                     {192, 152, 239, 169}, {228, 24, 255, 40},  {0, 24, 27, 40},      {190, 0, 207, 15},

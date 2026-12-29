@@ -10,14 +10,13 @@
 #include "053_FieldMenu/cFieldMenu.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
 #include "061_FieldButterfly/cFieldButterfly.hpp"
+#include "Character/SharedTables.hpp"
 #include "Map/FieldController.hpp"
 #include "System/GameData.hpp"
 #include "System/Memory.hpp"
 #include "System/cOverlayManager.hpp"
 
 #pragma thumb on
-
-extern u8 gMapCategories[];
 
 static MenuManager *sInstance;
 

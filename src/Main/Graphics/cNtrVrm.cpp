@@ -16,8 +16,8 @@ static const Dimensions sBitmapSizes[]       = {{128, 128}, {256, 256}, {512, 25
 static const Dimensions sDirectBitmapSizes[] = {{128, 128}, {256, 256}, {512, 256}, {512, 512}};
 static const Dimensions sLargeBitmapSizes[]  = {{512, 1024}, {1024, 512}};
 static const u8 sTileBytes[]                 = {32, 64};
-// The linker discards these overloads, but their six background size tables share one section.
-
+// Fake match: these overloads keep the background size tables in the ROM. The linker drops them. The original had some code
+// here that used the tables, but nothing shows what it was.
 const Dimensions *GetScreenDimensions(GXBGScrSizeAffine size) {
     return &sAffineSizes[size];
 }
