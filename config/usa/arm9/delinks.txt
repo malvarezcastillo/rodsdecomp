@@ -1067,6 +1067,10 @@ src/Main/Scene/cNitroBase.cpp:
     .text       start:0x0203e054 end:0x0203e0f0
     .data       start:0x020c16b8 end:0x020c16f8
 
+src/Main/Graphics/cNitroCharacter.cpp:
+    .text       start:0x0203e0f0 end:0x0203e5d8
+    .data       start:0x020c16f8 end:0x020c17a0
+
 src/Main/Graphics/Vram.cpp:
     complete
     .text       start:0x0203e5d8 end:0x0203e614
@@ -1099,6 +1103,10 @@ src/Main/System/cListElement.cpp:
 src/Main/System/cTask.cpp:
     .text       start:0x02040e74 end:0x02040ff0
     .data       start:0x020c1b50 end:0x020c1b90
+
+src/Main/System/Compression.cpp:
+    complete
+    .text       start:0x0204118c end:0x02041290
 
 src/Main/System/cResource.cpp:
     complete
