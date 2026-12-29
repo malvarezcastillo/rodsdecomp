@@ -69,6 +69,6 @@ public:
     u16 func_0209a0c4(u8 id);
     void ShakeCamera(fx32 duration, fx32 strength, fx32 delay);
     bool CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier);
-    u16 func_0209a42c(s32 skillId, u8 level, u8 tier);
+    u16 GetSpCost(s32 skillId, u8 level, u8 tier);
     void func_0209a4b8(s32 caster);
 };

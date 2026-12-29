@@ -54,7 +54,7 @@ void SkillTarget::Start(cSkillObject *skill, s16 id, u8 level) {
     mSkill           = skill;
     mSkillId         = id;
     mLevel           = level;
-    mType            = data->vfunc_0C();
+    mType            = data->GetTargetType();
     mTime            = 0;
     mChargeTime      = 0;
     mStarted         = false;
@@ -315,7 +315,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
         cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
         if (target) {
             if (!target->mBits.mHidden) {
-                if (data->vfunc_10() == 1 && !CanRevive(target->GetId())) {
+                if (data->GetExecutionType() == 1 && !CanRevive(target->GetId())) {
                     return 7;
                 }
                 if ((u32) target->GetAppearance().mUnk_20 <= 1) {
@@ -326,7 +326,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
         } else {
             u8 slot = PickPartyMember();
             if (slot) {
-                if (data->vfunc_10() == 1 && !CanRevive(slot)) {
+                if (data->GetExecutionType() == 1 && !CanRevive(slot)) {
                     return 7;
                 }
                 cCharacter *character = data_020ddb08->GetCharacter(slot);
@@ -335,7 +335,7 @@ s32 SkillTarget::SelectCharacter(u16 elapsed) {
                 }
                 mSkill->mTarget = slot;
                 result          = 1;
-                if (data->vfunc_10() == 1 && character->mBits.mHidden) {
+                if (data->GetExecutionType() == 1 && character->mBits.mHidden) {
                     PositionAlly(slot);
                 }
             }
@@ -362,7 +362,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
         cCharacter *target = data_020ddbbc->PickCharacter(touch.x, touch.y, NULL, true);
         if (target && target->GetAppearance().mUnk_20 == 0) {
             if (!target->mBits.mHidden) {
-                if (data->vfunc_10() == 1 && !CanRevive(target->GetId())) {
+                if (data->GetExecutionType() == 1 && !CanRevive(target->GetId())) {
                     return 7;
                 }
                 mSkill->mTarget = target->GetId();
@@ -371,7 +371,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
         } else {
             u8 slot = PickPartyMember();
             if (slot) {
-                if (data->vfunc_10() == 1 && !CanRevive(slot)) {
+                if (data->GetExecutionType() == 1 && !CanRevive(slot)) {
                     return 7;
                 }
                 cCharacter *character = data_020ddb08->GetCharacter(slot);
@@ -380,7 +380,7 @@ s32 SkillTarget::SelectAlly(u16 elapsed) {
                 }
                 mSkill->mTarget = slot;
                 result          = 1;
-                if (data->vfunc_10() == 1 && character->mBits.mHidden) {
+                if (data->GetExecutionType() == 1 && character->mBits.mHidden) {
                     PositionAlly(slot);
                 }
             }

@@ -16,7 +16,9 @@ public:
     /* 00 */ Slot mSlots[3][4];
     /* C0 */ u8 mCurrentPage;
     /* C1 */ u8 mCurrentSlot;
-    /* C2 */ u8 mUnk_C2[0xA];
+    /* C2 */ u8 mUnk_C2[2];
+    /* C4 */ fx32 mSkillDelay;
+    /* C8 */ u8 mUnk_C8[4];
     /* CC */
 
     static ShortcutManager *GetInstance();

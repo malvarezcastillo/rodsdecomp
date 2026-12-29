@@ -102,28 +102,28 @@ void SkillTrap::Trigger() {
         return;
     }
     cVecFx32 position = GetPosition();
-    if (data->vfunc_20()) {
+    if (data->GetTargetEffect()) {
         EffectParams params;
         params.Init();
-        params.mId     = data->vfunc_20();
+        params.mId     = data->GetTargetEffect();
         params.mUnk_10 = FX32_ONE / 2;
         EffectManager::GetInstance()->CreateEffect(&params, position, false);
     }
     const AttackData *attackData;
     s16 id                = mSkill->mCaster;
     SkillManager *manager = SkillManager::GetInstance();
-    attackData            = manager->GetAttackData(data->vfunc_34(), id);
+    attackData            = manager->GetAttackData(data->GetAttackIndex(), id);
     cAttack *attack       = AttackManager::GetInstance()->CreateAttack(attackData, position, 0, false, 0);
     if (attack) {
         attack->mSource     = caster->mId;
         attack->mSkillIndex = mSkill->mIndex;
-        attack->func_0205f55c((data->vfunc_30() << 12) / 100);
-        attack->mUnk_38 = data->vfunc_48() << 12;
+        attack->SetRadiusScale((data->vfunc_30() << 12) / 100);
+        attack->mDelay = data->GetAttackDelay() << 12;
     }
     mSkill->mPauseTimer = 0;
-    if (data->vfunc_28()) {
+    if (data->GetSoundId()) {
         SoundManager *sound = data_020ddbd8;
-        sound->PlaySound(data->vfunc_28(), -1);
+        sound->PlaySound(data->GetSoundId(), -1);
     }
     Stop();
     u8 side = mSide == 0 ? 1 : 0;

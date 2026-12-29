@@ -83,6 +83,7 @@ struct UnitSettings {
         struct {
             u16 : 2;
             u16 mUnk_02 : 1;
+            u16 mUnk_03 : 1;
         } mBits;
     };
     /* 3C */

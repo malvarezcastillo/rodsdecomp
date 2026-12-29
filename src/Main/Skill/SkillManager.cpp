@@ -561,7 +561,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     if (tier == 5) {
         tier = character->mAbilities.func_02085478(skillId);
     }
-    u16 cost               = func_0209a42c(skillId, level, tier);
+    u16 cost               = GetSpCost(skillId, level, tier);
     cCondition *conditions = &character->mStats.mConditions;
     if (conditions->IsActive(31)) {
         if (skillId == 93) {
@@ -580,17 +580,17 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     if (conditions->IsActive(2)) {
         return false;
     }
-    if (character->GetAppearance().mUnk_20 == 0 && data->vfunc_44() != 0x1FFF) {
+    if (character->GetAppearance().mUnk_20 == 0 && data->GetWeaponMask() != 0x1FFF) {
         u8 weapon     = 0;
         ItemType type = ITEM_CONSUMPTION;
         Inventory::GetInstance()->GetEquippedItem(unit, SLOT_RIGHT_HAND, &type, NULL);
         if (type >= ITEM_KNIFE && type <= ITEM_BOOK) {
             weapon = type - ITEM_CARD;
         }
-        if (!(data->vfunc_44() & (1 << weapon))) {
+        if (!(data->GetWeaponMask() & (1 << weapon))) {
             return false;
         }
-        if (data->vfunc_44() == 0x400 && skillId != 58) {
+        if (data->GetWeaponMask() == 0x400 && skillId != 58) {
             Inventory::GetInstance()->GetEquippedItem(unit, SLOT_LEFT_HAND, &type, NULL);
             if (type != ITEM_ARROW) {
                 return false;
@@ -662,7 +662,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
     return true;
 }
 
-u16 SkillManager::func_0209a42c(s32 skillId, u8 level, u8 tier) {
+u16 SkillManager::GetSpCost(s32 skillId, u8 level, u8 tier) {
     u16 cost = cSkillDatabase::GetInstance()->GetSkill(skillId)->GetLevel(level)->mSpCost;
     if (cost == 0) {
         return cost;

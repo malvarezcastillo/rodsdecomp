@@ -26,4 +26,5 @@ public:
     void SetBranchSelect(s32 count);
     void Start2DEffect(u16 id);
     void Stop2DEffect();
+    void func_ov008_02157a20();
 };

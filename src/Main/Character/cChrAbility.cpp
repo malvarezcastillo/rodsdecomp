@@ -635,7 +635,7 @@ bool cChrAbility::func_02085ca0() {
         s32 id                = node->mSkillId;
         u8 level              = node->mLevel;
         SkillManager *manager = SkillManager::GetInstance();
-        u16 value             = manager->func_0209a42c(id, level - 1, node->func_02086020());
+        u16 value             = manager->GetSpCost(id, level - 1, node->func_02086020());
         selected              = false;
         if (value > best) {
             ties     = 0;
@@ -673,7 +673,7 @@ bool cChrAbility::func_02085d54() {
         s32 id                = node->mSkillId;
         u8 level              = node->mLevel;
         SkillManager *manager = SkillManager::GetInstance();
-        u16 value             = manager->func_0209a42c(id, level - 1, node->func_02086020());
+        u16 value             = manager->GetSpCost(id, level - 1, node->func_02086020());
         selected              = false;
         if (value < best) {
             ties     = 0;

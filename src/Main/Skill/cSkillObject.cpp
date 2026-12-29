@@ -278,7 +278,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mTier            = character->mAbilities.func_02085478(mSkillId);
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    switch (data->vfunc_0C()) {
+    switch (data->GetTargetType()) {
         case 2:
             func_02098f20(target);
             break;
@@ -300,7 +300,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
             func_02099200(target);
             mTargetType = 0;
             mTarget     = -1;
-            if (data->vfunc_0C() == 8 && mSkillId != 11) {
+            if (data->GetTargetType() == 8 && mSkillId != 11) {
                 mTargetType = 1;
                 mTarget     = target;
             }
@@ -338,7 +338,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     if (character->GetAppearance().mUnk_20 != 1 || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
-        character->mUnk_3F8 = data->GetLevel(mLevel)->mUnk_0A << FX32_SHIFT;
+        character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
         character->SetFlag(0x40000);
     }
     mState = 3;
@@ -365,7 +365,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     mMoveFrames      = 0;
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (data->vfunc_0C() == 2) {
+    if (data->GetTargetType() == 2) {
         mTapCount = arg;
     } else {
         mCharge = arg;
@@ -375,7 +375,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     for (u32 i = 0; i < count; ++i) {
         AddPosition(positions[i]);
     }
-    switch (data->vfunc_0C()) {
+    switch (data->GetTargetType()) {
         case 8:
             mTargetType = 1;
             mTarget     = target;
@@ -419,7 +419,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     if (character->GetAppearance().mUnk_20 != 1 || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
-        character->mUnk_3F8 = data->GetLevel(mLevel)->mUnk_0A << FX32_SHIFT;
+        character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
         character->SetFlag(0x40000);
     }
     mState = 3;
@@ -434,7 +434,7 @@ void cSkillObject::Stop() {
         mEffects[i].Stop();
     }
     s16 id = mSkillId;
-    if (id != -1 && cSkillDatabase::GetInstance()->GetSkill(id)->vfunc_10() == 35 && mState == 7) {
+    if (id != -1 && cSkillDatabase::GetInstance()->GetSkill(id)->GetExecutionType() == 35 && mState == 7) {
         SkillManager::GetInstance()->SetAttack((u8) mCaster, 0xff, 0xff);
     }
     if (mState == 1) {
@@ -447,7 +447,7 @@ void cSkillObject::Stop() {
             character->mSkillId = 255;
             character->func_020a9080();
             character->func_020ad184();
-            character->mUnk_13D0 = 0;
+            character->mSkillDelay = 0;
         }
     }
     Reset();
@@ -655,7 +655,7 @@ bool cSkillObject::func_020981b0() {
     }
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (data->vfunc_10() == 24 && mMoveFrames && UpdateMovement()) {
+    if (data->GetExecutionType() == 24 && mMoveFrames && UpdateMovement()) {
         return true;
     }
     if (mSkillId == 34) {
@@ -671,7 +671,7 @@ bool cSkillObject::func_020982e4() {
     cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(mCaster));
     s16 id             = mSkillId;
     cSkillData *data   = cSkillDatabase::GetInstance()->GetSkill(id);
-    u16 duration       = data->GetLevel(mLevel)->mUnk_0A;
+    u16 duration       = data->GetLevel(mLevel)->mCastTime;
     u32 job            = character->GetAppearance().mJob;
     if (job != 84 && job != 85) {
         character->SetFlag(4);
@@ -801,7 +801,7 @@ void cSkillObject::StartMovement(const cVecFx32 &step, u8 frames, u8 attack) {
 bool cSkillObject::func_02098720() {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (data->vfunc_14() >= 14 && data->vfunc_0C() != 9) {
+    if (data->vfunc_14() >= 14 && data->GetTargetType() != 9) {
         return true;
     }
     return false;
@@ -814,7 +814,7 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
     s16 id                     = mSkillId;
     cSkillData *data           = cSkillDatabase::GetInstance()->GetSkill(id);
     fx32 speed;
-    switch (data->vfunc_10()) {
+    switch (data->GetExecutionType()) {
         case 19:
         case 20:
         case 23:
@@ -847,7 +847,7 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
         flag  = true;
         speed = FX_Div(speed, FX32_CONST(1.5));
     }
-    character->mUnk_3F8        = data->GetLevel(mLevel)->mUnk_0A << FX32_SHIFT;
+    character->mUnk_3F8        = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
     character->mEventMoveState = 7;
     character->SetFlag(0x40000);
     if (mSource != 1) {
@@ -882,7 +882,7 @@ bool cSkillObject::IsCanceled() {
             if (!target) {
                 return true;
             }
-            if (data->vfunc_10() != 1 && !target->mStats.GetHp()) {
+            if (data->GetExecutionType() != 1 && !target->mStats.GetHp()) {
                 return true;
             }
         } else {

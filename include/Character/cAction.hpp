@@ -12,6 +12,7 @@ public:
     /* 1348 */ u16 mUnk_1348;
     /* 134C */
 
+    cVecFx32 &GetCellOffset(s32 index);
     u8 func_0204f8c0(s32 id, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
     void func_0204fab8();
     void ClearEffect();
@@ -20,8 +21,10 @@ public:
 
 class cAction : public cCell3DCharacter {
 public:
-    /* 134A */ u8 mUnk_134A[0x86];
-    /* 13D0 */ u16 mUnk_13D0;
+    /* 134A */ u8 mUnk_134A[0x3A];
+    /* 1384 */ fx32 mThreat[3];
+    /* 1390 */ u8 mUnk_1390[0x40];
+    /* 13D0 */ u16 mSkillDelay;
     /* 13D2 */ s16 mUnk_13D2;
     /* 13D4 */ u8 mUnk_13D4[0x74];
     /* 1448 */ s32 mUnk_1448;
@@ -31,6 +34,9 @@ public:
 
     void func_020a9080();
     void func_020a918c(s32 arg1, s32 arg2, s32 arg3);
+    void AddThreat(u8 slot, fx32 amount);
+    void SetThreat(u8 slot, fx32 amount);
+    s32 GetThreatTarget();
     void func_020ad184();
     void func_020aa87c(u8 arg);
     void func_020aaaa0(s32 target, fx32 speed, bool arg);

@@ -12,9 +12,9 @@ struct AttackData {
     /* 18 */ s32 mUnk_18;
     /* 1C */ s32 mUnk_1C;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2C */ s32 mUnk_2C;
+    /* 24 */ fx32 mVelocityX;
+    /* 28 */ fx32 mVelocityY;
+    /* 2C */ fx32 mVelocityZ;
     /* 30 */ s32 mUnk_30;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
@@ -39,16 +39,20 @@ public:
     /* 1B */ u8 mId;
     /* 1C */ u8 mUnk_1C[0x18];
     /* 34 */ fx32 mAge;
-    /* 38 */ fx32 mUnk_38;
+    /* 38 */ fx32 mDelay;
     /* 3C */ cVecFx32 mPosition;
     /* 4C */ s32 mUnk_4C;
     /* 50 */ u8 mSource;
     /* 51 */ u8 mUnk_51;
     /* 52 */ u8 mUnk_52;
     /* 54 */ u16 mSkillIndex;
-    /* 56 ... */
+    /* 56 */ s16 mSkillId;
+    /* 58 */ u8 mUnk_58[0xC];
+    /* 64 */ fx32 mExtraLifetime;
+    /* 68 */ fx32 mRadiusScale;
+    /* 6C ... */
 
-    void func_0205f55c(fx32 factor);
+    void SetRadiusScale(fx32 factor);
 };
 
 class AttackManager {

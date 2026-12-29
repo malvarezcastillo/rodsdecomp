@@ -102,7 +102,7 @@ func_ov008_0215785c kind:function(thumb,size=0x5c) addr:0x0215785c
 func_ov008_021578b8 kind:function(thumb,size=0x128) addr:0x021578b8
 func_ov008_021579e0 kind:function(thumb,size=0x2c) addr:0x021579e0
 func_ov008_02157a0c kind:function(thumb,size=0x14) addr:0x02157a0c
-func_ov008_02157a20 kind:function(thumb,size=0x14) addr:0x02157a20
+_ZN11cMainEffect19func_ov008_02157a20Ev kind:function(thumb,size=0x14) addr:0x02157a20
 data_ov008_02157a34 kind:data(any) addr:0x02157a34
 data_ov008_02157a38 kind:data(any) addr:0x02157a38
 data_ov008_02157a4c kind:data(any) addr:0x02157a4c

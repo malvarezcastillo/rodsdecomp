@@ -4,6 +4,8 @@
 
 class cSkillObject;
 class cCharacter;
+class cAttack;
+struct AttackData;
 
 class SkillTarget {
 public:
@@ -70,6 +72,49 @@ public:
     void Start(cSkillObject *skill, s16 id, u8 level, s16 caster);
     void Reset();
     void Execute();
+    void Heal();
+    void func_0209dde0();
+    void func_0209df4c();
+    void func_0209e018();
+    void RestoreHp();
+    void RestoreSp();
+    void func_0209e314();
+    void func_0209e574();
+    void func_0209e748();
+    void func_0209e908();
+    void func_0209ea9c();
+    void func_0209ecd4();
+    void func_0209ef80();
+    void func_0209f138();
+    void func_0209f2c0();
+    void func_0209f4d8();
+    void func_0209f7bc();
+    void func_0209f8d4();
+    void func_0209fa54();
+    void func_0209fb50();
+    void func_0209fda8();
+    void func_0209ff34();
+    void func_020a01e0();
+    void func_020a046c();
+    void func_020a0568();
+    void func_020a076c();
+    void func_020a0808();
+    void func_020a0a08();
+    void func_020a0aa8();
+    void func_020a0b48();
+    void func_020a0bb8();
+    void func_020a0c78();
+    void StealItem();
+    void func_020a0e4c();
+    void func_020a0f28();
+    void func_020a1118();
+    void func_020a1274();
+
+    u8 CreateEffect(u16 id, const cVecFx32 &position, fx32 scale, fx32 arg);
+    u8 AttachEffect(u16 id, u8 target);
+    cAttack *CreateAttack(const AttackData *params, const cVecFx32 &position, u16 direction, u8 source, fx32 delay);
+    bool func_020a13f8(const cVecFx32 &position, fx32 speed, fx32 *time, bool attack);
+    void PlayMotion(u8 slot);
 };
 
 class SkillImpact {
@@ -171,6 +216,9 @@ public:
     bool Execute();
     bool func_020981b0();
     bool func_020982e4();
+    cVecFx32 &GetPosition(u8 index) {
+        return mPositions[index];
+    }
     void AddPosition(const cVecFx32 &pos);
     void AddEffect(u8 effect);
     void ClearEffects();

@@ -60,6 +60,7 @@ public:
     void RemovePartyMember(u8 slot);
     void func_020559c8(u8 slot);
     fx32 func_020566b0(s32 type, s32 person, cChrAbility *abilities);
+    cCharacter *FindEnemy(s32 job);
     void func_02057260(s32 arg);
     void func_02054b28(s32 characterId, s32 slot, bool arg3);
     void func_0204ff1c();

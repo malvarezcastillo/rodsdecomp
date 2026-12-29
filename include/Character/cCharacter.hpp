@@ -54,7 +54,7 @@ public:
             u32 mFixMotion : 1;
             u32 : 1;
             u32 mUnk_16 : 1;
-            u32 : 1;
+            u32 mStolen : 1;
             u32 mUnk_18 : 1;
         } mBits;
     };

@@ -25,7 +25,7 @@ void SkillImpact::Start(cSkillObject *skill, s16 id, u8 level, s16 caster) {
     mCaster          = caster;
     mHitCount        = 0;
     mLastTarget      = -1;
-    mType            = data->vfunc_10();
+    mType            = data->GetExecutionType();
     for (u8 i = 0; i < 32; ++i) {
         mCooldown[i] = 0;
     }
@@ -104,8 +104,8 @@ void SkillImpact::Apply(s16 target, s16 attack, bool flag) {
         default:
             s16 id           = mSkillId;
             cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-            if (flag && data->vfunc_24()) {
-                CreateEffect(target, data->vfunc_24());
+            if (flag && data->GetHitEffect()) {
+                CreateEffect(target, data->GetHitEffect());
             }
             break;
     }
@@ -149,7 +149,7 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
     cSkillData::Level *level = data->GetLevel(mLevel);
     cCharacter *character    = data_020ddb08->GetCharacter(target);
     cCondition *conditions   = &character->mStats.mConditions;
-    s32 condition            = data->vfunc_50();
+    s32 condition            = data->GetCondition();
     if (mSkillId == 121 || mSkillId == 122) {
         ItemType type = ITEM_CONSUMPTION;
         s32 unit      = character->GetAppearance().mUnk_00;
@@ -172,7 +172,7 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
         conditions->RequestRemoval(42);
     }
     if (condition >= 11) {
-        conditions->Add(condition, level->mUnk_10 << FX32_SHIFT, level->mUnk_06, level->mUnk_08);
+        conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, level->mUnk_06, level->mUnk_08);
     } else {
         if (conditions->IsActive(condition)) {
             return;
@@ -191,8 +191,8 @@ void SkillImpact::ApplyCondition(s16 target, s16 attack, bool flag) {
 void SkillImpact::func_0209c7e8(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (flag && data->vfunc_24()) {
-        CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        CreateEffect(target, data->GetHitEffect());
     }
     if (mSkillId == 23) {
         mCooldown[target] = 15;
@@ -207,8 +207,8 @@ void SkillImpact::func_0209c840(s16 target, s16 attack, bool flag) {
     if (mSkillId == 181) {
         mCooldown[target] = 20;
     } else if (mSkillId == 32) {
-        if (flag && data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (flag && data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         u8 count              = level->mUnk_06;
         SkillManager *manager = SkillManager::GetInstance();
@@ -217,8 +217,8 @@ void SkillImpact::func_0209c840(s16 target, s16 attack, bool flag) {
         }
         mCooldown[target] = 2;
     } else if (mSkillId == 26) {
-        if (flag && data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (flag && data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         u8 count = level->mUnk_16;
         if (mSkill->mCharge == 2) {
@@ -231,13 +231,13 @@ void SkillImpact::func_0209c840(s16 target, s16 attack, bool flag) {
             }
         }
     } else if (mSkillId == 165) {
-        if (flag && data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (flag && data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         mCooldown[target] = 2;
     } else {
-        if (flag && data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (flag && data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         mCooldown[target] = 15;
     }
@@ -248,7 +248,7 @@ void SkillImpact::func_0209c9c4(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     if (mSkillId == 41) {
-        effect                = CreateEffect(target, data->vfunc_24());
+        effect                = CreateEffect(target, data->GetHitEffect());
         u8 count              = data->GetLevel(mLevel)->mUnk_08;
         SkillManager *manager = SkillManager::GetInstance();
         if (manager->StartHit(mCaster, target, mSkill, 8, count - 1)) {
@@ -256,8 +256,8 @@ void SkillImpact::func_0209c9c4(s16 target, s16 attack, bool flag) {
         }
         EffectManager::GetInstance()->GetEffect(effect)->SetLifetime(count * FX32_CONST(8));
     } else {
-        if (flag && data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (flag && data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         mCooldown[target] = 15;
     }
@@ -266,8 +266,8 @@ void SkillImpact::func_0209c9c4(s16 target, s16 attack, bool flag) {
 void SkillImpact::func_0209ca80(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (flag && data->vfunc_24()) {
-        u8 effect = CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        u8 effect = CreateEffect(target, data->GetHitEffect());
         if (mSkillId == 33) {
             EffectManager::GetInstance()->GetEffect(effect)->SetLifetime(FX32_CONST(30));
         }
@@ -282,8 +282,8 @@ void SkillImpact::func_0209ca80(s16 target, s16 attack, bool flag) {
 void SkillImpact::func_0209cb10(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (flag && data->vfunc_24()) {
-        CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        CreateEffect(target, data->GetHitEffect());
     }
     mCooldown[target] = 15;
 }
@@ -303,8 +303,8 @@ void SkillImpact::func_0209cb60(s16 target, s16 attack, bool flag) {
             mCooldown[target] = 180;
             return;
         }
-        if (data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         u8 count = level->mUnk_16;
         if (mSkill->mCharge == 2) {
@@ -331,8 +331,8 @@ void SkillImpact::func_0209cc64(s16 target, s16 attack, bool flag) {
             } else {
                 CreateEffect(target, 6);
             }
-        } else if (data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        } else if (data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
     }
     mCooldown[target] = 0;
@@ -342,8 +342,8 @@ void SkillImpact::func_0209cd04(s16 target, s16 attack, bool flag) {
     s16 id                = mSkillId;
     cSkillData *data      = cSkillDatabase::GetInstance()->GetSkill(id);
     cCharacter *character = data_020ddb08->GetCharacter(target);
-    if (flag && data->vfunc_24()) {
-        CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        CreateEffect(target, data->GetHitEffect());
     }
     if (mSkillId == 18 || mSkillId == 19) {
         ++mHitCount;
@@ -370,8 +370,8 @@ void SkillImpact::func_0209ce70(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
     level            = data->GetLevel(mLevel);
-    if (flag && data->vfunc_24()) {
-        CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        CreateEffect(target, data->GetHitEffect());
     }
     cAttack *hit = AttackManager::GetInstance()->GetAttack(attack);
     if (mSkillId == 48 || mSkillId == 58) {
@@ -400,23 +400,23 @@ void SkillImpact::func_0209cf84(s16 target, s16 attack, bool flag) {
     cSkillData::Level *level = data->GetLevel(mLevel);
     bool active              = Multiplayer::IsActive();
     if (active) {
-        if (flag && data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (flag && data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         return;
     }
     cCharacter *character = data_020ddb08->GetCharacter(target);
     if (mHitCount) {
         if (data_020ddb08->func_02050a38(target, mCaster, (s16) mSkill->mIndex, (u8) attack, 0)) {
-            if (data->vfunc_24()) {
-                CreateEffect(target, data->vfunc_24());
+            if (data->GetHitEffect()) {
+                CreateEffect(target, data->GetHitEffect());
             }
             HitReaction(character);
         }
         AttackManager::GetInstance()->GetAttack(attack)->mUnk_1A_2 = 1;
     } else if (flag) {
-        if (data->vfunc_24()) {
-            CreateEffect(target, data->vfunc_24());
+        if (data->GetHitEffect()) {
+            CreateEffect(target, data->GetHitEffect());
         }
         u16 angle = mSkill->mDirection - character->mDirection;
         fx32 scale;
@@ -436,7 +436,7 @@ void SkillImpact::func_0209cf84(s16 target, s16 attack, bool flag) {
                 if (hit) {
                     hit->mSource     = caster->GetId();
                     hit->mSkillIndex = mSkill->mIndex;
-                    hit->func_0205f55c(FX_MulInline(character->vfunc_34(), FX32_CONST(1.1)));
+                    hit->SetRadiusScale(FX_MulInline(character->vfunc_34(), FX32_CONST(1.1)));
                     hit->mUnk_51 = target;
                 }
                 mSkill->mUnk_25E = level->mUnk_04 * level->mUnk_02 / 100;
@@ -450,8 +450,8 @@ void SkillImpact::func_0209cf84(s16 target, s16 attack, bool flag) {
 void SkillImpact::func_0209d1d8(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (flag && data->vfunc_24()) {
-        CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        CreateEffect(target, data->GetHitEffect());
     }
     u8 count = data->GetLevel(mLevel)->mUnk_16 - 1;
     if (count) {
@@ -479,7 +479,7 @@ void SkillImpact::func_0209d258(s16 target, s16 attack, bool flag) {
         return;
     }
     HitReaction(character);
-    s32 condition = data->vfunc_50();
+    s32 condition = data->GetCondition();
     s32 duration  = 0;
     if (data_020ddb30->mGimmick == 9 && target >= 3) {
         return;
@@ -521,21 +521,21 @@ void SkillImpact::func_0209d468(s16 target, s16 attack, bool flag) {
     cSkillData::Level *level = data->GetLevel(mLevel);
     cCharacter *character    = data_020ddb08->GetCharacter(target);
     cCondition *conditions   = &character->mStats.mConditions;
-    s32 condition            = data->vfunc_50();
+    s32 condition            = data->GetCondition();
     if (condition == 46) {
         conditions->RequestRemoval(47);
     } else {
         conditions->RequestRemoval(46);
     }
-    conditions->Add(condition, level->mUnk_10 << FX32_SHIFT, 0, 0);
+    conditions->Add(condition, level->mConditionDuration << FX32_SHIFT, 0, 0);
     mCooldown[target] = 0;
 }
 
 void SkillImpact::func_0209d4e8(s16 target, s16 attack, bool flag) {
     s16 id           = mSkillId;
     cSkillData *data = cSkillDatabase::GetInstance()->GetSkill(id);
-    if (flag && data->vfunc_24()) {
-        CreateEffect(target, data->vfunc_24());
+    if (flag && data->GetHitEffect()) {
+        CreateEffect(target, data->GetHitEffect());
     }
     mCooldown[target] = 0;
 }

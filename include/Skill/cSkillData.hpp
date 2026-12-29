@@ -10,10 +10,10 @@ public:
         /* 04 */ u16 mUnk_04;
         /* 06 */ u16 mUnk_06;
         /* 08 */ u16 mUnk_08;
-        /* 0A */ u16 mUnk_0A;
-        /* 0C */ u16 mUnk_0C;
-        /* 0E */ u16 mUnk_0E;
-        /* 10 */ u16 mUnk_10;
+        /* 0A */ u16 mCastTime;
+        /* 0C */ u16 mDelay;
+        /* 0E */ u16 mDuration;
+        /* 10 */ u16 mConditionDuration;
         /* 12 */ u8 mUnk_12;
         /* 13 */ u8 mInputTime;
         /* 14 */ u8 mChargeTiming;
@@ -26,24 +26,24 @@ public:
     /* 00 (vtable) */
     /* 04 */ const char *mName;
     /* 08 */ Level mLevels[8];
-    /* C8 */ u8 mUnk_C8;
-    /* C9 */ u8 mUnk_C9;
+    /* C8 */ u8 mTargetType;
+    /* C9 */ u8 mExecutionType;
     /* CA */ u8 mUnk_CA;
     /* CB */ u8 mUnk_CB;
-    /* CC */ u16 mUnk_CC;
-    /* CE */ u16 mUnk_CE;
-    /* D0 */ u16 mUnk_D0;
-    /* D2 */ u16 mUnk_D2;
+    /* CC */ u16 mInitialEffect;
+    /* CE */ u16 mTargetEffect;
+    /* D0 */ u16 mHitEffect;
+    /* D2 */ u16 mSoundId;
     /* D4 */ u16 mUnk_D4;
     /* D6 */ u16 mUnk_D6;
-    /* D8 */ u8 mUnk_D8;
+    /* D8 */ u8 mAttackIndex;
     /* D9 */ u8 mUnk_D9;
     /* DA */ u8 mUnk_DA[14];
     /* E8 */ u8 mUnk_E8;
-    /* EC */ u32 mUnk_EC;
-    /* F0 */ u8 mUnk_F0;
-    /* F1 */ u8 mUnk_F1;
-    /* F2 */ u8 mUnk_F2;
+    /* EC */ u32 mWeaponMask;
+    /* F0 */ u8 mAttackDelay;
+    /* F1 */ u8 mAttackInterval;
+    /* F2 */ u8 mCondition;
     /* F3 */ u8 mMaxLevel;
     /* F4 */
 
@@ -54,23 +54,23 @@ public:
     virtual const char *GetName() {
         return mName;
     }
-    virtual u8 vfunc_0C() {
-        return mUnk_C8;
+    virtual u8 GetTargetType() {
+        return mTargetType;
     }
-    virtual inline u8 vfunc_10();
+    virtual inline u8 GetExecutionType();
     virtual inline u8 vfunc_14();
     virtual inline u8 vfunc_18();
-    virtual u16 vfunc_1C() {
-        return mUnk_CC;
+    virtual u16 GetInitialEffect() {
+        return mInitialEffect;
     }
-    virtual u16 vfunc_20() {
-        return mUnk_CE;
+    virtual u16 GetTargetEffect() {
+        return mTargetEffect;
     }
-    virtual u16 vfunc_24() {
-        return mUnk_D0;
+    virtual u16 GetHitEffect() {
+        return mHitEffect;
     }
-    virtual u16 vfunc_28() {
-        return mUnk_D2;
+    virtual u16 GetSoundId() {
+        return mSoundId;
     }
     virtual u16 vfunc_2C() {
         return mUnk_D4;
@@ -78,8 +78,8 @@ public:
     virtual u16 vfunc_30() {
         return mUnk_D6;
     }
-    virtual u8 vfunc_34() {
-        return mUnk_D8;
+    virtual u8 GetAttackIndex() {
+        return mAttackIndex;
     }
     virtual u8 vfunc_38() {
         return mUnk_D9;
@@ -88,27 +88,27 @@ public:
     virtual u8 vfunc_40() {
         return mUnk_E8;
     }
-    virtual u32 vfunc_44() {
-        return mUnk_EC;
+    virtual u32 GetWeaponMask() {
+        return mWeaponMask;
     }
-    virtual u8 vfunc_48() {
-        return mUnk_F0;
+    virtual u8 GetAttackDelay() {
+        return mAttackDelay;
     }
-    virtual u8 vfunc_4C() {
-        return mUnk_F1;
+    virtual u8 GetAttackInterval() {
+        return mAttackInterval;
     }
-    virtual inline u8 vfunc_50();
+    virtual inline u8 GetCondition();
     virtual inline u8 GetMaxLevel();
     virtual inline Level *GetLevel(s32 index);
 
     virtual void SetName(const char *value) {
         mName = value;
     }
-    virtual void vfunc_60(u8 value) {
-        mUnk_C8 = value;
+    virtual void SetTargetType(u8 value) {
+        mTargetType = value;
     }
-    virtual void vfunc_64(u8 value) {
-        mUnk_C9 = value;
+    virtual void SetExecutionType(u8 value) {
+        mExecutionType = value;
     }
     virtual void vfunc_68(u8 value) {
         mUnk_CA = value;
@@ -116,17 +116,17 @@ public:
     virtual void vfunc_6C(u8 value) {
         mUnk_CB = value;
     }
-    virtual void vfunc_70(u16 value) {
-        mUnk_CC = value;
+    virtual void SetInitialEffect(u16 value) {
+        mInitialEffect = value;
     }
-    virtual void vfunc_74(u16 value) {
-        mUnk_CE = value;
+    virtual void SetTargetEffect(u16 value) {
+        mTargetEffect = value;
     }
-    virtual void vfunc_78(u16 value) {
-        mUnk_D0 = value;
+    virtual void SetHitEffect(u16 value) {
+        mHitEffect = value;
     }
-    virtual void vfunc_7C(u16 value) {
-        mUnk_D2 = value;
+    virtual void SetSoundId(u16 value) {
+        mSoundId = value;
     }
     virtual void vfunc_80(u16 value) {
         mUnk_D4 = value;
@@ -134,8 +134,8 @@ public:
     virtual void vfunc_84(u16 value) {
         mUnk_D6 = value;
     }
-    virtual void vfunc_88(u8 value) {
-        mUnk_D8 = value;
+    virtual void SetAttackIndex(u8 value) {
+        mAttackIndex = value;
     }
     virtual void vfunc_8C(u8 value) {
         mUnk_D9 = value;
@@ -146,37 +146,37 @@ public:
     virtual void vfunc_94(u8 value) {
         mUnk_E8 = value;
     }
-    virtual void vfunc_98(u32 value) {
-        mUnk_EC = value;
+    virtual void SetWeaponMask(u32 value) {
+        mWeaponMask = value;
     }
-    virtual void vfunc_9C(u8 value) {
-        mUnk_F0 = value;
+    virtual void SetAttackDelay(u8 value) {
+        mAttackDelay = value;
     }
-    virtual void vfunc_A0(u8 value) {
-        mUnk_F1 = value;
+    virtual void SetAttackInterval(u8 value) {
+        mAttackInterval = value;
     }
-    virtual void vfunc_A4(u8 value) {
-        mUnk_F2 = value;
+    virtual void SetCondition(u8 value) {
+        mCondition = value;
     }
     virtual void SetMaxLevel(u8 value) {
         mMaxLevel = value;
     }
     virtual void SetLevel(s32 index, const Level &level) {
-        mLevels[index].mUnk_00       = level.mUnk_00;
-        mLevels[index].mUnk_02       = level.mUnk_02;
-        mLevels[index].mUnk_04       = level.mUnk_04;
-        mLevels[index].mUnk_06       = level.mUnk_06;
-        mLevels[index].mUnk_08       = level.mUnk_08;
-        mLevels[index].mUnk_0A       = level.mUnk_0A;
-        mLevels[index].mUnk_0C       = level.mUnk_0C;
-        mLevels[index].mUnk_0E       = level.mUnk_0E;
-        mLevels[index].mUnk_10       = level.mUnk_10;
-        mLevels[index].mUnk_12       = level.mUnk_12;
-        mLevels[index].mInputTime    = level.mInputTime;
-        mLevels[index].mChargeTiming = level.mChargeTiming;
-        mLevels[index].mUnk_15       = level.mUnk_15;
-        mLevels[index].mUnk_16       = level.mUnk_16;
-        mLevels[index].mSpCost       = level.mSpCost;
+        mLevels[index].mUnk_00            = level.mUnk_00;
+        mLevels[index].mUnk_02            = level.mUnk_02;
+        mLevels[index].mUnk_04            = level.mUnk_04;
+        mLevels[index].mUnk_06            = level.mUnk_06;
+        mLevels[index].mUnk_08            = level.mUnk_08;
+        mLevels[index].mCastTime          = level.mCastTime;
+        mLevels[index].mDelay             = level.mDelay;
+        mLevels[index].mDuration          = level.mDuration;
+        mLevels[index].mConditionDuration = level.mConditionDuration;
+        mLevels[index].mUnk_12            = level.mUnk_12;
+        mLevels[index].mInputTime         = level.mInputTime;
+        mLevels[index].mChargeTiming      = level.mChargeTiming;
+        mLevels[index].mUnk_15            = level.mUnk_15;
+        mLevels[index].mUnk_16            = level.mUnk_16;
+        mLevels[index].mSpCost            = level.mSpCost;
     }
 
     virtual const char *UnresolveName(const char *names) {
