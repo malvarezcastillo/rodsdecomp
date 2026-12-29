@@ -302,10 +302,8 @@ static inline s64 Square(fx32 v) {
     return (s64) v * v;
 }
 
-static inline bool NearCorner(fx32 x, fx32 z, fx32 sine, fx32 cosine, fx32 distance, s64 radius) {
-    fx32 dx = FX_MulInline(sine, distance) - x;
-    fx32 dz = FX_MulInline(cosine, distance) - z;
-    return Square(dx) + Square(dz) < radius;
+static inline s32 SectorAngle(fx32 value) {
+    return (u16) ((value + (0x8000 << FX32_SHIFT)) >> FX32_SHIFT);
 }
 
 bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinder &target) {
@@ -317,8 +315,16 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
         return false;
     }
     delta.RotateY(-(s16) direction);
+    u16 start, end;
+    s64 radiusSq, innerSq, outerSq;
+    fx16 sinStart, cosStart, sinEnd, cosEnd;
+    s64 z, x;
+    fx32 dz, dx;
+    fx32 innerRadius, outerRadius;
+    fx32 minWidth, maxWidth;
     switch (mType) {
         case 0: {
+            // Annular sector. Compare squared distances before checking the two radial edges.
             s64 distance = Square(delta.x) + Square(delta.z);
             fx32 inner   = mInner - radius;
             if (inner > 0 && Square(inner) >= distance) {
@@ -331,26 +337,30 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
             if (mStart < mEnd) {
                 delta.RotateY(0x8000);
                 u16 angle = FX_Atan2Idx(delta.x, delta.z);
-                u32 start = (u16) ((mStart + (0x8000 << FX32_SHIFT)) >> FX32_SHIFT);
-                u32 end   = (u16) ((mEnd + (0x8000 << FX32_SHIFT)) >> FX32_SHIFT);
+                start     = SectorAngle(mStart);
+                end       = SectorAngle(mEnd);
                 if (start <= angle && angle <= end) {
                     break;
                 }
-                s64 radiusSq  = Square(radius);
-                fx32 sinStart = FX_SinIdx(start);
-                fx32 cosStart = FX_CosIdx(start);
-                fx32 sinEnd   = FX_SinIdx(end);
-                fx32 cosEnd   = FX_CosIdx(end);
-                s64 innerSq   = Square(mInner);
-                s64 outerSq   = Square(mRadius);
+                radiusSq       = (s64) radius * radius;
+                s32 startIndex = (start >> 4) * 2;
+                sinStart       = FX_SinCosTable_[startIndex];
+                cosStart       = FX_SinCosTable_[startIndex + 1];
+                s32 endIndex   = (end >> 4) * 2;
+                sinEnd         = FX_SinCosTable_[endIndex];
+                cosEnd         = FX_SinCosTable_[endIndex + 1];
+                innerRadius    = mInner;
+                innerSq        = (u64) innerRadius * innerRadius;
+                outerRadius    = mRadius;
+                outerSq        = (u64) outerRadius * outerRadius;
                 if (distance >= innerSq && distance <= outerSq) {
-                    bool nearStart = false;
+                    // Round each component of the projection separately.
+                    z          = delta.z;
+                    x          = delta.x;
+                    fx32 first = (fx32) ((x * sinStart + 0x800) >> FX32_SHIFT) + (fx32) ((z * cosStart + 0x800) >> FX32_SHIFT);
+                    bool nearStart = first > 0 && distance - Square(first) < radiusSq;
+                    fx32 second    = (fx32) ((x * sinEnd + 0x800) >> FX32_SHIFT) + (fx32) ((z * cosEnd + 0x800) >> FX32_SHIFT);
                     bool nearEnd   = false;
-                    fx32 first     = FX_MulInline(delta.x, sinStart) + FX_MulInline(delta.z, cosStart);
-                    if (first > 0) {
-                        nearStart = distance - Square(first) < radiusSq;
-                    }
-                    fx32 second = FX_MulInline(delta.x, sinEnd) + FX_MulInline(delta.z, cosEnd);
                     if (second > 0) {
                         nearEnd = distance - Square(second) < radiusSq;
                     }
@@ -358,13 +368,25 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
                         return false;
                     }
                 } else if (distance < innerSq) {
-                    if (!NearCorner(delta.x, delta.z, sinStart, cosStart, mInner, radiusSq) &&
-                        !NearCorner(delta.x, delta.z, sinEnd, cosEnd, mInner, radiusSq)) {
+                    fx32 xa = FX_MulInline(sinStart, innerRadius) - delta.x;
+                    fx32 za = FX_MulInline(cosStart, innerRadius) - delta.z;
+                    if (Square(xa) + Square(za) < radiusSq) {
+                        break;
+                    }
+                    fx32 xb = FX_MulInline(sinEnd, innerRadius) - delta.x;
+                    fx32 zb = FX_MulInline(cosEnd, innerRadius) - delta.z;
+                    if (Square(xb) + Square(zb) >= radiusSq) {
                         return false;
                     }
                 } else {
-                    if (!NearCorner(delta.x, delta.z, sinStart, cosStart, mRadius, radiusSq) &&
-                        !NearCorner(delta.x, delta.z, sinEnd, cosEnd, mRadius, radiusSq)) {
+                    fx32 xa = FX_MulInline(sinStart, outerRadius) - delta.x;
+                    fx32 za = FX_MulInline(cosStart, outerRadius) - delta.z;
+                    if (Square(xa) + Square(za) < radiusSq) {
+                        break;
+                    }
+                    fx32 xb = FX_MulInline(sinEnd, outerRadius) - delta.x;
+                    fx32 zb = FX_MulInline(cosEnd, outerRadius) - delta.z;
+                    if (Square(xb) + Square(zb) >= radiusSq) {
                         return false;
                     }
                 }
@@ -372,10 +394,13 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
             break;
         }
         case 1: {
-            if (delta.z <= mStart - radius || mEnd + radius <= delta.z) {
+            // Tapered rectangle. Rotate into the frame of each sloping side.
+            fx32 lower = mStart - radius, upper = mEnd + radius;
+            fx32 offset = delta.z;
+            if (offset <= lower || upper <= offset) {
                 return false;
             }
-            fx32 minWidth, maxWidth;
+
             if (mRadius > mInner) {
                 maxWidth = mRadius;
                 minWidth = mInner;
@@ -389,30 +414,36 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
             if (mRadius == mInner) {
                 break;
             }
-            fx32 dx = mRadius - mInner;
-            fx32 dz = mEnd - mStart;
+            dx = mRadius - mInner;
+            dz = mEnd - mStart;
             CP_SetSqrt64(Square(dx) + Square(dz));
             u16 angle   = FX_Atan2Idx(dx, dz);
             fx32 length = CP_GetSqrtResult32();
             if (delta.x < -minWidth) {
                 RotateY(rotated, delta.x + mInner, 0, delta.z - mStart, angle);
-                if (rotated.x <= -radius || -radius >= rotated.z || rotated.z >= length + radius) {
-                    return false;
-                }
-                CP_SetSqrt64(Square(radius) - Square(rotated.x));
-                fx32 overlap = CP_GetSqrtResult32();
-                if (rotated.z + overlap <= 0 || length <= rotated.z - overlap) {
+                if (rotated.x > -radius && -radius < rotated.z && rotated.z < length + radius) {
+                    s64 radiusSquared = Square(radius);
+                    s64 xSquared      = Square(rotated.x);
+                    CP_SetSqrt64(radiusSquared - xSquared);
+                    fx32 overlap = CP_GetSqrtResult32();
+                    if (rotated.z + overlap <= 0 || length <= rotated.z - overlap) {
+                        return false;
+                    }
+                } else {
                     return false;
                 }
             }
             if (minWidth < delta.x) {
                 RotateY(rotated, delta.x - mInner, 0, delta.z - mStart, -(s16) FX_Atan2Idx(dx, dz));
-                if (rotated.x >= radius || -radius >= rotated.z || rotated.z >= length + radius) {
-                    return false;
-                }
-                CP_SetSqrt64(Square(radius) - Square(rotated.x));
-                fx32 overlap = CP_GetSqrtResult32();
-                if (rotated.z + overlap <= 0 || length <= rotated.z - overlap) {
+                if (rotated.x < radius && -radius < rotated.z && rotated.z < length + radius) {
+                    s64 radiusSquared = Square(radius);
+                    s64 xSquared      = Square(rotated.x);
+                    CP_SetSqrt64(radiusSquared - xSquared);
+                    fx32 overlap = CP_GetSqrtResult32();
+                    if (rotated.z + overlap <= 0 || length <= rotated.z - overlap) {
+                        return false;
+                    }
+                } else {
                     return false;
                 }
             }
