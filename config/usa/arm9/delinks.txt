@@ -1195,6 +1195,23 @@ libs/dlmalloc/src/malloc.c:
     .text       start:0x020814d4 end:0x02084480
     .bss        start:0x0214b284 end:0x0214b468
 
+src/Main/System/HeapAlloc.cpp:
+    complete
+    .text       start:0x02084480 end:0x02084510
+
+src/Main/System/HeapManager.cpp:
+    complete
+    .text       start:0x02084510 end:0x0208475c
+    .init       start:0x020ae23c end:0x020ae25c
+    .rodata     start:0x020b8f7c end:0x020b8f80
+    .ctor       start:0x020bade8 end:0x020badec
+    .data       start:0x020c49e8 end:0x020c4a08
+    .bss        start:0x0214b468 end:0x0214b51c
+
+src/Main/System/Memory.cpp:
+    complete
+    .text       start:0x0208475c end:0x0208481c
+
 src/Main/Character/cAbilityList.cpp:
     complete
     .text       start:0x02085f80 end:0x020860f8

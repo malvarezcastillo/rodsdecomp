@@ -3849,25 +3849,25 @@ mspace_malloc kind:function(arm,size=0x37c) addr:0x02083968
 mspace_free kind:function(arm,size=0x724) addr:0x02083ce4
 mspace_realloc kind:function(arm,size=0x50) addr:0x02084408
 mspace_memalign kind:function(arm,size=0x28) addr:0x02084458
-func_02084480 kind:function(arm,size=0x18) addr:0x02084480
-func_02084498 kind:function(arm,size=0x38) addr:0x02084498
-func_020844d0 kind:function(arm,size=0x40) addr:0x020844d0
-func_02084510 kind:function(arm,size=0x10) addr:0x02084510
+_ZN6Memory4FreeEPv kind:function(arm,size=0x18) addr:0x02084480
+_ZN6Memory5AllocEimPKci kind:function(arm,size=0x38) addr:0x02084498
+_ZN6Memory7ReallocEiPvmPKci kind:function(arm,size=0x40) addr:0x020844d0
+_ZN6cMutexC1Ev kind:function(arm,size=0x10) addr:0x02084510
 _ZN6cMutexD1Ev kind:function(arm,size=0x4) addr:0x02084520
-func_02084524 kind:function(thumb,size=0x44) addr:0x02084524
-func_02084568 kind:function(thumb,size=0x20) addr:0x02084568
-func_02084588 kind:function(thumb,size=0x60) addr:0x02084588
-func_020845e8 kind:function(thumb,size=0x20) addr:0x020845e8
-func_02084608 kind:function(thumb,size=0x30) addr:0x02084608
-func_02084638 kind:function(thumb,size=0x22) addr:0x02084638
-func_0208465c kind:function(thumb,size=0x48) addr:0x0208465c
-func_020846a4 kind:function(thumb,size=0x32) addr:0x020846a4
-func_020846d8 kind:function(thumb,size=0x36) addr:0x020846d8
-func_02084710 kind:function(thumb,size=0x36) addr:0x02084710
+_ZN11HeapManagerC1Ev kind:function(thumb,size=0x44) addr:0x02084524
+_ZN11HeapManagerD1Ev kind:function(thumb,size=0x20) addr:0x02084568
+_ZN11HeapManager4InitEv kind:function(thumb,size=0x60) addr:0x02084588
+_ZN11HeapManager8ShutdownEv kind:function(thumb,size=0x20) addr:0x020845e8
+_ZN11HeapManager10CreateHeapEiPvm kind:function(thumb,size=0x30) addr:0x02084608
+_ZN11HeapManager11DestroyHeapEi kind:function(thumb,size=0x22) addr:0x02084638
+_ZN11HeapManager4FreeEPv kind:function(thumb,size=0x48) addr:0x0208465c
+_ZN11HeapManager5AllocEimPKci kind:function(thumb,size=0x32) addr:0x020846a4
+_ZN11HeapManager7ReallocEiPvmPKci kind:function(thumb,size=0x36) addr:0x020846d8
+_ZN11HeapManager12AllocAlignedEimmPKci kind:function(thumb,size=0x36) addr:0x02084710
 _ZN6cMutexD0Ev kind:function(arm,size=0x14) addr:0x02084748
 _ZdlPv kind:function(arm,size=0x18) addr:0x0208475c
 _ZdaPv kind:function(arm,size=0x18) addr:0x02084774
-func_0208478c kind:function(arm,size=0x30) addr:0x0208478c
+_ZN6Memory12AllocAlignedEmimPKci kind:function(arm,size=0x30) addr:0x0208478c
 _ZnwmiPKci kind:function(arm,size=0x30) addr:0x020847bc
 _ZnamiPKci kind:function(arm,size=0x30) addr:0x020847ec
 func_0208481c kind:function(thumb,size=0x5c) addr:0x0208481c
@@ -5273,7 +5273,7 @@ func_020ad754 kind:function(thumb,size=0x93c) addr:0x020ad754
 func_020ae090 kind:function(thumb,size=0xcc) addr:0x020ae090
 func_020ae15c kind:function(thumb,size=0xcc) addr:0x020ae15c
 func_020ae228 kind:function(thumb,size=0x14) addr:0x020ae228
-__sinit_020ae23c kind:function(thumb,size=0x20) addr:0x020ae23c
+__sinit_HeapManager.cpp kind:function(thumb,size=0x20) addr:0x020ae23c local
 __sinit_020ae25c kind:function(thumb,size=0x20) addr:0x020ae25c
 FX_SinCosTable_ kind:data(any) addr:0x020ae27c
 FX_AtanIdxTable_ kind:data(any) addr:0x020b227c
@@ -5945,7 +5945,7 @@ data_020b7ccc kind:data(any) addr:0x020b7ccc
 data_020b7cd0 kind:data(any) addr:0x020b7cd0
 data_020b7db4 kind:data(any) addr:0x020b7db4
 data_020b7db8 kind:data(any) addr:0x020b7db8
-data_020b8f7c kind:data(any) addr:0x020b8f7c
+sArenas kind:data(any) addr:0x020b8f7c local
 data_020b8f80 kind:data(any) addr:0x020b8f80
 data_020b8fcc kind:data(any) addr:0x020b8fcc
 data_020b901c kind:data(any) addr:0x020b901c
@@ -6004,7 +6004,7 @@ data_020bad6c kind:data(any) addr:0x020bad6c
 data_020badb0 kind:data(any) addr:0x020badb0
 data_020badc6 kind:data(any) addr:0x020badc6
 data_020badd4 kind:data(any) addr:0x020badd4
-.p__sinit_020ae23c kind:data(word) addr:0x020bade8
+.p__sinit_HeapManager.cpp kind:data(word) addr:0x020bade8 local
 .p__sinit_020ae25c kind:data(word) addr:0x020badec
 sIsDispOn kind:data(any) addr:0x020bae00 local
 GXi_DmaId kind:data(any) addr:0x020bae04
@@ -7700,9 +7700,8 @@ data_0214b080 kind:bss addr:0x0214b080
 data_0214b280 kind:bss addr:0x0214b280
 malloc_corruption_error_count kind:bss addr:0x0214b284
 _gm_ kind:bss addr:0x0214b2a0 local
-data_0214b468 kind:bss addr:0x0214b468
-data_0214b474 kind:bss addr:0x0214b474
-data_0214b4f4 kind:bss addr:0x0214b4f4
+@644 kind:bss addr:0x0214b468 local
+gHeapManager kind:bss addr:0x0214b474
 data_0214b51c kind:bss addr:0x0214b51c
 data_0214b520 kind:bss addr:0x0214b520
 data_0214b524 kind:bss addr:0x0214b524
