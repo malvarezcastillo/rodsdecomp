@@ -3,3 +3,9 @@
     .ctor       start:0x02152ec4 end:0x02152ec4 kind:rodata align:4
     .data       start:0x02152ee0 end:0x02153160 kind:data align:32
     .bss        start:0x02153160 end:0x02153160 kind:bss align:32
+
+src/052_MainPassword/cMainPassword.cpp:
+    complete
+    .text       start:0x021510c0 end:0x02152eb0
+    .rodata     start:0x02152eb0 end:0x02152ec4
+    .data       start:0x02152ee0 end:0x02153160

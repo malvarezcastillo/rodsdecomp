@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Graphics/cNtrVrm.hpp"
+#include "Item/cItemBase.hpp"
 #include "Menu/MenuOam.hpp"
 #include "Text/cMessage.hpp"
 
@@ -21,11 +22,15 @@ public:
     /* 0D9C */ cMessage mJobMessage;
     /* 0DC4 */ u8 mUnk_DC4[0xC];
     /* 0DD0 */ cMessage mMenuMessage;
-    /* 0DF8 */ u8 mUnk_DF8[0xA4];
+    /* 0DF8 */ u8 mUnk_DF8[0x9C];
+    /* 0E94 */ u16 mItemId;
+    /* 0E96 */ u8 mUnk_E96[6];
     /* 0E9C */ s32 mUnk_E9C;
-    /* 0EA0 */ u8 mUnk_EA0[8];
+    /* 0EA0 */ s32 mUnk_EA0;
+    /* 0EA4 */ s32 mUnk_EA4;
     /* 0EA8 */ s32 mUnk_EA8;
-    /* 0EAC */ u8 mUnk_EAC[0xC];
+    /* 0EAC */ s32 mUnk_EAC;
+    /* 0EB0 */ u8 mUnk_EB0[8];
     /* 0EB8 */ bool mShowCharacters;
     /* 0EB9 */ bool mUnk_EB9;
     /* 0EBA */ u8 mUnk_EBA[0x14];
@@ -34,7 +39,11 @@ public:
     /* 0ED0 */ u8 mEditMessage;
     /* 0ED1 */ u8 mUnk_ED1[7];
     /* 0ED8 */ bool mUnk_ED8;
-    /* 0ED9 */ u8 mUnk_ED9[0x139];
+    /* 0ED9 */ u8 mUnk_ED9[7];
+    /* 0EE0 */ ItemType mDetailItemType;
+    /* 0EE4 */ u8 mDetailItemId;
+    /* 0EE5 */ u8 mUnk_EE5;
+    /* 0EE6 */ u8 mUnk_EE6[0x12C];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
     /* 1014 */ u8 mUnk_1014[0xC];
@@ -91,6 +100,12 @@ public:
 
     MenuOam *GetSubOam() {
         return &mSubOam;
+    }
+
+    void SetDetailItem(ItemType type, u8 id, u8 arg) {
+        mDetailItemType = type;
+        mDetailItemId   = id;
+        mUnk_EE5        = arg;
     }
 
     void func_02060a70();
