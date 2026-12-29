@@ -6179,7 +6179,7 @@ _ZTV6cNsbtx kind:data(any) addr:0x020c1598
 _ZTI8cMessage kind:data(any) addr:0x020c15a8
 _ZTS8cMessage kind:data(any) addr:0x020c15b0
 _ZTV8cMessage kind:data(any) addr:0x020c15bc
-data_020c15cc kind:data(any) addr:0x020c15cc
+@stringBase0 kind:data(any) addr:0x020c15cc local
 _ZTI7VecFx32 kind:data(any) addr:0x020c15d0
 _ZTS7VecFx32 kind:data(any) addr:0x020c15d8
 _ZTS8cVecFx32 kind:data(any) addr:0x020c15e4

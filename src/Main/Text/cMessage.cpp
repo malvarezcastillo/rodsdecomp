@@ -53,20 +53,22 @@ static inline void AppendUtf8(u16 *&dst, u16 &ch, const char *src, bool copy, u3
 }
 
 void cMessage::SetMessage(s32 index, s32 page) {
-    const Header *data = mData;
     u16 *dst           = mText;
-    const u32 *offsets = (const u32 *) (data + 1);
-    u32 stride         = data->mStride;
+    const u32 *offsets = (const u32 *) (mData + 1);
+    u32 stride         = mData->mStride;
     u32 offsetIndex    = index * stride;
     const u32 *entry   = offsets + offsetIndex;
     u32 offset         = *entry;
-    const u16 *src     = (const u16 *) ((const u8 *) data + offset);
+    const u16 *src     = (const u16 *) ((const u8 *) mData + offset);
     mId                = index;
-    u32 end            = offsetIndex + 1 < mData->mCount * stride ? entry[1] : mData->mSize;
-    mSize              = end - offset;
-    mPosition          = 0;
-    mLength            = 0;
-    mPageCount         = 0;
+    if (offsetIndex + 1 < mData->mCount * stride) {
+        mSize = entry[1] - offset;
+    } else {
+        mSize = mData->mSize - offset;
+    }
+    mPosition  = 0;
+    mLength    = 0;
+    mPageCount = 0;
 
     bool copy   = page == 0;
     u32 i       = 0;
@@ -108,7 +110,7 @@ void cMessage::SetMessage(s32 index, s32 page) {
         } else if (ch == 0xfff8) {
             cCharacter *character = data_020ddb08->GetCharacter(CAdvManager::GetInstance()->mMessage->mUnitNameId);
             if (!character) {
-                // The fallback reads the global manager pointer again.
+                // The fallback reloads the character manager from the global.
                 cCharacterManager *volatile &manager = data_020ddb08;
                 character                            = manager->GetCharacter(0);
             }
