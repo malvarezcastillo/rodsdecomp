@@ -32,6 +32,8 @@ public:
     /* 3A */ u8 mUnk_3A[0x12];
     /* 4C */ u8 mCaster;
     /* 4E */ s16 mSkillId;
+    /* 39 */ u8 mAlpha;
+    /* 3A */ u8 mUnk_3A[0x16];
     /* 50 */ u8 mFlags;
     /* 54 */ fx32 mLifetime;
     /* 58 */ fx32 mTime;

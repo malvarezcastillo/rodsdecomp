@@ -1395,7 +1395,7 @@ bool Inventory::UseItem(s32 slot, u32 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     field->mMode         = 2;
                     data_020ddb30->mMode = 6;
                     menu->SetCharacterSlot(0);
-                    menu->func_02061cf4(0);
+                    menu->SetMainPage(0);
                     menu->func_02061d0c(255);
                 }
                 result = true;

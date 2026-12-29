@@ -19,7 +19,8 @@ public:
     /* 1B8 */ VecFx32 mKnockback;
     /* 1C4 */ u8 mUnk_1C4[4];
     /* 1C8 */ VecFx32 mOffset;
-    /* 1D4 */ u8 mUnk_1D4[0x118];
+    /* 1D4 */ cVecFx32 mUnk_1D4;
+    /* 1E4 */ u8 mUnk_1E4[0x108];
     /* 2EC */ fx32 mGroundHeight;
     /* 2F0 */ u8 mUnk_2F0[0x10];
     /* 300 */ fx32 mUnk_300;
@@ -103,7 +104,7 @@ public:
     virtual void vfunc_B4();
     virtual void vfunc_B8();
     virtual void vfunc_BC();
-    virtual void vfunc_C0();
+    virtual void SetAlpha(u8 alpha);
     virtual u8 GetAlpha();
 
     CharacterAppearance GetAppearance() {

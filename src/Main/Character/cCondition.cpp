@@ -571,7 +571,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                         effect        = character->func_0204f8c0(animation, 0, 0, 0, 0, 0);
                         mEffectActive = true;
                         if (!local && effect != 0xff) {
-                            EffectManager::GetInstance()->GetEffect(effect)->mUnk_39 = 0;
+                            EffectManager::GetInstance()->GetEffect(effect)->mAlpha = 0;
                         }
                     } else {
                         if (persist == true) {
@@ -585,7 +585,7 @@ void cCondition::UpdateAilments(fx32 elapsed) {
                                 EffectManager *manager = EffectManager::GetInstance();
                                 effect = manager->func_0205b994(slot + 61, &params, mOwner, offset, 0, 0, 0, 0);
                                 if (effect != 0xff) {
-                                    EffectManager::GetInstance()->GetEffect(effect)->mUnk_39 = 0;
+                                    EffectManager::GetInstance()->GetEffect(effect)->mAlpha = 0;
                                 }
                             }
                             if (effect != 0xff) {

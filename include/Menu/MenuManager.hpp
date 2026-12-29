@@ -36,7 +36,8 @@ public:
     /* 0E04 */ UnitStats mStats;
     /* 0E48 */ u8 mUnk_E48[0x48];
     /* 0E90 */ bool mStatsChanged;
-    /* 0E91 */ u8 mUnk_E91[2];
+    /* 0E91 */ u8 mMainPage;
+    /* 0E92 */ u8 mUnk_E92;
     /* 0E93 */ u8 mCharacterSlot;
     /* 0E94 */ u16 mItemId;
     /* 0E96 */ u8 mUnk_E96[2];
@@ -170,7 +171,8 @@ public:
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void func_02061f24(s32 arg);
     s32 GetTownIndex(s32 mapType);
-    void func_02061cf4(u8 value);
+    void SetMainPage(u8 value);
+    u8 GetMainPage();
     void func_02061d0c(u8 value);
     void ApplyStats();
     UnitStats *GetStats() {
@@ -198,6 +200,7 @@ public:
     void SlideButtons(s32 step);
     void func_02062994();
     void func_020629ec();
+    void DrawTime(cMessage *message, void *text, u16 stride);
     void func_02062be8();
     void SetButtonState(u8 index, u8 enabled, u8 pressed);
     s32 GetButtonState(u8 index);
