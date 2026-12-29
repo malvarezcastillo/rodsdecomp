@@ -498,8 +498,9 @@ void cMainGuildMemberData::DrawButtons() {
         palette           = mObjPalette.mFirstPalette;
         tile              = mObjChars.mTileOffset;
         MenuManager *menu = MenuManager::GetInstance();
-        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[1].x, sLayout.cells[1].y + offset + y, tile, palette,
-                                     3, sLayout.cells[1].sequence + offset, 0);
+        s32 position      = sLayout.cells[1].y + offset;
+        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[1].x, position + y, tile, palette, 3,
+                                     sLayout.cells[1].sequence + offset, 0);
     }
 
     {
@@ -513,8 +514,9 @@ void cMainGuildMemberData::DrawButtons() {
         palette           = mObjPalette.mFirstPalette;
         tile              = mObjChars.mTileOffset;
         MenuManager *menu = MenuManager::GetInstance();
-        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[2].x, sLayout.cells[2].y + offset + y, tile, palette,
-                                     3, sLayout.cells[2].sequence + offset, 0);
+        s32 position      = sLayout.cells[2].y + offset;
+        menu->GetMainOam()->DrawCell(&mCells, &mAnimations, sLayout.cells[2].x, position + y, tile, palette, 3,
+                                     sLayout.cells[2].sequence + offset, 0);
     }
 
     {
