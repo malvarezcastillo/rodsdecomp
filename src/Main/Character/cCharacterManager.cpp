@@ -34,10 +34,10 @@
 
 extern u8 gMapCategories[];
 cCharacterManager *data_020ddb08;
-extern const s32 data_020b5fc4 = -5;
-static const int sDeathMotion  = 8;
-static int sUnk_020c299c       = 90;
-static int sUnk_020c2998       = 300;
+// Keep the unreferenced word at 020b5fc4 with the death motion. Only the second word is read.
+static const int sDeathMotion[2] = {-5, 8};
+static int sUnk_020c299c         = 90;
+static int sUnk_020c2998         = 300;
 
 cCharacterManager::cCharacterManager() {
     mTypeNames.Load("/other/character/CharacterTypeName.bin");
@@ -493,33 +493,77 @@ bool cCharacterManager::func_02050a38(u8 target, u8 source, u16 index, u8 attack
     return hit;
 }
 
+static inline cSkillObject *GetSkillObject(SkillManager *skills, u16 index) {
+    return &skills->mSkills[index];
+}
+
+static inline bool HasWeaponElement(const int &element) {
+    return element != 10;
+}
+
+static inline void SetPhysicalRates(CharacterStats::Values4 &values, const u16 (&physical)[4]) {
+    values.mValues[0] = physical[0];
+    values.mValues[1] = physical[1];
+    values.mValues[2] = physical[2];
+    values.mValues[3] = physical[3];
+}
+
 bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 attack, u8 forceCritical, Damage *damage) {
-    cCharacter *defender     = GetCharacter(target);
-    cCharacter *attacker     = GetCharacter(source);
-    cCondition *from         = &attacker->mStats.mConditions;
-    cCondition *to           = &defender->mStats.mConditions;
-    cChrAbility *abilities   = &attacker->mAbilities;
-    int unit                 = attacker->GetAppearance().mUnk_00;
-    int targetUnit           = defender->GetAppearance().mUnk_00;
-    bool equipped            = unit >= 0 && unit <= 18;
-    bool targetEquipped      = targetUnit >= 0 && targetUnit <= 18;
-    SkillManager *skills     = SkillManager::GetInstance();
-    cSkillDatabase *database = cSkillDatabase::GetInstance();
-    Inventory *inventory     = Inventory::GetInstance();
-    cChrParam *params        = cChrParam::GetInstance();
+    int amount;
+    int targetUnit;
+    bool hit;
+    bool critical;
+    u8 roll;
+    bool guaranteed;
+    u32 criticalRange;
+    s16 flee;
+    s16 accuracy;
+    s16 hitChance;
+    int defense;
+    int vit;
+    int rate;
+    bool applied;
+    fx32 accuracyFactor;
+    fx32 fleeFactor;
+    cCondition *from, *to;
+    cChrAbility *abilities;
+    SkillManager *skills;
+    cSkillDatabase *database;
+    Inventory *inventory;
+    cChrParam *params;
+    u8 guaranteedHitId;
+    u8 normalHitId;
+    cSkillObject *conditionSkill;
+    int unit;
+
+    cCharacter *defender      = GetCharacter(target);
+    cCharacter *attacker      = GetCharacter(source);
+    CharacterStats *fromStats = &attacker->mStats;
+    CharacterStats *toStats   = &defender->mStats;
+    from                      = &fromStats->mConditions;
+    to                        = &toStats->mConditions;
+    abilities                 = &attacker->mAbilities;
+    unit                      = attacker->GetAppearance().mUnk_00;
+    targetUnit                = defender->GetAppearance().mUnk_00;
+    bool equipped             = unit >= 0 && unit <= 18 ? true : false;
+    bool targetEquipped       = targetUnit >= 0 && targetUnit <= 18 ? true : false;
+    skills                    = SkillManager::GetInstance();
+    database                  = cSkillDatabase::GetInstance();
+    inventory                 = Inventory::GetInstance();
+    params                    = cChrParam::GetInstance();
     if (attacker->GetAppearance().mUnk_00 == 19 && attacker->GetAppearance().mJob == 86) {
         damage->mType = 6;
         return false;
     }
-    int skill = 0xff;
+    s16 skill = 0xff;
     if (index != 0xff) {
-        skill = skills->mSkills[index].mSkillId;
+        skill = GetSkillObject(skills, index)->mSkillId;
     }
-    int amount    = 0;
-    bool hit      = false;
-    bool critical = false;
+    amount   = 0;
+    hit      = false;
+    critical = false;
     if (to->IsActive(48) && index == 0xff && attacker->mAppearance.mUnk_24 != 4) {
-        u8 roll = RandomRangeInclusive(0, 100);
+        roll = RandomRangeInclusive(0, 100);
         if (roll <= to->GetValue(48)) {
             damage->mType  = 7;
             damage->mFlags = 4;
@@ -533,8 +577,8 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             return false;
         }
     }
-    bool guaranteed   = false;
-    u32 criticalRange = 100;
+    guaranteed    = false;
+    criticalRange = 100;
     if (to->IsActive(10)) {
         criticalRange = params->mUnk_104;
     }
@@ -555,33 +599,34 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         hit           = true;
         critical      = true;
     } else {
-        if (!guaranteed && RandomInclusive(100) <= defender->mStats.func_02095c10()) {
+        if (!guaranteed && RandomInclusive(100) <= toStats->func_02095c10()) {
             damage->mType = 8;
             return false;
         }
-        if (index == 0xff && RandomInclusive(criticalRange) <= attacker->mStats.func_02095c3c()) {
+        if (index == 0xff && RandomInclusive(criticalRange) <= fromStats->func_02095c3c()) {
             damage->mType = defender->GetAppearance().mUnk_20 == 0 ? 5 : 4;
             hit           = true;
             critical      = true;
         } else if (guaranteed) {
             if (defender->GetAppearance().mUnk_20 == 0) {
-                damage->mType = 1;
-                u8 id         = defender->mId;
-                static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->SetHitTimer(id, 30);
+                damage->mType      = 1;
+                guaranteedHitId    = defender->mId;
+                MenuManager *menus = MenuManager::GetInstance();
+                static_cast<cFieldMenuMap *>(menus->mSubMenu)->SetHitTimer(guaranteedHitId, 30);
             } else {
                 damage->mType = 0;
             }
             hit = true;
         } else {
-            s16 flee     = defender->mStats.func_02095be0();
-            s16 accuracy = attacker->mStats.func_02095bb0();
+            flee     = toStats->func_02095be0();
+            accuracy = fromStats->func_02095bb0();
             if (from->IsActive(3)) {
-                fx32 factor = FX_Div(FX32_CONST(100 - params->mUnk_E8), FX32_CONST(100));
-                accuracy    = FX_MulInline(FX32_CONST(flee), factor) >> FX32_SHIFT;
+                accuracyFactor = FX_Div(FX32_CONST(100 - params->mUnk_E8), FX32_CONST(100));
+                accuracy       = FX_MulInline(FX32_CONST(flee), accuracyFactor) >> FX32_SHIFT;
             }
             if (to->IsActive(3)) {
-                fx32 factor = FX_Div(FX32_CONST(100 - params->mUnk_EC), FX32_CONST(100));
-                flee        = FX_MulInline(FX32_CONST(accuracy), factor) >> FX32_SHIFT;
+                fleeFactor = FX_Div(FX32_CONST(100 - params->mUnk_EC), FX32_CONST(100));
+                flee       = FX_MulInline(FX32_CONST(accuracy), fleeFactor) >> FX32_SHIFT;
             }
             if (index != 0xff) {
                 if (skill == 100) {
@@ -591,23 +636,23 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
                     }
                 }
                 if (skill == 3) {
-                    accuracy += database->GetSkill(3)->GetLevel(skills->mSkills[index].mLevel)->mUnk_06;
+                    accuracy += database->GetSkill(3)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_06;
                 }
                 if (skill == 4) {
-                    accuracy += database->GetSkill(3)->GetLevel(skills->mSkills[index].mLevel)->mUnk_06;
+                    accuracy += database->GetSkill(3)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_06;
                 }
             }
-            accuracy += 80;
-            s16 chance = accuracy - flee;
-            if (chance < 5) {
-                chance = 5;
+            hitChance = accuracy + 80 - flee;
+            if (hitChance < 5) {
+                hitChance = 5;
             }
-            if (RandomInclusive(100) <= chance) {
+            if (RandomInclusive(100) <= hitChance) {
                 if (damage->mType == 9) {
                     if (defender->GetAppearance().mUnk_20 == 0) {
-                        damage->mType = 1;
-                        u8 id         = defender->mId;
-                        static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->SetHitTimer(id, 30);
+                        damage->mType      = 1;
+                        normalHitId        = defender->mId;
+                        MenuManager *menus = MenuManager::GetInstance();
+                        static_cast<cFieldMenuMap *>(menus->mSubMenu)->SetHitTimer(normalHitId, 30);
                     } else {
                         damage->mType = 0;
                     }
@@ -627,29 +672,29 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         }
     }
     if (critical) {
-        amount += attacker->mStats.func_02095c98();
+        amount += fromStats->func_02095c98();
     } else if (from->IsActive(35)) {
-        amount += attacker->mStats.func_02095c98();
+        amount += fromStats->func_02095c98();
     } else {
-        amount += RandomRangeInclusive(attacker->mStats.func_02095cc8(), attacker->mStats.func_02095c98());
+        amount += RandomRangeInclusive(fromStats->func_02095cc8(), fromStats->func_02095c98());
     }
     if (index != 0xff) {
-        amount = skills->mSkills[index].mUnk_25E * amount / 100;
+        amount = amount * GetSkillObject(skills, index)->mUnk_25E / 100;
     }
     if (!critical && !IgnoresDefense(attacker, defender)) {
-        int vit     = defender->mStats.GetVit();
-        int defense = defender->mStats.func_02095cf8() + GetDefenseBonus(source, target);
+        vit     = toStats->GetVit();
+        defense = toStats->func_02095cf8() + GetDefenseBonus(source, target);
         if (to->IsActive(1)) {
-            defense -= params->mUnk_E4 * defense / 100;
+            defense -= defense * params->mUnk_E4 / 100;
         } else if (to->IsActive(7)) {
-            defense -= params->mUnk_F8 * defense / 100;
+            defense -= defense * params->mUnk_F8 / 100;
         } else if (to->IsActive(8)) {
-            defense -= params->mUnk_100 * defense / 100;
+            defense -= defense * params->mUnk_100 / 100;
         }
         if (equipped && inventory->GetEquipmentBonus(unit, 101, false)) {
-            amount = (defense + vit) * amount / 100;
+            amount = amount * (defense + vit) / 100;
         } else {
-            amount = (100 - defense) * amount / 100 - vit;
+            amount = amount * (100 - defense) / 100 - vit;
             if (!from->IsActive(35)) {
                 amount -= RandomRangeInclusive(0, vit);
             }
@@ -658,51 +703,55 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     amount += GetWeaponBonus(source);
     int right = 10, left = 10;
     if (index != 0xff) {
-        right = left = database->GetSkill(skill)->vfunc_18();
+        left = right = database->GetSkill(skill)->vfunc_18();
     }
-    if (right == 10) {
+    if (!HasWeaponElement(right)) {
         GetWeaponElements(&right, &left, source);
     }
-    int rate = GetElementRate(right, attacker, &defender->mStats, targetUnit, targetEquipped);
-    if (left != 10) {
-        rate = (rate + GetElementRate(left, attacker, &defender->mStats, targetUnit, targetEquipped)) / 2;
+    rate = GetElementRate(right, attacker, toStats, targetUnit, targetEquipped);
+    if (HasWeaponElement(left)) {
+        rate = (rate + GetElementRate(left, attacker, toStats, targetUnit, targetEquipped)) / 2;
     }
-    amount = rate * amount / 100;
+    amount = amount * rate / 100;
     CharacterStats::Values4 values;
-    for (int i = 0; i < 4; i++) {
-        values.mValues[i] = defender->mStats.mSettings.mUnk_0C[i];
-    }
+    SetPhysicalRates(values, toStats->mSettings.mUnk_0C);
     if (to->IsActive(6)) {
-        values = params->mConditionRates[0].mPhysical;
+        int row                                 = 0;
+        const CharacterStats::Values4 &physical = params->mConditionRates[row].mPhysical;
+        SetPhysicalRates(values, physical.mValues);
     } else if (to->IsActive(8)) {
-        values = params->mConditionRates[1].mPhysical;
+        int row                                 = 1;
+        const CharacterStats::Values4 &physical = params->mConditionRates[row].mPhysical;
+        SetPhysicalRates(values, physical.mValues);
     } else if (to->IsActive(7)) {
-        values = params->mConditionRates[2].mPhysical;
+        int row                                 = 2;
+        const CharacterStats::Values4 &physical = params->mConditionRates[row].mPhysical;
+        SetPhysicalRates(values, physical.mValues);
     }
-    amount = params->func_0205c364(attacker->GetAppearance().mUnk_24, values) * amount / 100;
+    amount = amount * params->func_0205c364(attacker->GetAppearance().mUnk_24, values) / 100;
     if (equipped) {
         if (index != 0xff) {
-            amount = (inventory->GetEquipmentBonus(unit, 95, false) + 100) * amount / 100;
+            amount = amount * (inventory->GetEquipmentBonus(unit, 95, false) + 100) / 100;
         }
         if (attacker->mAppearance.mUnk_24 == 4) {
-            amount = (inventory->GetEquipmentBonus(unit, 1, false) + 100) * amount / 100;
+            amount = amount * (inventory->GetEquipmentBonus(unit, 1, false) + 100) / 100;
         }
     }
-    amount = EquipmentRate(attacker, defender, &damage->mHpChange, &damage->mSpChange, hit, false) * amount / 100;
+    amount = amount * EquipmentRate(attacker, defender, &damage->mHpChange, &damage->mSpChange, hit, false) / 100;
     rate   = GetDamageRate(attacker, defender, amount, false, index);
     if (!rate) {
         damage->mType = 7;
         return false;
     }
-    amount = rate * amount / 100;
+    amount = amount * rate / 100;
     if (skill == 45) {
         amount /= 2;
         damage->mFlags = 2;
     }
     if (!damage->mFlags) {
         if (index != 0xff) {
-            cSkillObject *object = &skills->mSkills[index];
-            int condition        = database->GetSkill(skill)->GetCondition();
+            conditionSkill = &skills->mSkills[index];
+            int condition  = database->GetSkill(skill)->GetCondition();
             if (skill == 58) {
                 switch ((u8) RandomRangeInclusive(0, 3)) {
                     case 0:
@@ -719,15 +768,15 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
                         break;
                 }
             }
-            if (func_020522a0(skill, object->mLevel, defender, condition, object->mConditionRate, &damage->mDuration,
-                              abilities)) {
+            if (func_020522a0(skill, conditionSkill->mLevel, defender, condition, conditionSkill->mConditionRate,
+                              &damage->mDuration, abilities)) {
                 damage->mFlags     = 1;
                 damage->mCondition = condition;
             }
         } else {
             if (from->IsActive(45)) {
                 int condition = 0;
-                bool applied  = false;
+                applied       = false;
                 switch (from->GetValue(45)) {
                     case 5:
                         condition = 1;
@@ -774,14 +823,14 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     if (equipped) {
         int bonus = inventory->GetEquipmentBonus(unit, 114, false);
         if (bonus > 0 && amount > 0) {
-            damage->mHpChange += bonus * amount / 100;
+            damage->mHpChange += amount * bonus / 100;
         }
         bonus = inventory->GetEquipmentBonus(unit, 115, false);
         if (bonus > 0 && amount > 0 && RandomRangeInclusive(0, 100) < bonus) {
             damage->mSpChange += amount * 5 / 100;
         }
         bonus = inventory->GetEquipmentBonus(unit, 116, false);
-        if (bonus > 0 && attacker->mStats.GetHp() > bonus && RandomRangeInclusive(0, 100) < 50) {
+        if (bonus > 0 && fromStats->GetHp() > bonus && RandomRangeInclusive(0, 100) < 50) {
             damage->mHpChange -= bonus;
         }
         bonus = inventory->GetEquipmentBonus(unit, 117, false);
@@ -790,7 +839,8 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         }
     }
     if (skill == 160 && amount > 0) {
-        damage->mHpChange += database->GetSkill(skill)->GetLevel(skills->mSkills[index].mLevel)->mUnk_06 * amount / 100;
+        damage->mHpChange +=
+            database->GetSkill(skill)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_06 * amount / 100;
     }
     if (Multiplayer::IsActive() &&
         (skill == 183 || skill == 10 || skill == 15 || skill == 48 || skill == 58 || skill == 113 || skill == 131) &&
@@ -798,7 +848,11 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         cSkillObject *object     = &skills->mSkills[index];
         cSkillData::Level *level = database->GetSkill(skill)->GetLevel(object->mLevel);
         damage->mDistance        = 6;
-        damage->mDistance *= object->mCharge == 2 ? level->mUnk_00 : level->mUnk_06;
+        if (object->mCharge == 2) {
+            damage->mDistance *= level->mUnk_00;
+        } else {
+            damage->mDistance *= level->mUnk_06;
+        }
         if (defender->GetAppearance().mUnk_1C == 1) {
             damage->mDistance *= 12;
         } else if (defender->GetAppearance().mUnk_1C == 3) {
@@ -825,10 +879,6 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
 
 static inline int AppearanceId(const CharacterAppearance &info) {
     return info.mUnk_00;
-}
-
-static inline cSkillObject *GetSkillObject(SkillManager *skills, u16 index) {
-    return &skills->mSkills[index];
 }
 
 bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage *damage) {
@@ -1905,7 +1955,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
             conditions->RequestRemoval(i);
             conditions->Remove(i);
         }
-        defender->vfunc_D0(0, sDeathMotion);
+        defender->vfunc_D0(0, sDeathMotion[1]);
         defender->mBits.mShadowHidden = 1;
         defender->mUnk_450            = FX32_CONST(10);
         if (defender->mUnk_3B0 == 1) {

@@ -5552,8 +5552,7 @@ sMotionEffects8 kind:data(any) addr:0x020b563c local
 sEffects kind:data(any) addr:0x020b56dc local
 @20395 kind:data(any) addr:0x020b579c local
 sMotionSets kind:data(any) addr:0x020b5b44 local
-data_020b5fc4 kind:data(any) addr:0x020b5fc4
-data_020b5fc8 kind:data(any) addr:0x020b5fc8
+sDeathMotion kind:data(any) addr:0x020b5fc4 local
 data_020b5fcc kind:data(any) addr:0x020b5fcc
 data_020b5fd5 kind:data(any) addr:0x020b5fd5
 data_020b5fe0 kind:data(any) addr:0x020b5fe0

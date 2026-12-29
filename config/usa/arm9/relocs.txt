@@ -7606,7 +7606,7 @@ from:0x02053c50 kind:thumb_call to:0x02060778 module:main
 from:0x02053c5c kind:load to:0x020b5fe0 module:main
 from:0x02053c60 kind:load to:0x020ddbd8 module:main
 from:0x02053c70 kind:load to:0x020c2994 module:main
-from:0x02053c74 kind:load to:0x020b5fc8 module:main
+from:0x02053c74 kind:load to:0x020b5fc4 add:0x4 module:main
 from:0x02053c86 kind:thumb_call to:0x02155ce0 module:overlay(8)
 from:0x02053ca4 kind:thumb_call to:0x02060778 module:main
 from:0x02053cac kind:thumb_call to:0x021559b8 module:overlay(8)
