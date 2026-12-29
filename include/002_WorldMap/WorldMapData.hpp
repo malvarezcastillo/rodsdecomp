@@ -25,8 +25,8 @@ public:
     /* 0AC */ fx32 mWait;
     /* 0B0 */ fx32 mMinRange;
     /* 0B4 */ fx32 mPointRange;
-    /* 0B8 */ s32 mUnk_B8;
-    /* 0BC */ s32 mUnk_BC;
+    /* 0B8 */ s32 mMapType;
+    /* 0BC */ s32 mMapNo;
     /* 0C0 */ u16 mPointCount;
     /* 0C4 */ Point mPoints[31];
     /* 3AC */ s16 mUpperRect[4];
@@ -51,3 +51,7 @@ public:
     s16 GetScreenY(int index);
     void Reset();
 };
+
+static inline int RoundCoordinate(fx32 value) {
+    return (int) ((value & FX32_SIGN_MASK ? value - FX32_ONE / 2 : value + FX32_ONE / 2) / (float) FX32_ONE);
+}

@@ -40,10 +40,6 @@ WorldMapData *WorldMapData::GetInstance() {
     return sWorldMapData;
 }
 
-static inline int RoundCoordinate(fx32 value) {
-    return (int) ((value & FX32_SIGN_MASK ? value - FX32_ONE / 2 : value + FX32_ONE / 2) / (float) FX32_ONE);
-}
-
 void WorldMapData::Load(const char *file) {
     Unload();
     mLua.Open();
@@ -124,8 +120,8 @@ void WorldMapData::CallPoint(int index) {
     }
     strcpy(mFunction, mLua.GetStringField("%s%s%d%s", "WorldMapData", "MapPoint", number, "Func"));
     mLua.Call(2, mFunction, NULL);
-    mUnk_BC = mLua.GetInt(mLua.GetCount());
-    mUnk_B8 = mLua.GetInt(mLua.GetCount() - 1);
+    mMapNo   = mLua.GetInt(mLua.GetCount());
+    mMapType = mLua.GetInt(mLua.GetCount() - 1);
     lua_pop(mLua.mState, 2);
 }
 

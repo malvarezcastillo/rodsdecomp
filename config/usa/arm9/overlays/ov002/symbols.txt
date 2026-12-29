@@ -1,38 +1,38 @@
-func_ov002_0214bb80 kind:function(arm,size=0x204) addr:0x0214bb80
+_ZN9cWorldMapC1Ev kind:function(arm,size=0x204) addr:0x0214bb80
 _ZN9cWorldMapD1Ev kind:function(arm,size=0x110) addr:0x0214bd84
 _ZN9cWorldMapD0Ev kind:function(arm,size=0x118) addr:0x0214be94
-func_ov002_0214bfac kind:function(arm,size=0x78) addr:0x0214bfac
-func_ov002_0214c024 kind:function(arm,size=0x188) addr:0x0214c024
-func_ov002_0214c1ac kind:function(arm,size=0x278) addr:0x0214c1ac
-func_ov002_0214c424 kind:function(arm,size=0x28) addr:0x0214c424
-func_ov002_0214c44c kind:function(arm,size=0x168) addr:0x0214c44c
-func_ov002_0214c5b4 kind:function(arm,size=0x6c) addr:0x0214c5b4
-func_ov002_0214c620 kind:function(arm,size=0x54) addr:0x0214c620
-func_ov002_0214c674 kind:function(arm,size=0xb0) addr:0x0214c674
-func_ov002_0214c724 kind:function(arm,size=0x204) addr:0x0214c724
-func_ov002_0214c928 kind:function(arm,size=0x34c) addr:0x0214c928
-func_ov002_0214cc74 kind:function(arm,size=0x158) addr:0x0214cc74
-func_ov002_0214cdcc kind:function(arm,size=0x80) addr:0x0214cdcc
-func_ov002_0214ce4c kind:function(arm,size=0x4) addr:0x0214ce4c
-func_ov002_0214ce50 kind:function(arm,size=0x668) addr:0x0214ce50
-func_ov002_0214d4b8 kind:function(arm,size=0x5d4) addr:0x0214d4b8
-func_ov002_0214da8c kind:function(arm,size=0x218) addr:0x0214da8c
-func_ov002_0214dca4 kind:function(arm,size=0x2a0) addr:0x0214dca4
-func_ov002_0214df44 kind:function(arm,size=0x518) addr:0x0214df44
-func_ov002_0214e45c kind:function(arm,size=0xd0) addr:0x0214e45c
-func_ov002_0214e52c kind:function(arm,size=0x210) addr:0x0214e52c
-func_ov002_0214e73c kind:function(arm,size=0x58) addr:0x0214e73c
-func_ov002_0214e794 kind:function(arm,size=0x58) addr:0x0214e794
-func_ov002_0214e7ec kind:function(arm,size=0xac) addr:0x0214e7ec
-func_ov002_0214e898 kind:function(arm,size=0x164) addr:0x0214e898
-func_ov002_0214e9fc kind:function(arm,size=0x3c) addr:0x0214e9fc
-func_ov002_0214ea38 kind:function(arm,size=0x94) addr:0x0214ea38
+_ZN9cWorldMap8vfunc_10Ev kind:function(arm,size=0x78) addr:0x0214bfac
+_ZN9cWorldMap12InitGraphicsEv kind:function(arm,size=0x188) addr:0x0214c024
+_ZN9cWorldMap8vfunc_50Ev kind:function(arm,size=0x278) addr:0x0214c1ac
+_ZN9cWorldMap8vfunc_54Ev kind:function(arm,size=0x28) addr:0x0214c424
+_ZN9cWorldMap8vfunc_1CEv kind:function(arm,size=0x168) addr:0x0214c44c
+_ZN9cWorldMap8vfunc_14Ev kind:function(arm,size=0x6c) addr:0x0214c5b4
+_ZN9cWorldMap8vfunc_18Ev kind:function(arm,size=0x54) addr:0x0214c620
+_ZN9cWorldMap10WaitVBlankEi kind:function(arm,size=0xb0) addr:0x0214c674
+_ZN9cWorldMap14LoadBackgroundEv kind:function(arm,size=0x204) addr:0x0214c724
+_ZN9cWorldMap11LoadObjectsEv kind:function(arm,size=0x34c) addr:0x0214c928
+_ZN9cWorldMap10LoadModelsEv kind:function(arm,size=0x158) addr:0x0214cc74
+_ZN9cWorldMap10FreeModelsEv kind:function(arm,size=0x80) addr:0x0214cdcc
+_ZN9cWorldMap19func_ov002_0214ce4cEv kind:function(arm,size=0x4) addr:0x0214ce4c
+_ZN9cWorldMap11HandleTouchEv kind:function(arm,size=0x668) addr:0x0214ce50
+_ZN9cWorldMap14UpdateMovementEv kind:function(arm,size=0x5d4) addr:0x0214d4b8
+_ZN9cWorldMap13ProjectPointsEv kind:function(arm,size=0x218) addr:0x0214da8c
+_ZN9cWorldMap9DrawUpperEv kind:function(arm,size=0x2a0) addr:0x0214dca4
+_ZN9cWorldMap9DrawLowerEv kind:function(arm,size=0x518) addr:0x0214df44
+_ZN9cWorldMap9SetCameraE8cVecFx32 kind:function(arm,size=0xd0) addr:0x0214e45c
+_ZN9cWorldMap10LoadPointsEv kind:function(arm,size=0x210) addr:0x0214e52c
+_ZN9cWorldMap16GetUpperSequenceEi kind:function(arm,size=0x58) addr:0x0214e73c
+_ZN9cWorldMap16GetLowerSequenceEi kind:function(arm,size=0x58) addr:0x0214e794
+_ZN9cWorldMap10EnterFieldEv kind:function(arm,size=0xac) addr:0x0214e7ec
+_ZN9cWorldMap11DrawMessageEPvtP8cMessagebttih kind:function(arm,size=0x164) addr:0x0214e898
+_ZN9cWorldMap11DrawMessageEPvtP8cMessagettih kind:function(arm,size=0x3c) addr:0x0214e9fc
+_ZN9cWorldMap10DrawStringEPvtPKcttih kind:function(arm,size=0x94) addr:0x0214ea38
 _Z14CreateWorldMapv kind:function(arm,size=0x38) addr:0x0214eacc
-func_ov002_0214eb04 kind:function(arm,size=0x4) addr:0x0214eb04
-func_ov002_0214eb08 kind:function(arm,size=0x4) addr:0x0214eb08
-func_ov002_0214eb0c kind:function(arm,size=0x4) addr:0x0214eb0c
-func_ov002_0214eb10 kind:function(arm,size=0x4) addr:0x0214eb10
-func_ov002_0214eb14 kind:function(arm,size=0x4) addr:0x0214eb14
+_ZN9cWorldMap8vfunc_48Ev kind:function(arm,size=0x4) addr:0x0214eb04
+_ZN9cWorldMap15SetGraphicsModeEv kind:function(arm,size=0x4) addr:0x0214eb08
+_ZN9cWorldMap8vfunc_40Ev kind:function(arm,size=0x4) addr:0x0214eb0c
+_ZN9cWorldMap16SetGraphicsPowerEv kind:function(arm,size=0x4) addr:0x0214eb10
+_ZN9cWorldMap12SetVramBanksEv kind:function(arm,size=0x4) addr:0x0214eb14
 _ZN12WorldMapDataC1Ev kind:function(arm,size=0xb0) addr:0x0214eb18
 _ZN12WorldMapData5PointC1Ev kind:function(arm,size=0x18) addr:0x0214ebc8
 _ZN12WorldMapData5PointD1Ev kind:function(arm,size=0x18) addr:0x0214ebe0
@@ -50,32 +50,17 @@ _ZN12WorldMapData4GetZEi kind:function(arm,size=0x50) addr:0x0214f480
 _ZN12WorldMapData10GetScreenXEi kind:function(arm,size=0x50) addr:0x0214f4d0
 _ZN12WorldMapData10GetScreenYEi kind:function(arm,size=0x50) addr:0x0214f520
 _ZN12WorldMapData5ResetEv kind:function(arm,size=0xe4) addr:0x0214f570
-data_ov002_0214f654 kind:data(any) addr:0x0214f654
-data_ov002_0214f658 kind:data(any) addr:0x0214f658
-data_ov002_0214f65c kind:data(any) addr:0x0214f65c
-data_ov002_0214f660 kind:data(any) addr:0x0214f660
-data_ov002_0214f664 kind:data(any) addr:0x0214f664
+sPaletteBlocks kind:data(any) addr:0x0214f654 local
+sTextureBlocks kind:data(any) addr:0x0214f658 local
+sTextureSizes kind:data(any) addr:0x0214f65c local
+sPaletteSizes kind:data(any) addr:0x0214f660 local
+sTextObjects kind:data(any) addr:0x0214f664 local
 _ZTS9cWorldMap kind:data(any) addr:0x0214f6c0
 _ZTI9cWorldMap kind:data(any) addr:0x0214f6cc
-data_ov002_0214f6d8 kind:data(any) addr:0x0214f6d8
-data_ov002_0214f700 kind:data(any) addr:0x0214f700
-data_ov002_0214f728 kind:data(any) addr:0x0214f728
+sUpperSequences kind:data(any) addr:0x0214f6d8 local
+sLowerSequences kind:data(any) addr:0x0214f700 local
+sMapMessages kind:data(any) addr:0x0214f728 local
 _ZTV9cWorldMap kind:data(any) addr:0x0214f7a4
-data_ov002_0214f808 kind:data(any) addr:0x0214f808
-data_ov002_0214f826 kind:data(any) addr:0x0214f826
-data_ov002_0214f844 kind:data(any) addr:0x0214f844
-data_ov002_0214f862 kind:data(any) addr:0x0214f862
-data_ov002_0214f87e kind:data(any) addr:0x0214f87e
-data_ov002_0214f89a kind:data(any) addr:0x0214f89a
-data_ov002_0214f8b6 kind:data(any) addr:0x0214f8b6
-data_ov002_0214f8d2 kind:data(any) addr:0x0214f8d2
-data_ov002_0214f8ee kind:data(any) addr:0x0214f8ee
-data_ov002_0214f90a kind:data(any) addr:0x0214f90a
-data_ov002_0214f926 kind:data(any) addr:0x0214f926
-data_ov002_0214f942 kind:data(any) addr:0x0214f942
-data_ov002_0214f94c kind:data(any) addr:0x0214f94c
-data_ov002_0214f958 kind:data(any) addr:0x0214f958
-data_ov002_0214f95c kind:data(any) addr:0x0214f95c
-data_ov002_0214f961 kind:data(any) addr:0x0214f961
+@stringBase0 kind:data(any) addr:0x0214f808 local
 @stringBase0 kind:data(any) addr:0x0214f984 local
 sWorldMapData kind:bss addr:0x0214fa60 local
