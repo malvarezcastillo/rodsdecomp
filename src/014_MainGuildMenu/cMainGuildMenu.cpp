@@ -394,7 +394,7 @@ u8 cMainGuildMenu::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->mTransition = 7;
                     main->mNextMenuId                       = 10;
                     main->mState                            = 7;
-                    data_020ddbbc->SetMode(0);
+                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                     data_020ddb30->mMode = 7;
                     menu->SetMode(0);
                     menu->mCharacterSource = 0;

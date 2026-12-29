@@ -1395,7 +1395,7 @@ bool Inventory::UseItem(u16 slot, u16 rate, s32 id, bool show, s32 *hp, s32 *sp)
                     if (field->mMode) {
                         field->DeselectCharacter();
                     }
-                    field->mMode         = 2;
+                    field->mMode         = FieldController::MODE_MENU;
                     data_020ddb30->mMode = 6;
                     menu->SetCharacterSlot(0);
                     menu->SetMainPage(0);

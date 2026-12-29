@@ -278,7 +278,7 @@ GameData::GameData() :
     mConnectedPlayers = 0;
     memset(mWork, 0, sizeof(mWork));
     this->ResetMultiDungeon();
-    mDungeonSyncPhase  = 0;
+    mDungeonSyncPhase  = DUNGEON_SYNC_NONE;
     mMessageButtons[0] = 0;
     mMessageButtons[1] = 1;
     mMessageButtons[2] = 2;
@@ -721,7 +721,7 @@ void GameData::ResetMultiDungeon() {
         mFlags->SetRange(97, 3, false);
     }
     mFloor       = 0;
-    mDungeonType = 67;
+    mDungeonType = MAP_TOWER_LOW;
     mDungeonNo   = 0;
     mGimmick     = 0;
     mStart       = 0;
@@ -1046,7 +1046,7 @@ bool GameData::CanUseButterfly() {
     if (Multiplayer::IsActive()) {
         return false;
     }
-    if (gMapCategories[(u8) mMapType] == 2) {
+    if (gMapCategories[(u8) mMapType] == CATEGORY_FIELD) {
         return true;
     }
     return false;
@@ -1059,17 +1059,17 @@ bool GameData::CanUseFly() {
     if (Multiplayer::IsActive()) {
         return false;
     }
-    if (gMapCategories[(u8) mMapType] != 3) {
+    if (gMapCategories[(u8) mMapType] != CATEGORY_DUNGEON) {
         return false;
     }
-    if (mMapType >= 67 && mMapType <= 70) {
+    if (mMapType >= MAP_TOWER_LOW && mMapType <= MAP_TOWER_LOBBY) {
         return false;
     }
     return true;
 }
 
 void GameData::UpdateOverlayHeap() {
-    if ((mMapType >= 67 && mMapType <= 70) || mMapType == 74) {
+    if ((mMapType >= MAP_TOWER_LOW && mMapType <= MAP_TOWER_LOBBY) || mMapType == MAP_TOWER_CHAT) {
         if (gHeapManager.mHeaps[3].mSpace) {
             gHeapManager.DestroyHeap(3);
             cOverlayManager::GetInstance()->Load(62);
@@ -1161,8 +1161,8 @@ void GameData::WriteSaveData(SaveData *save) {
     save->mPartyIds[0] = mPartyIds[0];
     save->mPartyIds[1] = mPartyIds[1];
     save->mPartyIds[2] = mPartyIds[2];
-    if ((mMapType >= 67 && mMapType <= 69) || mMapType == 74) {
-        save->mMapType             = 70;
+    if ((mMapType >= MAP_TOWER_LOW && mMapType <= MAP_TOWER_HIGH) || mMapType == MAP_TOWER_CHAT) {
+        save->mMapType             = MAP_TOWER_LOBBY;
         save->mMapNo               = 0;
         save->mPartyPositions[0].x = 0;
         save->mPartyPositions[0].y = 32;

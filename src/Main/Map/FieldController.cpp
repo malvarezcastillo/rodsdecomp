@@ -41,7 +41,7 @@ static inline Network *GetNetwork() {
 
 FieldController::FieldController() {
     mUnitSlot          = 255;
-    mMode              = 0;
+    mMode              = MODE_FIELD;
     mPaused            = 0;
     mUnk_F82           = 0;
     mItemTarget        = 255;
@@ -238,8 +238,8 @@ s32 FieldController::func_02077204(cCharacter *, s32 state) {
     u16 pressed = gPadPressed;
     u16 held    = gPadHeld;
     switch (mMode) {
-        case 0:
-        case 1:
+        case MODE_FIELD:
+        case MODE_SKILL:
             switch (state) {
                 case 1:
                     return 4;
@@ -487,8 +487,8 @@ void FieldController::ReceivePackets() {
                     }
                 }
             }
-            if (GetGameData()->mMapType == 74 && peer != Multiplayer::GetLocalPlayerId() && (connected & (1 << peer)) &&
-                !multi->IsConnected(peer)) {
+            if (GetGameData()->mMapType == GameData::MAP_TOWER_CHAT && peer != Multiplayer::GetLocalPlayerId() &&
+                (connected & (1 << peer)) && !multi->IsConnected(peer)) {
                 connected &= ~(u16) (1 << peer);
                 game->mConnectedPlayers = connected;
                 cFieldMenuMap *map      = MapMenu();
@@ -725,7 +725,7 @@ void FieldController::UpdateDungeonSync() {
             for (u32 i = 0; i < 3; ++i) {
                 if (manager->GetCharacter(i) && !Multiplayer::GetInstance()->IsConnected(i)) {
                     cMap::CreateMultiDungeon();
-                    GetGameData()->SetDungeonSyncPhase(0);
+                    GetGameData()->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
                     mReadyBitmap = 0;
                     mUnk_FA8     = 0;
                     mWaitTime    = 501;
@@ -762,39 +762,39 @@ void FieldController::UpdateDungeonSync() {
         }
     }
     switch (game->GetDungeonSyncPhase()) {
-        case 0:
+        case GameData::DUNGEON_SYNC_NONE:
             if (!Multiplayer::GetLocalPlayerId()) {
                 for (u32 i = 0; i < 3; ++i) {
                     if (Multiplayer::GetInstance()->IsConnected(i) &&
                         GetNetwork()->FindPacket(i, Network::PACKET_DUNGEON_REQUEST, NULL)) {
                         cMap::CreateMultiDungeon();
-                        game->SetDungeonSyncPhase(2);
+                        game->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_LAYOUT);
                         this->BeginDungeonSync(true);
                         break;
                     }
                 }
             } else if (GetNetwork()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL)) {
-                game->SetDungeonSyncPhase(2);
+                game->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_LAYOUT);
                 this->BeginDungeonSync(true);
             }
             break;
-        case 1:
+        case GameData::DUNGEON_SYNC_REQUESTED:
             if (Multiplayer::GetLocalPlayerId()) {
                 if (GetNetwork()->FindPacket(0, Network::PACKET_DUNGEON_LAYOUT, NULL)) {
-                    game->SetDungeonSyncPhase(2);
+                    game->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_LAYOUT);
                     this->BeginDungeonSync(false);
                 }
                 u16 local = Multiplayer::GetLocalPlayerId();
                 GetNetwork()->SendDungeonRequest(local);
             }
             break;
-        case 2:
+        case GameData::DUNGEON_SYNC_LAYOUT:
             this->SyncDungeonLayout();
             break;
-        case 3:
+        case GameData::DUNGEON_SYNC_FIRST_ENEMY_BLOCK:
             this->SyncFirstEnemyBlock();
             break;
-        case 4:
+        case GameData::DUNGEON_SYNC_SECOND_ENEMY_BLOCK:
             this->SyncSecondEnemyBlock();
             break;
         case 5:
@@ -898,30 +898,30 @@ void FieldController::ReceiveItemUse(cCharacter *character) {
 
 void FieldController::HandleTouch(cCharacter *character, MenuTouch *touch) {
     switch (mMode) {
-        case 0:
+        case MODE_FIELD:
             if (!CAdvManager::GetInstance()->mScript->IsRunning()) {
                 this->HandleFieldTouch(character, touch);
             }
             break;
-        case 2:
+        case MODE_MENU:
             this->HandleMenuTouch(character, touch);
             break;
-        case 1:
+        case MODE_SKILL:
             this->HandleSkillTouch(character, touch);
             break;
-        case 3:
+        case MODE_MESSAGE:
             this->HandleMessageTouch(character, touch);
             break;
-        case 4:
+        case MODE_TACTICS:
             this->HandleTacticsTouch(character, touch);
             break;
-        case 5:
+        case MODE_ITEM:
             this->HandleItemTouch(character, touch);
             break;
-        case 6:
+        case MODE_GAME_OVER:
             this->HandleGameOverTouch(character, touch);
             break;
-        case 7:
+        case MODE_BRANCH:
             this->HandleBranchTouch(character, touch);
             break;
     }
@@ -982,7 +982,8 @@ void FieldController::HandlePadInput(cCharacter *character, s32) {
                 SendQuickMessage(network, multi, character->GetId(), text);
             }
         }
-        if (game->mMapType >= 67 && game->mMapType <= 69 && (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
+        if (game->mMapType >= GameData::MAP_TOWER_LOW && game->mMapType <= GameData::MAP_TOWER_HIGH &&
+            (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
             MapMenu()->ToggleMessages();
         }
         if (game->mChangingTask || character->mBits.mUnk_13 || GetGameData()->mFlags->Test(4017)) {
@@ -1009,7 +1010,7 @@ void FieldController::HandlePadInput(cCharacter *character, s32) {
             }
         }
         if (moving) {
-            if (mMode == 1) {
+            if (mMode == MODE_SKILL) {
                 MenuManager::GetInstance()->CancelShortcutSkill(1);
             }
             MainEffect()->ResetButtons();
@@ -1214,7 +1215,7 @@ void FieldController::HandleMenuTouch(cCharacter *, MenuTouch *touch) {
     cFieldMenuMode *menu = MenuManager::GetInstance()->GetMainMenu();
     if (menu->mMenuId == 0) {
         if (menu->mState == 6) {
-            this->SetMode(0);
+            this->SetMode(MODE_FIELD);
             mPaused  = 0;
             mUnk_F82 = 0;
         }
@@ -1263,7 +1264,7 @@ void FieldController::HandleMessageTouch(cCharacter *, MenuTouch *touch) {
     }
     if (!MainEffect()->mPrinting && MainEffect()->GetCharDelay() == 1 && !MainEffect()->GetCharTimer() &&
         (touch->flags & MenuTouch::Released)) {
-        this->SetMode(0);
+        this->SetMode(MODE_FIELD);
     }
 }
 
@@ -1272,7 +1273,7 @@ void FieldController::HandleTacticsTouch(cCharacter *, MenuTouch *touch) {
     if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held) && !result) {
         MainEffect()->ResetButtons();
         MainEffect()->CloseTacticsWindow();
-        this->SetMode(0);
+        this->SetMode(MODE_FIELD);
         return;
     }
     CheckMenuButton(touch);
@@ -1290,7 +1291,7 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
             return;
         }
         MainEffect()->ResetButtons();
-        this->SetMode(0);
+        this->SetMode(MODE_FIELD);
         if (GetGameData()->mMultiplayerMode == 0 && !GetGameData()->mFlags->Test(4011)) {
             u8 slot = 0;
             for (u8 i = 0; i < 2; ++i) {
@@ -1307,7 +1308,7 @@ void FieldController::HandleItemTouch(cCharacter *character, MenuTouch *touch) {
         }
     } else if (mPickingItemTarget && (touch->flags & MenuTouch::Released)) {
         MainEffect()->ResetButtons();
-        this->SetMode(0);
+        this->SetMode(MODE_FIELD);
         mPickingItemTarget = false;
         cCharacter *target = data_020ddbbc->PickCharacter(touch->x, touch->y, NULL, true);
         if (!target) {
@@ -1390,7 +1391,7 @@ void FieldController::CheckAreas() {
     if (GetGameData()->mMultiplayerMode == 0) {
         first = Multiplayer::GetLocalPlayerId();
         last  = first + 1;
-    } else if (GetGameData()->mMapType != 74) {
+    } else if (GetGameData()->mMapType != GameData::MAP_TOWER_CHAT) {
         s32 highest = 0;
         for (s32 i = 1; i < 3; ++i) {
             if (data_020ddb08->GetCharacter(i)) {
@@ -1464,25 +1465,25 @@ void FieldController::CheckAreas() {
             case 4:
                 if (GetGameData()->IsGimmickCleared() && GetGameData()->mExitRequest != 1) {
                     switch (GetGameData()->GetDungeonSyncPhase()) {
-                        case 0:
+                        case GameData::DUNGEON_SYNC_NONE:
                             if (Multiplayer::GetLocalPlayerId() == 0) {
                                 cMap::CreateMultiDungeon();
-                                GetGameData()->SetDungeonSyncPhase(2);
+                                GetGameData()->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_LAYOUT);
                             } else {
-                                GetGameData()->SetDungeonSyncPhase(1);
+                                GetGameData()->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_REQUESTED);
                                 GetNetwork()->SendDungeonRequest(i);
                             }
                             GetGameData()->mExitRequest = 2;
                             this->BeginDungeonSync(true);
                             break;
-                        case 1:
+                        case GameData::DUNGEON_SYNC_REQUESTED:
                             if (Multiplayer::GetLocalPlayerId()) {
                                 GetNetwork()->SendDungeonRequest(i);
                             }
                             break;
-                        case 2:
-                        case 3:
-                        case 4:
+                        case GameData::DUNGEON_SYNC_LAYOUT:
+                        case GameData::DUNGEON_SYNC_FIRST_ENEMY_BLOCK:
+                        case GameData::DUNGEON_SYNC_SECOND_ENEMY_BLOCK:
                         case 5:
                             break;
                     }
@@ -1529,14 +1530,14 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         CAdvManager::GetInstance()->mScript->IsRunning() == false) {
         game->mFlags->Clear(87);
     }
-    if (type == 34) {
+    if (type == GameData::MAP_WORLD) {
         game->mMode = 5;
         if (CAdvManager::GetInstance()->mScript->IsRunning() == false) {
             FadeManager::GetInstance()->FadeOut(true, true, white == 1 ? 1 : 0, 8);
             menu->mPreviousSubMenuId  = 255;
             menu->mPreviousMainMenuId = 255;
         }
-    } else if (type >= 90 && type <= 94) {
+    } else if (type >= GameData::MAP_GEFFEN_MENU && type <= GameData::MAP_LIGHTHALZEN_MENU) {
 
         u16 eventType = 255;
         u8 eventNo;
@@ -1548,19 +1549,19 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
             CommonScript::GetInstance()->Register(&lua);
             s32 town;
             switch (type) {
-                case 90:
+                case GameData::MAP_GEFFEN_MENU:
                     town = 0;
                     break;
-                case 91:
+                case GameData::MAP_MOROCC_MENU:
                     town = 1;
                     break;
-                case 92:
+                case GameData::MAP_PRONTERA_MENU:
                     town = 2;
                     break;
-                case 93:
+                case GameData::MAP_JUNO_MENU:
                     town = 3;
                     break;
-                case 94:
+                case GameData::MAP_LIGHTHALZEN_MENU:
                     town = 4;
                     break;
             }
@@ -1629,7 +1630,7 @@ void FieldController::ChangeMap(s32 type, s32 number, s32 position, u8 white) {
         }
         static_cast<cCell3DCharacter *>(manager->GetCharacter(localId))->func_0204e874(pos);
         MenuManager::GetInstance()->mFadeSubScreen = previous != type;
-        if (type == 74) {
+        if (type == GameData::MAP_TOWER_CHAT) {
             WifiConnection::GetInstance()->SetDisconnecting(true);
             game->mConnectedPlayers = Multiplayer::GetInstance()->GetAidBitmap();
         }
@@ -1847,7 +1848,7 @@ void FieldController::SyncDungeonLayout() {
     network->SendDungeonLayout(id, floor, type, number, gimmick, start, goal, areas, routes, values,
                                mReadyBitmap == mAidBitmap);
     if (CountdownFinished(this)) {
-        NextPhase(this, 3);
+        NextPhase(this, GameData::DUNGEON_SYNC_FIRST_ENEMY_BLOCK);
     }
 }
 
@@ -1926,14 +1927,14 @@ template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *
 void FieldController::SyncFirstEnemyBlock() {
     SyncEnemies<0, 5>(this);
     if (CountdownFinished(this)) {
-        NextPhase(this, 4);
+        NextPhase(this, GameData::DUNGEON_SYNC_SECOND_ENEMY_BLOCK);
     }
 }
 
 void FieldController::SyncSecondEnemyBlock() {
     SyncEnemies<5, 4>(this);
     if (CountdownFinished(this)) {
-        NextPhase(this, 0);
+        NextPhase(this, GameData::DUNGEON_SYNC_NONE);
         GetGameData()->mFlags->SetRange(97, 3, false);
         GetGameData()->mDungeonNo = GetGameData()->mStart;
         GameData *dungeon         = GetGameData();

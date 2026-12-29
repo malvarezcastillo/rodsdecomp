@@ -433,7 +433,7 @@ namespace WeaponShop {
                 MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                 MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                 MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                data_020ddbbc->SetMode(0);
+                data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                 data_020ddb30->mMode = 7;
                 data_020ddbd8->PlaySound(1);
             }
@@ -940,19 +940,19 @@ namespace WeaponShop {
         Inventory *inventory = Inventory::GetInstance();
         inventory->AddEquipment(mItems[mIndex].mType, mItems[mIndex].mId, true);
         switch (data_020ddb30->mMapType) {
-            case 38:
+            case GameData::MAP_GEFFEN_WEAPON_SHOP:
                 data_020ddb30->AddShopPoints(0, 1);
                 break;
-            case 40:
+            case GameData::MAP_MOROCC_WEAPON_SHOP:
                 data_020ddb30->AddShopPoints(1, price);
                 break;
-            case 45:
+            case GameData::MAP_PRONTERA_WEAPON_SHOP:
                 data_020ddb30->AddShopPoints(2, price);
                 break;
-            case 49:
+            case GameData::MAP_JUNO_WEAPON_SHOP:
                 data_020ddb30->AddShopPoints(3, 1);
                 break;
-            case 53:
+            case GameData::MAP_LIGHTHALZEN_WEAPON_SHOP:
                 data_020ddb30->AddShopPoints(4, price);
                 break;
         }
@@ -1138,19 +1138,19 @@ namespace WeaponShop {
         s32 town;
         s32 stock;
         switch (data_020ddb30->mMapType) {
-            case 38:
+            case GameData::MAP_GEFFEN_WEAPON_SHOP:
                 town = 0;
                 break;
-            case 40:
+            case GameData::MAP_MOROCC_WEAPON_SHOP:
                 town = 1;
                 break;
-            case 45:
+            case GameData::MAP_PRONTERA_WEAPON_SHOP:
                 town = 2;
                 break;
-            case 49:
+            case GameData::MAP_JUNO_WEAPON_SHOP:
                 town = 3;
                 break;
-            case 53:
+            case GameData::MAP_LIGHTHALZEN_WEAPON_SHOP:
                 town = 4;
                 break;
             default:

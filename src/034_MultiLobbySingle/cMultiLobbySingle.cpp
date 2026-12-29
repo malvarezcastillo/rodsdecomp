@@ -151,7 +151,7 @@ namespace MultiMenu {
                     }
                 }
             }
-            if (data_020ddb30->mMapType == 70 && this->HitButton(touch, 0)) {
+            if (data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY && this->HitButton(touch, 0)) {
                 if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
                     MenuManager::GetInstance()->SetButtonState(0, 1, 1);
                     MenuManager::GetInstance()->mPressedButton = 0;
@@ -263,7 +263,7 @@ namespace MultiMenu {
                 MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, x, y, tile, palette, 2, (u8) seq, 0);
             }
         }
-        if (data_020ddb30->mMapType == 70 || mPage == 1) {
+        if (data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY || mPage == 1) {
             sequence = MenuManager::GetInstance()->GetButtonState(0);
             DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 2, (u8) sequence, 0);
         } else {

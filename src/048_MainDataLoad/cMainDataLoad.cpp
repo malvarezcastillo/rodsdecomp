@@ -548,7 +548,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 12;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    data_020ddbbc->SetMode(0);
+                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                     data_020ddb30->mMode = 0;
                     Inventory::GetInstance()->UpdateBonuses(0, NULL);
                 }
@@ -597,7 +597,7 @@ u8 cMainDataLoad::HandleTouch(MenuTouch *touch, u8 result) {
                     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    data_020ddbbc->SetMode(0);
+                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                     if (mSaveData[mSelection].mProgress == 0) {
                         data_020ddb30->mMode = 1;
                     } else {

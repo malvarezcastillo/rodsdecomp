@@ -1433,7 +1433,7 @@ void SkillExecution::StealItem() {
     if (Multiplayer::IsActive()) {
         chance = 0;
     }
-    if (data_020ddb30->mMapType >= 67 && data_020ddb30->mMapType <= 70) {
+    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_LOBBY) {
         chance = 0;
     }
     if ((u16) RandomRangeInclusive(1, 100) <= chance) {
@@ -1459,10 +1459,10 @@ void SkillExecution::Teleport() {
     MenuManager::GetInstance()->mMainMenu->mNextMenuId = 37;
     MenuManager::GetInstance()->mMainMenu->mState      = 7;
     FieldController *field                             = data_020ddbbc;
-    if (field->mMode != 0) {
+    if (field->mMode != FieldController::MODE_FIELD) {
         field->DeselectCharacter();
     }
-    field->mMode         = 2;
+    field->mMode         = FieldController::MODE_MENU;
     data_020ddb30->mMode = 6;
     menu->SetCharacterSlot(0);
     menu->SetMainPage(0);

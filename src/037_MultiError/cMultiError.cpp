@@ -104,7 +104,7 @@ namespace MultiMenu {
             }
         }
         if (data_020ddb30->GetDungeonSyncPhase()) {
-            data_020ddb30->SetDungeonSyncPhase(0);
+            data_020ddb30->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
         }
     }
 

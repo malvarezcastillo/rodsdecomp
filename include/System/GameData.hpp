@@ -13,6 +13,91 @@ class cCharacter;
 struct SaveData;
 
 struct GameData {
+    enum MapType {
+        MAP_GEFFEN                  = 0,
+        MAP_MOROCC                  = 1,
+        MAP_PRONTERA                = 2,
+        MAP_JUNO                    = 3,
+        MAP_LIGHTHALZEN             = 4,
+        MAP_GUILD_1                 = 5,
+        MAP_GUILD_2                 = 6,
+        MAP_GUILD_3                 = 7,
+        MAP_GEFFEN_BRIDGE           = 8,
+        MAP_WEST_PRONTERA_WOODS     = 12,
+        MAP_EAST_MJOLNIR            = 14,
+        MAP_LABORATORY_B1F          = 22,
+        MAP_LABORATORY_B2F          = 23,
+        MAP_LABORATORY_B3F          = 24,
+        MAP_GLAST_HEIM_ROOM_1       = 31,
+        MAP_GLAST_HEIM_ROOM_2       = 32,
+        MAP_WORLD                   = 34,
+        MAP_YUSIDRA_CAVES           = 35,
+        MAP_GEFFEN_HOTEL            = 36,
+        MAP_GEFFEN_ITEM_SHOP        = 37,
+        MAP_GEFFEN_WEAPON_SHOP      = 38,
+        MAP_MOROCC_HOTEL            = 39,
+        MAP_MOROCC_WEAPON_SHOP      = 40,
+        MAP_MOROCC_SMITHY           = 41,
+        MAP_MOROCC_BAR              = 42,
+        MAP_PRONTERA_HOTEL          = 43,
+        MAP_PRONTERA_ITEM_SHOP      = 44,
+        MAP_PRONTERA_WEAPON_SHOP    = 45,
+        MAP_PRONTERA_SMITHY         = 46,
+        MAP_PRONTERA_BAR            = 47,
+        MAP_JUNO_ITEM_SHOP          = 48,
+        MAP_JUNO_WEAPON_SHOP        = 49,
+        MAP_JUNO_SMITHY             = 50,
+        MAP_LIGHTHALZEN_HOTEL       = 51,
+        MAP_LIGHTHALZEN_ITEM_SHOP   = 52,
+        MAP_LIGHTHALZEN_WEAPON_SHOP = 53,
+        MAP_SWORDSMAN_GUILD         = 54,
+        MAP_MAGICIAN_GUILD          = 55,
+        MAP_ARCHER_GUILD            = 56,
+        MAP_ACOLYTE_GUILD           = 57,
+        MAP_THIEF_GUILD             = 58,
+        MAP_MERCHANT_GUILD          = 59,
+        MAP_TOWER_LOW               = 67,
+        MAP_TOWER_MIDDLE            = 68,
+        MAP_TOWER_HIGH              = 69,
+        MAP_TOWER_LOBBY             = 70,
+        MAP_TAEKWON_GUILD           = 72,
+        MAP_TOWER_CHAT              = 74,
+        MAP_DEAD_PIT_B4F            = 77,
+        MAP_GEFFEN_BAR              = 82,
+        MAP_MOROCC_ITEM_SHOP        = 83,
+        MAP_JUNO_HOTEL              = 84,
+        MAP_JUNO_BAR                = 85,
+        MAP_LIGHTHALZEN_BAR         = 86,
+        MAP_GEFFEN_MENU             = 90,
+        MAP_MOROCC_MENU             = 91,
+        MAP_PRONTERA_MENU           = 92,
+        MAP_JUNO_MENU               = 93,
+        MAP_LIGHTHALZEN_MENU        = 94
+    };
+
+    enum MapCategory {
+        CATEGORY_TOWN        = 0,
+        CATEGORY_GUILD       = 1,
+        CATEGORY_FIELD       = 2,
+        CATEGORY_DUNGEON     = 3,
+        CATEGORY_JOB_GUILD   = 4,
+        CATEGORY_HOTEL       = 6,
+        CATEGORY_ITEM_SHOP   = 7,
+        CATEGORY_WEAPON_SHOP = 8,
+        CATEGORY_SMITHY      = 9,
+        CATEGORY_BAR         = 10,
+        CATEGORY_WORLD       = 13,
+        CATEGORY_TOWN_MENU   = 14
+    };
+
+    enum DungeonSyncPhase {
+        DUNGEON_SYNC_NONE,
+        DUNGEON_SYNC_REQUESTED,
+        DUNGEON_SYNC_LAYOUT,
+        DUNGEON_SYNC_FIRST_ENEMY_BLOCK,
+        DUNGEON_SYNC_SECOND_ENEMY_BLOCK
+    };
+
     struct SavedConditions {
         /* 000 */ s32 mUnitId;
         /* 004 */ u8 mCount;

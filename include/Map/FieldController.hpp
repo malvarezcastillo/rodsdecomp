@@ -8,6 +8,17 @@ class cCharacter;
 
 class FieldController {
 public:
+    enum Mode {
+        MODE_FIELD,
+        MODE_SKILL,
+        MODE_MENU,
+        MODE_MESSAGE,
+        MODE_TACTICS,
+        MODE_ITEM,
+        MODE_GAME_OVER,
+        MODE_BRANCH
+    };
+
     /* 000 */ NNSGfdVramTransferTask mVramTasks[64];
     /* 400 */ NNSG2dCellTransferState mTransfers[60];
     /* F40 */ u8 mUnitSlot;
@@ -73,7 +84,7 @@ public:
     void SyncSecondEnemyBlock();
 
     void SetMode(s32 mode) {
-        if (mMode != 0) {
+        if (mMode != MODE_FIELD) {
             this->DeselectCharacter();
         }
         mMode = mode;

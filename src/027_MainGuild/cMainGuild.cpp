@@ -1041,7 +1041,7 @@ u8 cMainGuild::HandleBack(MenuTouch *touch, u8 result) {
                     sub->mState       = 7;
                     main->mNextMenuId = 10;
                     main->mState      = 7;
-                    data_020ddbbc->SetMode(0);
+                    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                     data->mMode = 12;
                     manager->SetMode(0);
 

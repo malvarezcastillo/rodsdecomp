@@ -158,10 +158,10 @@ namespace TownMenu {
 
     static const Entry sTown4Shops[] = {
         {BACK, 64},
-        {ENTER_SHOP, 0, 0, 0, 0, 0, 53, 0, 1339, 32, 5278},
-        {ENTER_SHOP, 2, 0, 0, 0, 0, 52, 0, 1362, 32, 3019},
-        {ENTER_SHOP, 4, 0, 0, 0, 0, 86, 0, 5652, 32, 1147},
-        {ENTER_SHOP, 6, 0, 0, 0, 0, 51, 0, 3570, 32, 2801},
+        {ENTER_SHOP, 0, 0, 0, 0, 0, GameData::MAP_LIGHTHALZEN_WEAPON_SHOP, 0, 1339, 32, 5278},
+        {ENTER_SHOP, 2, 0, 0, 0, 0, GameData::MAP_LIGHTHALZEN_ITEM_SHOP, 0, 1362, 32, 3019},
+        {ENTER_SHOP, 4, 0, 0, 0, 0, GameData::MAP_LIGHTHALZEN_BAR, 0, 5652, 32, 1147},
+        {ENTER_SHOP, 6, 0, 0, 0, 0, GameData::MAP_LIGHTHALZEN_HOTEL, 0, 3570, 32, 2801},
         {END},
     };
     static const Entry sTown0Menu[] = {
@@ -173,8 +173,8 @@ namespace TownMenu {
         {END},
     };
     static const Entry sTown0Exits[] = {
-        {LEAVE, 12, 0, 0, 0, 0, 12, 2, -12388, 32, 40547},
-        {LEAVE, 20, 0, 0, 0, 0, 8, 5, 80153, 32, 15160},
+        {LEAVE, 12, 0, 0, 0, 0, GameData::MAP_WEST_PRONTERA_WOODS, 2, -12388, 32, 40547},
+        {LEAVE, 20, 0, 0, 0, 0, GameData::MAP_GEFFEN_BRIDGE, 5, 80153, 32, 15160},
         {BACK, 66},
         {END},
     };
@@ -186,11 +186,11 @@ namespace TownMenu {
     };
     static const Entry sTown1Shops[] = {
         {BACK, 64},
-        {ENTER_SHOP, 0, 0, 0, 0, 0, 40, 0, 1339, 32, 5278},
-        {ENTER_SHOP, 2, 0, 0, 0, 0, 83, 0, 1362, 32, 3019},
-        {ENTER_SHOP, 4, 0, 0, 0, 0, 42, 0, 5652, 32, 1147},
-        {ENTER_SHOP, 6, 0, 0, 0, 0, 39, 0, 3570, 32, 2801},
-        {ENTER_SHOP, 8, 0, 0, 0, 0, 41, 0, 1507, 32, 2584},
+        {ENTER_SHOP, 0, 0, 0, 0, 0, GameData::MAP_MOROCC_WEAPON_SHOP, 0, 1339, 32, 5278},
+        {ENTER_SHOP, 2, 0, 0, 0, 0, GameData::MAP_MOROCC_ITEM_SHOP, 0, 1362, 32, 3019},
+        {ENTER_SHOP, 4, 0, 0, 0, 0, GameData::MAP_MOROCC_BAR, 0, 5652, 32, 1147},
+        {ENTER_SHOP, 6, 0, 0, 0, 0, GameData::MAP_MOROCC_HOTEL, 0, 3570, 32, 2801},
+        {ENTER_SHOP, 8, 0, 0, 0, 0, GameData::MAP_MOROCC_SMITHY, 0, 1507, 32, 2584},
         {END},
     };
     static const Entry sTown3Locations[] = {
@@ -207,7 +207,7 @@ namespace TownMenu {
         {OPEN_LOCATIONS, 60},
         {OPEN_EXITS, 62},
         {SAVE, 40},
-        {ENTER_LOCATION, 48, 500, 0, 0, 0, 5, 0, 1838, 32, 4780},
+        {ENTER_LOCATION, 48, 500, 0, 0, 0, GameData::MAP_GUILD_1, 0, 1838, 32, 4780},
         {ENTER_LOCATION, 56, 0, 0, 0, 0, 64, 0, 875, 32, 2871},
         {TRAVEL, 50, 601, 601, 18, 0, 81, 0, 0, 32},
         {TRAVEL, 50, 601, 601, 18, 1, 81, 0, 0, 32},
@@ -220,21 +220,21 @@ namespace TownMenu {
     };
     static const Entry sTown2Shops[] = {
         {BACK, 64},
-        {ENTER_SHOP, 0, 0, 0, 0, 0, 45, 0, 1339, 32, 5278},
-        {ENTER_SHOP, 2, 0, 0, 0, 0, 44, 0, 1362, 32, 3019},
-        {ENTER_SHOP, 4, 0, 0, 0, 0, 47, 0, 5652, 32, 1147},
-        {ENTER_SHOP, 6, 0, 0, 0, 0, 43, 0, 3570, 32, 2801},
-        {ENTER_SHOP, 8, 0, 0, 0, 0, 46, 0, 1507, 32, 2584},
+        {ENTER_SHOP, 0, 0, 0, 0, 0, GameData::MAP_PRONTERA_WEAPON_SHOP, 0, 1339, 32, 5278},
+        {ENTER_SHOP, 2, 0, 0, 0, 0, GameData::MAP_PRONTERA_ITEM_SHOP, 0, 1362, 32, 3019},
+        {ENTER_SHOP, 4, 0, 0, 0, 0, GameData::MAP_PRONTERA_BAR, 0, 5652, 32, 1147},
+        {ENTER_SHOP, 6, 0, 0, 0, 0, GameData::MAP_PRONTERA_HOTEL, 0, 3570, 32, 2801},
+        {ENTER_SHOP, 8, 0, 0, 0, 0, GameData::MAP_PRONTERA_SMITHY, 0, 1507, 32, 2584},
         {END},
     };
     static const Entry sTown2Locations[] = {
-        {ENTER_LOCATION, 26, 0, 0, 0, 0, 54, 0, 2376, 32, 2007},
-        {ENTER_LOCATION, 28, 0, 0, 0, 0, 55, 0, 2376, 32, 2007},
-        {ENTER_LOCATION, 32, 0, 0, 0, 0, 56, 0, 2376, 32, 2007},
-        {ENTER_LOCATION, 30, 0, 0, 0, 0, 57, 0, 2335, 32, 2171},
-        {ENTER_LOCATION, 34, 0, 0, 0, 0, 58, 0, 2376, 32, 2007},
-        {ENTER_LOCATION, 36, 0, 0, 0, 0, 59, 0, 2048, 32, 2048},
-        {ENTER_LOCATION, 38, 0, 0, 0, 0, 72, 0, 0, 32, 3359},
+        {ENTER_LOCATION, 26, 0, 0, 0, 0, GameData::MAP_SWORDSMAN_GUILD, 0, 2376, 32, 2007},
+        {ENTER_LOCATION, 28, 0, 0, 0, 0, GameData::MAP_MAGICIAN_GUILD, 0, 2376, 32, 2007},
+        {ENTER_LOCATION, 32, 0, 0, 0, 0, GameData::MAP_ARCHER_GUILD, 0, 2376, 32, 2007},
+        {ENTER_LOCATION, 30, 0, 0, 0, 0, GameData::MAP_ACOLYTE_GUILD, 0, 2335, 32, 2171},
+        {ENTER_LOCATION, 34, 0, 0, 0, 0, GameData::MAP_THIEF_GUILD, 0, 2376, 32, 2007},
+        {ENTER_LOCATION, 36, 0, 0, 0, 0, GameData::MAP_MERCHANT_GUILD, 0, 2048, 32, 2048},
+        {ENTER_LOCATION, 38, 0, 0, 0, 0, GameData::MAP_TAEKWON_GUILD, 0, 0, 32, 3359},
         {BACK, 64},
         {END},
     };
@@ -255,11 +255,11 @@ namespace TownMenu {
     };
     static const Entry sTown3Shops[] = {
         {BACK, 64},
-        {ENTER_SHOP, 0, 0, 0, 0, 0, 49, 0, 1339, 32, 5278},
-        {ENTER_SHOP, 2, 0, 0, 0, 0, 48, 0, 1362, 32, 3019},
-        {ENTER_SHOP, 4, 0, 0, 0, 0, 85, 0, 5652, 32, 1147},
-        {ENTER_SHOP, 6, 0, 0, 0, 0, 84, 0, 3570, 32, 2801},
-        {ENTER_SHOP, 8, 0, 0, 0, 0, 50, 0, 1507, 32, 2584},
+        {ENTER_SHOP, 0, 0, 0, 0, 0, GameData::MAP_JUNO_WEAPON_SHOP, 0, 1339, 32, 5278},
+        {ENTER_SHOP, 2, 0, 0, 0, 0, GameData::MAP_JUNO_ITEM_SHOP, 0, 1362, 32, 3019},
+        {ENTER_SHOP, 4, 0, 0, 0, 0, GameData::MAP_JUNO_BAR, 0, 5652, 32, 1147},
+        {ENTER_SHOP, 6, 0, 0, 0, 0, GameData::MAP_JUNO_HOTEL, 0, 3570, 32, 2801},
+        {ENTER_SHOP, 8, 0, 0, 0, 0, GameData::MAP_JUNO_SMITHY, 0, 1507, 32, 2584},
         {END},
     };
     static const Entry sTown4Locations[] = {
@@ -275,20 +275,20 @@ namespace TownMenu {
         {OPEN_SHOPS, 58},
         {OPEN_EXITS, 62},
         {SAVE, 40},
-        {LEAVE, 22, 606, 606, 21, 0, 4, 1, 0, 32, 33997},
-        {LEAVE, 22, 606, 606, 21, 1, 22, 7, 0, 32, 33997},
-        {LEAVE, 22, 607, 799, 0, 0, 22, 7, 0, 32, 33997},
-        {LEAVE, 22, 901, 0, 0, 0, 22, 7, 0, 32, 33997},
-        {LEAVE, 24, 0, 900, 1930, 1, 22, 2, 45056, 32, -45056},
+        {LEAVE, 22, 606, 606, 21, 0, GameData::MAP_LIGHTHALZEN, 1, 0, 32, 33997},
+        {LEAVE, 22, 606, 606, 21, 1, GameData::MAP_LABORATORY_B1F, 7, 0, 32, 33997},
+        {LEAVE, 22, 607, 799, 0, 0, GameData::MAP_LABORATORY_B1F, 7, 0, 32, 33997},
+        {LEAVE, 22, 901, 0, 0, 0, GameData::MAP_LABORATORY_B1F, 7, 0, 32, 33997},
+        {LEAVE, 24, 0, 900, 1930, 1, GameData::MAP_LABORATORY_B1F, 2, 45056, 32, -45056},
         {ENTER_LOCATION, 42, 900, 0, 422, 0, 89, 0, -3016, 32, 1573},
         {END},
     };
     static const Entry sTown0Shops[] = {
         {BACK, 64},
-        {ENTER_SHOP, 0, 0, 0, 0, 0, 38, 0, 1802, 32, 5775},
-        {ENTER_SHOP, 2, 0, 0, 0, 0, 37, 0, 1362, 32, 3019},
-        {ENTER_SHOP, 4, 0, 0, 0, 0, 82, 0, 6349, 32, 2130},
-        {ENTER_SHOP, 6, 0, 0, 0, 0, 36, 0, 3527, 32, 3555},
+        {ENTER_SHOP, 0, 0, 0, 0, 0, GameData::MAP_GEFFEN_WEAPON_SHOP, 0, 1802, 32, 5775},
+        {ENTER_SHOP, 2, 0, 0, 0, 0, GameData::MAP_GEFFEN_ITEM_SHOP, 0, 1362, 32, 3019},
+        {ENTER_SHOP, 4, 0, 0, 0, 0, GameData::MAP_GEFFEN_BAR, 0, 6349, 32, 2130},
+        {ENTER_SHOP, 6, 0, 0, 0, 0, GameData::MAP_GEFFEN_HOTEL, 0, 3527, 32, 3555},
         {END},
     };
     static const Entry sTown1Locations[] = {

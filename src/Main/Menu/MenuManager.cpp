@@ -138,7 +138,7 @@ void MenuManager::LoadFieldMenus(bool sub, bool main) {
     }
     if (sub) {
         this->UnloadMenu(true);
-        if (category != 1 || GetGameData()->mProgress == 506) {
+        if (category != GameData::CATEGORY_GUILD || GetGameData()->mProgress == 506) {
             cOverlayManager::GetInstance()->Load(54);
             this->SetMenu(true, new(0, NULL, 0) cFieldMenuMap());
         } else {
@@ -613,7 +613,7 @@ void MenuManager::CancelSkill(bool stop) {
 
 void MenuManager::CancelShortcutSkill(s32 stop) {
     if (mMainMenu && mMainMenu->mMenuId == 10) {
-        data_020ddbbc->SetMode(0);
+        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
         static_cast<cMainEffect *>(GetInstance()->GetMainMenu())->CancelSkill(stop);
         GetInstance()->mShortcutSlot = 4;
     }
@@ -626,7 +626,7 @@ void MenuManager::UpdateFieldMenu() {
     u8 mapNo;
     u8 type     = GetGameData()->mMapType;
     u8 category = gMapCategories[type];
-    if (category != 1 || (category == 1 && GetGameData()->mProgress == 506)) {
+    if (category != GameData::CATEGORY_GUILD || (category == GameData::CATEGORY_GUILD && GetGameData()->mProgress == 506)) {
         if (mSubMenu->mMenuId != 0) {
             this->UnloadMenu(true);
             cOverlayManager::GetInstance()->Load(54);
@@ -652,7 +652,7 @@ void MenuManager::ChangeMenus(s32 mainMenu, s32 subMenu) {
     mSubMenu->mState       = 7;
     mMainMenu->mNextMenuId = mainMenu;
     mMainMenu->mState      = 7;
-    data_020ddbbc->SetMode(2);
+    data_020ddbbc->SetMode(FieldController::MODE_MENU);
     GetGameData()->mMode = 6;
 }
 

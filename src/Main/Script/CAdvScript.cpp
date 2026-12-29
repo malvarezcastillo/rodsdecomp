@@ -775,7 +775,7 @@ int Lua_WaitTime(lua_State *state) {
 
 int Lua_GoToWorldMap(lua_State *state) {
     LuaScript lua(state);
-    data_020ddbbc->ChangeMap(34, 0, 0, 0);
+    data_020ddbbc->ChangeMap(GameData::MAP_WORLD, 0, 0, 0);
     data_020ddb30->mMapPoint                    = lua.GetInt(1);
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_MAP_CHANGE;
     return lua.Yield();
@@ -911,11 +911,11 @@ int Lua_EnterMultiDungeon(lua_State *state) {
             game->ResetMultiDungeon();
             cVecFx32 origin(0, 0, 0);
             data_020ddb08->GetCharacter(0)->MoveTo(origin);
-            field->ChangeMap(70, 0, -1, 0);
+            field->ChangeMap(GameData::MAP_TOWER_LOBBY, 0, -1, 0);
             MenuManager::GetInstance()->GetSubMenu()->mState  = 5;
             MenuManager::GetInstance()->GetMainMenu()->mState = 5;
             if (data_020ddb30->GetDungeonSyncPhase()) {
-                data_020ddb30->SetDungeonSyncPhase(0);
+                data_020ddb30->SetDungeonSyncPhase(GameData::DUNGEON_SYNC_NONE);
             }
             game->mFlags->Clear(91);
         } else {
@@ -1986,7 +1986,7 @@ int Lua_StartQuestView(lua_State *state) {
     if (field->mMode) {
         field->DeselectCharacter();
     }
-    field->mMode                                = 2;
+    field->mMode                                = FieldController::MODE_MENU;
     data_020ddb30->mMode                        = 6;
     CAdvManager::GetInstance()->mScript->mState = CAdvScript::WAIT_QUEST_VIEW;
     return 0;

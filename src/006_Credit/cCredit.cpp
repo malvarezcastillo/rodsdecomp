@@ -310,7 +310,7 @@ void cCredit::Update() {
                 if (mPage < mPageCount) {
                     mState = 0;
                 } else {
-                    data_020ddb30->mMapType       = 5;
+                    data_020ddb30->mMapType       = GameData::MAP_GUILD_1;
                     data_020ddb30->mMapNo         = 0;
                     data_020ddb30->mPosNo         = 0;
                     cTaskID::GetInstance()->mNext = 2;

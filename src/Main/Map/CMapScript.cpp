@@ -230,7 +230,8 @@ void CMapScript::Load(const char *typeFile, const char *mapFile) {
         Npc *npc = &mNpcs[i];
         u8 index = i + 1;
         npc->mId = mLua.GetIntField("%s%s%d%s", info, npcInfo, index, "ID");
-        if (npc->mId == 18 && GetGameData()->mMapType >= 5 && GetGameData()->mMapType <= 7) {
+        if (npc->mId == 18 && GetGameData()->mMapType >= GameData::MAP_GUILD_1 &&
+            GetGameData()->mMapType <= GameData::MAP_GUILD_3) {
             npc->mId += cGuildManager::GetInstance()->mKafra;
             npc->mId += cGuildManager::GetInstance()->mKafra == 5 ? 46 : 0;
         }
@@ -484,7 +485,7 @@ void CMapScript::UpdateAreaEffects(const cVecFx32 &) {
         if ((enabled == true && running == true) || (enabled == true && x >= -30 && x <= 286 && y >= -30 && y <= 222)) {
             if (mAreaEffects[area->mEffectIndex] == 255) {
                 u8 effect;
-                if (area->mMapType == 34) {
+                if (area->mMapType == GameData::MAP_WORLD) {
                     effect = EffectManager::GetInstance()->CreateEffect(&params, pos, true, 2, 147);
                 } else {
                     effect = EffectManager::GetInstance()->CreateEffect(&params, pos, true, 2, 148);
@@ -596,7 +597,7 @@ void CMapScript::LoadNpcs() {
                 break;
         }
         character->SetDirection(angle);
-        if (game->mMapType >= 67 && game->mMapType <= 69) {
+        if (game->mMapType >= GameData::MAP_TOWER_LOW && game->mMapType <= GameData::MAP_TOWER_HIGH) {
             switch (game->mGimmick) {
                 case 5:
                     if (npc->mId == 83) {

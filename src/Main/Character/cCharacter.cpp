@@ -983,7 +983,7 @@ bool cCharacter::Revive(s32 hp, bool stand) {
         Stand();
     }
     int category = gMapCategories[(u8) GetGameData()->mMapType];
-    if (category == 2 || (u32) category == 3) {
+    if (category == GameData::CATEGORY_FIELD || (u32) category == GameData::CATEGORY_DUNGEON) {
         ClearFlag(1);
         ClearFlag(8);
         if (!(mStats.mSettings.mEnemyFlags & 0x20)) {
@@ -1064,7 +1064,8 @@ bool cCharacter::Update(fx32 elapsed) {
     UpdateConditions(elapsed);
     UpdateEffect(elapsed);
     fx32 speed = mMoveSpeed;
-    if (CAdvManager::GetInstance()->mScript->IsRunning() && (GetGameData()->mMapType < 67 || GetGameData()->mMapType > 70)) {
+    if (CAdvManager::GetInstance()->mScript->IsRunning() &&
+        (GetGameData()->mMapType < GameData::MAP_TOWER_LOW || GetGameData()->mMapType > GameData::MAP_TOWER_LOBBY)) {
         u8 alpha;
         if (mAlphaDuration == 0) {
             alpha = mTargetAlpha;
@@ -2613,7 +2614,7 @@ void cCharacter::Die(const fx32 &delay, const s32 &motion) {
                 AttackManager::GetInstance()->Clear();
             }
         }
-        if (GetGameData()->mMapType < 67 || GetGameData()->mMapType > 69) {
+        if (GetGameData()->mMapType < GameData::MAP_TOWER_LOW || GetGameData()->mMapType > GameData::MAP_TOWER_HIGH) {
             data_020ddb08->GiveExp(&mStats);
             int bonus = 0;
             for (int i = 0; i < 3; i++) {

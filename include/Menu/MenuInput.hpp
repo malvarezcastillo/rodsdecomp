@@ -18,7 +18,7 @@ inline void ReturnToFieldMenu(s32 transition = 7, s32 mode = 7) {
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-    data_020ddbbc->SetMode(0);
+    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
     data_020ddb30->mMode = mode;
 }
 

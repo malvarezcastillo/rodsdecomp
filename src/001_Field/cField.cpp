@@ -240,7 +240,8 @@ void cField::LoadData() {
         } else {
             characters->CreateNetworkParty(1);
         }
-        if (GetGameData()->mMapType >= 90 && GetGameData()->mMapType <= 94) {
+        if (GetGameData()->mMapType >= GameData::MAP_GEFFEN_MENU &&
+            GetGameData()->mMapType <= GameData::MAP_LIGHTHALZEN_MENU) {
             GetGameData()->mFlags->Clear(87);
             u16 type = 0xff;
             u8 number;
@@ -252,19 +253,19 @@ void cField::LoadData() {
                 CommonScript::GetInstance()->Register(&lua);
                 int town;
                 switch (GetGameData()->mMapType) {
-                    case 90:
+                    case GameData::MAP_GEFFEN_MENU:
                         town = 0;
                         break;
-                    case 91:
+                    case GameData::MAP_MOROCC_MENU:
                         town = 1;
                         break;
-                    case 92:
+                    case GameData::MAP_PRONTERA_MENU:
                         town = 2;
                         break;
-                    case 93:
+                    case GameData::MAP_JUNO_MENU:
                         town = 3;
                         break;
-                    case 94:
+                    case GameData::MAP_LIGHTHALZEN_MENU:
                         town = 4;
                         break;
                 }
@@ -301,13 +302,13 @@ void cField::LoadData() {
                 MenuManager::GetInstance()->LoadMessages();
                 MenuManager::GetInstance()->LoadMenu(true, 8);
                 MenuManager::GetInstance()->LoadMenu(false, 39);
-                data_020ddbbc->SetMode(2);
+                data_020ddbbc->SetMode(FieldController::MODE_MENU);
                 GetGameData()->mMode = 6;
                 return;
             }
         }
         this->ReloadMap();
-        if (gMapCategories[(u8) GetGameData()->mMapType] == 4) {
+        if (gMapCategories[(u8) GetGameData()->mMapType] == GameData::CATEGORY_JOB_GUILD) {
             int value = CMapScript::GetInstance()->mMapPoint;
             u8 type   = GetGameData()->mMapType;
             switch (MenuManager::GetInstance()->mShopTown) {
@@ -367,7 +368,8 @@ void cField::LoadData() {
         }
         if (!CAdvManager::GetInstance()->mScript->IsRunning() || MenuManager::GetInstance()->GetPreviousMode() == 1) {
             // The original checks map type 6 twice.
-            if (GetGameData()->mMapType == 5 || GetGameData()->mMapType == 6 || GetGameData()->mMapType == 6) {
+            if (GetGameData()->mMapType == GameData::MAP_GUILD_1 || GetGameData()->mMapType == GameData::MAP_GUILD_2 ||
+                GetGameData()->mMapType == GameData::MAP_GUILD_2) {
                 data_020ddb08->DeleteNpcs();
                 CMapScript::GetInstance()->LoadNpcs();
             }
@@ -451,7 +453,7 @@ void cField::Update() {
             PrepareMenu(1);
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 24;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(2);
+            data_020ddbbc->SetMode(FieldController::MODE_MENU);
             cTaskID::GetInstance()->mNext = 3;
             FadeManager::GetInstance()->FadeOut(true, false, 0, 8);
             mRunning = 0;
@@ -463,7 +465,7 @@ void cField::Update() {
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(2);
+            data_020ddbbc->SetMode(FieldController::MODE_MENU);
             cTaskID::GetInstance()->mNext = 3;
             if (GetGameData()->mMode == 10) {
                 FadeManager::GetInstance()->FadeOut(true, true, 0, 8);
@@ -478,7 +480,7 @@ void cField::Update() {
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 23;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(2);
+            data_020ddbbc->SetMode(FieldController::MODE_MENU);
             cTaskID::GetInstance()->mNext = 3;
             FadeManager::GetInstance()->FadeOut(true, true, 0, 1);
             mRunning = 0;
@@ -521,7 +523,7 @@ void cField::UpdateWorld() {
         SkillManager::GetInstance()->Update();
     }
     if (cTaskID::GetInstance()->mNext != 2) {
-        data_020ddbbc->SetMode(2);
+        data_020ddbbc->SetMode(FieldController::MODE_MENU);
         mRunning = 0;
     }
     data_020ddb08->MoveCharacters(count << FX32_SHIFT);
@@ -742,7 +744,7 @@ void cField::UpdateNetwork(bool local, bool wifi) {
     GameData *game                = GetGameData();
     cCharacterManager *characters = data_020ddb08;
     MenuManager::GetInstance();
-    bool dungeon = game->mMapType != 74;
+    bool dungeon = game->mMapType != GameData::MAP_TOWER_CHAT;
     multi->GetLocalId();
     s8 id     = game->mDungeonNo;
     u32 phase = sNetworkFrame % 15;
@@ -990,7 +992,7 @@ void cField::ChangeMap() {
         }
         PlayFieldBgm(&game);
         s8 type = game.mMapType;
-        if (type >= 67 && type <= 69) {
+        if (type >= GameData::MAP_TOWER_LOW && type <= GameData::MAP_TOWER_HIGH) {
             cFieldMenuMap *map = static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu());
             memset(map->mMessages, 0, sizeof(map->mMessages));
             map->mFirstMessage = 0;

@@ -273,7 +273,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
     if (mMapType == type && mMapNo == number) {
         return;
     }
-    if (!GetGameData()->mFlags->Test(0xFB4) && type == 5) {
+    if (!GetGameData()->mFlags->Test(0xFB4) && type == GameData::MAP_GUILD_1) {
         s8 tier = 0;
         cGuildManager::GetInstance()->GetMemberLimit((u8 *) &tier);
         if (tier == 2) {
@@ -284,7 +284,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
     }
     if (loadScript) {
         sprintf(typePath, "/script/dat/maptype%02d.lbn", type);
-        if (type >= 67 && type <= 69) {
+        if (type >= GameData::MAP_TOWER_LOW && type <= GameData::MAP_TOWER_HIGH) {
             sprintf(path, "/script/map/map%02d00.lbn", type);
         } else {
             sprintf(path, "/script/map/map%02d%02d.lbn", type, number);
@@ -315,7 +315,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
             model->mLoop = true;
             model->Play();
         }
-        if (type == 8 && number == 3 && i == 1) {
+        if (type == GameData::MAP_GEFFEN_BRIDGE && number == 3 && i == 1) {
             model->mDrawFirst = false;
         }
         if (this->IsModelHidden(type, number, i)) {
@@ -335,13 +335,13 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
 }
 
 bool cMap::IsModelHidden(s32 type, u8 number, u16 index) const {
-    if (type == 8 && number == 0 && GetGameData()->mFlags->Test(0x77A) && index == 1) {
+    if (type == GameData::MAP_GEFFEN_BRIDGE && number == 0 && GetGameData()->mFlags->Test(0x77A) && index == 1) {
         return true;
     }
-    if (type == 12 && number == 2 && GetGameData()->mFlags->Test(0x76F) && index == 1) {
+    if (type == GameData::MAP_WEST_PRONTERA_WOODS && number == 2 && GetGameData()->mFlags->Test(0x76F) && index == 1) {
         return true;
     }
-    if (type == 31) {
+    if (type == GameData::MAP_GLAST_HEIM_ROOM_1) {
         if (number == 3 && GetGameData()->mFlags->Test(0x13F) && index == 0) {
             return true;
         }
@@ -352,10 +352,10 @@ bool cMap::IsModelHidden(s32 type, u8 number, u16 index) const {
             return true;
         }
     }
-    if (type == 32 && number == 3 && GetGameData()->mProgress > 1000 && index == 1) {
+    if (type == GameData::MAP_GLAST_HEIM_ROOM_2 && number == 3 && GetGameData()->mProgress > 1000 && index == 1) {
         return true;
     }
-    if (type == 77 && number == 0 && GetGameData()->mFlags->Test(0x63F) == true &&
+    if (type == GameData::MAP_DEAD_PIT_B4F && number == 0 && GetGameData()->mFlags->Test(0x63F) == true &&
         GetGameData()->mFlags->Test(0x644) == false && index == 1) {
         return true;
     }
@@ -585,7 +585,7 @@ void cMap::CreateMultiDungeon() {
     if (floor > 99) {
         floor = 99;
     }
-    int type  = floor <= 15 ? 67 : (floor <= 45 ? 68 : 69);
+    int type  = floor <= 15 ? GameData::MAP_TOWER_LOW : (floor <= 45 ? GameData::MAP_TOWER_MIDDLE : GameData::MAP_TOWER_HIGH);
     int group = (floor - 1) / 5;
     if (group > 9) {
         group = 9;

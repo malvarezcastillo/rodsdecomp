@@ -591,7 +591,7 @@ static inline bool UseDefaultMessages() {
 }
 
 void cFieldMenuMap::DrawText() {
-    if (!MenuManager::GetInstance()->mTownIcons || data_020ddb30->mMapType == 70) {
+    if (!MenuManager::GetInstance()->mTownIcons || data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY) {
         if (mShowMessages) {
             s32 count = mMessageCount;
             if (data_020ddbbc->mChoosingMessage && (u32) count >= 3) {
@@ -677,7 +677,7 @@ void cFieldMenuMap::DrawText() {
     }
     CMapScript::MiniMap *map = CMapScript::GetInstance()->mMiniMap;
     u8 *nameText             = mNameText;
-    if (gMapCategories[(u8) mMapType] == 1) {
+    if (gMapCategories[(u8) mMapType] == GameData::CATEGORY_GUILD) {
         mMap.Format(cGuildManager::GetInstance()->mName);
     } else {
         mMap.SetMessage(map->mMsgIndex);
@@ -687,11 +687,11 @@ void cFieldMenuMap::DrawText() {
         width = 6;
     }
     this->DrawShortMessage(nameText, 4, 1, &mMap, 0, 0, 0, width);
-    if (data_020ddb30->mMapType >= 67 && data_020ddb30->mMapType <= 69) {
+    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_HIGH) {
         mMap.Format("%dF", data_020ddb30->mFloor);
         this->DrawShortMessage(nameText, 4, 1, &mMap, 200, 0, 0, width);
     }
-    if (!MenuManager::GetInstance()->mTownIcons || data_020ddb30->mMapType == 70) {
+    if (!MenuManager::GetInstance()->mTownIcons || data_020ddb30->mMapType == GameData::MAP_TOWER_LOBBY) {
         return;
     }
     MenuManager *menu = MenuManager::GetInstance();
@@ -751,25 +751,25 @@ void cFieldMenuMap::DrawIcons() {
         params.flags       = 1;
         u8 selected        = 9;
         switch (gMapCategories[(u8) mMapType]) {
-            case 6:
+            case GameData::CATEGORY_HOTEL:
                 selected = 2;
                 break;
-            case 7:
+            case GameData::CATEGORY_ITEM_SHOP:
                 selected = 1;
                 break;
-            case 8:
+            case GameData::CATEGORY_WEAPON_SHOP:
                 selected = 0;
                 break;
-            case 9:
+            case GameData::CATEGORY_SMITHY:
                 selected = 4;
                 break;
-            case 10:
+            case GameData::CATEGORY_BAR:
                 selected = 3;
                 break;
             case 11:
                 selected = 7;
                 break;
-            case 14:
+            case GameData::CATEGORY_TOWN_MENU:
                 selected = 5;
                 break;
         }
@@ -800,7 +800,8 @@ void cFieldMenuMap::DrawIcons() {
                                                 params.flags, 10, 0);
                 }
             }
-            if (mMapType >= 67 && mMapType <= 69 && !FadeManager::GetInstance()->mFading) {
+            if (mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH &&
+                !FadeManager::GetInstance()->mFading) {
                 s32 gimmick = data_020ddb30->mGimmick;
                 s32 goal    = data_020ddb30->mGoal;
                 if (data_020ddb30->IsGimmickCleared() && gimmick != 3 && gimmick != 8 && mShowGoal) {
@@ -815,7 +816,8 @@ void cFieldMenuMap::DrawIcons() {
                 DrawSubAnimation(&mMarker, 221, 136, mFieldChars, mFieldPalette);
             }
         }
-        if ((mMapType >= 67 && mMapType <= 69) || data_020ddb30->mMapType == 74) {
+        if ((mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) ||
+            data_020ddb30->mMapType == GameData::MAP_TOWER_CHAT) {
             s32 sequence = -1;
             if (MultiplayerMode(1)) {
                 sequence = 15;
@@ -904,7 +906,7 @@ void cFieldMenuMap::DrawIcons() {
     if (MenuManager::GetInstance()->mHasEventPosition) {
         return;
     }
-    if (data_020ddb30->mChangingTask == true && mMapType >= 67 && mMapType <= 69) {
+    if (data_020ddb30->mChangingTask == true && mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) {
         return;
     }
     this->DrawMarkers();
@@ -937,19 +939,19 @@ void cFieldMenuMap::DrawMarkers() {
         CMapScript::MiniMap *map = CMapScript::GetInstance()->mMiniMap;
         fx32 originX, originZ;
         switch (mMapType) {
-            case 3:
+            case GameData::MAP_JUNO:
                 originX = -5 * FX32_ONE;
                 originZ = FX32_ONE / 2;
                 break;
-            case 22:
+            case GameData::MAP_LABORATORY_B1F:
                 originX = FX32_CONST(2.5);
                 originZ = -FX32_CONST(1.5);
                 break;
-            case 23:
+            case GameData::MAP_LABORATORY_B2F:
                 originX = 0;
                 originZ = 2 * FX32_ONE;
                 break;
-            case 24:
+            case GameData::MAP_LABORATORY_B3F:
                 originX = 0;
                 originZ = FX32_ONE;
                 break;
@@ -960,11 +962,11 @@ void cFieldMenuMap::DrawMarkers() {
         }
         s32 x = (pos.x - originX) * 128 / map->mInterval;
         s32 y = (pos.z - originZ) * 128 / map->mInterval;
-        if (mMapType >= 67 && mMapType <= 69) {
+        if (mMapType >= GameData::MAP_TOWER_LOW && mMapType <= GameData::MAP_TOWER_HIGH) {
             s32 room = data_020ddb30->mDungeonNo;
             x += (room % 3) * 32 - 32;
             y += (room / 3) * 32 - 32;
-        } else if (mMapType == 70) {
+        } else if (mMapType == GameData::MAP_TOWER_LOBBY) {
             y = (pos.z - originZ) * 128 / (map->mInterval - FX32_CONST(1.5)) + 24;
         }
         if (x >= -64 && x <= 64 && y >= -64 && y <= 64) {
@@ -1265,28 +1267,28 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
     mHideMarkers                           = false;
     MenuManager::GetInstance()->mTownIcons = 0;
     switch (gMapCategories[type]) {
-        case 4:
+        case GameData::CATEGORY_JOB_GUILD:
         case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
+        case GameData::CATEGORY_HOTEL:
+        case GameData::CATEGORY_ITEM_SHOP:
+        case GameData::CATEGORY_WEAPON_SHOP:
+        case GameData::CATEGORY_SMITHY:
+        case GameData::CATEGORY_BAR:
         case 11:
             mHideMarkers = true;
         // Fall through.
-        case 0:
-        case 14:
+        case GameData::CATEGORY_TOWN:
+        case GameData::CATEGORY_TOWN_MENU:
             MenuManager::GetInstance()->mTownIcons = 1;
             break;
-        case 1:
+        case GameData::CATEGORY_GUILD:
         case 12:
-        case 13:
+        case GameData::CATEGORY_WORLD:
             mHideMarkers = true;
             break;
     }
     if (!force) {
-        if (type >= 67 && type <= 69) {
+        if (type >= GameData::MAP_TOWER_LOW && type <= GameData::MAP_TOWER_HIGH) {
             if (mFloor == data_020ddb30->mFloor) {
                 return;
             }
@@ -1313,7 +1315,7 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
         s32 size = chars.GetSize();
         MI_CpuCopyFast(chars.GetTiles(), mMapChars.GetAddress(), size);
     }
-    if (type < 67 || type > 69) {
+    if (type < GameData::MAP_TOWER_LOW || type > GameData::MAP_TOWER_HIGH) {
         if (data_020ddb30->mMapFlags->Test(type)) {
             sprintf(path, data_020ddb30->Get2DPath("/up_menu/map/%s_nsc.bin"), map->mFileName);
             buffer.Load(path);
@@ -1479,7 +1481,7 @@ void cFieldMenuMap::UpdateBackground() {
         CopyBgScreen(mFieldScreen, mBg1, mBgChars, mBgPalette, 1, false);
         GXS_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
     }
-    if (data_020ddb30->mMapType >= 67 && data_020ddb30->mMapType <= 69) {
+    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_HIGH) {
         this->SetMessageDisplay(mShowMessages);
     }
     mSkillDrawn = false;

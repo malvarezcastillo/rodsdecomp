@@ -820,7 +820,7 @@ u8 cMainStatus::HandleTouch(MenuTouch *touch, u8 result) {
                 MenuManager::GetInstance()->GetSubMenu()->mNextMenuId = 1;
                 MenuManager::GetInstance()->GetSubMenu()->Close();
             } else {
-                data_020ddbbc->SetMode(0);
+                data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                 data_020ddb30->mMode = 1;
             }
             data_020ddbd8->PlaySound(1);

@@ -21,7 +21,8 @@ static const MenuRect sButtons[] = {
     {80, 64, 176, 88},    {80, 112, 176, 136}, {64, 88, 112, 112}, {144, 88, 192, 112},
 };
 
-static u8 sDestinations[] = {92, 90, 91, 93, 94};
+static u8 sDestinations[] = {GameData::MAP_PRONTERA_MENU, GameData::MAP_GEFFEN_MENU, GameData::MAP_MOROCC_MENU,
+                             GameData::MAP_JUNO_MENU, GameData::MAP_LIGHTHALZEN_MENU};
 static u8 sMapGroups[]    = {
     0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,

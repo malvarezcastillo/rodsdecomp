@@ -703,13 +703,13 @@ void cMainEffect::DrawControls() {
     MenuManager *menu          = MenuManager::GetInstance();
     GameData *game             = data_020ddb30;
     ShortcutManager *shortcuts = ShortcutManager::GetInstance();
-    if (!game->mFlags->Test(4010) && (game->mMapType < 67 || game->mMapType > 69) && game->mMapType != 74 &&
-        menu->IsButtonEnabled(0)) {
+    if (!game->mFlags->Test(4010) && (game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
+        game->mMapType != GameData::MAP_TOWER_CHAT && menu->IsButtonEnabled(0)) {
         u16 sequence = menu->GetButtonState(0);
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 224, 176, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 0,
                                      sequence, 0);
     }
-    if (menu->IsButtonEnabled(30) && data_020ddb30->mMapType == 74) {
+    if (menu->IsButtonEnabled(30) && data_020ddb30->mMapType == GameData::MAP_TOWER_CHAT) {
         s32 sequence = MenuManager::GetInstance()->GetButtonState(30) ? 39 : 38;
         DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 0, sequence, 0);
     }
@@ -1387,14 +1387,15 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
     if (CAdvManager::GetInstance()->mScript->IsRunning()) {
         return 0;
     }
-    if ((game->mMapType < 67 || game->mMapType > 69) && game->mMapType != 74) {
+    if ((game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
+        game->mMapType != GameData::MAP_TOWER_CHAT) {
         if (!game->mFlags->Test(4010) && data_020ddbbc->mMenuEnabled && this->TouchButton(touch, 0, &result, true)) {
             menu->mTransition                                      = 8;
             MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 1;
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 11;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(2);
+            data_020ddbbc->SetMode(FieldController::MODE_MENU);
             game->mMode = 6;
 
             menu->SetCharacterSlot(0);
@@ -1411,7 +1412,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
             MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 35;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-            data_020ddbbc->SetMode(2);
+            data_020ddbbc->SetMode(FieldController::MODE_MENU);
             game->mMode = 6;
 
             data_020ddbd8->PlaySound(4);
@@ -1431,13 +1432,13 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
             }
         }
     }
-    if (game->mMapType == 74 && this->TouchButton(touch, 30, &result, true)) {
+    if (game->mMapType == GameData::MAP_TOWER_CHAT && this->TouchButton(touch, 30, &result, true)) {
         menu->mEditMessage                                     = 13;
         menu->mTransition                                      = 8;
         menu->mKeepSubMenu                                     = true;
         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 36;
         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-        data_020ddbbc->SetMode(2);
+        data_020ddbbc->SetMode(FieldController::MODE_MENU);
         FadeManager::GetInstance()->FadeOut(true, false, 0, 8);
         game->mMode = 6;
         data_020ddbd8->PlaySound(4);
@@ -1483,7 +1484,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
         }
         if (!data_020ddb30->mFlags->Test(4011)) {
             bool targeting = false;
-            if (data_020ddbbc->mMode == 1) {
+            if (data_020ddbbc->mMode == FieldController::MODE_SKILL) {
                 s16 id;
                 s32 skill = menu->mActiveSkill;
                 if (skill != -1) {
@@ -1496,7 +1497,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
                         }
                     }
                 }
-            } else if (data_020ddbbc->mMode == 5) {
+            } else if (data_020ddbbc->mMode == FieldController::MODE_ITEM) {
                 targeting = true;
             }
             if (!targeting) {
@@ -1545,8 +1546,9 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
             }
         }
     }
-    if (!game->mFlags->Test(4010) && (game->mMapType < 67 || game->mMapType > 69) && game->mMapType != 74 &&
-        !data_020ddbbc->mChoosingMessage && data_020ddbbc->mMenuEnabled && !CAdvManager::GetInstance()->mScript->IsRunning()) {
+    if (!game->mFlags->Test(4010) && (game->mMapType < GameData::MAP_TOWER_LOW || game->mMapType > GameData::MAP_TOWER_HIGH) &&
+        game->mMapType != GameData::MAP_TOWER_CHAT && !data_020ddbbc->mChoosingMessage && data_020ddbbc->mMenuEnabled &&
+        !CAdvManager::GetInstance()->mScript->IsRunning()) {
         if (gPadPressed & (PAD_BUTTON_A | PAD_BUTTON_X | PAD_BUTTON_Y | PAD_BUTTON_B)) {
 
             if (gPadPressed & PAD_BUTTON_A) {
@@ -1569,7 +1571,7 @@ u8 cMainEffect::HandleTouch(MenuTouch *touch, u8 result) {
                 subMenu  = 6;
                 menu->SetMainPage(0);
             }
-            if (data_020ddbbc->mMode == 1) {
+            if (data_020ddbbc->mMode == FieldController::MODE_SKILL) {
                 MenuManager::GetInstance()->CancelShortcutSkill(1);
             }
             MenuManager::GetInstance()->ChangeMenus(mainMenu, subMenu);
@@ -1702,9 +1704,9 @@ u8 cMainEffect::HandleGameOverTouch(MenuTouch *touch, u8 result) {
                         Inventory::GetInstance()->SubtractMoney(zeny / 4);
                         cGuildManager::GetInstance()->SubtractFame(10);
                         if (game->mProgress < 201) {
-                            data_020ddbbc->ChangeMap(35, 7, 0, 0);
+                            data_020ddbbc->ChangeMap(GameData::MAP_YUSIDRA_CAVES, 7, 0, 0);
                         } else if (game->mFlags->Test(1919) && game->mProgress < 800) {
-                            data_020ddbbc->ChangeMap(14, 2, 4, 0);
+                            data_020ddbbc->ChangeMap(GameData::MAP_EAST_MJOLNIR, 2, 4, 0);
                         } else {
                             menu->mContinued       = 1;
                             FieldController *field = data_020ddbbc;
@@ -1818,7 +1820,7 @@ bool cMainEffect::ShowMessage(u16 id) {
     mUnk_1C = id;
     mPage   = 0;
     this->SetPrinting(true);
-    data_020ddbbc->SetMode(3);
+    data_020ddbbc->SetMode(FieldController::MODE_MESSAGE);
     MenuManager::GetInstance()->SetButtonState(0, 0, 0);
     MenuManager::GetInstance()->SetButtonState(1, 0, 0);
 
@@ -1835,7 +1837,7 @@ void cMainEffect::ShowTreasure(ItemType type, s32 id, s32 quantity) {
     mUnk_1C = 0;
     mPage   = 0;
     this->SetPrinting(true);
-    data_020ddbbc->SetMode(3);
+    data_020ddbbc->SetMode(FieldController::MODE_MESSAGE);
     MenuManager::GetInstance()->SetButtonState(0, 0, 0);
     MenuManager::GetInstance()->SetButtonState(1, 0, 0);
 
@@ -1862,7 +1864,7 @@ void cMainEffect::SetSmithyMes() {
     mUnk_1C = 0;
     mPage   = 0;
     this->SetPrinting(true);
-    data_020ddbbc->SetMode(3);
+    data_020ddbbc->SetMode(FieldController::MODE_MESSAGE);
     menu->SetButtonState(0, 0, 0);
     menu->SetButtonState(1, 0, 0);
 
@@ -1907,7 +1909,7 @@ void cMainEffect::CloseMessage(bool unload) {
 
 void cMainEffect::OpenTacticsWindow(u8 id) {
     mTacticsWindow = true;
-    data_020ddbbc->SetMode(4);
+    data_020ddbbc->SetMode(FieldController::MODE_TACTICS);
     MenuManager *menu = MenuManager::GetInstance();
     menu->SetCharacterSlot(id + 1);
     cCharacter *character = data_020ddb08->GetCharacter(id + 1);
@@ -1926,7 +1928,7 @@ void cMainEffect::CloseTacticsWindow() {
     mTacticsWindow = false;
     this->ResetButtons();
     this->ClearText();
-    data_020ddbbc->SetMode(0);
+    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
     MenuManager::GetInstance()->SetCharacterSlot(0);
 }
 
@@ -1936,7 +1938,7 @@ void cMainEffect::ShowGameOver() {
     cBuffer buffer(0);
     mGameOver = true;
     mShowHud  = false;
-    data_020ddbbc->SetMode(6);
+    data_020ddbbc->SetMode(FieldController::MODE_GAME_OVER);
     this->ClearMessage();
     this->ClearText();
     GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_OBJ);
@@ -1976,7 +1978,7 @@ void cMainEffect::HideGameOver() {
     mShowHud  = true;
     this->ResetButtons();
     this->ClearText();
-    data_020ddbbc->SetMode(0);
+    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
     G2_SetBG2Priority(2);
 
     {
@@ -2039,17 +2041,17 @@ void cMainEffect::SetBranchSelect(s32 count) {
             index             = 2;
             break;
         case 2:
-            data_020ddbbc->SetMode(7);
+            data_020ddbbc->SetMode(FieldController::MODE_BRANCH);
             mBranchButtons[0] = true;
             mBranchButtons[1] = true;
             mBranchButtons[2] = false;
             index             = 5;
             break;
         case 3:
-            data_020ddbbc->SetMode(7);
+            data_020ddbbc->SetMode(FieldController::MODE_BRANCH);
             break;
         case 4:
-            data_020ddbbc->SetMode(7);
+            data_020ddbbc->SetMode(FieldController::MODE_BRANCH);
             break;
     }
     this->ClearText();
@@ -2114,7 +2116,7 @@ void cMainEffect::SelectBranch(s16 result) {
         case 2:
         case 3:
         case 4:
-            data_020ddbbc->SetMode(0);
+            data_020ddbbc->SetMode(FieldController::MODE_FIELD);
             GX_SetVisiblePlane(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
             this->LoadMessageScreen();
             break;
@@ -2384,7 +2386,7 @@ bool cMainEffect::SelectShortcut(s32 slot) {
             this->CancelItem();
         }
         menu->mShortcutSlot = 4;
-        data_020ddbbc->SetMode(0);
+        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
         menu->SetButtonState(36, 0, 0);
         if (previous == slot) {
             return false;
@@ -2418,7 +2420,7 @@ void cMainEffect::UseShortcut(s32 slot) {
         u8 unit              = character->GetId();
         SkillManager *skills = SkillManager::GetInstance();
         menu->mActiveSkill   = skills->StartSkill(id, level, unit);
-        data_020ddbbc->SetMode(1);
+        data_020ddbbc->SetMode(FieldController::MODE_SKILL);
         if (data_020ddb30->IsOptionEnabled(16)) {
             menu->mShowSkill      = 1;
             menu->mSkillId        = id;
@@ -2431,7 +2433,7 @@ void cMainEffect::UseShortcut(s32 slot) {
         menu->mPressedButton = 0xff;
         shortcuts->SetSlot(slot);
         menu->mActiveSkill = -1;
-        data_020ddbbc->SetMode(5);
+        data_020ddbbc->SetMode(FieldController::MODE_ITEM);
         if (data_020ddb30->IsOptionEnabled(16)) {
             menu->mShowItem = 1;
             mShortcutDrawn  = false;
@@ -2443,7 +2445,7 @@ void cMainEffect::UseShortcut(s32 slot) {
 void cMainEffect::CancelShortcut() {
     u8 slot = MenuManager::GetInstance()->mShortcutSlot;
     if (ShortcutManager::GetInstance()->GetType(slot) == 0) {
-        this->CancelSkill(data_020ddbbc->mMode == 1 ? 1 : 0);
+        this->CancelSkill(data_020ddbbc->mMode == FieldController::MODE_SKILL ? 1 : 0);
     } else {
         this->CancelItem();
     }
@@ -2553,14 +2555,14 @@ void cMainEffect::CancelSkill(s32 stop) {
         static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->GetSubMenu())->mBackgroundReady = false;
         MenuManager::GetInstance()->GetSubMenu()->ClearAllText();
     }
-    data_020ddbbc->SetMode(0);
+    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
     mDrawStrokes = 0;
     this->ClearAllText();
     MenuManager::GetInstance()->mShowSkill = 0;
 }
 
 void cMainEffect::CancelItem() {
-    data_020ddbbc->SetMode(0);
+    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
     MenuManager::GetInstance()->mShowItem = 0;
 }
 
@@ -2626,7 +2628,7 @@ void cMainEffect::UpdateWarp() {
             break;
         case 3:
             menu->mWarpState = 0;
-            field->ChangeMap(34, 0, 0, 1);
+            field->ChangeMap(GameData::MAP_WORLD, 0, 0, 1);
             field->mPaused = 0;
             break;
         case 6: {
@@ -2642,7 +2644,7 @@ void cMainEffect::UpdateWarp() {
             lua.Close();
             field->ChangeMap(type, no, pos, 1);
             field->mPaused = 0;
-            if (gMapCategories[(u8) type] == 2) {
+            if (gMapCategories[(u8) type] == GameData::CATEGORY_FIELD) {
                 data_020ddb30->mFlags->Set(4019);
             }
             break;

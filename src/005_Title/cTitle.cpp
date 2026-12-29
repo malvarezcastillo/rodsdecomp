@@ -966,7 +966,7 @@ void cTitle::Update() {
                     MenuManager::GetInstance()->mMainMenu->mState      = 7;
                     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 1;
                     MenuManager::GetInstance()->mSubMenu->mState       = 7;
-                    data_020ddbbc->SetMode(2);
+                    data_020ddbbc->SetMode(FieldController::MODE_MENU);
                     data_020ddb30->mMode          = 6;
                     cTaskID::GetInstance()->mNext = 3;
                     data_020ddbd8->PlaySound(0);
@@ -979,7 +979,7 @@ void cTitle::Update() {
                     MenuManager::GetInstance()->mMainMenu->mState      = 7;
                     MenuManager::GetInstance()->mSubMenu->mNextMenuId  = 1;
                     MenuManager::GetInstance()->mSubMenu->mState       = 7;
-                    data_020ddbbc->SetMode(2);
+                    data_020ddbbc->SetMode(FieldController::MODE_MENU);
                     data_020ddb30->mMode          = 6;
                     cTaskID::GetInstance()->mNext = 3;
                     data_020ddbd8->PlaySound(0);

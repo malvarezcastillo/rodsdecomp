@@ -654,7 +654,7 @@ bool SkillManager::CanUse(s32 skillId, u8 level, u8 caster, bool remote, u8 tier
                 return false;
             }
             s32 type = data_020ddb30->mMapType;
-            if (type >= 67 && type <= 70) {
+            if (type >= GameData::MAP_TOWER_LOW && type <= GameData::MAP_TOWER_LOBBY) {
                 return false;
             }
             break;

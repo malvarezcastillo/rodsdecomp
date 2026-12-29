@@ -1973,7 +1973,8 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
             SkillManager::GetInstance()->StopDuplicates(0xff, 21, target);
             SkillManager::GetInstance()->StopDuplicates(0xff, 72, target);
         }
-        if (game->mMapType >= 67 && game->mMapType <= 69 && !game->mMultiplayerMode) {
+        if (game->mMapType >= GameData::MAP_TOWER_LOW && game->mMapType <= GameData::MAP_TOWER_HIGH &&
+            !game->mMultiplayerMode) {
             int alive = 0;
             for (int i = 0; i < 3; ++i) {
                 cCharacter *member = GetCharacter(i);
@@ -2272,23 +2273,23 @@ cCharacter *cCharacterManager::ReplaceCharacter(CharacterAppearance appearance, 
     } else {
         GameData *game = GetGameData();
         switch (gMapCategories[(u8) game->mMapType]) {
-            case 1:
+            case GameData::CATEGORY_GUILD:
                 if (game->mProgress == 506) {
                     arg = 1;
                 }
                 break;
-            case 0:
+            case GameData::CATEGORY_TOWN:
             case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 10:
+            case GameData::CATEGORY_HOTEL:
+            case GameData::CATEGORY_ITEM_SHOP:
+            case GameData::CATEGORY_WEAPON_SHOP:
+            case GameData::CATEGORY_SMITHY:
+            case GameData::CATEGORY_BAR:
             case 11:
                 arg = 0;
                 break;
-            case 2:
-            case 3:
+            case GameData::CATEGORY_FIELD:
+            case GameData::CATEGORY_DUNGEON:
                 arg = 1;
                 break;
             case 12:
@@ -2472,7 +2473,7 @@ void cCharacterManager::AddPartyMember(s32 characterId, u8 slot, bool initialize
         if (character->mStats.mSettings.mBits.mDead) {
             character->mEventMoveState = 4;
             hidden                     = true;
-        } else if (category != 2 && category != 3) {
+        } else if (category != GameData::CATEGORY_FIELD && category != GameData::CATEGORY_DUNGEON) {
             hidden = true;
         }
         if (hidden) {

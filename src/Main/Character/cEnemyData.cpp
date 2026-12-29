@@ -65,7 +65,7 @@ void cEnemyData::Apply(u8 slot, u8 id) {
     cAction *character = static_cast<cAction *>(data_020ddb08->GetCharacter(slot));
     Enemy *enemy       = &mEnemies[id];
     u8 flags           = enemy->mFlags;
-    if (data_020ddb30->mMapType >= 67 && data_020ddb30->mMapType <= 69) {
+    if (data_020ddb30->mMapType >= GameData::MAP_TOWER_LOW && data_020ddb30->mMapType <= GameData::MAP_TOWER_HIGH) {
         s32 floor = data_020ddb30->mFloor;
         hpRate    = rates[(floor - 1) / 5][0];
         statRate  = rates[(floor - 1) / 5][1];

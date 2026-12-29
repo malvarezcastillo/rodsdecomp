@@ -248,7 +248,7 @@ void cNameEntryTask::Update() {
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
                 MenuManager::GetInstance()->SetMode(40);
                 data_020ddb30->mMode = 6;
-                data_020ddbbc->SetMode(2);
+                data_020ddbbc->SetMode(FieldController::MODE_MENU);
                 cTaskID::GetInstance()->mNext = 3;
                 mRunning                      = 0;
             } else if (data_020ddb30->mNameEntryType >= 4 && data_020ddb30->mNameEntryType <= 14) {
@@ -267,7 +267,7 @@ void cNameEntryTask::Update() {
                 MenuManager::GetInstance()->mMainMenu->mNextMenuId = 12;
                 MenuManager::GetInstance()->mMainMenu->mState      = 7;
                 data_020ddb30->mMode                               = 2;
-                data_020ddbbc->SetMode(2);
+                data_020ddbbc->SetMode(FieldController::MODE_MENU);
                 MenuManager::GetInstance()->SetCharacterSlot(0);
                 data_020ddb08->AddPartyMember(0, 0, false);
                 cTaskID::GetInstance()->mNext = 3;

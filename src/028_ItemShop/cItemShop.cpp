@@ -766,19 +766,19 @@ namespace ItemShop {
         Inventory *inventory = Inventory::GetInstance();
         inventory->AddItem(mItems[mIndex].mType, mItems[mIndex].mId, mQuantity, true, true);
         switch (data_020ddb30->mMapType) {
-            case 37:
+            case GameData::MAP_GEFFEN_ITEM_SHOP:
                 data_020ddb30->AddShopSpending(0, total);
                 break;
-            case 83:
+            case GameData::MAP_MOROCC_ITEM_SHOP:
                 data_020ddb30->AddShopSpending(1, total);
                 break;
-            case 44:
+            case GameData::MAP_PRONTERA_ITEM_SHOP:
                 data_020ddb30->AddShopSpending(2, total);
                 break;
-            case 48:
+            case GameData::MAP_JUNO_ITEM_SHOP:
                 data_020ddb30->AddShopSpending(3, total);
                 break;
-            case 52:
+            case GameData::MAP_LIGHTHALZEN_ITEM_SHOP:
                 data_020ddb30->AddShopSpending(4, total);
                 break;
         }
@@ -974,19 +974,19 @@ namespace ItemShop {
         lua_settop(lua.mState, 0);
         s32 town;
         switch (data_020ddb30->mMapType) {
-            case 37:
+            case GameData::MAP_GEFFEN_ITEM_SHOP:
                 town = 0;
                 break;
-            case 83:
+            case GameData::MAP_MOROCC_ITEM_SHOP:
                 town = 1;
                 break;
-            case 44:
+            case GameData::MAP_PRONTERA_ITEM_SHOP:
                 town = 2;
                 break;
-            case 48:
+            case GameData::MAP_JUNO_ITEM_SHOP:
                 town = 3;
                 break;
-            case 52:
+            case GameData::MAP_LIGHTHALZEN_ITEM_SHOP:
                 town = 4;
                 break;
             default:

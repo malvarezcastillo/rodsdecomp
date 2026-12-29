@@ -579,7 +579,7 @@ void cMainGuildKafraSelect::Finish() {
     MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
     MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
     MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-    data_020ddbbc->SetMode(0);
+    data_020ddbbc->SetMode(FieldController::MODE_FIELD);
     data_020ddb30->mMode = 7;
     MenuManager::GetInstance()->SetMode(0);
 }

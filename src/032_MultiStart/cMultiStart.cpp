@@ -242,7 +242,7 @@ namespace MultiMenu {
                         MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
                         MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
                         MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                        data_020ddbbc->SetMode(0);
+                        data_020ddbbc->SetMode(FieldController::MODE_FIELD);
                         game->mMode            = 7;
                         game->mMultiplayerMode = 0;
                         Multiplayer::DestroyLocal();

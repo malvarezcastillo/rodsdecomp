@@ -589,54 +589,54 @@ void MenuManager::UpdateEquipEligibility(u8 type, u8 id) {
 
 s8 MenuManager::GetTownIndex(s32 mapType) {
     switch (mapType) {
-        case 0:
-        case 36:
-        case 37:
-        case 38:
+        case GameData::MAP_GEFFEN:
+        case GameData::MAP_GEFFEN_HOTEL:
+        case GameData::MAP_GEFFEN_ITEM_SHOP:
+        case GameData::MAP_GEFFEN_WEAPON_SHOP:
         case 71:
-        case 82:
+        case GameData::MAP_GEFFEN_BAR:
         case 88:
-        case 90:
+        case GameData::MAP_GEFFEN_MENU:
             return 0;
-        case 1:
-        case 39:
-        case 40:
-        case 41:
-        case 42:
-        case 83:
-        case 91:
+        case GameData::MAP_MOROCC:
+        case GameData::MAP_MOROCC_HOTEL:
+        case GameData::MAP_MOROCC_WEAPON_SHOP:
+        case GameData::MAP_MOROCC_SMITHY:
+        case GameData::MAP_MOROCC_BAR:
+        case GameData::MAP_MOROCC_ITEM_SHOP:
+        case GameData::MAP_MOROCC_MENU:
             return 1;
-        case 2:
-        case 43:
-        case 44:
-        case 45:
-        case 46:
-        case 47:
-        case 54:
-        case 55:
-        case 56:
-        case 57:
-        case 58:
-        case 59:
+        case GameData::MAP_PRONTERA:
+        case GameData::MAP_PRONTERA_HOTEL:
+        case GameData::MAP_PRONTERA_ITEM_SHOP:
+        case GameData::MAP_PRONTERA_WEAPON_SHOP:
+        case GameData::MAP_PRONTERA_SMITHY:
+        case GameData::MAP_PRONTERA_BAR:
+        case GameData::MAP_SWORDSMAN_GUILD:
+        case GameData::MAP_MAGICIAN_GUILD:
+        case GameData::MAP_ARCHER_GUILD:
+        case GameData::MAP_ACOLYTE_GUILD:
+        case GameData::MAP_THIEF_GUILD:
+        case GameData::MAP_MERCHANT_GUILD:
         case 64:
-        case 72:
-        case 92:
+        case GameData::MAP_TAEKWON_GUILD:
+        case GameData::MAP_PRONTERA_MENU:
             return 2;
-        case 3:
-        case 48:
-        case 49:
-        case 50:
-        case 84:
-        case 85:
-        case 93:
+        case GameData::MAP_JUNO:
+        case GameData::MAP_JUNO_ITEM_SHOP:
+        case GameData::MAP_JUNO_WEAPON_SHOP:
+        case GameData::MAP_JUNO_SMITHY:
+        case GameData::MAP_JUNO_HOTEL:
+        case GameData::MAP_JUNO_BAR:
+        case GameData::MAP_JUNO_MENU:
             return 3;
-        case 4:
-        case 51:
-        case 52:
-        case 53:
-        case 86:
+        case GameData::MAP_LIGHTHALZEN:
+        case GameData::MAP_LIGHTHALZEN_HOTEL:
+        case GameData::MAP_LIGHTHALZEN_ITEM_SHOP:
+        case GameData::MAP_LIGHTHALZEN_WEAPON_SHOP:
+        case GameData::MAP_LIGHTHALZEN_BAR:
         case 89:
-        case 94:
+        case GameData::MAP_LIGHTHALZEN_MENU:
             return 4;
     }
     return -1;
