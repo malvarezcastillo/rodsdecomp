@@ -1541,6 +1541,9 @@ src/Main/Skill/cSkillInfo.cpp:
     .data       start:0x020c91e4 end:0x020c9328
     .bss        start:0x0214bb74 end:0x0214bb78
 
+src/Main/Network/LocalWirelessState.cpp:
+    .text       start:0x020a3f3c end:0x020a4e08
+
 libs/NitroSDK/libraries/fx/src/fx_sincos.c:
     complete
     .rodata     start:0x020ae27c end:0x020b227c

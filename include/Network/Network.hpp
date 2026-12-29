@@ -357,6 +357,9 @@ public:
     bool IsClosing() const;
     bool func_020a47c0() const;
     bool func_020a47d0() const;
+    bool IsParentFound(u16 index) const;
+    WMBssDesc *GetParent(u16 index);
+    void SetAidBitmap(u16 bitmap);
     u16 GetAidBitmap() const;
     void AdvanceState(s32 state);
     void ClearPending(u32 request);
