@@ -827,6 +827,10 @@ static inline int AppearanceId(const CharacterAppearance &info) {
     return info.mUnk_00;
 }
 
+static inline cSkillObject *GetSkillObject(SkillManager *skills, u16 index) {
+    return &skills->mSkills[index];
+}
+
 bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage *damage) {
     Inventory *inventory;
     SkillManager *skills;
@@ -844,8 +848,7 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
     inventory                = Inventory::GetInstance();
     cChrParam *params        = cChrParam::GetInstance();
     s16 skill;
-    cSkillObject *object = &skills->mSkills[index];
-    skill                = object->mSkillId;
+    skill = GetSkillObject(skills, index)->mSkillId;
     if (equipped) {
         int chance = inventory->GetEquipmentBonus(unit, 133, false);
         if (RandomRangeInclusive(1, 100) <= chance) {
@@ -872,11 +875,11 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
     amount    = EquipmentRate(attacker, defender, &damage->mHpChange, &damage->mSpChange, false, true) * amount / 100;
     int scale = 100;
     if (index != 0xff) {
-        scale = object->mUnk_25E;
+        scale = GetSkillObject(skills, index)->mUnk_25E;
     }
     amount = amount * scale / 100;
     if (skill == 28 && defender->mStats.mSettings.mElement == UnitSettings::ELEMENT_UNDEAD) {
-        amount += database->GetSkill(skill)->GetLevel(object->mLevel)->mUnk_08 * amount / 100;
+        amount += database->GetSkill(skill)->GetLevel(GetSkillObject(skills, index)->mLevel)->mUnk_08 * amount / 100;
     }
     int rate = GetDamageRate(attacker, defender, amount, true, index);
     if (!rate) {
@@ -891,10 +894,10 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
         damage->mType = 7;
         return false;
     }
-    u8 level           = object->mLevel;
+    u8 level           = GetSkillObject(skills, index)->mLevel;
     damage->mCondition = database->GetSkill(skill)->GetCondition();
-    if (func_020522a0((s32) skill, level, defender, damage->mCondition, object->mConditionRate, &damage->mDuration,
-                      abilities)) {
+    if (func_020522a0((s32) skill, level, defender, damage->mCondition, GetSkillObject(skills, index)->mConditionRate,
+                      &damage->mDuration, abilities)) {
         damage->mFlags = 1;
     }
     return true;
@@ -1791,20 +1794,24 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
         GetGameData()->func_02074c38()) {
         return;
     }
-    s16 offset           = 0;
-    GameData *game       = GetGameData();
+    s16 offset = 0;
+    bool hit;
+    int i;
+    GameData *game;
+    CharacterStats *stats;
+    game                 = data_020ddb30;
     cCharacter *defender = GetCharacter(target);
     if (!defender) {
         return;
     }
-    CharacterStats *stats = &defender->mStats;
-    cAction *action       = dynamic_cast<cAction *>(defender);
-    cCharacter *attacker  = GetCharacter(source);
+    stats                = &defender->mStats;
+    cAction *action      = dynamic_cast<cAction *>(defender);
+    cCharacter *attacker = GetCharacter(source);
     if (!attacker) {
         return;
     }
     cAction *sourceAction = dynamic_cast<cAction *>(attacker);
-    bool hit              = false;
+    hit                   = false;
     if (target >= 3) {
         stats->mUnk_15C = FX32_CONST(45);
     }
@@ -1815,8 +1822,9 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
     }
     if (type < 6) {
         if (target < 3 && !MenuManager::GetInstance()->mSubMenu->mMenuId) {
-            u8 slot = defender->mId;
-            static_cast<cFieldMenuMap *>(MenuManager::GetInstance()->mSubMenu)->SetHitTimer(slot, 30);
+            u8 slot            = defender->mId;
+            MenuManager *menus = MenuManager::GetInstance();
+            static_cast<cFieldMenuMap *>(menus->mSubMenu)->SetHitTimer(slot, 30);
         }
         if (type != 7) {
             if (defender->GetAppearance().mJob == 80) {
@@ -1849,10 +1857,11 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
     } else if (defender->GetAppearance().mUnk_20 == 1) {
         action->AddThreat(attacker->mId, FX32_CONST(5));
     }
-    attacker->mStats.mConditions.RequestRemoval(31);
+    CharacterStats *from = &attacker->mStats;
+    from->mConditions.RequestRemoval(31);
     defender->func_0204f040((u16) amount, type, 0);
     if (hp) {
-        attacker->mStats.AddHp(hp);
+        from->AddHp(hp);
         if (hp > 0) {
             ++offset;
             attacker->func_0204f040((u16) hp, 2, 0);
@@ -1862,7 +1871,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
         }
     }
     if (sp) {
-        attacker->mStats.AddSp(sp);
+        from->AddSp(sp);
         if (sp > 0) {
             attacker->func_0204f040((u16) sp, 3, (u16) (15 * offset));
         }
@@ -1878,7 +1887,8 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
         }
     }
     if (!stats->GetHp() && defender->IsDead() == false) {
-        if (defender->mId == Multiplayer::GetLocalPlayerId() && stats->mConditions.IsActive(28)) {
+        u16 local = Multiplayer::GetLocalPlayerId();
+        if (defender->mId == local && stats->mConditions.IsActive(48)) {
             SkillManager::GetInstance()->HideGauge();
             defender->mBits.mUnk_13 = 0;
         }
@@ -1912,7 +1922,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
         }
         if (defender->GetAppearance().mUnk_20 == 1) {
             int job = defender->GetAppearance().mJob;
-            cEnemyData::GetInstance()->PlaySound(1, job);
+            cEnemyData::GetInstance()->PlaySound(1, (u8) job);
             SkillManager::GetInstance()->StopDuplicates(0xff, 23, target);
             SkillManager::GetInstance()->StopDuplicates(0xff, 31, target);
             SkillManager::GetInstance()->StopDuplicates(0xff, 21, target);
@@ -1922,7 +1932,7 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
             int alive = 0;
             for (int i = 0; i < 3; ++i) {
                 cCharacter *member = GetCharacter(i);
-                if (member && !member->IsDead()) {
+                if (member && member->IsDead() == false) {
                     ++alive;
                 }
             }
@@ -1944,12 +1954,12 @@ void cCharacterManager::func_020535b4(u8 source, u8 target, s32 type, s32 flags,
             EffectManager::GetInstance()->RemoveTransientEffects();
             for (int i = 1; i < 3; ++i) {
                 cAction *member = static_cast<cAction *>(GetCharacter(i));
-                if (member && !member->IsDead()) {
+                if (member && member->IsDead() == false) {
                     member->SetThink(5);
                     member->vfunc_74();
                 }
             }
-            for (int i = 3; i < 32; ++i) {
+            for (i = 3; i < 32; ++i) {
                 cAction *enemy = static_cast<cAction *>(GetCharacter(i));
                 if (enemy) {
                     for (int j = 0; j < 3; ++j) {
@@ -2003,7 +2013,8 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
         if (character->IsDead() == true) {
             if (i >= 3 && character->GetAppearance().mJob != 80) {
                 if (character->GetAlpha()) {
-                    character->SetAlpha(character->GetAlpha() - 1);
+                    int alpha = character->GetAlpha() - 1;
+                    character->SetAlpha(alpha);
                 } else if (character->vfunc_C8()) {
                     if (!static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->mUnk_40 &&
                         character->mScriptFile[0]) {
@@ -2049,9 +2060,11 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
                 FieldCursor::GetInstance()->Reset();
             }
         }
-        if (character->mStats.mSettings.mBits.mUnk_00 && i >= 3) {
+        bool appearing = character->mStats.mSettings.mBits.mUnk_00 ? true : false;
+        if (appearing == true && i >= 3) {
             if (character->GetAlpha() != 31) {
-                character->SetAlpha(character->GetAlpha() + 1);
+                int alpha = character->GetAlpha() + 1;
+                character->SetAlpha(alpha);
             } else {
                 character->mBits.mNoCharacterCollision    = 0;
                 character->mStats.mSettings.mBits.mUnk_00 = 0;
@@ -2066,17 +2079,21 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
         } else {
             mSpawnTimer -= elapsed;
         }
-    } else if (!GetGameData()->mFlags->Test(4001) &&
-               CMapScript::GetInstance()->mSpawnCount > CMapScript::GetInstance()->mSpawned) {
-        mSpawnPending = 1;
-        mSpawnTimer   = FX32_CONST(60 * (u8) CMapScript::GetInstance()->mSpawnTime);
+    } else if (!GetGameData()->mFlags->Test(4001)) {
+        u8 count = CMapScript::GetInstance()->mSpawnCount;
+        if (CMapScript::GetInstance()->mSpawned < count) {
+            mSpawnPending = 1;
+            mSpawnTimer   = FX32_CONST(60 * (u8) CMapScript::GetInstance()->mSpawnTime);
+        }
     }
     if (mSummonPending) {
-        if (!GetGameData()->mFlags->Test(4002) &&
-            CMapScript::GetInstance()->mSummonCount > CMapScript::GetInstance()->mSummoned) {
-            u8 spawned = CMapScript::GetInstance()->mSummoned;
-            u8 count   = CMapScript::GetInstance()->mSummonCount;
-            CMapScript::GetInstance()->SummonEnemies(count - spawned);
+        if (!GetGameData()->mFlags->Test(4002)) {
+            u8 limit = CMapScript::GetInstance()->mSummonCount;
+            if (CMapScript::GetInstance()->mSummoned < limit) {
+                u8 spawned = CMapScript::GetInstance()->mSummoned;
+                u8 count   = CMapScript::GetInstance()->mSummonCount;
+                CMapScript::GetInstance()->SummonEnemies(count - spawned);
+            }
         }
         mSummonPending = 0;
     }
@@ -2084,19 +2101,23 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
         return;
     }
     cSkillDatabase *database = cSkillDatabase::GetInstance();
-    Network *network         = Network::GetInstance();
+    bool recover;
+    Network *network = Network::GetInstance();
     for (int i = 0; i < 3; ++i) {
         if (GetGameData()->mUnk_14 && i != Multiplayer::GetLocalPlayerId()) {
             continue;
         }
         cCharacter *character = GetCharacter(i);
-        if (!character || character->mStats.mSettings.mBits.mUnk_02) {
+        if (!character) {
             continue;
         }
         CharacterStats *stats = &character->mStats;
-        fx32 interval         = FX32_CONST(300);
+        if (stats->mSettings.mBits.mUnk_02) {
+            continue;
+        }
+        fx32 interval = FX32_CONST(300);
         if (stats->mConditions.IsActive(30)) {
-            interval /= 2;
+            interval = (u32) interval / 2;
         }
         if (character->mSpRegenTime >= interval) {
             int sp    = stats->mBase.mInt / 5 + 1 + stats->mBase.mMaxSp / 100;
@@ -2115,7 +2136,7 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
             int unit  = character->GetAppearance().mUnk_00;
             int bonus = Inventory::GetInstance()->GetEquipmentBonus(unit, 49, false);
             if (bonus > 0) {
-                sp = (bonus + 100) * sp / 100;
+                sp = sp * (bonus + 100) / 100;
             }
             network->func_0207dc04(i, 0, sp);
             character->mSpRegenTime = 0;
@@ -2126,23 +2147,25 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
                 character->mSpRegenTime += elapsed;
             }
         }
-        int hp       = 0;
-        bool recover = false;
-        int level    = character->mAbilities.GetSkillLevel(2);
+        int hp    = 0;
+        recover   = false;
+        int level = character->mAbilities.GetSkillLevel(2);
         if (level != 0xff) {
             hp = database->GetSkill(2)->GetLevel(level - 1)->mUnk_06;
             if (character->mEventMoveState == 1) {
                 level = character->mAbilities.GetSkillLevel(7);
                 if (level != 0xff) {
-                    hp = database->GetSkill(7)->GetLevel(level - 1)->mUnk_06 * hp / 100;
-                    if (!character->mRegenMoving) {
+                    hp          = database->GetSkill(7)->GetLevel(level - 1)->mUnk_06 * hp / 100;
+                    bool moving = character->mRegenMoving ? true : false;
+                    if (moving == false) {
                         character->mHpRegenTime = 0;
                     }
                     recover                 = true;
-                    character->mRegenMoving = 1;
+                    character->mRegenMoving = recover;
                 }
             } else {
-                if (character->mRegenMoving) {
+                bool moving = character->mRegenMoving ? true : false;
+                if (moving == true) {
                     character->mHpRegenTime = 0;
                 }
                 character->mRegenMoving = 0;
@@ -2154,11 +2177,14 @@ void cCharacterManager::func_02053eb8(fx32 elapsed) {
                 stats->GetHp();
                 int vit     = stats->mBase.mVit;
                 int maximum = stats->GetMaxHp();
-                network->func_0207dc04(i, vit / 5 + maximum / 100 + hp, 0);
+                int regen   = vit / 5 + maximum / 100;
+                regen += hp;
+                network->func_0207dc04(i, regen, 0);
                 character->mHpRegenTime = 0;
                 MenuManager::GetInstance()->RedrawFieldMenu();
             } else {
-                character->mHpRegenTime += elapsed;
+                fx32 next               = elapsed + character->mHpRegenTime;
+                character->mHpRegenTime = next;
             }
         }
     }
@@ -2417,9 +2443,9 @@ void cCharacterManager::func_02054b28(s32 characterId, u8 slot, bool initialize)
 
 void cCharacterManager::func_02054e58(u8 slot) {
     GameData *game                 = GetGameData();
-    int gender                     = game->mUnk_16CF;
-    int hair                       = game->mUnk_16D0;
-    int color                      = game->mUnk_16D1;
+    u8 gender                      = game->mUnk_16CF;
+    u8 hair                        = game->mUnk_16D0;
+    u8 color                       = game->mUnk_16D1;
     cUnit leader                   = *game->GetUnit(0);
     CharacterAppearance appearance = leader.GetAppearance();
     appearance.mUnk_08             = hair + 23 * gender;
@@ -2978,11 +3004,11 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     appearance->mUnk_20 = 0;
     appearance->mUnk_24 = 0;
     int gender          = RandomInclusive(1);
-    int limit           = 6;
+    int job             = 6;
     if (GetGameData()->mFlags->Test(1845) && GetGameData()->mFlags->Test(1835)) {
-        limit += 2;
+        job += 2;
     }
-    int job = RandomInclusive(limit) + 1;
+    job = RandomInclusive(job) + 1;
     if (job >= 8) {
         job += 7;
     }
@@ -2991,7 +3017,8 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     const u8 counts[9] = {4, 3, 2, 3, 3, 3, 3, 1, 1};
     u8 growth          = RandomRangeInclusive(0, counts[(job - 1) / 2] - 1);
     *person            = RandomRangeInclusive(0, 6);
-    s16 baseLevel      = level - (u8) RandomRangeInclusive(0, 2);
+    u8 baseDiff        = RandomRangeInclusive(0, 2);
+    s16 baseLevel      = level - baseDiff;
     if (baseLevel <= 0) {
         baseLevel = 1;
     }
@@ -3037,12 +3064,15 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     stats->mBaseExp   = 0;
     stats->mJobExp    = 0;
     RaiseStats(stats, job, baseLevel - 1, growth);
-    s16 jobLevel = level - (u8) RandomRangeInclusive(0, 6);
+    int levels;
+    u8 jobDiff   = RandomRangeInclusive(0, 6);
+    s16 jobLevel = level - jobDiff;
     if (jobLevel <= 0) {
         jobLevel = 1;
     }
     cSkillInfo::GetInstance()->Load((s16) job);
-    for (int i = 0; i < jobLevel - 1; ++i) {
+    levels = jobLevel - 1;
+    for (int i = 0; i < levels; ++i) {
         RaiseSkill(job, abilities, *person);
     }
     stats->mJobLevel = jobLevel;
