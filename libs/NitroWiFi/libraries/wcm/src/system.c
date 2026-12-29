@@ -54,7 +54,7 @@ static void WcmWmcbEndDCF(void * arg);
 static void WcmWmcbReset(void * arg);
 
 #ifndef SDK_ASSERT_ON_COMPILE
-#define SDK_ASSERT_ON_COMPILE(expr) extern assert_on_compile ## #__LINE__(char a[(expr) ? 1 : -1])
+#define SDK_ASSERT_ON_COMPILE(expr) extern assert_on_compile(char a[(expr) ? 1 : -1])
 #endif
 
 s32 WCM_Init (void * buf, s32 len) {

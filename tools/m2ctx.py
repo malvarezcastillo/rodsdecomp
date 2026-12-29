@@ -14,17 +14,33 @@ args = parser.parse_args()
 # Finds all line comments and multiline comments
 COMMENT_REGEX = r'//.*$|/\*(?:.|\r|\n)+?\*/'
 # Finds the preprocessor lines, because some #include lines are inside an #if
-DIRECTIVE_REGEX = r'^[ \t]*#[ \t]*(?!pragma)\w+(?:.*\\\n)*.*$'
+DIRECTIVE_REGEX = r'^[ \t]*#[ \t]*(?!pragma)\w+(?:.*\\\n)*.*$|^#pragma thumb on$'
+# These headers only switch between ARM and Thumb
+MODE_REGEX = r'^[ \t]*#[ \t]*include[ \t]*<nitro/code(16|32|reset)\.h>'
 # Macros that the compiler on decomp.me defines itself
 BUILTIN_REGEX = r'#define (__cplusplus|__STDC\w*__|__MWERKS__|__arm|__option\(x\)|__option_wchar_type)( |$)'
 
 contents = re.sub(COMMENT_REGEX, '', args.file.read_text('utf-8'), flags=re.MULTILINE)
-directives = '\n'.join(re.findall(DIRECTIVE_REGEX, contents, flags=re.MULTILINE)) + '\n'
+directives = []
+has_code = False
+end = 0
+for match in re.finditer(DIRECTIVE_REGEX, contents, flags=re.MULTILINE):
+    has_code = has_code or bool(contents[end:match.start()].strip())
+    end = match.end()
+    if re.match(MODE_REGEX, match[0]):
+        continue
+    header = re.match(r'[ \t]*#[ \t]*include[ \t]*"(.+\.hp*)"', match[0])
+    path = next((dir / header[1] for dir in (args.file.parent, Path('include')) if (dir / header[1]).exists()), None) if header else None
+    if has_code and path is not None:
+        # A header after the first code contains functions or data that need this code, so only its own headers go into the context
+        directives.extend(re.findall(r'^#include.*$', path.read_text('utf-8'), flags=re.MULTILINE))
+    else:
+        directives.append(match[0])
 
 language = 'c++' if args.file.suffix == '.cpp' else 'c'
 result = subprocess.run(
     ['gcc', '-E', '-P', '-undef', '-dD', *args.flags, f'-I{args.file.parent}', '-x', language, '-'],
-    input=directives, stdout=subprocess.PIPE, encoding='utf-8'
+    input='\n'.join(directives) + '\n', stdout=subprocess.PIPE, encoding='utf-8'
 )
 if result.returncode != 0:
     exit(result.returncode)

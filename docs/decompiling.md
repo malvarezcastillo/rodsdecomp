@@ -42,7 +42,7 @@ If a function almost matches, these changes often help:
 - Use an early `return` instead of a nested `if`, or another kind of loop.
 - Move a small getter into the class, so that the compiler inlines it.
 
-If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me/) with the right compiler and flags. It needs GCC to collect the headers.
+If you get stuck, objdiff can send the function to [decomp.me](https://decomp.me/) with the right compiler and flags. It needs GCC to collect the headers. In a file that switches between ARM and Thumb with `nitro/code16.h`, add `#pragma thumb on` to the source for a Thumb function. Functions in a header that comes after other code, such as `Menu/MultiStart.hpp`, are not in the context, so paste them if you need them.
 
 ## Mark it as complete
 
