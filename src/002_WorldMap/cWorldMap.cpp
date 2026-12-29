@@ -418,7 +418,7 @@ void cWorldMap::FreeModels() {
 void cWorldMap::func_ov002_0214ce4c() {}
 
 void cWorldMap::HandleTouch() {
-    u32 point;
+    size_t point;
     s32 i;
     cVecFx32 nearPoint, delta, ground;
     cVecFx32 camera(*NNS_G3dGlbGetCameraPos());
@@ -788,11 +788,11 @@ void cWorldMap::LoadPoints() {
     fx32 minZ       = WorldMapData::GetInstance()->mLowerRect[0];
     mLowerSize[1]   = WorldMapData::GetInstance()->mLowerRect[1] - minZ;
     fx32 x, z;
-    u32 point;
-    for (u32 i = 0; i < 31; ++i) {
+    size_t point;
+    for (int i = 0; i < 31u; ++i) {
         x     = WorldMapData::GetInstance()->GetX(i);
         z     = WorldMapData::GetInstance()->GetZ(i);
-        point = i + 1;
+        point = i + 1u;
         x -= mLowerOrigin[0];
         mUpper[point][0] =
             mUpperOrigin[0] + RoundCoordinate(FX_Div(FX_MulInline(x, mUpperSize[0] << FX32_SHIFT), mLowerSize[0]));
