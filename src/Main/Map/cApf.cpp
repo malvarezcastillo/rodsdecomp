@@ -217,6 +217,11 @@ bool cApfBin::ResolveMovement(VecFx32 *out, const Cylinder &area, const VecFx32 
     return hit;
 }
 
+static inline fx32 Interpolate(fx32 first, fx32 last, fx32 t) {
+    fx32 delta = last - first;
+    return first + FX_MUL(delta, t);
+}
+
 bool cApfBin::IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &end) const {
     if (!this->IsLoaded()) {
         return false;
@@ -263,7 +268,7 @@ bool cApfBin::IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &
             min        = wall.mAlong[0];
             max        = wall.mAlong[2];
             fx32 t     = FX_Div(-da, db - da);
-            fx32 along = sa + FX_MUL(sb - sa, t);
+            fx32 along = Interpolate(sa, sb, t);
             if (along < min || max < along) {
                 continue;
             }
@@ -276,8 +281,8 @@ bool cApfBin::IntersectWalls(WallHit *out, const VecFx32 &start, const VecFx32 &
                     hitDistance = wall.mDistance;
                     hitNormal   = plane.mNormal;
                 }
-                b.x = a.x + FX_MUL(b.x - a.x, t);
-                b.z = a.z + FX_MUL(b.z - a.z, t);
+                b.x = Interpolate(a.x, b.x, t);
+                b.z = Interpolate(a.z, b.z, t);
             }
         }
     }
