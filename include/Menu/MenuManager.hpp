@@ -34,7 +34,8 @@ public:
     /* 0DD0 */ cMessage mMenuMessage;
     /* 0DF8 */ u8 mUnk_DF8[0xC];
     /* 0E04 */ UnitStats mStats;
-    /* 0E48 */ u8 mUnk_E48[0x48];
+    /* 0E48 */ StatModifiers mBonuses;
+    /* 0E6C */ u8 mUnk_E6C[0x24];
     /* 0E90 */ bool mStatsChanged;
     /* 0E91 */ u8 mMainPage;
     /* 0E92 */ u8 mUnk_E92;
@@ -79,7 +80,9 @@ public:
     /* 0EE4 */ u8 mDetailItemId;
     /* 0EE5 */ u8 mUnk_EE5;
     /* 0EE6 */ u8 mSmithyResult;
-    /* 0EE7 */ u8 mUnk_EE7[3];
+    /* 0EE7 */ u8 mSmithyItemType;
+    /* 0EE8 */ u8 mSmithyItemId;
+    /* 0EE9 */ u8 mSmithyRefine;
     /* 0EEA */ bool mUnk_EEA;
     /* 0EEB */ u8 mUnk_EEB;
     /* 0EEC */ s32 mUnk_EEC;
@@ -170,6 +173,14 @@ public:
     s32 GetPreviousMode();
     void func_02061d60();
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
+    void ReadBaseStats();
+    void ReadBonuses();
+    void SetSmithyResult(u8 result, u8 type, u8 id, u8 refine) {
+        mSmithyResult   = result;
+        mSmithyItemType = type;
+        mSmithyItemId   = id;
+        mSmithyRefine   = refine;
+    }
     void func_02061f24(s32 arg);
     s32 GetTownIndex(s32 mapType);
     void SetMainPage(u8 value);

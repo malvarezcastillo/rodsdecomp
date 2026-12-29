@@ -42,6 +42,7 @@ public:
     void func_0205cd78(UnitStats *stats, StatModifiers *bonuses, StatModifiers *rates, s32 arg4);
     void func_0205cdb8(StatModifiers *bonuses, u8 slot, s32 arg3, bool arg4, bool arg5, bool arg6);
     void func_0205d954(StatModifiers *rates, u32 id, s32 arg3);
+    void func_0205da28(StatModifiers *rates, s32 slot, s32 arg, bool useParty);
     void func_0205dc98(UnitStats *stats, UnitStats *base, s32 arg3, u8 slot);
     void func_0205cffc(StatModifiers *mods, s32 job, s8 jobLevel);
     void func_0205d328(StatModifiers *mods, s32 unit, s32 arg);
