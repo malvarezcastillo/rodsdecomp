@@ -12,10 +12,6 @@
 
 extern "C" {
 s32 DecodeUtf8(u16 *out, const char *src);
-void func_ov008_02155518(cFieldMenuMode *window, const char *file);
-void func_ov008_0215554c(cFieldMenuMode *window);
-void func_ov008_0215555c(cFieldMenuMode *window, u16 id);
-void func_ov008_0215581c(cFieldMenuMode *window, s32 arg);
 }
 
 CAdvMessage::CAdvMessage() {
@@ -35,16 +31,16 @@ void CAdvMessage::LoadMesData(const char *file) {
     GameData *game         = data_020ddb30;
     cFieldMenuMode *window = MenuManager::GetInstance()->mMainMenu;
     const char *path       = game->GetLocalizedPath(file, 0);
-    func_ov008_02155518(window, path);
+    static_cast<cMainEffect *>(window)->LoadMessage(path);
 }
 
 void CAdvMessage::UnloadMesData() {
-    func_ov008_0215554c(MenuManager::GetInstance()->mMainMenu);
+    static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->UnloadMessage();
 }
 
 void CAdvMessage::SetMes(s32 id, s32 arg) {
-    func_ov008_0215581c(MenuManager::GetInstance()->mMainMenu, arg);
-    func_ov008_0215555c(MenuManager::GetInstance()->mMainMenu, id);
+    static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->SetMessageNumber(arg);
+    static_cast<cMainEffect *>(MenuManager::GetInstance()->mMainMenu)->ShowMessage(id);
 }
 
 void CAdvMessage::ClearMes() {

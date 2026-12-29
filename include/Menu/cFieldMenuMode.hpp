@@ -44,12 +44,12 @@ public:
     virtual void vfunc_48();
     virtual void vfunc_4C();
     virtual void vfunc_50();
-    virtual void vfunc_54();
+    virtual void vfunc_54(bool printing);
     virtual void vfunc_58();
     virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
     virtual bool vfunc_60(MenuTouch *touch, u8 index);
     virtual bool vfunc_64(MenuTouch *touch, u8 index);
-    virtual s32 vfunc_68(s32 id, s32 arg, s16 *values, s32 count);
+    virtual s32 vfunc_68(s32 id, s32 arg, s16 *values, u16 count);
     virtual void vfunc_6C();
 
     s32 UpdateFieldMenu(s32 id) {

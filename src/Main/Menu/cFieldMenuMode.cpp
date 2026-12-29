@@ -302,7 +302,7 @@ void cFieldMenuMode::StartText(u8 delay) {
 }
 
 void cFieldMenuMode::vfunc_50() {}
-void cFieldMenuMode::vfunc_54() {}
+void cFieldMenuMode::vfunc_54(bool printing) {}
 
 bool cFieldMenuMode::vfunc_64(MenuTouch *touch, u8 index) {
     return false;
@@ -318,7 +318,7 @@ bool cFieldMenuMode::vfunc_60(MenuTouch *touch, u8 index) {
 
 void cFieldMenuMode::vfunc_58() {}
 
-s32 cFieldMenuMode::vfunc_68(s32 id, s32 arg, s16 *values, s32 count) {
+s32 cFieldMenuMode::vfunc_68(s32 id, s32 arg, s16 *values, u16 count) {
     return 0;
 }
 

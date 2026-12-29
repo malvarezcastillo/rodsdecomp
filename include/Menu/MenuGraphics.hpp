@@ -120,9 +120,11 @@ inline void InitTextTiles(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &blank, cNtrB
 
 inline void InitTextMap(cNtrBgScrVrmBlk &screen, cNtrBgChrVrmBlk &text, cNtrPltRamBlk &palette, u8 layer, u32 rows = 24) {
     u16 *map = (u16 *) screen.GetAddress();
-    u16 tile = text.GetTileOffset(layer) | (palette.mFirstPalette << 12);
-    for (u16 i = 0; i < 32 * rows; ++i) {
-        map[i] = i + tile;
+    u16 tile = text.GetTileOffset(layer);
+    u16 i    = 0;
+    tile |= palette.mFirstPalette << 12;
+    for (; i < 32 * rows; ++i) {
+        map[i] = tile + i;
     }
 }
 

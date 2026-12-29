@@ -25,6 +25,7 @@ public:
     FieldCursor();
     static FieldCursor *GetInstance();
     void Init();
+    cG2DCellAnim GetAnimation();
     void InitAnimation(MenuCells *cells, MenuAnimations *animations);
     void SetPosition(cVecFx32 position, s32 sequence, bool start);
     void SetUnit(u8 slot, s32 sequence, bool start);
