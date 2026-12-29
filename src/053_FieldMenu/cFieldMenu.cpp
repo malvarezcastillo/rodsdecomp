@@ -144,8 +144,6 @@ void cFieldMenu::vfunc_10() {
     cFile::ChangeDir(data_020ddb30->Get2DPath("/up_menu/bg"));
     cBuffer buffer(0);
     u16 palette;
-    u16 height, width, stride;
-    u16 *dst;
     {
         buffer.Load("sis1500_menu_bg_ncl.bin");
         cNcl file(buffer.mData);
@@ -159,12 +157,7 @@ void cFieldMenu::vfunc_10() {
     {
         buffer.Load("sis1500_menu_bg2_nsc.bin");
         cNsc file(buffer.mData);
-        height   = file.mData->mHeight;
-        width    = file.mData->mWidth;
-        stride   = mBg1.mWidth;
-        dst      = (u16 *) mBg1.GetAddress();
-        u16 tile = mBgChars.GetTileOffset(1);
-        file.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, mBgPalette.mFirstPalette);
+        CopyBgScreen(file, mBg1, mBgChars, mBgPalette, 1, false);
     }
     {
         buffer.Load("sis1500_menu_bg1_nsc.bin");
@@ -175,17 +168,12 @@ void cFieldMenu::vfunc_10() {
             *map++ = (palette << 12) | tile;
         }
         cNsc file(buffer.mData);
-        file.CopyRect(mBg2.GetAddress(), 0, 0, mBg2.mWidth, 0, 0, file.mData->mWidth, file.mData->mHeight, tile, palette);
+        file.CopyRect(mBg2.GetAddress(), 0, 0, mBg2.GetWidth(), 0, 0, file.GetWidth(), file.GetHeight(), tile, palette);
     }
     {
         buffer.Load("sis1500_menu_bg0_nsc.bin");
         cNsc file(buffer.mData);
-        u16 height = file.mData->mHeight;
-        u16 width  = file.mData->mWidth;
-        u16 stride = mBg3.mWidth;
-        void *dst  = mBg3.GetAddress();
-        u16 tile   = mBgChars.GetTileOffset(3);
-        file.CopyRect(dst, 0, 0, stride, 0, 0, width, height, tile, mBgPalette.mFirstPalette);
+        CopyBgScreen(file, mBg3, mBgChars, mBgPalette, 3, false);
     }
     MenuManager::GetInstance()->GetSubObj()->AllocateCharBytes(&mBarChars, sizeof(mBars), 0);
     MI_CpuClearFast(mBars, sizeof(mBars));
