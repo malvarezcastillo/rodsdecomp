@@ -182,6 +182,7 @@ public:
         mSmithyRefine   = refine;
     }
     void func_02061f24(s32 arg);
+    void func_02061fd0(s32 slot, s32 unit, bool inParty);
     s32 GetTownIndex(s32 mapType);
     void SetMainPage(u8 value);
     u8 GetMainPage();
@@ -200,6 +201,13 @@ public:
     s32 GetStatColor(s32 change);
     s32 GetQuantityColor(s32 quantity, s32 limit);
     void ClearButtons();
+    void SetButtonOffset(u8 index, s16 offset, s16 target) {
+        mButtons[index].mOffset = offset;
+        mButtons[index].mTarget = target;
+    }
+    bool IsButtonReady(u8 index) const {
+        return mButtons[index].mTarget == mButtons[index].mOffset;
+    }
     bool TickMessage() {
         if (mUnk_EAC > 0) {
             --mUnk_EAC;

@@ -100,6 +100,7 @@ struct GameData {
     cUnit *GetUnit(u8 id) {
         return &mUnits[id];
     }
+    bool IsInParty(u8 unit);
     void SavePartyPositions();
     void ResetMultiDungeon();
     s32 LoadSaveData(const SaveData *save);
