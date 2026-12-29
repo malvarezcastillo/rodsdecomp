@@ -95,6 +95,36 @@ namespace Smithy {
         void OpenDialog();
         u8 HandleDialog(MenuTouch *touch, u8 result);
         void Refine();
+        void DrawCostLabels(s32 spacing) {
+            s32 x = 0;
+            if (data_020ddb30->mLanguage == 1) {
+                x = 5;
+            }
+            MenuManager::GetInstance()->SetMenuMessage(332);
+            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
+            x = 0;
+            if (data_020ddb30->mLanguage == 1) {
+                x = 3;
+            }
+            MenuManager::GetInstance()->SetMenuMessage(338);
+            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 91, 0, 0);
+        }
+        void DrawDialogLabels(s32 spacing) {
+            s32 x = 0;
+            if (data_020ddb30->mLanguage == 1) {
+                x = 8;
+            }
+            MenuManager::GetInstance()->SetMenuMessage(134);
+            s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 151 : 150;
+            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
+            x = 0;
+            if (data_020ddb30->mLanguage == 1) {
+                x = 12;
+            }
+            MenuManager::GetInstance()->SetMenuMessage(135);
+            y = MenuManager::GetInstance()->GetButtonState(2) ? 151 : 150;
+            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 150 + x, y, 0, 0);
+        }
         void DrawDialogText();
         void DrawDialogButtons();
         void CloseDialog();
@@ -107,11 +137,6 @@ namespace Smithy {
         static s32 UnitId(cCharacter *character) {
             const CharacterAppearance &appearance = character->GetAppearance();
             return appearance.mUnk_00;
-        }
-
-        s32 GetCharacterId() {
-            u8 slot = MenuManager::GetInstance()->GetCharacterSlot();
-            return UnitId(data_020ddb08->GetCharacter(slot));
         }
     };
 
@@ -402,7 +427,7 @@ namespace Smithy {
         MenuManager::GetInstance();
         MenuManager::GetInstance()->SetMenuMessage(361);
         this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 10, 178, 0, 0);
-        u32 unit = this->GetCharacterId();
+        u32 unit = GetMenuUnitId();
         for (u8 i = 0; i < 8; ++i) {
             ItemType type = ITEM_CONSUMPTION;
             s32 id        = 0;
@@ -547,7 +572,7 @@ namespace Smithy {
         GX_SetVisiblePlane(GX_PLANEMASK_NONE);
     }
     void cSmithy::OpenDialog() {
-        u32 unit       = this->GetCharacterId();
+        u32 unit       = GetMenuUnitId();
         ItemType type  = ITEM_CONSUMPTION;
         s32 id         = 0;
         EquipSlot slot = (EquipSlot) MenuManager::GetInstance()->mEquipSlot;
@@ -667,69 +692,36 @@ namespace Smithy {
         char text[12];
         MenuManager::GetInstance()->SetMenuMessage(214);
         this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 10, 2, 0, 0);
-        ItemType type        = ITEM_CONSUMPTION;
-        s32 id               = 0;
-        u32 unit             = this->GetCharacterId();
-        s32 slot             = MenuManager::GetInstance()->mEquipSlot;
-        Inventory *equipment = Inventory::GetInstance();
+        ItemType type                    = ITEM_CONSUMPTION;
+        s32 id                           = 0;
+        CharacterAppearance::UnitId unit = GetMenuUnitId();
+        s32 slot                         = MenuManager::GetInstance()->mEquipSlot;
+        Inventory *equipment             = Inventory::GetInstance();
         equipment->GetEquippedItem(unit, (EquipSlot) slot, &type, &id);
         Inventory *inventory = Inventory::GetInstance();
         mItemMessage.SetMessage(inventory->GetEquipmentNameId(type, id));
         this->DrawMessage(mText, 32, 1, &mItemMessage, false, 29, 42, 0, 0);
-        s32 spacing = 24, x = 0;
+        s32 spacing = 24;
         if (data_020ddb30->mLanguage == 1) {
             spacing = 0;
         }
         if (mConfirmStep == 0) {
-            if (data_020ddb30->mLanguage == 1) {
-                x = 5;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(332);
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
-            x = 0;
-            if (data_020ddb30->mLanguage == 1) {
-                x = 3;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(338);
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 91, 0, 0);
+            this->DrawCostLabels(spacing);
             MenuManager::GetInstance()->SetMenuMessage(362);
             this->DrawMessage(mText, 32, 12, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
-            u32 unit = this->GetCharacterId();
-            s32 slot = MenuManager::GetInstance()->mEquipSlot;
+            CharacterAppearance::UnitId unit = GetMenuUnitId();
+            s32 slot                         = MenuManager::GetInstance()->mEquipSlot;
             sprintf(text, "%10dz", Inventory::GetInstance()->GetRefineCost(unit, slot));
             this->DrawString(mText, 32, 1, text, 92, 75, 0, 10);
             sprintf(text, "%10dz", Inventory::GetInstance()->mZeny);
             this->DrawString(mText, 32, 1, text, 92, 91, 0, 10);
         } else if (mConfirmStep == 1) {
-            if (data_020ddb30->mLanguage == 1) {
-                x = 5;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(332);
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 75, 0, spacing);
-            x = 0;
-            if (data_020ddb30->mLanguage == 1) {
-                x = 3;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(338);
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 38 + x, 91, 0, 0);
-            x = 0;
-            if (data_020ddb30->mLanguage == 1) {
-                x = 8;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(134);
-            s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 151 : 150;
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
-            x = 0;
-            if (data_020ddb30->mLanguage == 1) {
-                x = 12;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(135);
-            y = MenuManager::GetInstance()->GetButtonState(2) ? 151 : 150;
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 150 + x, y, 0, 0);
+            this->DrawCostLabels(spacing);
+            this->DrawDialogLabels(spacing);
             MenuManager::GetInstance()->SetMenuMessage(363);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
-            u32 unit = this->GetCharacterId();
-            s32 slot = MenuManager::GetInstance()->mEquipSlot;
+            CharacterAppearance::UnitId unit = GetMenuUnitId();
+            s32 slot                         = MenuManager::GetInstance()->mEquipSlot;
             sprintf(text, "%10dz", Inventory::GetInstance()->GetRefineCost(unit, slot));
             this->DrawString(mText, 32, 1, text, 92, 75, 0, 10);
             sprintf(text, "%10dz", Inventory::GetInstance()->mZeny);
@@ -741,19 +733,7 @@ namespace Smithy {
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 33, 96, 0, 0);
             MenuManager::GetInstance()->SetMenuMessage(367);
             this->DrawMessage(mText, 32, 1, &MenuManager::GetInstance()->mMenuMessage, false, 33, 112, 0, 0);
-            if (data_020ddb30->mLanguage == 1) {
-                x = 8;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(134);
-            s32 y = MenuManager::GetInstance()->GetButtonState(1) ? 151 : 150;
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 70 + x, y, 0, spacing);
-            x = 0;
-            if (data_020ddb30->mLanguage == 1) {
-                x = 12;
-            }
-            MenuManager::GetInstance()->SetMenuMessage(135);
-            y = MenuManager::GetInstance()->GetButtonState(2) ? 151 : 150;
-            this->DrawMessage(mText, 32, 0, &MenuManager::GetInstance()->mMenuMessage, false, 150 + x, y, 0, 0);
+            this->DrawDialogLabels(spacing);
         }
     }
 
