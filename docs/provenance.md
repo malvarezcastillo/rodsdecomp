@@ -123,6 +123,8 @@ Six names in the digest library of NitroSDK were chosen for this project, becaus
 
 In the SSL library of NitroWiFi, `session_count` and `no_certificate_alert` in `ssl.c` and `count_digits` in `biginteger.c` were chosen for this project, and so were the names of constants, structure members that no header had, parameters and local variables.
 
+In the Metrowerks C++ runtime, the file names `cxxabi_vec.cpp` and `cxxabi_dynamic_cast.cpp` were chosen for this project, by analogy with `cxxabi_rtti.cpp`.
+
 `operator new` takes a heap index and two more parameters that are always 0. Its declaration in `include/System/Memory.hpp` assumes that these are a file name and a line number.
 
 ## Symbols and prototypes

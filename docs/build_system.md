@@ -30,7 +30,7 @@ Only the main module has a static initializer. The ITCM and DTCM are small, fast
 
 The game is compiled with mwccarm 2.0/sp2p2 and the flags in `tools/configure.py`. [provenance.md](provenance.md#compiler) explains how they were identified. `DIR_CC_FLAGS` and `DIR_MWCC_VERSIONS` set the flags and the compiler version of a directory, for libraries that were built differently.
 
-Files that end in `.s` are assembled with mwasmarm, which comes with the compiler. The software floating point and 64-bit division routines of Metrowerks need it, because they have entry points in the middle of functions, and the inline assembler of the compiler cannot define those.
+Files that end in `.s` are assembled with mwasmarm, which comes with the compiler. The software floating point and 64-bit division routines of Metrowerks need it, because they have entry points in the middle of functions, and the inline assembler of the compiler cannot define those. `_drsb`, `_frsb`, `_drdiv` and `_frdiv` are labels in `symbols.txt` instead of functions, because `dsd` rejects functions that start with an `eor` instruction.
 
 The linker removes unused functions and variables (`-dead`), as the original link did. Code that is present in the ROM must therefore be referenced from somewhere. If a module shrinks unexpectedly, look for a missing or wrong relocation.
 

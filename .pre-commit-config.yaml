@@ -1,5 +1,5 @@
 # Upstream sources keep their formatting
-exclude: ^libs/(dlmalloc|gamespy|libcrypto|lua|Nitro\w+)/
+exclude: ^libs/(dlmalloc|gamespy|libcrypto|lua|msl|Nitro\w+)/
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

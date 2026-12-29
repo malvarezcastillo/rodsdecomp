@@ -17,11 +17,11 @@
 - `extract/`: Game assets, extracted from your own ROM
 - `include/`: Header files for the game
 - `libs/`: Libraries used by the game
-    - `c/`: C standard library headers, limited to what the project needs
     - `dlmalloc/`: Doug Lea's malloc 2.8.3
     - `gamespy/`: GameSpy SDK, for online play
     - `libcrypto/`: RC4 encryption
     - `lua/`: Lua 5.1.3
+    - `msl/`: Metrowerks C library and C++ runtime
     - `NitroDWC/`, `NitroSDK/`, `NitroSystem/`, `NitroWiFi/`: Nintendo's libraries, in their original layout
 - `src/`: Source files for the game
 - `tools/`: Tools for this project
