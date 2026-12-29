@@ -16,7 +16,7 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 The full build links every module and reproduces the ROM. Code that has not been decompiled is taken from your ROM at build time. These parts are built from source:
 
 - NitroSDK (except the BIOS calls) and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
-- The sockets and wireless connection parts of NitroWiFi (`libs/NitroWiFi`)
+- NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
 - The GameSpy SDK, used for online play (`libs/gamespy`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)

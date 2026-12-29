@@ -3130,8 +3130,8 @@ ov062	0x021c6450	function	WCM_GetLinkLevel	NitroWiFi/wcm:util_wcm	high	unique ma
 ov062	0x021c6494	function	WCMi_GetRssiAverage	NitroWiFi/wcm:util_wcm	high	unique masked match of 116 fixed bytes; 1 matched caller(s); donor: pokeheartgold, pokeplatinum C
 ov062	0x021c6514	function	WcmGetLinkLevel	NitroWiFi/wcm:util_wcm	high	unique masked match of 48 fixed bytes; 1 matched caller(s); donor: pokeheartgold, pokeplatinum C; local
 ov062	0x021c6548	function	WCMi_ShelterRssi	NitroWiFi/wcm:util_wcm	high	unique masked match of 88 fixed bytes; 1 matched caller(s); donor: pokeheartgold, pokeplatinum C
-ov062	0x021c65a8	function	CRYPTO_RC4Init	NitroWiFi/ssl:rc4	high	unique masked match of 144 fixed bytes; donor: pokeplatinum asm
-ov062	0x021c6638	function	CRYPTO_RC4Encrypt	NitroWiFi/ssl:rc4s-arm4cw	high	unique masked match of 120 fixed bytes; donor: pokeplatinum asm
+ov062	0x021c65a8	function	CRYPTO_RC4Init	libcrypto:rc4	high	unique masked match of 144 fixed bytes; donor: pokeplatinum asm
+ov062	0x021c6638	function	CRYPTO_RC4Encrypt	libcrypto:rc4s-arm4cw	high	unique masked match of 120 fixed bytes; donor: pokeplatinum asm
 ov062	0x021c6798	data	stEvalRate	NitroDWC/base	medium	referenced by 1 matched function(s)
 ov062	0x021c9ab4	data	hex_digits	NitroDWC/gamespy/common	medium	referenced by 1 matched function(s)
 ov062	0x021c9ac8	data	alternateEncoding	NitroDWC/gamespy/common	high	referenced by 2 matched function(s)

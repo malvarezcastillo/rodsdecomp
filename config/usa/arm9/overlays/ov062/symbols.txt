@@ -3703,9 +3703,9 @@ object kind:data(any) addr:0x021cf368 local
 @10251 kind:data(any) addr:0x021cf3b4 local
 @10281 kind:data(any) addr:0x021cf3b8 local
 @10282 kind:data(any) addr:0x021cf3c0 local
-word_index kind:data(any) addr:0x021cf3c8 local
+itab kind:data(any) addr:0x021cf3c8 local
 padding kind:data(any) addr:0x021cf408 local
-sine kind:data(any) addr:0x021cf448 local
+ktab kind:data(any) addr:0x021cf448 local
 padding kind:data(any) addr:0x021cf548 local
 data_ov062_021cf5a0 kind:bss addr:0x021cf5a0
 data_ov062_021cf5b4 kind:bss addr:0x021cf5b4

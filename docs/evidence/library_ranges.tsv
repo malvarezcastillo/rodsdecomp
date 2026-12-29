@@ -402,5 +402,5 @@ ov062	0x021c3a2c	0x021c5b98	NitroWiFi/wcm	system
 ov062	0x021c5b98	0x021c6018	NitroWiFi/wcm	aplist
 ov062	0x021c6018	0x021c6424	NitroWiFi/wcm	cpsif
 ov062	0x021c6424	0x021c65a8	NitroWiFi/wcm	util_wcm
-ov062	0x021c65a8	0x021c6638	NitroWiFi/ssl	rc4
-ov062	0x021c6638	0x021c66b0	NitroWiFi/ssl	rc4s-arm4cw
+ov062	0x021c65a8	0x021c6638	libcrypto	rc4
+ov062	0x021c6638	0x021c66b0	libcrypto	rc4s-arm4cw

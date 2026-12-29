@@ -14,20 +14,20 @@
 
 #define ROUND(func, a, b, c, d, i, s)                         \
     do {                                                      \
-        (a) += func(b, c, d) + x[word_index[i]] + sine[i];    \
+        (a) += func(b, c, d) + x[itab[i]] + ktab[i];          \
         (a) = (b) + ROTATE_LEFT(a, s);                        \
     } while (0)
 
 static u8 padding[MD5_BLOCK_SIZE] = { 0x80 };
 
-static u8 word_index[64] = {
+static u8 itab[64] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     1, 6, 11, 0, 5, 10, 15, 4, 9, 14, 3, 8, 13, 2, 7, 12,
     5, 8, 11, 14, 1, 4, 7, 10, 13, 0, 3, 6, 9, 12, 15, 2,
     0, 7, 14, 5, 12, 3, 10, 1, 8, 15, 6, 13, 4, 11, 2, 9,
 };
 
-static u32 sine[64] = {
+static u32 ktab[64] = {
     0xd76aa478, 0xe8c7b756, 0x242070db, 0xc1bdceee,
     0xf57c0faf, 0x4787c62a, 0xa8304613, 0xfd469501,
     0x698098d8, 0x8b44f7af, 0xffff5bb1, 0x895cd7be,
