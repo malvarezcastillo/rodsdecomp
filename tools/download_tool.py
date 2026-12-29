@@ -78,15 +78,16 @@ def extract_blowfish_key(source: str) -> bytes:
 
 download_url = TOOLS[args.tool](args.tag)
 file_name = download_url.rsplit('/', 1)[-1]
+expected = SHA256.get((file_name, args.tag))
+if expected is None:
+    print(f'{file_name} {args.tag} has no SHA-256 in tools/download_tool.py')
+    exit(1)
 print(f'\nDownloading {args.tool} {args.tag}...')
-response = requests.get(download_url)
+response = requests.get(download_url, timeout=60)
 response.raise_for_status()
 
 actual = hashlib.sha256(response.content).hexdigest()
-expected = SHA256.get((file_name, args.tag))
-if expected is None:
-    print(f'{file_name} {args.tag} has no pinned SHA-256 (got {actual})')
-elif actual != expected:
+if actual != expected:
     print(f'{file_name} {args.tag}: SHA-256 mismatch, expected {expected}, got {actual}')
     exit(1)
 

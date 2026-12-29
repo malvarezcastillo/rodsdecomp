@@ -1,80 +1,41 @@
+#!/usr/bin/env python3
+
 import argparse
-import os
 from pathlib import Path
-import platform
-import re
+import struct
 import subprocess
 
-parser = argparse.ArgumentParser(description='Mangles function declarations')
-parser.add_argument('file', help='C/C++ source file with defined function to mangle')
-
-tools_dir = Path(os.path.dirname(os.path.realpath(__file__)))
-cc_path = tools_dir / 'mwccarm' / '2.0' / 'sp1p5' / 'mwccarm.exe'
-root_dir = tools_dir.parent
-include_dir = root_dir / 'include'
-libs_dir = root_dir / 'libs'
-libc_include_dir = libs_dir / 'c' / 'include'
-libcpp_include_dir = libs_dir / 'cpp' / 'include'
-libnds_include_dir = libs_dir / 'nds' / 'include'
-
-if platform.system() == 'Windows': cc = [str(cc_path)]
-else: cc = ['wine', str(cc_path)]
-
+parser = argparse.ArgumentParser(description='Compiles a source file and shows the mangled names that it defines')
+parser.add_argument('file', type=Path, help='C/C++ source file in src/ or libs/')
+parser.add_argument('--version', default='usa', help='Game version')
 args = parser.parse_args()
 
-cc.extend([
-    '-enum', 'int',
-    '-char', 'signed',
-    '-proc', 'arm946e',
-    '-gccext,on',
-    '-fp', 'soft',
-    '-inline', 'noauto',
-    '-Cpp_exceptions', 'off',
-    '-RTTI', 'off',
-    '-interworking',
-    '-nolink',
-    '-msgstyle', 'gcc',
-    '-dis',
-    '-gccinc',
-    '-i', include_dir,
-    '-i', libc_include_dir,
-    '-i', libcpp_include_dir,
-    '-i', libnds_include_dir,
-    args.file
-])
-
-try:
-    output = subprocess.check_output(cc)
-except subprocess.CalledProcessError as e:
-    print(e.stdout.decode())
+root = Path(__file__).resolve().parent.parent
+object_file = Path('build') / args.version / args.file.resolve().relative_to(root).with_suffix('.o')
+if subprocess.run(['ninja', '--quiet', object_file.as_posix()], cwd=root).returncode != 0:
     exit(1)
 
-output = output.decode()
+# Read the symbol table of the ELF file
+data = (root / object_file).read_bytes()
+section_offset, = struct.unpack_from('<I', data, 0x20)
+section_size, section_count, names_index = struct.unpack_from('<HHH', data, 0x2e)
+sections = [struct.unpack_from('<10I', data, section_offset + i * section_size) for i in range(section_count)]
 
-# print(output)
 
-mangled_funcs: list[str] = re.findall(r'.text +([^\$ ]\S+)', output)
-init_funcs: list[str] = re.findall(r'.init +([^\$ ]\S+)', output)
-mangled_data: list[str] = re.findall(r'.data +([^\. ]\S+)', output)
-mangled_bss: list[str] = re.findall(r'.bss +([^\. ]\S+)', output)
+def string(table: int, offset: int) -> str:
+    start = sections[table][4] + offset
+    return data[start:data.index(b'\0', start)].decode('ascii', 'replace')
 
-if len(mangled_funcs) > 0:
-    print('.text:\n')
-    for func in mangled_funcs:
-        print(func)
-    print('\n')
-if len(init_funcs) > 0:
-    print('.init:\n')
-    for func in init_funcs:
-        print(func)
-    print('\n')
-if len(mangled_data) > 0:
-    print('.data:\n')
-    for data in mangled_data:
-        print(data)
-    print('\n')
-if len(mangled_bss) > 0:
-    print('.bss:\n')
-    for bss in mangled_bss:
-        print(bss)
-    print('\n')
+
+names: dict[str, list[str]] = {}
+for section in sections:
+    if section[1] != 2: # SHT_SYMTAB
+        continue
+    for offset in range(section[4], section[4] + section[5], 16):
+        name, _, _, info, _, index = struct.unpack_from('<IIIBBH', data, offset)
+        if info & 15 in (1, 2) and 0 < index < section_count: # Variables and functions
+            symbol = string(section[6], name)
+            if symbol and symbol[0] not in '@$.':
+                names.setdefault(string(names_index, sections[index][0]), []).append(symbol)
+for section_name, symbols in names.items():
+    print(f'{section_name}:', *symbols, sep='\n    ')

@@ -1,88 +1,33 @@
 #!/usr/bin/env python3
 
-import sys
-import pyperclip
-import subprocess
-import os
-from pathlib import Path
 import argparse
+from pathlib import Path
 import re
-import tempfile
+import subprocess
 
-parser = argparse.ArgumentParser(description="Generates a context for decomp.me")
-parser.add_argument('file', help="Input file to preprocess")
-parser.add_argument('-f', type=str, dest='out_file', required=False, help='Output context file')
-parser.add_argument('-c', action=argparse.BooleanOptionalAction, dest='clipboard', required=False, help='Copy output to clipboard')
-parser.add_argument('-e', type=str, dest='encoding', required=False, default="utf-8", help='Input file encoding')
-parser.add_argument('-v', action=argparse.BooleanOptionalAction, dest='verbose', required=False, help='Verbose error output')
+parser = argparse.ArgumentParser(description="Generates a context for decomp.me: the preprocessed headers of a source file")
+parser.add_argument('file', type=Path, help='Input file to preprocess')
+parser.add_argument('-f', type=Path, dest='out_file', required=True, help='Output context file')
+parser.add_argument('flags', nargs='*', help='Flags for GCC, after --')
 args = parser.parse_args()
 
-CXX_FLAGS = [
-    '-nostdinc',
-    '-Iinclude',
-    '-Ilibs/msl/include',
-    '-Ilibs/cpp/include',
-    '-Ilibs/nds/include'
-]
-
-script_dir = Path(os.path.dirname(os.path.realpath(__file__)))
-root_dir = script_dir / ".."
-
-def eprint(*args, **kwargs):
-    print(*args, file=sys.stderr, **kwargs)
-
-# Finds all lines starting with #include followed by <...> or "..."
-INCLUDE_REGEX = r'^\s*#\s*include\s*([<"][\S ]+[>"])\s*$'
 # Finds all line comments and multiline comments
-COMMENT_REGEX = r'\/\/.*$|\/\*(?:.|\r|\n)+?\*\/'
+COMMENT_REGEX = r'//.*$|/\*(?:.|\r|\n)+?\*/'
+# Finds the preprocessor lines, because some #include lines are inside an #if
+DIRECTIVE_REGEX = r'^[ \t]*#[ \t]*(?!pragma)\w+(?:.*\\\n)*.*$'
+# Macros that the compiler on decomp.me defines itself
+BUILTIN_REGEX = r'#define (__cplusplus|__STDC\w*__|__MWERKS__|__arm|__option\(x\)|__option_wchar_type)( |$)'
 
-with open(args.file, 'r', encoding=args.encoding) as f:
-    contents = f.read()
-contents = re.sub(COMMENT_REGEX, '', contents, count=0, flags=re.MULTILINE)
-includes = re.findall(INCLUDE_REGEX, contents, flags=re.MULTILINE)
+contents = re.sub(COMMENT_REGEX, '', args.file.read_text('utf-8'), flags=re.MULTILINE)
+directives = '\n'.join(re.findall(DIRECTIVE_REGEX, contents, flags=re.MULTILINE)) + '\n'
 
-_, suffix = os.path.splitext(args.file)
-
-with tempfile.NamedTemporaryFile(delete=True, suffix=suffix) as tmp_file:
-    # Write includes
-    for include in includes:
-        tmp_file.write(f'#include {include}\n'.encode())
-    tmp_file.flush()
-
-    # Run preprocessor
-    try:
-        ctx: str = subprocess.check_output([
-            'gcc',
-            '-E', '-P', '-fworking-directory', '-undef', '-dD',
-            *CXX_FLAGS,
-            tmp_file.name
-        ], cwd=root_dir, encoding=args.encoding)
-    except subprocess.CalledProcessError as e:
-        eprint(f"Failed to preprocess '{args.file}'")
-        if args.verbose: eprint(e)
-        else: eprint("Use -v for more verbose error output")
-        exit(1)
-
-lines = ctx.splitlines(True)
-for i in reversed(range(len(lines))):
-    if lines[i].startswith('#define __cplusplus'): lines.pop(i)
-    elif lines[i].startswith('#define __STDC_HOSTED__'): lines.pop(i)
-    elif lines[i].startswith('#define __STDC__'): lines.pop(i)
-    elif lines[i].startswith('#define __STDC_VERSION__'): lines.pop(i)
-
-ctx = ''.join(lines)
-
-if args.out_file:
-    try:
-        with open(args.out_file, "w") as file:
-            file.write(ctx)
-    except OSError as e:
-        eprint(f"Failed to write file '{args.out_file}'")
-        if args.verbose: eprint(e)
-        else: eprint("Use -v for more verbose error output")
-        exit(1)
-if args.clipboard:
-    pyperclip.copy(ctx)
-    eprint("Copied context to clipboard")
-if args.out_file is None and not args.clipboard:
-    print(ctx)
+language = 'c++' if args.file.suffix == '.cpp' else 'c'
+result = subprocess.run(
+    ['gcc', '-E', '-P', '-undef', '-dD', *args.flags, f'-I{args.file.parent}', '-x', language, '-'],
+    input=directives, stdout=subprocess.PIPE, encoding='utf-8'
+)
+if result.returncode != 0:
+    exit(result.returncode)
+lines = [line for line in result.stdout.splitlines(True) if not re.match(BUILTIN_REGEX, line.rstrip('\n'))]
+args.out_file.parent.mkdir(parents=True, exist_ok=True)
+args.out_file.write_text(''.join(lines), encoding='utf-8')

@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import argparse
+import re
+import shlex
 import sys
 import subprocess
 from typing import Any, Generator
@@ -32,7 +34,15 @@ SJISWRAP_VERSION = 'v1.2.2'
 OBJDIFF_VERSION = 'v3.8.3'
 NDSTOOL_COMMIT = '76e8b681bb225d945a48852821e03114e6c7ce1c' # Source of the key that encrypts the secure area
 MWCC_VERSION = "2.0/sp2p2"
-DECOMP_ME_COMPILER = "mwcc_30_137"
+# Names of the compiler versions on decomp.me. Files with another version can't be sent there
+DECOMP_ME_COMPILERS = {
+    "1.2/sp2p3": "mwcc_20_82",
+    "2.0/sp1p2": "mwcc_30_126",
+    "2.0/sp1p5": "mwcc_30_131",
+    "2.0/sp1p6": "mwcc_30_133",
+    "2.0/sp2p2": "mwcc_30_137",
+    "2.0/sp2p3": "mwcc_30_138",
+}
 CC_FLAGS = " ".join([
     "-O4,p",                # Optimize maximally for performance
     "-enum int",            # Use int-sized enums
@@ -144,8 +154,6 @@ ARM9_LD_FLAGS = " ".join([
 ])
 DSD_OBJDIFF_ARGS = " ".join([
     "--scratch",                        # Metadata for creating decomp.me scratches
-    f"--compiler {DECOMP_ME_COMPILER}", # decomp.me compiler name
-    f'--c-flags "{CC_FLAGS} -lang=c++"',# decomp.me compiler flags
     "--custom-make ninja",              # Command for rebuilding files
 ])
 DSD_BASE_FLAGS = " ".join([
@@ -177,6 +185,23 @@ for root, dirs, _ in os.walk(libs_path):
         if dir == "include":
             includes.append(Path(root) / dir)
 CC_INCLUDES = " ".join(f"-i {include}" for include in includes)
+# For GCC and Clang, which preprocess the context for decomp.me and check the code in the editor
+GNU_FLAGS = [
+    "-nostdinc",
+    "-D__MWERKS__=0x4000",
+    "-D__arm",
+    "-D__option(x)=__option_##x", # 0 for all options except the ones below
+    *(f"-I{include}" for include in includes),
+]
+CLANG_FLAGS = [
+    "-target", "armv5te-none-eabi",
+    "-fms-extensions",
+    "-fno-exceptions",
+    "-fshort-wchar",
+    "-fno-short-enums",
+    "-fsigned-char",
+    "-Wno-c99-designator",
+]
 
 
 # Platform info
@@ -185,15 +210,51 @@ if platform is None:
     exit(1)
 EXE = platform.exe
 WINE = args.wine if platform.system != "windows" else ""
+
+
+def quote(path: str) -> str:
+    '''Quotes a path for a command in build.ninja'''
+    return subprocess.list2cmdline([path]) if EXE else shlex.quote(path)
+
+
 DSD = str(args.dsd or os.path.join('.', str(root_path / f"dsd{EXE}")))
 OBJDIFF = os.path.join('.', str(root_path / f"objdiff-cli{EXE}"))
 SJISWRAP = os.path.join('.', "sjiswrap.exe")
-CC = os.path.join('.', str(mwcc_path / "mwccarm.exe"))
-DIR_CC = {dir: os.path.join('.', str(mwcc_root / version / "mwccarm.exe")) for dir, version in DIR_MWCC_VERSIONS.items()}
 LD = os.path.join('.', str(mwcc_path / "mwldarm.exe"))
 AS = os.path.join('.', str(mwcc_path / "mwasmarm.exe"))
 BLOWFISH_KEY = "blowfish_key.bin"
-PYTHON = sys.executable
+PYTHON = quote(sys.executable)
+DSD_COMMAND = quote(DSD)
+WINE_COMMAND = quote(WINE) if WINE else ""
+
+
+def compiler_version(source_file: Path) -> str:
+    version = MWCC_VERSION
+    for dir, dir_version in DIR_MWCC_VERSIONS.items():
+        if source_file.is_relative_to(root_path / dir):
+            version = dir_version
+    return version
+
+
+def compiler_path(version: str) -> str:
+    return os.path.join('.', str(mwcc_root / version / "mwccarm.exe"))
+
+
+def compiler_flags(source_file: Path) -> str:
+    flags = CC_FLAGS + (" -lang=c++" if is_cpp(source_file) else " -lang=c")
+    for dir, dir_flags in DIR_CC_FLAGS.items():
+        if source_file.is_relative_to(root_path / dir):
+            flags = dir_flags
+    return flags
+
+
+def gnu_flags(source_file: Path, game_version: str) -> list[str]:
+    '''The macros and included files among the compiler flags, for GCC and Clang'''
+    flags = shlex.split(compiler_flags(source_file))
+    macros = [flag for flag in flags if flag.startswith("-D")]
+    headers = [arg for flag, header in zip(flags, flags[1:]) if flag == "-include" for arg in (flag, header)]
+    options = ["-D__option_wchar_type=1"] if "-lang=c++" in flags else []
+    return [*GNU_FLAGS, *options, f"-D{game_version}", *macros, *headers]
 
 
 class Project:
@@ -202,10 +263,6 @@ class Project:
         '''Version of the game'''
         self.game_config = config_path / game_version
         '''Root directory for dsd configs'''
-
-        if not self.game_config.is_dir():
-            print(f"Version '{game_version}' not recognized")
-            exit(1)
 
         self.platform = platform
         '''Host platform information'''
@@ -267,8 +324,12 @@ class Project:
         return self.delinks_json['files']
 
     def delink_files(self) -> list[str]:
-        delink_files = [file['delink_file'] for file in self.files()]
-        return list(set(delink_files))
+        # dsd also lists gaps that it doesn't write, because source files cover the whole module
+        return sorted({file['delink_file'] for file in self.files() if not file['name'].startswith("_dsd_gap")})
+
+    def scratch_file(self) -> Path:
+        '''Compiler and flags of each source file, for objdiff.json'''
+        return self.game_build / "scratch.json"
 
     def arm9_lcf_file(self) -> str:
         if self.delinks_json is None:
@@ -304,6 +365,10 @@ def main():
     if platform is None:
         return
 
+    if not (config_path / args.version).is_dir():
+        print(f"Version '{args.version}' not recognized")
+        exit(1)
+
     delinks_json = None
     can_run_dsd = check_can_run_dsd()
     if can_run_dsd:
@@ -316,11 +381,11 @@ def main():
         ], capture_output=True, text=True)
         if out.returncode != 0:
             print(f"Error running dsd:\n{out.stderr.strip()}")
-            return
+            exit(1)
         delinks_json = json.loads(out.stdout)
 
     project = Project(args.version, platform=platform, delinks_json=delinks_json)
-
+    write_scratch_file(project)
 
     with build_ninja_path.open("w", encoding="utf-8") as file:
         n = ninja_syntax.Writer(file)
@@ -333,24 +398,24 @@ def main():
 
         n.rule(
             name="extract",
-            command=f"{DSD} {DSD_BASE_FLAGS} rom extract --rom $in --output-path $output_path --arm7-bios {BLOWFISH_KEY}"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom extract --rom $in --output-path $output_path --arm7-bios {BLOWFISH_KEY}"
         )
         n.newline()
 
         n.rule(
             name="delink",
-            command=f"{DSD} {DSD_BASE_FLAGS} delink --config-path $config_path"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} delink --config-path $config_path"
         )
         n.newline()
 
         n.rule(
             name="disassemble",
-            command=f"{PYTHON} tools/disassemble.py --dsd {DSD} --config-path $config_path --asm-path $output_path"
+            command=f"{PYTHON} tools/disassemble.py --dsd {DSD_COMMAND} --config-path $config_path --asm-path $output_path"
         )
         n.newline()
 
         # -MMD excludes all includes instead of just system includes for some reason, so use -MD instead.
-        mwcc_cmd = f'{WINE} {SJISWRAP} "$cc" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
+        mwcc_cmd = f'{WINE_COMMAND} {SJISWRAP} "$cc" $cc_flags {CC_INCLUDES} -d $game_version -MD -c $in -o $basedir'
         mwcc_implicit = [SJISWRAP]
         if platform.system != "windows":
             transform_dep = "tools/transform_dep.py"
@@ -367,13 +432,13 @@ def main():
 
         n.rule(
             name="mwasm",
-            command=f'{WINE} "{AS}" {AS_FLAGS} -c $in -o $out'
+            command=f'{WINE_COMMAND} "{AS}" {AS_FLAGS} -c $in -o $out'
         )
         n.newline()
 
         n.rule(
             name="lcf",
-            command=f"{DSD} {DSD_BASE_FLAGS} lcf -c $config_path"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} lcf -c $config_path"
         )
         n.newline()
 
@@ -386,61 +451,73 @@ def main():
 
         n.rule(
             name="mwld",
-            command=f'{WINE} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
+            command=f'{WINE_COMMAND} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
         )
         n.newline()
 
         n.rule(
             name="rom_config",
-            command=f"{DSD} {DSD_BASE_FLAGS} rom config --elf $in --config $config_path"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom config --elf $in --config $config_path"
         )
         n.newline()
 
         n.rule(
             name="rom_build",
-            command=f"{DSD} {DSD_BASE_FLAGS} rom build --config $in --rom $out --arm7-bios {BLOWFISH_KEY}"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} rom build --config $in --rom $out --arm7-bios {BLOWFISH_KEY}"
         )
         n.newline()
 
         n.rule(
             name="objdiff",
-            command=f"{PYTHON} tools/objdiff_config.py $out {DSD} {DSD_BASE_FLAGS} objdiff --stdout --config-path $config_path {DSD_OBJDIFF_ARGS}"
+            command=f"{PYTHON} tools/objdiff_config.py $out $scratch_file {DSD_COMMAND} {DSD_BASE_FLAGS} objdiff --stdout --config-path $config_path {DSD_OBJDIFF_ARGS}"
         )
         n.newline()
 
         n.rule(
             name="objdiff_report",
-            command=f"{OBJDIFF} report generate -o $out"
+            command=f"{quote(OBJDIFF)} report generate -o $out"
         )
         n.newline()
 
         n.rule(
             name="m2ctx",
-            command=f"{PYTHON} tools/m2ctx.py -f $out $in"
+            command=f"{PYTHON} tools/m2ctx.py -f $out $in -- $flags"
         )
         n.newline()
 
         n.rule(
             name="check_modules",
-            command=f"{DSD} {DSD_BASE_FLAGS} check modules --config-path $config_path --fail"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} check modules --config-path $config_path --fail"
         )
         n.newline()
 
         n.rule(
             name="check_symbols",
-            command=f"{DSD} {DSD_BASE_FLAGS} check symbols --config-path $config_path --elf-path $elf_path --fail --max-lines 20"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} check symbols --config-path $config_path --elf-path $elf_path --fail --max-lines 20"
         )
         n.newline()
 
         n.rule(
             name="apply",
-            command=f"{DSD} {DSD_BASE_FLAGS} apply --config-path $config_path --elf-path $elf_path"
+            command=f"{DSD_COMMAND} {DSD_BASE_FLAGS} apply --config-path $config_path --elf-path $elf_path"
         )
         n.newline()
 
         n.rule(
             name="sha1",
             command=f"{PYTHON} tools/sha1.py $in -c $sha1_file"
+        )
+        n.newline()
+
+        n.rule(
+            name="check_baserom",
+            command=f"{PYTHON} tools/sha1.py $in -c $sha1_file --stamp $out"
+        )
+        n.newline()
+
+        n.rule(
+            name="check_sources",
+            command=f"{PYTHON} tools/check_sources.py --dsd {DSD_COMMAND} --config-path $config_path"
         )
         n.newline()
 
@@ -502,7 +579,7 @@ def add_download_tool_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     if args.compiler is None:
-        compilers = sorted({CC, *DIR_CC.values()}) + [LD, AS]
+        compilers = [compiler_path(version) for version in sorted({MWCC_VERSION, *DIR_MWCC_VERSIONS.values()})] + [LD, AS]
         downloads.extend(compilers)
         n.build(
             rule="download_tool",
@@ -558,14 +635,25 @@ def add_download_tool_builds(n: ninja_syntax.Writer, project: Project):
         rule="phony",
         outputs="download_tools",
     )
-    n.newline
+    n.newline()
 
 
 def add_extract_build(n: ninja_syntax.Writer, project: Project):
     if not args.no_extract:
+        baserom_check = str(project.game_build / "baserom.ok")
         n.build(
             inputs=str(project.baserom()),
-            implicit=[DSD, BLOWFISH_KEY],
+            rule="check_baserom",
+            outputs=baserom_check,
+            variables={
+                "sha1_file": str(Path(project.build_rom()).with_suffix(".sha1")),
+            }
+        )
+        n.newline()
+
+        n.build(
+            inputs=str(project.baserom()),
+            implicit=[DSD, BLOWFISH_KEY, baserom_check],
             rule="extract",
             outputs=str(project.baserom_config()),
             variables={
@@ -577,14 +665,14 @@ def add_extract_build(n: ninja_syntax.Writer, project: Project):
 
 def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.comment("Run linker")
-    objects_to_link = [file['object_to_link'] for file in project.files()]
+    objects_to_link = [file['object_to_link'] for file in project.files() if not file['name'].startswith("_dsd_gap")]
     elf_file = str(project.arm9_o())
     lcf_file = str(project.arm9_link_lcf_file())
     objects_file = project.arm9_objects_file()
     if len(objects_to_link) > 0:
         n.build(
             inputs=[*objects_to_link, lcf_file, objects_file],
-            implicit=[LD, WINE] if WINE == DEFAULT_WIBO_PATH else LD,
+            implicit=[LD, "delink", *([WINE] if WINE == DEFAULT_WIBO_PATH else [])],
             rule="mwld",
             outputs=elf_file,
             variables={
@@ -644,14 +732,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
     for source_file in get_c_cpp_files([src_path, libs_path]):
         src_obj_path = project.game_build / source_file
-        cc_flags = CC_FLAGS + (" -lang=c++" if is_cpp(source_file) else " -lang=c")
-        for flags_dir, flags in DIR_CC_FLAGS.items():
-            if source_file.is_relative_to(root_path / flags_dir):
-                cc_flags = flags
-        cc = CC
-        for cc_dir, dir_cc in DIR_CC.items():
-            if source_file.is_relative_to(root_path / cc_dir):
-                cc = dir_cc
+        cc = compiler_path(compiler_version(source_file))
         n.build(
             inputs=str(source_file),
             implicit=[cc, *mwcc_implicit],
@@ -660,7 +741,7 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             variables={
                 "cc": cc,
                 "game_version": project.game_version,
-                "cc_flags": cc_flags,
+                "cc_flags": compiler_flags(source_file),
                 "basedir": os.path.dirname(src_obj_path),
                 "basefile": str(src_obj_path.with_suffix("")),
             },
@@ -671,8 +752,12 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
         ctx_file = str(src_obj_path.with_suffix(f".ctx{extension}"))
         n.build(
             inputs=str(source_file),
+            implicit="tools/m2ctx.py",
             rule="m2ctx",
             outputs=ctx_file,
+            variables={
+                "flags": " ".join(map(quote, gnu_flags(source_file, project.game_version))),
+            },
         )
         n.newline()
 
@@ -681,10 +766,11 @@ def add_mwasm_builds(n: ninja_syntax.Writer, project: Project):
     implicit = [AS]
     if platform.system != "windows" and WINE == DEFAULT_WIBO_PATH:
         implicit.append(WINE)
+    implicit += map(str, sorted(libs_path.rglob("*.inc")))
     for source_file in get_asm_files([src_path, libs_path]):
         n.build(
             inputs=str(source_file),
-            implicit=[*implicit, *map(str, source_file.parent.glob("*.inc"))],
+            implicit=implicit,
             rule="mwasm",
             outputs=str((project.game_build / source_file).with_suffix(".o")),
         )
@@ -761,7 +847,7 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
 def add_disassemble_builds(n: ninja_syntax.Writer, project: Project):
     n.build(
         inputs=project.dsd_configs(),
-        implicit=[DSD, "tools/disassemble.py"],
+        implicit=[DSD, "tools/disassemble.py", str(project.baserom_config())],
         rule="disassemble",
         outputs="dis",
         variables={
@@ -795,7 +881,25 @@ def add_check_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
     n.build(
-        inputs=["check_modules", "check_symbols"],
+        inputs=project.delinks_files,
+        implicit=[DSD, "tools/check_sources.py"],
+        rule="check_sources",
+        outputs="check_sources",
+        variables={
+            "config_path": str(project.arm9_config_yaml()),
+        },
+    )
+    n.newline()
+
+    n.build(
+        inputs=project.source_object_files(),
+        rule="phony",
+        outputs="objects",
+    )
+    n.newline()
+
+    n.build(
+        inputs=["check_modules", "check_symbols", "check_sources"],
         rule="phony",
         outputs="check",
     )
@@ -805,10 +909,11 @@ def add_check_builds(n: ninja_syntax.Writer, project: Project):
 def add_objdiff_builds(n: ninja_syntax.Writer, project: Project):
     n.build(
         inputs=project.dsd_configs(),
-        implicit=[DSD, "tools/objdiff_config.py"] + project.delink_files(),
+        implicit=[DSD, "tools/objdiff_config.py", str(project.scratch_file())] + project.delink_files(),
         rule="objdiff",
         outputs="objdiff.json",
         variables={
+            "scratch_file": str(project.scratch_file()),
             "config_path": str(project.arm9_config_yaml()),
         }
     )
@@ -875,14 +980,37 @@ def get_config_files(game_config: Path, name: str) -> list[str]:
     ]
 
 
+def write_scratch_file(project: Project):
+    scratches = {}
+    for source_file in project.source_files():
+        compiler = DECOMP_ME_COMPILERS.get(compiler_version(source_file))
+        if compiler is None:
+            continue
+        # The context for decomp.me already has the contents of the included header
+        flags = re.sub(r"-include \S+ ?", "", compiler_flags(source_file)).strip()
+        scratches[source_file.as_posix()] = {
+            "compiler": compiler,
+            "c_flags": flags,
+        }
+    contents = json.dumps(scratches, indent=2)
+    path = project.scratch_file()
+    if not path.exists() or path.read_text() != contents:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(contents)
+
+
 def create_compilation_database(project: Project):
     db_path = root_path / "compile_commands.json"
     db: list[dict] = []
     abs_root_path = root_path.absolute()
     for src_file in project.source_files():
+        cpp = "-lang=c++" in compiler_flags(src_file)
         db.append({
             "directory": str(abs_root_path),
-            "arguments": ["#"], # clangd ignores entries with empty arguments
+            "arguments": [
+                "clang", *CLANG_FLAGS, *gnu_flags(src_file, project.game_version),
+                "-x", "c++" if cpp else "c", "-std=gnu++98" if cpp else "-std=gnu99", "-c", str(src_file)
+            ],
             "file": str(src_file)
         })
     with db_path.open("w") as f:

@@ -42,6 +42,7 @@ def import_d_file(in_file: str) -> str:
                     path = line.lstrip()[:-3]
                 else:
                     path = line.strip()
+                path = path.replace("\\ ", " ") # The compiler escapes spaces
                 # lowercase drive letter
                 path = path[0].lower() + path[1:]
                 if path[0] == "z":
@@ -55,7 +56,7 @@ def import_d_file(in_file: str) -> str:
                     path = os.path.realpath(
                         os.path.join(winedevices, path.replace("\\", "/"))
                     )
-                out_text += "\t" + path + suffix + "\n"
+                out_text += "\t" + path.replace(" ", "\\ ") + suffix + "\n"
 
     return out_text
 

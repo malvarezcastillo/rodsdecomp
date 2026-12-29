@@ -1,7 +1,0 @@
-CompileFlags:
-  Add:
-  - -m32
-  - -nostdinc
-  - -Iinclude
-  - -Ilibs/msl/include
-  - -Wno-c99-designator
