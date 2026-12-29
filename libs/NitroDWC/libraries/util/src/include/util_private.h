@@ -88,6 +88,11 @@ typedef struct UtilCanvas {
 
 typedef struct UtilMessage UtilMessage;
 
+typedef void (*UtilLoadFunc)(const void *src, u32 offset, u32 size);
+typedef void (*UtilSceneFunc)(void);
+
+extern UtilMessage *gUtilMessages;
+
 // anime.c
 void func_ov062_0217f4f4(int type);
 void func_ov062_0217f5c4(void);
@@ -97,6 +102,16 @@ void func_ov062_02197cec(void);
 void func_ov062_02197e9c(void);
 void *func_ov062_02197fe4(const char *path, u32 *size, int align);
 void func_ov062_021980d8(void *data);
+
+// button.c
+void func_ov062_0217f6cc(int type);
+void func_ov062_0217f7c4(void);
+int func_ov062_0217f7f4(void);
+void func_ov062_0217f808(int selection);
+void func_ov062_0217f828(int selection);
+BOOL func_ov062_0217f83c(void);
+void func_ov062_0217f868(void);
+void func_ov062_0217f880(void);
 
 // cell.c
 void func_ov062_02198164(void);
@@ -117,6 +132,20 @@ void func_ov062_02198750(int screen);
 void func_ov062_02198778(int screen, int index, GXOamAttr *oam);
 GXOamAttr *func_ov062_0219880c(int screen, int index);
 UtilCell *func_ov062_02198838(int screen, int index, BOOL front);
+
+// comment.c
+void func_ov062_0217fd40(void);
+BOOL func_ov062_0217fd54(int id, int index, int digit);
+BOOL func_ov062_0217fe28(void);
+
+// common.c
+const char *func_ov062_0217fe60(const char *path);
+void func_ov062_0217fec0(const char *path, UtilLoadFunc load);
+void func_ov062_0217ff00(int step);
+void func_ov062_0217ff50(int type);
+void func_ov062_0217ff88(int id);
+void func_ov062_0217fffc(const u16 *caption, int id);
+u32 func_ov062_021800b8(void);
 
 // deque.c
 UtilDeque *func_ov062_02198880(int count);
@@ -207,7 +236,11 @@ void func_ov062_0219a2d0(UtilList *list, void *node);
 void func_ov062_0219a2e0(UtilList *list, void *node);
 
 // main_dwcutil.c
+void func_ov062_02183e88(UtilSceneFunc scene);
+void func_ov062_02183e98(int step, int buttons);
+void func_ov062_02183eac(int *step, int *buttons);
 u8 func_ov062_02183f10(void);
+u32 func_ov062_02183f20(void);
 
 // message.c
 void func_ov062_02183fa8(void);
@@ -244,6 +277,10 @@ void func_ov062_02193240(int seq);
 void func_ov062_02193264(int volume);
 void func_ov062_02193284(u16 tracks, int pitch);
 void func_ov062_021932a8(void);
+
+// step.c
+void func_ov062_021932d4(int step);
+void func_ov062_02193868(int step);
 
 // str.c
 int func_ov062_0219a6fc(const u8 *str, int max);

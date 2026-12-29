@@ -196,6 +196,24 @@ libs/NitroDWC/libraries/util/src/anime.c:
     .rodata     start:0x021c9000 end:0x021c9004
     .bss        start:0x021d24e4 end:0x021d24e8
 
+libs/NitroDWC/libraries/util/src/button.c:
+    complete
+    .text       start:0x0217f6cc end:0x0217fd40
+    .rodata     start:0x021c9004 end:0x021c9038
+    .bss        start:0x021d24e8 end:0x021d24ec
+
+libs/NitroDWC/libraries/util/src/comment.c:
+    complete
+    .text       start:0x0217fd40 end:0x0217fe60
+    .data       start:0x021cb664 end:0x021cb678
+    .bss        start:0x021d24ec end:0x021d24f0
+
+libs/NitroDWC/libraries/util/src/common.c:
+    complete
+    .text       start:0x0217fe60 end:0x021800d0
+    .rodata     start:0x021c9038 end:0x021c9088
+    .bss        start:0x021d24f0 end:0x021d2530
+
 libs/NitroDWC/libraries/util/src/focus.c:
     complete
     .text       start:0x021800d0 end:0x021802f4
