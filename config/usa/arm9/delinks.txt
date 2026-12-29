@@ -1233,6 +1233,10 @@ src/Main/Map/Collision.cpp:
     complete
     .text       start:0x020494c8 end:0x020497fc
 
+src/Main/Map/Cylinder.cpp:
+    complete
+    .text       start:0x020497fc end:0x02049cb0
+
 libs/lua/src/lauxlib.c:
     complete
     .text       start:0x020654f4 end:0x02065540
