@@ -5924,7 +5924,7 @@ sModel20 kind:data(any) addr:0x020b7675 local
 sModel15 kind:data(any) addr:0x020b768a local
 sModel78 kind:data(any) addr:0x020b76a0 local
 sModelEffects kind:data(any) addr:0x020b76bc local
-data_020b7994 kind:data(any) addr:0x020b7994
+@14563 kind:data(any) addr:0x020b7994 local
 sTextColors kind:data(any) addr:0x020b79a4 local
 sRefinements kind:data(any) addr:0x020b79c0 local
 luaX_tokens kind:data(any) addr:0x020b79d0

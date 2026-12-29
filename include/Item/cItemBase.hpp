@@ -80,12 +80,24 @@ public:
     virtual s32 vfunc_2C() {
         return 0;
     }
-    virtual inline s8 vfunc_30();
-    virtual inline s8 vfunc_34();
-    virtual inline s8 vfunc_38();
-    virtual inline s8 vfunc_3C();
-    virtual inline s8 vfunc_40();
-    virtual inline s8 vfunc_44();
+    virtual s8 vfunc_30() {
+        return 0;
+    }
+    virtual s8 vfunc_34() {
+        return 0;
+    }
+    virtual s8 vfunc_38() {
+        return 0;
+    }
+    virtual s8 vfunc_3C() {
+        return 0;
+    }
+    virtual s8 vfunc_40() {
+        return 0;
+    }
+    virtual s8 vfunc_44() {
+        return 0;
+    }
     virtual u8 GetCardSlots() {
         return 0;
     }
@@ -179,7 +191,9 @@ public:
     /* 1C */ u32 mUnk_1C;
     /* 20 */
 
-    virtual inline s16 GetAttack();
+    virtual s16 GetAttack() {
+        return mAttack;
+    }
     virtual s8 vfunc_30() {
         return mUnk_13;
     }
@@ -207,7 +221,9 @@ public:
     virtual u8 vfunc_50() {
         return mUnk_1A;
     }
-    virtual inline u8 vfunc_54();
+    virtual u8 vfunc_54() {
+        return mUnk_1B;
+    }
     virtual u32 vfunc_58() {
         return mUnk_1C;
     }

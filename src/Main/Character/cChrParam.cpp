@@ -620,10 +620,11 @@ void cChrParam::func_0205d328(StatModifiers *mods, s32 unit, EquipmentSet *equip
     cSkillDatabase *skills = cSkillDatabase::GetInstance();
     cCharacter *character;
     int i;
+    BOOL found;
     cCharacterManager *characters = data_020ddb08;
     u8 rightRate                  = 50;
     u8 leftRate                   = 30;
-    BOOL found                    = FALSE;
+    found                         = FALSE;
     for (i = 0; i < 3; ++i) {
         character = characters->GetCharacter(i);
         if (character && unit == character->GetAppearance().mUnk_00) {
