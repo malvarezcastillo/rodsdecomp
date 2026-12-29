@@ -179,7 +179,7 @@ static const char *sMessages[] = {
     sTargetEn14, sTargetEn15, sTargetEn16, sTargetEn17, sTargetEn18, sTargetEn19, sTargetEn20, sTargetEn21, sTargetKo00,
     sTargetKo01, sTargetKo02, sTargetKo03, sTargetKo04, sTargetKo05, sTargetKo06, sTargetKo07, sTargetKo08, sTargetKo09,
     sTargetKo10, sTargetKo11, sTargetKo12, sTargetKo13, sTargetKo14, sTargetKo15, sTargetKo16, sTargetKo17, sTargetKo18,
-    sTargetKo19, sTargetKo20, sTargetKo21};
+    sTargetKo19, sTargetKo20, sTargetKo21, NULL};
 
 static s32 GetRefineColor(s32 level) {
     return level == 0 ? 0 : 5;
@@ -725,8 +725,6 @@ void cMainHave::vfunc_08() {
     this->UpdateButtons();
 }
 
-// Not matching yet: in state 10, the original clears r0 and then copies it to r7. The compiler clears r7 directly, and the
-// registers after that differ.
 s32 cMainHave::vfunc_2C(fx32 step) {
     MenuManager *menu = MenuManager::GetInstance();
     switch (mState) {
@@ -798,15 +796,15 @@ s32 cMainHave::vfunc_2C(fx32 step) {
                 mDiscardConfirmed = false;
                 mDiscardNotice    = false;
             } else if (mConfirmMove) {
+                reload          = true;
                 mConfirmMove    = false;
                 mChooseQuantity = false;
                 mMove           = true;
-                reload          = true;
             } else if (mStartMove) {
                 menu->SetDetailItem(mMoveType, mMoveId, mRefine);
+                reload          = true;
                 mStartMove      = false;
                 mChooseQuantity = true;
-                reload          = true;
             } else if (mEndMove) {
                 if (mMove) {
                     s32 index      = menu->mItemId;
@@ -827,10 +825,10 @@ s32 cMainHave::vfunc_2C(fx32 step) {
                     this->UpdateButtons();
                     menu->SetDetailItem(mMoveType, mMoveId, mRefine);
                 }
+                reload          = true;
                 mEndMove        = false;
                 mChooseQuantity = false;
                 mMove           = false;
-                reload          = true;
                 this->SetDetailItem(menu);
                 MenuManager::GetInstance()->GetSubMenu()->mRedraw = true;
                 this->GetDetails()->Refresh();
@@ -1342,8 +1340,6 @@ void cMainHave::DrawConsumables() {
     }
 }
 
-// Not matching yet: the original compares the number of card slots with 0 after copying it. The compiler uses the flags of
-// the copy instead. A signed `slots > 0` gives the comparison, but then `ble` instead of `beq`.
 void cMainHave::DrawEquipment() {
     char text[64];
     sprintf(text, "%2d/%2d", mListPage + 1, mPageCount);
@@ -1353,15 +1349,20 @@ void cMainHave::DrawEquipment() {
             break;
         }
 
-        ItemType type = ITEM_CONSUMPTION;
-        s32 id        = 0;
-        Inventory::GetInstance()->GetEquipment(mCarried, i, &type, &id);
-        Inventory *bag = Inventory::GetInstance();
-        MenuManager::GetInstance()->mMenuMessage.Format(bag->GetItemName(type, id));
-        s32 color         = GetRefineColor(Inventory::GetInstance()->GetRefine(mCarried, i));
+        ItemType type        = ITEM_CONSUMPTION;
+        s32 id               = 0;
+        Inventory *inventory = Inventory::GetInstance();
+        inventory->GetEquipment(mCarried, i, &type, &id);
+        inventory         = Inventory::GetInstance();
         MenuManager *menu = MenuManager::GetInstance();
+        menu->mMenuMessage.Format(inventory->GetItemName(type, id));
+        inventory  = Inventory::GetInstance();
+        s32 refine = inventory->GetRefine(mCarried, i);
+        s32 color  = GetRefineColor(refine);
+        menu       = MenuManager::GetInstance();
         this->DrawMessage(mText, 32, color, &menu->mMenuMessage, false, 29, 51 + i % 6 * 16, 0, 0);
-        u32 slots = Inventory::GetInstance()->GetCardSlotCount(type, id);
+        inventory = Inventory::GetInstance();
+        u32 slots = inventory->GetCardSlotCount(type, id);
         if (slots) {
             s32 count    = Inventory::GetInstance()->CountEquipmentCards(mCarried, i);
             u16 sequence = data_020c4cc0[slots - 1][count];
