@@ -418,7 +418,8 @@ void cWorldMap::FreeModels() {
 void cWorldMap::func_ov002_0214ce4c() {}
 
 void cWorldMap::HandleTouch() {
-    u32 point, i;
+    u32 point;
+    s32 i;
     cVecFx32 nearPoint, delta, ground;
     cVecFx32 camera(*NNS_G3dGlbGetCameraPos());
     u32 hit = 31;
@@ -433,9 +434,9 @@ void cWorldMap::HandleTouch() {
         VEC_Normalize(&delta, &delta);
         ground.Set(camera + (delta *= FX_Div(-camera.y, delta.y)));
         fx32 range = WorldMapData::GetInstance()->mPointRange;
-        for (i = 0; i < 31; ++i) {
+        for (i = 0; i < 31u; ++i) {
             if (WorldMapData::GetInstance()->HasPoint(i)) {
-                point = i + 2;
+                point = i + 2u;
                 cVecFx32 touch(FX32_CONST(mTouch.x), FX32_CONST(mTouch.y), 0);
                 cVecFx32 pos(FX32_CONST(mLower[point][0]), FX32_CONST(mLower[point][1]), 0);
                 delta.Set(pos - touch);
@@ -469,17 +470,17 @@ void cWorldMap::HandleTouch() {
                     mState = Returning;
                     delta.Set(WorldMapData::GetInstance()->GetPosition(mCurrent) - mCamera);
                     WorldMapData *data = WorldMapData::GetInstance();
-                    fx32 frames        = FX_Div(VEC_Mag(&delta), data->mBackSpeed);
-                    mDuration          = frames & ~FX32_DEC_MASK;
-                    mElapsed           = 0;
+                    mDuration          = FX_Div(VEC_Mag(&delta), data->mBackSpeed);
+                    mDuration &= ~FX32_DEC_MASK;
+                    mElapsed = 0;
                 } else {
                     mState = Moving;
                     delta.Set(WorldMapData::GetInstance()->GetPosition(mDestination) -
                               WorldMapData::GetInstance()->GetPosition(mCurrent));
                     WorldMapData *data = WorldMapData::GetInstance();
-                    fx32 frames        = FX_Div(VEC_Mag(&delta), data->mMoveSpeed);
-                    mDuration          = frames & ~FX32_DEC_MASK;
-                    mElapsed           = 0;
+                    mDuration          = FX_Div(VEC_Mag(&delta), data->mMoveSpeed);
+                    mDuration &= ~FX32_DEC_MASK;
+                    mElapsed = 0;
                 }
             } else if (hit == mHighlight && hit == mCurrent) {
                 EnterField();
