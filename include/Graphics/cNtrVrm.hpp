@@ -1,0 +1,180 @@
+#pragma once
+
+#include "System/cAreaBlockManager.hpp"
+
+class cNtrVrmMngr : protected cAreaBlockManager {
+public:
+    /* 20 */ bool mMainEngine;
+    /* 24 */
+
+    cNtrVrmMngr(bool mainEngine);
+};
+
+class cNtrVrmBlk : protected cAreaBlock {
+    friend class cNtrBgVrmMngr;
+    friend class cNtrObjChrVrmMngr;
+    friend class cNtrPltRamMngr;
+
+public:
+    /* 18 */ u8 mUnitSize;
+    /* 1C */
+
+    void Init();
+    virtual void Reset();
+    cNtrVrmBlk();
+    virtual ~cNtrVrmBlk();
+    u32 GetOffset() const;
+    bool IsAllocated() const;
+};
+
+class cNtrBgVrmBlk : public cNtrVrmBlk {
+    /* 1C */
+};
+
+class cNtrBgScrVrmBlk : public cNtrBgVrmBlk {
+public:
+    /* 1C */ u32 mType;
+    /* 20 */ u16 mWidth;
+    /* 22 */ u16 mHeight;
+    /* 24 */ u16 mFirstRow;
+    /* 26 */ u16 mEndRow;
+    /* 28 */ u16 mControl;
+    /* 2A */ u8 mLayer;
+    /* 2C */
+
+    void Init();
+    virtual void Reset();
+    cNtrBgScrVrmBlk();
+    virtual ~cNtrBgScrVrmBlk();
+    void Release();
+};
+
+class cNtrBgChrVrmBlk : public cNtrBgVrmBlk {
+public:
+    /* 1A */ u16 mTileOffset[4];
+    /* 22 */ u16 mTileCount;
+    /* 24 */
+
+    void Init();
+    virtual void Reset();
+    cNtrBgChrVrmBlk();
+    virtual ~cNtrBgChrVrmBlk();
+    void Release();
+};
+
+class cNtrBgVrmMngr : public cNtrVrmMngr {
+public:
+    /* 24 */ cNtrBgScrVrmBlk *mScreens[4];
+    /* 34 */ u32 mMode;
+    /* 38 */
+
+    cNtrBgVrmMngr(bool mainEngine);
+    virtual ~cNtrBgVrmMngr();
+    void Init(u32 start, u32 size, u32 mode);
+    virtual u32 GetCharOffset(u32 base) const;
+    virtual u32 GetScreenOffset(u32 base) const;
+    virtual bool vfunc_10() const;
+    void FreeScreen(cNtrBgScrVrmBlk *block);
+    void FreeChars(cNtrBgChrVrmBlk *block);
+    void Clear();
+};
+
+class cNtrBgVrmMngrA : public cNtrBgVrmMngr {
+public:
+    /* 38 */ u32 mBank;
+    /* 3C */ u32 mCharBase;
+    /* 40 */ u32 mScreenBase;
+    /* 44 */ bool mUnk_44;
+    /* 48 */
+
+    cNtrBgVrmMngrA();
+    void Init(u32 bank, u32 mode, bool arg);
+    void Init(u32 bank, u32 mode, bool arg, u32 charBase, u32 screenBase);
+    virtual u32 GetCharOffset(u32 base) const;
+    virtual u32 GetScreenOffset(u32 base) const;
+    virtual bool vfunc_10() const;
+};
+
+class cNtrBgVrmMngrB : public cNtrBgVrmMngr {
+public:
+    /* 38 */ u32 mBank;
+    /* 3C */
+
+    cNtrBgVrmMngrB();
+    void Init(u32 bank, u32 mode);
+};
+
+class cNtrObjChrVrmBlk : public cNtrVrmBlk {
+public:
+    /* 1C */ u32 mFormat;
+    /* 20 */ u16 mTileOffset;
+    /* 22 */ u16 mTileCount;
+    /* 24 */
+
+    void Init();
+    virtual void Reset();
+    cNtrObjChrVrmBlk();
+    virtual ~cNtrObjChrVrmBlk();
+    void Release();
+};
+
+class cNtrObjChrVrmMngr : public cNtrVrmMngr {
+public:
+    /* 24 */ u32 mMapping;
+    /* 28 */
+
+    cNtrObjChrVrmMngr(bool mainEngine);
+    virtual ~cNtrObjChrVrmMngr();
+    void Init(u32 start, u32 size, u32 mapping);
+    void FreeChars(cNtrObjChrVrmBlk *block);
+    void Clear();
+};
+
+class cNtrObjChrVrmMngrA : public cNtrObjChrVrmMngr {
+public:
+    /* 28 */ u32 mBank;
+    /* 2C */
+
+    cNtrObjChrVrmMngrA();
+    void Init(u32 bank, u32 mapping);
+};
+
+class cNtrObjChrVrmMngrB : public cNtrObjChrVrmMngr {
+public:
+    /* 28 */ u32 mBank;
+    /* 2C */
+
+    cNtrObjChrVrmMngrB();
+    void Init(u32 bank, u32 mapping);
+};
+
+class cNtrPltRamBlk : public cNtrVrmBlk {
+public:
+    /* 1A */ u16 mFirstColor;
+    /* 1C */ u16 mColorCount;
+    /* 1E */ u8 mFirstPalette;
+    /* 1F */ u8 mPaletteCount;
+    /* 20 */
+
+    void Init();
+    virtual void Reset();
+    cNtrPltRamBlk();
+    virtual ~cNtrPltRamBlk();
+    void SetPalette(u16 firstColor, u16 colorCount, u8 firstPalette, u8 paletteCount);
+    void Release();
+};
+
+class cNtrPltRamMngr : public cNtrVrmMngr {
+public:
+    /* 24 */ u32 mType;
+    /* 28 */ u16 mColorsPerPalette;
+    /* 2C */
+
+    cNtrPltRamMngr(bool mainEngine);
+    virtual ~cNtrPltRamMngr();
+    void Init(u32 type);
+    bool Allocate(cNtrPltRamBlk *block, u32 size);
+    bool AllocatePalettes(cNtrPltRamBlk *block, u16 count);
+    void FreePalette(cNtrPltRamBlk *block);
+    void Clear();
+};

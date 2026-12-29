@@ -1,0 +1,30 @@
+#pragma once
+
+#include "System/cBuffer.hpp"
+
+#include <nnsys/g2d.h>
+
+class cG2DFileBase {
+public:
+    /* 00 (vtable) */
+    /* 04 */ cBuffer mBuffer;
+    /* 10 */ u32 mSignature;
+    /* 14 */
+
+    cG2DFileBase();
+    virtual ~cG2DFileBase();
+    virtual bool LoadData(const void *src) = 0;
+    virtual bool Load(const char *path)    = 0;
+    virtual void Free()                    = 0;
+};
+
+template <class T, unsigned long Signature> class cG2DFile : public cG2DFileBase {
+public:
+    /* 14 */ T *mData;
+    /* 18 */
+
+    cG2DFile();
+    virtual bool LoadData(const void *src);
+    virtual bool Load(const char *path);
+    virtual void Free();
+};
