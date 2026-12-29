@@ -220,11 +220,11 @@ void cField::vfunc_50() {
 }
 
 static inline void LoadMap(bool loadScript) {
-    // Fake match: direct field accesses let the compiler defer both loads until after cMap::GetInstance.
-    const volatile GameData &game = *GetGameData();
-    u8 number                     = game.mMapNo;
-    s8 type                       = game.mMapType;
-    cMap::GetInstance()->Load(type, number, loadScript);
+    const GameData &game = *GetGameData();
+    u8 number            = game.mMapNo;
+    s8 type              = game.mMapType;
+    cMap *map            = cMap::GetInstance();
+    map->Load(type, number, loadScript);
 }
 
 void cField::vfunc_54() {
@@ -674,9 +674,8 @@ void cField::ApplySceneSettings(bool initialize) {
 }
 
 void cField::UpdateTimers(bool multiplayer) {
-    Network *network   = Network::GetInstance();
-    CAdvScript *script = CAdvManager::GetInstance()->mScript;
-    if (script->IsRunning()) {
+    Network *network = Network::GetInstance();
+    if (CAdvManager::GetInstance()->mScript->IsRunning()) {
         return;
     }
     if (multiplayer && !network->func_0207cef4()) {
@@ -690,8 +689,7 @@ void cField::UpdateTimers(bool multiplayer) {
             if (!character) {
                 continue;
             }
-            BOOL dead = character->mStats.mSettings.mBits.mUnk_02 ? TRUE : FALSE;
-            if (!dead && character->mStats.GetHp()) {
+            if (character->IsDead() == false && character->mStats.GetHp()) {
                 ++alive;
                 break;
             }
@@ -877,8 +875,8 @@ void cField::ChangeMap() {
         characters->func_020559a4(0);
         characters->func_020559a4(1);
         characters->func_020559a4(2);
+        previous = MenuManager::GetInstance()->mUnk_1014[2];
     }
-    previous = MenuManager::GetInstance()->mUnk_1014[2];
     this->ReloadMap();
     FieldCursor::GetInstance()->Reset();
     CMapScript::GetInstance()->func_02064d74();
