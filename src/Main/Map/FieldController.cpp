@@ -35,6 +35,10 @@ extern u16 data_020c509e[];
 
 FieldController *data_020ddbbc;
 
+static inline Network *GetNetwork() {
+    return Network::GetInstance();
+}
+
 FieldController::FieldController() {
     mUnitSlot          = 255;
     mMode              = 0;
@@ -766,26 +770,26 @@ void FieldController::func_02078378() {
         case 0:
             if (!Multiplayer::GetLocalPlayerId()) {
                 for (u32 i = 0; i < 3; ++i) {
-                    if (Multiplayer::GetInstance()->IsConnected(i) && Network::GetInstance()->FindPacket(i, 27, NULL)) {
+                    if (Multiplayer::GetInstance()->IsConnected(i) && GetNetwork()->FindPacket(i, 27, NULL)) {
                         cMap::CreateMultiDungeon();
                         game->func_02074c2c(2);
                         this->func_0207a4bc(true);
                         break;
                     }
                 }
-            } else if (Network::GetInstance()->FindPacket(0, 8, NULL)) {
+            } else if (GetNetwork()->FindPacket(0, 8, NULL)) {
                 game->func_02074c2c(2);
                 this->func_0207a4bc(true);
             }
             break;
         case 1:
             if (Multiplayer::GetLocalPlayerId()) {
-                if (Network::GetInstance()->FindPacket(0, 8, NULL)) {
+                if (GetNetwork()->FindPacket(0, 8, NULL)) {
                     game->func_02074c2c(2);
                     this->func_0207a4bc(false);
                 }
                 u16 local = Multiplayer::GetLocalPlayerId();
-                Network::GetInstance()->func_0207d7b8(local);
+                GetNetwork()->func_0207d7b8(local);
             }
             break;
         case 2:
@@ -934,16 +938,20 @@ static inline void CheckMenuButton(MenuTouch *touch) {
     }
 }
 
-static inline bool UseDefaultMessages() {
+static inline bool UseDefaultMessages(Multiplayer *multi) {
     bool wifi = false;
     if (Multiplayer::GetInstance()) {
         wifi = Multiplayer::GetInstance()->mMode == 2;
     }
     bool useDefault = false;
-    if (wifi && WifiConnection::GetInstance()->mMatchMode == 0) {
+    if (wifi && multi->GetWifi()->mMatchMode == 0) {
         useDefault = true;
     }
     return useDefault;
+}
+
+static inline void SendQuickMessage(Network *network, Multiplayer *multi, u16 slot, const char *text) {
+    network->func_0207eba0(slot, true, multi->IncrementCounter(), text);
 }
 
 void FieldController::func_02078a0c(cCharacter *character, s32) {
@@ -969,15 +977,13 @@ void FieldController::func_02078a0c(cCharacter *character, s32) {
                     index = game->mMessageButtons[3];
                 }
                 const char *text;
-                if (UseDefaultMessages()) {
+                if (UseDefaultMessages(multi)) {
                     text = game->GetDefaultMessage(index);
                 } else {
                     text = game->mQuickMessages[index];
                 }
                 multi->SetMessage(text);
-                u8 slot      = character->GetId();
-                u16 sequence = multi->IncrementCounter();
-                network->func_0207eba0(slot, true, sequence, text);
+                SendQuickMessage(network, multi, character->GetId(), text);
             }
         }
         if (game->mMapType >= 67 && game->mMapType <= 69 && (gPadPressed & (PAD_BUTTON_L | PAD_BUTTON_R))) {
@@ -1012,7 +1018,7 @@ void FieldController::func_02078a0c(cCharacter *character, s32) {
             }
             MainEffect()->vfunc_58();
             FieldCursor::GetInstance()->Reset();
-            Network::GetInstance()->SendMove(character->GetId(), pos);
+            GetNetwork()->SendMove(character->GetId(), pos);
         }
     } else if (game->mUnk_14) {
         if (gPadPressed & PAD_KEY_UP) {
@@ -1021,15 +1027,13 @@ void FieldController::func_02078a0c(cCharacter *character, s32) {
             mMessageIndex = (mMessageIndex + 13) % 12;
         } else if (gPadPressed & PAD_BUTTON_A) {
             const char *text;
-            if (UseDefaultMessages()) {
+            if (UseDefaultMessages(multi)) {
                 text = game->GetDefaultMessage(mMessageIndex);
             } else {
                 text = game->mQuickMessages[mMessageIndex];
             }
             multi->SetMessage(text);
-            u8 slot      = character->GetId();
-            u16 sequence = multi->IncrementCounter();
-            network->func_0207eba0(slot, true, sequence, text);
+            SendQuickMessage(network, multi, character->GetId(), text);
             mChoosingMessage = false;
         } else if (gPadPressed & PAD_BUTTON_START) {
             mChoosingMessage   = false;
@@ -1470,14 +1474,14 @@ void FieldController::func_0207998c() {
                                 GetGameData()->func_02074c2c(2);
                             } else {
                                 GetGameData()->func_02074c2c(1);
-                                Network::GetInstance()->func_0207d7b8(i);
+                                GetNetwork()->func_0207d7b8(i);
                             }
                             GetGameData()->mUnk_1C = 2;
                             this->func_0207a4bc(true);
                             break;
                         case 1:
                             if (Multiplayer::GetLocalPlayerId()) {
-                                Network::GetInstance()->func_0207d7b8(i);
+                                GetNetwork()->func_0207d7b8(i);
                             }
                             break;
                         case 2:
@@ -1699,25 +1703,7 @@ void FieldController::func_0207a4bc(bool fade) {
     }
 }
 
-static inline void WaitForPeers(FieldController *field, u32 type) {
-    for (u32 i = 1; i < 3; ++i) {
-        if (Multiplayer::GetInstance()->IsConnected(i) && !(field->mReadyBitmap & (1 << i))) {
-            u32 packet = Network::GetInstance()->FindPacket(i, type, NULL);
-            if (packet) {
-                u16 ready;
-                if (type == 8) {
-                    ready = Network::GetInstance()->func_020a2948(packet);
-                } else if (type == 9) {
-                    ready = Network::GetInstance()->func_020a2a48(packet);
-                } else {
-                    ready = Network::GetInstance()->func_020a2b48(packet);
-                }
-                if (ready) {
-                    field->mReadyBitmap |= (1 << i) + 1;
-                }
-            }
-        }
-    }
+static inline void WaitForPeers(FieldController *field) {
     if (field->mWaitTime == 501 && field->mReadyBitmap == field->mAidBitmap) {
         field->mWaitTime  = 500;
         field->mWaitStart = OS_GetTick();
@@ -1731,9 +1717,9 @@ static inline void WaitForPeers(FieldController *field, u32 type) {
 
 static inline void ReceiveCountdown(FieldController *field) {
     if (field->mReadyBitmap == field->mAidBitmap && field->mWaitTime == 501) {
-        u32 packet = Network::GetInstance()->FindPacket(0, 16, NULL);
+        u32 packet = GetNetwork()->FindPacket(0, 16, NULL);
         if (packet) {
-            field->mWaitTime  = Network::GetInstance()->func_020a1d48(packet);
+            field->mWaitTime  = GetNetwork()->func_020a1d48(packet);
             field->mWaitStart = OS_GetTick();
         }
     }
@@ -1751,17 +1737,52 @@ static inline void NextPhase(FieldController *field, u8 phase) {
     u16 id              = Multiplayer::GetLocalPlayerId();
 }
 
+// The client acknowledges a layout or enemy block only after two consecutive packets agree.
+static inline void CheckDungeonField(s8 value, s8 GameData::*member, bool &same) {
+    GameData *game = GetGameData();
+    if (value != game->*member) {
+        game->*member = value;
+        same          = false;
+    }
+}
+
+template <class T, int Size>
+static inline void CheckDungeonEntry(T value, T (GameData::*member)[Size], s32 index, bool &same) {
+    GameData *game = GetGameData();
+    if (value != (game->*member)[index]) {
+        (game->*member)[index] = value;
+        same                   = false;
+    }
+}
+
+static inline void CheckEnemy(const s16 &enemy, s32 area, s32 index, bool &same) {
+    GameData *game = GetGameData();
+    if (enemy != game->mEnemies[area][index]) {
+        game->mEnemies[area][index] = enemy;
+        same                        = false;
+    }
+}
+
 void FieldController::func_0207a544() {
     s8 areas[9];
     u8 routes[9];
     u32 values[4];
     s8 floor, type, number, gimmick, start, goal;
+    u32 packet;
     if (Multiplayer::GetLocalPlayerId() == 0) {
-        WaitForPeers(this, 8);
+        for (u32 i = 1; i < 3; ++i) {
+            if (Multiplayer::GetInstance()->IsConnected(i) && !(mReadyBitmap & (1 << i))) {
+                packet = GetNetwork()->FindPacket(i, 8, NULL);
+                if (packet && GetNetwork()->func_020a2948(packet)) {
+                    mReadyBitmap |= (1 << i) + 1;
+                }
+            }
+        }
+        WaitForPeers(this);
     } else if (mReadyBitmap == 0) {
-        u32 packet = Network::GetInstance()->FindPacket(0, 8, NULL);
+        packet = GetNetwork()->FindPacket(0, 8, NULL);
         if (packet) {
-            Network::GetInstance()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
+            GetNetwork()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
             GetGameData()->mFloor       = floor;
             GetGameData()->mDungeonType = type;
             GetGameData()->mDungeonNo   = number;
@@ -1769,63 +1790,36 @@ void FieldController::func_0207a544() {
             GetGameData()->mStart       = start;
             GetGameData()->mGoal        = goal;
             for (u32 i = 0; i < 9; ++i) {
-                areas[i]                        = Network::GetInstance()->func_020a2854(packet, i);
+                areas[i]                        = GetNetwork()->func_020a2854(packet, i);
                 GetGameData()->mAreas[(s32) i]  = areas[i];
-                routes[i]                       = Network::GetInstance()->func_020a28a8(packet, i);
+                routes[i]                       = GetNetwork()->func_020a28a8(packet, i);
                 GetGameData()->mRoutes[(s32) i] = routes[i];
                 if (i < 4) {
-                    values[i]                            = Network::GetInstance()->func_020a2900(packet, i);
+                    values[i]                            = GetNetwork()->func_020a2900(packet, i);
                     GetGameData()->mGimmickData[(s32) i] = values[i];
                 }
             }
             mReadyBitmap = 1;
         }
     } else if (mReadyBitmap == 1) {
-        u32 packet = Network::GetInstance()->FindPacket(0, 8, NULL);
+        packet = GetNetwork()->FindPacket(0, 8, NULL);
         if (packet) {
             bool same = true;
-            Network::GetInstance()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
-            if (floor != GetGameData()->mFloor) {
-                GetGameData()->mFloor = floor;
-                same                  = false;
-            }
-            if (type != GetGameData()->mDungeonType) {
-                GetGameData()->mDungeonType = type;
-                same                        = false;
-            }
-            if (number != GetGameData()->mDungeonNo) {
-                GetGameData()->mDungeonNo = number;
-                same                      = false;
-            }
-            if (gimmick != GetGameData()->mGimmick) {
-                GetGameData()->mGimmick = gimmick;
-                same                    = false;
-            }
-            if (start != GetGameData()->mStart) {
-                GetGameData()->mStart = start;
-                same                  = false;
-            }
-            if (goal != GetGameData()->mGoal) {
-                GetGameData()->mGoal = goal;
-                same                 = false;
-            }
+            GetNetwork()->func_020a2774(packet, &floor, &type, &number, &gimmick, &start, &goal);
+            CheckDungeonField(floor, &GameData::mFloor, same);
+            CheckDungeonField(type, &GameData::mDungeonType, same);
+            CheckDungeonField(number, &GameData::mDungeonNo, same);
+            CheckDungeonField(gimmick, &GameData::mGimmick, same);
+            CheckDungeonField(start, &GameData::mStart, same);
+            CheckDungeonField(goal, &GameData::mGoal, same);
             for (u32 i = 0; i < 9; ++i) {
-                areas[i] = Network::GetInstance()->func_020a2854(packet, i);
-                if (areas[i] != GetGameData()->mAreas[(s32) i]) {
-                    GetGameData()->mAreas[(s32) i] = areas[i];
-                    same                           = false;
-                }
-                routes[i] = Network::GetInstance()->func_020a28a8(packet, i);
-                if (routes[i] != GetGameData()->mRoutes[(s32) i]) {
-                    GetGameData()->mRoutes[(s32) i] = routes[i];
-                    same                            = false;
-                }
+                areas[i] = GetNetwork()->func_020a2854(packet, i);
+                CheckDungeonEntry(areas[i], &GameData::mAreas, i, same);
+                routes[i] = GetNetwork()->func_020a28a8(packet, i);
+                CheckDungeonEntry(routes[i], &GameData::mRoutes, i, same);
                 if (i < 4) {
-                    values[i] = Network::GetInstance()->func_020a2900(packet, i);
-                    if (values[i] != GetGameData()->mGimmickData[(s32) i]) {
-                        GetGameData()->mGimmickData[(s32) i] = values[i];
-                        same                                 = false;
-                    }
+                    values[i] = GetNetwork()->func_020a2900(packet, i);
+                    CheckDungeonEntry(values[i], &GameData::mGimmickData, i, same);
                 }
             }
             if (same) {
@@ -1861,17 +1855,26 @@ void FieldController::func_0207a544() {
 template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *field) {
     s16 enemies[Count][5];
     u32 message = First == 0 ? 9 : 10;
+    u32 packet;
     if (Multiplayer::GetLocalPlayerId() == 0) {
-        WaitForPeers(field, message);
+        for (u32 i = 1; i < 3; ++i) {
+            if (Multiplayer::GetInstance()->IsConnected(i) && !(field->mReadyBitmap & (1 << i))) {
+                packet = GetNetwork()->FindPacket(i, message, NULL);
+                if (packet && (First == 0 ? GetNetwork()->func_020a2a48(packet) : GetNetwork()->func_020a2b48(packet))) {
+                    field->mReadyBitmap |= (1 << i) + 1;
+                }
+            }
+        }
+        WaitForPeers(field);
     } else if (field->mReadyBitmap == 0) {
-        u32 packet = Network::GetInstance()->FindPacket(0, message, NULL);
+        packet = GetNetwork()->FindPacket(0, message, NULL);
         if (packet) {
             for (u32 i = 0; i < Count; ++i) {
                 for (u32 j = 0; j < 5; ++j) {
                     if (First == 0) {
-                        enemies[i][j] = Network::GetInstance()->func_020a29fc(packet, i, j);
+                        enemies[i][j] = GetNetwork()->func_020a29fc(packet, i, j);
                     } else {
-                        enemies[i][j] = Network::GetInstance()->func_020a2afc(packet, i, j);
+                        enemies[i][j] = GetNetwork()->func_020a2afc(packet, i, j);
                     }
                     GetGameData()->mEnemies[(s32) (i + First)][(s32) j] = enemies[i][j];
                 }
@@ -1879,20 +1882,17 @@ template <u32 First, u32 Count> static inline void SyncEnemies(FieldController *
             field->mReadyBitmap = 1;
         }
     } else if (field->mReadyBitmap == 1) {
-        u32 packet = Network::GetInstance()->FindPacket(0, message, NULL);
+        packet = GetNetwork()->FindPacket(0, message, NULL);
         if (packet) {
             bool same = true;
             for (u32 i = 0; i < Count; ++i) {
                 for (u32 j = 0; j < 5; ++j) {
                     if (First == 0) {
-                        enemies[i][j] = Network::GetInstance()->func_020a29fc(packet, i, j);
+                        enemies[i][j] = GetNetwork()->func_020a29fc(packet, i, j);
                     } else {
-                        enemies[i][j] = Network::GetInstance()->func_020a2afc(packet, i, j);
+                        enemies[i][j] = GetNetwork()->func_020a2afc(packet, i, j);
                     }
-                    if (enemies[i][j] != GetGameData()->mEnemies[(s32) (i + First)][(s32) j]) {
-                        GetGameData()->mEnemies[(s32) (i + First)][(s32) j] = enemies[i][j];
-                        same                                                = false;
-                    }
+                    CheckEnemy(enemies[i][j], i + First, j, same);
                 }
             }
             if (same) {

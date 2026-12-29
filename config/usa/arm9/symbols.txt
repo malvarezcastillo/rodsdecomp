@@ -5938,9 +5938,9 @@ luaT_typenames kind:data(any) addr:0x020b7bc0
 luaT_eventname$353 kind:data(any) addr:0x020b7bec local
 sShopThresholds kind:data(any) addr:0x020b7c30 local
 sShopThresholds2 kind:data(any) addr:0x020b7c6c local
-firstPeerUnit$18394 kind:data(any) addr:0x020b7ca8 local
-@18563 kind:data(any) addr:0x020b7cac local
-@18565 kind:data(any) addr:0x020b7cbc local
+firstPeerUnit$18822 kind:data(any) addr:0x020b7ca8 local
+@18991 kind:data(any) addr:0x020b7cac local
+@18993 kind:data(any) addr:0x020b7cbc local
 sBgm kind:data(any) addr:0x020b7ccc local
 sSounds kind:data(any) addr:0x020b7db4 local
 sArenas kind:data(any) addr:0x020b8f7c local
@@ -6730,10 +6730,10 @@ sMessages kind:data(any) addr:0x020c44c0 local
 sRequests kind:data(any) addr:0x020c4554 local
 gCharacterNames kind:data(any) addr:0x020c45ec
 @stringBase0 kind:data(any) addr:0x020c4728 local
-@18462 kind:data(any) addr:0x020c4760 local
-@18461 kind:data(any) addr:0x020c4764 local
-@18434 kind:data(any) addr:0x020c4768 local
-@18433 kind:data(any) addr:0x020c476c local
+@18890 kind:data(any) addr:0x020c4760 local
+@18889 kind:data(any) addr:0x020c4764 local
+@18862 kind:data(any) addr:0x020c4768 local
+@18861 kind:data(any) addr:0x020c476c local
 @stringBase0 kind:data(any) addr:0x020c4770 local
 _ZTV9cTaskBase kind:data(any) addr:0x020c47e8
 _ZTI7cTaskID kind:data(any) addr:0x020c4818
