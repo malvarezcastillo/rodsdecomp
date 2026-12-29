@@ -3,3 +3,8 @@
     .ctor       start:0x02155d3c end:0x02155d3c kind:rodata align:4
     .data       start:0x02155d40 end:0x02156020 kind:data align:32
     .bss        start:0x02156020 end:0x02156020 kind:bss align:32
+
+src/041_MultiWifiFriend/cMultiWifiFriend.cpp:
+    .text       start:0x021510c0 end:0x02155d04
+    .rodata     start:0x02155d04 end:0x02155d3c
+    .data       start:0x02155d40 end:0x02156020
