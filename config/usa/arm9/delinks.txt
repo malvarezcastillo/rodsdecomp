@@ -1829,6 +1829,14 @@ libs/msl/src/MSL_C/errno.c:
     complete
     .bss        start:0x020d3700 end:0x020d3704
 
+src/Main/Menu/MenuFade.cpp:
+    complete
+    .text       start:0x020a734c end:0x020a7688
+
+src/Main/Menu/MenuMotion.cpp:
+    complete
+    .text       start:0x020a7688 end:0x020a7b34
+
 src/Main/Graphics/CellFileCache.cpp:
     complete
     .text       start:0x020a7b34 end:0x020a7eb0
