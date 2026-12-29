@@ -64,10 +64,11 @@ namespace MultiMenu {
             CopyBgScreen(file, mBg3, mBg3Chars, mBgPalette, 3);
         }
         this->LoadPalette(&mTextPalette, data_020ddb30->GetLocalizedPath("font.NCLR", 0));
+
         u16 *map = (u16 *) mBg1.GetAddress();
         u16 tile = mTextChars.GetTileOffset(1) | (mTextPalette.mFirstPalette << 12);
         for (u16 i = 0; i < 32 * 24; ++i) {
-            map[i] = i + tile;
+            map[i] = tile + i;
         }
         if (!mMessageBuffer.mData) {
             mMessageBuffer.func_02040528(data_020ddb30->GetLocalizedPath("msg_multiPlay.msg", 0));

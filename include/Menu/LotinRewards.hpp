@@ -1,7 +1,9 @@
 #pragma once
 
+#include "Character/cCharacter.hpp"
 #include "Item/Inventory.hpp"
 #include "Menu/MenuManager.hpp"
+#include "Script/CFlag.hpp"
 #include "Script/LuaScript.hpp"
 #include "System/GameData.hpp"
 #include "System/Memory.hpp"
@@ -13,18 +15,55 @@
 #include <string.h>
 
 namespace MultiMenu {
+    inline void SetPartyDisplay(MenuManager *menu, bool enabled) {
+        menu->mUnk_EBD[0] = enabled;
+        menu->mUnk_EBD[1] = enabled;
+        menu->mUnk_EBD[2] = enabled;
+    }
+
+    inline void RestoreParty(bool networked) {
+        u32 i;
+        cCharacterManager *characters = data_020ddb08;
+        for (i = 0; i < 32; ++i) {
+            cCharacter *character = characters->GetCharacter(i);
+            if (character) {
+                if (character->IsDead()) {
+                    character->func_0204ccd0(9999, networked);
+                }
+                character->mStats.Refresh(0xFFFF, 0xFFFF);
+            }
+        }
+        SetPartyDisplay(MenuManager::GetInstance(), true);
+        for (u8 i = 0; i < 3; ++i) {
+            MenuManager::GetInstance()->mUnk_EC0[i] = 0;
+            MenuManager::GetInstance()->mUnk_EC3[i] = 0;
+            MenuManager::GetInstance()->mUnk_EC6[i] = 0;
+        }
+        if (data_020ddb30->mFloor == 15) {
+            data_020ddb30->mFlags->Set(89);
+        } else if (data_020ddb30->mFloor == 30) {
+            data_020ddb30->mFlags->Set(90);
+        }
+    }
+
     struct LotinItem {
         /* 00 */ ItemType mType;
         /* 04 */ u8 mId;
-        /* 05 */ u8 mUnk_05[3];
+        /* 05 */ u8 mUnk_05;
+        /* 06 */ s16 mRoll;
         /* 08 */ u8 mState;
         /* 09 */ u8 mUnk_09[3];
         /* 0C */
 
         enum {
-            PENDING = 0,
-            PASS    = 1,
-            TAKE    = 7
+            PENDING       = 0,
+            PASS          = 1,
+            ROLL_ONES     = 2,
+            ROLL_TENS     = 3,
+            ROLL_HUNDREDS = 4,
+            PASSING       = 5,
+            ROLLED        = 6,
+            TAKE          = 7
         };
     };
 

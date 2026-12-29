@@ -15,12 +15,13 @@ namespace MultiMenu {
         menu.DrawMessage(menu.mText, 32, 0, &menu.mMessage, false, 110 + offset, y, 0, spacing);
     }
 
-    inline void DrawNextButton(LotinMenu &menu) {
+    inline void DrawNextButton(LotinMenu &menu, u8 sequence) {
+        u16 tile;
         u8 palette;
-        u8 sequence = MenuManager::GetInstance()->GetButtonState(0) ? 18 : 17;
-        palette     = menu.mObjPalette.mFirstPalette;
-        u16 tile    = menu.mObjChars.mTileOffset;
-        s32 y       = MenuManager::GetInstance()->GetButtonState(0) ? 145 : 144;
+
+        palette = menu.mObjPalette.mFirstPalette;
+        tile    = menu.mObjChars.mTileOffset;
+        s32 y   = MenuManager::GetInstance()->GetButtonState(0) ? 145 : 144;
         MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 104, y, tile, palette, 2, sequence,
                                                            0);
         palette = menu.mObjPalette.mFirstPalette;
@@ -33,8 +34,10 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 10, 2, 0, 0);
         mMessage.SetMessage(16);
         this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 54, 0, 0);
-        DrawNextLabel(*this);
-        DrawNextButton(*this);
+        if (!NETWORKED || mPage == 1) {
+            DrawNextLabel(*this);
+            DrawNextButton(*this, MenuManager::GetInstance()->GetButtonState(0) ? 18 : 17);
+        }
     }
 
     void LotinMenu::DrawExp() {
@@ -45,7 +48,19 @@ namespace MultiMenu {
         this->DrawMessage(mText, 32, 1, &mMessage, false, 29, 54, 0, 0);
         mMessage.Format("%d\n\n%d", mBaseExp, mJobExp);
         this->DrawMessage(mText, 32, 12, &mMessage, false, 33, 70, 0, 12);
-        DrawNextButton(*this);
+        DrawNextButton(*this, MenuManager::GetInstance()->GetButtonState(0) ? 18 : 17);
+    }
+
+    inline void DrawBonusMarkers(LotinMenu &menu, u8 row) {
+        u8 i;
+        u16 tile;
+        u8 palette;
+        for (i = 0; i < row; ++i) {
+            palette = menu.mObjPalette.mFirstPalette;
+            tile    = menu.mObjChars.mTileOffset;
+            MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 24, 40 + i * 24, tile, palette,
+                                                               2, 122, 0);
+        }
     }
 
     void LotinMenu::DrawBonuses() {
@@ -76,28 +91,23 @@ namespace MultiMenu {
                 ++row;
             }
         }
-        DrawNextButton(*this);
-        u8 palette;
-        u16 tile;
-        for (u8 i = 0; i < row; ++i) {
-            palette = mObjPalette.mFirstPalette;
-            tile    = mObjChars.mTileOffset;
-            MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 24, 40 + i * 24, tile, palette, 2, 122,
-                                                               0);
-        }
+        DrawNextButton(*this, MenuManager::GetInstance()->GetButtonState(0) ? 18 : 17);
+        DrawBonusMarkers(*this, row);
     }
 
     template <class T> void DrawLotinResults(T &menu) {
         u8 row;
+        u8 skip;
+        s32 i;
         ItemType type;
         u8 id;
-        s32 i;
+        u8 next;
         menu.DrawTimer();
         menu.mMessage.SetMessage(30);
         menu.DrawMessage(menu.mText, 32, 1, &menu.mMessage, false, 10, 2, 0, 0);
         DrawNextLabel(menu);
-        row     = 0;
-        u8 skip = menu.mListPage * 4;
+        row  = 0;
+        skip = menu.mListPage * 4;
         for (i = 0; i < menu.mCount; ++i) {
             if (row >= 4) {
                 break;
@@ -133,13 +143,11 @@ namespace MultiMenu {
                                  sequence, 0);
                 }
             }
-            u8 palette = menu.mObjPalette.mFirstPalette;
-            u16 tile   = menu.mObjChars.mTileOffset;
-            MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 24, 40 + row * 24, tile,
-                                                               palette, 2, 122, 0);
+            DrawMainCell(&menu.mCells, &menu.mAnimations, 24, 40 + row * 24, menu.mObjChars, menu.mObjPalette, 2, 122, 0);
             ++row;
         }
-        DrawNextButton(menu);
+        next = MenuManager::GetInstance()->GetButtonState(0) ? 18 : 17;
+        DrawNextButton(menu, next);
     }
 
     inline void DrawLotinActions(LotinMenu &menu, bool canContinue) {
@@ -187,13 +195,12 @@ namespace MultiMenu {
         menu.mMessage.SetMessage(25);
         menu.DrawMessage(menu.mText, 32, 1, &menu.mMessage, false, 29, 43, 0, 0);
         {
-            s32 spacing = 24;
             s32 offset;
+            s32 spacing = 24;
+            offset      = 8;
             if (data_020ddb30->mLanguage == 1) {
                 offset  = 8;
                 spacing = 0;
-            } else {
-                offset = 8;
             }
             menu.mMessage.SetMessage(179);
             s32 y = MenuManager::GetInstance()->GetButtonState(first) ? 151 : 150;
@@ -209,19 +216,21 @@ namespace MultiMenu {
             menu.DrawMessage(menu.mText, 32, 0, &menu.mMessage, false, 150 + offset, y, 0, 0);
         }
         {
+            u16 tile;
             u8 palette;
             u8 sequence = MenuManager::GetInstance()->GetButtonState(first) ? 18 : 17;
             palette     = menu.mObjPalette.mFirstPalette;
-            u16 tile    = menu.mObjChars.mTileOffset;
+            tile        = menu.mObjChars.mTileOffset;
             s32 y       = MenuManager::GetInstance()->GetButtonState(first) ? 145 : 144;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 64, y, tile, palette, 2,
                                                                sequence, 0);
         }
         {
             u8 sequence = MenuManager::GetInstance()->GetButtonState(first + 1) ? 18 : 17;
-            u8 palette  = menu.mObjPalette.mFirstPalette;
-            u16 tile    = menu.mObjChars.mTileOffset;
-            s32 y       = MenuManager::GetInstance()->GetButtonState(first + 1) ? 145 : 144;
+            u16 tile;
+            u8 palette = menu.mObjPalette.mFirstPalette;
+            tile       = menu.mObjChars.mTileOffset;
+            s32 y      = MenuManager::GetInstance()->GetButtonState(first + 1) ? 145 : 144;
             MenuManager::GetInstance()->GetMainOam()->DrawCell(&menu.mCells, &menu.mAnimations, 144, y, tile, palette, 2,
                                                                sequence, 0);
         }

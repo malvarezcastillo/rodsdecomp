@@ -152,12 +152,6 @@ namespace MultiMenu {
         }
     };
 
-    inline void SetPartyDisplay(MenuManager *menu, bool enabled) {
-        menu->mUnk_EBD[0] = enabled;
-        menu->mUnk_EBD[1] = enabled;
-        menu->mUnk_EBD[2] = enabled;
-    }
-
     cMultiLotinSingle::cMultiLotinSingle() :
         mMessage(64 * data_020ddb30->GetTextCapacityMultiplier()),
         mMessageBuffer(0),
@@ -195,33 +189,13 @@ namespace MultiMenu {
                     mBonusTypes[i] = 0xFF;
                 }
             }
-            mPageCount                    = (mCount - 1) / 6 + 1;
-            mListPage                     = 0;
-            mIndex                        = 0;
-            mShowDetails                  = false;
-            mPaletteTimer                 = 0;
-            mPaletteFrame                 = 0;
-            cCharacterManager *characters = data_020ddb08;
-            for (u32 i = 0; i < 32; ++i) {
-                cCharacter *character = characters->GetCharacter(i);
-                if (character) {
-                    if (character->IsDead()) {
-                        character->func_0204ccd0(9999, false);
-                    }
-                    character->mStats.Refresh(0xFFFF, 0xFFFF);
-                }
-            }
-            SetPartyDisplay(MenuManager::GetInstance(), true);
-            for (u8 i = 0; i < 3; ++i) {
-                MenuManager::GetInstance()->mUnk_EC0[i] = 0;
-                MenuManager::GetInstance()->mUnk_EC3[i] = 0;
-                MenuManager::GetInstance()->mUnk_EC6[i] = 0;
-            }
-            if (data_020ddb30->mFloor == 15) {
-                data_020ddb30->mFlags->Set(89);
-            } else if (data_020ddb30->mFloor == 30) {
-                data_020ddb30->mFlags->Set(90);
-            }
+            mPageCount    = (mCount - 1) / 6 + 1;
+            mListPage     = 0;
+            mIndex        = 0;
+            mShowDetails  = false;
+            mPaletteTimer = 0;
+            mPaletteFrame = 0;
+            RestoreParty(false);
             this->SetPage(0);
         }
         MenuManager::GetInstance()->mItemId = 0;
@@ -697,6 +671,14 @@ namespace MultiMenu {
     }
 
     void cMultiLotinSingle::DrawTimer() {}
+} // namespace MultiMenu
+
+#include "Menu/LotinInput.hpp"
+
+namespace MultiMenu {
+    bool LotinMenu::CheckRow(MenuTouch *touch, u8 *result, u8 *row) {
+        return CheckLotinRow(*this, touch, 7, 6, result, row);
+    }
 } // namespace MultiMenu
 
 #include "Menu/LotinDetails.hpp"
