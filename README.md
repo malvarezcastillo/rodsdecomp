@@ -18,11 +18,11 @@ The full build links every module and reproduces the ROM. Code that has not been
 - NitroSDK (except the BIOS calls) and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
 - The GameSpy SDK, used for online play (`libs/gamespy`)
-- NitroDWC, Nintendo Wi-Fi Connection, except part of the program for the connection settings (`libs/NitroDWC`)
+- NitroDWC, Nintendo Wi-Fi Connection, except one file (`libs/NitroDWC`)
 - Most of the Metrowerks C library and C++ runtime (`libs/msl`)
 - Lua 5.1.3, the script engine (`libs/lua`)
 - Doug Lea's malloc 2.8.3, the allocator (`libs/dlmalloc`)
-- The first parts of the game itself: memory, files, resources, fonts, items, skills, quests, the base classes of scenes and menus, and some overlays (`src`)
+- Part of the game itself: memory, files, resources, fonts, sound, wireless play, scripts, items, skills, quests, the base classes of scenes and menus, and some overlays (`src`)
 
 Run `ninja report` to get the current progress figures.
 
