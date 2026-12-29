@@ -50,7 +50,7 @@ void cSkillInfo::Init() {
         mSkills[i].mMasteries[4].mSkillId = -1;
         mSkills[i].mMasteries[4].mLevel   = -1;
         mSkills[i].mCondition             = -1;
-        mUnk_2C2[i]                       = 0;
+        mSkillStates[i]                   = 0;
     }
 }
 

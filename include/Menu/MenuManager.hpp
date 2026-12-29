@@ -42,7 +42,7 @@ public:
     /* 0E9A */ u8 mUnk_E9A[2];
     /* 0E9C */ s32 mUnk_E9C;
     /* 0EA0 */ s32 mUnk_EA0;
-    /* 0EA4 */ u16 mSkillId;
+    /* 0EA4 */ s16 mSkillId;
     /* 0EA6 */ u8 mUnk_EA6[2];
     /* 0EA8 */ s32 mUnk_EA8;
     /* 0EAC */ s32 mUnk_EAC;
@@ -93,7 +93,8 @@ public:
     /* 1024 */ s32 mPreviousMainMenuId;
     /* 1028 */ s32 mPreviousMode;
     /* 102C */ s32 mMode;
-    /* 1030 */ u8 mUnk_1030[8];
+    /* 1030 */ s32 mCharacterSource;
+    /* 1034 */ u8 mUnk_1034[4];
     /* 1038 */ cFieldMenuMode *mSubMenu;
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */

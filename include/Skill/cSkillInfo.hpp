@@ -24,7 +24,7 @@ public:
     /* 000 (vtable) */
     /* 004 */ s16 mSkillCount;
     /* 006 */ Skill mSkills[25];
-    /* 2C2 */ u8 mUnk_2C2[25];
+    /* 2C2 */ u8 mSkillStates[25];
     /* 2DC */
 
     cSkillInfo();
