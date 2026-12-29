@@ -150,10 +150,13 @@ inline void DrawMainCell(MenuCells *cells, MenuAnimations *animations, s16 x, s1
     menu->GetMainOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
 }
 
+inline void DrawMainCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, u16 tile, u8 palette, int priority,
+                         u16 sequence, u16 frame) {
+    MenuManager::GetInstance()->GetMainOam()->DrawCell(cells, animations, x, y, tile, palette, priority, sequence, frame);
+}
+
 inline void DrawDetailsButton(u8 index, const bool &switching, MenuCells *cells, MenuAnimations *animations,
                               const cNtrObjChrVrmBlk &chars, const cNtrPltRamBlk &colors) {
-    u8 palette;
-    u16 tile;
     bool details = false;
     if (MenuManager::GetInstance()->GetButtonState(index) || switching ||
         MenuManager::GetInstance()->GetSubMenu()->mMenuId == 6) {
@@ -165,10 +168,7 @@ inline void DrawDetailsButton(u8 index, const bool &switching, MenuCells *cells,
     } else {
         sequence = details ? DETAILS_BUTTON_DOWN : DETAILS_BUTTON;
     }
-    palette           = colors.mFirstPalette;
-    tile              = chars.mTileOffset;
-    MenuManager *menu = MenuManager::GetInstance();
-    menu->GetMainOam()->DrawCell(cells, animations, 224, 0, tile, palette, 2, sequence, 0);
+    DrawMainCell(cells, animations, 224, 0, chars.mTileOffset, colors.mFirstPalette, 2, sequence, 0);
 }
 
 inline void DrawSubCell(MenuCells *cells, MenuAnimations *animations, s16 x, s16 y, const cNtrObjChrVrmBlk &chars,

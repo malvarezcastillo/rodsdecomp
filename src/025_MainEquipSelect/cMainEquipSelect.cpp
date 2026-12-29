@@ -97,6 +97,9 @@ public:
     void DrawText();
     void DrawNotice();
     void DrawButtons();
+    u8 GetSlotIcon() {
+        return sSlotIcons[MenuManager::GetInstance()->mEquipSlot];
+    }
     void ClearText();
     void SetPaletteFrame(u8 frame);
     void InitList();
@@ -508,7 +511,6 @@ void cMainEquipSelect::DrawNotice() {
     this->DrawMessage(mText, 32, color, &menu->mMenuMessage, false, 10, 178, 0, 0);
 }
 
-// Not matching yet: two registers are swapped. The original keeps the palette of the details button in r7 and a zero in r6.
 void cMainEquipSelect::DrawButtons() {
     if (MenuManager::GetInstance()->mItemId != 0xff && mCanEquip) {
         MenuButtonSequence sequence = GetButtonSequence(2, ACTION_BUTTON, ACTION_BUTTON_DOWN);
@@ -530,7 +532,7 @@ void cMainEquipSelect::DrawButtons() {
             DrawMainAnimation(mPrevious, 4, 24, mObjChars, mObjPalette, 2);
         }
     }
-    u8 icon = sSlotIcons[MenuManager::GetInstance()->mEquipSlot];
+    u8 icon = this->GetSlotIcon();
     DrawMainCell(&mCells, &mAnimations, 168, 27, mObjChars, mObjPalette, 2, icon, 0);
     DrawMainCell(&mCells, &mAnimations, 196, 25, mObjChars, mObjPalette, 2, 136, 0);
     s32 back = MenuManager::GetInstance()->GetButtonState(0);

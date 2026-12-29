@@ -115,6 +115,12 @@ public:
     void DrawNotice();
 
     void DrawButtons();
+    s32 GetCursorPriority() {
+        if (mHelmetDisabled && MenuManager::GetInstance()->mEquipSlot == 2) {
+            return 0x401;
+        }
+        return 0x402;
+    }
     void ClearText();
     void SetPaletteFrame(u8 frame);
     void SelectCharacter(u8 member);
@@ -513,8 +519,6 @@ void cMainEquip::DrawNotice() {
     this->DrawMessage(mText, 32, color, &menu->mMenuMessage, false, 10, 178, 0, 0);
 }
 
-// Not matching yet: two pairs of registers are swapped. The original keeps the palette of the details button in r6 and a
-// zero in r5, and later the priority of the cursor in r4 and its y in r5.
 void cMainEquip::DrawButtons() {
     s32 back = MenuManager::GetInstance()->GetButtonState(0);
     DrawMainCell(&mCells, &mAnimations, 224, 176, mObjChars, mObjPalette, 0, (u8) back, 0);
@@ -584,7 +588,7 @@ void cMainEquip::DrawButtons() {
     if (mSlot == 0xff) {
         return;
     }
-    s32 priority         = mHelmetDisabled && MenuManager::GetInstance()->mEquipSlot == 2 ? 0x401 : 0x402;
+    s32 priority         = this->GetCursorPriority();
     u8 y                 = 40 + mSlot * 16;
     PaletteTiming timing = sPaletteTiming;
     if (++mFrameTimer >= timing.frames[mPaletteFrame]) {
@@ -612,7 +616,10 @@ void cMainEquip::DrawButtons() {
                 continue;
             }
             if (slot != i) {
-                DrawMainCell(&mCells, &mAnimations, 16, 40 + i * 16, mObjChars, mObjPalette, priority, 107, 0);
+                u8 palette = mObjPalette.mFirstPalette;
+                u16 tile   = mObjChars.mTileOffset;
+                MenuManager::GetInstance()->GetMainOam()->DrawCell(&mCells, &mAnimations, 16, 40 + i * 16, tile, palette,
+                                                                   priority, 107, 0);
             }
         }
     }
