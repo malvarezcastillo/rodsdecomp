@@ -29,17 +29,17 @@ enum ItemType {
     ITEM_TYPE_COUNT
 };
 
-enum EquipSlot {
-    SLOT_RIGHT_HAND,
-    SLOT_LEFT_HAND,
-    SLOT_BOTH_HANDS,
-    SLOT_HELMET,
-    SLOT_ARMOR,
-    SLOT_CLOAK,
-    SLOT_SHOES,
-    SLOT_ACCESSORY,
-    SLOT_ARROW,
-    SLOT_NONE
+enum EquipKind {
+    EQUIP_RIGHT_HAND,
+    EQUIP_LEFT_HAND,
+    EQUIP_BOTH_HANDS,
+    EQUIP_HELMET,
+    EQUIP_ARMOR,
+    EQUIP_CLOAK,
+    EQUIP_SHOES,
+    EQUIP_ACCESSORY,
+    EQUIP_ARROW,
+    EQUIP_NONE
 };
 
 class cItemBase {
@@ -68,8 +68,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_NONE;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_NONE;
     }
     virtual s16 GetAttack() {
         return 0;
@@ -221,8 +221,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -234,8 +234,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -247,8 +247,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_BOTH_HANDS;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_BOTH_HANDS;
     }
 };
 
@@ -260,8 +260,8 @@ public:
     virtual s32 vfunc_1C() {
         return 1;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -273,8 +273,8 @@ public:
     virtual s32 vfunc_1C() {
         return 1;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_BOTH_HANDS;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_BOTH_HANDS;
     }
 };
 
@@ -286,8 +286,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -299,8 +299,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_BOTH_HANDS;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_BOTH_HANDS;
     }
 };
 
@@ -312,8 +312,8 @@ public:
     virtual s32 vfunc_1C() {
         return 2;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -325,8 +325,8 @@ public:
     virtual s32 vfunc_1C() {
         return 2;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -338,8 +338,8 @@ public:
     virtual s32 vfunc_1C() {
         return 1;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_BOTH_HANDS;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_BOTH_HANDS;
     }
 };
 
@@ -351,8 +351,8 @@ public:
     virtual s32 vfunc_1C() {
         return 0;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_BOTH_HANDS;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_BOTH_HANDS;
     }
 };
 
@@ -364,8 +364,8 @@ public:
     virtual s32 vfunc_1C() {
         return 2;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_RIGHT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_RIGHT_HAND;
     }
 };
 
@@ -386,8 +386,8 @@ public:
     virtual s32 vfunc_1C() {
         return 1;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_ARROW;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_ARROW;
     }
     virtual s16 GetAttack() {
         return mAttack;
@@ -452,8 +452,8 @@ public:
     virtual ItemType GetType() {
         return ITEM_SHIELD;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_LEFT_HAND;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_LEFT_HAND;
     }
 };
 
@@ -462,8 +462,8 @@ public:
     virtual ItemType GetType() {
         return ITEM_HELMET;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_HELMET;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_HELMET;
     }
 };
 
@@ -472,8 +472,8 @@ public:
     virtual ItemType GetType() {
         return ITEM_ARMOR;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_ARMOR;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_ARMOR;
     }
 };
 
@@ -482,8 +482,8 @@ public:
     virtual ItemType GetType() {
         return ITEM_CLOAK;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_CLOAK;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_CLOAK;
     }
 };
 
@@ -492,8 +492,8 @@ public:
     virtual ItemType GetType() {
         return ITEM_SHOES;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_SHOES;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_SHOES;
     }
 };
 
@@ -502,7 +502,7 @@ public:
     virtual ItemType GetType() {
         return ITEM_ACCESSORY;
     }
-    virtual EquipSlot GetEquipSlot() {
-        return SLOT_ACCESSORY;
+    virtual EquipKind GetEquipSlot() {
+        return EQUIP_ACCESSORY;
     }
 };

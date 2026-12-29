@@ -52,7 +52,10 @@ public:
     /* 0EBA */ bool mUnk_EBA;
     /* 0EBB */ bool mUnk_EBB;
     /* 0EBC */ bool mEquipped;
-    /* 0EBD */ u8 mUnk_EBD[0xF];
+    /* 0EBD */ u8 mUnk_EBD[0xC];
+    /* 0EC9 */ bool mUnk_EC9;
+    /* 0ECA */ bool mUnk_ECA;
+    /* 0ECB */ bool mUnk_ECB;
     /* 0ECC */ u16 mQuestView;
     /* 0ECE */ u8 mUnk_ECE;
     /* 0ECF */ bool mUnk_ECF;
@@ -79,7 +82,9 @@ public:
     /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
     /* 1013 */ bool mUnk_1013;
-    /* 1014 */ u8 mUnk_1014[0xC];
+    /* 1014 */ u8 mUnk_1014[4];
+    /* 1018 */ u16 mUnk_1018;
+    /* 101A */ u8 mUnk_101A[6];
     /* 1020 */ s32 mPreviousSubMenuId;
     /* 1024 */ s32 mPreviousMainMenuId;
     /* 1028 */ s32 mPreviousMode;
@@ -157,6 +162,8 @@ public:
     void InitVram(u32 bg, u32 obj, u32 subBg, u32 subObj);
     void func_02061f24(s32 arg);
     s32 GetTownIndex(s32 mapType);
+    void func_02061cf4(u8 value);
+    void func_02061d0c(u8 value);
     void SetCharacterSlot(u8 value);
     u8 GetCharacterSlot();
     void SetMenuMessage(s32 id);

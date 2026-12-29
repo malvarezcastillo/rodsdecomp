@@ -2093,7 +2093,7 @@ int Lua_BreakUnitEquipment(lua_State *state) {
             gJobData.SetWeaponAppearance(appearance.mJob, left, leftId, right, &appearance);
             break;
         }
-        case SLOT_BOTH_HANDS:
+        case SLOT_HELMET:
             appearance.mUnk_18 = 0xFFFF;
             break;
     }

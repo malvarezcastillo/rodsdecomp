@@ -1489,6 +1489,14 @@ src/Main/Skill/cSkillDatabase.cpp:
     .data       start:0x020c8c54 end:0x020c8d70
     .bss        start:0x0214b538 end:0x0214b53c
 
+src/Main/Item/Inventory.cpp:
+    .text       start:0x0209194c end:0x02094a90
+    .init       start:0x020ae25c end:0x020ae27c
+    .rodata     start:0x020b9088 end:0x020b9a6c
+    .ctor       start:0x020badec end:0x020badf0
+    .data       start:0x020c8d70 end:0x020c8d78
+    .bss        start:0x0214b53c end:0x0214bb5c
+
 src/Main/Character/cFnpcParamDatabase.cpp:
     complete
     .text       start:0x02094a90 end:0x02094d9c

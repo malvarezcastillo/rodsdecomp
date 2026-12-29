@@ -109,6 +109,8 @@ struct GameData {
     u8 GetShopGoodwill(s8 town);
     u8 GetShopGoodwill2(s8 town);
     void SetShopGoodwill(u8 town, u8 level, s32 amount);
+    bool func_02075458();
+    bool func_020754b4();
     void SetShopGoodwill2(u8 town, u8 level, s32 amount);
 };
 

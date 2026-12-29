@@ -112,6 +112,7 @@ public:
     void ClearFlag(u32 flag) {
         mFlags &= ~flag;
     }
+    void func_0204f040(s32 amount, s32 type, s32 arg);
     void func_0204ccd0(s32 hp, bool arg);
     static s32 Direction4(u16 angle);
     static s32 Direction8(u16 angle);

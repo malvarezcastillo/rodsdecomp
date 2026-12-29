@@ -2466,7 +2466,7 @@ func_0204ee14 kind:function(thumb,size=0x1c) addr:0x0204ee14
 func_0204ee30 kind:function(thumb,size=0x30) addr:0x0204ee30
 func_0204ee60 kind:function(thumb,size=0x184) addr:0x0204ee60
 func_0204efe4 kind:function(thumb,size=0x5c) addr:0x0204efe4
-func_0204f040 kind:function(thumb,size=0x8c) addr:0x0204f040
+_ZN10cCharacter13func_0204f040Eiii kind:function(thumb,size=0x8c) addr:0x0204f040
 func_0204f0cc kind:function(thumb,size=0x4) addr:0x0204f0cc
 func_0204f0d0 kind:function(thumb,size=0x8) addr:0x0204f0d0
 func_0204f0d8 kind:function(thumb,size=0x8) addr:0x0204f0d8
@@ -2959,9 +2959,9 @@ func_020619d0 kind:function(thumb,size=0x218) addr:0x020619d0
 func_02061be8 kind:function(thumb,size=0xb0) addr:0x02061be8
 func_02061c98 kind:function(thumb,size=0x20) addr:0x02061c98
 _ZN11MenuManager8InitVramEjjjj kind:function(thumb,size=0x3c) addr:0x02061cb8
-func_02061cf4 kind:function(thumb,size=0xc) addr:0x02061cf4
+_ZN11MenuManager13func_02061cf4Eh kind:function(thumb,size=0xc) addr:0x02061cf4
 func_02061d00 kind:function(thumb,size=0xc) addr:0x02061d00
-func_02061d0c kind:function(thumb,size=0xc) addr:0x02061d0c
+_ZN11MenuManager13func_02061d0cEh kind:function(thumb,size=0xc) addr:0x02061d0c
 func_02061d18 kind:function(thumb,size=0xc) addr:0x02061d18
 _ZN11MenuManager16SetCharacterSlotEh kind:function(thumb,size=0xc) addr:0x02061d24
 _ZN11MenuManager16GetCharacterSlotEv kind:function(thumb,size=0xc) addr:0x02061d30
@@ -3400,8 +3400,8 @@ _ZN8GameData15SetShopGoodwillEhhi kind:function(thumb,size=0x34) addr:0x020753a8
 func_020753dc kind:function(thumb,size=0x24) addr:0x020753dc
 _ZN8GameData16SetShopGoodwill2Ehhi kind:function(thumb,size=0x34) addr:0x02075400
 func_02075434 kind:function(thumb,size=0x24) addr:0x02075434
-func_02075458 kind:function(thumb,size=0x5c) addr:0x02075458
-func_020754b4 kind:function(thumb,size=0x6c) addr:0x020754b4
+_ZN8GameData13func_02075458Ev kind:function(thumb,size=0x5c) addr:0x02075458
+_ZN8GameData13func_020754b4Ev kind:function(thumb,size=0x6c) addr:0x020754b4
 func_02075520 kind:function(thumb,size=0x5c) addr:0x02075520
 func_0207557c kind:function(thumb,size=0x13c) addr:0x0207557c
 func_020756b8 kind:function(thumb,size=0x3a8) addr:0x020756b8
@@ -4427,125 +4427,125 @@ _ZN10cSkillData8vfunc_20Ev kind:function(arm,size=0x8) addr:0x0209192c
 _ZN10cSkillData8vfunc_1CEv kind:function(arm,size=0x8) addr:0x02091934
 _ZN10cSkillData8vfunc_0CEv kind:function(arm,size=0x8) addr:0x0209193c
 _ZN10cSkillData7GetNameEv kind:function(arm,size=0x8) addr:0x02091944
-func_0209194c kind:function(thumb,size=0x14) addr:0x0209194c
-func_02091960 kind:function(thumb,size=0x30) addr:0x02091960
-func_02091990 kind:function(thumb,size=0x1c) addr:0x02091990
-func_020919ac kind:function(thumb,size=0x18) addr:0x020919ac
-func_020919c4 kind:function(thumb,size=0xa) addr:0x020919c4
-func_020919d0 kind:function(thumb,size=0x8) addr:0x020919d0
-func_020919d8 kind:function(thumb,size=0x1a) addr:0x020919d8
-func_020919f4 kind:function(thumb,size=0x18) addr:0x020919f4
-func_02091a0c kind:function(thumb,size=0x1a) addr:0x02091a0c
-func_02091a28 kind:function(thumb,size=0x48) addr:0x02091a28
-func_02091a70 kind:function(thumb,size=0x20) addr:0x02091a70
-func_02091a90 kind:function(thumb,size=0x1c) addr:0x02091a90
-func_02091aac kind:function(thumb,size=0x18) addr:0x02091aac
-func_02091ac4 kind:function(thumb,size=0x26) addr:0x02091ac4
-func_02091aec kind:function(thumb,size=0x10) addr:0x02091aec
-func_02091afc kind:function(thumb,size=0x2a) addr:0x02091afc
-func_02091b28 kind:function(thumb,size=0xcc) addr:0x02091b28
-func_02091bf4 kind:function(thumb,size=0x2c) addr:0x02091bf4
+_ZN16EquipmentBonuses5ClearEv kind:function(thumb,size=0x14) addr:0x0209194c
+_ZN16EquipmentBonuses3AddEts kind:function(thumb,size=0x30) addr:0x02091960
+_ZN16EquipmentBonuses3GetEt kind:function(thumb,size=0x1c) addr:0x02091990
+_ZN9ItemStack3AddEii kind:function(thumb,size=0x18) addr:0x020919ac
+_Z3Maxii kind:function(thumb,size=0xa) addr:0x020919c4 local
+_Z3Minii kind:function(thumb,size=0x8) addr:0x020919d0 local
+_ZN9ItemStack6RemoveEj kind:function(thumb,size=0x1a) addr:0x020919d8
+_ZN9CardStack3AddEii kind:function(thumb,size=0x18) addr:0x020919f4
+_ZN9CardStack6RemoveEj kind:function(thumb,size=0x1a) addr:0x02091a0c
+_ZN9Equipment4InitE8ItemTypei kind:function(thumb,size=0x48) addr:0x02091a28
+_ZN9Equipment7AddCardEi kind:function(thumb,size=0x20) addr:0x02091a70
+_ZN9Equipment10CountCardsEv kind:function(thumb,size=0x1c) addr:0x02091a90
+_ZN9Equipment12HasEmptySlotEv kind:function(thumb,size=0x18) addr:0x02091aac
+_ZN12EquipmentSet5CountEv kind:function(thumb,size=0x26) addr:0x02091ac4
+_Z7InRangeiii kind:function(thumb,size=0x10) addr:0x02091aec
+_ZN14InventoryEntry4InitE8ItemTypei kind:function(thumb,size=0x2a) addr:0x02091afc
+_ZN9InventoryC1Ev kind:function(thumb,size=0xcc) addr:0x02091b28
+_ZN9Inventory6CreateEv kind:function(thumb,size=0x2c) addr:0x02091bf4
 _ZN9Inventory11GetInstanceEv kind:function(thumb,size=0xc) addr:0x02091c20
-func_02091c2c kind:function(thumb,size=0x42a) addr:0x02091c2c
-func_02092058 kind:function(thumb,size=0x20) addr:0x02092058
+_ZN9Inventory4InitEb kind:function(thumb,size=0x42a) addr:0x02091c2c
+_Z19SetRecruitEquipmenti9EquipSlot8ItemTypei kind:function(thumb,size=0x20) addr:0x02092058 local
 _ZN9Inventory8AddMoneyEi kind:function(thumb,size=0x18) addr:0x02092078
-func_02092090 kind:function(thumb,size=0x8) addr:0x02092090
+_Z3Minjj kind:function(thumb,size=0x8) addr:0x02092090 local
 _ZN9Inventory13SubtractMoneyEj kind:function(thumb,size=0x12) addr:0x02092098
 _ZN9Inventory8SetMoneyEi kind:function(thumb,size=0x14) addr:0x020920ac
-func_020920c0 kind:function(thumb,size=0xc) addr:0x020920c0
-func_020920cc kind:function(thumb,size=0x140) addr:0x020920cc
-func_0209220c kind:function(thumb,size=0x40) addr:0x0209220c
-func_0209224c kind:function(thumb,size=0x60) addr:0x0209224c
-func_020922ac kind:function(thumb,size=0x3e) addr:0x020922ac
-func_020922ec kind:function(thumb,size=0x60) addr:0x020922ec
-func_0209234c kind:function(thumb,size=0x60) addr:0x0209234c
-func_020923ac kind:function(thumb,size=0x44) addr:0x020923ac
-func_020923f0 kind:function(thumb,size=0x44) addr:0x020923f0
-func_02092434 kind:function(thumb,size=0x64) addr:0x02092434
-func_02092498 kind:function(thumb,size=0x48) addr:0x02092498
-func_020924e0 kind:function(thumb,size=0xa8) addr:0x020924e0
-func_02092588 kind:function(thumb,size=0x74) addr:0x02092588
+_Z7GroupOf8ItemType kind:function(thumb,size=0xc) addr:0x020920c0 local
+_Z8FindItem8ItemTypeiP14InventoryEntryiPi kind:function(thumb,size=0x140) addr:0x020920cc local
+_Z10InsertItemP14InventoryEntryii8ItemTypei kind:function(thumb,size=0x40) addr:0x0209220c local
+_Z15InsertEquipmentP14InventoryEntryiiPK9Equipment kind:function(thumb,size=0x60) addr:0x0209224c local
+_Z9EraseItemP14InventoryEntryii kind:function(thumb,size=0x3e) addr:0x020922ac local
+_ZN9Inventory14IncrementCountE8ItemType kind:function(thumb,size=0x60) addr:0x020922ec
+_ZN9Inventory14DecrementCountE8ItemType kind:function(thumb,size=0x60) addr:0x0209234c
+_ZN9Inventory21IncrementStorageCountE8ItemType kind:function(thumb,size=0x44) addr:0x020923ac
+_ZN9Inventory21DecrementStorageCountE8ItemType kind:function(thumb,size=0x44) addr:0x020923f0
+_ZN9Inventory13GetStartIndexEi8ItemType kind:function(thumb,size=0x64) addr:0x02092434
+_ZN9Inventory8GetItemsEiPP14InventoryEntryPi kind:function(thumb,size=0x48) addr:0x02092498
+_ZN9Inventory8FitsSlotE8ItemTypeibb kind:function(thumb,size=0xa8) addr:0x020924e0
+_ZN9Inventory8GetCountE8ItemTypei kind:function(thumb,size=0x74) addr:0x02092588
 _ZN9Inventory12CheckItemAddE8ItemTypeiiPii kind:function(thumb,size=0x188) addr:0x020925fc
-func_02092784 kind:function(thumb,size=0x16c) addr:0x02092784
-_ZN9Inventory7AddItemE8ItemTypeiibb kind:function(thumb,size=0x170) addr:0x020928f0
-func_02092a60 kind:function(thumb,size=0x104) addr:0x02092a60
+_ZN9Inventory15MovableQuantityEi8ItemTypeiPiS1_ kind:function(thumb,size=0x16c) addr:0x02092784
+_ZN9Inventory7AddItemE8ItemTypeiibi kind:function(thumb,size=0x170) addr:0x020928f0
+_ZN9Inventory8RemoveAtE8ItemTypeiii kind:function(thumb,size=0x104) addr:0x02092a60
 _ZN9Inventory10RemoveItemE8ItemTypeiii kind:function(thumb,size=0x128) addr:0x02092b64
-func_02092c8c kind:function(thumb,size=0x94) addr:0x02092c8c
-func_02092d20 kind:function(thumb,size=0x68) addr:0x02092d20
-func_02092d88 kind:function(thumb,size=0x68) addr:0x02092d88
+_ZN9Inventory8MoveItemEi8ItemTypeii kind:function(thumb,size=0x94) addr:0x02092c8c
+_ZN9Inventory9GetItemIdE8ItemTypeii kind:function(thumb,size=0x68) addr:0x02092d20
+_ZN9Inventory12GetItemCountE8ItemTypeii kind:function(thumb,size=0x68) addr:0x02092d88
 _ZN9Inventory11GetQuantityE8ItemTypeii kind:function(thumb,size=0x7e) addr:0x02092df0
-func_02092e70 kind:function(thumb,size=0x3a) addr:0x02092e70
-func_02092eac kind:function(thumb,size=0x24) addr:0x02092eac
-func_02092ed0 kind:function(thumb,size=0x24) addr:0x02092ed0
-func_02092ef4 kind:function(thumb,size=0x5c) addr:0x02092ef4
-func_02092f50 kind:function(thumb,size=0x10) addr:0x02092f50
-func_02092f60 kind:function(thumb,size=0x20) addr:0x02092f60
-func_02092f80 kind:function(thumb,size=0x71c) addr:0x02092f80
-func_0209369c kind:function(thumb,size=0x38) addr:0x0209369c
+_ZN9Inventory9GetNameIdE8ItemTypei kind:function(thumb,size=0x3a) addr:0x02092e70
+_ZN9Inventory8GetPriceE8ItemTypei kind:function(thumb,size=0x24) addr:0x02092eac
+_ZN9Inventory12GetSellPriceE8ItemTypei kind:function(thumb,size=0x24) addr:0x02092ed0
+_ZN9Inventory14GetMaxQuantityE8ItemTypeii kind:function(thumb,size=0x5c) addr:0x02092ef4
+_ZN9Inventory20GetConsumptionEffectEi kind:function(thumb,size=0x10) addr:0x02092f50
+_ZN9Inventory18GetConsumptionTypeEi kind:function(thumb,size=0x20) addr:0x02092f60
+_ZN9Inventory7UseItemEijibPiS0_ kind:function(thumb,size=0x71c) addr:0x02092f80
+_ZN9Inventory17GetEquipmentEntryEii kind:function(thumb,size=0x38) addr:0x0209369c
 _ZN9Inventory12AddEquipmentE8ItemTypeib kind:function(thumb,size=0x70) addr:0x020936d4
-func_02093744 kind:function(thumb,size=0x98) addr:0x02093744
-func_020937dc kind:function(thumb,size=0x54) addr:0x020937dc
-func_02093830 kind:function(thumb,size=0x84) addr:0x02093830
-func_020938b4 kind:function(thumb,size=0x80) addr:0x020938b4
-func_02093934 kind:function(thumb,size=0x78) addr:0x02093934
-func_020939ac kind:function(thumb,size=0x34) addr:0x020939ac
-func_020939e0 kind:function(thumb,size=0xfc) addr:0x020939e0
-func_02093adc kind:function(thumb,size=0x80) addr:0x02093adc
-func_02093b5c kind:function(thumb,size=0xc) addr:0x02093b5c
-func_02093b68 kind:function(thumb,size=0x20) addr:0x02093b68
+_ZN9Inventory12AddEquipmentEPK9Equipmenti kind:function(thumb,size=0x98) addr:0x02093744
+_ZN9Inventory15RemoveEquipmentEii kind:function(thumb,size=0x54) addr:0x020937dc
+_ZN9Inventory13MoveEquipmentEii kind:function(thumb,size=0x84) addr:0x02093830
+_ZN9Inventory14CountEquipmentEiibb kind:function(thumb,size=0x80) addr:0x020938b4
+_ZN9Inventory12CanEquipTypeEii8ItemTypeib kind:function(thumb,size=0x78) addr:0x02093934
+_ZN9Inventory8CanEquipEiii8ItemTypei kind:function(thumb,size=0x34) addr:0x020939ac
+_ZN9Inventory5EquipEi9EquipSlotii kind:function(thumb,size=0xfc) addr:0x020939e0
+_ZN9Inventory5EquipEiiiPK9Equipment kind:function(thumb,size=0x80) addr:0x02093adc
+_ZN9Inventory12CopyToLeaderEi kind:function(thumb,size=0xc) addr:0x02093b5c
+_ZN9Inventory16CopyEquipmentSetEii kind:function(thumb,size=0x20) addr:0x02093b68
 _ZN9Inventory13CopyEquipmentEii kind:function(thumb,size=0x28) addr:0x02093b88
-func_02093bb0 kind:function(thumb,size=0x30) addr:0x02093bb0
-func_02093be0 kind:function(thumb,size=0x28) addr:0x02093be0
-func_02093c08 kind:function(thumb,size=0x44) addr:0x02093c08
-func_02093c4c kind:function(thumb,size=0x18) addr:0x02093c4c
+_ZN9Inventory17TransferEquipmentEii kind:function(thumb,size=0x30) addr:0x02093bb0
+_ZN9Inventory14ClearEquipmentEi kind:function(thumb,size=0x28) addr:0x02093be0
+_ZN9Inventory7UnequipEii kind:function(thumb,size=0x44) addr:0x02093c08
+_ZN9Inventory16GetEquipmentDataEii kind:function(thumb,size=0x18) addr:0x02093c4c
 _ZN9Inventory12GetEquipmentEiiP8ItemTypePi kind:function(thumb,size=0x34) addr:0x02093c64
-func_02093c98 kind:function(thumb,size=0x12) addr:0x02093c98
-func_02093cac kind:function(thumb,size=0x1c) addr:0x02093cac
+_ZN9Inventory9GetRefineEii kind:function(thumb,size=0x12) addr:0x02093c98
+_ZN9Inventory21GetEquipmentSlotCountEii kind:function(thumb,size=0x1c) addr:0x02093cac
 _ZN9Inventory16GetEquipmentCardEiii kind:function(thumb,size=0x22) addr:0x02093cc8
-func_02093cec kind:function(thumb,size=0x16) addr:0x02093cec
+_ZN9Inventory19CountEquipmentCardsEii kind:function(thumb,size=0x16) addr:0x02093cec
 _ZN9Inventory12HasEmptySlotEii kind:function(thumb,size=0x16) addr:0x02093d04
 _ZN9Inventory13FindEquipmentEiiibb kind:function(thumb,size=0xa4) addr:0x02093d1c
-func_02093dc0 kind:function(thumb,size=0x18) addr:0x02093dc0
+_ZN9Inventory15GetEquippedDataEii kind:function(thumb,size=0x18) addr:0x02093dc0
 _ZN9Inventory15GetEquippedItemEi9EquipSlotP8ItemTypePi kind:function(thumb,size=0x50) addr:0x02093dd8
-func_02093e28 kind:function(thumb,size=0x2c) addr:0x02093e28
+_ZN9Inventory17GetEquippedRefineEii kind:function(thumb,size=0x2c) addr:0x02093e28
 _ZN9Inventory20HasEmptyEquippedSlotEii kind:function(thumb,size=0x28) addr:0x02093e54
 _ZN9Inventory15GetEquippedCardEiii kind:function(thumb,size=0x3c) addr:0x02093e7c
-func_02093eb8 kind:function(thumb,size=0x30) addr:0x02093eb8
-func_02093ee8 kind:function(thumb,size=0x60) addr:0x02093ee8
-func_02093f48 kind:function(thumb,size=0xbc) addr:0x02093f48
-func_02094004 kind:function(thumb,size=0x19c) addr:0x02094004
+_ZN9Inventory18CountEquippedCardsEii kind:function(thumb,size=0x30) addr:0x02093eb8
+_ZN9Inventory18InsertEquippedCardEiii kind:function(thumb,size=0x60) addr:0x02093ee8
+_ZN9Inventory13GetRefineCostEii kind:function(thumb,size=0xbc) addr:0x02093f48
+_ZN9Inventory6RefineEiii kind:function(thumb,size=0x19c) addr:0x02094004
 _ZN9Inventory14BreakEquipmentEi9EquipSlot kind:function(thumb,size=0x1c) addr:0x020941a0
 _ZN9Inventory13CanUnequipAllEi kind:function(thumb,size=0x38) addr:0x020941bc
-func_020941f4 kind:function(thumb,size=0x30) addr:0x020941f4
-func_02094224 kind:function(thumb,size=0x88) addr:0x02094224
-func_020942ac kind:function(thumb,size=0xa) addr:0x020942ac
-func_020942b8 kind:function(thumb,size=0x5c) addr:0x020942b8
-func_02094314 kind:function(thumb,size=0x24) addr:0x02094314
+_ZN9Inventory9HasArrowsEi kind:function(thumb,size=0x30) addr:0x020941f4
+_ZN9Inventory16UpdateStackLimitEv kind:function(thumb,size=0x88) addr:0x02094224
+_Z13MaxStackLimitii kind:function(thumb,size=0xa) addr:0x020942ac local
+_ZN9Inventory14UnitStackLimitEi kind:function(thumb,size=0x5c) addr:0x020942b8
+_ZN9Inventory11GetItemNameE8ItemTypei kind:function(thumb,size=0x24) addr:0x02094314
 _ZN9Inventory18GetEquipmentNameIdE8ItemTypei kind:function(thumb,size=0x86) addr:0x02094338
 _ZN9Inventory16GetCardSlotCountE8ItemTypei kind:function(thumb,size=0x24) addr:0x020943c0
-func_020943e4 kind:function(thumb,size=0x5c) addr:0x020943e4
-func_02094440 kind:function(thumb,size=0x4c) addr:0x02094440
-func_0209448c kind:function(thumb,size=0x38) addr:0x0209448c
-func_020944c4 kind:function(thumb,size=0x26) addr:0x020944c4
-func_020944ec kind:function(thumb,size=0x4c) addr:0x020944ec
-func_02094538 kind:function(thumb,size=0x4c) addr:0x02094538
-func_02094584 kind:function(thumb,size=0x50) addr:0x02094584
+_ZN9Inventory12AddEventItemEib kind:function(thumb,size=0x5c) addr:0x020943e4
+_ZN9Inventory15RemoveEventItemEi kind:function(thumb,size=0x4c) addr:0x02094440
+_ZN9Inventory12HasEventItemEi kind:function(thumb,size=0x38) addr:0x0209448c
+_ZN9Inventory14ListEventItemsEPi kind:function(thumb,size=0x26) addr:0x020944c4
+_ZN9Inventory8FindCardEiPi kind:function(thumb,size=0x4c) addr:0x020944ec
+_ZN9Inventory10InsertCardEii kind:function(thumb,size=0x4c) addr:0x02094538
+_ZN9Inventory9EraseCardEi kind:function(thumb,size=0x50) addr:0x02094584
 _ZN9Inventory7AddCardEiib kind:function(thumb,size=0x6c) addr:0x020945d4
-func_02094640 kind:function(thumb,size=0x38) addr:0x02094640
-func_02094678 kind:function(thumb,size=0x1c) addr:0x02094678
-func_02094694 kind:function(thumb,size=0x10) addr:0x02094694
-func_020946a4 kind:function(thumb,size=0x14) addr:0x020946a4
+_ZN9Inventory10RemoveCardEii kind:function(thumb,size=0x38) addr:0x02094640
+_ZN9Inventory9GetCardIdEi kind:function(thumb,size=0x1c) addr:0x02094678
+_ZN9Inventory12GetCardCountEi kind:function(thumb,size=0x10) addr:0x02094694
+_ZN9Inventory12GetCardIndexEi kind:function(thumb,size=0x14) addr:0x020946a4
 _ZN9Inventory15GetCardQuantityEi kind:function(thumb,size=0x28) addr:0x020946b8
-func_020946e0 kind:function(thumb,size=0x74) addr:0x020946e0
-func_02094754 kind:function(thumb,size=0x68) addr:0x02094754
+_ZN9Inventory16InsertStoredCardEii kind:function(thumb,size=0x74) addr:0x020946e0
+_ZN9Inventory19ListCompatibleCardsE8ItemTypePi kind:function(thumb,size=0x68) addr:0x02094754
 _ZN9Inventory13func_020947bcEi kind:function(thumb,size=0x38) addr:0x020947bc
-func_020947f4 kind:function(thumb,size=0x6c) addr:0x020947f4
-_ZN9Inventory13func_02094860Eii kind:function(thumb,size=0x128) addr:0x02094860
-func_02094988 kind:function(thumb,size=0x44) addr:0x02094988
-func_020949cc kind:function(thumb,size=0x50) addr:0x020949cc
-func_02094a1c kind:function(thumb,size=0x28) addr:0x02094a1c
-func_02094a44 kind:function(thumb,size=0x24) addr:0x02094a44
-func_02094a68 kind:function(thumb,size=0x28) addr:0x02094a68
+_ZN9Inventory20ClearInactiveBonusesEv kind:function(thumb,size=0x6c) addr:0x020947f4
+_ZN9Inventory13func_02094860EiP12EquipmentSet kind:function(thumb,size=0x128) addr:0x02094860
+_ZN9Inventory10AddBonusesEii kind:function(thumb,size=0x44) addr:0x02094988
+_ZN9Inventory17GetEquipmentBonusEiib kind:function(thumb,size=0x50) addr:0x020949cc
+_ZN9Inventory14RecoveryAmountEii kind:function(thumb,size=0x28) addr:0x02094a1c
+_ZN9Inventory14GetBonusValuesEiPs kind:function(thumb,size=0x24) addr:0x02094a44
+_ZN16EquipmentBonusesC1Ev kind:function(thumb,size=0x28) addr:0x02094a68
 _ZN18cFnpcParamDatabaseC1Ev kind:function(thumb,size=0x1c) addr:0x02094a90
 _ZN18cFnpcParamDatabaseD1Ev kind:function(thumb,size=0x2) addr:0x02094aac
 _ZN18cFnpcParamDatabaseD0Ev kind:function(thumb,size=0xc) addr:0x02094ab0
@@ -5272,7 +5272,7 @@ func_020ae090 kind:function(thumb,size=0xcc) addr:0x020ae090
 func_020ae15c kind:function(thumb,size=0xcc) addr:0x020ae15c
 func_020ae228 kind:function(thumb,size=0x14) addr:0x020ae228
 __sinit_HeapManager.cpp kind:function(thumb,size=0x20) addr:0x020ae23c local
-__sinit_020ae25c kind:function(thumb,size=0x20) addr:0x020ae25c
+__sinit_Inventory.cpp kind:function(thumb,size=0x20) addr:0x020ae25c local
 FX_SinCosTable_ kind:data(any) addr:0x020ae27c
 FX_AtanIdxTable_ kind:data(any) addr:0x020b227c
 sTexPlttStartAddrTable kind:data(any) addr:0x020b2380 local
@@ -5945,18 +5945,13 @@ sArenas kind:data(any) addr:0x020b8f7c local
 @13666 kind:data(any) addr:0x020b8f80 local
 @11817 kind:data(any) addr:0x020b8fcc local
 colors$11514 kind:data(any) addr:0x020b901c local
-data_020b9088 kind:data(any) addr:0x020b9088
-data_020b9090 kind:data(any) addr:0x020b9090
-data_020b90cc kind:data(any) addr:0x020b90cc
-data_020b9128 kind:data(any) addr:0x020b9128
-data_020b9184 kind:data(any) addr:0x020b9184
-data_020b9186 kind:data(any) addr:0x020b9186
-data_020b9188 kind:data(any) addr:0x020b9188
-data_020b9208 kind:data(any) addr:0x020b9208
-data_020b920b kind:data(any) addr:0x020b920b
-data_020b920e kind:data(any) addr:0x020b920e
-data_020b9212 kind:data(any) addr:0x020b9212
-data_020b9298 kind:data(any) addr:0x020b9298
+sStackLimits kind:data(any) addr:0x020b9088 local
+sRules kind:data(any) addr:0x020b9090 local
+sGroups kind:data(any) addr:0x020b90cc local
+sSlotTypes kind:data(any) addr:0x020b9128 local
+sConsumptionEffects kind:data(any) addr:0x020b9184 local
+sRefineData kind:data(any) addr:0x020b9208 local
+sEquipmentBonuses kind:data(any) addr:0x020b9298 local
 @113 kind:data(any) addr:0x020b9a6c local
 data_020b9a70 kind:data(any) addr:0x020b9a70
 data_020b9a78 kind:data(any) addr:0x020b9a78
@@ -6001,7 +5996,7 @@ data_020badb0 kind:data(any) addr:0x020badb0
 data_020badc6 kind:data(any) addr:0x020badc6
 data_020badd4 kind:data(any) addr:0x020badd4
 .p__sinit_HeapManager.cpp kind:data(word) addr:0x020bade8 local
-.p__sinit_020ae25c kind:data(word) addr:0x020badec
+.p__sinit_Inventory.cpp kind:data(word) addr:0x020badec local
 sIsDispOn kind:data(any) addr:0x020bae00 local
 GXi_DmaId kind:data(any) addr:0x020bae04
 OSi_IrqCallbackInfoIndex kind:data(any) addr:0x020bae08 local
@@ -7052,7 +7047,7 @@ _ZTV14cSkillDatabase kind:data(any) addr:0x020c8c74
 _ZTS14cSkillDatabase kind:data(any) addr:0x020c8c84
 _ZTV10cSkillData kind:data(any) addr:0x020c8c98
 @stringBase0 kind:data(any) addr:0x020c8d58 local
-data_020c8d70 kind:data(any) addr:0x020c8d70
+sEventBits kind:data(any) addr:0x020c8d70 local
 _ZTI18cFnpcParamDatabase kind:data(any) addr:0x020c8d78
 sGroupSizes kind:data(any) addr:0x020c8d80 local
 _ZTV18cFnpcParamDatabase kind:data(any) addr:0x020c8d8c
@@ -7444,11 +7439,10 @@ sInstance kind:bss addr:0x0214b52c local
 sInstance kind:bss addr:0x0214b530 local
 sInstance kind:bss addr:0x0214b534 local
 sInstance kind:bss addr:0x0214b538 local
-data_0214b53c kind:bss addr:0x0214b53c
-data_0214b540 kind:bss addr:0x0214b540
-data_0214b547 kind:bss addr:0x0214b547
-data_0214b628 kind:bss addr:0x0214b628
-data_0214ba50 kind:bss addr:0x0214ba50
+sInstance kind:bss addr:0x0214b53c local
+sEmptyEquipment kind:bss addr:0x0214b540 local
+sRecruitEquipment kind:bss addr:0x0214b547 local
+sBonuses kind:bss addr:0x0214b628 local
 sInstance kind:bss addr:0x0214bb5c local
 sInstance kind:bss addr:0x0214bb60 local
 data_0214bb64 kind:bss addr:0x0214bb64
