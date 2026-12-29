@@ -76,6 +76,8 @@ NitroWiFi only matches completely with 2.0/sp1 and sp1p2, and is built with sp1p
 
 The RC4 library after it (`libs/libcrypto`) was built with an older compiler: `CRYPTO_RC4Init` matches with 1.2/base, sp2 and sp2p3, but not with 1.2/sp3, 1.2/sp4 or any 2.0 version tried. `CRYPTO_RC4Encrypt` was written in assembly, according to pokeplatinum and the name of its object, `rc4s-arm4cw`.
 
+`get48bits_2`, `get48bits_3` and `get64bits` in `biginteger.c` are also assembly functions, which is an inference. They join halfwords into a 64-bit number without a single redundant instruction. For the first one, all 20 ways to write it in C that were tried left at least one, with both 2.0/sp1 and sp1p2.
+
 The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2.
 
 The source of the Nitro libraries comes from the [ntrtwl](https://github.com/ntrtwl) reconstructions of NitroSDK 4.2 build 30001, NitroSystem, NitroWiFi 2.1 and NitroDWC 2.2. The game has a later SDK build, so some functions differ. The reconstruction of NitroWiFi has no SSL library, so `libs/NitroWiFi/libraries/ssl` was written from the disassembly. Three functions in `ssl.c` for the server side (`CPSi_SslListen`, `ssl_listen_try` and `send_server_hello`) are not in the ROM, because the linker removes unused functions. They follow the older version in pokediamond, and are there because one of them has a static variable that still takes up space.
