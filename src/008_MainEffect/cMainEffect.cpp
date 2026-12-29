@@ -1,6 +1,7 @@
 #include "008_MainEffect/cMainEffect.hpp"
 #include "054_FieldMenuMap/cFieldMenuMap.hpp"
 #include "Character/cAction.hpp"
+#include "Character/cCharacterManager.hpp"
 #include "Character/cEnemyData.hpp"
 #include "Effect/EffectManager.hpp"
 #include "Graphics/FadeManager.hpp"
@@ -504,15 +505,13 @@ void cMainEffect::DrawDamageNumbers() {
                     this->DrawNumber(character->mDamageNumbers[j].mAmount, x, y, style, large);
                 }
                 if (label) {
-                    u16 tile;
                     u8 palette = mDigitPalette.mFirstPalette;
-                    tile       = mDigitChars.mTileOffset;
+                    u16 tile   = mDigitChars.mTileOffset;
                     MenuManager::GetInstance()->GetMainOam()->DrawCell(&mDigitCells, &mDigitAnimations, x, y, tile, palette, 6,
                                                                        sequence, 0);
                     if (character->mDamageNumbers[j].mType == 8) {
-                        u16 tile;
                         u8 palette = mDigitPalette.mFirstPalette;
-                        tile       = mDigitChars.mTileOffset;
+                        u16 tile   = mDigitChars.mTileOffset;
                         MenuManager::GetInstance()->GetMainOam()->DrawCell(&mDigitCells, &mDigitAnimations, x, y, tile,
                                                                            palette, 6, 13, 0);
                     }
@@ -521,18 +520,21 @@ void cMainEffect::DrawDamageNumbers() {
             if (character->mDamageNumbers[j].mTime >= 0 && character->mDamageNumbers[j].mType != 8) {
                 character->mDamageNumbers[j].mPosition.y += 30;
                 if ((character->mDamageNumbers[j].mType == 4 || character->mDamageNumbers[j].mType == 5) &&
-                    character->mDamageNumbers[j].mEffectId != 0xff &&
-                    EffectManager::GetInstance()->GetEffect(character->mDamageNumbers[j].mEffectId)) {
-                    EffectManager::GetInstance()
-                        ->GetEffect(character->mDamageNumbers[j].mEffectId)
-                        ->vfunc_14(character->mDamageNumbers[j].mPosition);
+                    character->mDamageNumbers[j].mEffectId != 0xff) {
+                    EffectManager *effects = EffectManager::GetInstance();
+                    if (effects->GetEffect(character->mDamageNumbers[j].mEffectId)) {
+                        EffectManager::GetInstance()
+                            ->GetEffect(character->mDamageNumbers[j].mEffectId)
+                            ->vfunc_14(character->mDamageNumbers[j].mPosition);
+                    }
                 }
             }
             if (++character->mDamageNumbers[j].mTime >= 25) {
                 character->mDamageNumbers[j].mActive = false;
                 if ((character->mDamageNumbers[j].mType == 4 || character->mDamageNumbers[j].mType == 5) &&
                     character->mDamageNumbers[j].mEffectId != 0xff) {
-                    EffectManager::GetInstance()->RemoveEffect(character->mDamageNumbers[j].mEffectId);
+                    EffectManager *effects = EffectManager::GetInstance();
+                    effects->RemoveEffect(character->mDamageNumbers[j].mEffectId);
                     character->mDamageNumbers[j].mEffectId = 0xff;
                 }
             }
@@ -833,7 +835,13 @@ void cMainEffect::DrawBranches() {
                                                  mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2, sequence, 0);
 
                     if (mMotion.mSlots[(s16) i].type == 1) {
-                        menu->SetMenuMessage((mBranchPage == 1 ? 403 : 406) + i);
+                        s32 message;
+                        if (mBranchPage == 1) {
+                            message = 403 + i;
+                        } else {
+                            message = 406 + i;
+                        }
+                        menu->SetMenuMessage(message);
                         this->DrawMessage(mText, 32, 0, &menu->mMenuMessage, false, 32, 46 + i * 32, 0, 0);
                     }
                 }
@@ -965,11 +973,15 @@ void cMainEffect::DrawShortcutInfo() {
         s32 type = ShortcutManager::GetInstance()->GetType();
         if (type == 0) {
             s32 id = menu->mSkillId;
-            if (id != 0xff) {
-                mMessage.Format(cSkillDatabase::GetInstance()->GetSkill(id)->GetName());
-                this->DrawMessage(mMessageText, 32, 0, &mMessage, false, 36, 51, 0, 0);
+            if (id == 0xff) {
+                return;
             }
-        } else if (type == 1) {
+            mMessage.Format(cSkillDatabase::GetInstance()->GetSkill(id)->GetName());
+            this->DrawMessage(mMessageText, 32, 0, &mMessage, false, 36, 51, 0, 0);
+        } else {
+            if (type != 1) {
+                return;
+            }
             s32 id = ShortcutManager::GetInstance()->GetId();
             mMessage.Format(cItemDatabase::GetInstance()->GetItem(ITEM_CONSUMPTION, id)->GetName());
             this->DrawMessage(mMessageText, 32, 0, &mMessage, false, 36, 51, 0, 0);
@@ -981,8 +993,7 @@ void cMainEffect::DrawShortcutInfo() {
         if (!character) {
             return;
         }
-        CharacterAppearance appearance = character->GetAppearance();
-        if (this->IsUnit20(appearance) || this->IsType3(appearance)) {
+        if (character->GetAppearance().mUnk_00 == 20 || character->GetAppearance().mUnk_20 == 3) {
             return;
         }
         menu->GetMainOam()->DrawCell(&mCells, &mAnimations, 32, 176, mObjChars.mTileOffset, mObjPalette.mFirstPalette, 2, 22,
@@ -1868,7 +1879,7 @@ void cMainEffect::SetSmithyMes() {
         s32 slot              = MenuManager::GetInstance()->mEquipSlot;
         u8 member             = MenuManager::GetInstance()->GetCharacterSlot();
         cCharacter *character = data_020ddb08->GetCharacter(member);
-        if (slot == 2) {
+        if (slot == SLOT_HELMET) {
             character->LoadParts(0xffff, 2);
         }
     }

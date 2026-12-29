@@ -1,6 +1,5 @@
 #pragma once
 
-#include "Character/cCharacterManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Graphics/cNtrPack.hpp"
 #include "Graphics/cNtrVrm.hpp"
@@ -133,12 +132,6 @@ public:
     void DrawGameOver();
     void DrawShortcuts();
     void DrawShortcutInfo();
-    bool IsUnit20(CharacterAppearance appearance) {
-        return appearance.mUnk_00 == 20;
-    }
-    bool IsType3(CharacterAppearance appearance) {
-        return appearance.mUnk_20 == 3;
-    }
     void DrawFaces();
     void DrawGauges();
     void DrawGauge(fx32 percent, fx32 x, fx32 y, fx32 width, fx32 height, u8 red, u8 green, u8 blue, u8 alpha);
