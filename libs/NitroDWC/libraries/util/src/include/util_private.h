@@ -373,8 +373,14 @@ void func_ov062_0218475c(void);
 // scenemenu.c
 void func_ov062_021849ec(void);
 
+// sceneopterase.c
+void func_ov062_02184f64(void);
+
 // sceneopterase1.c
 void func_ov062_02185348(void);
+
+// sceneoptinfo.c
+void func_ov062_02185574(void);
 
 // sceneoptmenu.c
 void func_ov062_02185a24(void);

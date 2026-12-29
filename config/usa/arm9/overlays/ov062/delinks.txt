@@ -259,10 +259,35 @@ libs/NitroDWC/libraries/util/src/sceneinit.c:
     .data       start:0x021cbb10 end:0x021cbcb4
     .bss        start:0x021d2578 end:0x021d257c
 
+libs/NitroDWC/libraries/util/src/scenemenu.c:
+    complete
+    .text       start:0x021849ec end:0x02184f64
+    .rodata     start:0x021c947c end:0x021c94b4
+    .data       start:0x021cbcb4 end:0x021cbcf8
+    .bss        start:0x021d257c end:0x021d2584
+
+libs/NitroDWC/libraries/util/src/sceneopterase.c:
+    complete
+    .text       start:0x02184f64 end:0x02185348
+    .data       start:0x021cbcf8 end:0x021cbd0c
+    .bss        start:0x021d2584 end:0x021d2588
+
 libs/NitroDWC/libraries/util/src/sceneopterase1.c:
     complete
     .text       start:0x02185348 end:0x02185574
     .data       start:0x021cbd0c end:0x021cbd20
+
+libs/NitroDWC/libraries/util/src/sceneoptinfo.c:
+    complete
+    .text       start:0x02185574 end:0x02185a24
+    .data       start:0x021cbd20 end:0x021cbd7c
+
+libs/NitroDWC/libraries/util/src/sceneoptmenu.c:
+    complete
+    .text       start:0x02185a24 end:0x0218613c
+    .rodata     start:0x021c94b4 end:0x021c951c
+    .data       start:0x021cbd7c end:0x021cbdac
+    .bss        start:0x021d2588 end:0x021d2594
 
 libs/NitroDWC/libraries/util/src/sceneoptmovcomm.c:
     complete
