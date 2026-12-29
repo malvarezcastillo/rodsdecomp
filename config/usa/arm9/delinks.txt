@@ -1343,6 +1343,11 @@ src/Main/System/cTaskManager.cpp:
     .data       start:0x020c483c end:0x020c48b4
     .bss        start:0x020ddbc4 end:0x020ddbc8
 
+src/Main/System/GameLoop.cpp:
+    complete
+    .text       start:0x0207ba74 end:0x0207bc24
+    .bss        start:0x020ddbc8 end:0x020ddbd4
+
 src/Main/Graphics/FadeManager.cpp:
     complete
     .text       start:0x0207bc24 end:0x0207be38

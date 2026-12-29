@@ -3537,11 +3537,11 @@ _Z9VBlankIrqv kind:function(thumb,size=0x20) addr:0x0207ba14 local
 _Z15OnCardPulledOutv kind:function(thumb,size=0x1c) addr:0x0207ba34 local
 _ZN12cTaskManager15IsInputDisabledEv kind:function(thumb,size=0xe) addr:0x0207ba50
 _ZN12cThreadQueueD0Ev kind:function(arm,size=0x14) addr:0x0207ba60
-func_0207ba74 kind:function(thumb,size=0x58) addr:0x0207ba74
-func_0207bacc kind:function(thumb,size=0x44) addr:0x0207bacc
+_ZN11Multiplayer11CreateLocalEv kind:function(thumb,size=0x58) addr:0x0207ba74
+_ZN11Multiplayer12DestroyLocalEv kind:function(thumb,size=0x44) addr:0x0207bacc
 _ZN11Multiplayer10CreateWifiEv kind:function(thumb,size=0x5c) addr:0x0207bb10
 _ZN11Multiplayer11DestroyWifiEv kind:function(thumb,size=0x44) addr:0x0207bb6c
-func_0207bbb0 kind:function(thumb,size=0x74) addr:0x0207bbb0
+_Z11RunGameLoopv kind:function(thumb,size=0x74) addr:0x0207bbb0
 _ZN11FadeManagerC1Ev kind:function(thumb,size=0x58) addr:0x0207bc24
 _ZN11FadeManager11GetInstanceEv kind:function(thumb,size=0x2c) addr:0x0207bc7c
 _ZN11FadeManager6FadeInEbbt kind:function(thumb,size=0x7c) addr:0x0207bca8
@@ -3611,7 +3611,7 @@ _ZN7Network11WriteStringEjPKcj kind:function(thumb,size=0x6a) addr:0x0207c8d0
 _ZN7Network12CommitPacketEj kind:function(thumb,size=0x1a) addr:0x0207c93c
 _ZN7Network13func_0207c958Ev kind:function(thumb,size=0x150) addr:0x0207c958
 func_0207caa8 kind:function(thumb,size=0x70) addr:0x0207caa8
-func_0207cb18 kind:function(thumb,size=0x1b0) addr:0x0207cb18
+_ZN7Network6UpdateEv kind:function(thumb,size=0x1b0) addr:0x0207cb18
 func_0207ccc8 kind:function(thumb,size=0x74) addr:0x0207ccc8
 func_0207cd3c kind:function(thumb,size=0x17e) addr:0x0207cd3c
 func_0207cebc kind:function(thumb,size=0x4) addr:0x0207cebc
@@ -3703,8 +3703,8 @@ func_0207ecc0 kind:function(thumb,size=0x3c) addr:0x0207ecc0
 _ZN7Network10MakeHeaderEtt kind:function(thumb,size=0x10) addr:0x0207ecfc
 func_0207ed0c kind:function(thumb,size=0xc) addr:0x0207ed0c
 _ZN7Network13GetPacketTypeEt kind:function(thumb,size=0xa) addr:0x0207ed18
-func_0207ed24 kind:function(arm,size=0xa0) addr:0x0207ed24
-func_0207edc4 kind:function(arm,size=0x54) addr:0x0207edc4
+_ZN13LocalWirelessC1Ev kind:function(arm,size=0xa0) addr:0x0207ed24
+_ZN13LocalWirelessD1Ev kind:function(arm,size=0x54) addr:0x0207edc4
 func_0207ee18 kind:function(arm,size=0x10) addr:0x0207ee18
 func_0207ee28 kind:function(arm,size=0x14) addr:0x0207ee28
 _ZN13LocalWireless11GetInstanceEv kind:function(arm,size=0x10) addr:0x0207ee3c
@@ -3761,15 +3761,15 @@ func_020801b8 kind:function(arm,size=0x50) addr:0x020801b8
 func_02080208 kind:function(arm,size=0x2c) addr:0x02080208
 func_02080234 kind:function(arm,size=0x2c) addr:0x02080234
 func_02080260 kind:function(arm,size=0x2c) addr:0x02080260
-func_0208028c kind:function(arm,size=0xd8) addr:0x0208028c
+_ZN11MultiplayerC1Ev kind:function(arm,size=0xd8) addr:0x0208028c
 func_02080364 kind:function(arm,size=0x3c) addr:0x02080364
 func_020803a0 kind:function(arm,size=0x28) addr:0x020803a0
-func_020803c8 kind:function(arm,size=0x28) addr:0x020803c8
-func_020803f0 kind:function(arm,size=0x38) addr:0x020803f0
-func_02080428 kind:function(arm,size=0x20) addr:0x02080428
+_ZN11MultiplayerD1Ev kind:function(arm,size=0x28) addr:0x020803c8
+_ZN11Multiplayer12SetInstancesEP13LocalWirelessP14WifiConnectionPS_ kind:function(arm,size=0x38) addr:0x020803f0
+_ZN11Multiplayer14ClearInstancesEv kind:function(arm,size=0x20) addr:0x02080428
 _ZN11Multiplayer11GetInstanceEv kind:function(arm,size=0x10) addr:0x02080448
 _ZN11Multiplayer13func_02080458Ei kind:function(arm,size=0x40) addr:0x02080458
-func_02080498 kind:function(arm,size=0x9c) addr:0x02080498
+_ZN11Multiplayer6UpdateEv kind:function(arm,size=0x9c) addr:0x02080498
 func_02080534 kind:function(arm,size=0xb8) addr:0x02080534
 func_020805ec kind:function(arm,size=0x9c) addr:0x020805ec
 _ZN11Multiplayer13func_02080688Ev kind:function(arm,size=0x10) addr:0x02080688
@@ -4986,8 +4986,8 @@ func_020a4a20 kind:function(arm,size=0x14) addr:0x020a4a20
 func_020a4a34 kind:function(arm,size=0x234) addr:0x020a4a34
 func_020a4c68 kind:function(arm,size=0x168) addr:0x020a4c68
 func_020a4dd0 kind:function(arm,size=0x38) addr:0x020a4dd0
-func_020a4e08 kind:function(arm,size=0xe4) addr:0x020a4e08
-func_020a4eec kind:function(arm,size=0x4) addr:0x020a4eec
+_ZN14WifiConnectionC1Ev kind:function(arm,size=0xe4) addr:0x020a4e08
+_ZN14WifiConnectionD1Ev kind:function(arm,size=0x4) addr:0x020a4eec
 func_020a4ef0 kind:function(arm,size=0x10) addr:0x020a4ef0
 func_020a4f00 kind:function(arm,size=0x14) addr:0x020a4f00
 _ZN14WifiConnection11GetInstanceEv kind:function(arm,size=0x10) addr:0x020a4f14
@@ -7601,7 +7601,9 @@ data_020ddbb8 kind:bss addr:0x020ddbb8
 data_020ddbbc kind:bss addr:0x020ddbbc
 data_020ddbc0 kind:bss addr:0x020ddbc0
 sInstance kind:bss addr:0x020ddbc4 local
-data_020ddbc8 kind:bss addr:0x020ddbc8
+sWifi kind:bss addr:0x020ddbc8 local
+sLocal kind:bss addr:0x020ddbcc local
+sMultiplayer kind:bss addr:0x020ddbd0 local
 sInstance kind:bss addr:0x020ddbd4 local
 data_020ddbd8 kind:bss addr:0x020ddbd8
 data_020ddbdc kind:bss addr:0x020ddbdc

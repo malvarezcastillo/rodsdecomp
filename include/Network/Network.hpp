@@ -30,6 +30,7 @@ public:
     /* 2C0 */
 
     static Network *GetInstance();
+    void Update();
     void Init(bool single, bool local, u16 id, u8 *send, u8 *receive);
     void func_0207c958();
     u32 GetFreeWords();
@@ -122,7 +123,12 @@ class LocalWireless {
 public:
     /* 00 */ u8 mUnk_00[0x3C];
     /* 3C */ u16 mCharacter;
-    /* 3E ... */
+    /* 3E */ u8 mUnk_3E[6];
+    /* 44 */ s32 mUnk_44;
+    /* 48 */
+
+    LocalWireless();
+    ~LocalWireless();
 
     static LocalWireless *GetInstance();
     void func_020a462c(int value);
@@ -143,7 +149,11 @@ public:
     /* EF3 */ bool mUnk_EF3;
     /* EF4 */ u8 mUnk_EF4[8];
     /* EFC */ u16 mCharacter;
-    /* EFE ... */
+    /* EFE */ u8 mUnk_EFE[0x16];
+    /* F14 */
+
+    WifiConnection();
+    ~WifiConnection();
 
     static WifiConnection *GetInstance();
     void ClearError();
@@ -156,16 +166,25 @@ class Multiplayer {
 public:
     /* 00 */ u8 mUnk_00[4];
     /* 04 */ bool mUnk_04;
-    /* 05 ... */
+    /* 005 */ u8 mUnk_05[0x84B];
+    /* 850 */
+
+    Multiplayer();
+    ~Multiplayer();
 
     WifiConnection *GetWifi() {
         return WifiConnection::GetInstance();
     }
     s32 func_02080cf4();
     void func_02080d78();
+    static bool CreateLocal();
+    static void DestroyLocal();
     static bool CreateWifi();
     static void DestroyWifi();
+    static void SetInstances(LocalWireless *local, WifiConnection *wifi, Multiplayer *multiplayer);
+    static void ClearInstances();
     static Multiplayer *GetInstance();
+    void Update();
     void func_02080458(s32 mode);
     u8 *GetReceiveBuffer(u32 index);
     u8 *GetSendBuffer();
