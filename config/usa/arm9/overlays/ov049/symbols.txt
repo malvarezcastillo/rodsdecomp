@@ -14,7 +14,7 @@ _ZN9cMainMemo9ClearTextEv kind:function(arm,size=0x18) addr:0x02151f90
 _ZN9cMainMemo8vfunc_20Ei kind:function(arm,size=0x60) addr:0x02151fa8
 _ZN9cMainMemo8vfunc_18Ev kind:function(arm,size=0x168) addr:0x02152008
 _ZN9cMainMemo8vfunc_1CEv kind:function(arm,size=0x1c) addr:0x02152170
-_ZN9cMainMemo8vfunc_5CEP9MenuTouchi kind:function(arm,size=0x444) addr:0x0215218c
+_ZN9cMainMemo8vfunc_5CEP9MenuTouchh kind:function(arm,size=0x444) addr:0x0215218c
 _ZN9cMainMemo8vfunc_60EP9MenuTouchh kind:function(arm,size=0x64) addr:0x021525d0
 sButtons kind:data(any) addr:0x02152634 local
 _ZTS9cMainMemo kind:data(any) addr:0x02152660

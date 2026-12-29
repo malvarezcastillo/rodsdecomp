@@ -1,9 +1,8 @@
 #include "Character/cCharacter.hpp"
-#include "Character/cCharacterManager.hpp"
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
-#include "Menu/MenuGraphics.hpp"
-#include "Menu/cFieldMenuMode.hpp"
+#include "Menu/MenuInput.hpp"
+#include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 
@@ -46,7 +45,7 @@ namespace MultiMenu {
         virtual void vfunc_20(s32 arg);
         virtual s32 vfunc_2C(fx32 step);
         virtual s32 vfunc_30();
-        virtual s32 vfunc_5C(MenuTouch *touch, s32 result);
+        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
 
         void InitGraphics();
         void DrawText();
@@ -110,30 +109,11 @@ namespace MultiMenu {
     }
 
     void cMultiError::InitGraphics() {
-        GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
-        GX_SetVisibleWnd(GX_WNDMASK_NONE);
-        GX_SetVisiblePlane(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2 | GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ);
-        GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_1D_32K);
-        G2_SetBG0Priority(0);
-        G2_SetBG1Priority(1);
-        G2_BG1Mosaic(FALSE);
-        G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000, GX_BG_CHARBASE_0x00000,
-                         GX_BG_EXTPLTT_23);
-        G2_SetBG1Offset(0, 0);
-        G2_SetBG2Priority(2);
-        G2_BG2Mosaic(FALSE);
-        G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0800, GX_BG_CHARBASE_0x10000);
-        G2_SetBG3Priority(3);
-        G2_BG3Mosaic(FALSE);
-        G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000, GX_BG_CHARBASE_0x18000);
-        G2_BlendNone();
+        InitMainGraphics();
     }
 
     void cMultiError::vfunc_0C() {
-        MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg1, 1, 0, 24, 0, 0, 0, 0);
-        MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg2, 2, 0, 24, 0, 0, 4, 1);
-        MenuManager::GetInstance()->GetMainBg()->AllocateScreen(&mBg3, 3, 0, 24, 0, 0, 6, 2);
-        MI_CpuClearFast(mText, sizeof(mText));
+        AllocateMainScreens(*this);
     }
 
     void cMultiError::vfunc_10() {
@@ -158,23 +138,17 @@ namespace MultiMenu {
         {
             buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncl.bin"));
             cNcl file(buffer.mData);
-            s32 size = file.GetSize();
-            MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&mBgPalette, size);
-            MI_CpuCopyFast(file.GetColors(), mBgPalette.GetAddress(), size);
+            CopyMainBgPalette(mBgPalette, file);
         }
         {
             buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg_ncg.bin"));
             cNcg file(buffer.mData);
-            s32 size = file.GetSize();
-            MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mBg2Chars, 4, size);
-            MI_CpuCopyFast(file.GetTiles(), mBg2Chars.GetAddress(), size);
+            CopyMainBgChars(mBg2Chars, file, 4);
         }
         {
             buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis1506_menu_bg2_ncg.bin"));
             cNcg file(buffer.mData);
-            s32 size = file.GetSize();
-            MenuManager::GetInstance()->GetMainBg()->AllocateChars(&mBg3Chars, 8, size);
-            MI_CpuCopyFast(file.GetTiles(), mBg3Chars.GetAddress(), size);
+            CopyMainBgChars(mBg3Chars, file, 8);
         }
         {
             buffer.Load(data_020ddb30->Get2DPath("/down_menu/bg/sis151e_stka_bg1_nsc.bin"));
@@ -221,7 +195,7 @@ namespace MultiMenu {
         return 48;
     }
 
-    s32 cMultiError::vfunc_5C(MenuTouch *touch, s32 result) {
+    u8 cMultiError::vfunc_5C(MenuTouch *touch, u8 result) {
         s32 i;
         GameData *game = data_020ddb30;
         Multiplayer *multi;
@@ -242,23 +216,17 @@ namespace MultiMenu {
 
         if (touch->flags & 4) {
             if (game->mUnk_14 == 1) {
-                MenuManager::GetInstance()->mUnk_E9C                   = 8;
-                MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 45;
-                MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
+                ChangeMainMenu(45);
             } else if (game->mUnk_14 == 2) {
                 if (WifiConnection::GetInstance()->func_020a6400()) {
                     WifiConnection::GetInstance()->func_020a63a4(0, false);
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
-                    MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 56;
-                    MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
+                    ChangeMainMenu(56);
                 } else {
                     if (WifiConnection::GetInstance()->HasFatalError()) {
                         return result;
                     }
-                    MenuManager::GetInstance()->mUnk_E9C                   = 8;
-                    MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 54;
-                    MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    WifiConnection::GetInstance()->mUnk_ECA                = true;
+                    ChangeMainMenu(54);
+                    WifiConnection::GetInstance()->mUnk_ECA = true;
                 }
                 multi->func_02080d78();
                 WifiConnection::GetInstance()->ClearError();
@@ -344,44 +312,16 @@ namespace MultiMenu {
     }
 
     void cMultiError::vfunc_20(s32 arg) {
-        if (mState == 5 || mState == 6 || mState == 10) {
-            MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
-            MenuManager::GetInstance()->GetMainOam()->Clear();
-            MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
-        }
+        CopyMainGraphics(*this);
     }
 
     void cMultiError::vfunc_1C() {
         this->vfunc_18();
-        for (s32 i = 0; i < 3; ++i) {
-            if (data_020ddb08->GetCharacter(i + 29)) {
-                data_020ddb08->DeleteCharacter(i + 29);
-            }
-        }
+        DeleteCharacters();
     }
 
     void cMultiError::vfunc_18() {
-        if (!mObjChars.IsAllocated()) {
-            return;
-        }
-        this->ClearText();
-        MI_CpuCopyFast(mText, mTextChars.GetAddress(), sizeof(mText));
-        mMessageBuffer.Free();
-        MenuManager::GetInstance()->GetMainOam()->Clear();
-        MI_CpuCopyFast(MenuManager::GetInstance()->GetMainOam()->mObjects, (void *) HW_OAM, HW_OAM_SIZE);
-        mCells.Free();
-        mAnimations.Free();
-        MenuManager::GetInstance()->GetMainObj()->FreeChars(&mObjChars);
-        MenuManager::GetInstance()->GetMainObjPalette()->FreePalette(&mObjPalette);
-        MenuManager::GetInstance()->GetMainBg()->FreeChars(&mTextChars);
-        MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBg2Chars);
-        MenuManager::GetInstance()->GetMainBg()->FreeChars(&mBg3Chars);
-        MenuManager::GetInstance()->GetMainBgPalette()->FreePalette(&mTextPalette);
-        MenuManager::GetInstance()->GetMainBgPalette()->FreePalette(&mBgPalette);
-        MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg1);
-        MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg2);
-        MenuManager::GetInstance()->GetMainBg()->FreeScreen(&mBg3);
-        GX_SetVisiblePlane(GX_PLANEMASK_NONE);
+        FreeMainGraphics(*this);
     }
 
     void cMultiError::ClearText() {

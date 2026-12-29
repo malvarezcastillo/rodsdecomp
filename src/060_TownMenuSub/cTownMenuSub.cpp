@@ -34,7 +34,7 @@ namespace TownMenu {
         virtual void vfunc_20(s32 arg);
         virtual s32 vfunc_2C(fx32 step);
         virtual s32 vfunc_30();
-        virtual s32 vfunc_5C(MenuTouch *touch, s32 result);
+        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
 
         void InitGraphics();
         void func_ov060_0215b630();
@@ -230,7 +230,7 @@ namespace TownMenu {
         return 8;
     }
 
-    s32 cTownMenuSub::vfunc_5C(MenuTouch *touch, s32 result) {
+    u8 cTownMenuSub::vfunc_5C(MenuTouch *touch, u8 result) {
         if (FadeManager::GetInstance()->mFading) {
             result = 0;
         }

@@ -46,7 +46,7 @@ public:
     virtual void vfunc_50();
     virtual void vfunc_54();
     virtual void vfunc_58();
-    virtual s32 vfunc_5C(MenuTouch *touch, s32 result);
+    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
     virtual bool vfunc_60(MenuTouch *touch, u8 index);
     virtual bool vfunc_64(MenuTouch *touch, u8 index);
     virtual s32 vfunc_68();

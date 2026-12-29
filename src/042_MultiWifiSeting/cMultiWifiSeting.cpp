@@ -45,7 +45,7 @@ namespace MultiMenu {
         virtual void vfunc_20(s32 arg);
         virtual s32 vfunc_2C(fx32 step);
         virtual s32 vfunc_30();
-        virtual s32 vfunc_5C(MenuTouch *touch, s32 result);
+        virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
     };
 
     cMultiWifiSeting::cMultiWifiSeting() {
@@ -111,7 +111,7 @@ namespace MultiMenu {
         return 58;
     }
 
-    s32 cMultiWifiSeting::vfunc_5C(MenuTouch *touch, s32 result) {
+    u8 cMultiWifiSeting::vfunc_5C(MenuTouch *touch, u8 result) {
         return result;
     }
 

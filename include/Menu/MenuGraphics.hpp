@@ -33,6 +33,18 @@ inline void LoadMainPalette(cNtrPltRamBlk *block, const char *path) {
     LoadMenuPalette<true>(block, path);
 }
 
+inline void CopyMainBgPalette(cNtrPltRamBlk &block, cNcl &palette) {
+    s32 size = palette.GetSize();
+    MenuManager::GetInstance()->GetMainBgPalette()->Allocate(&block, size);
+    MI_CpuCopyFast(palette.GetColors(), block.GetAddress(), size);
+}
+
+inline void CopyMainBgChars(cNtrBgChrVrmBlk &block, cNcg &chars, u32 layers) {
+    s32 size = chars.GetSize();
+    MenuManager::GetInstance()->GetMainBg()->AllocateChars(&block, layers, size);
+    MI_CpuCopyFast(chars.GetTiles(), block.GetAddress(), size);
+}
+
 inline void CopySubBgPalette(MenuManager *menu, cNtrPltRamBlk &block, cNcl &palette) {
     u32 size = palette.GetSize();
     menu->GetSubBgPalette()->Allocate(&block, size);

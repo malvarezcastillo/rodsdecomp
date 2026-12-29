@@ -31,7 +31,10 @@ public:
     /* 0ECF */ bool mUnk_ECF;
     /* 0ED0 */ u8 mUnk_ED0[8];
     /* 0ED8 */ bool mUnk_ED8;
-    /* 0ED9 */ u8 mUnk_ED9[0x15F];
+    /* 0ED9 */ u8 mUnk_ED9[0x139];
+    /* 1012 */ u8 mPressedButton;
+    /* 1013 */ bool mUnk_1013;
+    /* 1014 */ u8 mUnk_1014[0x24];
     /* 1038 */ cFieldMenuMode *mSubMenu;
     /* 103C */ cFieldMenuMode *mMainMenu;
     /* 1040 */
@@ -96,5 +99,6 @@ public:
     void func_02061f24(s32 arg);
     s32 GetTownIndex(s32 mapType);
     void SetMenuMessage(s32 id);
-    void func_020628ec(s32 index, u8 arg2, u8 arg3);
+    void SetButtonState(s32 index, u8 enabled, u8 pressed);
+    s32 GetButtonState(s32 index);
 };

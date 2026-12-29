@@ -1,7 +1,6 @@
 #include "Graphics/cG2DCellAnim.hpp"
-#include "Map/FieldController.hpp"
 #include "Menu/MenuGraphics.hpp"
-#include "Menu/cFieldMenuMode.hpp"
+#include "Menu/MenuInput.hpp"
 #include "Sound/SoundManager.hpp"
 
 #include <string.h>
@@ -51,7 +50,7 @@ public:
     virtual s32 vfunc_2C(fx32 step);
     virtual s32 vfunc_30();
 
-    virtual s32 vfunc_5C(MenuTouch *touch, s32 result);
+    virtual u8 vfunc_5C(MenuTouch *touch, u8 result);
     virtual bool vfunc_60(MenuTouch *touch, u8 index);
 
     void InitGraphics();
@@ -276,7 +275,7 @@ void cMainMemo::vfunc_1C() {
     }
 }
 
-s32 cMainMemo::vfunc_5C(MenuTouch *touch, s32 result) {
+u8 cMainMemo::vfunc_5C(MenuTouch *touch, u8 result) {
     s32 button = -1;
     if (touch->flags) {
         for (u32 i = 0; i < 8; ++i) {
@@ -322,13 +321,7 @@ s32 cMainMemo::vfunc_5C(MenuTouch *touch, s32 result) {
                             }
                         }
                     }
-                    MenuManager::GetInstance()->mUnk_E9C                   = 7;
-                    MenuManager::GetInstance()->GetSubMenu()->mNextMenuId  = 0;
-                    MenuManager::GetInstance()->GetSubMenu()->mState       = 7;
-                    MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 10;
-                    MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
-                    data_020ddbbc->SetMode(0);
-                    data_020ddb30->mMode = 7;
+                    ReturnToFieldMenu();
                     data_020ddbd8->PlaySound(1);
                 }
                 break;

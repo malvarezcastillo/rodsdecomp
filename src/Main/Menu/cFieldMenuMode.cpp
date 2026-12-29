@@ -270,7 +270,7 @@ bool cFieldMenuMode::AdvanceText(cMessage *message, bool enabled) {
                 mCharDelay  = 0;
                 mCharTimer  = 0;
                 mPrinting   = false;
-                MenuManager::GetInstance()->func_020628ec(37, 1, 0);
+                MenuManager::GetInstance()->SetButtonState(37, 1, 0);
                 if (mPage + 1 < message->mPageCount) {
                     mHasNextPage = true;
                 } else {
@@ -308,7 +308,7 @@ bool cFieldMenuMode::vfunc_64(MenuTouch *touch, u8 index) {
     return false;
 }
 
-s32 cFieldMenuMode::vfunc_5C(MenuTouch *touch, s32 result) {
+u8 cFieldMenuMode::vfunc_5C(MenuTouch *touch, u8 result) {
     return result;
 }
 

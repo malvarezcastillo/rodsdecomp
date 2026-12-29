@@ -3,3 +3,9 @@
     .ctor       start:0x021528d0 end:0x021528d0 kind:rodata align:4
     .data       start:0x021528e0 end:0x02152b00 kind:data align:32
     .bss        start:0x02152b00 end:0x02152b00 kind:bss align:32
+
+src/040_MultiWifiMenu/cMultiWifiMenu.cpp:
+    complete
+    .text       start:0x021510c0 end:0x021528c0
+    .rodata     start:0x021528c0 end:0x021528d0
+    .data       start:0x021528e0 end:0x02152b00

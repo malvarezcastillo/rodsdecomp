@@ -30,6 +30,7 @@ public:
     /* 2C0 */
 
     static Network *GetInstance();
+    void Init(bool single, bool local, u16 id, u8 *send, u8 *receive);
     void func_0207c958();
     u32 GetFreeWords();
     void WriteWord(u32 index, u16 value);
@@ -155,7 +156,12 @@ public:
     }
     s32 func_02080cf4();
     void func_02080d78();
+    static bool CreateWifi();
+    static void DestroyWifi();
     static Multiplayer *GetInstance();
+    void func_02080458(s32 mode);
+    u8 *GetReceiveBuffer(u32 index);
+    u8 *GetSendBuffer();
     void func_02080698();
     void func_020806c0();
     u16 GetLocalId();
