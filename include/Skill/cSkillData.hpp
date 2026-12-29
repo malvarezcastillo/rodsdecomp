@@ -85,7 +85,9 @@ public:
         return mUnk_D9;
     }
     virtual inline u8 vfunc_3C(s32 index);
-    virtual inline u8 vfunc_40();
+    virtual u8 vfunc_40() {
+        return mUnk_E8;
+    }
     virtual u32 vfunc_44() {
         return mUnk_EC;
     }

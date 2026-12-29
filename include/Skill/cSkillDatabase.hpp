@@ -15,4 +15,7 @@ public:
 
     static cSkillDatabase *GetInstance();
     void Load();
+    cSkillData *GetSkill(s32 id) {
+        return &mSkills[id];
+    }
 };

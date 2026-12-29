@@ -25,16 +25,16 @@ struct StatModifiers {
     /* 24 */
 };
 
+struct ElementRates {
+    /* 00 */ s16 mValues[10];
+    /* 14 */
+};
+
 class CharacterStats {
 public:
     struct Values4 {
         /* 00 */ u16 mValues[4];
         /* 08 */
-    };
-
-    struct Values10 {
-        /* 00 */ s16 mValues[10];
-        /* 14 */
     };
 
     /* 000 */ UnitStats mBase;
@@ -132,7 +132,7 @@ public:
     void func_02095dbc(s32 value);
     void func_02095dc0(s32 value);
     void func_02095dc4(Values4 values);
-    void func_02095dec(Values10 values);
+    void func_02095dec(ElementRates values);
     void func_02095e58(u8 value);
     void func_02095e60(s16 trust);
     void SetTrust(s16 trust);

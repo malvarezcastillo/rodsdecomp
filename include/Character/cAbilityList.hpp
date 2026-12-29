@@ -8,13 +8,13 @@ public:
     /* 04 */ s32 mSkillId;
     /* 08 */ u8 mOrder;
     /* 09 */ u8 mLevel;
-    /* 0A */ u8 mUnk_0A;
+    /* 0A */ u8 mWeight;
     /* 0C */ u16 mUses;
     /* 10 */ cAbilityList *mPrev;
     /* 14 */ cAbilityList *mNext;
     /* 18 */
 
-    cAbilityList(s32 skillId, u8 level, u8 order, u8 arg, u16 uses);
+    cAbilityList(s32 skillId, u8 level, u8 order, u8 weight, u16 uses);
     virtual ~cAbilityList();
 
     void Unlink();

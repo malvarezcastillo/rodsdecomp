@@ -552,7 +552,7 @@ void CharacterStats::func_02095dc4(Values4 values) {
     mSettings.mUnk_12    = values.mValues[3];
 }
 
-void CharacterStats::func_02095dec(Values10 values) {
+void CharacterStats::func_02095dec(ElementRates values) {
     mSettings.mUnk_14[0] = values.mValues[0];
     mSettings.mUnk_14[1] = values.mValues[1];
     mSettings.mUnk_14[2] = values.mValues[2];

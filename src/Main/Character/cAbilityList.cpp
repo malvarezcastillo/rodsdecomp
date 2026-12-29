@@ -5,11 +5,11 @@
 
 #pragma thumb on
 
-cAbilityList::cAbilityList(s32 skillId, u8 level, u8 order, u8 arg, u16 uses) {
+cAbilityList::cAbilityList(s32 skillId, u8 level, u8 order, u8 weight, u16 uses) {
     mSkillId = skillId;
     mOrder   = order;
     mLevel   = level;
-    mUnk_0A  = arg;
+    mWeight  = weight;
     mUses    = uses;
     mPrev    = NULL;
     mNext    = NULL;

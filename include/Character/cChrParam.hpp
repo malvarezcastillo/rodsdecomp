@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Character/CharacterStats.hpp"
 #include "types.h"
 
 class cChrParam {
@@ -25,6 +26,7 @@ public:
     cChrParam();
     virtual ~cChrParam();
     static cChrParam *GetInstance();
+    s16 func_0205c310(s32 index, ElementRates values);
     s32 GetTrustLevel(u16 trust);
 
     u8 GetMaxBaseLevel() {
