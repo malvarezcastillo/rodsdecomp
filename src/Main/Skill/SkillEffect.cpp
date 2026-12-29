@@ -1,6 +1,6 @@
 #include "Skill/SkillEffect.hpp"
-#include "Character/AttackManager.hpp"
 #include "Effect/EffectManager.hpp"
+#include "Skill/AttackManager.hpp"
 
 #pragma thumb on
 
