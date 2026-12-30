@@ -280,3 +280,4 @@
     bx lr
 .L26:
     .word 0x7FF00000
+    .size _dsub, . - _dsub

@@ -6976,8 +6976,7 @@ sKana kind:data(any) addr:0x020c93b8 local
 sKatakana kind:data(any) addr:0x020c947c local
 sUppercase kind:data(any) addr:0x020c9550 local
 sHiragana kind:data(any) addr:0x020c9630 local
-gDwcGameName kind:data(any) addr:0x020c972c
-gDwcGameSecret kind:data(any) addr:0x020c973a
+@stringBase0 kind:data(any) addr:0x020c972c local
 _ZTI9cCellPack kind:data(any) addr:0x020c9744
 _ZTS9cCellPack kind:data(any) addr:0x020c974c
 _ZTV9cCellPack kind:data(any) addr:0x020c9758

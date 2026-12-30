@@ -7,10 +7,6 @@
 
 static WifiConnection *sInstance;
 
-// Keep the title-specific login strings in the original data section.
-extern const char gDwcGameName[];
-extern const char gDwcGameSecret[];
-
 static void *AllocateDwc(DWCAllocType name, u32 size, int align);
 static void FreeDwc(DWCAllocType name, void *data, u32 size);
 static void LoginCallback(DWCError error, int profile, void *param);
@@ -213,7 +209,7 @@ void WifiConnection::ProcessInet() {
 
 void WifiConnection::Login() {
     SetNameCheck(DWC_INGAMESN_NOT_CHECKED);
-    DWC_InitFriendsMatch(&mMatch, mUser, 0x2f6f, gDwcGameName, gDwcGameSecret, 0, 0, mFriends, mFriendCount);
+    DWC_InitFriendsMatch(&mMatch, mUser, 0x2f6f, "ragonlinenads", "k6p7se", 0, 0, mFriends, mFriendCount);
     u16 name[64]   = {0};
     char sjis[128] = {0};
     if (gGameData->mLanguage == 1) {

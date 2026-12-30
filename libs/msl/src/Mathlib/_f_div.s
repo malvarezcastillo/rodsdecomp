@@ -221,3 +221,4 @@
     mov r0, lr
     ldmia sp!, {lr}
     bx lr
+    .size _fdiv, . - _fdiv

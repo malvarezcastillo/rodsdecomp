@@ -1,7 +1,7 @@
 // The BIOS calls. They lie in the first 2 KB of the ARM9 code, with filler between them that looks random. The order of the calls
 // and the filler differ from game to game. No pattern was found in the filler, so its bytes are copied from the ROM.
 
-    .text
+    .section .start, 4, 1, 6 // Alignment 4, SHT_PROGBITS, SHF_ALLOC | SHF_EXECINSTR
 
     .macro svc_start name
     .thumb

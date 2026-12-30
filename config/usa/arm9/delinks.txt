@@ -1,4 +1,6 @@
-    .text       start:0x02000000 end:0x020ae23c kind:code align:32
+    .start      start:0x02000000 end:0x02000ba0 kind:code align:32
+    .version    start:0x02000ba0 end:0x02000c6c kind:rodata align:4
+    .text       start:0x02000c6c end:0x020ae23c kind:code align:4
     .exceptix   start:0x020ae23c end:0x020ae23c kind:rodata align:4
     .init       start:0x020ae23c end:0x020ae27c kind:code align:4
     .rodata     start:0x020ae27c end:0x020bade8 kind:rodata align:4
@@ -8,15 +10,16 @@
 
 libs/NitroSDK/libraries/syscall/asm/secure.s:
     complete
-    .text       start:0x02000000 end:0x02000800
+    .start      start:0x02000000 end:0x02000800
 
 libs/NitroSDK/libraries/init/src/crt0.c:
     complete
-    .text       start:0x02000800 end:0x02000bc4
+    .start      start:0x02000800 end:0x02000ba0
+    .version    start:0x02000ba0 end:0x02000bc4
 
 libs/NitroSDK/libraries/init/src/version.s:
     complete
-    .text       start:0x02000bc4 end:0x02000c6c
+    .version    start:0x02000bc4 end:0x02000c6c
 
 src/Main/System/NitroMain.cpp:
     complete
@@ -1810,7 +1813,7 @@ src/Main/Network/LocalWirelessState.cpp:
 src/Main/Network/WifiConnection.cpp:
     complete
     .text       start:0x020a4e08 end:0x020a5e9c
-    .data       start:0x020c9328 end:0x020c972c
+    .data       start:0x020c9328 end:0x020c9744
     .bss        start:0x0214bb78 end:0x0214bb80
 
 src/Main/Network/WifiState.cpp:

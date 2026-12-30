@@ -6,7 +6,7 @@
 #include <nitro.h>
 #include <gs/common/gsCommon.h>
 
-// dsd cannot place Nintendo's ".version" section, so the linker uses the string in version.s instead of this weak one.
+// Version string. It is in the main module, so the linker uses the one in version.s instead of this weak one.
 SDK_WEAK_SYMBOL char dwc_id_string[] = SDK_MIDDLEWARE_STRING("NINTENDO", DWC_VERSION_STRING);
 
 int DWC_Init(void *work) {

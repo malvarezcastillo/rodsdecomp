@@ -7,7 +7,6 @@ static void do_autoload(void);
 static void init_cp15(void);
 void _start(void);
 static void INITi_CpuClear32(register u32 data, register void * destp, register u32 size);
-void _start_ModuleParams(void);
 void _start_AutoloadDoneCallback(void * argv[]);
 
 extern void __call_static_initializers(void);
@@ -25,6 +24,17 @@ extern void ARM9_BSS_END(void);
 #define SDK_NITROCODE_BE 0xdec00621
 
 #define INITi_HW_DTCM SDK_AUTOLOAD_DTCM_START
+
+// The start parameters and the version strings of the libraries lie between the code of this file and the rest of the program.
+// dsd only places them there if the code in front of them has a section of its own.
+#pragma define_section START ".start" abs32 RX
+#pragma define_section PARAMS ".version" ".version" abs32 RWX
+
+#pragma section PARAMS begin
+extern void * _start_ModuleParams[];
+#pragma section PARAMS end
+
+#pragma section START begin
 
 SDK_WEAK_SYMBOL asm void _start (void) {
     mov r12, #HW_REG_BASE
@@ -377,19 +387,22 @@ void OSi_ReferSymbol (void * symbol) {
 #pragma unused(symbol)
 }
 
+#pragma section START end
+
 // The autoload list follows the autoload blocks (ITCM and DTCM, 0x620 bytes) in the ROM image, and has two entries
 #define AUTOLOAD_LIST 0x620
 #define AUTOLOAD_LIST_END 0x638
 
-// The original is an array that the linker script places here. dsd only places code in .text, so it is an asm function instead.
-asm void _start_ModuleParams (void) {
-    dcd ARM9_BSS_START + AUTOLOAD_LIST
-    dcd ARM9_BSS_START + AUTOLOAD_LIST_END
-    dcd ARM9_BSS_START // Start of the autoload blocks
-    dcd ARM9_BSS_START
-    dcd ARM9_BSS_END
-    dcd 0              // End of the compressed module, written when the ROM is built
-    dcd SDK_VERSION_ID
-    dcd SDK_NITROCODE_BE
-    dcd SDK_NITROCODE_LE
-}
+#pragma section PARAMS begin
+void * _start_ModuleParams[] = {
+    (u8 *)ARM9_BSS_START + AUTOLOAD_LIST,
+    (u8 *)ARM9_BSS_START + AUTOLOAD_LIST_END,
+    (void *)ARM9_BSS_START, // Start of the autoload blocks
+    (void *)ARM9_BSS_START,
+    (void *)ARM9_BSS_END,
+    NULL,                   // End of the compressed module, written when the ROM is built
+    (void *)SDK_VERSION_ID,
+    (void *)SDK_NITROCODE_BE,
+    (void *)SDK_NITROCODE_LE
+};
+#pragma section PARAMS end

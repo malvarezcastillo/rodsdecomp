@@ -4,8 +4,7 @@
 
 #if defined(SDK_ARM9)
 
-// Version string. Nintendo's linker script collects these from ".version" sections, which dsd does not support, so version.s defines
-// all of them.
+// Version string. version.s defines it together with those of the other libraries.
 extern char cardi_backup_assert[];
 #define SDK_USING_BACKUP() SDK_USING_MIDDLEWARE(cardi_backup_assert)
 

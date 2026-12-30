@@ -124,3 +124,4 @@
     .word 0x7FF80000
 .L14:
     .word errno
+    .size _dsqrt, . - _dsqrt

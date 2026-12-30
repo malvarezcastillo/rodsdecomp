@@ -140,6 +140,7 @@
     blt .L16
     ldmia sp!, {r4, r5, r6, r7, fp, ip, lr}
     bx lr
+    .size _ll_mod, . - _ll_mod
 
     arm_func _ll_udiv
     arm_func _ull_div

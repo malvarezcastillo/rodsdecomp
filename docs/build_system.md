@@ -3,7 +3,7 @@
 `tools/configure.py` generates `build.ninja`, and `ninja` runs the steps below. The structure comes from [zeldaret/ph](https://github.com/zeldaret/ph).
 
 1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. First, `tools/sha1.py` checks that your ROM is the supported one.
-2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects. The only one left contains the game's keys for Nintendo's online service (`gDwcGameName` and `gDwcGameSecret`).
+2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects. There are none left.
 3. **Compile.** `mwccarm` compiles the C and C++ files in `src/`, `libs/` and `arm7/`, and `mwasmarm` assembles the `.s` files. `ninja objects` stops after this step and needs no ROM. `tools/build_scripts.py` compiles the [Lua scripts](scripts.md#source) and builds the [data tables](scripts.md#data-tables) from them.
 4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and removes `.exceptix` from its `KEEP_SECTION` list, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object. The ARM7 program has [its own link](#arm7-program).
 5. **Build the ROM.** `ds-rom` packs the linked modules and the files of the game into `rods_usa.nds`. `tools/rom_files.py` puts these files together in `build/usa/build/files/`: the compiled scripts, the data tables, and everything else from `extract/usa/files/`.
@@ -24,7 +24,7 @@ A module has these sections:
 | `.data` | Initialized variables, strings, vtables and type info |
 | `.bss` | Uninitialized variables |
 
-Only the main module has a static initializer. The ITCM and DTCM are small, fast memories: the ITCM holds code, and the DTCM holds variables.
+Only the main module has a static initializer. It also has the sections `.start` and `.version` in front of `.text`. They contain the [BIOS calls](#bios-calls), the startup code and the [version strings](#nitro-libraries). The ITCM and DTCM are small, fast memories: the ITCM holds code, and the DTCM holds variables.
 
 ## Compiler
 
@@ -40,7 +40,7 @@ The ROM contains the exception runtime of Metrowerks, but its exception index (`
 
 The files under `libs/Nitro*` keep the names and the layout of Nintendo's libraries. They were changed where dsd links differently from Nintendo's linker script:
 
-- The startup parameters at `0x02000ba0` (`BuildInfo`) and the version strings of the libraries after them are data, but they lie in the middle of `.text`, where dsd can't place another section. `BuildInfo` is therefore an asm function in `crt0.c` instead of an array, and `version.s` defines all five version strings. In Nintendo's libraries, each library defines its own string in a section `.version`, and the linker script puts these sections after `crt0`.
+- The startup parameters at `0x02000ba0` (`BuildInfo`) and the version strings of the libraries after them are data in the middle of the code. They form the section `.version`, and the code in front of them is in `.start` instead of `.text`. In Nintendo's libraries, each library defines its own version string, and the linker script puts them there. Here, `version.s` defines all five, because four of the libraries are in overlay 62, and dsd can't split a source file between two modules.
 - dsd looks for the symbols `Entry`, `BuildInfo` and `AutoloadCallback`. `nitro/init/crt0.h` maps the SDK's names to them.
 - `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script. `LCF_SYMBOLS` in `tools/configure.py` defines the symbols for the stacks, the memory arenas and the signatures of the overlays, which dsd doesn't have.
 - dsd links uninitialized DTCM variables from the section `.dtcm` of a source file of the main module, but it can't link initialized ones. The interrupt table (`OS_IRQTable`) is therefore in a file of its own, `os_irqTable_dtcm.c`, which belongs to the DTCM module.

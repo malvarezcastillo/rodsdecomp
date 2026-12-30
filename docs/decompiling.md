@@ -34,6 +34,8 @@ The build converts string literals to Shift JIS. If the ROM has a text in UTF-8,
 2. Select the source file to compare your code with the original, function by function. objdiff rebuilds it when you save.
 3. For a first draft, use the output of a decompiler such as Ghidra, or read the disassembly that `ninja dis` writes to `build/usa/asm/`.
 
+objdiff doesn't show a complete match for everything that matches in the ROM. `_fdiv` has a table in the middle of its code, which dsd doesn't mark as data. Many data sections differ because dsd counts the padding after a variable as part of it, or because the compiled file contains type info that the linker drops. `ninja` decides whether a file matches.
+
 If a function almost matches, these changes often help:
 
 - Declare the local variables in a different order, or use a temporary variable for a repeated expression.

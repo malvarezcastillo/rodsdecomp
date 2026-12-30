@@ -128,3 +128,4 @@
     adcs r0, r0, r0
     mov r1, r3
     bx lr
+    .size _u32_div_f, . - _u32_div_f
