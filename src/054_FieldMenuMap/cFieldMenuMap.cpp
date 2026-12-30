@@ -652,7 +652,8 @@ void cFieldMenuMap::DrawText() {
                         mMap.Format(strings->mDungeon->mMonstersLeft, game->mGimmickRemaining);
                         this->DrawMessage(mText, 32, 1, &mMap, false, 10, 32, 0, 0);
                     } else if (gimmick == 1 || gimmick == 2) {
-                        // The original checks the same range again for the switch count.
+                        // Original bug: this repeats the test above instead of the one for the switches, so "Switches Left"
+                        // never appears.
                         mMap.Format(strings->mDungeon->mSwitchesLeft, game->mGimmickRemaining);
                         this->DrawMessage(mText, 32, 1, &mMap, false, 10, 32, 0, 0);
                     }

@@ -11,6 +11,7 @@ static MenuRect sButtons[] = {{224, 176, 255, 192}, {192, 152, 239, 167}, {16, 1
                               {70, 152, 117, 167},  {228, 24, 252, 40},   {4, 24, 28, 40},
                               {24, 48, 231, 79},    {24, 80, 231, 111},   {24, 112, 231, 143}};
 
+// Fake match: no code uses the first four words. As a constant of their own, the linker drops them.
 static const struct GuildLayout {
     /* 00 */ s32 unk_00[4];
     /* 10 */ PaletteTiming timing;

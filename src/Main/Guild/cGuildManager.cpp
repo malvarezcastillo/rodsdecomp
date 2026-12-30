@@ -228,7 +228,7 @@ void cGuildManager::FindQuest(cQuestInfo::Quest *out, s16 town, s16 id) {
     if (!out) {
         return;
     }
-    // The switch has no default for other town IDs in the original.
+    // Original bug: as in UpdateOrderAble, list stays uninitialized for other town IDs.
     s32 list;
     s32 pages = 1;
     switch (town) {

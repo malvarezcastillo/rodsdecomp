@@ -16,6 +16,7 @@
 
 extern "C" void HaltSystem();
 
+// Fake match: no code uses the word in front of the timing. As a constant of its own, the linker drops it.
 static const struct SaveTiming {
     /* 00 */ u32 unk_00;
     /* 04 */ PaletteTiming timing;
@@ -64,7 +65,7 @@ inline void cMainGuildDataSave::SelectSlot(u32 slot) {
             if (field) {
                 field->mShowParty = true;
             }
-            // Changing slots copies all three entries, without the initial -1 check.
+            // Original bug: an empty entry has the ID -1, so this copies the memory in front of the units.
             for (s32 i = 0; i < 3; ++i) {
                 memcpy(&mUnits[i], mSaves[slot]->GetUnit(mSaves[slot]->mPartyIds[i]), sizeof(cUnit));
             }
@@ -275,7 +276,7 @@ void cMainGuildDataSave::FreeGraphics() {
 
 void cMainGuildDataSave::Release() {
     this->FreeGraphics();
-    // The game pairs scalar new with array delete for the two save images.
+    // Original bug: this uses the array deallocator for save images that are not arrays.
     if (mSaves[0]) {
         delete[] mSaves[0];
         mSaves[0] = NULL;

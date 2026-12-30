@@ -28,7 +28,7 @@
 #pragma thumb on
 
 static u16 SnapActionDirection(s32 angle) {
-    // The upper and lower bounds of the north sector are both tested in the original.
+    // Original bug: with AND instead of OR, this is never true. Angles near north snap to 0x2000, or to the last sector.
     if (angle > 0xf000 && angle <= 0x1000) {
         return 0;
     }
@@ -604,7 +604,7 @@ void cAction::UpdateAttack(s32 action, fx32 elapsed, s32 motion) {
             if (this->GetAppearance().mJob == 80) {
                 cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
                 cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
-            // Both state reads use the first part.
+                // Original bug: both read the first part, so the second one is never checked.
                 PartState a        = first->GetPartState();
                 const PartState &b = first->GetPartState();
                 if (!a.mState && !b.mState) {
@@ -816,7 +816,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         this->Stand();
                         cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
                         cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
-// Both state reads use the first part.
+                        // Original bug: both read the first part, so the second one is never checked.
                         PartState a        = first->GetPartState();
                         const PartState &b = first->GetPartState();
                         if (!a.mState && !b.mState) {
@@ -834,7 +834,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         this->Stand();
                         cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
                         cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
-// Both state reads use the first part.
+                        // Original bug: both read the first part, so the second one is never checked.
                         PartState a        = first->GetPartState();
                         const PartState &b = first->GetPartState();
                         if (!a.mState && !b.mState) {
@@ -866,7 +866,7 @@ bool cAction::vfunc_EC(fx32 &elapsed) {
                         this->Stand();
                         cAction *first  = static_cast<cAction *>(gCharacterManager->FindEnemy(84));
                         cAction *second = static_cast<cAction *>(gCharacterManager->FindEnemy(85));
-// Both state reads use the first part.
+                        // Original bug: both read the first part, so the second one is never checked.
                         PartState a        = first->GetPartState();
                         const PartState &b = first->GetPartState();
                         if (!a.mState && !b.mState) {
@@ -2339,7 +2339,7 @@ s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
         if (!best) {
             best   = &character->mStats;
             target = i;
-            // The first candidate uses the distance variable before its first assignment.
+            // Original bug: the distance of the first candidate is not calculated yet, so the comparisons use a random value.
             bestDistance = distance;
             continue;
         }
@@ -2381,7 +2381,8 @@ s8 cAction::FindTargetByStats(s8 rule, u32 first, u32 last) {
                     bestDistance = distance;
                 }
                 break;
-        // Like 2 and 8, both rules favor the candidate with more HP.
+            // Original bug: this is the same as 2 and 8. The rules were probably meant to prefer fewer HP, as 30 does for
+            // levels.
             case 3:
             case 9:
                 if (best->GetHp() < character->mStats.GetHp()) {
@@ -2435,7 +2436,7 @@ s8 cAction::FindTargetByVictim(s8 rule, u32 first, u32 last) {
         if (!best) {
             best   = &character->mStats;
             target = i;
-            // As in FindTargetByStats, the distance is assigned only for later candidates.
+            // Original bug: as in FindTargetByStats, the first distance is not calculated yet.
             bestDistance = distance;
             switch (rule) {
                 case 1:
@@ -2574,7 +2575,7 @@ s8 cAction::FindLowTarget(s8 rule, u8 limit, u32 first, u32 last) {
         if (!best) {
             target = i;
             best   = &character->mStats;
-            // As in FindTargetByStats, the first distance is uninitialized.
+            // Original bug: as in FindTargetByStats, the first distance is not calculated yet.
             bestDistance = distance;
             continue;
         }

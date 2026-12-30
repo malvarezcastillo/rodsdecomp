@@ -20,12 +20,12 @@ struct TargetColors {
     /* 0F */
 };
 
-// The four halfwords preceding the colors have no known users.
+// Fake match: no code uses the four halfwords in front of the colors. As a constant of their own, the linker drops them.
 static const struct {
     /* 00 */ u16 mUnk_00[4];
     /* 08 */ TargetColors mColors;
     /* 18 */ u16 mChargeFrames[47][3];
-    /* 134 */
+    /* 132 */
 } sTargetData = {{2, 4, 1, 3},
                  {{{31, 31, 8}, {8, 31, 8}, {8, 8, 31}, {31, 8, 8}, {16, 16, 16}}},
                  {{36, 66, 96},    {48, 78, 108},   {60, 90, 120},   {72, 102, 132},  {84, 114, 144},  {96, 126, 156},

@@ -147,7 +147,7 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
         last->mNext  = entry;
         entry->mNext = NULL;
     }
-    // The unsigned index keeps the compiler from caching the array base across calls.
+    // Fake match: without the cast, the compiler keeps the address of the array across calls.
     mActive[(u32) id] = true;
     if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
         mColorTimer   = COLOR_TIME;

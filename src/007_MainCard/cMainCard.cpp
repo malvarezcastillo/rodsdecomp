@@ -456,7 +456,7 @@ s32 cMainCard::Update(fx32 step) {
             if (MenuManager::GetInstance()->HasMessage() && MenuManager::GetInstance()->TickMessage()) {
                 MenuManager::GetInstance()->mNotice = 0;
             }
-            // The original checks both conditions without decrementing the timer.
+            // Original bug: both can't be true, and nothing decrements the timer, so the automatic confirmation never happens.
             if (mTimer > 0) {
                 if (mTimer <= 0) {
                     this->Confirm();

@@ -25,7 +25,7 @@ The `Load` functions of these classes show the format of each table:
 
 - The comment `-- lines 994-996` behind the header of a function gives the lines of the original file where it starts and ends. The compiled files contain these numbers, so the comment is part of the source and has to stay.
 - The names of local variables (`local1`, `arg1`) are only numbers, because the original ones are lost. You can change them freely. Global names and the names of fields are the original ones.
-- 1,699 functions are copies of a few helpers, such as `MoveCameraToUnit`. We named them and their arguments after what their code does. `tools/script_helpers.lua` contains each of them once.
+- 1,668 functions are copies of a few helpers, such as `MoveCameraToUnit`. We named them and their arguments after what their code does. `tools/script_helpers.lua` contains each of them once.
 - Comments, blank lines and the order of the operands in some comparisons (`x >= 1` or `1 <= x`) are also lost.
 
 The source was made with `tools/decompile_scripts.py`, without corrections by hand. It needs Java and [unluac](https://sourceforge.net/projects/unluac/) (version 1.3.0.624 was used):

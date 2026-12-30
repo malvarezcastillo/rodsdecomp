@@ -204,7 +204,7 @@ bool cAreaBlockManager::AllocateAt(cAreaBlock *block, u32 start, u32 size) {
             cur = static_cast<cAreaBlock *>(cur->mNext);
         }
     }
-    // With no blocks the original check uses the size alone, even for a nonzero base.
+    // Original bug: with no blocks, the check ignores the base address of the area.
     if (size <= mSize - start) {
         block->Set(this, start, size);
         mHead = block;

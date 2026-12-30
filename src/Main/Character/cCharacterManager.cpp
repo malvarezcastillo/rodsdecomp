@@ -34,7 +34,7 @@
 #pragma thumb on
 
 cCharacterManager *gCharacterManager;
-// Keep the unreferenced word at 020b5fc4 with the death motion. Only the second word is read.
+// Fake match: no code uses the first word. As a constant of its own, the linker drops it.
 static const int sDeathMotion[2] = {-5, cCharacter::MOTION_DEAD};
 static int sUnk_020c299c         = 90;
 static int sUnk_020c2998         = 300;

@@ -366,7 +366,7 @@ void cMainGuildConfirm::FreeGraphics() {
 
 void cMainGuildConfirm::Release() {
     this->FreeGraphics();
-    // The game pairs scalar new with array delete for the two save images.
+    // Original bug: this uses the array deallocator for save images that are not arrays.
     if (mSaves[0]) {
         delete[] mSaves[0];
         mSaves[0] = NULL;

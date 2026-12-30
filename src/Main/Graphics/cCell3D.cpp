@@ -40,7 +40,7 @@ enum {
     Weapon
 };
 
-// The unused path survives in the string pool. Its association with mNames is inferred.
+// Fake match: no code in the ROM uses this path, and the linker drops this function. That it belongs to mNames is a guess.
 bool cCell3D::LoadTypeNames() {
     return mNames.Load("/chr/chr_type_name.bin");
 }

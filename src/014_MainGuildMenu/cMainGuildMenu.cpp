@@ -6,7 +6,7 @@
 static GuildButton sButtons[] = {{152, 24, 24, 24},   {176, 24, 24, 24},   {200, 24, 24, 24}, {160, 68, 112, 24},
                                  {160, 100, 112, 24}, {160, 132, 112, 24}, {224, 176, 32, 16}};
 static GuildCell sCells[]     = {{10, 152, 40}, {4, 160, 60}, {4, 160, 92}, {4, 160, 124}, {6, 224, 176}};
-// The first word immediately precedes the three referenced tab sequences.
+// Fake match: no code uses the first word. As a constant of its own, the linker drops it.
 static const struct GuildTabs {
     /* 00 */ u32 unk_00;
     /* 04 */ u16 sequence[3];

@@ -327,7 +327,7 @@ void cFieldMenu::DrawBar(u8 *tiles, u32 value, u32 max, u8 color, cNtrPltRamBlk 
     if (length > 80) {
         length = 80;
     }
-    // The original computes both bounds from the same value.
+    // Original bug: both ends of the changed part come from the same value, so it is always empty.
     s32 other = (FX_Mul32x64cInline(FX32_CONST(value), scale) + FX32_ONE - 1) >> FX32_SHIFT;
     if (other > 80) {
         other = 80;
@@ -826,7 +826,7 @@ void cFieldMenu::DrawStats() {
     s16 current = stats->mMaxHp < hp ? stats->mMaxHp : hp;
     u32 percent = 100 * current / (s16) stats->mMaxHp;
     this->DrawBar(mBars[0], percent, 100, percent <= 30 ? 3 : 0, &mGaugePalette);
-    // The SP bar uses the HP comparison here, even though its number is capped against max SP.
+    // Original bug: this limits the SP by comparing the HP.
     if (stats->mMaxHp < hp) {
         sp = stats->mMaxSp;
     }

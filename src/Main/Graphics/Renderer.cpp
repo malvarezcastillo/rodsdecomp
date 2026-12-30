@@ -5,7 +5,7 @@
 #include <nnsys/g2d/g2d_OamSoftwareSpriteDraw.h>
 #include <nnsys/g3d.h>
 
-// The two up vectors used by the camera are surrounded by three unused copies.
+// Fake match: the camera only uses two of these vectors. As constants of their own, the linker drops the other three.
 static const VecFx32 sCameraUp[] = {{0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}, {0, FX32_ONE, 0}};
 static VecFx32 sScale            = {FX32_ONE, FX32_ONE, FX32_ONE};
 static fx32 sSlope;

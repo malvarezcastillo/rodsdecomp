@@ -217,6 +217,7 @@ template <class Menu> EquipSlot EquipmentPreview<Menu>::ChooseSlot(u8 slot, Item
             return SLOT_RIGHT_HAND;
         }
         Equipment left = *Inventory::GetInstance()->GetEquippedData(slot, SLOT_LEFT_HAND);
+        // Original bug: this tests the right hand, but only the left one can hold a shield.
         if (!left.mType || right.mType == ITEM_SHIELD) {
             return SLOT_LEFT_HAND;
         }

@@ -64,13 +64,13 @@ To repeat the comparison, change `MWCC_VERSION` in `tools/configure.py`, run `ni
 The flags are in `tools/configure.py`:
 
 - Verified by changing one at a time: `-O4,p`, `-ipa file`, `-inline noauto`, `-char signed`, `-interworking`, `-enum int` and `-str reuse,pool`. Lua uses `-str noreuse,nopool`.
-- RTTI is on, since the vtables point to type info. Exceptions are off, since the `.exceptix` section is empty. With exceptions on, only 4,968 functions of the game match.
+- RTTI is on, since the vtables point to type info. Exceptions are off, since the `.exceptix` section is empty. With exceptions on, 74 of the 204 source files of the game don't even compile.
 - Each source file is either ARM or Thumb, except that inline functions from headers are ARM in both. This is an inference from the long runs of functions in the same mode, and from the overlays, where only the Wi-Fi library mixes both. Single ARM functions in the middle of Thumb code are nearly always virtual functions of a class, and `cSkillDatabase.cpp` and `cItemDatabase.cpp` match with such functions in them.
 - `-proc`, `-fp` and `-gccext` come from zeldaret/ph and were not varied.
 
 The SDK was prebuilt by Nintendo, and its functions fit 2.0/sp1 to sp1p2, while those of NitroSystem fit sp1p6 to sp2. The limits rest on few functions. `STD_TVSNPrintf` in NitroSDK only matches up to sp1p2, and the start-up code in `crt0.c` from sp1 on. `RTC_ConvertDateTimeToSecond` and `OS_Sleep` in NitroSDK, and `getTransData_` and `getScaleData_` in NitroSystem, multiply 64-bit integers in a way that sp2p2 no longer does. `DIR_MWCC_VERSIONS` in `tools/configure.py` therefore builds NitroSDK with sp1p2 and NitroSystem with sp1p6.
 
-The ARM7 program was compiled with 2.0/sp1p2 and `-O4,s`. Of the ten 2.0 versions tried, from the first one to sp2p4, only this one gives the same bytes.
+The ARM7 program is built with 2.0/sp1p2 and `-O4,s`. Of the ten 2.0 versions tried, from the first one to sp2p4, only this one and sp1 give the same bytes.
 
 NitroWiFi only matches completely with 2.0/sp1 and sp1p2, and is built with sp1p2. `check_frag` in `network.c` differs from sp1p5 on and `CPS_Startup` also with sp2p2. With the first release of 2.0, four functions in `network.c`, two in `ssl.c` and `WcmCountBits` differ.
 
@@ -80,7 +80,7 @@ The RC4 library after it (`libs/libcrypto`) was built with an older compiler: `C
 
 The GameSpy SDK was built with 2.0/sp2p3 or sp2p4. The two builds give the same code for it, and `DIR_MWCC_VERSIONS` uses sp2p3. The evidence is how the compiler addresses large variables: up to sp2p2 it gathers them in a pool, which changes `CheckNatifyStatus` in `natneg.c` and the data of `gstats.c`. The other 618 functions also match with sp2p2. Unlike the Nitro libraries, it was probably not compiled as C99: there, `string.h` declares `strcpy` with `restrict`, and the compiler then no longer expands `strcpy(s, "")`, as it does in `gpiSendLogin` and three other functions.
 
-NitroDWC, except its library `util`, fits 2.0/sp2p2 to sp2p4, and is built with sp2p2. `DWCi_GetMathRand32` in `dwc_common.c` multiplies 64-bit integers in the way that is new in sp2p2, and the versions before sp1p6 change between 2 and 13 other functions. It was probably not compiled as C99 either, for the same reason as the GameSpy SDK: `DWCi_SendSBMsgCommand` in `dwc_match.c` differs.
+NitroDWC, except its library `util`, fits 2.0/sp2p2 to sp2p4, and is built with sp2p2. `DWCi_GetMathRand32` in `dwc_common.c` multiplies 64-bit integers in the way that is new in sp2p2, and the versions before sp1p6 change between 2 and 8 other functions. It was probably not compiled as C99 either, for the same reason as the GameSpy SDK: `DWCi_SendSBMsgCommand` in `dwc_match.c` differs.
 The library `util`, the program for the connection settings, was compiled with an older version. It fits 2.0/sp1 to sp1p5, and is built with sp1p5. The first 2.0 build changes 19 of its 1,108 functions, sp1p6 to sp2 change `UtilAoss_ExportConfig` and `UtilAterm_FindSetupAp`, and sp2p2 changes these two and three more.
 
 The Metrowerks standard library was prebuilt too, with 2.0/sp2p3 or later: those versions give the collation table in `locale.c` a section of its own, which puts it after the strings as in the ROM, while earlier versions keep it next to the structures that use it. `DIR_MWCC_VERSIONS` builds it with sp2p3. Its C++ runtime was compiled with exceptions, since functions such as `__cxa_vec_ctor` contain catch handlers, with RTTI, since its vtables point to type info, and with an unsigned `char`, which changes `__SetupFrameInfo` and most of the exception handler. The software floating point and 64-bit integer routines were written in assembly.

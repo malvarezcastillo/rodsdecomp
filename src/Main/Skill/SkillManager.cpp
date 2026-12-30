@@ -17,8 +17,7 @@
 
 static SkillManager *sInstance;
 
-// Group the unreferenced word before the spear attack with the record to keep it linked.
-// The code only refers to the attack at +4.
+// Fake match: no code uses the word in front of the spear attack. As a constant of its own, the linker drops it.
 static const struct {
     /* 00 */ u32 mUnk_00;
     /* 04 */ AttackData mAttack;
@@ -162,7 +161,7 @@ void SkillManager::Init() {
     mElementBonus     = 0;
     mElementBonusTime = 0;
     mShakeStrength    = 0;
-    // The original clears the time twice and leaves the delay alone.
+    // Original bug: this clears the time twice instead of the time and the delay.
     mShakeTime = 0;
     mShakeTime = 0;
     mShaking   = false;

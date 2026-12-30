@@ -35,7 +35,7 @@ Run `ninja report` to write the current progress figures to `build/usa/report.js
 What is not built from source, or not understood:
 
 - **Download Play program.** To move the Wi-Fi settings to another DS, the game sends it a small program with its own ARM9 and ARM7 code. It is a file in the archive `dwc/utility.bin`, and the build copies it from your ROM.
-- **Fake matches.** 23 places only match with code that the original programmers surely didn't write. 12 of them stand in for code that the original linker dropped, so it can't be recovered from the ROM. The other 11 are unsolved. See [Fake matches](docs/decompiling.md#fake-matches).
+- **Fake matches.** 35 places only match with code that the original programmers surely didn't write. 20 of them stand in for code that the original linker dropped, so it can't be recovered from the ROM. The other 15 are unsolved. See [Fake matches](docs/decompiling.md#fake-matches).
 - **Unexplained bytes.** 1,952 bytes of filler between the BIOS calls and 4,961 unused bytes in the data tables look like random data or old memory contents. The repository contains them as constants. See [BIOS calls](docs/build_system.md#bios-calls) and [Data tables](docs/scripts.md#data-tables).
 - **Names.** About 250 members are still called `mUnk_<offset>`, and a few functions and variables `func_<address>` or `data_<address>`. Most other names were chosen for this project, and some are [guesses](docs/provenance.md#guesses). The names of local variables in the Lua scripts are lost.
 - **Progress figures.** objdiff shows `_fdiv` and some data below 100%, although their bytes are identical. The checks of `ninja` are the reliable ones.

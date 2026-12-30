@@ -450,7 +450,7 @@ int Lua_PartyOut(lua_State *state) {
 }
 
 int Lua_GuildPartyIn(lua_State *state) {
-    // Keep the IDs unsigned and the range checks signed for the original register allocation.
+    // Fake match: with signed IDs, which need no casts, the compiler assigns other registers.
     LuaScript script(state);
     u32 id = script.GetInt(1);
     if ((s32) id >= 22) {

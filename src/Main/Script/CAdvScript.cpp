@@ -841,6 +841,7 @@ int Lua_WaitMapMotion(lua_State *state) {
     CAdvScript *script = AdvScript();
     script->mState     = CAdvScript::WAIT_MAP_MOTION;
     script->mWaitId    = id;
+    // Original bug: without lua.Yield(), the script continues at once. The other functions that wait return it.
     return 0;
 }
 
@@ -966,7 +967,7 @@ int Lua_MultiStart(lua_State *state) {
             game->mMultiplayerMode = Multiplayer::MODE_WIFI;
             game->CopyPartyIds();
             u8 slot = game->mSaveSlot;
-            // The game pairs scalar new here with array delete on both exit paths.
+            // Original bug: both exits release this with the array deallocator, but it is not an array.
             SaveData *buffer = new(0, NULL, 0) SaveData;
             memset(buffer, 0, sizeof(SaveData));
             game->mSaveData = buffer;

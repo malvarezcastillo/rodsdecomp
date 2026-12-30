@@ -253,6 +253,7 @@ namespace MultiMenu {
             MenuManager::GetInstance()->GetMainMenu()->mNextMenuId = 28;
             MenuManager::GetInstance()->mTransition                = 8;
             MenuManager::GetInstance()->GetMainMenu()->mState      = 7;
+            // Original bug: this uses the array deallocator for a save image that is not an array.
             if (save) {
                 delete[] save;
             }

@@ -223,7 +223,7 @@ void SkillExecution::Execute() {
     u8 tier                = mSkill->mTier;
     SkillManager *manager  = SkillManager::GetInstance();
     s32 cost               = manager->GetSpCost(mSkillId, mLevel, tier);
-    // The explicit unit cast keeps the load before the call to GetInstance.
+    // Fake match: without the cast, which has no effect, the ID is loaded after the call to GetInstance.
     if ((s32) unit >= 0 && (s32) unit <= 18 && Inventory::GetInstance()->GetEquipmentBonus((u32) unit, 120, false) > 0) {
         cost *= 2;
     }
@@ -238,7 +238,7 @@ void SkillExecution::Heal() {
     cSkillData *data         = cSkillDatabase::GetInstance()->GetSkill(id);
     cSkillData::Level *level = data->GetLevel(mLevel);
     s32 amount;
-    // Keeping the manager for the threat loop preserves the original stack layout.
+    // Fake match: without this second variable for the manager, the stack has another layout.
     cCharacterManager *characters = gCharacterManager;
     cCharacter *caster            = gCharacterManager->GetCharacter(mCaster);
     cCharacter *target            = gCharacterManager->GetCharacter(mSkill->mTarget);
