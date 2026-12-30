@@ -31,7 +31,7 @@ Some functions only match with a trick, and some functions and members don't hav
 The build takes these parts from your ROM:
 
 - Graphics, sound, texts and the other files of the game
-- Two pieces of data of the ARM9 program: 1,952 filler bytes between the [BIOS calls](docs/build_system.md#bios-calls), and the game's keys for Nintendo's online service
+- The game's keys for Nintendo's online service, 24 bytes of the ARM9 program
 
 Run `ninja report` to write the current progress figures to `build/usa/report.json`. They only cover the ARM9 program.
 

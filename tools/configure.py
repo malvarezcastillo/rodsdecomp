@@ -522,11 +522,10 @@ def main():
         )
         n.newline()
 
-        # The BIOS calls and the filler between them come before .text
         lcf_symbols = " ".join(f"{name}={value}" for name, value in LCF_SYMBOLS.items())
         n.rule(
             name="lcf_symbols",
-            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix --align2-before ARM9_TEXT_START $in $out {lcf_symbols}"
+            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix $in $out {lcf_symbols}"
         )
         n.newline()
 

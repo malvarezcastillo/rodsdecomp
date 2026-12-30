@@ -1,43 +1,4 @@
-    .secure_start                    start:0x02000000 end:0x02000010 kind:rodata align:2
-    .filler0                         start:0x02000010 end:0x0200008c kind:rodata align:2
-    .svc_CpuSetFast                  start:0x0200008c end:0x02000090 kind:code align:2
-    .filler1                         start:0x02000090 end:0x02000104 kind:rodata align:2
-    .svc_UncompressRL16FromDevice    start:0x02000104 end:0x02000108 kind:code align:2
-    .filler2                         start:0x02000108 end:0x0200016e kind:rodata align:2
-    .svc_WaitByLoop                  start:0x0200016e end:0x02000172 kind:code align:2
-    .filler3                         start:0x02000172 end:0x020001e0 kind:rodata align:2
-    .svc_Div                         start:0x020001e0 end:0x020001e4 kind:code align:2
-    .filler4                         start:0x020001e4 end:0x02000236 kind:rodata align:2
-    .svc_UncompressHuffmanFromDevice start:0x02000236 end:0x0200023a kind:code align:2
-    .filler5                         start:0x0200023a end:0x02000292 kind:rodata align:2
-    .svc_DivRem                      start:0x02000292 end:0x02000298 kind:code align:2
-    .filler6                         start:0x02000298 end:0x0200030a kind:rodata align:2
-    .svc_IsMmemExpanded              start:0x0200030a end:0x0200030e kind:code align:2
-    .filler7                         start:0x0200030e end:0x02000382 kind:rodata align:2
-    .svc_Sqrt                        start:0x02000382 end:0x02000386 kind:code align:2
-    .filler8                         start:0x02000386 end:0x020003e6 kind:rodata align:2
-    .svc_Halt                        start:0x020003e6 end:0x020003ea kind:code align:2
-    .filler9                         start:0x020003ea end:0x02000446 kind:rodata align:2
-    .svc_WaitVBlankIntr              start:0x02000446 end:0x0200044c kind:code align:2
-    .filler10                        start:0x0200044c end:0x02000496 kind:rodata align:2
-    .svc_UncompressLZ8               start:0x02000496 end:0x0200049a kind:code align:2
-    .filler11                        start:0x0200049a end:0x02000512 kind:rodata align:2
-    .svc_UncompressRL8               start:0x02000512 end:0x02000516 kind:code align:2
-    .filler12                        start:0x02000516 end:0x0200055a kind:rodata align:2
-    .svc_WaitIntr                    start:0x0200055a end:0x02000560 kind:code align:2
-    .filler13                        start:0x02000560 end:0x020005c4 kind:rodata align:2
-    .svc_GetCRC16                    start:0x020005c4 end:0x020005c8 kind:code align:2
-    .filler14                        start:0x020005c8 end:0x02000638 kind:rodata align:2
-    .svc_SoftReset                   start:0x02000638 end:0x0200063c kind:code align:2
-    .filler15                        start:0x0200063c end:0x020006b8 kind:rodata align:2
-    .svc_UncompressLZ16FromDevice    start:0x020006b8 end:0x020006bc kind:code align:2
-    .filler16                        start:0x020006bc end:0x02000740 kind:rodata align:2
-    .svc_CpuSet                      start:0x02000740 end:0x02000744 kind:code align:2
-    .filler17                        start:0x02000744 end:0x020007a4 kind:rodata align:2
-    .svc_UnpackBits                  start:0x020007a4 end:0x020007a8 kind:code align:2
-    .filler18                        start:0x020007a8 end:0x020007fe kind:rodata align:2
-    .secure_end                      start:0x020007fe end:0x02000800 kind:rodata align:2
-    .text       start:0x02000800 end:0x020ae23c kind:code align:32
+    .text       start:0x02000000 end:0x020ae23c kind:code align:32
     .exceptix   start:0x020ae23c end:0x020ae23c kind:rodata align:4
     .init       start:0x020ae23c end:0x020ae27c kind:code align:4
     .rodata     start:0x020ae27c end:0x020bade8 kind:rodata align:4
@@ -47,26 +8,7 @@
 
 libs/NitroSDK/libraries/syscall/asm/secure.s:
     complete
-    .secure_start                    start:0x02000000 end:0x02000010
-    .svc_CpuSetFast                  start:0x0200008c end:0x02000090
-    .svc_UncompressRL16FromDevice    start:0x02000104 end:0x02000108
-    .svc_WaitByLoop                  start:0x0200016e end:0x02000172
-    .svc_Div                         start:0x020001e0 end:0x020001e4
-    .svc_UncompressHuffmanFromDevice start:0x02000236 end:0x0200023a
-    .svc_DivRem                      start:0x02000292 end:0x02000298
-    .svc_IsMmemExpanded              start:0x0200030a end:0x0200030e
-    .svc_Sqrt                        start:0x02000382 end:0x02000386
-    .svc_Halt                        start:0x020003e6 end:0x020003ea
-    .svc_WaitVBlankIntr              start:0x02000446 end:0x0200044c
-    .svc_UncompressLZ8               start:0x02000496 end:0x0200049a
-    .svc_UncompressRL8               start:0x02000512 end:0x02000516
-    .svc_WaitIntr                    start:0x0200055a end:0x02000560
-    .svc_GetCRC16                    start:0x020005c4 end:0x020005c8
-    .svc_SoftReset                   start:0x02000638 end:0x0200063c
-    .svc_UncompressLZ16FromDevice    start:0x020006b8 end:0x020006bc
-    .svc_CpuSet                      start:0x02000740 end:0x02000744
-    .svc_UnpackBits                  start:0x020007a4 end:0x020007a8
-    .secure_end                      start:0x020007fe end:0x02000800
+    .text       start:0x02000000 end:0x02000800
 
 libs/NitroSDK/libraries/init/src/crt0.c:
     complete
