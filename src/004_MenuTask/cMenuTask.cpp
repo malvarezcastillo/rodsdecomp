@@ -157,7 +157,7 @@ void cMenuTask::Update() {
                 break;
         }
     }
-    cTaskManager::GetInstance()->mUnk_D8 = 1;
+    cTaskManager::GetInstance()->mTaskUpdated = 1;
 }
 
 void cMenuTask::UpdateMenus() {

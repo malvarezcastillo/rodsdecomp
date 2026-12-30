@@ -419,12 +419,12 @@ u8 cMainGuildConfirm::HandleTouch(MenuTouch *touch, u8 result) {
                             if (view >= 2 && view <= 6) {
                                 ReturnToFieldMenu(8);
                                 MenuManager::GetInstance()->SetMode(0);
-                                if (cGuildManager::GetInstance()->mUnk_18[0]) {
+                                if (cGuildManager::GetInstance()->mQuestScript[0]) {
                                     char path[128];
-                                    sprintf(path, "%s", cGuildManager::GetInstance()->mUnk_18);
+                                    sprintf(path, "%s", cGuildManager::GetInstance()->mQuestScript);
                                     CAdvManager::GetInstance()->mScript->Start(path);
                                     const char *empty = "";
-                                    strcpy(cGuildManager::GetInstance()->mUnk_18, empty);
+                                    strcpy(cGuildManager::GetInstance()->mQuestScript, empty);
                                 } else {
                                     CAdvManager::GetInstance()->mScript->Start("/script/quest/bar_10.lbn");
                                 }

@@ -142,14 +142,14 @@ void cEnemyData::Apply(u8 slot, u8 id) {
     cVecFx32 scale;
     scale.Set(enemy->mScale, enemy->mScale, FX32_ONE);
     character->mScale     = scale;
-    character->mMoveSpeed = enemy->mUnk_E4;
+    character->mMoveSpeed = enemy->mMoveSpeed;
     StatModifiers bonuses;
     character->mStats.GetBase(&stats);
     character->mStats.GetBonuses(&bonuses);
     cChrParam::GetInstance()->CalcEnemyStats(&stats, &bonuses, 0, 0);
     character->mStats.SetBase(&stats);
     character->mStats.SetEnemyFlags(flags);
-    character->mUnk_310 = enemy->mUnk_F8;
+    character->mAttackTiming = enemy->mAttackTiming;
 }
 
 void cEnemyData::PlaySound(s32 event, s32 id) {
@@ -159,21 +159,21 @@ void cEnemyData::PlaySound(s32 event, s32 id) {
     }
     switch (event) {
         case 0:
-            if (enemy->mSound0) {
-                gSoundManager->PlaySound(enemy->mSound0, -1);
+            if (enemy->mAttackSound) {
+                gSoundManager->PlaySound(enemy->mAttackSound, -1);
             }
             break;
         case 1:
-            if (enemy->mSound1) {
-                gSoundManager->PlaySound(enemy->mSound1, -1);
+            if (enemy->mDeathSound) {
+                gSoundManager->PlaySound(enemy->mDeathSound, -1);
             }
             break;
         case 2:
             if (CAdvManager::GetInstance()->mScript->IsRunning()) {
                 return;
             }
-            if (enemy->mSound2) {
-                gSoundManager->PlaySound(enemy->mSound2, -1);
+            if (enemy->mMoveSound) {
+                gSoundManager->PlaySound(enemy->mMoveSound, -1);
             }
             break;
     }

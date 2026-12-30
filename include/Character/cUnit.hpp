@@ -106,7 +106,7 @@ struct UnitSettings {
     /* 08 */ s32 mCelestialType;
     /* 0C */ u16 mPhysicalRates[4];
     /* 14 */ union {
-        u16 mUnk_14[10];
+        u16 mElementRateValues[10];
         ElementRates mElementRates;
     };
     /* 28 */ u8 mEnemyFlags;
@@ -118,8 +118,8 @@ struct UnitSettings {
     /* 38 */ union {
         u32 mFlags;
         struct {
-            u16 mUnk_00 : 1;
-            u16 mUnk_01 : 1;
+            u16 mAppearing : 1;
+            u16 mSummoned : 1;
             u16 mDead : 1;
             u16 mAnalyzed : 1;
         } mBits;

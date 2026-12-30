@@ -42,7 +42,7 @@ FieldController::FieldController() {
     mUnitSlot          = 255;
     mMode              = MODE_FIELD;
     mPaused            = 0;
-    mUnk_F82           = 0;
+    mHideWorld         = 0;
     mItemTarget        = 255;
     mCharacter         = -1;
     mPickingItemTarget = 0;
@@ -217,11 +217,11 @@ void FieldController::Update(fx32 elapsed) {
     for (u8 i = 0; i < 3; ++i) {
         cCharacter *unit = manager->GetCharacter(i);
         if (unit) {
-            if (unit->mUnk_3A0 == 1) {
-                unit->mUnk_45C &= ~1;
+            if (unit->mActive == 1) {
+                unit->mSkipFlags &= ~1;
                 unit->UpdateThink(elapsed);
             } else {
-                unit->mUnk_45C = (unit->mUnk_45C & ~1) | 1;
+                unit->mSkipFlags = (unit->mSkipFlags & ~1) | 1;
             }
         }
     }
@@ -565,12 +565,12 @@ void FieldController::ReceivePackets() {
         }
 
         if ((CAdvManager::GetInstance()->mScript->IsRunning() ||
-             (unit->mUnk_3B0 == 1 && !FadeManager::GetInstance()->mFading)) &&
+             (unit->mManual == 1 && !FadeManager::GetInstance()->mFading)) &&
             unit->IsDead() == false && !mIgnoreMoves) {
             packet = network->FindPacket(id, Network::PACKET_MOVE);
             if (packet && unit->mEventMoveState != 8) {
                 unit->vfunc_58(1);
-                if (unit->mUnk_3B0 == 1) {
+                if (unit->mManual == 1) {
                     unit->SetManualAction(0);
                 }
                 if (unit->mStats.mConditions.IsActive(cCondition::CONFUSION)) {
@@ -599,7 +599,7 @@ void FieldController::ReceivePackets() {
                 }
             }
         }
-        if (unit->mUnk_3B0 == 1) {
+        if (unit->mManual == 1) {
             if (unit->IsDead() != false || CAdvManager::GetInstance()->mScript->IsRunning()) {
                 continue;
             }
@@ -607,14 +607,14 @@ void FieldController::ReceivePackets() {
             if (packet) {
                 if (Inventory::GetInstance()->HasArrows(unit->GetAppearance().mUnitId)) {
                     if (unit->mEventMoveState == 2 || unit->mEventMoveState == 0) {
-                        if (unit->mUnk_3F0 > 0) {
-                            if (unit->mUnk_3F4 < 4) {
-                                ++unit->mUnk_3F4;
+                        if (unit->mComboTime > 0) {
+                            if (unit->mComboCount < 4) {
+                                ++unit->mComboCount;
                             }
                         } else {
-                            unit->mUnk_3F4 = 0;
+                            unit->mComboCount = 0;
                         }
-                        // Original bug: after the first attack, mUnk_3F4 is 0 and the index below is -1.
+                        // Original bug: after the first attack, mComboCount is 0 and the index below is -1.
                         fx32 normal[4] = {FX32_CONST(30), FX32_CONST(24), FX32_CONST(24), FX32_CONST(24)};
                         fx32 heavy[4]  = {FX32_CONST(48), FX32_CONST(36), FX32_CONST(24), FX32_CONST(24)};
                         fx32 duration  = 0;
@@ -629,16 +629,16 @@ void FieldController::ReceivePackets() {
                             case ITEM_KATAR:
                             case ITEM_BOOK:
                             case ITEM_TYPE_COUNT:
-                                duration = normal[unit->mUnk_3F4 - 1];
+                                duration = normal[unit->mComboCount - 1];
                                 break;
                             case ITEM_2H_SWORD:
                             case ITEM_2H_SPEAR:
                             case ITEM_2H_AX:
                             case ITEM_BOW:
-                                duration = heavy[unit->mUnk_3F4 - 1];
+                                duration = heavy[unit->mComboCount - 1];
                                 break;
                         }
-                        unit->mUnk_3F0 = duration;
+                        unit->mComboTime = duration;
                     }
                     unit->vfunc_58(1);
                     fx32 speed = manager->GetAttackRange(unit->GetAppearance().mWeaponType, unit->mPerson, &unit->mAbilities);
@@ -659,7 +659,7 @@ void FieldController::ReceivePackets() {
             }
             this->ReceiveSkill(unit);
             this->ReceiveItemUse(unit);
-        } else if (unit->mUnk_3B0 == 0) {
+        } else if (unit->mManual == 0) {
             packet = network->FindPacket(id, Network::PACKET_COMMAND);
             if (packet) {
                 u16 type      = network->ReadCommandType(packet);
@@ -1064,7 +1064,7 @@ void FieldController::HandleFieldTouch(cCharacter *character, MenuTouch *touch) 
     action.mCursor = 0;
     action.mTarget = 255;
     action.mPosition.Set(0, 0, 0);
-    if (MenuManager::GetInstance()->mUnk_1013) {
+    if (MenuManager::GetInstance()->mButtonsEnabled) {
         u8 result = MainEffect()->HandleTouch(touch, 0);
         if ((touch->flags & MenuTouch::Down) && !(touch->flags & MenuTouch::Held)) {
             FieldCursor::GetInstance()->mEnabled = false;
@@ -1216,8 +1216,8 @@ void FieldController::HandleMenuTouch(cCharacter *, MenuTouch *touch) {
     if (menu->mMenuId == 0) {
         if (menu->mState == 6) {
             this->SetMode(MODE_FIELD);
-            mPaused  = 0;
-            mUnk_F82 = 0;
+            mPaused    = 0;
+            mHideWorld = 0;
         }
     } else if (menu->mState == 5 && !MenuManager::GetInstance()->IsFieldMenuFading()) {
         u8 result = menu->HandleTouch(touch, 0);

@@ -1475,7 +1475,7 @@ bool cMainGuild::CancelButton(MenuTouch *touch, u8 index) {
 
 void cMainGuild::ResetButtons() {
     MenuManager *menu = MenuManager::GetInstance();
-    if (menu->mUnk_1013) {
+    if (menu->mButtonsEnabled) {
         menu->mPressedButton = 0xff;
         menu->SetButtonState(0, 1, 0);
         menu->SetButtonState(1, 1, 0);

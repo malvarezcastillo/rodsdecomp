@@ -466,7 +466,7 @@ void cMainGuildMemberData::DrawText() {
         settings             = guild->mRecruits[guild->mOrder[slot]].mSettings;
         slot                 = menu->GetCharacterSlot();
         guild                = cGuildManager::GetInstance();
-        index                = guild->mRecruits[guild->mOrder[slot]].mUnk_1FC;
+        index                = guild->mRecruits[guild->mOrder[slot]].mPerson;
     }
     mMessage.SetMessage(mUnitId == 0 ? 16 : index + 5);
     this->DrawMessage(mText, 32, 1, &mMessage, false, 182, 56, 0, 0);

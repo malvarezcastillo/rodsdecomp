@@ -6,9 +6,9 @@
 class cCell3DCharacter : public cCharacter {
 public:
     /* 06C8 */ cCell3D mCells[6];
-    /* 1340 */ u8 mUnk_1340[6];
-    /* 1346 */ u8 mUnk_1346;
-    /* 1347 */ u8 mUnk_1347;
+    /* 1340 */ u8 mPartLoaded[6];
+    /* 1346 */ u8 mMotionLoop;
+    /* 1347 */ u8 mMotionLoopCount;
     /* 1348 */ u16 mUnk_1348;
     /* 134C */
 
@@ -122,13 +122,13 @@ public:
     /* 13BC */ s32 mUnk_13BC;
     /* 13C0 */ s32 mFollowAngle;
     /* 13C4 */ s32 mFollowAngleBase;
-    /* 13C8 */ u8 mUnk_13C8;
-    /* 13CA */ u16 mUnk_13CA;
+    /* 13C8 */ u8 mSupportSkillDelay;
+    /* 13CA */ u16 mRuleSkillDelay;
     /* 13CC */ u16 mThreatTimer;
     /* 13CE */ u16 mSoundDelay;
     /* 13D0 */ u16 mSkillDelay;
     /* 13D2 */ s16 mMotionCount;
-    /* 13D4 */ s32 mUnk_13D4;
+    /* 13D4 */ s32 mMoveSoundPending;
     /* 13D8 */ u8 mOrderedTarget;
     /* 13D9 */ u8 mUnk_13D9[15];
     /* 13E8 */ u8 mCommand;
@@ -141,9 +141,9 @@ public:
     /* 13F5 */ s8 mChosenTarget;
     /* 13F8 */ s32 mChosenSkill;
     /* 13FC */ u8 mChosenLevel;
-    /* 13FD */ u8 mUnk_13FD;
+    /* 13FD */ u8 mAvoidSkills;
     /* 13FE */ u8 mIgnoreOrders;
-    /* 13FF */ u8 mUnk_13FF;
+    /* 13FF */ u8 mAvoidSupportSkills;
     /* 1400 */ fx32 mChoiceDuration;
     /* 1404 */ u8 mCancelMove;
     /* 1405 */ u8 mUnk_1405[3];
@@ -176,7 +176,7 @@ public:
     virtual bool vfunc_EC(fx32 &elapsed);
 
     void AdvanceMotion() {
-        if (++mUnk_1346 == mUnk_1347) {
+        if (++mMotionLoop == mMotionLoopCount) {
             Stand();
             s16 count = mMotionCount - 1;
             if (count >= 0) {

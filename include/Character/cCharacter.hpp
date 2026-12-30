@@ -121,7 +121,7 @@ public:
     /* 1B2 */ u16 mDirection;
     /* 1B4 */ cVecFx32 mKnockback;
     /* 1C4 */ cVecFx32 mOffset;
-    /* 1D4 */ cVecFx32 mUnk_1D4;
+    /* 1D4 */ cVecFx32 mDrawOffset;
     /* 1E4 */ cModel mShadow;
     /* 2EC */ fx32 mGroundHeight;
     /* 2F0 */ cVecFx32 mMovement;
@@ -129,24 +129,24 @@ public:
     /* 304 */ fx32 mSpeed;
     /* 308 */ fx32 mMotionSpeed;
     /* 30C */ fx32 mEventMoveSpeedRate;
-    /* 310 */ s32 mUnk_310;
+    /* 310 */ s32 mAttackTiming;
     /* 314 */ u8 mEffectId;
     /* 315 */ u8 mUnk_315[3];
     /* 318 */ s32 mEffectState;
     /* 31C */ fx32 mEffectScale;
-    /* 320 */ s32 mUnk_320;
-    /* 324 */ u8 mUnk_324;
-    /* 325 */ u8 mUnk_325;
+    /* 320 */ s32 mEffectTime;
+    /* 324 */ u8 mEffectTimed;
+    /* 325 */ u8 mEffect2D;
     /* 326 */ u8 mUnk_326[2];
     /* 328 */ cG2DCellAnim mCellAnim;
     /* 394 */ fx32 mEffectOffsetY;
     /* 398 */ fx32 mEffectOffsetX;
     /* 39C */ s32 mMotionSet;
-    /* 3A0 */ s32 mUnk_3A0;
+    /* 3A0 */ s32 mActive;
     /* 3A4 */ s32 mMotion;
     /* 3A8 */ s32 mEventMoveState;
     /* 3AC */ s32 mUnk_3AC;
-    /* 3B0 */ s32 mUnk_3B0;
+    /* 3B0 */ s32 mManual;
     /* 3B4 */ s32 mTactics;
     /* 3B8 */ fx32 mFloatHeight;
     /* 3BC */ cVecFx32 mScale;
@@ -155,11 +155,11 @@ public:
     /* 3D0 */ fx32 mAlphaTime;
     /* 3D4 */ fx32 mAlphaDuration;
     /* 3D8 */ cVecFx32 mUnk_3D8;
-    /* 3E8 */ s32 mUnk_3E8;
-    /* 3EC */ s32 mUnk_3EC;
-    /* 3F0 */ s32 mUnk_3F0;
-    /* 3F4 */ u8 mUnk_3F4;
-    /* 3F8 */ fx32 mUnk_3F8;
+    /* 3E8 */ s32 mAttackTimer;
+    /* 3EC */ s32 mAttackDelay;
+    /* 3F0 */ s32 mComboTime;
+    /* 3F4 */ u8 mComboCount;
+    /* 3F8 */ fx32 mCastTime;
     /* 3FC */ s32 mNpcMotionTime;
     /* 400 */ s32 mSpRegenTime;
     /* 404 */ s32 mHpRegenTime;
@@ -175,7 +175,7 @@ public:
             u32 mNoFloor : 1;
             u32 mNoGravity : 1;
             u32 mNotSelectable : 1;
-            u32 mUnk_08 : 1;
+            u32 mCommandsPaused : 1;
             u32 mCustomShadow : 1;
             u32 mOwnColor : 1;
             u32 mBattleStance : 1;
@@ -197,7 +197,7 @@ public:
     /* 424 */ s32 mCommandIndex;
     /* 428 */ fx32 mCommandTime;
     /* 42C */ union {
-        u16 mUnk_42C;
+        u16 mCommandFlags;
         struct {
             u16 mWaited : 1;
         };
@@ -210,7 +210,7 @@ public:
     /* 454 */ u8 mUnk_454[4];
     /* 458 */ ShadowSize mShadowSize;
     /* 45C */ union {
-        u32 mUnk_45C;
+        u32 mSkipFlags;
         struct {
             u32 mSkipAction : 1;
             u32 mSkipMotion : 1;

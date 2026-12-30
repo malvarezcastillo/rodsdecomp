@@ -20,7 +20,7 @@ public:
     /* 154 */ u32 mExpGained;
     /* 158 */ u8 mStatsRaised;
     /* 159 */ u8 mStatsLowered;
-    /* 15C */ s32 mUnk_15C;
+    /* 15C */ s32 mGaugeTime;
     /* 160 */
 
     CharacterStats();

@@ -283,7 +283,7 @@ void cWorldMap::Update() {
     HandleTouch();
     UpdateMovement();
     ProjectPoints();
-    cTaskManager::GetInstance()->mUnk_D8 = 1;
+    cTaskManager::GetInstance()->mTaskUpdated = 1;
     mSubPlayer.Tick(FX32_ONE);
     mMainPlayer.Tick(FX32_ONE);
     mSubMarker.Tick(FX32_ONE);

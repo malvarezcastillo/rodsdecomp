@@ -151,7 +151,7 @@ void MenuManager::LoadFieldMenus(bool sub, bool main) {
 
 void MenuManager::LoadStatusMenus() {
     this->LoadMessages();
-    GetInstance()->mUnk_1013 = true;
+    GetInstance()->mButtonsEnabled = true;
     this->UnloadMenu(false);
     cOverlayManager::GetInstance()->Load(15);
     this->SetMenu(false, new(0, NULL, 0) cMainStatus());

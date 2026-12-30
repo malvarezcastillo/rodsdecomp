@@ -30,7 +30,7 @@ void cCondition::Init() {
     mPending      = 0;
     mPrevious     = 0;
     mCurrent      = 0;
-    mUnk_54       = 0;
+    mShownAilment = 0;
     mFromColor    = 0;
     mColor        = 0;
     mToColor      = 0;
@@ -60,14 +60,14 @@ void cCondition::ClearAilments() {
     for (s32 i = 0; i < 11; i++) {
         mActive[i] = 0;
     }
-    mPending    = 0;
-    mPrevious   = 0;
-    mCurrent    = 0;
-    mUnk_54     = 0;
-    mFromColor  = 0;
-    mColor      = 0;
-    mToColor    = 0;
-    mColorTimer = 0;
+    mPending      = 0;
+    mPrevious     = 0;
+    mCurrent      = 0;
+    mShownAilment = 0;
+    mFromColor    = 0;
+    mColor        = 0;
+    mToColor      = 0;
+    mColorTimer   = 0;
     for (s32 i = 0; i < 4; i++) {
         if (mEffects[i].mId != 0xff) {
             EffectManager *manager = EffectManager::GetInstance();
@@ -114,10 +114,10 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
                 last->mValue2   = value2;
                 last->mState    = 0;
                 if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
-                    mColorTimer = COLOR_TIME;
-                    mPrevious   = 0;
-                    mCurrent    = id;
-                    mUnk_54     = id;
+                    mColorTimer   = COLOR_TIME;
+                    mPrevious     = 0;
+                    mCurrent      = id;
+                    mShownAilment = id;
                 }
                 return true;
             }
@@ -150,10 +150,10 @@ bool cCondition::Add(s32 id, fx32 duration, u8 value, u8 value2) {
     // The unsigned index keeps the compiler from caching the array base across calls.
     mActive[(u32) id] = true;
     if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
-        mColorTimer = COLOR_TIME;
-        mPrevious   = 0;
-        mCurrent    = id;
-        mUnk_54     = id;
+        mColorTimer   = COLOR_TIME;
+        mPrevious     = 0;
+        mCurrent      = id;
+        mShownAilment = id;
     }
     entry->mState = 0;
     if (id <= 10 && CountAilments() > 4) {
@@ -216,9 +216,9 @@ bool cCondition::Remove(s32 id) {
                     }
                 }
                 if (mAilments) {
-                    mUnk_54 = mAilments->mId;
+                    mShownAilment = mAilments->mId;
                 } else {
-                    mUnk_54 = 0;
+                    mShownAilment = 0;
                 }
             } else {
                 if (mModifiers->mNext) {
@@ -249,9 +249,9 @@ bool cCondition::Remove(s32 id) {
                 }
                 if (id >= FIRST_AILMENT && id <= LAST_AILMENT) {
                     if (entry) {
-                        mUnk_54 = entry->mId;
+                        mShownAilment = entry->mId;
                     } else {
-                        mUnk_54 = 0;
+                        mShownAilment = 0;
                     }
                 }
                 mEffectActive = false;

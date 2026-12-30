@@ -136,6 +136,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 | Helper functions in the Lua scripts, such as `MoveCameraToUnit` | Chosen for this project, from what the code does. All of them are in `tools/script_helpers.lua`. |
 | Lua, dlmalloc and the GameSpy SDK | Verified. Compiled from source. |
 | Other library functions and variables | Matched with other decompilation projects and the open-source GameSpy SDK. See below. |
+| Members with an offset in their name, such as `mUnk_3AC` | Unknown. The code only declares or writes most of them, and reads a few in a way that does not show their purpose. |
 | Everything else, such as the methods of `cOverlayManager` | Chosen for this project, from what the code does. Some are [guesses](#guesses). |
 
 [evidence/library_names.tsv](evidence/library_names.tsv) gives the evidence for the library names, except for 67 functions whose names come directly from the matching source. Most functions are unique matches of the machine code, ignoring relocations. The rest were identified by the functions that call them, or by their position between identified functions. Names with low certainty, which only rest on similarity to code that has changed, are not used in `symbols.txt` until the source confirms them.
@@ -159,12 +160,12 @@ The code shows what these functions, members and constants do, but not clearly w
 | Area | Names |
 | --- | --- |
 | Network | `SetSent`, `WasSent`, `SendLastMapChange`, `ReadLastMapChange`, `SendDungeonRequest`, `ClearBuffers`, `IsBusy`, `IsReady`, `UpdateTimeouts`, `GetNextDungeonNo`, `GetNextPosition` |
-| Field and map | `UpdateOverlayHeap`, `mExitRequest`, `mPaused`, `FLAG_QUEST_CLEARED`, `FLAG_RETURN_TO_TOWN_MENU`, `FLAG_FLY_WING_USED` |
-| Characters | `UpdateStates`, `StorePartyMember`, `SaveNetworkUnit`, `ActivateEnemy`, `GetRetreatRange`, `IsStanding`, `HasMotionFlag`, `SetMotionFlag`, `TurnTo`, `UpdateThink`, `SelectHighestPriority`, `GetSkillMessage`, `GetSkillDetailMessage`, `mRebirthCount`, `mInitialStatusPoints`, `mHitCooldown`, `mMotionSet`, `FLAG_OWN_COLOR`, `FLAG_CAST_PENDING`, `REVERSED_BLESSING` |
+| Field and map | `UpdateOverlayHeap`, `mExitRequest`, `mPaused`, `FLAG_QUEST_CLEARED`, `FLAG_RETURN_TO_TOWN_MENU`, `FLAG_FLY_WING_USED`, `mHideWorld`, `mMapLoaded` |
+| Characters | `UpdateStates`, `StorePartyMember`, `SaveNetworkUnit`, `ActivateEnemy`, `GetRetreatRange`, `IsStanding`, `HasMotionFlag`, `SetMotionFlag`, `TurnTo`, `UpdateThink`, `SelectHighestPriority`, `GetSkillMessage`, `GetSkillDetailMessage`, `mRebirthCount`, `mInitialStatusPoints`, `mHitCooldown`, `mMotionSet`, `FLAG_OWN_COLOR`, `FLAG_CAST_PENDING`, `REVERSED_BLESSING`, `mActive`, `mManual`, `mGaugeTime`, `mCommandsPaused`, `mCommandFlags`, `mSkipFlags`, `mAvoidSkills`, `mAvoidSupportSkills`, `mSupportSkillDelay`, `mRuleSkillDelay`, `mShownAilment` |
 | Skills | `IsTargetedMagic`, `CreateFinalAttack`, `StrikePositions`, `StrikeLine`, `ShootMagic`, `CastAreaMagic`, `mValue`, `mValue2`, `mChargedValue`, `CATEGORY_PHYSICAL_BUFF`, `CATEGORY_MAGIC_BUFF`, `CATEGORY_PHYSICAL_DEBUFF`, `CATEGORY_MAGIC_DEBUFF` |
-| Menus | `CancelShortcutSkill`, `mCanSelectCharacter`, `mHasEventPosition`, `mSlotOverride`, `mCardMode`, `DrawStatusText`, `mNewCharacter` |
+| Menus | `CancelShortcutSkill`, `mCanSelectCharacter`, `mHasEventPosition`, `mSlotOverride`, `mCardMode`, `DrawStatusText`, `mNewCharacter`, `mButtonsEnabled` |
 | Wi-Fi settings | `DWCi_Acc_SetMutualBuddy`, `DWCi_AC_GetCompleteResult`, `UtilAoss_ParsePassphraseProfile`, `UtilAoss_SendCompletion`, `UtilAoss_HandleCompletionReply`, `UtilMain_GetMoveLanguage`, and the empty functions `UtilScene*_UpdateInput`, `*_UpdateAfterInput` and `*_HandleSelection`, which are named after the position of their call |
-| System and graphics | `GetMovementScale`, `SetMovementScale`, `IsBg0As3D`, `GetPhysicalType`, `AllocateBlock`, `InitScene` |
+| System and graphics | `GetMovementScale`, `SetMovementScale`, `IsBg0As3D`, `GetPhysicalType`, `AllocateBlock`, `InitScene`, `mTaskUpdated` |
 
 ## Symbols and prototypes
 

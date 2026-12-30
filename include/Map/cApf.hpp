@@ -6,10 +6,10 @@
 class cApfBin {
 public:
     struct Header {
-        /* 00 */ u32 mUnk_00;
+        /* 00 */ u32 mSignature;
         /* 04 */ u16 mVertexCount;
-        /* 06 */ u16 mUnk_06;
-        /* 08 */ u16 mUnk_08;
+        /* 06 */ u16 mNormalCount;
+        /* 08 */ u16 mPlaneCount;
         /* 0A */ u16 mBlockCount;
         /* 0C */ u32 mVertices;
         /* 10 */ u32 mNormals;

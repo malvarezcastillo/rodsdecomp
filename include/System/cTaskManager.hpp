@@ -8,8 +8,8 @@ class cTaskManager : public cThreadObj {
 public:
     /* 0CC */ cTaskBase *mCurrentTask;
     /* 0D0 */ cTaskBase *mNextTask;
-    /* 0D4 */ s32 mUnk_D4;
-    /* 0D8 */ s32 mUnk_D8;
+    /* 0D4 */ s32 mStarted;
+    /* 0D8 */ s32 mTaskUpdated;
     /* 0DC */ s32 mResetLocks;
     /* 0E0 */ s32 mSleepLocks;
     /* 0E4 */ bool mLcdOff;

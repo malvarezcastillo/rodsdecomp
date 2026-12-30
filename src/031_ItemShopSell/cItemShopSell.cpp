@@ -1477,7 +1477,7 @@ namespace ItemShopSell {
     }
 
     void cItemShopSell::ResetButtons() {
-        if (MenuManager::GetInstance()->mUnk_1013) {
+        if (MenuManager::GetInstance()->mButtonsEnabled) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             EnableMenuButton(1);
             EnableMenuButton(2);

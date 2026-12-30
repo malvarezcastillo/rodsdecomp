@@ -61,7 +61,7 @@ void Multiplayer::DestroyWifi() {
 void RunGameLoop() {
     cTaskManager::GetInstance()->Start();
     for (;;) {
-        cTaskManager::GetInstance()->mUnk_D8 = 0;
+        cTaskManager::GetInstance()->mTaskUpdated = 0;
         UpdatePad();
         UpdateTouch(NULL);
         if (Multiplayer::GetInstance()) {

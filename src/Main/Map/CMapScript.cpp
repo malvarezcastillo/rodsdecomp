@@ -736,7 +736,7 @@ void CMapScript::SpawnEnemy(u8 position, u8 enemy) {
         character->SetPosition(pos);
         character->SetAlpha(0);
         character->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
-        character->mStats.mSettings.mBits.mUnk_00 = 1;
+        character->mStats.mSettings.mBits.mAppearing = 1;
         manager.ActivateEnemy(slot);
     }
 }
@@ -753,8 +753,8 @@ void CMapScript::SpawnSummon(u8 position, u8 enemy) {
         character->SetPosition(pos);
         character->SetAlpha(0);
         character->SetFlag(cCharacter::FLAG_NO_CHARACTER_COLLISION);
-        character->mStats.mSettings.mBits.mUnk_00 = 1;
-        character->mStats.mSettings.mBits.mUnk_01 = 1;
+        character->mStats.mSettings.mBits.mAppearing = 1;
+        character->mStats.mSettings.mBits.mSummoned  = 1;
         manager.ActivateEnemy(slot);
         EffectParams params;
         params.Init();

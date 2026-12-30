@@ -595,7 +595,7 @@ void cMainEffect::DrawEnemyCursor() {
     cVecFx32 position = character->GetPosition();
     int x, y;
 
-    position.y += enemy.mUnk_F0 / 256;
+    position.y += enemy.mCursorHeight / 256;
     NNS_G3dWorldPosToScrPos(&position, &x, &y);
     cG2DCellAnim animation = cursor->GetAnimation();
     u8 palette             = mCursorPalette.mFirstPalette;
@@ -1068,7 +1068,7 @@ void cMainEffect::DrawGauges() {
             continue;
         }
         CharacterStats *stats = &character->mStats;
-        if (character->mBits.mHidden || (i >= 3 && stats->mUnk_15C <= 0)) {
+        if (character->mBits.mHidden || (i >= 3 && stats->mGaugeTime <= 0)) {
             continue;
         }
         fx32 hp     = FX32_CONST(stats->GetHp() * 100 / stats->GetMaxHp());
@@ -1270,7 +1270,7 @@ void cMainEffect::Release() {
 
 void cMainEffect::ResetButtons() {
     MenuManager *menu = MenuManager::GetInstance();
-    if (!menu->mUnk_1013) {
+    if (!menu->mButtonsEnabled) {
         return;
     }
     menu->mPressedButton = 0xff;
@@ -2729,7 +2729,7 @@ void cMainEffect::DrawEmotions() {
     s32 priority = mEffectId == 0 ? 2 : 3;
     for (s32 i = 0; i < 32; i++) {
         cCharacter *character = gCharacterManager->GetCharacter(i);
-        if (character && character->mUnk_325 && character->mEffectId != 0xff) {
+        if (character && character->mEffect2D && character->mEffectId != 0xff) {
             VecFx32 pos = character->GetPosition();
             if (character->mMotion == cCharacter::MOTION_DEAD) {
                 if (character->mDirection == 0 || character->mDirection == 3) {
@@ -2738,7 +2738,7 @@ void cMainEffect::DrawEmotions() {
                     pos.x += FX32_CONST(0.2);
                 }
             }
-            pos.y += character->mEffectOffsetY + character->mOffset.y + character->mUnk_1D4.y;
+            pos.y += character->mEffectOffsetY + character->mOffset.y + character->mDrawOffset.y;
             pos.x += character->mEffectOffsetX;
             int x, y;
             if (NNS_G3dWorldPosToScrPos(&pos, &x, &y) != -1) {

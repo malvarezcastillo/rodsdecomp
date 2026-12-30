@@ -105,18 +105,18 @@ cField::cField() {
     cTexPixVrmMngr::GetInstance();
     cTexPltVrmMngr::GetInstance();
     Renderer::GetInstance();
-    mUnk_3A8                              = 0;
-    mUnk_1D8                              = 0;
-    mDrawCollision                        = false;
-    mDrawMap                              = true;
-    mDrawCharacterSize                    = false;
-    mSettingsIndex                        = 0;
-    mUnk_395                              = false;
-    mUnk_3A9                              = 0;
-    MenuManager::GetInstance()->mUnk_1013 = true;
-    bool active                           = Multiplayer::IsActive();
-    bool local                            = IsLocal();
-    u16 id                                = 0;
+    mUnk_3A8                                    = 0;
+    mUnk_1D8                                    = 0;
+    mDrawCollision                              = false;
+    mDrawMap                                    = true;
+    mDrawCharacterSize                          = false;
+    mSettingsIndex                              = 0;
+    mUnk_395                                    = false;
+    mUnk_3A9                                    = 0;
+    MenuManager::GetInstance()->mButtonsEnabled = true;
+    bool active                                 = Multiplayer::IsActive();
+    bool local                                  = IsLocal();
+    u16 id                                      = 0;
     if (Multiplayer::GetInstance()) {
         id = Multiplayer::GetInstance()->GetLocalId();
     }
@@ -236,7 +236,7 @@ void cField::LoadData() {
             characters->AddPartyMember(0, 0, true);
             characters->AddPartyMember(GetGameData()->mPartyIds[1], 1, true);
             characters->AddPartyMember(GetGameData()->mPartyIds[2], 2, true);
-            gFieldController->GetUnit()->mUnk_3B0 = 1;
+            gFieldController->GetUnit()->mManual = 1;
         } else {
             characters->CreateNetworkParty(1);
         }
@@ -487,7 +487,7 @@ void cField::Update() {
             break;
     }
     this->UpdateCamera();
-    cTaskManager::GetInstance()->mUnk_D8 = 1;
+    cTaskManager::GetInstance()->mTaskUpdated = 1;
 }
 
 void cField::UpdateWorld() {
@@ -537,7 +537,7 @@ void cField::UpdateWorld() {
 }
 
 void cField::Draw() {
-    if (!gFieldController->mUnk_F82) {
+    if (!gFieldController->mHideWorld) {
         gCharacterManager->DrawShadows();
         if (mDrawCollision) {
             cMap::GetInstance()->DrawCollision();

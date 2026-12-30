@@ -339,7 +339,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     if (character->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
-        character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
+        character->mCastTime = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
         character->SetFlag(cCharacter::FLAG_CAST_PENDING);
     }
     mState = 3;
@@ -420,7 +420,7 @@ void cSkillObject::Start(s16 skillId, u8 level, s16 caster, s16 target, const cV
     if (character->GetAppearance().mKind != CharacterAppearance::KIND_ENEMY || (job != 84 && job != 85 && job != 36)) {
         MoveCaster(mTarget, mPositions[0]);
     } else {
-        character->mUnk_3F8 = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
+        character->mCastTime = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
         character->SetFlag(cCharacter::FLAG_CAST_PENDING);
     }
     mState = 3;
@@ -851,7 +851,7 @@ void cSkillObject::MoveCaster(s16 target, const cVecFx32 &position) {
         flag  = true;
         speed = FX_Div(speed, FX32_CONST(1.5));
     }
-    character->mUnk_3F8        = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
+    character->mCastTime       = data->GetLevel(mLevel)->mCastTime << FX32_SHIFT;
     character->mEventMoveState = 7;
     character->SetFlag(cCharacter::FLAG_CAST_PENDING);
     if (mSource != 1) {

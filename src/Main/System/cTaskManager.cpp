@@ -20,8 +20,8 @@ static BOOL OnCardPulledOut();
 cTaskManager::cTaskManager() {
     mCurrentTask   = NULL;
     mNextTask      = NULL;
-    mUnk_D4        = 0;
-    mUnk_D8        = 0;
+    mStarted       = 0;
+    mTaskUpdated   = 0;
     mWaiting       = false;
     mResetTicks    = false;
     mHalfFrameRate = false;
@@ -48,7 +48,7 @@ void cTaskManager::Start() {
     cTaskID::GetInstance()->Reset();
     cTaskID::GetInstance()->LoadNext();
     this->StartThread(17, 1, 0x4000);
-    mUnk_D4 = 1;
+    mStarted = 1;
     memset(mSamples, 0, sizeof(mSamples));
     memset(mTicks, 0, sizeof(mTicks));
     mSampleCount = 0;

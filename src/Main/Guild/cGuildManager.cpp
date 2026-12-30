@@ -52,7 +52,7 @@ void cGuildManager::Init() {
     }
     strcpy(mName, sNames[sNameCount * gGameData->mLanguage]);
     const char *empty = "";
-    strcpy(mUnk_18, empty);
+    strcpy(mQuestScript, empty);
     GenerateRecruits(1);
 }
 
@@ -295,7 +295,7 @@ void cGuildManager::GenerateRecruits(s32 level) {
     Recruit *recruit = mRecruits;
     for (s32 i = 0; i < 9; ++i, ++recruit) {
         gCharacterManager->GenerateRecruit(&recruit->mAppearance, &recruit->mStats, &recruit->mSettings, &recruit->mAbilities,
-                                           recruit->mSkills, &recruit->mUnk_1FC, level);
+                                           recruit->mSkills, &recruit->mPerson, level);
     }
     ResetOrder();
 }
@@ -311,5 +311,5 @@ void cGuildManager::ReplaceRecruit(s32 level, s32 index) {
     }
     Recruit *recruit = &mRecruits[id];
     gCharacterManager->GenerateRecruit(&recruit->mAppearance, &recruit->mStats, &recruit->mSettings, &recruit->mAbilities,
-                                       recruit->mSkills, &recruit->mUnk_1FC, level);
+                                       recruit->mSkills, &recruit->mPerson, level);
 }

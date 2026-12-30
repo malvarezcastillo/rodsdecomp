@@ -266,9 +266,9 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mDirection      = 0;
     mGroundHeight   = 0;
     mMotionSet      = 5;
-    mUnk_3A0        = 0;
+    mActive         = 0;
     mMotion         = MOTION_NONE;
-    mUnk_3B0        = 0;
+    mManual         = 0;
     mTactics        = 6;
     mEventMoveState = 0;
     mUnk_3AC        = 0;
@@ -278,7 +278,7 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mCommands       = NULL;
     mCommandIndex   = 0;
     mCommandTime    = 0;
-    mUnk_42C        = 0;
+    mCommandFlags   = 0;
     mDeathDelay     = 0;
     mJob            = 0;
     mPerson         = 0;
@@ -305,25 +305,25 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
         mEffects[i].mId = 0xff;
     }
     mHitCooldown        = 0;
-    mUnk_3EC            = 0;
-    mUnk_3E8            = 0;
-    mUnk_3F0            = 0;
-    mUnk_3F4            = 0;
+    mAttackDelay        = 0;
+    mAttackTimer        = 0;
+    mComboTime          = 0;
+    mComboCount         = 0;
     mSpRegenTime        = 0;
     mHpRegenTime        = 0;
     mRegenMoving        = 0;
     mShadowSize.x       = 0xD80;
     mShadowSize.z       = 0xB40;
-    mUnk_45C            = 0;
+    mSkipFlags          = 0;
     mScriptFile[0]      = '\0';
     mSpeed              = FX32_ONE;
     mMoveSpeed          = FX32_ONE;
     mEventMoveSpeedRate = FX32_ONE;
     mMotionSpeed        = FX32_ONE;
     mEffectId           = 0xff;
-    mUnk_324            = 0;
-    mUnk_320            = 0;
-    mUnk_325            = 0;
+    mEffectTimed        = 0;
+    mEffectTime         = 0;
+    mEffect2D           = 0;
     mFloatHeight        = 0;
     mScale.Set(FX32_ONE);
     mTargetAlpha              = 31;
@@ -338,9 +338,9 @@ cCharacter::cCharacter(u8 slot, CharacterAppearance appearance) :
     mEventValue   = 0;
     mEventDelay   = 0;
     mEventPending = false;
-    mUnk_310      = 0;
+    mAttackTiming = 0;
     mOffset.Set(0, 0, 0);
-    mUnk_1D4.Set(0, 0, 0);
+    mDrawOffset.Set(0, 0, 0);
 }
 
 cCharacter::~cCharacter() {
@@ -375,7 +375,7 @@ void cCharacter::UnloadParts(s32 arg) {}
 void cCharacter::UploadTextures(s32 beginLoad) {}
 
 void cCharacter::vfunc_58(s32 value) {
-    mUnk_3A0 = value;
+    mActive = value;
 }
 
 bool cCharacter::PlayMotion(s32 motion, fx32 rate) {
@@ -394,9 +394,9 @@ bool cCharacter::PlayMotion(s32 motion, fx32 rate) {
         bool changed = false;
         if (mMotion != motion) {
             mMotion = motion;
-            mUnk_45C |= 2;
+            mSkipFlags |= 2;
             changed = true;
-            mUnk_45C |= 4;
+            mSkipFlags |= 4;
         }
         vfunc_64();
         if (changed) {
@@ -629,7 +629,7 @@ void cCharacter::vfunc_AC(s32 motion) {
 }
 
 void cCharacter::vfunc_B0(fx32 elapsed) {
-    if (mCommands && !mBits.mUnk_08) {
+    if (mCommands && !mBits.mCommandsPaused) {
         if (mMotion == MOTION_ATTACK_1 || (u32) mMotion == MOTION_ATTACK_2) {
             mCommandTime += FX_MulInline(elapsed, mMotionSpeed);
         } else {
@@ -686,7 +686,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
             break;
         }
         case 5: {
-            fx32 duration = mUnk_310;
+            fx32 duration = mAttackTiming;
             if (mCommandTime < duration) {
                 return false;
             }
@@ -715,7 +715,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
             cAttack *attack        = factory->CreateAttack(primary, position, angle, vfunc_94(), 1);
             if (attack) {
                 attack->mSource = mId;
-                attack->mUnk_4C = mMotion;
+                attack->mMotion = mMotion;
                 if (GetAppearance().mWeaponType == 4) {
                     u32 level = mAbilities.GetSkillLevel(43);
                     if (level != 0xff) {
@@ -856,7 +856,7 @@ bool cCharacter::RunMotionCommand(const MotionCommand *command) {
             cAttack *attack        = factory->CreateAttack(secondary, first->GetPosition(), angle, mirror, kind);
             if (attack) {
                 attack->mSource = mId;
-                attack->mUnk_4C = mMotion;
+                attack->mMotion = mMotion;
                 if (command->mArg1 != 0xff) {
                     AttackSlot &slot = mAttacks[command->mArg1];
                     slot.mId         = attack->mId;
@@ -990,7 +990,7 @@ bool cCharacter::Revive(s32 hp, bool stand) {
         }
     }
     mEventMoveState = 0;
-    if (mUnk_3B0 == 1) {
+    if (mManual == 1) {
         cAction *action      = static_cast<cAction *>(this);
         action->mActionState = 4;
         action->SetManualAction(0);
@@ -1037,7 +1037,7 @@ bool cCharacter::Update(fx32 elapsed) {
     vfunc_B0(elapsed);
     fx32 time = elapsed;
     if (mSkipAction) {
-        mUnk_45C &= ~1;
+        mSkipFlags &= ~1;
         time -= FX32_ONE;
     }
     if (time > 0) {
@@ -1045,7 +1045,7 @@ bool cCharacter::Update(fx32 elapsed) {
     }
     time = elapsed;
     if (mSkipMotion) {
-        mUnk_45C &= ~2;
+        mSkipFlags &= ~2;
         time -= FX32_ONE;
     }
     if (time > 0) {
@@ -1053,7 +1053,7 @@ bool cCharacter::Update(fx32 elapsed) {
     }
     time = elapsed;
     if (mSkipTick) {
-        mUnk_45C &= ~4;
+        mSkipFlags &= ~4;
         time -= FX32_ONE;
     }
     if (time > 0 && !conditions->HasExclusive()) {
@@ -1101,7 +1101,7 @@ bool cCharacter::Update(fx32 elapsed) {
             speed = FX_Div(speed, FX32_CONST(2));
         }
         if (conditions->IsActive(cCondition::CURSE)) {
-            speed = FX_Div(FX32_CONST(cChrParam::GetInstance()->mUnk_F0), FX32_CONST(100));
+            speed = FX_Div(FX32_CONST(cChrParam::GetInstance()->mCurseSpeedRate), FX32_CONST(100));
         }
         if (mJob == 12) {
             u32 level = mAbilities.GetSkillLevel(91);
@@ -1133,12 +1133,12 @@ bool cCharacter::Update(fx32 elapsed) {
     }
     if (!mStats.mSettings.mBits.mDead && mMotion != MOTION_ATTACK_1 && mMotion != MOTION_ATTACK_2) {
         fx32 step = elapsed;
-        if (mUnk_3EC >= mUnk_3E8) {
-            mUnk_3E8 += step;
+        if (mAttackDelay >= mAttackTimer) {
+            mAttackTimer += step;
         }
-        mUnk_3F0 -= elapsed;
-        if (mUnk_3F0 <= 0) {
-            mUnk_3F4 = 0;
+        mComboTime -= elapsed;
+        if (mComboTime <= 0) {
+            mComboCount = 0;
         }
     }
     return true;
@@ -1148,11 +1148,11 @@ void cCharacter::func_0204d338(u32 kind, s32 mask) {}
 
 cCell3DCharacter::cCell3DCharacter(u8 slot, CharacterAppearance appearance) :
     cCharacter(slot, appearance) {
-    mUnk_1346 = 0xff;
-    mUnk_1347 = 0;
-    mUnk_1348 = 0xffff;
+    mMotionLoop      = 0xff;
+    mMotionLoopCount = 0;
+    mUnk_1348        = 0xffff;
     for (int i = 0; i < 6; ++i) {
-        mUnk_1340[i] = 0;
+        mPartLoaded[i] = 0;
     }
 }
 
@@ -1640,10 +1640,10 @@ void cCell3DCharacter::vfunc_44(s32 arg) {
             } else {
                 mCells[i].AllocateTexture(parts[i], i, appearance.mJob, appearance.mPalette);
             }
-            mUnk_1340[i]      = 1;
+            mPartLoaded[i]    = 1;
             mLoadedMotions[i] = masks[i];
         } else {
-            mUnk_1340[i] = 0;
+            mPartLoaded[i] = 0;
         }
     }
     mMotionSet = mode;
@@ -1895,9 +1895,9 @@ bool cCell3DCharacter::vfunc_5C(s32 motion) {
 
 void cCell3DCharacter::vfunc_60(s32 motion) {
     cCharacter::vfunc_60(motion);
-    mUnk_1346 = 0;
-    mUnk_1347 = 1;
-    mUnk_1348 = 0xffff;
+    mMotionLoop      = 0;
+    mMotionLoopCount = 1;
+    mUnk_1348        = 0xffff;
 }
 
 void cCell3DCharacter::vfunc_64() {
@@ -1944,7 +1944,7 @@ bool cCell3DCharacter::vfunc_A8(fx32 elapsed) {
     } else if (!IsStanding()) {
         bool active = mCells[0].IsActive();
         if (!active) {
-            if (++mUnk_1346 == mUnk_1347) {
+            if (++mMotionLoop == mMotionLoopCount) {
                 Stand();
                 cAction *action = static_cast<cAction *>(this);
                 s16 count       = action->mMotionCount - 1;
@@ -2007,7 +2007,7 @@ const cCharacter::ShadowSize *cCell3DCharacter::vfunc_84() {
 
 void cCell3DCharacter::SetColor(GXRgb color) {
     for (int i = 0; i < 6; i++) {
-        if (mUnk_1340[i]) {
+        if (mPartLoaded[i]) {
             mCells[i].mColor = color;
         }
     }
@@ -2019,7 +2019,7 @@ GXRgb cCell3DCharacter::GetColor() {
 
 void cCell3DCharacter::SetAlpha(u8 alpha) {
     for (int i = 0; i < 6; i++) {
-        if (mUnk_1340[i]) {
+        if (mPartLoaded[i]) {
             mCells[i].mAlpha = alpha;
         }
     }
@@ -2109,9 +2109,9 @@ void cCell3DCharacter::Draw() {
         if (GetAppearance().mKind == CharacterAppearance::KIND_PLAYER ||
             GetAppearance().mKind == CharacterAppearance::KIND_HUMAN_NPC) {
             UpdateCellOffsets();
-            body.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, body.z);
-            head.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, head.z);
-            hat.Set(mUnk_1D4.x, mFloatHeight + mUnk_1D4.z, hat.z);
+            body.Set(mDrawOffset.x, mFloatHeight + mDrawOffset.z, body.z);
+            head.Set(mDrawOffset.x, mFloatHeight + mDrawOffset.z, head.z);
+            hat.Set(mDrawOffset.x, mFloatHeight + mDrawOffset.z, hat.z);
         } else if (GetAppearance().mKind == CharacterAppearance::KIND_ENEMY) {
             if (GetAppearance().mJob == 80) {
                 extra.z = -FX32_CONST(0.1);
@@ -2463,7 +2463,7 @@ static inline bool UsesSecondJobSet(const CharacterAppearance &appearance) {
 }
 
 void cCell3DCharacter::LoadParts(u16 id, s32 part) {
-    if (mUnk_1340[part] == 1) {
+    if (mPartLoaded[part] == 1) {
         UnloadParts(part);
     }
     u32 mask;
@@ -2550,10 +2550,10 @@ void cCell3DCharacter::LoadParts(u16 id, s32 part) {
         } else {
             mCells[part].AllocateTexture(file, part, appearance.mJob, palette);
         }
-        mUnk_1340[part]      = 1;
+        mPartLoaded[part]    = 1;
         mLoadedMotions[part] = newMask;
     } else {
-        mUnk_1340[part] = 0;
+        mPartLoaded[part] = 0;
     }
     vfunc_64();
 }
@@ -2667,17 +2667,17 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
     if (mEffectId == 0xff) {
         u8 effect;
         if (menu) {
-            mUnk_325 = 1;
+            mEffect2D = 1;
             if (!y) {
                 const Size *size = GetSize();
-                y += mUnk_1D4.y + (size->mHeight + mOffset.y);
+                y += mDrawOffset.y + (size->mHeight + mOffset.y);
             }
             mEffectOffsetX = x;
             mEffectOffsetY = y;
             u8 slot        = mId;
             effect         = static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->LoadEmotion(id, slot);
         } else {
-            mUnk_325 = 0;
+            mEffect2D = 0;
             EffectParams params;
             params.mType        = EffectParams::Cell3D;
             params.mModelType   = id;
@@ -2733,10 +2733,10 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
         }
         mEffectScale = 0;
         if (duration) {
-            mUnk_320 = duration;
-            mUnk_324 = 1;
+            mEffectTime  = duration;
+            mEffectTimed = 1;
         } else {
-            mUnk_324 = 0;
+            mEffectTimed = 0;
         }
         if (sound) {
             gSoundManager->PlaySound(41, -1);
@@ -2750,7 +2750,7 @@ u8 cCell3DCharacter::StartEmotion(s32 id, s32 duration, s32 y, s32 x, u8 sound, 
 void cCell3DCharacter::EndEmotion() {
     if (mEffectId != 0xff) {
         mEffectState = 2;
-        if (mUnk_325) {
+        if (mEffect2D) {
             mCellAnim.SetSequence(2, true);
         }
     }
@@ -2763,30 +2763,30 @@ void cCharacter::UpdateEffect(const fx32 &elapsed) {
                 if (mEffectScale >= FX32_ONE) {
                     mEffectScale = FX32_ONE;
                     mEffectState = 1;
-                    if (mUnk_325) {
+                    if (mEffect2D) {
                         mCellAnim.SetSequence(1, true);
                     }
-                } else if (mUnk_325) {
+                } else if (mEffect2D) {
                     mEffectScale += FX32_CONST(0.25);
                 } else {
                     mEffectScale += FX32_CONST(0.1);
                 }
-                if (!mUnk_325) {
+                if (!mEffect2D) {
                     cVecFx32 scale;
                     scale.Set(FX32_ONE, mEffectScale, FX32_ONE);
                     EffectManager::GetInstance()->GetEffect(mEffectId)->SetScale(scale);
                 }
                 break;
             case 1:
-                if (mUnk_320 <= 0 && mUnk_324) {
+                if (mEffectTime <= 0 && mEffectTimed) {
                     mEffectState = 2;
-                    if (mUnk_325) {
+                    if (mEffect2D) {
                         mCellAnim.SetSequence(2, true);
                     }
                 }
-                mUnk_320 -= elapsed;
-                if (mUnk_320 < 0) {
-                    mUnk_320 = 0;
+                mEffectTime -= elapsed;
+                if (mEffectTime < 0) {
+                    mEffectTime = 0;
                 }
                 break;
             case 2:
@@ -2795,12 +2795,12 @@ void cCharacter::UpdateEffect(const fx32 &elapsed) {
                     ClearEffect();
                     return;
                 }
-                if (mUnk_325) {
+                if (mEffect2D) {
                     mEffectScale -= FX32_CONST(0.25);
                 } else {
                     mEffectScale -= FX32_CONST(0.1);
                 }
-                if (!mUnk_325) {
+                if (!mEffect2D) {
                     cVecFx32 scale;
                     scale.Set(FX32_ONE, mEffectScale, FX32_ONE);
                     if (EffectManager::GetInstance()->GetEffect(mEffectId)) {
@@ -2816,10 +2816,10 @@ void cCharacter::UpdateEffect(const fx32 &elapsed) {
 
 void cCharacter::ClearEffect() {
     if (mEffectId != 0xff) {
-        if (mUnk_325) {
+        if (mEffect2D) {
             static_cast<cMainEffect *>(MenuManager::GetInstance()->GetMainMenu())->ReleaseEmotion(mEffectId);
             mCellAnim.Reset();
-            mUnk_325 = 0;
+            mEffect2D = 0;
         } else {
             EffectManager *manager = EffectManager::GetInstance();
             manager->RemoveEffect(mEffectId);

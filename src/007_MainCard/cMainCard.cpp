@@ -1083,7 +1083,7 @@ void cMainCard::Release() {
 }
 
 void cMainCard::ResetButtons() {
-    if (MenuManager::GetInstance()->mUnk_1013) {
+    if (MenuManager::GetInstance()->mButtonsEnabled) {
         MenuManager::GetInstance()->mPressedButton = 0xff;
         EnableMenuButton(0);
         EnableMenuButton(1);

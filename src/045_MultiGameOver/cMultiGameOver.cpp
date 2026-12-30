@@ -444,7 +444,7 @@ namespace MultiMenu {
     }
 
     void cMultiGameOver::ResetButtons() {
-        if (MenuManager::GetInstance()->mUnk_1013) {
+        if (MenuManager::GetInstance()->mButtonsEnabled) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(2, 1, 0);
             MenuManager::GetInstance()->SetButtonState(3, 1, 0);

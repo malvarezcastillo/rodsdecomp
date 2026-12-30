@@ -470,7 +470,7 @@ int Lua_GuildPartyIn(lua_State *state) {
             UnitStats stats                = cChrParam::GetInstance()->mStats[index];
             const AbilityData *abilities   = cChrParam::GetInstance()->mAbilities;
             AbilityData skills             = abilities[index];
-            const u8 *args                 = cChrParam::GetInstance()->mUnk_34;
+            const u8 *args                 = cChrParam::GetInstance()->mPersons;
             s32 arg                        = args[index];
             const s32 *growthIndices       = cChrParam::GetInstance()->mGrowthIndices;
             s32 growth                     = growthIndices[index];

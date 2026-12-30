@@ -353,7 +353,7 @@ void GameData::InitUnits() {
         UnitStats stats                = cChrParam::GetInstance()->mStats[index];
         const AbilityData *abilities   = cChrParam::GetInstance()->mAbilities;
         AbilityData skills             = abilities[index];
-        const u8 *args                 = cChrParam::GetInstance()->mUnk_34;
+        const u8 *args                 = cChrParam::GetInstance()->mPersons;
         s32 arg                        = args[index];
         const s32 *growthIndices       = cChrParam::GetInstance()->mGrowthIndices;
         s32 growth                     = growthIndices[index];
@@ -488,7 +488,7 @@ s32 GameData::AddRecruit(s32 index) {
     cChrParam::GetInstance()->CalcStats(&stats, &mods, NULL, job, left, right, appearance.mWeaponType == 4, true);
     unit->mAppearance = appearance;
     guild             = cGuildManager::GetInstance();
-    unit->mPerson     = guild->mRecruits[guild->mOrder[index]].mUnk_1FC;
+    unit->mPerson     = guild->mRecruits[guild->mOrder[index]].mPerson;
     unit->mTactics    = 6;
     guild             = cGuildManager::GetInstance();
     unit->mSettings   = guild->mRecruits[guild->mOrder[index]].mSettings;

@@ -10,7 +10,7 @@ namespace MultiMenu {
     }
 
     void LotinMenu::ResetButtons() {
-        if (MenuManager::GetInstance()->mUnk_1013) {
+        if (MenuManager::GetInstance()->mButtonsEnabled) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             EnableMenuButton(0);
             EnableMenuButton(FIRST_ACTION);

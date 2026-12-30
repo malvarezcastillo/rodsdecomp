@@ -11,7 +11,7 @@ cAttack::cAttack() {
     mId                = 255;
     mAge               = 0;
     mDelay             = 0;
-    mUnk_4C            = 255;
+    mMotion            = 255;
     mSource            = 255;
     mSkillIndex        = 255;
     mSkillId           = 255;
@@ -120,7 +120,7 @@ void cAttack::Hit(const VecFx32 &position, s32 type) {
         AttackManager *manager = AttackManager::GetInstance();
         cAttack *attack        = manager->CreateAttack(mHitAttack, position, mDirection, false, mKind);
         attack->mSource        = mSource;
-        attack->mUnk_4C        = mUnk_4C;
+        attack->mMotion        = mMotion;
         if (mUnk_5C != (u32) -1) {
             attack->mUnk_58 = mUnk_5C;
         }
@@ -456,7 +456,7 @@ bool AttackShape::Intersects(const VecFx32 &origin, u16 direction, const Cylinde
 }
 
 cVecFx32 &cAttack::GetMovementScale() {
-    return mUnk_84;
+    return mMovementScale;
 }
 
 cVecFx32 &cAttack::GetScale() {

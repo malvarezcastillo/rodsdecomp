@@ -459,7 +459,7 @@ bool cCharacterManager::HitCharacter(u8 target, u8 source, u16 index, u8 attack,
     damage.mDistance     = 0;
     cCharacter *defender = GetCharacter(target);
     cCharacter *attacker = GetCharacter(source);
-    if (defender->mStats.mSettings.mBits.mUnk_00) {
+    if (defender->mStats.mSettings.mBits.mAppearing) {
         return 0;
     }
     if (GetGameData()->mGimmick == 9 && target >= 3) {
@@ -579,7 +579,7 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
     guaranteed    = false;
     criticalRange = 100;
     if (to->IsActive(cCondition::SLEEP)) {
-        criticalRange = params->mUnk_104;
+        criticalRange = params->mSleepCriticalRate;
     }
     if (to->HasExclusive()) {
         guaranteed = true;
@@ -620,11 +620,11 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
             flee     = toStats->GetFlee();
             accuracy = fromStats->GetHit();
             if (from->IsActive(cCondition::BLIND)) {
-                accuracyFactor = FX_Div(FX32_CONST(100 - params->mUnk_E8), FX32_CONST(100));
+                accuracyFactor = FX_Div(FX32_CONST(100 - params->mBlindHitDown), FX32_CONST(100));
                 accuracy       = FX_MulInline(FX32_CONST(flee), accuracyFactor) >> FX32_SHIFT;
             }
             if (to->IsActive(cCondition::BLIND)) {
-                fleeFactor = FX_Div(FX32_CONST(100 - params->mUnk_EC), FX32_CONST(100));
+                fleeFactor = FX_Div(FX32_CONST(100 - params->mBlindFleeDown), FX32_CONST(100));
                 flee       = FX_MulInline(FX32_CONST(accuracy), fleeFactor) >> FX32_SHIFT;
             }
             if (index != 0xff) {
@@ -684,11 +684,11 @@ bool cCharacterManager::CalcPhysicalDamage(u8 target, u8 source, u16 index, u8 a
         vit     = toStats->GetVit();
         defense = toStats->GetDefense() + GetDefenseBonus(source, target);
         if (to->IsActive(cCondition::POISON)) {
-            defense -= defense * params->mUnk_E4 / 100;
+            defense -= defense * params->mPoisonDefenseDown / 100;
         } else if (to->IsActive(cCondition::PETRIFY)) {
-            defense -= defense * params->mUnk_F8 / 100;
+            defense -= defense * params->mStoneDefenseDown / 100;
         } else if (to->IsActive(cCondition::FREEZE)) {
-            defense -= defense * params->mUnk_100 / 100;
+            defense -= defense * params->mFreezeDefenseDown / 100;
         }
         if (equipped && inventory->GetEquipmentBonus(unit, 101, false)) {
             amount = amount * (defense + vit) / 100;
@@ -903,9 +903,9 @@ bool cCharacterManager::CalcMagicDamage(u8 target, u8 source, u16 index, Damage 
     amount      = RandomRangeInclusive(attacker->mStats.GetMinMagicAttack(), attacker->mStats.GetMaxMagicAttack());
     int defense = stats->GetMagicDefense();
     if (conditions->IsActive(cCondition::PETRIFY)) {
-        defense += defense * params->mUnk_F4 / 100;
+        defense += defense * params->mStoneMagicDefenseUp / 100;
     } else if (conditions->IsActive(cCondition::FREEZE)) {
-        defense += defense * params->mUnk_FC / 100;
+        defense += defense * params->mFreezeMagicDefenseUp / 100;
     }
     int factor = 100 - defense;
     if (factor <= 1) {
@@ -1860,7 +1860,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
     cAction *sourceAction = dynamic_cast<cAction *>(attacker);
     hit                   = false;
     if (target >= 3) {
-        stats->mUnk_15C = FX32_CONST(45);
+        stats->mGaugeTime = FX32_CONST(45);
     }
     if (flags == 9) {
         stats->mConditions.Add(condition, FX32_CONST(60 * duration / 10), 0, 0);
@@ -1955,7 +1955,7 @@ void cCharacterManager::ApplyEvent(u8 source, u8 target, s32 type, s32 flags, s1
         defender->Die(0, sDeathMotion[1]);
         defender->mBits.mShadowHidden = 1;
         defender->mHitCooldown        = FX32_CONST(10);
-        if (defender->mUnk_3B0 == 1) {
+        if (defender->mManual == 1) {
             action->mActionState = 4;
             action->SetManualAction(0);
             action->mCurrentAction = 0;
@@ -2074,7 +2074,7 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                         EffectManager::GetInstance()->RemoveSkillEffects();
                         AttackManager::GetInstance()->Clear();
                     }
-                    if (!character->mStats.mSettings.mBits.mUnk_01) {
+                    if (!character->mStats.mSettings.mBits.mSummoned) {
                         CMapScript *map = CMapScript::GetInstance();
                         if (map->mSpawned) {
                             --map->mSpawned;
@@ -2090,11 +2090,11 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                     character->mBits.mNoCharacterCollision = 1;
                 }
             }
-            if (character->GetAppearance().mJob == 80 && !character->mStats.mSettings.mBits.mUnk_01 &&
+            if (character->GetAppearance().mJob == 80 && !character->mStats.mSettings.mBits.mSummoned &&
                 character->mScriptFile[0]) {
                 StopFieldMovement();
                 CAdvManager::GetInstance()->mScript->Start(character->mScriptFile);
-                character->mStats.mSettings.mBits.mUnk_01 = 1;
+                character->mStats.mSettings.mBits.mSummoned = 1;
                 EffectManager::GetInstance()->RemoveTransientEffects();
                 SkillManager::GetInstance()->StopAll();
                 EffectManager::GetInstance()->RemoveSkillEffects();
@@ -2108,14 +2108,14 @@ void cCharacterManager::UpdateStates(fx32 elapsed) {
                 FieldCursor::GetInstance()->Reset();
             }
         }
-        bool appearing = character->mStats.mSettings.mBits.mUnk_00 ? true : false;
+        bool appearing = character->mStats.mSettings.mBits.mAppearing ? true : false;
         if (appearing == true && i >= 3) {
             if (character->GetAlpha() != 31) {
                 int alpha = character->GetAlpha() + 1;
                 character->SetAlpha(alpha);
             } else {
-                character->mBits.mNoCharacterCollision    = 0;
-                character->mStats.mSettings.mBits.mUnk_00 = 0;
+                character->mBits.mNoCharacterCollision       = 0;
+                character->mStats.mSettings.mBits.mAppearing = 0;
             }
         }
     }
@@ -2304,14 +2304,14 @@ cCharacter *cCharacterManager::ReplaceCharacter(CharacterAppearance appearance, 
     character->Stand();
     character->Translate(position);
     if (!slot && !Multiplayer::IsActive()) {
-        character->mUnk_3B0 = 1;
+        character->mManual = 1;
     } else if (slot < 3) {
         switch (character->GetAppearance().mUnitId) {
             case 0:
             case 16:
             case 17:
             case 18:
-                character->mUnk_3B0 = 1;
+                character->mManual = 1;
                 break;
             default:
                 character->vfunc_58(1);
@@ -2321,7 +2321,7 @@ cCharacter *cCharacterManager::ReplaceCharacter(CharacterAppearance appearance, 
     } else if (slot < 13 && slot >= 3) {
         character->vfunc_58(1);
     } else if (slot >= 13) {
-        character->mUnk_3B0 = 1;
+        character->mManual = 1;
     }
     return character;
 }
@@ -2591,7 +2591,7 @@ void cCharacterManager::CreateNetworkParty(s32 connected) {
                 character->mStats.Refresh(0xffff, 0xffff);
             }
             strcpy(character->mName, unit.mName);
-            character->mUnk_3B0              = 1;
+            character->mManual               = 1;
             GetGameData()->mPartyIds[(u8) i] = i + 16;
         }
     }
@@ -3079,16 +3079,16 @@ void cCharacterManager::GenerateRecruit(CharacterAppearance *appearance, UnitSta
     settings->mPhysicalRates[UnitSettings::PHYSICAL_SLASH]  = 100;
     settings->mPhysicalRates[UnitSettings::PHYSICAL_BLUNT]  = 100;
     settings->mPhysicalRates[UnitSettings::PHYSICAL_PIERCE] = 100;
-    settings->mUnk_14[0]                                    = 100;
-    settings->mUnk_14[1]                                    = 100;
-    settings->mUnk_14[2]                                    = 100;
-    settings->mUnk_14[3]                                    = 100;
-    settings->mUnk_14[4]                                    = 100;
-    settings->mUnk_14[5]                                    = 100;
-    settings->mUnk_14[6]                                    = 100;
-    settings->mUnk_14[7]                                    = 100;
-    settings->mUnk_14[8]                                    = 100;
-    settings->mUnk_14[9]                                    = 100;
+    settings->mElementRateValues[0]                         = 100;
+    settings->mElementRateValues[1]                         = 100;
+    settings->mElementRateValues[2]                         = 100;
+    settings->mElementRateValues[3]                         = 100;
+    settings->mElementRateValues[4]                         = 100;
+    settings->mElementRateValues[5]                         = 100;
+    settings->mElementRateValues[6]                         = 100;
+    settings->mElementRateValues[7]                         = 100;
+    settings->mElementRateValues[8]                         = 100;
+    settings->mElementRateValues[9]                         = 100;
     settings->mEnemyFlags                                   = 0;
     settings->mFlags                                        = 0;
     settings->mTrust                                        = 0;

@@ -98,7 +98,7 @@ public:
     /* 48 */ bool mEffectActive;
     /* 4C */ s32 mPrevious;
     /* 50 */ s32 mCurrent;
-    /* 54 */ s32 mUnk_54;
+    /* 54 */ s32 mShownAilment;
     /* 58 */ u16 mFromColor;
     /* 5A */ u16 mColor;
     /* 5C */ u16 mToColor;

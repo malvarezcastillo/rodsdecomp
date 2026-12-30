@@ -26,7 +26,7 @@ public:
     /* F7C */ s32 mMode;
     /* F80 */ s8 mCharacter;
     /* F81 */ u8 mPaused;
-    /* F82 */ u8 mUnk_F82;
+    /* F82 */ u8 mHideWorld;
     /* F83 */ u8 mUnk_F83[1];
     /* F84 */ s16 mItemTarget;
     /* F86 */ bool mPickingItemTarget;

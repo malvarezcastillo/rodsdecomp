@@ -287,7 +287,7 @@ void cNameEntryTask::Update() {
             mEntry->Update(FX32_ONE);
         }
     }
-    cTaskManager::GetInstance()->mUnk_D8 = 1;
+    cTaskManager::GetInstance()->mTaskUpdated = 1;
 }
 
 void cNameEntryTask::Draw() {

@@ -10,7 +10,9 @@ public:
         /* 001 */ u8 mLevel;
         /* 002 */ u16 mUnk_02;
         /* 004 */ s32 mHp;
-        /* 008 */ u8 mUnk_08[0xC];
+        /* 008 */ s32 mMaxHp;
+        /* 00C */ s32 mSp;
+        /* 010 */ s32 mMaxSp;
         /* 014 */ u32 mBaseExp;
         /* 018 */ u32 mJobExp;
         /* 01C */ s32 mUnk_1C;
@@ -44,15 +46,15 @@ public:
         /* 0D8 */ s32 mIdleDuration;
         /* 0DC */ s32 mWalkDuration;
         /* 0E0 */ s32 mAggroRange;
-        /* 0E4 */ fx32 mUnk_E4;
+        /* 0E4 */ fx32 mMoveSpeed;
         /* 0E8 */ fx32 mFloatHeight;
         /* 0EC */ fx32 mScale;
-        /* 0F0 */ s32 mUnk_F0;
+        /* 0F0 */ s32 mCursorHeight;
         /* 0F4 */ s32 mSize;
-        /* 0F8 */ s32 mUnk_F8;
-        /* 0FC */ s16 mSound0;
-        /* 0FE */ s16 mSound1;
-        /* 100 */ s32 mSound2;
+        /* 0F8 */ s32 mAttackTiming;
+        /* 0FC */ s16 mAttackSound;
+        /* 0FE */ s16 mDeathSound;
+        /* 100 */ s32 mMoveSound;
         /* 104 */
     };
 

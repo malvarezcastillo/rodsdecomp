@@ -684,7 +684,7 @@ void cMainQuest::Release() {
 }
 
 void cMainQuest::ResetButtons() {
-    if (MenuManager::GetInstance()->mUnk_1013) {
+    if (MenuManager::GetInstance()->mButtonsEnabled) {
         MenuManager::GetInstance()->mPressedButton = 0xFF;
         MenuManager::GetInstance()->SetButtonState(1, 1, 0);
         MenuManager::GetInstance()->SetButtonState(2, 1, 0);
@@ -733,7 +733,7 @@ u8 cMainQuest::HandleTouch(MenuTouch *touch, u8 result) {
                     sprintf(path, "/script/quest/bar_07.lbn");
                     CAdvManager::GetInstance()->mScript->Start(path);
                     const char *empty = "";
-                    strcpy(cGuildManager::GetInstance()->mUnk_18, empty);
+                    strcpy(cGuildManager::GetInstance()->mQuestScript, empty);
                     s16 town             = cGuildManager::GetInstance()->mQuestTown;
                     cGuildManager *guild = cGuildManager::GetInstance();
                     guild->UpdateOrderAble(town);
@@ -922,10 +922,10 @@ void cMainQuest::ConfirmQuest() {
         s32 index        = MenuManager::GetInstance()->mItemId;
         const char *file = cQuestInfo::GetInstance()->mQuests[index % 6].mFile;
         if (file[0]) {
-            strcpy(cGuildManager::GetInstance()->mUnk_18, file);
+            strcpy(cGuildManager::GetInstance()->mQuestScript, file);
         } else {
             const char *empty = "";
-            strcpy(cGuildManager::GetInstance()->mUnk_18, empty);
+            strcpy(cGuildManager::GetInstance()->mQuestScript, empty);
         }
     }
 }

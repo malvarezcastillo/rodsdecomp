@@ -370,7 +370,7 @@ cFieldMenuMap::cFieldMenuMap() :
     mMapType         = 0;
     mShowGoal        = false;
     mFloor           = 0;
-    mUnk_4BFF        = false;
+    mMapLoaded       = false;
     memset(mMessages, 0, sizeof(mMessages));
     mFirstMessage = 0;
     mMessageCount = 0;
@@ -1370,8 +1370,8 @@ void cFieldMenuMap::LoadMap(u8 type, u8 mapNo, bool force) {
             cNsc::CopyScreen(dst, 22, 8, stride, src, 0, 0, screen.mData->mWidth, 0, 4, 4, tile, palette);
         }
         this->SetGoalVisible(true);
-        if (!mUnk_4BFF) {
-            mUnk_4BFF = true;
+        if (!mMapLoaded) {
+            mMapLoaded = true;
         } else {
             mFloor = gGameData->mFloor;
         }
@@ -1440,7 +1440,7 @@ void cFieldMenuMap::UpdatePalettes() {
     for (s32 i = 0; i < 3; i++) {
         cCharacter *character = gCharacterManager->GetCharacter(i);
         if (character) {
-            this->UpdateStatusPalette(i, character->mStats.mConditions.mUnk_54);
+            this->UpdateStatusPalette(i, character->mStats.mConditions.mShownAilment);
         }
     }
 }
@@ -1454,7 +1454,7 @@ void cFieldMenuMap::CycleAilment(u8 slot) {
     if (!conditions.HasAilments()) {
         return;
     }
-    s32 current              = conditions.mUnk_54;
+    s32 current              = conditions.mShownAilment;
     cCondition::Entry *entry = conditions.mAilments;
     s32 next                 = entry->mId;
     for (;;) {
@@ -1466,7 +1466,7 @@ void cFieldMenuMap::CycleAilment(u8 slot) {
     if (entry->mNext) {
         next = entry->mNext->mId;
     }
-    conditions.mUnk_54 = next;
+    conditions.mShownAilment = next;
 }
 
 void cFieldMenuMap::UpdateBackground() {

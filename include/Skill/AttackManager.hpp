@@ -59,7 +59,7 @@ public:
     /* 34 */ fx32 mAge;
     /* 38 */ fx32 mDelay;
     /* 3C */ cVecFx32 mPosition;
-    /* 4C */ s32 mUnk_4C;
+    /* 4C */ s32 mMotion;
     /* 50 */ u8 mSource;
     /* 51 */ u8 mFollowedCharacter;
     /* 52 */ u8 mKind;
@@ -73,7 +73,7 @@ public:
     /* 6C */ const AttackData *mHitAttack;
     /* 70 */ const EffectParams *mHitEffect;
     /* 74 */ cVecFx32 mScale;
-    /* 84 */ cVecFx32 mUnk_84;
+    /* 84 */ cVecFx32 mMovementScale;
     /* 94 */
 
     cAttack();

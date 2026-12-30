@@ -914,7 +914,7 @@ namespace TownMenu {
     }
 
     void cTownMenu::ResetButtons() {
-        if (!MenuManager::GetInstance()->mUnk_1013) {
+        if (!MenuManager::GetInstance()->mButtonsEnabled) {
             return;
         }
         MenuManager::GetInstance()->mPressedButton = 0xFF;

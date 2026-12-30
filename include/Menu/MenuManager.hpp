@@ -103,7 +103,7 @@ public:
     /* 0F21 */ u8 mCharacterColor;
     /* 0F22 */ Button mButtons[40];
     /* 1012 */ u8 mPressedButton;
-    /* 1013 */ bool mUnk_1013;
+    /* 1013 */ bool mButtonsEnabled;
     /* 1014 */ u8 mShowSkill;
     /* 1015 */ u8 mShowItem;
     /* 1016 */ u8 mTownIcons;

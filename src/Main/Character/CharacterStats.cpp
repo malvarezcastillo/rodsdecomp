@@ -11,7 +11,7 @@ void CharacterStats::ResetModifiers() {
     mStatsLowered = 0;
     memset(&mBonuses, 0, sizeof(mBonuses));
     MI_CpuFill16(&mRates, 100, sizeof(mRates));
-    mUnk_15C = 0;
+    mGaugeTime = 0;
 }
 
 void CharacterStats::Init() {
@@ -553,16 +553,16 @@ void CharacterStats::SetPhysicalRates(Values4 values) {
 }
 
 void CharacterStats::SetElementRates(ElementRates values) {
-    mSettings.mUnk_14[0] = values.mValues[0];
-    mSettings.mUnk_14[1] = values.mValues[1];
-    mSettings.mUnk_14[2] = values.mValues[2];
-    mSettings.mUnk_14[3] = values.mValues[3];
-    mSettings.mUnk_14[4] = values.mValues[4];
-    mSettings.mUnk_14[5] = values.mValues[5];
-    mSettings.mUnk_14[6] = values.mValues[6];
-    mSettings.mUnk_14[7] = values.mValues[7];
-    mSettings.mUnk_14[8] = values.mValues[8];
-    mSettings.mUnk_14[9] = values.mValues[9];
+    mSettings.mElementRateValues[0] = values.mValues[0];
+    mSettings.mElementRateValues[1] = values.mValues[1];
+    mSettings.mElementRateValues[2] = values.mValues[2];
+    mSettings.mElementRateValues[3] = values.mValues[3];
+    mSettings.mElementRateValues[4] = values.mValues[4];
+    mSettings.mElementRateValues[5] = values.mValues[5];
+    mSettings.mElementRateValues[6] = values.mValues[6];
+    mSettings.mElementRateValues[7] = values.mValues[7];
+    mSettings.mElementRateValues[8] = values.mValues[8];
+    mSettings.mElementRateValues[9] = values.mValues[9];
 }
 
 void CharacterStats::SetEnemyFlags(u8 value) {

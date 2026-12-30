@@ -21,7 +21,7 @@ cChrParam::cChrParam() {
     mStats            = NULL;
     mAppearances      = NULL;
     mAbilities        = NULL;
-    mUnk_34           = NULL;
+    mPersons          = NULL;
     mGrowthIndices    = NULL;
     mExtraAppearances = NULL;
     for (int i = 0; i < 6; i++) {
@@ -29,7 +29,7 @@ cChrParam::cChrParam() {
     }
     for (int i = 0; i < 5; i++) {
         mTrustThresholds[i] = 0;
-        mUnk_56[i]          = 0;
+        mTrustChances[i]    = 0;
     }
     for (int i = 0; i < 6; i++) {
         mJobLevelCaps[i] = 0;
@@ -46,20 +46,20 @@ cChrParam::cChrParam() {
     for (int i = 0; i < 8; i++) {
         mFameThresholds[i + 9] = 0;
     }
-    mUnitCount       = 0;
-    mAppearanceCount = 0;
-    mHpDrainInterval = 0;
-    mHpDrainPercent  = 0;
-    mHpDrainLimit    = 0;
-    mUnk_E4          = 0;
-    mUnk_E8          = 0;
-    mUnk_EC          = 0;
-    mUnk_F0          = 0;
-    mUnk_F4          = 0;
-    mUnk_F8          = 0;
-    mUnk_FC          = 0;
-    mUnk_100         = 0;
-    mUnk_104         = 0;
+    mUnitCount            = 0;
+    mAppearanceCount      = 0;
+    mHpDrainInterval      = 0;
+    mHpDrainPercent       = 0;
+    mHpDrainLimit         = 0;
+    mPoisonDefenseDown    = 0;
+    mBlindHitDown         = 0;
+    mBlindFleeDown        = 0;
+    mCurseSpeedRate       = 0;
+    mStoneMagicDefenseUp  = 0;
+    mStoneDefenseDown     = 0;
+    mFreezeMagicDefenseUp = 0;
+    mFreezeDefenseDown    = 0;
+    mSleepCriticalRate    = 0;
 }
 
 cChrParam::~cChrParam() {
@@ -105,7 +105,7 @@ void cChrParam::Load() {
     ptr += mUnitCount * sizeof(CharacterAppearance);
     mAbilities = (AbilityData *) ptr;
     ptr += mUnitCount * sizeof(AbilityData);
-    mUnk_34 = ptr;
+    mPersons = ptr;
     ptr += RoundUp4(mUnitCount);
     mGrowthIndices = (s32 *) ptr;
     ptr += mUnitCount * sizeof(s32);
@@ -123,8 +123,8 @@ void cChrParam::Load() {
     ptr += 17 * sizeof(Job);
     memcpy(mTrustThresholds, ptr, sizeof(mTrustThresholds));
     ptr += sizeof(mTrustThresholds);
-    memcpy(mUnk_56, ptr, sizeof(mUnk_56));
-    ptr += sizeof(mUnk_56);
+    memcpy(mTrustChances, ptr, sizeof(mTrustChances));
+    ptr += sizeof(mTrustChances);
     memcpy(mTrustChanges, ptr, sizeof(mTrustChanges));
     ptr += sizeof(mTrustChanges);
     memcpy(mJobLevelCaps, ptr, sizeof(mJobLevelCaps) + sizeof(mRebirthStatusPoints));
@@ -143,23 +143,23 @@ void cChrParam::Load() {
     ptr += sizeof(u32);
     memcpy(&mHpDrainLimit, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_E4, ptr, sizeof(u32));
+    memcpy(&mPoisonDefenseDown, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_E8, ptr, sizeof(u32));
+    memcpy(&mBlindHitDown, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_EC, ptr, sizeof(u32));
+    memcpy(&mBlindFleeDown, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_F0, ptr, sizeof(u32));
+    memcpy(&mCurseSpeedRate, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_F4, ptr, sizeof(u32));
+    memcpy(&mStoneMagicDefenseUp, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_F8, ptr, sizeof(u32));
+    memcpy(&mStoneDefenseDown, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_FC, ptr, sizeof(u32));
+    memcpy(&mFreezeMagicDefenseUp, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_100, ptr, sizeof(u32));
+    memcpy(&mFreezeDefenseDown, ptr, sizeof(u32));
     ptr += sizeof(u32);
-    memcpy(&mUnk_104, ptr, sizeof(u32));
+    memcpy(&mSleepCriticalRate, ptr, sizeof(u32));
     ptr += sizeof(u32);
     memcpy(&mAttackRanges, ptr, sizeof(mAttackRanges));
 }
@@ -203,7 +203,7 @@ void cChrParam::Free() {
     }
     for (int i = 0; i < 5; i++) {
         mTrustThresholds[i] = 0;
-        mUnk_56[i]          = 0;
+        mTrustChances[i]    = 0;
     }
     for (int i = 0; i < 6; i++) {
         mJobLevelCaps[i] = 0;

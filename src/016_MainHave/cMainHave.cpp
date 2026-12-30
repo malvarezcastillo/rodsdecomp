@@ -656,9 +656,9 @@ void cMainHave::Init() {
             } else if (i == 1) {
                 offset.z += 45;
             }
-            preview->mUnk_1D4.x = offset.x;
-            preview->mUnk_1D4.y = offset.y;
-            preview->mUnk_1D4.z = offset.z;
+            preview->mDrawOffset.x = offset.x;
+            preview->mDrawOffset.y = offset.y;
+            preview->mDrawOffset.z = offset.z;
 
             gCharacterManager->CopyConditions(i, i + 29);
             if (this->IsDead(character) == true) {
@@ -2141,7 +2141,7 @@ void cMainHave::Release() {
 
 void cMainHave::ResetButtons() {
     MenuManager *menu = MenuManager::GetInstance();
-    if (!menu->mUnk_1013) {
+    if (!menu->mButtonsEnabled) {
         return;
     }
     menu->mPressedButton = 0xff;

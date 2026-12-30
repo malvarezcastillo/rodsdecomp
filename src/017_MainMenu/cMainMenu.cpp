@@ -334,9 +334,9 @@ void cMainMenu::Init() {
                 offset.x += 53;
                 offset.z -= 49;
             }
-            preview->mUnk_1D4.x = offset.x;
-            preview->mUnk_1D4.y = offset.y;
-            preview->mUnk_1D4.z = offset.z;
+            preview->mDrawOffset.x = offset.x;
+            preview->mDrawOffset.y = offset.y;
+            preview->mDrawOffset.z = offset.z;
             if (i == MenuManager::GetInstance()->GetCharacterSlot() && !this->IsDead(character)) {
                 preview->PlayMotion(cCharacter::MOTION_WALK, FX32_ONE);
             }
@@ -830,7 +830,7 @@ void cMainMenu::Release() {
 }
 
 void cMainMenu::ResetButtons() {
-    if (MenuManager::GetInstance()->mUnk_1013) {
+    if (MenuManager::GetInstance()->mButtonsEnabled) {
         MenuManager::GetInstance()->mPressedButton = 0xFF;
         MenuManager::GetInstance()->SetButtonState(0, 1, 0);
         MenuManager::GetInstance()->SetButtonState(1, 1, 0);

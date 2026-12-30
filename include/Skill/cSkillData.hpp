@@ -76,7 +76,7 @@ public:
         /* 12 */ u8 mConditionRate;
         /* 13 */ u8 mInputTime;
         /* 14 */ u8 mChargeTiming;
-        /* 15 */ u8 mUnk_15;
+        /* 15 */ u8 mNpcWait;
         /* 16 */ u8 mHitCount;
         /* 17 */ u8 mSpCost;
         /* 18 */
@@ -93,7 +93,7 @@ public:
     /* CE */ u16 mTargetEffect;
     /* D0 */ u16 mHitEffect;
     /* D2 */ u16 mSoundId;
-    /* D4 */ u16 mUnk_D4;
+    /* D4 */ u16 mHitSoundId;
     /* D6 */ u16 mRadiusScale;
     /* D8 */ u8 mAttackIndex;
     /* D9 */ u8 mExtraLifetime;
@@ -136,8 +136,8 @@ public:
     virtual u16 GetSoundId() {
         return mSoundId;
     }
-    virtual u16 vfunc_2C() {
-        return mUnk_D4;
+    virtual u16 GetHitSoundId() {
+        return mHitSoundId;
     }
     virtual u16 GetRadiusScale() {
         return mRadiusScale;
@@ -200,8 +200,8 @@ public:
     virtual void SetSoundId(u16 value) {
         mSoundId = value;
     }
-    virtual void vfunc_80(u16 value) {
-        mUnk_D4 = value;
+    virtual void SetHitSoundId(u16 value) {
+        mHitSoundId = value;
     }
     virtual void SetRadiusScale(u16 value) {
         mRadiusScale = value;
@@ -246,7 +246,7 @@ public:
         mLevels[index].mConditionRate     = level.mConditionRate;
         mLevels[index].mInputTime         = level.mInputTime;
         mLevels[index].mChargeTiming      = level.mChargeTiming;
-        mLevels[index].mUnk_15            = level.mUnk_15;
+        mLevels[index].mNpcWait           = level.mNpcWait;
         mLevels[index].mHitCount          = level.mHitCount;
         mLevels[index].mSpCost            = level.mSpCost;
     }

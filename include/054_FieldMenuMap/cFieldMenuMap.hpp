@@ -85,7 +85,7 @@ public:
     /* 4BFC */ s8 mMapType;
     /* 4BFD */ bool mShowGoal;
     /* 4BFE */ s8 mFloor;
-    /* 4BFF */ bool mUnk_4BFF;
+    /* 4BFF */ bool mMapLoaded;
     /* 4C00 */ cMessage mTown;
     /* 4C28 */ cBuffer mTownBuffer;
     /* 4C34 */ cMessage mMap;

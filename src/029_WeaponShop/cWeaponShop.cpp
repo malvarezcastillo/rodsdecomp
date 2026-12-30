@@ -314,7 +314,7 @@ namespace WeaponShop {
     }
 
     void cWeaponShop::ResetButtons() {
-        if (MenuManager::GetInstance()->mUnk_1013) {
+        if (MenuManager::GetInstance()->mButtonsEnabled) {
             MenuManager::GetInstance()->mPressedButton = 0xFF;
             MenuManager::GetInstance()->SetButtonState(1, 1, 0);
             MenuManager::GetInstance()->SetButtonState(2, 1, 0);
