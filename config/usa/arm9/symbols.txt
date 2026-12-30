@@ -10,7 +10,7 @@ SVC_Halt kind:function(thumb,size=0x4) addr:0x020003e6
 SVC_WaitVBlankIntr kind:function(thumb,size=0x6) addr:0x02000446
 SVC_UncompressLZ8 kind:function(thumb,size=0x4) addr:0x02000496
 SVC_UncompressRL8 kind:function(thumb,size=0x4) addr:0x02000512
-SVC_WaitIntr kind:function(thumb,size=0x4) addr:0x0200055c
+SVC_WaitIntr kind:function(thumb,size=0x6) addr:0x0200055a
 SVC_GetCRC16 kind:function(thumb,size=0x4) addr:0x020005c4
 SVC_SoftReset kind:function(thumb,size=0x4) addr:0x02000638
 SVC_UncompressLZ16FromDevice kind:function(thumb,size=0x4) addr:0x020006b8
@@ -5477,8 +5477,10 @@ sLists20 kind:data(any) addr:0x020b3e34 local
 sLists15 kind:data(any) addr:0x020b3e5e local
 sLists78 kind:data(any) addr:0x020b3e8a local
 sModelTypes kind:data(any) addr:0x020b3ebc local
-data_020b4300 kind:data(any) addr:0x020b4300
-gMapModelTypes kind:data(any) addr:0x020b4306
+data_020b4300 kind:data(any) addr:0x020b4300 local
+data_020b4303 kind:data(any) addr:0x020b4303 local
+sMapModelTypes kind:data(any) addr:0x020b4306 local
+data_020b4360 kind:data(any) addr:0x020b4360 local
 gScene3DSettings kind:data(any) addr:0x020b4580
 sShadowSize kind:data(any) addr:0x020b4888 local
 sAttackCounts kind:data(any) addr:0x020b488c local
@@ -6028,7 +6030,7 @@ mbi_life_table_no kind:data(any) addr:0x020bb15a local
 game$8657 kind:data(any) addr:0x020bb15c local
 mbi_power_save_mode kind:data(any) addr:0x020bb160 local
 @8658 kind:data(any) addr:0x020bb164 local
-data_020bb178 kind:data(any) addr:0x020bb178
+sjis2unicode_array kind:data(any) addr:0x020bb178 local
 __files kind:data(any) addr:0x020c0b78
 __float_huge kind:data(any) addr:0x020c0c5c
 __float_nan kind:data(any) addr:0x020c0c60

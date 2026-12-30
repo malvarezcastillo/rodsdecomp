@@ -16,32 +16,32 @@
 
 #pragma thumb on
 
-// The suffix is the five-floor group. Equal-sized lists retain their linker order.
+// The suffix is the five-floor group. The order preserves the layout of lists with the same size.
 static u8 sEnemyCounts[]  = {9, 8, 7, 7, 5, 7, 8, 7, 9, 5};
 static u8 sBosses[]       = {117, 118, 119, 120, 121, 122, 124, 125, 126, 127};
 static u8 sEnemies0[]     = {26, 25, 29, 59, 10, 8, 23, 11, 33};
 static u8 sEnemies1[]     = {18, 9, 36, 37, 61, 27, 28, 31};
-static u8 sEnemies5[]     = {44, 49, 21, 24, 57, 45, 32};
-static u8 sEnemies7[]     = {15, 20, 22, 47, 66, 19, 53};
-static u8 sEnemies9[]     = {65, 48, 58, 68, 54};
-static u8 sEnemies3[]     = {39, 41, 40, 63, 69, 56, 38};
-static u8 sEnemies6[]     = {24, 57, 45, 32, 15, 20, 22, 47};
 static u8 sEnemies2[]     = {12, 13, 14, 34, 30, 60, 9};
-static u8 sEnemies8[]     = {53, 46, 52, 50, 74, 67, 16, 17, 65};
+static u8 sEnemies3[]     = {39, 41, 40, 63, 69, 56, 38};
 static u8 sEnemies4[]     = {43, 51, 64, 44, 49};
+static u8 sEnemies5[]     = {44, 49, 21, 24, 57, 45, 32};
+static u8 sEnemies6[]     = {24, 57, 45, 32, 15, 20, 22, 47};
+static u8 sEnemies7[]     = {15, 20, 22, 47, 66, 19, 53};
+static u8 sEnemies8[]     = {53, 46, 52, 50, 74, 67, 16, 17, 65};
+static u8 sEnemies9[]     = {65, 48, 58, 68, 54};
 static u8 *sEnemyGroups[] = {sEnemies0, sEnemies1, sEnemies2, sEnemies3, sEnemies4,
                              sEnemies5, sEnemies6, sEnemies7, sEnemies8, sEnemies9};
 
 static u8 sWeights0[]        = {50, 40, 20, 0, 20, 10, 15, 0, 0, 0, 0, 0, 0};
+static u8 sWeights6[]        = {15, 20, 35, 0, 25, 0, 30, 35, 0, 20, 0, 0, 20};
 static u8 sWeights1[]        = {30, 25, 25, 0, 30, 30, 10, 30, 0, 15, 0, 0, 5};
-static u8 sWeights3[]        = {20, 0, 20, 0, 40, 25, 20, 25, 0, 20, 5, 0, 10};
-static u8 sWeights8[]        = {15, 25, 15, 0, 25, 20, 30, 0, 0, 0, 25, 25, 5};
 static u8 sWeights4[]        = {25, 35, 0, 0, 25, 15, 20, 25, 0, 0, 25, 15, 10};
+static u8 sWeights3[]        = {20, 0, 20, 0, 40, 25, 20, 25, 0, 20, 5, 0, 10};
 static u8 sWeights5[]        = {20, 40, 30, 0, 0, 25, 35, 15, 0, 0, 20, 20, 0};
 static u8 sWeights7[]        = {20, 25, 30, 0, 10, 40, 0, 30, 0, 25, 25, 0, 0};
+static u8 sWeights8[]        = {15, 25, 15, 0, 25, 20, 30, 0, 0, 0, 25, 25, 5};
 static u8 sWeights9[]        = {0, 50, 30, 0, 5, 5, 10, 10, 0, 0, 0, 0, 0};
 static u8 sWeights2[]        = {0, 35, 30, 0, 20, 35, 35, 30, 0, 15, 15, 10, 10};
-static u8 sWeights6[]        = {15, 20, 35, 0, 25, 0, 30, 35, 0, 20, 0, 0, 20};
 static u8 *sGimmickWeights[] = {sWeights0, sWeights1, sWeights2, sWeights3, sWeights4,
                                 sWeights5, sWeights6, sWeights7, sWeights8, sWeights9};
 
@@ -50,8 +50,120 @@ static s8 sAreaRoutes[][3] = {
     {9, 8, -1}, {1, 9, 15},  {2, 10, 18}, {4, 11, 16}, {8, 12, 19}, {0, 13, -1}, {5, 14, -1}, {10, 17, -1},
 };
 
+// An APF file with the four walls of a box and no floor. The game doesn't use it. It has the size of cMap::mUnk_BC, so it is
+// probably the template for mBattleArea (guess).
+struct BoxApf {
+    /* 000 */ cApfBin::Header mHeader;
+    /* 01C */ u8 mUnk_1C[0x28];
+    /* 044 */ VecFx32 mVertices[8];
+    /* 0A4 */ VecFx16 mNormals[4];
+    /* 0BC */ cApfBin::Plane mPlanes[4];
+    /* 0DC */ u32 mBlockOffsets[1];
+    /* 0E0 */ cApfBin::Block mBlock;
+    /* 100 */ cApfBin::Wall mWalls[8];
+    /* 220 */
+};
+static const BoxApf data_020b4360 = {
+    {'_FPA', 8, 4, 4, 1, 0x44, 0xA4, 0xBC, 0xDC},
+    {0},
+    {{0, 0, 0}},
+    {{0, 0, -FX16_ONE}, {-FX16_ONE, 0, 0}, {0, 0, FX16_ONE}, {FX16_ONE, 0, 0}},
+    {{0, 0}, {1, 0}, {2, 0}, {3, 0}},
+    {0xE0},
+    {{{0, 0, 0}, {0, 0, 0}}, 8, 0},
+    {
+        {{0, 2, 1}, 0, 0, 0, 0, {0, 0, 0}, {1, 2, 0}},
+        {{0, 3, 2}, 0, 0, 0, 0, {0, 0, 0}, {2, 0, 1}},
+        {{3, 6, 2}, 1, 0, 0, 0, {0, 0, 0}, {1, 2, 0}},
+        {{3, 7, 6}, 1, 0, 0, 0, {0, 0, 0}, {2, 0, 1}},
+        {{7, 5, 6}, 2, 0, 0, 0, {0, 0, 0}, {1, 2, 0}},
+        {{7, 4, 5}, 2, 0, 0, 0, {0, 0, 0}, {2, 0, 1}},
+        {{4, 1, 5}, 3, 0, 0, 0, {0, 0, 0}, {1, 2, 0}},
+        {{4, 0, 1}, 3, 0, 0, 0, {0, 0, 0}, {2, 0, 1}},
+    },
+};
+
+// The game doesn't use these strings.
+static const char data_020b4300[] = "- ";
+static const char data_020b4303[] = "| ";
+
+// These settings are here because they follow the other constants of this file in the ROM. Nothing reads the first 14 numbers,
+// which look like a camera: position, target, angles, view size, near and far plane, and scale (guess).
+const Scene3DSettings gScene3DSettings[2] = {
+    {
+        {0xF000, 0xA000, 0xF000, 0, 0, 0, 0x15550000, 0x1555, 0x100000, 0xC0000, 0x19A, 0x800000, 0x1000, 0},
+        {
+            {{0, -FX16_ONE, -FX16_ONE}, GX_RGB(31, 31, 31)},
+            {{0xFF8, -FX16_ONE, 0}, GX_RGB(31, 31, 31)},
+            {{0, -FX16_ONE, 0xFF8}, GX_RGB(31, 31, 31)},
+            {{-FX16_ONE, -FX16_ONE, 0}, GX_RGB(31, 31, 31)},
+        },
+        {0,   2,   4,   6,   8,   10,  12,  14,  16,  18,  20,  22,  24,  26,  28,  30,  32,  34,  36,  38,  40,  42,
+         44,  46,  48,  50,  52,  54,  56,  58,  60,  62,  64,  66,  68,  70,  72,  74,  76,  78,  80,  82,  84,  86,
+         88,  90,  92,  94,  96,  98,  100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 129, 131,
+         133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175,
+         177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219,
+         221, 223, 225, 227, 229, 231, 233, 235, 237, 239, 241, 243, 245, 247, 249, 251, 253, 255},
+        GX_SHADING_TOON,
+        {0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+         0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+         0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF},
+        {GX_RGB(31, 31, 31),
+         31,
+         0,
+         GX_FOGSLOPE_0x0020,
+         GX_FOGBLEND_ALPHA,
+         {0x0C080400, 0x1D191410, 0x2D292521, 0x3D393531, 0x4E4A4642, 0x5E5A5652, 0x6F6B6662, 0x7F7B7773}},
+        {FALSE, 0, TRUE, 1},
+        FALSE,
+        {0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF},
+        FALSE,
+        0,
+        {GX_RGB(0, 0, 0), 31, 63, 0x7FFF, FALSE},
+    },
+    {
+        {0, 0, 0x14000, 0, 0, 0, 0x15550000, 0x1555, 0x100000, 0xC0000, 0x19A, 0x800000, 0x1000, 1},
+        {
+            {{0, -FX16_ONE, -FX16_ONE}, GX_RGB(31, 31, 31)},
+            {{0xFF8, -FX16_ONE, 0}, GX_RGB(31, 31, 31)},
+            {{0, -FX16_ONE, 0xFF8}, GX_RGB(31, 31, 31)},
+            {{-FX16_ONE, -FX16_ONE, 0}, GX_RGB(31, 31, 31)},
+        },
+        {0,   2,   4,   6,   8,   10,  12,  14,  16,  18,  20,  22,  24,  26,  28,  30,  32,  34,  36,  38,  40,  42,
+         44,  46,  48,  50,  52,  54,  56,  58,  60,  62,  64,  66,  68,  70,  72,  74,  76,  78,  80,  82,  84,  86,
+         88,  90,  92,  94,  96,  98,  100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 129, 131,
+         133, 135, 137, 139, 141, 143, 145, 147, 149, 151, 153, 155, 157, 159, 161, 163, 165, 167, 169, 171, 173, 175,
+         177, 179, 181, 183, 185, 187, 189, 191, 193, 195, 197, 199, 201, 203, 205, 207, 209, 211, 213, 215, 217, 219,
+         221, 223, 225, 227, 229, 231, 233, 235, 237, 239, 241, 243, 245, 247, 249, 251, 253, 255},
+        GX_SHADING_TOON,
+        {0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+         0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF,
+         0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF},
+        {GX_RGB(31, 31, 31),
+         31,
+         0,
+         GX_FOGSLOPE_0x0020,
+         GX_FOGBLEND_ALPHA,
+         {0x0C080400, 0x1D191410, 0x2D292521, 0x3D393531, 0x4E4A4642, 0x5E5A5652, 0x6F6B6662, 0x7F7B7773}},
+        {FALSE, 0, TRUE, 1},
+        FALSE,
+        {0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF, 0x7FFF},
+        TRUE,
+        0,
+        {GX_RGB(0, 0, 0), 31, 63, 0x7FFF, FALSE},
+    },
+};
+
+static const u8 sMapModelTypes[90] = {
+    44, 48, 53, 59, 63, 67, 68, 69, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 0,  1,  2,  3,  4,  5,  6,  7,  8,  9,  10, 11,
+    12, 13, 14, 16, 77, 17, 45, 46, 47, 49, 50, 51, 52, 54, 55, 56, 57, 58, 60, 61, 62, 64, 65, 66, 70, 71, 72, 73, 74, 75,
+    23, 24, 25, 26, 27, 28, 29, 18, 19, 20, 21, 30, 76, 31, 22, 15, 32, 78, 79, 81, 80, 82, 83, 84, 85, 86, 87, 88, 89, 90};
+
+// Fake match: a constant that no code uses gets its own section, and the linker drops it. The original file must have had code
+// that used the constants above and that the linker dropped. This array replaces that code, and the linker drops it too.
+extern const void *const gMapConstants[] = {&data_020b4360, data_020b4300, data_020b4303, gScene3DSettings, sMapModelTypes};
+
 static cMap *sInstance;
-extern const u8 gMapModelTypes[90];
 
 static void DrawApf(DisplayList *manager, const cApfBin *apf, const VecFx32 &position, u16 angle) {
     if (!apf->IsLoaded()) {
@@ -295,7 +407,7 @@ void cMap::Load(s32 type, u8 number, bool loadScript) {
         MenuManager::GetInstance()->UpdateFieldMenu();
     }
     gHeapManager.mDefaultHeap      = gHeapManager.mHeaps[3].mSpace ? 3 : 0;
-    u32 modelType                  = gMapModelTypes[type];
+    u32 modelType                  = sMapModelTypes[type];
     cModelResourceManager *manager = cModelResourceManager::Create(modelType);
     const cModelResource *resource = dynamic_cast<const cModelResource *>(manager->Acquire(number));
     mVramSize += resource->mVramSize;

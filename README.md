@@ -13,7 +13,7 @@ The Japanese (`YRBJ`) and Korean (`YRBK`) versions are not supported yet.
 
 ## Status
 
-The build reproduces the whole ROM. The programs of both processors of the DS are built from source, except for the BIOS calls and a few version strings of the ARM9, the main one. The parts:
+The build reproduces the whole ROM. All code of both processors of the DS, the ARM9 and the ARM7, is built from source. The parts:
 
 - NitroSDK and NitroSystem, Nintendo's libraries for hardware access, 2D and 3D graphics and sound (`libs/NitroSDK`, `libs/NitroSystem`)
 - NitroWiFi, the wireless connection, TCP/IP and SSL (`libs/NitroWiFi`), and an RC4 library (`libs/libcrypto`)
@@ -31,8 +31,7 @@ Some functions only match with a trick, and some functions and members don't hav
 The build takes these parts from your ROM:
 
 - Graphics, sound, texts and the other files of the game
-- The BIOS calls and the version strings of the libraries
-- Some data of the ARM9 program: a Shift JIS table of NitroSDK, the growth tables of the jobs, the settings for map models and 3D scenes, and the game's keys for Nintendo's online service
+- Two pieces of data of the ARM9 program: 1,952 filler bytes between the [BIOS calls](docs/build_system.md#bios-calls), and the game's keys for Nintendo's online service
 
 Run `ninja report` to write the current progress figures to `build/usa/report.json`. They only cover the ARM9 program.
 

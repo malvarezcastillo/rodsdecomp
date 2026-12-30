@@ -131,11 +131,11 @@ The compiler chooses registers and stack slots from the form of the source. Thes
 
 The compiler sorts the static data of a file by size, so its order in the ROM is not the order in the source. This rule predicts it for the files checked so far:
 
-1. List the variables in the order of their declarations. The strings in an initializer come before the variable. The hidden constants that initialize local structures and arrays are also in the list, but strings used directly in a function are not.
+1. List the variables in the order of their declarations, including the uninitialized ones. The strings in an initializer come before the variable. The hidden constants that initialize local structures and arrays are also in the list, but strings used directly in a function are not.
 2. Reverse the list and sort it by size, smallest first, with the heap sort of the Metrowerks C library. Heap sort changes the order of elements with the same size.
-3. Variables that a function addresses together form one section, placed where its first variable is.
+3. All constants that something in the file uses form one section, placed where its first constant is. So do all initialized and all uninitialized variables. This comes from `-str pool`. Without that option, as in NitroSDK, only the variables that a function addresses together form a section.
 
-In a file with classes, the type info takes part too. Put it in front of the reversed list: for each class in the order of declaration, including the base classes from headers, its type info, its name and its vtable. Compare the exact sizes, without padding, and sort `.data` and `.rodata` together. For `cNtrVrm.cpp`, this predicts the order of all 14 classes, including the copies that the linker drops.
+In a file with classes, the type info takes part too. Put it in front of the reversed list: for each class in the order of declaration, including the base classes from headers, its type info, its name and its vtable. Compare the exact sizes, without padding, and sort `.data`, `.rodata` and `.bss` together. For `cNtrVrm.cpp`, this predicts the order of all 14 classes, including the copies that the linker drops.
 
 If variables of the same size are in the wrong order, change the order of their declarations. A missing variable, for example one that only an unused function needs, also changes the result. `hash2.c` in NitroSDK has such a case.
 
@@ -143,6 +143,7 @@ A few more rules decide which data exists and where:
 
 - A string in an `inline` function becomes an object of its own. All other strings of a file share one, `@stringBase0`.
 - The compiler drops a static variable of a file if nothing uses it, but it keeps an unused static variable of a function. `cMainEffect::DrawGauges` has an example.
+- Any other variable that nothing in its file uses gets a section of its own. The linker drops that section unless another file uses it. If the ROM has a constant without any user, the original file probably had code for it that the linker dropped. `cMap.cpp` has examples.
 - `static T *p = NULL;` goes to `.bss`, but `static const T *p = NULL;` goes to `.data`. A null pointer in `.data` therefore means a pointer to `const`, as in `cDisplayObject.cpp`.
 
 ## Useful commands

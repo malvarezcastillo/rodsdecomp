@@ -95,7 +95,7 @@ In the version of NitroDWC used here, the reconstruction has C source for `accou
 | --- | --- |
 | Lua 5.1.3 | Built from source, 338 functions. The only change to the original is in `llex.c`: the decimal separator is always `.`. |
 | dlmalloc 2.8.3 | Built from source, 22 functions. Its configuration was recovered from the ROM. |
-| NitroSDK | Built from source, except the BIOS calls (`syscall`). 912 of 914 functions identified. |
+| NitroSDK | Built from source. 912 of 914 functions identified. |
 | ARM7 program (`arm7`) | Built from source, including the BIOS calls. |
 | NitroSystem | Built from source. All 539 functions identified. |
 | Metrowerks C library and runtime | Built from source. 174 of 176 functions identified. |
@@ -143,7 +143,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 
 The names from pokeheartgold include some errors. Four were corrected here, and others may remain among names that come only from that project. The file shows the source of each name.
 
-Six names in the digest library of NitroSDK were chosen for this project, because no source for them is known: `IndexTable` and `SineTable` in `hash1.c`, `test_messages`, `test_repeats` and `test_digests` in `hash2.c`, and `Hash2Constants` in `sha1s-arm4cw.c`. `PMi_WaitBusyFunc`, `PMi_WaitBusyInIrq` and `PMi_WaitBusyInIrqOrDisabled` in `pm.c`, and `PMi_MakeResult`, `PMi_ReturnResult`, `PM_UTIL_SET_AMP_GAIN`, `PM_UTIL_GET_REGISTER`, `PM_UTIL_SET_REGISTER` and most `PM_UTIL_PARAM_*` constants in the ARM7 program were chosen too, from what the code does. The function `TestHash2` in `hash2.c` is also a reconstruction. It only exists to keep data that Nintendo's version had, and the linker drops it.
+Six names in the digest library of NitroSDK were chosen for this project, because no source for them is known: `IndexTable` and `SineTable` in `hash1.c`, `test_messages`, `test_repeats` and `test_digests` in `hash2.c`, and `Hash2Constants` in `sha1s-arm4cw.c`. `PMi_WaitBusyFunc`, `PMi_WaitBusyInIrq` and `PMi_WaitBusyInIrqOrDisabled` in `pm.c`, and `PMi_MakeResult`, `PMi_ReturnResult`, `PM_UTIL_SET_AMP_GAIN`, `PM_UTIL_GET_REGISTER`, `PM_UTIL_SET_REGISTER` and most `PM_UTIL_PARAM_*` constants in the ARM7 program were chosen too, from what the code does. The function `TestHash2` in `hash2.c` is also a reconstruction. It only exists to keep data that Nintendo's version had, and the linker drops it. The file `version.s` belongs to this project, because Nintendo's libraries each define their own version string.
 
 In the SSL library of NitroWiFi, `session_count` and `no_certificate_alert` in `ssl.c` and `count_digits` in `biginteger.c` were chosen for this project, and so were the names of constants, structure members that no header had, parameters and local variables.
 
@@ -160,7 +160,7 @@ The code shows what these functions, members and constants do, but not clearly w
 | Area | Names |
 | --- | --- |
 | Network | `SetSent`, `WasSent`, `SendLastMapChange`, `ReadLastMapChange`, `SendDungeonRequest`, `ClearBuffers`, `IsBusy`, `IsReady`, `UpdateTimeouts`, `GetNextDungeonNo`, `GetNextPosition` |
-| Field and map | `UpdateOverlayHeap`, `mExitRequest`, `mPaused`, `FLAG_QUEST_CLEARED`, `FLAG_RETURN_TO_TOWN_MENU`, `FLAG_FLY_WING_USED`, `mHideWorld`, `mMapLoaded` |
+| Field and map | `BoxApf`, `UpdateOverlayHeap`, `mExitRequest`, `mPaused`, `FLAG_QUEST_CLEARED`, `FLAG_RETURN_TO_TOWN_MENU`, `FLAG_FLY_WING_USED`, `mHideWorld`, `mMapLoaded` |
 | Characters | `UpdateStates`, `StorePartyMember`, `SaveNetworkUnit`, `ActivateEnemy`, `GetRetreatRange`, `IsStanding`, `HasMotionFlag`, `SetMotionFlag`, `TurnTo`, `UpdateThink`, `SelectHighestPriority`, `GetSkillMessage`, `GetSkillDetailMessage`, `mRebirthCount`, `mInitialStatusPoints`, `mHitCooldown`, `mMotionSet`, `FLAG_OWN_COLOR`, `FLAG_CAST_PENDING`, `REVERSED_BLESSING`, `mActive`, `mManual`, `mGaugeTime`, `mCommandsPaused`, `mCommandFlags`, `mSkipFlags`, `mAvoidSkills`, `mAvoidSupportSkills`, `mSupportSkillDelay`, `mRuleSkillDelay`, `mShownAilment` |
 | Skills | `IsTargetedMagic`, `CreateFinalAttack`, `StrikePositions`, `StrikeLine`, `ShootMagic`, `CastAreaMagic`, `mValue`, `mValue2`, `mChargedValue`, `CATEGORY_PHYSICAL_BUFF`, `CATEGORY_MAGIC_BUFF`, `CATEGORY_PHYSICAL_DEBUFF`, `CATEGORY_MAGIC_DEBUFF` |
 | Menus | `CancelShortcutSkill`, `mCanSelectCharacter`, `mHasEventPosition`, `mSlotOverride`, `mCardMode`, `DrawStatusText`, `mNewCharacter`, `mButtonsEnabled` |

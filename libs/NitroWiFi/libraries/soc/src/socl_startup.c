@@ -13,8 +13,8 @@ static int SOCLi_StartupSOCL(void);
 static void SOCLi_SetMyIP(void);
 BOOL SOCL_LinkIsOn(void);
 
-// Version string. Nintendo's linker script collects these from ".version" sections, which dsd does not support, so it stays in the
-// original code after crt0.
+// Version string. Nintendo's linker script collects these from ".version" sections, which dsd does not support, so version.s defines
+// all of them.
 extern char socl_id_string[];
 
 int SOCL_Startup (const SOCLConfig * socl_config) {

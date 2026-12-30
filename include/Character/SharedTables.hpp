@@ -12,3 +12,5 @@ extern u16 gCardArtIds[];
 extern u16 gEventItemIcons[];
 extern u16 gMapNameMessages[];
 extern u16 gSkillIcons[];
+extern u8 gFirstJobGrowth[][50][6]; // By job - 1, job level - 1 and stat
+extern u8 gSecondJobGrowth[][99][6]; // By job - 8, job level - 1 and stat

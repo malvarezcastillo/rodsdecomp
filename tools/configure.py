@@ -185,6 +185,9 @@ LCF_SYMBOLS = {
     "SDK_MAIN_ARENA_LO": "OV063_BSS_END",   # End of the overlay that reaches the highest address
     "SDK_SECTION_ARENA_ITCM_START": "ITCM_BSS_END",
     "SDK_SECTION_ARENA_DTCM_START": "DTCM_BSS_END",
+    # Signatures of the overlays, after the data of the main module. The game has none, so the list is empty.
+    "SDK_OVERLAY_DIGEST": "ARM9_DATA_END",
+    "SDK_OVERLAY_DIGEST_END": "ARM9_DATA_END",
 }
 # Only passed to the final arm9.o link
 ARM9_LD_FLAGS = " ".join([
@@ -414,7 +417,7 @@ class Project:
         return self.delinks_json['arm9_lcf_file']
 
     def arm9_link_lcf_file(self) -> Path:
-        '''Linker script with LCF_SYMBOLS added and without .exceptix in KEEP_SECTION'''
+        '''Linker script with the changes of tools/lcf_symbols.py'''
         return self.game_build / "arm9_link.lcf"
 
     def arm9_objects_file(self) -> str:
@@ -519,10 +522,11 @@ def main():
         )
         n.newline()
 
+        # The BIOS calls and the filler between them come before .text
         lcf_symbols = " ".join(f"{name}={value}" for name, value in LCF_SYMBOLS.items())
         n.rule(
             name="lcf_symbols",
-            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix $in $out {lcf_symbols}"
+            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix --align2-before ARM9_TEXT_START $in $out {lcf_symbols}"
         )
         n.newline()
 

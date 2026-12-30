@@ -3,9 +3,9 @@
 `tools/configure.py` generates `build.ninja`, and `ninja` runs the steps below. The structure comes from [zeldaret/ph](https://github.com/zeldaret/ph).
 
 1. **Extract.** [`ds-rom`](https://github.com/AetiasHax/ds-rom) unpacks your ROM into `extract/usa/`: the ARM9 program with its ITCM and DTCM, the ARM9 overlays, the ARM7 program, the banner and the game's files. First, `tools/sha1.py` checks that your ROM is the supported one.
-2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects.
+2. **Delink.** [`dsd`](https://github.com/AetiasHax/ds-decomp) splits each module into object files, following the `delinks.txt`, `symbols.txt` and `relocs.txt` files in `config/usa/`. Address ranges that no source file claims become `_dsd_gap` objects. The only ones left are the filler between the [BIOS calls](#bios-calls) and the game's keys for Nintendo's online service (`gDwcGameName` and `gDwcGameSecret`).
 3. **Compile.** `mwccarm` compiles the C and C++ files in `src/`, `libs/` and `arm7/`, and `mwasmarm` assembles the `.s` files. `ninja objects` stops after this step and needs no ROM. `tools/build_scripts.py` compiles the [Lua scripts](scripts.md#source) and builds the [data tables](scripts.md#data-tables) from them.
-4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and removes `.exceptix` from its `KEEP_SECTION` list, and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object. The ARM7 program has [its own link](#arm7-program).
+4. **Link.** `dsd` writes a linker script, `tools/lcf_symbols.py` adds the symbols in `LCF_SYMBOLS` to it and changes it for the [exception index](#compiler) and the [BIOS calls](#bios-calls), and `mwldarm` links the objects in their original order. A file marked `complete` in `delinks.txt` is linked from its compiled source. Any other file is linked from its delinked object. The ARM7 program has [its own link](#arm7-program).
 5. **Build the ROM.** `ds-rom` packs the linked modules and the files of the game into `rods_usa.nds`. `tools/rom_files.py` puts these files together in `build/usa/build/files/`: the compiled scripts, the data tables, and everything else from `extract/usa/files/`.
 6. **Check.** `dsd` compares every module and symbol with the original, and `tools/sha1.py` checks the ROM. Any difference fails the build. `tools/check_sources.py` fails if a source file is in no `delinks.txt` or missing from `arm7/arm7.lcf`, and lists the files that are not marked `complete`. Without that list, a ROM could be right only because it contains the original code.
 
@@ -24,7 +24,7 @@ A module has these sections:
 | `.data` | Initialized variables, strings, vtables and type info |
 | `.bss` | Uninitialized variables |
 
-Only the main module has a static initializer. The ITCM and DTCM are small, fast memories: the ITCM holds code, and the DTCM holds variables.
+Only the main module has a static initializer. It also has sections for the [BIOS calls](#bios-calls) in front of `.text`. The ITCM and DTCM are small, fast memories: the ITCM holds code, and the DTCM holds variables.
 
 ## Compiler
 
@@ -40,14 +40,32 @@ The ROM contains the exception runtime of Metrowerks, but its exception index (`
 
 The files under `libs/Nitro*` keep the names and the layout of Nintendo's libraries. They were changed where dsd links differently from Nintendo's linker script:
 
-- dsd only places code in `.text`. The startup parameters at `0x02000ba0` (`BuildInfo`) are therefore an asm function in `crt0.c` instead of an array, and the middleware version strings that follow stay in the original code.
+- The startup parameters at `0x02000ba0` (`BuildInfo`) and the version strings of the libraries after them are data, but they lie in the middle of `.text`, where dsd can't place another section. `BuildInfo` is therefore an asm function in `crt0.c` instead of an array, and `version.s` defines all five version strings. In Nintendo's libraries, each library defines its own string in a section `.version`, and the linker script puts these sections after `crt0`.
 - dsd looks for the symbols `Entry`, `BuildInfo` and `AutoloadCallback`. `nitro/init/crt0.h` maps the SDK's names to them.
-- `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script. `LCF_SYMBOLS` in `tools/configure.py` defines the symbols for the stacks and the memory arenas, which dsd doesn't have.
+- `SDK_AUTOLOAD_DTCM_START` is `__DTCM_LO` in dsd's linker script. `LCF_SYMBOLS` in `tools/configure.py` defines the symbols for the stacks, the memory arenas and the signatures of the overlays, which dsd doesn't have.
 - dsd links uninitialized DTCM variables from the section `.dtcm` of a source file of the main module, but it can't link initialized ones. The interrupt table (`OS_IRQTable`) is therefore in a file of its own, `os_irqTable_dtcm.c`, which belongs to the DTCM module.
 - `DGTi_hash2_arm4_small` in `sha1s-arm4cw.c` loads the constants in front of it with fixed offsets, so the linker sees no reference to them. `-force_active` in `ARM9_LD_FLAGS` keeps them.
-- The BIOS calls (`SVC_*`, `0x0200008c` to `0x020007a8`) stay in the original code. They are 18 stubs of two or three instructions with filler bytes between them that differ from game to game. Half of the stubs start at an address that isn't a multiple of 4, where the linker can't place compiled code.
 
 Source files that contain no code from the ROM were left out, and so were the headers that only they need.
+
+## BIOS calls
+
+The first 2 KB of the ARM9 code contain the BIOS calls of NitroSDK (`SVC_*`): 18 functions of two or three instructions with filler between them.
+
+| Address | Bytes | Contents |
+| --- | --- | --- |
+| `0x02000000` | 14 | A fixed pattern. In the ROM, the first 8 bytes are an ID, which the BIOS checks and overwrites with the pattern. |
+| `0x0200000e` | 2 | CRC-16 of the 2,032 bytes that follow, with the start value `0xffff` |
+| `0x02000010` | 2,030 | The functions (78 bytes) and 19 pieces of filler (1,952 bytes) |
+| `0x020007fe` | 2 | Zero |
+
+The filler looks random. It is different in each of the nine games that were compared, and so is the order of the functions. Tests for repeated parts, linear congruential generators, shift registers and the Mersenne Twister found no pattern in it, and [GBATEK](https://problemkaputt.de/gbatek-ds-cartridge-secure-area.htm) doesn't know one either. The build therefore takes the filler from your ROM, and `secure.s` contains everything else.
+
+Ten of the functions start at an address that isn't a multiple of 4, but the assembler, dsd and the linker align code to 4 bytes. They get there like this:
+
+- In `delinks.txt`, each function is a section of its own, and so is each piece of filler (`.filler0` to `.filler18`). The filler is declared as `rodata`, because dsd aligns the pieces of all code sections to 4 bytes. The progress report therefore counts it as data that isn't built from source.
+- `.option alignment off` in `secure.s` keeps the assembler from filling up each section to a multiple of 4 bytes.
+- `tools/lcf_symbols.py` changes the alignment of these sections to 2 bytes in the linker script. It also adds them to the `KEEP_SECTION` list, because the linker would remove the filler, which nothing refers to.
 
 ## ARM7 program
 

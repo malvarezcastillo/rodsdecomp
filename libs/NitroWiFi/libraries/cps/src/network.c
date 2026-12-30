@@ -5,8 +5,8 @@
 
 #include "wcm_cpsif.h"
 
-// Version string. dsd cannot place Nintendo's ".version" section, so the linker uses the original string in the main module instead
-// of this weak one. It has to be defined here, because the compiler includes it when it orders the variables.
+// Version string. dsd cannot place Nintendo's ".version" section, so the linker uses the string in version.s instead of this weak
+// one. It has to be defined here, because the compiler includes it when it orders the variables.
 SDK_WEAK_SYMBOL char cps_id_string[] = SDK_MIDDLEWARE_STRING("UBIQUITOUS", "CPS");
 
 #define arpcache_entries  8

@@ -24,7 +24,7 @@ main	0x020003e6	function	SVC_Halt	NitroSDK/syscall:secure	medium	BIOS stub: body
 main	0x02000446	function	SVC_WaitVBlankIntr	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x5; donor name: pokeheartgold
 main	0x02000496	function	SVC_UncompressLZ8	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x11; donor name: pokeheartgold
 main	0x02000512	function	SVC_UncompressRL8	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x14; donor name: pokeheartgold
-main	0x0200055c	function	SVC_WaitIntr	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x4; donor name: pokeheartgold
+main	0x0200055a	function	SVC_WaitIntr	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x4; donor name: pokeheartgold
 main	0x020005c4	function	SVC_GetCRC16	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0xe; donor name: pokeheartgold
 main	0x02000638	function	SVC_SoftReset	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x0; donor name: pokeheartgold
 main	0x020006b8	function	SVC_UncompressLZ16FromDevice	NitroSDK/syscall:secure	medium	BIOS stub: body is swi 0x12; donor name: pokeheartgold

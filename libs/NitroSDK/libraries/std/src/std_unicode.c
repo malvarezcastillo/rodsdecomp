@@ -1,7 +1,6 @@
 #include <nitro.h>
 #include <limits.h>
-
-extern const u16 data_020bb178[];
+#include "include/sjis2unicode.h"
 
 STDResult STD_ConvertStringSjisToUnicode (u16 * dst, int * dst_len,
                                          const char * src, int * src_len,
@@ -40,7 +39,7 @@ STDResult STD_ConvertStringSjisToUnicode (u16 * dst, int * dst_len,
             if (in + nsrc <= max_in) {
                 int trail = (u8)src[in + 1];
                 int row = c - (0x81 + (c >= 0xE0 ? 0x40 : 0));
-                buffer[0] = data_020bb178[row * 0xC0 + trail - 0x40];
+                buffer[0] = sjis2unicode_array[row * 0xC0 + trail - 0x40];
                 ndst = buffer[0] != 0;
             }
         }

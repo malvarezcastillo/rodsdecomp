@@ -1,4 +1,5 @@
 #include "Character/cChrParam.hpp"
+#include "Character/SharedTables.hpp"
 #include "Character/cCharacter.hpp"
 #include "Item/Inventory.hpp"
 #include "Item/cItemDatabase.hpp"
@@ -548,9 +549,6 @@ void cChrParam::CalcBonuses(StatModifiers *mods, s32 slot, EquipmentSet *equipme
         mods->mLuk = -base.mLuk;
     }
 }
-
-extern u8 gFirstJobGrowth[][50][6];
-extern u8 gSecondJobGrowth[][99][6];
 
 static inline u8 GetGrowth(s32 job, u32 level, u32 stat) {
     if (job == 0) {
