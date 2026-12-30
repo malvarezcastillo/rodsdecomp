@@ -1,5 +1,6 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuGraphics.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 
 namespace TownMenu {
@@ -42,6 +43,7 @@ namespace TownMenu {
         void ClearText();
         void LoadPalette(cNtrPltRamBlk *block, const char *path);
     };
+    CHECK_MENU_SIZE(cTownMenuSub);
 
     cTownMenuSub::cTownMenuSub() :
         mMessage(64 * gGameData->GetTextCapacityMultiplier()),

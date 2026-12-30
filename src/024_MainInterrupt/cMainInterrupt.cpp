@@ -3,6 +3,7 @@
 #include "Menu/MenuFace.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/SaveManager.hpp"
 #include "System/cFile.hpp"
@@ -76,6 +77,7 @@ public:
     void FreeFaces();
     void SetPaletteFrame(u8 frame);
 };
+CHECK_MENU_SIZE(cMainInterrupt);
 
 cMainInterrupt::cMainInterrupt() :
     mMessage(64 * gGameData->GetTextCapacityMultiplier()),

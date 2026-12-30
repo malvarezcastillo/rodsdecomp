@@ -138,8 +138,8 @@ void DWC_Netcheck_SetAllow302(BOOL allow302) {
     sNetcheckAllow302 = allow302;
 }
 
-// Reconstruction. No function in the ROM uses data_ov062_021cf5f8, but the compiler only keeps it in this place if a
-// function addresses it together with the other variables.
+// Fake match: a placeholder that checks nothing. The linker drops it. No function in the ROM uses data_ov062_021cf5f8, but the
+// compiler only keeps it in this place if a function addresses it together with the other variables.
 BOOL DWC_SimpleNetcheckAsync(int timeout) {
     sNetcheckAllow302 = FALSE;
     data_ov062_021cf5f8 = timeout;

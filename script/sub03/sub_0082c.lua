@@ -140,7 +140,7 @@ do
   PlaySe(4, 127)
   SetMes(74)
   WaitTime(0.5)
-  WaitTime(WAIT_TENGO)
+  WaitTime(WAIT_TENGO) -- Original bug: WAIT_TENGO is nil
   local1.x, local1.y, local1.z = GetUnitPos(0)
   CreateEffect(local1.x + 0.07 - 0.15, local1.y + 0.25, local1.z, 2, 236)
   PlaySe(115, 60)

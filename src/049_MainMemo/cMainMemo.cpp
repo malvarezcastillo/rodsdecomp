@@ -1,6 +1,7 @@
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Sound/SoundManager.hpp"
 
 #include <string.h>
@@ -59,6 +60,7 @@ public:
     void DrawButtons();
     void ClearText();
 };
+CHECK_MENU_SIZE(cMainMemo);
 
 cMainMemo::cMainMemo() :
     mMessage(24 * gGameData->GetTextCapacityMultiplier()),

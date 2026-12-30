@@ -12,6 +12,7 @@
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/ShortcutManager.hpp"
 #include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
@@ -403,6 +404,7 @@ public:
         return character->mStats.mSettings.mBits.mDead ? TRUE : FALSE;
     }
 };
+CHECK_MENU_SIZE(cMainHave);
 
 cMainHave::cMainHave() :
     mScreenBuffer(0),

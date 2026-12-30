@@ -120,7 +120,7 @@ do
   WaitTime(0.5)
   Fadeout(true, true, 0, 60)
   WaitFade()
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil
   UnloadMesData()
   ClearTalkInfo()
   UnloadUnit(local1.VISERUK)

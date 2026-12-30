@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from functools import cache, partial
 from pathlib import Path
 
+from depfile import write_depfile
 from script_tables import TableBuilder
 
 
@@ -178,18 +179,20 @@ def build(source_dir: Path, output_dir: Path, name: str) -> tuple[str, str]:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compiles and compresses the Lua scripts, builds the data tables from them, and compares both with the SHA-1 digests of the original files")
+    parser = argparse.ArgumentParser(description="Compiles and compresses the Lua scripts, and builds the data tables from them")
     parser.add_argument("source_dir", type=Path)
     parser.add_argument("output_dir", type=Path)
-    parser.add_argument("-c", type=Path, dest="checksum_file", required=True, help="Checksum file")
     parser.add_argument("--padding", type=Path, required=True, help="Contents of the unused bytes in the data tables")
-    parser.add_argument("--stamp", type=Path, help="File to write if all files match")
+    parser.add_argument("--sha1", type=Path, help="File to write the SHA-1 digests of the results to")
+    parser.add_argument("--depfile", type=Path, help="File to write the list of the sources to, for Ninja")
     args = parser.parse_args()
 
-    expected = {name: sha1 for sha1, name in (line.split() for line in args.checksum_file.read_text("utf-8").splitlines())}
-    names = sorted(path.relative_to(args.source_dir).with_suffix(".lbn").as_posix() for path in args.source_dir.rglob("*.lua"))
+    # Without the old digests, Ninja repeats a build that failed
+    if args.sha1:
+        args.sha1.unlink(missing_ok=True)
     if args.output_dir.exists():
         shutil.rmtree(args.output_dir)
+    names = sorted(path.relative_to(args.source_dir).with_suffix(".lbn").as_posix() for path in args.source_dir.rglob("*.lua"))
     with ProcessPoolExecutor() as executor:
         results = dict(zip(names, executor.map(partial(build, args.source_dir, args.output_dir), names, chunksize=8)))
     try:
@@ -199,14 +202,13 @@ def main():
         results["dbs"] = "", f"could not build the data tables: {e!r}"
 
     errors = [f"{name}: {error}" for name, (_, error) in results.items() if error]
-    errors += [f"{name}: {'differs from the original' if name in expected else 'not in the ROM'}"
-               for name, (sha1, error) in results.items() if not error and sha1 != expected.get(name)]
-    errors += [f"{name}: no source" for name in expected if name not in results]
-    print("\n".join([*errors, f"{len(expected) - len(errors)} of {len(expected)} scripts and tables match"]), file=sys.stderr)
     if errors:
+        print("\n".join(errors), file=sys.stderr)
         exit(1)
-    if args.stamp:
-        args.stamp.touch()
+    if args.depfile and args.sha1:
+        write_depfile(args.depfile, args.sha1, args.source_dir)
+    if args.sha1:
+        args.sha1.write_text("".join(f"{sha1}  {name}\n" for name, (sha1, _) in results.items()), encoding="utf-8")
 
 
 if __name__ == "__main__":

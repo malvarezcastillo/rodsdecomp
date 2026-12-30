@@ -5,6 +5,7 @@
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuSave.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Script/CFlag.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/Memory.hpp"
@@ -90,6 +91,7 @@ public:
         gGameData->mMode = 0;
     }
 };
+CHECK_MENU_SIZE(cMainRestart);
 
 cMainRestart::cMainRestart() :
     mMessage(128),

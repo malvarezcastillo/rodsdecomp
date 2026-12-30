@@ -150,7 +150,7 @@ do
   UnloadUnit(local1.HEROINE)
   HideParty(1, false)
   HideParty(2, false)
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil. It should be local1.camera
   OnGameFlag(76)
   OffGameFlag(4000)
   PlacePartyNearHero()

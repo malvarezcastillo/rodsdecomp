@@ -5,6 +5,7 @@
 #include "Menu/LotinRewards.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
@@ -207,6 +208,7 @@ namespace MultiMenu {
         inline void ReadCountdown();
         inline void ReceiveVotes();
     };
+    CHECK_MENU_SIZE(cMultiLotin);
 
     cMultiLotin::cMultiLotin() :
         mMessage(64 * gGameData->GetTextCapacityMultiplier()),

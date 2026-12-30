@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiStart.hpp"
 #include "Script/CFlag.hpp"
 #include "Sound/SoundManager.hpp"
@@ -89,6 +90,7 @@ namespace MultiMenu {
             LocalWireless::GetInstance()->mCharacter = id;
         }
     };
+    CHECK_MENU_SIZE(cMultiStart);
 
     cMultiStart::cMultiStart() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

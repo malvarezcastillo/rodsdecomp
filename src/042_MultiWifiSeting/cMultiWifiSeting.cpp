@@ -2,6 +2,7 @@
 #include "Graphics/Vram.hpp"
 #include "Map/CMapScript.hpp"
 #include "Menu/MenuManager.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/GameData.hpp"
@@ -45,6 +46,7 @@ namespace MultiMenu {
         virtual s32 Draw();
         virtual u8 HandleTouch(MenuTouch *touch, u8 result);
     };
+    CHECK_MENU_SIZE(cMultiWifiSeting);
 
     cMultiWifiSeting::cMultiWifiSeting() {
         mMenuId     = 58;

@@ -2,6 +2,7 @@
 #include "Map/cMap.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiLobby.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Menu/MultiStart.hpp"
@@ -155,6 +156,7 @@ namespace MultiMenu {
             }
         }
     };
+    CHECK_MENU_SIZE(cMultiLobby);
 
     cMultiLobby::cMultiLobby() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

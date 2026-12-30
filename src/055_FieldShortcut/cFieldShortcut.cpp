@@ -1,4 +1,5 @@
 #include "Menu/MenuGraphics.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "Network/Network.hpp"
 
@@ -38,6 +39,7 @@ public:
     void DrawText();
     void ClearText();
 };
+CHECK_MENU_SIZE(cFieldShortcut);
 
 cFieldShortcut::cFieldShortcut() {
     mSelf       = this;

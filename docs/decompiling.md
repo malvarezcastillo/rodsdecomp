@@ -69,8 +69,17 @@ Only add one when nothing natural works, and say in the comment what the origina
 The source has to keep the bugs of the original game. A comment that starts with `Original bug:` marks those that were found, and says what goes wrong. This command lists them:
 
 ```shell
-git grep -n 'Original bug:' -- src
+git grep -n 'Original bug:' -- src script
 ```
+
+## Changing the game
+
+`ninja rom` builds the ROM without comparing it with the original, so it also works for a changed game. Plain `ninja` fails then. The code, the overlays, the scripts and the tables can grow, and the main heap starts after the largest overlay.
+
+- New variables work in every file of the ARM9 program whose module already has that kind of section. Otherwise, the link fails with "referenced but has not been written". That can happen in a small overlay such as 63, and in the ARM7 program, whose linker script is written by hand.
+- `MenuManager` allocates the menus that the overlays define. If you change the size of a menu class, the compiler reports its `CHECK_MENU_SIZE` line. Correct the size in `include/Menu/MenuSizes.hpp`.
+- A save slot has 0x5400 bytes. If you add members to `SaveData` or `cUnit`, make `SaveData::mPadding` smaller by the same amount. The game then rejects older saves, because the size they contain differs.
+- To add an item, a skill or an enemy, add it to the [Lua source of its table](scripts.md#data-tables). The game still has arrays with a fixed size for some of them, such as the 100 slots of the bag.
 
 ## ARM and Thumb
 

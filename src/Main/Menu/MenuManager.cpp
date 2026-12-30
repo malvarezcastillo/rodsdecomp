@@ -12,6 +12,7 @@
 #include "061_FieldButterfly/cFieldButterfly.hpp"
 #include "Character/SharedTables.hpp"
 #include "Map/FieldController.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "System/GameData.hpp"
 #include "System/Memory.hpp"
 #include "System/cOverlayManager.hpp"
@@ -22,85 +23,86 @@ static MenuManager *sInstance;
 
 // For menus whose definitions are still private to the overlays, only the allocation
 // size and the constructor are known here. Sizes include the cFieldMenuMode base.
-#define DECLARE_MENU(type, size, arg)       \
-    class type : public cFieldMenuMode {    \
-    public:                                 \
-        /* 0020 */ u8 mUnk_20[size - 0x20]; \
-        type(arg);                          \
+#define DECLARE_MENU(type, arg)                    \
+    class type : public cFieldMenuMode {           \
+    public:                                        \
+        /* 0020 */ u8 mUnk_20[SIZE_##type - 0x20]; \
+        type(arg);                                 \
     }
 
-DECLARE_MENU(cMainCard, 0x6500, void);
-DECLARE_MENU(cMainGuildKafraSelect, 0x62C0, void);
-DECLARE_MENU(cMainGuildMemberData, 0x622C, void);
-DECLARE_MENU(cMainGuildMenu, 0x629C, void);
-DECLARE_MENU(cMainEquip, 0x6438, void);
-DECLARE_MENU(cMainHave, 0x69BC, void);
-DECLARE_MENU(cMainMenu, 0x65A8, void);
-DECLARE_MENU(cMainShortcut, 0x6B78, void);
-DECLARE_MENU(cMainSetShortcut, 0x633C, void);
-DECLARE_MENU(cMainSkill, 0x6398, void);
-DECLARE_MENU(cMainStatus, 0x6378, void);
-DECLARE_MENU(cMainCheckCard, 0x6264, void);
-DECLARE_MENU(cMainOption, 0x64D4, void);
-DECLARE_MENU(cMainInterrupt, 0x6714, void);
-DECLARE_MENU(cMainEquipSelect, 0x631C, void);
-DECLARE_MENU(cMainQuest, 0x6314, void);
-DECLARE_MENU(cMainGuild, 0x65EC, void);
-DECLARE_MENU(cMainRestart, 0x671C, void);
-DECLARE_MENU(cMainDataLoad, 0x69B0, void);
-DECLARE_MENU(cMainMemo, 0x74DC, void);
-DECLARE_MENU(cFieldShortcut, 0x61F4, void);
-DECLARE_MENU(cFieldQuest, 0x62D8, void);
-DECLARE_MENU(cFieldGuild, 0x61FC, void);
+DECLARE_MENU(cMainCard, void);
+DECLARE_MENU(cMainGuildKafraSelect, void);
+DECLARE_MENU(cMainGuildMemberData, void);
+DECLARE_MENU(cMainGuildMenu, void);
+DECLARE_MENU(cMainEquip, void);
+DECLARE_MENU(cMainHave, void);
+DECLARE_MENU(cMainMenu, void);
+DECLARE_MENU(cMainShortcut, void);
+DECLARE_MENU(cMainSetShortcut, void);
+DECLARE_MENU(cMainSkill, void);
+DECLARE_MENU(cMainStatus, void);
+DECLARE_MENU(cMainCheckCard, void);
+DECLARE_MENU(cMainOption, void);
+DECLARE_MENU(cMainInterrupt, void);
+DECLARE_MENU(cMainEquipSelect, void);
+DECLARE_MENU(cMainQuest, void);
+DECLARE_MENU(cMainGuild, void);
+DECLARE_MENU(cMainRestart, void);
+DECLARE_MENU(cMainDataLoad, void);
+DECLARE_MENU(cMainMemo, void);
+DECLARE_MENU(cFieldShortcut, void);
+DECLARE_MENU(cFieldQuest, void);
+DECLARE_MENU(cFieldGuild, void);
 
 namespace ItemShop {
-    DECLARE_MENU(cItemShop, 0x683C, void);
+    DECLARE_MENU(cItemShop, void);
 } // namespace ItemShop
 
 namespace WeaponShop {
-    DECLARE_MENU(cWeaponShop, 0x69AC, void);
+    DECLARE_MENU(cWeaponShop, void);
 } // namespace WeaponShop
 
 namespace Smithy {
-    DECLARE_MENU(cSmithy, 0x6420, void);
+    DECLARE_MENU(cSmithy, void);
 } // namespace Smithy
 
 namespace ItemShopSell {
-    DECLARE_MENU(cItemShopSell, 0x645C, s32);
+    DECLARE_MENU(cItemShopSell, s32);
 } // namespace ItemShopSell
 
 namespace MultiMenu {
-    DECLARE_MENU(cMultiStart, 0x6498, void);
-    DECLARE_MENU(cMultiLobby, 0x64A4, void);
-    DECLARE_MENU(cMultiLobbySingle, 0x647C, void);
-    DECLARE_MENU(cMultiLotin, 0x6898, void);
-    DECLARE_MENU(cMultiLotinSingle, 0x6740, void);
-    DECLARE_MENU(cMultiError, 0x6264, void);
-    DECLARE_MENU(cMultiCharMake, 0x65E8, void);
-    DECLARE_MENU(cMultiMsgEdit, 0x6368, void);
-    DECLARE_MENU(cMultiWifiMenu, 0x647C, void);
-    DECLARE_MENU(cMultiWifiFriend, 0x6708, void);
+    DECLARE_MENU(cMultiStart, void);
+    DECLARE_MENU(cMultiLobby, void);
+    DECLARE_MENU(cMultiLobbySingle, void);
+    DECLARE_MENU(cMultiLotin, void);
+    DECLARE_MENU(cMultiLotinSingle, void);
+    DECLARE_MENU(cMultiError, void);
+    DECLARE_MENU(cMultiCharMake, void);
+    DECLARE_MENU(cMultiMsgEdit, void);
+    DECLARE_MENU(cMultiWifiMenu, void);
+    DECLARE_MENU(cMultiWifiFriend, void);
     class cMultiWifiSeting : public cFieldMenuMode {
     public:
         cMultiWifiSeting();
     };
-    DECLARE_MENU(cMultiWifiStart, 0x6494, void);
-    DECLARE_MENU(cMultiWifiLink, 0x62D4, s32);
-    DECLARE_MENU(cMultiGameOverSingle, 0x64A0, void);
-    DECLARE_MENU(cMultiGameOver, 0x64B8, void);
+    CHECK_MENU_SIZE(cMultiWifiSeting);
+    DECLARE_MENU(cMultiWifiStart, void);
+    DECLARE_MENU(cMultiWifiLink, s32);
+    DECLARE_MENU(cMultiGameOverSingle, void);
+    DECLARE_MENU(cMultiGameOver, void);
 } // namespace MultiMenu
 
 namespace TextInput {
-    DECLARE_MENU(cMainTextInput, 0x6390, void);
+    DECLARE_MENU(cMainTextInput, void);
 } // namespace TextInput
 
 namespace TownMenu {
-    DECLARE_MENU(cTownMenu, 0x68FC, void);
-    DECLARE_MENU(cTownMenuSub, 0x6244, void);
+    DECLARE_MENU(cTownMenu, void);
+    DECLARE_MENU(cTownMenuSub, void);
 } // namespace TownMenu
 
 namespace FieldText {
-    DECLARE_MENU(cFieldText, 0x6228, void);
+    DECLARE_MENU(cFieldText, void);
 } // namespace FieldText
 
 #undef DECLARE_MENU

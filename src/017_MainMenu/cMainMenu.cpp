@@ -6,6 +6,7 @@
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
 #include "Sound/SoundManager.hpp"
@@ -166,6 +167,7 @@ public:
         return character->mStats.mSettings.mBits.mDead ? TRUE : FALSE;
     }
 };
+CHECK_MENU_SIZE(cMainMenu);
 
 cMainMenu::cMainMenu() :
     mMessage(40 * gGameData->GetTextCapacityMultiplier()),

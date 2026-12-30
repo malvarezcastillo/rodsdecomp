@@ -452,6 +452,8 @@ bool cChrAbility::SelectElement(s32 element) {
             node = node->mNext;
             continue;
         }
+        // Original bug: this doesn't check the element again, so it can select a skill of another one. The Cardinal (enemy 79)
+        // selects Lord of Vermillion instead of Storm Gust.
         if (skill->GetPriority() >= highest) {
             sum += node->mWeight;
             if (roll <= sum) {
@@ -541,10 +543,12 @@ bool cChrAbility::SelectStrongestEffective(ElementRates rates) {
         cChrParam *param = cChrParam::GetInstance();
         s16 rate         = param->GetElementRate(element, rates);
         if (rate >= highest) {
-            highest   = rate;
-            u8 level  = node->mLevel - 1;
-            power     = skill->GetLevel(level)->mPower;
-            s32 hits  = skill->GetLevel(level)->mHitCount;
+            highest  = rate;
+            u8 level = node->mLevel - 1;
+            power    = skill->GetLevel(level)->mPower;
+            s32 hits = skill->GetLevel(level)->mHitCount;
+            // Original bug: both are integers, but FX_MUL divides the product by 4096. The result is 0 for every skill in the
+            // game, so this never selects one.
             s32 value = FX_MUL(hits, power);
             if (value > best) {
                 best = value;
@@ -574,6 +578,7 @@ bool cChrAbility::SelectStrongestOfElement(ElementRates rates, s32 element) {
             u8 level  = node->mLevel - 1;
             s32 power = skill->GetLevel(level)->mPower;
             s32 hits  = skill->GetLevel(level)->mHitCount;
+            // Original bug: always 0, as in SelectStrongestEffective
             s32 value = FX_MUL(hits, power);
             if (value > best) {
                 best = value;

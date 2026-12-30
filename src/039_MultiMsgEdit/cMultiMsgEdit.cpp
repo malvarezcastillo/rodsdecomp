@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/Pad.hpp"
@@ -67,6 +68,7 @@ namespace MultiMenu {
         void SetView(u8 view);
         void AssignMessage(u8 button);
     };
+    CHECK_MENU_SIZE(cMultiMsgEdit);
 
     cMultiMsgEdit::cMultiMsgEdit() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

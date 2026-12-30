@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
@@ -94,6 +95,7 @@ namespace MultiMenu {
             multi->ConnectWifi(user, data->GetFriends(), 20);
         }
     };
+    CHECK_MENU_SIZE(cMultiWifiLink);
 
     cMultiWifiLink::cMultiWifiLink(s32 mode) :
         mMessage(200 * gGameData->GetTextCapacityMultiplier()),

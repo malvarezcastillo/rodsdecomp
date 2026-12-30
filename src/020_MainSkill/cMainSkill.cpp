@@ -5,6 +5,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/ShortcutManager.hpp"
 #include "Network/Network.hpp"
 #include "Skill/cSkillDatabase.hpp"
@@ -118,6 +119,7 @@ public:
         return static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu());
     }
 };
+CHECK_MENU_SIZE(cMainSkill);
 
 cMainSkill::cMainSkill() :
     mSkillMessage(24 * gGameData->GetTextCapacityMultiplier()),

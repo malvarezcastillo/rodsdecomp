@@ -3,6 +3,7 @@
 #include "Guild/cGuildManager.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Quest/cQuestInfo.hpp"
 #include "Script/CAdvManager.hpp"
 #include "Script/CAdvScript.hpp"
@@ -148,6 +149,7 @@ public:
                                      sequence, 0);
     }
 };
+CHECK_MENU_SIZE(cMainQuest);
 
 cMainQuest::cMainQuest() :
     mQuestName(24 * gGameData->GetTextCapacityMultiplier()),

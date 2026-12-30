@@ -21,7 +21,7 @@ The `Load` functions of these classes show the format of each table:
 
 ## Source
 
-`script/` contains the decompiled source of all 2,020 scripts. `ninja check_scripts` compiles and compresses them with `tools/build_scripts.py`, and compares the results with the SHA-1 digests in `config/usa/script.sha1`. This needs no ROM. All of them are identical to the original files.
+`script/` contains the decompiled source of all 2,020 scripts. `ninja check_scripts` compiles and compresses them with `tools/build_scripts.py`, and `tools/check_scripts.py` compares the results with the SHA-1 digests in `config/usa/script.sha1`. This needs no ROM. All of them are identical to the original files.
 
 - The comment `-- lines 994-996` behind the header of a function gives the lines of the original file where it starts and ends. The compiled files contain these numbers, so the comment is part of the source and has to stay.
 - The names of local variables (`local1`, `arg1`) are only numbers, because the original ones are lost. You can change them freely. Global names and the names of fields are the original ones.
@@ -52,7 +52,7 @@ The developers generated the 22 `.ldb` files from scripts that are also in the R
 
 All 22 are identical to the original files. Two things in them don't come from the scripts:
 
-- The original tool did not clear its memory, so 4,961 bytes that no field uses contain random values. The build takes them from `config/usa/script_padding.json`. They have no meaning, but the files would differ without them.
+- The original tool did not clear its memory, so 4,961 bytes that no field uses contain random values. The build takes them from `config/usa/script_padding.json`, and uses zeros for new records. They have no meaning, but the files would differ without them.
 - The Japanese and Korean tables, which the USA version doesn't use, differ from the scripts in a few places: the values of two skills, and Korean placeholder names. `tools/script_tables.py` contains these differences.
 
 ## Functions available to scripts

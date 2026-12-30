@@ -40,6 +40,5 @@ void RotateY(VecFx32 &out, fx32 x, fx32 y, fx32 z, u16 angle);
 // Round to the nearest eighth of a turn, breaking ties towards the lower angle.
 inline int RoundDirection(int angle) {
     u16 direction = (angle + 0xFFF) & ~0x1FFF;
-    // Fake match: returning direction directly removes a second pair of narrowing shifts in both callers.
-    return direction & 0xFFFF;
+    return direction;
 }

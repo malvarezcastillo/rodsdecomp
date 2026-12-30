@@ -1,6 +1,7 @@
 #include "046_MainTextInput/TextKeyboard.hpp"
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
@@ -62,6 +63,7 @@ namespace TextInput {
         bool CheckButton(MenuTouch *touch, u8 index, u8 *result);
         void SetPage(Page page);
     };
+    CHECK_MENU_SIZE(cMainTextInput);
 
     cMainTextInput::cMainTextInput() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

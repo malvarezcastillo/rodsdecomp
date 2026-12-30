@@ -124,7 +124,7 @@ The licence of this repository (CC0) only covers the project's own work. The lib
 | Lua scripts of the game (`script`) | Decompiled from the ROM with `tools/decompile_scripts.py` | None given. They belong to the authors of the game. |
 | RC4 (`libcrypto`) | Follows `lib/crypto` in [pret/pokeplatinum](https://github.com/pret/pokeplatinum) | None given |
 
-`tools/ninja_syntax.py` comes from Ninja and has the Apache License 2.0.
+`tools/ninja_syntax.py` comes from Ninja and has the Apache License 2.0, see [tools/ninja_syntax.LICENSE.txt](../tools/ninja_syntax.LICENSE.txt).
 
 ## Names
 

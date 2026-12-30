@@ -3,6 +3,7 @@
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/cFile.hpp"
@@ -144,6 +145,7 @@ public:
         }
     }
 };
+CHECK_MENU_SIZE(cMainStatus);
 
 cMainStatus::cMainStatus() :
     mMessage(24 * gGameData->GetTextCapacityMultiplier()),

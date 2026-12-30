@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiStart.hpp"
 #include "Sound/SoundManager.hpp"
 
@@ -76,6 +77,7 @@ namespace MultiMenu {
             Multiplayer::GetInstance()->mMode         = Multiplayer::MODE_WIFI;
         }
     };
+    CHECK_MENU_SIZE(cMultiWifiStart);
 
     cMultiWifiStart::cMultiWifiStart() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

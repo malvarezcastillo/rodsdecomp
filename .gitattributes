@@ -1,0 +1,2 @@
+# The compilers and tools/build_scripts.py expect LF, also on Windows
+* text=auto eol=lf

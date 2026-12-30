@@ -3,6 +3,7 @@
 #include "Character/cChrParam.hpp"
 #include "Item/Inventory.hpp"
 #include "Menu/GuildMenu.hpp"
+#include "Menu/MenuSizes.hpp"
 
 static inline bool IsSavedUnit(u32 unit) {
     return unit <= 18;
@@ -54,6 +55,7 @@ public:
     void ClearText();
     bool Hit(MenuTouch touch, GuildButton button);
 };
+CHECK_MENU_SIZE(cMainGuildMemberData);
 
 const s32 cMainGuildMemberData::ButtonCount = 3;
 const s32 cMainGuildMemberData::PreviewSlot = 29;

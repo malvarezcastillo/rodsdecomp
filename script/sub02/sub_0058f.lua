@@ -178,7 +178,7 @@ do
   SetUnitDir(0, local1.dir)
   PlacePartyNearHero()
   CharCameraMode(0)
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil
   Fadein(true, true, 60)
   WaitFade()
 end

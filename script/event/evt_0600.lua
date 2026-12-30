@@ -444,7 +444,7 @@ do
   UnloadMesData()
   OffGameFlag(4000)
   CharCameraMode(0)
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil. It should be local1.camera
   ChangeScript("/script/event/evt_0601.lbn")
   return
 end

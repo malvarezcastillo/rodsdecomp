@@ -1,6 +1,7 @@
 #include "Character/cUnit.hpp"
 #include "Guild/cGuildManager.hpp"
 #include "Menu/MenuGraphics.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 
 #include <stdio.h>
@@ -42,6 +43,7 @@ public:
     void DrawText();
     void ClearText();
 };
+CHECK_MENU_SIZE(cFieldGuild);
 
 cFieldGuild::cFieldGuild() :
     mFameMessage(24 * gGameData->GetTextCapacityMultiplier()),

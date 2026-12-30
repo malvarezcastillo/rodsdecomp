@@ -3,6 +3,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Sound/SoundManager.hpp"
 
@@ -96,6 +97,7 @@ namespace MultiMenu {
             gSoundManager->PlaySound(0);
         }
     };
+    CHECK_MENU_SIZE(cMultiCharMake);
 
     cMultiCharMake::cMultiCharMake() :
         mMessage(120 * gGameData->GetTextCapacityMultiplier()),

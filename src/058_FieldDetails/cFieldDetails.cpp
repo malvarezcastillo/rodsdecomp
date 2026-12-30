@@ -931,11 +931,9 @@ void cFieldDetails::DrawSkill() {
             u8 slot     = MenuManager::GetInstance()->GetCharacterSlot();
             cUnit *unit = gGameData->GetUnit(slot);
             bool active = UnitActive(unit);
-            // Fake match: one check drops the second conditional branch before the ability search.
-            if (!active) {
-                if (active == false) {
-                    return;
-                }
+            // Fake match: the original tests this twice. A single test drops the second branch.
+            if (!active && !active) {
+                return;
             }
             Ability *ability = unit->mAbilities;
             s32 count        = unit->mAbilityCount;

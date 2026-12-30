@@ -149,8 +149,8 @@ void DGT_Hash2GetDigest (DGTHash2Context * context, unsigned char * digest) {
     MI_CpuClear32(&context, sizeof(context));
 }
 
-// The linker drops this function, but it keeps the test vectors and two more parameter blocks. In Nintendo's code, these
-// blocks probably belong to DGT_Hash2CalcHmacForRms and DGT_Hash2TestHmacForRms, which the game doesn't contain.
+// Fake match: the linker drops this function, but it keeps the test vectors and two more parameter blocks. In Nintendo's
+// code, these blocks probably belong to DGT_Hash2CalcHmacForRms and DGT_Hash2TestHmacForRms, which the game doesn't contain.
 BOOL TestHash2 (void) {
     HmacParam calc_param = { DGT_HASH2_DIGEST_SIZE, DGT_HASH_BLOCK_SIZE, };
     HmacParam test_param = { DGT_HASH2_DIGEST_SIZE, DGT_HASH_BLOCK_SIZE, };

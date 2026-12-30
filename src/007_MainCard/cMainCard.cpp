@@ -7,6 +7,7 @@
 #include "Item/cItemDatabase.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/cFile.hpp"
@@ -219,6 +220,7 @@ public:
         MenuManager::GetInstance()->mItemId           = 0xff;
     }
 };
+CHECK_MENU_SIZE(cMainCard);
 
 cMainCard::cMainCard() :
     mCardMessage(40 * gGameData->GetTextCapacityMultiplier()),

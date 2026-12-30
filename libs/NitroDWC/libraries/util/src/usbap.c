@@ -8,7 +8,7 @@ typedef struct UsbAccessPoint {
 } UsbAccessPoint; // size: 0x7
 
 typedef struct UsbWork {
-    u8 system[WM_SYSTEM_BUF_SIZE];
+    volatile u8 system[WM_SYSTEM_BUF_SIZE]; // the ARM7 writes to it
     u8 scanBuf[WM_SIZE_SCAN_EX_BUF];
     UsbAccessPoint aps[WM_SCAN_EX_PARENT_MAX];
     void (*callback)(int event);
@@ -43,16 +43,11 @@ static void UtilUsbAp_ReportTask(UtilTask *task, void *arg);
 
 BOOL UtilUsbAp_Init(void (*callback)(int event)) {
     OSOwnerInfo owner;
-    OSTick start;
-
-    // Fake match: the original reads the work pointer again after it stores the tick, just before the WM initialization.
-    UsbWork *volatile *work = &sUsb;
 
     sUsb = UtilHeap_AllocClear(sizeof(UsbWork), 32);
     sUsb->callback = callback;
-    start = OS_GetTick();
-    sUsb->start = start;
-    if (WM_Initialize((*work)->system, UtilUsbAp_WmCallback, 3) == WM_ERRCODE_OPERATING) {
+    sUsb->start = OS_GetTick();
+    if (WM_Initialize(sUsb->system, UtilUsbAp_WmCallback, 3) == WM_ERRCODE_OPERATING) {
         do {
             WM_ReadStatus(&sUsb->status);
         } while (sUsb->status.state != WM_STATE_IDLE);

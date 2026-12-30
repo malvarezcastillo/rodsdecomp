@@ -35,4 +35,4 @@ A successful build ends with `rods_usa.nds: OK`, which means that the ROM is ide
 > [!NOTE]
 > On Linux, wibo runs the compiler. To use Wine instead, run `configure.py` with `-w <path/to/wine>`.
 
-If the download of the compiler fails, get `mwccarm.zip` from another place and unpack it into `tools/mwccarm/`, so that `tools/mwccarm/2.0/sp2p2/mwccarm.exe` exists. To keep it elsewhere, pass that directory to `configure.py` with `--compiler`. The SHA-256 of the archive is in `tools/download_tool.py`.
+If the download of the compiler fails, get `mwccarm.zip` from another place and unpack it into `tools/mwccarm/`, so that `tools/mwccarm/2.0/sp2p2/mwccarm.exe` exists. Then run `.venv/bin/python tools/configure.py usa --compiler tools/mwccarm`, because `ninja` tries the download again otherwise. The directory can also be in another place. The SHA-256 of the archive is in `tools/download_tool.py`.

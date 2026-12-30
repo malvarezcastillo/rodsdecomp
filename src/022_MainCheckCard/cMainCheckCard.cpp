@@ -3,6 +3,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/cFile.hpp"
@@ -109,6 +110,7 @@ public:
         return Inventory::GetInstance()->GetEquipmentCard(mStorage, index, cardSlot);
     }
 };
+CHECK_MENU_SIZE(cMainCheckCard);
 
 cMainCheckCard::cMainCheckCard() :
     mCardMessage(40 * gGameData->GetTextCapacityMultiplier()),

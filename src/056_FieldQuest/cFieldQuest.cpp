@@ -1,6 +1,7 @@
 #include "Guild/cGuildManager.hpp"
 #include "Item/cItemDatabase.hpp"
 #include "Menu/MenuGraphics.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "Script/CFlag.hpp"
 
@@ -109,6 +110,7 @@ public:
     void ClearText();
     void FormatNumber(s16 value);
 };
+CHECK_MENU_SIZE(cFieldQuest);
 
 cFieldQuest::cFieldQuest() :
     mName(24 * gGameData->GetTextCapacityMultiplier()),

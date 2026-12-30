@@ -53,3 +53,5 @@ struct SaveData {
         return reinterpret_cast<const cUnit *>(mUnits[id]);
     }
 };
+// GameData::InitSaveRegions puts the save slots this far apart. To save more data, make mPadding smaller.
+SDK_COMPILER_ASSERT(sizeof(SaveData) == 0x5400);

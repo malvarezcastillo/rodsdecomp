@@ -2,6 +2,7 @@
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Menu/NameEntryTouch.hpp"
 #include "Network/Network.hpp"
@@ -102,6 +103,7 @@ namespace MultiMenu {
         void ShowSaveError();
         void Halt();
     };
+    CHECK_MENU_SIZE(cMultiWifiFriend);
 
     cMultiWifiFriend::cMultiWifiFriend() :
         mMessage(120),

@@ -251,7 +251,7 @@ do
   PartyIn(0, 0)
   SetUnitDir(0, local1.dir)
   CharCameraMode(0)
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil. It should be local1.camera
   PlacePartyNearHero()
   OffGameFlag(4000)
   OffGameFlag(4001)

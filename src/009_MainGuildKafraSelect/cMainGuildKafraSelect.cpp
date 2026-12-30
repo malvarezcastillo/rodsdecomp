@@ -1,5 +1,6 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/GuildMenu.hpp"
+#include "Menu/MenuSizes.hpp"
 
 #include <stdio.h>
 
@@ -67,6 +68,7 @@ public:
     void Finish();
     bool Hit(MenuTouch touch, GuildButton button);
 };
+CHECK_MENU_SIZE(cMainGuildKafraSelect);
 
 cMainGuildKafraSelect::cMainGuildKafraSelect() :
     mExtPalettes(true),

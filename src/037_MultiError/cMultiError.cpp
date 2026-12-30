@@ -2,6 +2,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
@@ -54,6 +55,7 @@ namespace MultiMenu {
         void LoadPalette(cNtrPltRamBlk *block, const char *path);
         bool GetErrorMessage(u8 index, s32 *id);
     };
+    CHECK_MENU_SIZE(cMultiError);
 
     cMultiError::cMultiError() :
         mMessage(120 * gGameData->GetTextCapacityMultiplier()),

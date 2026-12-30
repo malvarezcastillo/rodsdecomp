@@ -1,4 +1,5 @@
 #include "045_MultiGameOver/GameOver.hpp"
+#include "Menu/MenuSizes.hpp"
 
 namespace MultiMenu {
     static const MenuRect sButtons[] = {{64, 144, 112, 168}, {144, 144, 192, 168}, {68, 64, 203, 86}, {68, 96, 203, 120}};
@@ -78,6 +79,7 @@ namespace MultiMenu {
             return mStartTime > now ? now + mStartTime : now - mStartTime;
         }
     };
+    CHECK_MENU_SIZE(cMultiGameOver);
 
     cMultiGameOver::cMultiGameOver() :
         mMessage(64 * gGameData->GetTextCapacityMultiplier()),

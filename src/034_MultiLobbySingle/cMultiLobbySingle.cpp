@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiLobby.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
@@ -61,6 +62,7 @@ namespace MultiMenu {
         void LoadPalette(cNtrPltRamBlk *block, const char *path);
         void SetPage(u8 page);
     };
+    CHECK_MENU_SIZE(cMultiLobbySingle);
 
     cMultiLobbySingle::cMultiLobbySingle() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

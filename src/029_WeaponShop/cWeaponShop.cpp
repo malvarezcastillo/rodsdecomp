@@ -6,6 +6,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Script/LuaScript.hpp"
 #include "Skill/cSkillDatabase.hpp"
 #include "Sound/SoundManager.hpp"
@@ -143,6 +144,7 @@ namespace WeaponShop {
             return static_cast<cFieldDetails *>(MenuManager::GetInstance()->GetSubMenu());
         }
     };
+    CHECK_MENU_SIZE(cWeaponShop);
 
     cWeaponShop::cWeaponShop() :
         mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),

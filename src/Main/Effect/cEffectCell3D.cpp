@@ -30,7 +30,7 @@ void cEffectCell3D::Attach(EffectParams *params, u8 slot, const cVecFx32 &offset
     }
     mCell.AllocateTexture(id, 6, 0, 0);
     int angle = RoundDirection(params->mRotationY + rotationY);
-    mCell.SetAnimation(0, angle / 0x2000, 0);
+    mCell.SetAnimation(0, (angle & 0xFFFF) / 0x2000, 0);
     mCell.mAlpha      = params->mAlpha;
     mCell.mDrawShadow = !(params->mFlags & 2);
     mCell.mDrawSprite = !(params->mFlags & 4);

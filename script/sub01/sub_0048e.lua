@@ -113,11 +113,11 @@ do
   WaitTime(local1.WAIT_LONG)
   SetMes(6)
   WaitTime(0.5)
-  WaitTime(WAIT_LONG)
+  WaitTime(WAIT_LONG) -- Original bug: WAIT_LONG is nil. It should be local1.WAIT_LONG
   local2, local3, local4 = GetMidpoint(0, local1.BAGELE)
   MoveCamera(local1.FLAME_CAMERA_NORMAL, local2, local3, local4 - local1.DEMOCAMERA_Z)
   WaitMoveCamera()
-  WaitTime(WAIT_LONG)
+  WaitTime(WAIT_LONG) -- Original bug: WAIT_LONG is nil. It should be local1.WAIT_LONG
   StartEmotion(0, 1, local1.EMOON_NORMAL, true)
   WaitTime(local1.WAIT_LONG)
   EndEmotion(0)
@@ -202,7 +202,7 @@ do
     WaitTime(local1.WAIT_TENGO)
     SetMes(19)
     WaitTime(0.5)
-    WaitTime(WAIT_TENGO)
+    WaitTime(WAIT_TENGO) -- Original bug: WAIT_TENGO is nil. It should be local1.WAIT_TENGO
     StartEmotion(0, 10, local1.EMOON_NORMAL, true)
     StopBgm(0)
     WaitTime(local1.WAIT_LONG)

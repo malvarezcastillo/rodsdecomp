@@ -9,6 +9,7 @@
 #include "Menu/MenuFace.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Sound/SoundManager.hpp"
 
 #include <nitro/fs.h>
@@ -138,6 +139,7 @@ namespace Smithy {
             return appearance.mUnitId;
         }
     };
+    CHECK_MENU_SIZE(cSmithy);
 
     cSmithy::cSmithy() :
         mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),

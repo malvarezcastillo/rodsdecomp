@@ -199,10 +199,10 @@ do
   Fadeout(true, false, 1, 60)
   WaitFade()
   UnloadUnit(local1.ROUBA)
-  WaitTime(WAIT_LONG)
+  WaitTime(WAIT_LONG) -- Original bug: WAIT_LONG is nil. It should be local1.WAIT_LONG
   Fadein(true, false, eFADEIN_WHITE, 60)
   WaitFade()
-  WaitTime(WAIT_NORMAL)
+  WaitTime(WAIT_NORMAL) -- Original bug: WAIT_NORMAL is nil. It should be local1.WAIT_NORMAL
   SetMes(25)
   WaitTime(0.5)
   Fadeout(true, false, 0, 60)

@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Graphics/cG2DCellAnim.hpp"
 #include "Menu/MenuGraphics.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/cFieldMenuMode.hpp"
 #include "Network/Network.hpp"
 
@@ -70,6 +71,7 @@ namespace FieldText {
             this->DrawMessage(mText, 32, 1, &mMessage, false, x, y, 0, 0);
         }
     };
+    CHECK_MENU_SIZE(cFieldText);
 
     cFieldText::cFieldText() :
         mMessage(80 * gGameData->GetTextCapacityMultiplier()),

@@ -6,6 +6,7 @@
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuSave.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Script/CFlag.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/Memory.hpp"
@@ -116,6 +117,7 @@ public:
         }
     }
 };
+CHECK_MENU_SIZE(cMainDataLoad);
 
 static const MenuRect sButtons[] = {
     {224, 176, 255, 192}, {16, 32, 240, 96}, {16, 96, 240, 160}, {64, 148, 112, 172}, {144, 148, 192, 172},

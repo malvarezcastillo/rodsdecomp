@@ -5,6 +5,7 @@
 #include "Item/cItemDatabase.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/ShortcutManager.hpp"
 #include "Network/Network.hpp"
 #include "Skill/cSkillDatabase.hpp"
@@ -115,6 +116,7 @@ public:
     void ClearSlot();
     void SelectSlot(s32 row, s32 slot);
 };
+CHECK_MENU_SIZE(cMainShortcut);
 
 cMainShortcut::cMainShortcut() :
     mSkillMessage(40 * gGameData->GetTextCapacityMultiplier()),

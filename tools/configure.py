@@ -182,7 +182,6 @@ MODULE_LD_FLAGS = " ".join([
 LCF_SYMBOLS = {
     "SDK_IRQ_STACKSIZE": "0x800",   # Size of the IRQ stack
     "SDK_SYS_STACKSIZE": "0",       # The system stack takes the rest of the DTCM
-    "SDK_MAIN_ARENA_LO": "OV063_BSS_END",   # End of the overlay that reaches the highest address
     "SDK_SECTION_ARENA_ITCM_START": "ITCM_BSS_END",
     "SDK_SECTION_ARENA_DTCM_START": "DTCM_BSS_END",
     # Signatures of the overlays, after the data of the main module. The game has none, so the list is empty.
@@ -383,8 +382,8 @@ class Project:
     def scripts_dir(self) -> Path:
         return self.game_build / "script"
 
-    def scripts_stamp(self) -> Path:
-        return self.game_build / "script.ok"
+    def scripts_sha1(self) -> Path:
+        return self.game_build / "script.sha1"
 
     def rom_files_dir(self) -> Path:
         return self.game_build / "build" / "files"
@@ -525,19 +524,19 @@ def main():
         lcf_symbols = " ".join(f"{name}={value}" for name, value in LCF_SYMBOLS.items())
         n.rule(
             name="lcf_symbols",
-            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix $in $out {lcf_symbols}"
+            command=f"{PYTHON} tools/lcf_symbols.py --no-keep .exceptix --end-symbol SDK_MAIN_ARENA_LO $in $out {lcf_symbols}"
         )
         n.newline()
 
         n.rule(
             name="mwld",
-            command=f'{WINE_COMMAND} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
+            command=f'{PYTHON} tools/link.py $out {WINE_COMMAND} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
         )
         n.newline()
 
         n.rule(
             name="mwld_arm7",
-            command=f'{WINE_COMMAND} "{LD}" {ARM7_LD_FLAGS} @$out.txt $lcf_file -o $out',
+            command=f'{PYTHON} tools/link.py $out {WINE_COMMAND} "{LD}" {ARM7_LD_FLAGS} @$out.txt $lcf_file -o $out',
             rspfile="$out.txt",
             rspfile_content="$in_newline",
         )
@@ -545,13 +544,21 @@ def main():
 
         n.rule(
             name="scripts",
-            command=f"{PYTHON} tools/build_scripts.py {script_path.name} $output_path -c $sha1_file --padding $padding_file --stamp $out",
+            command=f"{PYTHON} tools/build_scripts.py {script_path.name} $output_path --padding $padding_file --sha1 $out --depfile $out.d",
+            depfile="$out.d",
+        )
+        n.newline()
+
+        n.rule(
+            name="check_scripts",
+            command=f"{PYTHON} tools/check_scripts.py $in -c $sha1_file",
         )
         n.newline()
 
         n.rule(
             name="rom_files",
-            command=f"{PYTHON} tools/rom_files.py $extracted_path $script_path $output_path --stamp $out",
+            command=f"{PYTHON} tools/rom_files.py $extracted_path $script_path $output_path --stamp $out --depfile $out.d",
+            depfile="$out.d",
         )
         n.newline()
 
@@ -775,7 +782,7 @@ def add_arm7_builds(n: ninja_syntax.Writer, project: Project):
     sources.sort(key=lambda source: order.index(source.stem) if source.stem in order else len(order))
     n.build(
         inputs=[str((project.game_build / source).with_suffix(".o")) for source in sources],
-        implicit=[lcf_file, LD, *([WINE] if WINE == DEFAULT_WIBO_PATH else [])],
+        implicit=[lcf_file, LD, "tools/link.py", *([WINE] if WINE == DEFAULT_WIBO_PATH else [])],
         rule="mwld_arm7",
         outputs=str(project.arm7_o()),
         implicit_outputs=str(project.arm7_bin()),
@@ -800,28 +807,30 @@ def add_script_builds(n: ninja_syntax.Writer, project: Project):
     sha1_file = str(project.game_config / "script.sha1")
     padding_file = str(project.game_config / "script_padding.json")
     n.build(
-        inputs=sorted(str(path) for path in script_path.rglob("*.lua")),
-        implicit=["tools/build_scripts.py", "tools/script_tables.py", sha1_file, padding_file],
+        implicit=["tools/build_scripts.py", "tools/script_tables.py", "tools/depfile.py", padding_file],
         rule="scripts",
-        outputs=str(project.scripts_stamp()),
+        outputs=str(project.scripts_sha1()),
         variables={
             "output_path": str(project.scripts_dir()),
-            "sha1_file": sha1_file,
             "padding_file": padding_file,
         },
     )
     n.newline()
 
     n.build(
-        inputs=str(project.scripts_stamp()),
-        rule="phony",
+        inputs=str(project.scripts_sha1()),
+        implicit=["tools/check_scripts.py", sha1_file],
+        rule="check_scripts",
         outputs="check_scripts",
+        variables={
+            "sha1_file": sha1_file,
+        },
     )
     n.newline()
 
     n.build(
-        inputs=str(project.scripts_stamp()),
-        implicit=["tools/rom_files.py", str(project.baserom_config())],
+        inputs=str(project.scripts_sha1()),
+        implicit=["tools/rom_files.py", "tools/depfile.py", str(project.baserom_config())],
         rule="rom_files",
         outputs=str(project.rom_files_stamp()),
         variables={
@@ -842,7 +851,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     if len(objects_to_link) > 0:
         n.build(
             inputs=[*objects_to_link, lcf_file, objects_file],
-            implicit=[LD, "delink", *([WINE] if WINE == DEFAULT_WIBO_PATH else [])],
+            implicit=[LD, "delink", "tools/link.py", *([WINE] if WINE == DEFAULT_WIBO_PATH else [])],
             rule="mwld",
             outputs=elf_file,
             variables={

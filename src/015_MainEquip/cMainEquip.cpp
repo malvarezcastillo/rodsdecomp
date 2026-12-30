@@ -10,6 +10,7 @@
 #include "Menu/MenuFace.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/cFile.hpp"
@@ -170,6 +171,7 @@ public:
         menu->mNoticeTime = 0;
     }
 };
+CHECK_MENU_SIZE(cMainEquip);
 
 cMainEquip::Face::Face() {
     mLoaded  = false;

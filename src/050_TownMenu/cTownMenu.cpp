@@ -9,6 +9,7 @@
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Script/CFlag.hpp"
 #include "Script/CommonScript.hpp"
 #include "Skill/AttackManager.hpp"
@@ -151,6 +152,7 @@ namespace TownMenu {
         void StartScroll(u8 type);
         void FreeField();
     };
+    CHECK_MENU_SIZE(cTownMenu);
 
     static const MenuRect sButtons[] = {{8, 27, 127, 46},  {8, 48, 127, 67}, {8, 69, 127, 88},
                                         {8, 90, 127, 109}, {40, 9, 98, 24},  {40, 112, 98, 127}};

@@ -218,6 +218,6 @@ do
   DispExtraCharacter(true)
   HideParty(1, false)
   HideParty(2, false)
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil
   ChangeMap(91, 0, 0)
 end

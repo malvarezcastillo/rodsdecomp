@@ -1733,7 +1733,8 @@ int cCharacterManager::EquipmentRate(cCharacter *attacker, cCharacter *target, i
         } else {
             rate += inventory->GetEquipmentBonus(source, 26, false);
         }
- // Both tests read the job field of the same appearance.
+        // Original bug: both tests read the same field, so the bonus of the Girl's Diary against the Bongun (enemy 44) never
+        // applies.
         if (target->GetAppearance().mJob == 1 && target->GetAppearance().mJob == 44) {
             rate += inventory->GetEquipmentBonus(source, 99, false);
         }
@@ -2644,7 +2645,7 @@ void cCharacterManager::StorePartyMember(u8 slot) {
 }
 
 void cCharacterManager::SaveUnit(u8 slot) {
- // The original compares the zero-extended ID with -1.
+    // The original compares the zero-extended ID with -1.
     u8 id = GetGameData()->mPartyIds[slot];
     if (id == -1) {
         return;
@@ -2675,7 +2676,7 @@ void cCharacterManager::SaveUnit(u8 slot) {
 }
 
 void cCharacterManager::SaveNetworkUnit(u8 slot) {
- // The original compares the zero-extended ID with -1.
+    // The original compares the zero-extended ID with -1.
     u8 id = GetGameData()->mPartyIds[slot];
     if (id == -1) {
         return;

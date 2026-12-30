@@ -47,4 +47,4 @@ The names are those of `Network::PacketType`, without `PACKET_`. They were chose
 | 35-41 | TARGET_SKILL, POSITION_SKILL, LINE_SKILL, POINTS_SKILL, CIRCLE_SKILL; 36 and 38 are never sent | sequence, flag, skill, level, tier, then target / position / 3 points / count and points / centre and radius; 35 and 37 end with the charge | caster | the others start the skill |
 | 43, 44 | MESSAGE, GAME_OVER_TIME_LEFT | first time, counter, 18 characters of text and 18 unused halfwords / time left | all / all when everyone is dead | shown in the chat / others start their clock |
 
-Types 16 and 44 always count from 3,000 milliseconds. A player who receives a time stores it, but `Multiplayer::GetTimeLeft` ignores it, so what this player sends on is longer.
+Type 16 counts from 3,000 milliseconds for the rolls on items, from 500 for the change of floor and for the vote after a defeat, and from 300 everywhere else. Type 44 always counts from 3,000. A player who receives its time stores it, but `Multiplayer::GetTimeLeft` ignores it, so what this player sends on is longer.

@@ -113,7 +113,7 @@ do
   PlaySe(4, 127)
   SetMes(52)
   WaitTime(0.5)
-  WaitTime(WAIT_TENGO)
+  WaitTime(WAIT_TENGO) -- Original bug: WAIT_TENGO is nil
   SetMes(24)
   WaitTime(0.5)
   SetMes(25)

@@ -8,6 +8,7 @@
 #include "Menu/EquipmentPreview.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Network/Network.hpp"
 #include "Sound/SoundManager.hpp"
 #include "System/cFile.hpp"
@@ -143,6 +144,7 @@ public:
         MenuManager::GetInstance()->GetSubMenu()->mState = 5;
     }
 };
+CHECK_MENU_SIZE(cMainEquipSelect);
 
 cMainEquipSelect::cMainEquipSelect() {
     MenuManager *menu         = MenuManager::GetInstance();

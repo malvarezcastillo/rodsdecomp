@@ -47,7 +47,7 @@ SetQuestTown(-1)
 AddClearQuestCnt()
 AddGuildFame(100)
 CharCameraMode(0)
-ChangeCameraDist(camera)
+ChangeCameraDist(camera) -- Original bug: camera is nil. It should be local1.camera
 DispExtraCharacter(true)
 Fadein(true, true, 60)
 WaitFade()

@@ -1,6 +1,7 @@
 #include "Graphics/FadeManager.hpp"
 #include "Menu/MenuInput.hpp"
 #include "Menu/MenuMotion.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/MultiMenu.hpp"
 #include "Network/Network.hpp"
 #include "Script/CFlag.hpp"
@@ -58,6 +59,7 @@ namespace MultiMenu {
         bool CheckButton(MenuTouch *touch, u8 index, u8 *result);
         void SetPage(u8 page);
     };
+    CHECK_MENU_SIZE(cMultiWifiMenu);
 
     cMultiWifiMenu::cMultiWifiMenu() :
         mMessage(40 * gGameData->GetTextCapacityMultiplier()),

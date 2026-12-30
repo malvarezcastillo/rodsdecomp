@@ -6,6 +6,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/MenuGraphics.hpp"
 #include "Menu/MenuInput.hpp"
+#include "Menu/MenuSizes.hpp"
 #include "Menu/ShopDialog.hpp"
 #include "Skill/cSkillDatabase.hpp"
 #include "Sound/SoundManager.hpp"
@@ -141,6 +142,7 @@ namespace ItemShopSell {
             return carried ? inventory->mCounts[group] : inventory->mStorageCounts[group];
         }
     };
+    CHECK_MENU_SIZE(cItemShopSell);
 
     cItemShopSell::cItemShopSell(s32 mode) :
         mItemMessage(40 * gGameData->GetTextCapacityMultiplier()),

@@ -66,7 +66,8 @@ class TableBuilder:
 
     def padding_of(self, name: str, index: int, size: int) -> bytes:
         """The original tool did not clear its records, so bytes that no field uses contain what was in memory before"""
-        return bytes.fromhex(self.padding[name])[index * size:(index + 1) * size]
+        # New records have no original contents
+        return bytes.fromhex(self.padding[name])[index * size:(index + 1) * size].ljust(size, b"\0")
 
     def enemies(self, language: str) -> bytes:
         enemies = self.rows(self.load("enemy/enemylist").EnemyData)

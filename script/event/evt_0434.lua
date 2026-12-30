@@ -294,7 +294,7 @@ do
   HideParty(1, false)
   HideParty(2, false)
   CharCameraMode(0)
-  ChangeCameraDist(camera)
+  ChangeCameraDist(camera) -- Original bug: camera is nil. It should be local1.camera
   OffGameFlag(4000)
   PlacePartyNearHero()
   Fadein(true, true, 60)

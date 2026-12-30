@@ -1,4 +1,5 @@
 #include "Menu/GuildMenu.hpp"
+#include "Menu/MenuSizes.hpp"
 
 #include <stdio.h>
 
@@ -59,6 +60,7 @@ public:
     void ClearText();
     bool Hit(MenuTouch touch, GuildButton button);
 };
+CHECK_MENU_SIZE(cMainGuildMenu);
 
 cMainGuildMenu::cMainGuildMenu() :
     mExtPalettes(true),

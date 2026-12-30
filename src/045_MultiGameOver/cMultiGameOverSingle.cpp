@@ -1,4 +1,5 @@
 #include "045_MultiGameOver/GameOver.hpp"
+#include "Menu/MenuSizes.hpp"
 
 namespace MultiMenu {
     static const MenuRect sButtons[] = {{64, 144, 112, 168}, {144, 144, 192, 168}, {60, 64, 195, 86}, {60, 96, 195, 120}};
@@ -54,6 +55,7 @@ namespace MultiMenu {
         bool CheckButton(MenuTouch *touch, u8 index, u8 *result);
         void SetPage(u8 page);
     };
+    CHECK_MENU_SIZE(cMultiGameOverSingle);
 
     cMultiGameOverSingle::cMultiGameOverSingle() :
         mMessage(64 * gGameData->GetTextCapacityMultiplier()),

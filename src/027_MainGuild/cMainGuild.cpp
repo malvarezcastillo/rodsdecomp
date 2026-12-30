@@ -3,6 +3,7 @@
 #include "Item/Inventory.hpp"
 #include "Menu/GuildMenu.hpp"
 #include "Menu/MenuFace.hpp"
+#include "Menu/MenuSizes.hpp"
 #include <stdio.h>
 #include <string.h>
 
@@ -150,6 +151,7 @@ public:
         return hit;
     }
 };
+CHECK_MENU_SIZE(cMainGuild);
 
 void cMainGuild::Face::Init() {
     MenuManager *menu = MenuManager::GetInstance();

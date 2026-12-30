@@ -1143,7 +1143,7 @@ void GameData::InitSaveRegions() {
 void GameData::WriteSaveData(SaveData *save) {
     this->SaveContinueTown();
     save->mVersion    = mSaveVersion;
-    save->mSize       = 0x48b8;
+    save->mSize       = offsetof(SaveData, mPadding);
     save->mSaveSlot   = mSaveSlot;
     save->mLanguage   = mLanguage;
     save->mFrameCount = cTaskManager::GetInstance()->mFrameCount;
@@ -1213,17 +1213,17 @@ void GameData::WriteSaveData(SaveData *save) {
     memcpy(save->mShopSpending, mShopSpending, sizeof(mShopSpending));
     save->mCameraDistance = mCamera.mDistance;
     memcpy(save->mMessageButtons, mMessageButtons, sizeof(mMessageButtons));
-    save->mChecksum = SaveChecksum((const u8 *) save, 0x48b8);
+    save->mChecksum = SaveChecksum((const u8 *) save, offsetof(SaveData, mPadding));
 }
 
 s32 GameData::LoadSaveData(const SaveData *save) {
     if (!save->mSize) {
         return 1;
     }
-    if (save->mSize != 0x48b8) {
+    if (save->mSize != offsetof(SaveData, mPadding)) {
         return 2;
     }
-    if (SaveChecksum((const u8 *) save, 0x48b8) != save->mChecksum) {
+    if (SaveChecksum((const u8 *) save, offsetof(SaveData, mPadding)) != save->mChecksum) {
         return 3;
     }
     mSaveVersion        = save->mVersion;
@@ -1309,10 +1309,10 @@ s32 GameData::ValidateSaveData(const SaveData *save) {
     if (!save->mSize) {
         return 1;
     }
-    if (save->mSize != 0x48b8) {
+    if (save->mSize != offsetof(SaveData, mPadding)) {
         return 2;
     }
-    if (SaveChecksum((const u8 *) save, 0x48b8) != save->mChecksum) {
+    if (SaveChecksum((const u8 *) save, offsetof(SaveData, mPadding)) != save->mChecksum) {
         return 3;
     }
     memcpy(mSaveData, save, sizeof(SaveData));
